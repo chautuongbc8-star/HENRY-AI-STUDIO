@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3730a3">
+  <title>HENRY EDUTECH | Exam Generator</title>
+  <style>
+    :root {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1e293b;
+      background: #f3f5fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --brand: #4f46e5;
+      --border: #e2e8f0;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(145deg,#f8fafc,#eef2ff 55%,#f1f5f9); }
+    input, select, textarea, button { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { color: white; background: linear-gradient(115deg,#312e81,#4f46e5 55%,#2563eb); box-shadow: 0 5px 22px #1e293b2b; }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: min(1180px,100%); margin: auto; padding: 17px 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #ffffff44; border-radius: 12px; color: white; background: #ffffff19; font-size: 19px; font-weight: 900; }
+    h1 { margin: 0; font-size: 18px; letter-spacing: .02em; }
+    .subtitle { margin: 5px 0 0; color: #dbeafe; font-size: 11px; }
+    .top-badge { padding: 7px 10px; border: 1px solid #ffffff3b; border-radius: 999px; color: #eef2ff; background: #ffffff12; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    main { display: grid; grid-template-columns: minmax(270px,335px) minmax(0,1fr); align-items: start; gap: 18px; width: min(1180px,100%); margin: 22px auto; padding: 0 18px 40px; }
+    .panel { padding: 18px; border: 1px solid var(--border); border-radius: 15px; background: #fffffff2; box-shadow: 0 4px 16px #0f172a08; }
+    .controls { position: sticky; top: 16px; }
+    .section-heading { margin: 0 0 5px; color: #18243a; font-size: 14px; }
+    .section-copy { margin: 0 0 15px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .field-label { display: block; margin: 12px 0 6px; color: #334155; font-size: 10px; font-weight: 800; }
+    .field { width: 100%; min-height: 37px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; color: #172033; background: white; font-size: 11px; }
+    textarea.field { min-height: 185px; resize: vertical; line-height: 1.55; }
+    .field:focus { outline: 3px solid #a5b4fc66; border-color: #818cf8; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .help { margin: 6px 0 0; color: #718096; font-size: 9px; line-height: 1.6; }
+    .appendix-panel { margin-top: 12px; padding: 11px 12px; border: 1px solid #c4b5fd; border-radius: 9px; color: #4c1d95; background: #f5f3ff; font-size: 10px; line-height: 1.65; }
+    .appendix-panel summary { cursor: pointer; font-weight: 800; }
+    .appendix-entry { margin-top: 9px; padding-top: 8px; border-top: 1px solid #ddd6fe; white-space: pre-wrap; }
+    .format-box { margin-top: 9px; padding: 9px 10px; border: 1px solid #dfe3ff; border-radius: 8px; color: #4647a5; background: #f6f6ff; font-family: Consolas, monospace; font-size: 9px; line-height: 1.7; overflow-wrap: anywhere; }
+    .toggle-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; color: #455168; font-size: 10px; line-height: 1.5; }
+    .toggle-row input { margin-top: 2px; accent-color: var(--brand); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .button { min-height: 37px; padding: 8px 11px; border: 1px solid #d8deea; border-radius: 8px; color: #334155; background: white; font-size: 10px; font-weight: 800; transition: .15s; }
+    .button:hover { border-color: #a5b4fc; background: #f8f8ff; }
+    .button-primary { flex: 1; border-color: var(--brand); color: white; background: var(--brand); }
+    .button-primary:hover { border-color: #4338ca; color: white; background: #4338ca; }
+    .button:disabled { cursor: not-allowed; opacity: .48; }
+    .notice { min-height: 18px; margin: 11px 0 0; color: #475569; font-size: 10px; line-height: 1.5; }
+    .notice.error { color: #be123c; }
+    .preview { min-height: 420px; }
+    .preview-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .preview-head h2 { margin: 0; font-size: 15px; }
+    .preview-head p { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
+    .empty { display: grid; min-height: 345px; place-items: center; padding: 24px; border: 1px dashed #cbd5e1; border-radius: 12px; color: #78859a; background: #f8fafc; text-align: center; font-size: 12px; line-height: 1.7; }
+    .papers { display: grid; gap: 16px; }
+    .paper { padding: 23px; border: 1px solid #d8dee8; border-radius: 10px; background: white; box-shadow: 0 3px 12px #0f172a0b; }
+    .paper-header { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #334155; }
+    .school-lines { font-size: 10px; font-weight: 800; line-height: 1.6; text-transform: uppercase; }
+    .paper-title { text-align: center; }
+    .paper-title h3 { margin: 0; font-size: 14px; text-transform: uppercase; }
+    .paper-title p { margin: 4px 0 0; font-size: 10px; }
+    .candidate-info { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 12px 0; font-size: 10px; }
+    .instructions { margin: 10px 0; padding: 8px 10px; border-radius: 6px; color: #334155; background: #f8fafc; font-size: 9px; line-height: 1.55; }
+    .exam-section { margin-top: 13px; }
+    .exam-section h4 { margin: 0 0 8px; padding-bottom: 5px; border-bottom: 1px solid #e2e8f0; font-size: 11px; }
+    .passage { margin: 8px 0; padding: 9px 11px; border-left: 3px solid #818cf8; color: #334155; background: #f8fafc; font-size: 10px; line-height: 1.65; white-space: pre-wrap; }
+    .question { margin: 8px 0 11px; font-size: 10px; line-height: 1.55; break-inside: avoid; }
+    .question-stem { margin: 0 0 5px; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; padding-left: 12px; }
+    .choice { color: #334155; }
+    .answer { margin-top: 5px; padding: 5px 7px; border-radius: 5px; color: #166534; background: #f0fdf4; font-size: 9px; }
+    .answer.explanation { margin-top: 3px; color: #475569; background: #f8fafc; }
+    .signoff { margin-top: 20px; text-align: right; font-size: 9px; font-style: italic; }
+    footer { padding: 0 12px 18px; color: #8590a3; text-align: center; font-size: 9px; }
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+      .controls { position: static; }
+    }
+    @media (max-width: 520px) {
+      .top-inner { align-items: flex-start; padding: 14px; }
+      .top-badge { display: none; }
+      main { margin-top: 14px; padding: 0 10px 25px; }
+      .panel { padding: 14px; }
+      .paper { padding: 16px; }
+      .paper-header { grid-template-columns: 1fr; }
+      .paper-title { text-align: left; }
+      .choices { grid-template-columns: 1fr; }
+    }
+    @page { size: A4; margin: 17mm 16mm; }
+    @media print {
+      body { background: white; }
+      .topbar, main > .controls, .preview-head, footer { display: none !important; }
+      main { display: block; width: auto; margin: 0; padding: 0; }
+      .panel { padding: 0; border: 0; box-shadow: none; }
+      .papers { display: block; }
+      .paper { min-height: 260mm; padding: 0; border: 0; border-radius: 0; box-shadow: none; page-break-after: always; break-after: page; }
+      .paper:last-child { page-break-after: auto; break-after: auto; }
+      .exam-section, .question, .candidate-info, .instructions { break-inside: avoid; }
+      .answer { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><div class="brand-mark">H</div><div><h1>HENRY EDUTECH</h1><p class="subtitle">Studio Workspace</p><p class="subtitle">Trình tạo đề kiểm tra Tiếng Anh</p></div></div>
+      <div class="top-actions"><button type="button" class="henry-language-toggle" data-language-toggle>🌐 VI | EN</button><div class="top-badge">BẢN IN A4 · WORD .DOC</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="panel controls" aria-labelledby="configTitle">
+      <h2 class="section-heading" id="configTitle">Thiết lập đề kiểm tra</h2>
+      <p class="section-copy">Chọn cấu trúc đề, phạm vi kiến thức và số mã đề cần tạo.</p>
+      <label class="field-label" for="examType">Loại đề</label>
+      <select class="field" id="examType">
+        <option value="15">Kiểm tra 15 phút</option>
+        <option value="60">Kiểm tra 60 phút</option>
+        <option value="semester">Đề kiểm tra học kỳ</option>
+      </select>
+      <div class="two-col">
+        <div><label class="field-label" for="unitSelect">Phạm vi / Unit</label><select class="field" id="unitSelect"></select></div>
+        <div><label class="field-label" for="formCount">Số mã đề</label><input class="field" id="formCount" type="number" min="1" max="10" value="2"></div>
+      </div>
+      <div class="two-col">
+        <div><label class="field-label" for="schoolName">Trường / đơn vị</label><input class="field" id="schoolName" type="text" placeholder="Tên trường"></div>
+        <div><label class="field-label" for="className">Lớp</label><input class="field" id="className" type="text" placeholder="Ví dụ: 8A1"></div>
+      </div>
+      <label class="field-label" for="rawBank">Kho câu hỏi / ngữ liệu thô (Direct Input)</label>
+      <textarea class="field" id="rawBank" spellcheck="false" placeholder="[Phát âm]
+Choose the word with a different -ed sound | A. watched | B. played | C. needed | D. opened | C | “needed” has an extra syllable.
+
+[Trọng âm]
+Choose the word with different stress | A. happy | B. complete | C. careful | D. friendly | B
+
+[Ngữ pháp - Từ vựng]
+She _____ to school every day. | A. go | B. goes | C. going | D. went | B | Chủ ngữ ngôi thứ ba số ít dùng goes.
+
+[Đoạn đọc]
+Dán đoạn văn đọc hiểu tại đây. Có thể đặt câu hỏi trong phần [Đọc hiểu].
+
+[Đọc hiểu]
+What does the student do after school? | A. Reads books | B. Plays football | C. Watches TV | D. Cooks dinner | A
+
+[Viết lại câu]
+Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen him for two years."></textarea>
+      <details class="appendix-panel" id="examAppendixPanel" hidden>
+        <summary>📚 Phụ lục mở rộng (Tìm hiểu chuyên sâu)</summary>
+        <div id="examAppendixContent"></div>
+      </details>
+      <p class="help">Nhập mỗi câu hỏi trên một dòng, dùng dấu <b>|</b> để ngăn cách: Câu hỏi | A. lựa chọn | B. lựa chọn | C. lựa chọn | D. lựa chọn | Đáp án | Giải thích.</p>
+      <div class="format-box">[Phát âm] · [Trọng âm] · [Ngữ pháp - Từ vựng] · [Đoạn đọc] · [Đọc hiểu] · [Viết lại câu]</div>
+      <label class="toggle-row"><input id="showAnswers" type="checkbox"><span>Hiển thị đáp án và giải thích trên đề / bản Word</span></label>
+      <div class="button-row">
+        <button class="button button-primary" id="generateBtn" type="button">Tạo đề & trộn mã đề</button>
+        <button class="button" id="printBtn" type="button" disabled>In đề</button>
+        <button class="button" id="wordBtn" type="button" disabled>Xuất Word</button>
+      </div>
+      <p class="notice" id="status" role="status" aria-live="polite">Dữ liệu Unit được lấy từ kho từ vựng nếu có; Direct Input có thể bổ sung hoặc thay thế từng phần.</p>
+    </section>
+    <section class="panel preview" aria-labelledby="previewTitle">
+      <div class="preview-head"><div><h2 id="previewTitle">Bản xem trước đề thi</h2><p>Mỗi mã đề được trộn thứ tự câu hỏi và lựa chọn.</p></div></div>
+      <div id="output" class="empty">Chọn loại đề và nhấn <b>“Tạo đề & trộn mã đề”</b> để tạo bản xem trước. Nội dung đề được xử lý cục bộ trong trình duyệt.</div>
+    </section>
+  </main>
+  <footer>Tài liệu do giáo viên tạo cần được rà soát trước khi phát hành chính thức.</footer>
+  <script src="../henry-i18n.js"></script>
+  <script src="data-vocab.js"></script>
+  <script src="../00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
+  <script src="../00-TAI-NGUYEN-GOC/sentence-patterns.js"></script>
+  <script src="../00-TAI-NGUYEN-GOC/ngu-phap-de-thi/data-exams.js"></script>
+  <script>
+    const sectionNames = {
+      pronunciation: "Phát âm",
+      stress: "Trọng âm",
+      grammar: "Ngữ pháp - Từ vựng",
+      reading: "Đọc hiểu",
+      writing: "Viết lại câu"
+    };
+
+    const builtIn = {
+      pronunciation: [
+        { prompt: "Choose the word whose ending -ed is pronounced differently.", choices: ["A. watched", "B. stopped", "C. wanted", "D. looked"], answer: "C. wanted", explanation: "“wanted” có đuôi -ed phát âm /ɪd/; các từ còn lại phát âm /t/." },
+        { prompt: "Choose the word whose underlined sound is different: c<u>a</u>t.", choices: ["A. name", "B. late", "C. hat", "D. game"], answer: "C. hat", explanation: "Âm a trong “hat” là /æ/; các lựa chọn còn lại có âm /eɪ/." },
+        { prompt: "Choose the word with a different final sound.", choices: ["A. books", "B. maps", "C. pens", "D. cups"], answer: "C. pens", explanation: "Đuôi -s trong “pens” phát âm /z/; các từ còn lại phát âm /s/." },
+        { prompt: "Choose the word whose underlined sound is different: h<u>o</u>me.", choices: ["A. go", "B. hot", "C. nose", "D. hope"], answer: "B. hot", explanation: "“hot” có âm /ɒ/; các từ còn lại có âm /əʊ/." },
+        { prompt: "Choose the word whose ending -s is pronounced differently.", choices: ["A. washes", "B. watches", "C. plays", "D. misses"], answer: "C. plays", explanation: "Đuôi -s trong “plays” phát âm /z/; các từ còn lại phát âm /ɪz/." }
+      ],
+      stress: [
+        { prompt: "Choose the word with a different stress pattern.", choices: ["A. happy", "B. complete", "C. careful", "D. friendly"], answer: "B. complete", explanation: "“complete” nhấn âm tiết thứ hai; các từ còn lại nhấn âm tiết thứ nhất." },
+        { prompt: "Choose the word with stress on the first syllable.", choices: ["A. decide", "B. enjoy", "C. answer", "D. invite"], answer: "C. answer", explanation: "“answer” nhấn âm tiết thứ nhất; các từ còn lại nhấn âm tiết thứ hai." },
+        { prompt: "Choose the word with a different stress pattern.", choices: ["A. relax", "B. visit", "C. prepare", "D. agree"], answer: "B. visit", explanation: "“visit” nhấn âm tiết thứ nhất; các từ còn lại nhấn âm tiết thứ hai." },
+        { prompt: "Choose the word with stress on the second syllable.", choices: ["A. village", "B. careful", "C. enjoy", "D. lesson"], answer: "C. enjoy", explanation: "“enjoy” nhấn âm tiết thứ hai." },
+        { prompt: "Choose the word with a different stress pattern.", choices: ["A. pollution", "B. solution", "C. energy", "D. attention"], answer: "C. energy", explanation: "“energy” nhấn âm tiết thứ nhất; các từ còn lại thường nhấn âm tiết thứ hai." }
+      ],
+      grammar: [
+        { prompt: "She _____ English every evening.", choices: ["A. study", "B. studies", "C. studying", "D. studied"], answer: "B. studies", explanation: "Chủ ngữ ngôi thứ ba số ít ở hiện tại đơn: study → studies." },
+        { prompt: "We have lived here _____ 2020.", choices: ["A. for", "B. since", "C. at", "D. in"], answer: "B. since", explanation: "Dùng “since” với mốc thời gian." },
+        { prompt: "If it _____ tomorrow, we will stay at home.", choices: ["A. rain", "B. rains", "C. rained", "D. will rain"], answer: "B. rains", explanation: "Câu điều kiện loại 1: mệnh đề if dùng hiện tại đơn." },
+        { prompt: "This book is _____ than the one I read last week.", choices: ["A. interesting", "B. more interesting", "C. most interesting", "D. the interesting"], answer: "B. more interesting", explanation: "Tính từ dài dùng cấu trúc so sánh hơn “more + adjective”." },
+        { prompt: "The classroom _____ every afternoon.", choices: ["A. cleans", "B. cleaned", "C. is cleaned", "D. is cleaning"], answer: "C. is cleaned", explanation: "Câu bị động hiện tại đơn: am/is/are + past participle." },
+        { prompt: "Would you mind _____ the window?", choices: ["A. open", "B. to open", "C. opening", "D. opened"], answer: "C. opening", explanation: "Sau “Would you mind” dùng động từ thêm -ing." },
+        { prompt: "They _____ dinner when I called them.", choices: ["A. have", "B. were having", "C. are having", "D. will have"], answer: "B. were having", explanation: "Hành động đang diễn ra tại một thời điểm trong quá khứ dùng quá khứ tiếp diễn." },
+        { prompt: "My brother is interested _____ learning Japanese.", choices: ["A. on", "B. at", "C. in", "D. for"], answer: "C. in", explanation: "Cụm từ đúng là “be interested in”." },
+        { prompt: "You _____ wear a helmet when riding a motorbike.", choices: ["A. should", "B. might", "C. would", "D. could"], answer: "A. should", explanation: "“Should” diễn tả lời khuyên hoặc điều nên làm." },
+        { prompt: "The girl _____ won the prize is in my class.", choices: ["A. which", "B. who", "C. where", "D. whose"], answer: "B. who", explanation: "“Who” thay thế cho danh từ chỉ người trong mệnh đề quan hệ." }
+      ],
+      reading: [
+        { prompt: "What is the passage mainly about?", choices: ["A. A student's daily routine", "B. A school competition", "C. A family holiday", "D. A new shopping centre"], answer: "A. A student's daily routine", explanation: "Đoạn văn mô tả lịch sinh hoạt và các hoạt động hằng ngày." },
+        { prompt: "How does the student usually travel to school?", choices: ["A. By bus", "B. On foot", "C. By bicycle", "D. By car"], answer: "C. By bicycle", explanation: "Theo ngữ liệu mẫu, bạn học sinh đi học bằng xe đạp." },
+        { prompt: "What does the student do after finishing homework?", choices: ["A. Helps in the garden", "B. Plays a sport", "C. Goes shopping", "D. Watches a film"], answer: "B. Plays a sport", explanation: "Đoạn văn mẫu cho biết bạn ấy chơi thể thao sau khi làm bài." },
+        { prompt: "Why does the student enjoy the weekend activity?", choices: ["A. It is relaxing", "B. It is expensive", "C. It is difficult", "D. It is compulsory"], answer: "A. It is relaxing", explanation: "Ngữ liệu mẫu nêu hoạt động cuối tuần giúp thư giãn." },
+        { prompt: "When does the student usually read?", choices: ["A. Before breakfast", "B. During the lunch break", "C. In the evening", "D. On the way to school"], answer: "C. In the evening", explanation: "Theo ngữ liệu mẫu, bạn ấy đọc sách vào buổi tối." }
+      ],
+      writing: [
+        { prompt: "Rewrite the sentence without changing its meaning: “I last saw him two years ago.” (for)", answer: "I have not seen him for two years.", explanation: "Dùng hiện tại hoàn thành với “for + khoảng thời gian”." },
+        { prompt: "Rewrite using “although”: “It was raining. They went out.”", answer: "Although it was raining, they went out.", explanation: "“Although” nối hai mệnh đề có ý tương phản." },
+        { prompt: "Rewrite in the passive voice: “People speak English in many countries.”", answer: "English is spoken in many countries.", explanation: "Câu bị động hiện tại đơn: is + spoken." },
+        { prompt: "Complete the second sentence: “This is the most interesting book I have ever read.” (more)", answer: "I have never read a more interesting book.", explanation: "Cấu trúc tương đương với so sánh nhất: “have never + past participle + a more...”." },
+        { prompt: "Rewrite using “because”: “She stayed at home because she was ill.” (so)", answer: "She was ill, so she stayed at home.", explanation: "“So” diễn tả kết quả của nguyên nhân." },
+        { prompt: "Combine the sentences using “who”: “The boy is my cousin. He is wearing a blue shirt.”", answer: "The boy who is wearing a blue shirt is my cousin.", explanation: "Dùng đại từ quan hệ “who” thay thế cho danh từ chỉ người." }
+      ]
+    };
+
+    const blueprints = {
+      "15": { pronunciation: 1, stress: 1, grammar: 4, reading: 2, writing: 2 },
+      "60": { pronunciation: 3, stress: 3, grammar: 10, reading: 5, writing: 4 },
+      semester: { pronunciation: 4, stress: 4, grammar: 18, reading: 8, writing: 6 }
+    };
+    const output = document.getElementById("output");
+    const status = document.getElementById("status");
+    let generatedPapers = [];
+    let sharedExamRecords = [];
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+
+    function setStatus(message, isError) {
+      status.textContent = message;
+      status.classList.toggle("error", Boolean(isError));
+    }
+
+    function examRecordToRawText(record) {
+      if (typeof record.rawText === "string" && record.rawText.trim()) return record.rawText.trim();
+      const blocks = [];
+      if (typeof record.passage === "string" && record.passage.trim()) blocks.push(`[Đoạn đọc]\n${record.passage.trim()}`);
+      const labels = {
+        pronunciation: "Phát âm",
+        stress: "Trọng âm",
+        grammar: "Ngữ pháp - Từ vựng",
+        reading: "Đọc hiểu",
+        writing: "Viết lại câu"
+      };
+      Object.keys(labels).forEach(section => {
+        const questions = record.sections && Array.isArray(record.sections[section]) ? record.sections[section] : [];
+        if (!questions.length) return;
+        const rows = questions.map(question => {
+          const fields = [question.prompt || "", ...(Array.isArray(question.choices) ? question.choices : [])
+            .map((choice, index) => `${String.fromCharCode(65 + index)}. ${String(choice).replace(/^[A-D][.)]\s*/i, "")}`)];
+          if (question.answer) fields.push(`Đáp án: ${question.answer}`);
+          if (question.explanation) fields.push(`Giải thích: ${question.explanation}`);
+          return fields.join(" | ");
+        });
+        blocks.push(`[${labels[section]}]\n${rows.join("\n")}`);
+      });
+      return blocks.join("\n\n");
+    }
+
+    function mergeVocabularySource(source) {
+      if (!source || typeof source !== "object") return;
+      const current = window.VOCAB_DATA && typeof window.VOCAB_DATA === "object" ? window.VOCAB_DATA : {};
+      const records = Array.isArray(source.units) ? source.units
+        : Object.keys(source).filter(key => source[key] && Array.isArray(source[key].words)).map(key => ({ ...source[key], key }));
+      records.forEach(unit => {
+        if (!unit || typeof unit.title !== "string" || !Array.isArray(unit.words)) return;
+        const number = unit.title.match(/unit\s*(\d+)/i);
+        const key = unit.key || (number ? number[1] : `custom-${unit.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`);
+        current[key] = { ...unit, words: unit.words };
+      });
+      window.VOCAB_DATA = current;
+    }
+
+    mergeVocabularySource(window.FLASHCARD_DATA);
+    try {
+      const sharedVocabulary = JSON.parse(localStorage.getItem("henry_studio_flashcard_data") || "null");
+      mergeVocabularySource(sharedVocabulary);
+    } catch (error) {
+      console.error("Không thể đọc dữ liệu từ vựng đồng bộ cho Exam Generator:", error);
+      setStatus("Không đọc được dữ liệu từ vựng đồng bộ.", true);
+    }
+
+    function loadSharedExamRecords() {
+      const recordsByTitle = new Map();
+      const staticRecords = Array.isArray(window.EXAM_DATA) ? window.EXAM_DATA : [];
+      staticRecords.forEach(record => {
+        if (record && typeof record.title === "string" &&
+          (typeof record.rawText === "string" || record.sections && typeof record.sections === "object")) {
+          recordsByTitle.set(record.title.toLocaleLowerCase("vi"), record);
+        }
+      });
+      try {
+        const savedRecords = JSON.parse(localStorage.getItem("henry_studio_exam_data") || "[]");
+        if (!Array.isArray(savedRecords)) throw new Error("Dữ liệu đề thi đồng bộ không đúng định dạng.");
+        savedRecords.forEach(record => {
+          if (record && typeof record.title === "string" &&
+            (typeof record.rawText === "string" || record.sections && typeof record.sections === "object")) {
+            recordsByTitle.set(record.title.toLocaleLowerCase("vi"), record);
+          }
+        });
+      } catch (error) {
+        console.error("Không thể đọc dữ liệu đề thi đồng bộ:", error);
+        setStatus("Không đọc được dữ liệu đề thi đồng bộ từ localStorage.", true);
+      }
+      const records = Array.from(recordsByTitle.values());
+      sharedExamRecords = records;
+      renderAppendixPanel();
+      if (!records.length) return;
+      document.getElementById("rawBank").value = records.map(record => {
+        const rawText = examRecordToRawText(record);
+        const hasSection = /^\s*\[[^\]]+\]\s*$/m.test(rawText);
+        return `# ${record.title}\n${hasSection ? rawText : `[Ngữ pháp - Từ vựng]\n${rawText}`}`;
+      }).join("\n\n");
+      setStatus(`Đã nạp ${records.length} chuyên đề / Unit từ dữ liệu localStorage và tệp nguồn.`, false);
+    }
+
+    function renderAppendixPanel() {
+      const groups = sharedExamRecords.flatMap(record => {
+        const items = Array.isArray(record.appendix) ? record.appendix
+          : typeof record.appendix === "string" && record.appendix.trim() ? [record.appendix] : [];
+        return items.length ? [{ title: record.title, items }] : [];
+      });
+      const selectedUnit = document.getElementById("unitSelect");
+      const vocabularyUnit = window.VOCAB_DATA && selectedUnit && window.VOCAB_DATA[selectedUnit.value];
+      if (vocabularyUnit) {
+        const items = Array.isArray(vocabularyUnit.appendix) ? vocabularyUnit.appendix
+          : typeof vocabularyUnit.appendix === "string" && vocabularyUnit.appendix.trim() ? [vocabularyUnit.appendix] : [];
+        if (items.length) groups.unshift({ title: vocabularyUnit.title || "Từ vựng", items });
+      }
+      const panel = document.getElementById("examAppendixPanel");
+      const content = document.getElementById("examAppendixContent");
+      panel.hidden = !groups.length;
+      content.innerHTML = groups.map(group =>
+        `<section class="appendix-entry"><b>${escapeHtml(group.title)}</b>${group.items.map(item => `<div>${escapeHtml(item)}</div>`).join("")}</section>`
+      ).join("");
+    }
+
+    function getUnits() {
+      const units = window.VOCAB_DATA && typeof window.VOCAB_DATA === "object" ? window.VOCAB_DATA : {};
+      return units;
+    }
+
+    function initUnits() {
+      const select = document.getElementById("unitSelect");
+      const units = getUnits();
+      const existing = Object.keys(units).filter(key => units[key] && Array.isArray(units[key].words));
+      const unitNumbers = existing.length ? existing : Array.from({ length: 12 }, (_, index) => String(index + 1));
+      select.innerHTML = '<option value="all">Tổng hợp / Tự nhập</option>' + unitNumbers.map(key => {
+        const title = units[key] && units[key].title ? units[key].title : `Unit ${key}`;
+        return `<option value="${escapeHtml(key)}">${escapeHtml(title)}</option>`;
+      }).join("");
+    }
+
+    function getVocabularyQuestions(unitKey) {
+      const units = getUnits();
+      const keys = unitKey === "all" ? Object.keys(units) : [unitKey];
+      const result = [];
+      keys.forEach(key => {
+        const words = units[key] && Array.isArray(units[key].words) ? units[key].words : [];
+        words.forEach(item => {
+          if (!item || !item.word || !item.meaning) return;
+          const distractors = [];
+          for (const otherKey of Object.keys(units)) {
+            const otherWords = units[otherKey] && Array.isArray(units[otherKey].words) ? units[otherKey].words : [];
+            for (const other of otherWords) {
+              if (other && other.meaning && other.word !== item.word && !distractors.includes(other.meaning)) distractors.push(other.meaning);
+              if (distractors.length >= 3) break;
+            }
+            if (distractors.length >= 3) break;
+          }
+          if (distractors.length < 3) return;
+          const choices = [item.meaning, ...distractors].map((text, index) => `${String.fromCharCode(65 + index)}. ${text}`);
+          result.push({
+            prompt: `Choose the correct meaning of “${item.word}”.`,
+            choices,
+            answer: choices.find(choice => choice.slice(3) === item.meaning),
+            explanation: `“${item.word}” có nghĩa là ${item.meaning}.`
+          });
+        });
+      });
+      return result;
+    }
+
+    function getBuiltinReading() {
+      const passage = "Anna is an eighth-grade student. She rides her bicycle to school every morning and attends classes until the afternoon. After finishing her homework, she often plays badminton with her friends. In the evening, Anna reads a book or helps her parents prepare dinner. At weekends, she visits her grandparents in the countryside because spending time with them helps her relax.";
+      return { passage, questions: builtIn.reading };
+    }
+
+    function normalizeSection(value) {
+      const text = value.toLocaleLowerCase("vi");
+      if (text.includes("phát âm") || text.includes("pronunciation")) return "pronunciation";
+      if (text.includes("trọng âm") || text.includes("stress")) return "stress";
+      if (text.includes("đọc hiểu") || text.includes("reading comprehension")) return "reading";
+      if (text.includes("viết") || text.includes("writing") || text.includes("rewrite")) return "writing";
+      if (text.includes("đọc") || text.includes("passage") || text.includes("ngữ liệu")) return "passage";
+      if (text.includes("ngữ pháp") || text.includes("từ vựng") || text.includes("grammar") || text.includes("vocabulary")) return "grammar";
+      return "grammar";
+    }
+
+    function parseAnswer(value, choices) {
+      const answer = value.replace(/^(đáp án|answer)\s*:\s*/i, "").trim();
+      if (!answer) return "";
+      const letter = answer.match(/^([A-D])(?:[\s.)-]|$)/i);
+      if (letter) {
+        const index = letter[1].toUpperCase().charCodeAt(0) - 65;
+        return choices[index] || answer;
+      }
+      const match = choices.find(choice => choice.toLocaleLowerCase("vi") === answer.toLocaleLowerCase("vi"));
+      return match || answer;
+    }
+
+    function parseDirectInput(rawText) {
+      const parsed = { pronunciation: [], stress: [], grammar: [], reading: [], writing: [], passage: "" };
+      let section = "passage";
+      const passageLines = [];
+      rawText.split(/\r?\n/).forEach(rawLine => {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("# ")) return;
+        const header = line.match(/^\[([^\]]+)\]$/);
+        if (header) { section = normalizeSection(header[1]); return; }
+        const passageMatch = line.match(/^(?:ngữ liệu|đoạn đọc|reading passage)\s*:\s*(.*)$/i);
+        if (passageMatch) {
+          section = "passage";
+          if (passageMatch[1]) passageLines.push(passageMatch[1]);
+          return;
+        }
+
+        const columns = line.split("|").map(part => part.trim());
+        const hasAnswerOrOptions = columns.length > 1 && (columns.some(part => /^[A-D][.)]\s*/i.test(part)) || columns.some(part => /^(đáp án|answer)\s*:/i.test(part)));
+        if (hasAnswerOrOptions) {
+          const questionSection = section === "passage" ? "grammar" : section;
+          const prompt = columns.shift();
+          const choices = [];
+          let answerField = "";
+          let explanation = "";
+          columns.forEach(column => {
+            const answerMatch = column.match(/^(?:đáp án|answer)\s*:\s*(.*)$/i);
+            const explanationMatch = column.match(/^(?:giải thích|explanation)\s*:\s*(.*)$/i);
+            const choiceMatch = column.match(/^[A-D][.)]\s*(.*)$/i);
+            if (answerMatch) answerField = answerMatch[1].trim();
+            else if (explanationMatch) explanation = explanationMatch[1].trim();
+            else if (choiceMatch) choices.push(choiceMatch[1].trim());
+            else if (!answerField && /^[A-D]$/i.test(column)) answerField = column.toUpperCase();
+            else if (!answerField && choices.length >= 2 && /^[A-D]\s*[-:]\s*/i.test(column)) answerField = column;
+            else if (answerField && !explanation) explanation = column;
+          });
+          const question = { prompt, choices, answer: parseAnswer(answerField, choices), explanation };
+          if (prompt) parsed[questionSection].push(question);
+          return;
+        }
+
+        if (section === "passage" || section === "reading") passageLines.push(line);
+        else {
+          parsed[section].push({ prompt: line, choices: [], answer: "", explanation: "" });
+        }
+      });
+      parsed.passage = passageLines.join("\n").trim();
+      return parsed;
+    }
+
+    function makeClozeQuestions(passage) {
+      const sentences = passage.split(/(?<=[.!?])\s+/).filter(sentence => sentence.trim().length > 15);
+      const questions = [];
+      sentences.slice(0, 8).forEach(sentence => {
+        const words = sentence.match(/[A-Za-z][A-Za-z'-]{3,}/g) || [];
+        if (words.length < 4) return;
+        const target = words[Math.min(words.length - 1, Math.max(1, Math.floor(words.length * 0.62)))];
+        const distractors = words.filter(word => word.toLowerCase() !== target.toLowerCase()).filter((word, index, list) => list.findIndex(item => item.toLowerCase() === word.toLowerCase()) === index).slice(0, 3);
+        if (distractors.length < 3) return;
+        const stem = sentence.replace(new RegExp(`\\b${target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"), "_____");
+        const choices = shuffle([target, ...distractors]).map((word, index) => `${String.fromCharCode(65 + index)}. ${word}`);
+        questions.push({ prompt: `Choose the word that best completes the sentence: “${stem}”`, choices, answer: choices.find(choice => choice.slice(3).toLowerCase() === target.toLowerCase()), explanation: `The word “${target}” appears in the supplied reading passage.` });
+      });
+      return questions;
+    }
+
+    function shuffle(list) {
+      const result = list.slice();
+      for (let index = result.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [result[index], result[other]] = [result[other], result[index]];
+      }
+      return result;
+    }
+
+    function shuffleChoices(question) {
+      const originalChoices = Array.isArray(question.choices) ? question.choices.slice() : [];
+      if (!originalChoices.length) return { ...question, choices: [] };
+      const correctText = question.answer
+        ? (question.answer.match(/^([A-D])(?:[\s.)-]|$)/i) ? originalChoices[question.answer.match(/^([A-D])(?:[\s.)-]|$)/i)[1].toUpperCase().charCodeAt(0) - 65] : originalChoices.find(choice => choice.toLocaleLowerCase("vi") === question.answer.toLocaleLowerCase("vi")))
+        : "";
+      const shuffledTexts = shuffle(originalChoices.map(choice => choice.replace(/^[A-D][.)]\s*/i, "")));
+      const result = { ...question, choices: shuffledTexts.map((choice, index) => `${String.fromCharCode(65 + index)}. ${choice}`) };
+      result.answer = correctText ? result.choices.find(choice => choice.slice(3).toLocaleLowerCase("vi") === correctText.replace(/^[A-D][.)]\s*/i, "").toLocaleLowerCase("vi")) || "" : "";
+      return result;
+    }
+
+    function takeQuestions(bank, count) {
+      const shuffled = shuffle(bank);
+      return Array.from({ length: count }, (_, index) => shuffleChoices(shuffled[index % shuffled.length]));
+    }
+
+    function getSourcePools(unitKey, custom) {
+      const reading = getBuiltinReading();
+      const vocabQuestions = getVocabularyQuestions(unitKey);
+      const grammarPool = vocabQuestions.length ? [...builtIn.grammar, ...vocabQuestions] : builtIn.grammar.slice();
+      const passage = custom.passage || reading.passage;
+      let readingPool = custom.reading.slice();
+      if (!readingPool.length && custom.passage) readingPool = makeClozeQuestions(custom.passage);
+      if (!readingPool.length) readingPool = reading.questions.slice();
+      return {
+        pronunciation: custom.pronunciation.length ? custom.pronunciation : builtIn.pronunciation,
+        stress: custom.stress.length ? custom.stress : builtIn.stress,
+        grammar: custom.grammar.length ? custom.grammar : grammarPool,
+        reading: readingPool.length ? readingPool : reading.questions,
+        writing: custom.writing.length ? custom.writing : builtIn.writing,
+        passage
+      };
+    }
+
+    function formatQuestion(question, number, showAnswers) {
+      const choices = question.choices.length
+        ? `<div class="choices">${question.choices.map(choice => `<div class="choice">${escapeHtml(choice)}</div>`).join("")}</div>`
+        : "";
+      const answer = showAnswers && question.answer
+        ? `<div class="answer"><b>Đáp án:</b> ${escapeHtml(question.answer)}</div>${question.explanation ? `<div class="answer explanation"><b>Giải thích:</b> ${escapeHtml(question.explanation)}</div>` : ""}`
+        : "";
+      return `<div class="question"><p class="question-stem"><b>Câu ${number}.</b> ${escapeHtml(question.prompt)}</p>${choices}${answer}</div>`;
+    }
+
+    function renderPaper(paper, examLabel, duration, showAnswers) {
+      let questionNumber = 0;
+      const className = document.getElementById("className").value.trim();
+      const schoolName = document.getElementById("schoolName").value.trim();
+      const sections = ["pronunciation", "stress", "grammar", "reading", "writing"].map(key => {
+        let body = "";
+        if (key === "reading" && paper.passage) body += `<div class="passage">${escapeHtml(paper.passage)}</div>`;
+        body += paper.sections[key].map(question => formatQuestion(question, ++questionNumber, showAnswers)).join("");
+        return `<section class="exam-section"><h4>${escapeHtml(sectionNames[key].toLocaleUpperCase("vi"))}</h4>${body}</section>`;
+      }).join("");
+      return `<article class="paper">
+        <header class="paper-header">
+          <div class="school-lines">${schoolName ? escapeHtml(schoolName) : "TRƯỜNG: ........................................"}<br>ĐỀ KIỂM TRA MÔN TIẾNG ANH</div>
+          <div class="paper-title"><h3>${escapeHtml(examLabel)}</h3><p>Thời gian làm bài: ${duration} phút</p><p><b>Mã đề: ${paper.code}</b></p></div>
+        </header>
+        <div class="candidate-info"><div>Họ và tên: ........................................................</div><div>Lớp: ${className ? escapeHtml(className) : "................"}</div><div>Điểm: ............................</div><div>Số báo danh: ............................</div></div>
+        <div class="instructions"><b>Hướng dẫn:</b> Làm bài trực tiếp trên đề hoặc giấy kiểm tra. Với câu trắc nghiệm, chọn một đáp án đúng nhất. Phần viết trình bày câu trả lời đầy đủ.</div>
+        ${sections}
+        <div class="signoff">——— Hết ———</div>
+      </article>`;
+    }
+
+    function generate() {
+      const type = document.getElementById("examType").value;
+      const count = Number(document.getElementById("formCount").value);
+      if (!Number.isInteger(count) || count < 1 || count > 10) {
+        setStatus("Số mã đề cần nằm trong khoảng 1 đến 10.", true);
+        return;
+      }
+      const examLabel = document.getElementById("examType").selectedOptions[0].text;
+      const duration = type === "semester" ? 60 : Number(type);
+      const unit = document.getElementById("unitSelect").value;
+      const custom = parseDirectInput(document.getElementById("rawBank").value);
+      const sources = getSourcePools(unit, custom);
+      if (Object.values(custom).every(value => !Array.isArray(value) || value.length === 0) && !custom.passage && !getVocabularyQuestions(unit).length && !window.VOCAB_DATA) {
+        setStatus("Không đọc được kho từ vựng; đề mẫu vẫn có thể tạo bằng ngân hàng câu hỏi tích hợp.", false);
+      }
+      generatedPapers = Array.from({ length: count }, (_, index) => {
+        const blueprint = blueprints[type];
+        const sections = {};
+        Object.keys(blueprint).forEach(key => { sections[key] = takeQuestions(sources[key], blueprint[key]); });
+        return { code: 101 + index, passage: sources.passage, sections };
+      });
+      const showAnswers = document.getElementById("showAnswers").checked;
+      output.className = "papers";
+      output.innerHTML = generatedPapers.map(paper => renderPaper(paper, examLabel, duration, showAnswers)).join("");
+      document.getElementById("printBtn").disabled = false;
+      document.getElementById("wordBtn").disabled = false;
+      const customCount = Object.values(custom).reduce((sum, value) => sum + (Array.isArray(value) ? value.length : 0), 0);
+      setStatus(`Đã tạo ${count} mã đề (${101}–${100 + count}). ${customCount ? `${customCount} mục Direct Input được nhận diện.` : "Đang dùng ngân hàng mẫu và dữ liệu Unit."}`, false);
+    }
+
+    function exportWord() {
+      if (!generatedPapers.length) return;
+      const contentHtml = output.innerHTML;
+      const documentHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
+        @page{size:A4;margin:17mm 16mm}body{font-family:Arial,sans-serif;color:#111;font-size:10pt}
+        .paper{page-break-after:always;break-after:page}.paper:last-child{page-break-after:auto;break-after:auto}
+        .paper-header{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:12px;border-bottom:1px solid #334155}
+        .school-lines{font-size:9pt;font-weight:bold;line-height:1.6;text-transform:uppercase}.paper-title{text-align:center}
+        .paper-title h3{margin:0;font-size:12pt}.paper-title p{margin:4px 0;font-size:9pt}
+        .candidate-info{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin:12px 0;font-size:9pt}
+        .instructions{margin:10px 0;padding:8px;background:#f8fafc;font-size:8pt}
+        .exam-section{margin-top:13px;page-break-inside:avoid}.exam-section h4{padding-bottom:5px;border-bottom:1px solid #ddd;font-size:9pt}
+        .passage{margin:8px 0;padding:9px;border-left:3px solid #818cf8;background:#f8fafc;font-size:9pt;line-height:1.6;white-space:pre-wrap}
+        .question{margin:8px 0 11px;font-size:9pt;line-height:1.55;page-break-inside:avoid}.question-stem{margin:0 0 5px}
+        .choices{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;padding-left:12px}.answer{margin-top:5px;padding:5px;background:#f0fdf4;color:#166534}
+        .explanation{background:#f8fafc;color:#475569}.signoff{margin-top:20px;text-align:right;font-style:italic}
+      </style></head><body>${contentHtml}</body></html>`;
+      const blob = new Blob(["\ufeff", documentHtml], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `Henry-De-Kiem-Tra-${new Date().toISOString().slice(0, 10)}.doc`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generate);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("wordBtn").addEventListener("click", exportWord);
+    document.getElementById("showAnswers").addEventListener("change", () => {
+      if (generatedPapers.length) generate();
+    });
+    loadSharedExamRecords();
+    initUnits();
+    document.getElementById("unitSelect").addEventListener("change", renderAppendixPanel);
+    renderAppendixPanel();
+  </script>
+</body>
+</html>

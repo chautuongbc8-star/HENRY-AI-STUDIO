@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3730a3" />
+  <title>HENRY EDUTECH | Dictation Studio Pro</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1e293b;
+      background: #f1f5f9;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(145deg, #f8fafc, #eef2ff 55%, #f1f5f9); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    header {
+      position: sticky; top: 0; z-index: 20; color: #fff;
+      background: linear-gradient(120deg, #3730a3 0%, #4f46e5 48%, #2563eb 100%);
+      box-shadow: 0 5px 22px rgba(30, 41, 59, .18);
+    }
+    .header-inner { max-width: 1120px; margin: auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .title-group h1 { margin: 0; font-size: 19px; letter-spacing: .35px; }
+    .title-group p { margin: 4px 0 0; color: #dbeafe; font-size: 12px; }
+    .tts-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 14px; background: rgba(255,255,255,.13); font-size: 12px; }
+    .tts-bar input, .tts-bar select { min-height: 32px; padding: 5px 8px; border: 0; border-radius: 7px; color: #1e293b; background: #fff; font-size: 12px; }
+    .tts-bar input { width: 130px; }
+    .status { max-width: 260px; padding: 5px 9px; border-radius: 999px; background: rgba(15,23,42,.62); color: #bbf7d0; font-size: 11px; font-weight: 700; }
+    .status.error { background: #fff1f2; color: #be123c; }
+    .status.cached { background: #e0f2fe; color: #0369a1; }
+    main { width: min(960px, 100%); margin: 22px auto; padding: 0 16px 34px; display: flex; flex-direction: column; gap: 16px; }
+    .card, .modal-panel { border: 1px solid #e2e8f0; border-radius: 17px; background: rgba(255,255,255,.96); box-shadow: 0 3px 14px rgba(15,23,42,.05); padding: 19px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .eyebrow { color: #475569; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+    .btn { border: 0; border-radius: 9px; padding: 8px 13px; font-size: 12px; font-weight: 700; transition: transform .12s, filter .12s; }
+    .btn:hover, .btn-play-big:hover { filter: brightness(1.06); }
+    .btn:active, .btn-play-big:active { transform: scale(.98); }
+    .btn-danger { color: #fff; background: #e11d48; }
+    .btn-primary { color: #fff; background: #4f46e5; }
+    .btn-success { color: #fff; background: #059669; }
+    .btn-warning { color: #fff; background: #d97706; }
+    .btn-dark { color: #fff; background: #334155; }
+    .btn-light { color: #334155; background: #e2e8f0; }
+    .btn:focus-visible, .tab-btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 9px; }
+    .chunk-option { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 8px; background: #eef2ff; color: #3730a3; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .tab-btn { padding: 8px 13px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; color: #334155; font-size: 12px; font-weight: 700; }
+    .tab-btn.active { border-color: #4f46e5; background: #4f46e5; color: #fff; box-shadow: 0 3px 9px rgba(79,70,229,.2); }
+    .modal-panel { background: #eff6ff; border: 2px solid #bfdbfe; }
+    .field-label { display: block; margin: 10px 0 5px; color: #334155; font-size: 12px; font-weight: 700; }
+    .text-field, textarea { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0f172a; font-size: 14px; }
+    textarea { resize: vertical; line-height: 1.55; }
+    .form-help { margin: 6px 0 0; color: #64748b; font-size: 11px; }
+    .action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 13px; }
+    .push-right { margin-left: auto; }
+    .hidden { display: none !important; }
+    .lesson-heading { padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .lesson-heading h2 { margin: 0; color: #1e1b4b; font-size: 18px; }
+    .lesson-heading p { margin: 5px 0 0; color: #64748b; font-size: 12px; }
+    .appendix-box { margin-top: 12px; padding: 13px; border: 1px solid #c4b5fd; border-radius: 12px; color: #4c1d95; background: #f5f3ff; font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
+    .play-zone { margin: 16px 0; padding: 21px; border: 2px dashed #cbd5e1; border-radius: 14px; background: linear-gradient(135deg,#f8fafc,#eef2ff); text-align: center; }
+    .play-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn-play-big { padding: 12px 25px; border: 0; border-radius: 99px; background: #4f46e5; color: #fff; box-shadow: 0 4px 12px rgba(79,70,229,.25); font-size: 15px; font-weight: 800; }
+    .btn-play-all { background: #0e7490; box-shadow: 0 4px 12px rgba(14,116,144,.2); }
+    .play-tip { margin: 8px 0 0; color: #64748b; font-size: 12px; }
+    .box-result, .box-answer, .hint-box { margin-top: 15px; padding: 14px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; }
+    .box-answer { border-color: #fcd34d; background: #fffbeb; }
+    .hint-box { border-color: #a5b4fc; background: #eef2ff; color: #3730a3; font-size: 14px; font-weight: 700; }
+    .word-ok, .word-err { display: inline-block; margin: 3px 2px; padding: 4px 8px; border: 1px solid; border-radius: 6px; font-weight: 600; }
+    .word-ok { border-color: #6ee7b7; background: #d1fae5; color: #065f46; }
+    .word-err { border-color: #fda4af; background: #ffe4e6; color: #9f1239; }
+    .answer-label { color: #b45309; font-size: 11px; font-weight: 800; }
+    .answer-text { margin-top: 4px; color: #0f172a; font-size: 16px; font-weight: 700; line-height: 1.5; }
+    footer { padding: 16px; color: #64748b; text-align: center; font-size: 12px; }
+    @media (max-width: 700px) {
+      .header-inner { padding: 12px 14px; }
+      .tts-bar { width: 100%; }
+      .tts-bar input { flex: 1; min-width: 100px; }
+      .tts-bar select { max-width: 100%; }
+      main { margin-top: 15px; padding: 0 11px 24px; }
+      .card, .modal-panel { padding: 15px; }
+      .toolbar { justify-content: flex-start; }
+      .push-right { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>HENRY EDUTECH</h1>
+        <p>Studio Workspace</p>
+        <p>🎧 Henry Dictation Studio Pro · Luyện nghe chép chính tả thông minh • Ngắt nhịp cụm (Chunking)</p>
+      </div>
+      <div class="tts-bar" aria-label="Cài đặt giọng đọc">
+        <button type="button" class="henry-language-toggle" data-language-toggle>🌐 VI | EN</button>
+        <label for="elevenApikeyInput" style="font-weight:700;color:#fde68a;">ElevenLabs Key:</label>
+        <input id="elevenApikeyInput" type="password" autocomplete="off" placeholder="Dán API Key..." aria-label="ElevenLabs API Key" />
+        <button id="clearApiKeyBtn" class="btn btn-danger" type="button">Xóa Key</button>
+        <label for="elevenVoiceselect" class="hidden">Giọng đọc</label>
+        <select id="elevenVoiceselect" aria-label="Chọn giọng đọc">
+          <option value="EXAVITQu4vr4xnSDxMaL">Sarah (Nữ Mỹ - Tự nhiên)</option>
+          <option value="cgSgspJ2msm6clMCkdW9">Jessica (Nữ Mỹ - Biểu cảm)</option>
+          <option value="Xb7hH8MSUJpSbSDYk0k2">Alice (Nữ Anh - Sư phạm)</option>
+          <option value="cjVigY5qzO86Huf0OWal">Eric (Nam Mỹ - Truyền cảm)</option>
+          <option value="JBFqnCBsd6RMkjVDRZzb">George (Nam Anh - Ấm áp)</option>
+        </select>
+        <label for="rateSelect" class="hidden">Tốc độ đọc</label>
+        <select id="rateSelect" aria-label="Tốc độ đọc">
+          <option value="0.7">0.7x (Chậm)</option>
+          <option value="0.85">0.85x (Vừa)</option>
+          <option value="1" selected>1.0x (Chuẩn)</option>
+          <option value="1.15">1.15x (Nhanh)</option>
+        </select>
+        <span id="ttsStatus" class="status" role="status" aria-live="polite">Sẵn sàng</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="lessonChooserLabel">
+      <div class="row-between">
+        <span id="lessonChooserLabel" class="eyebrow">CHỌN BÀI LUYỆN NGHE:</span>
+        <div class="toolbar">
+          <label class="chunk-option"><input id="chunkToggle" type="checkbox" checked /> Đọc ngắt cụm (Chunking)</label>
+          <label class="chunk-option" for="practiceModeSelect">Chế độ:
+            <select id="practiceModeSelect" aria-label="Chế độ luyện nghe" style="border:0;background:transparent;color:inherit;font-weight:700;">
+              <option value="sentence">Từng câu</option>
+              <option value="paragraph">Từng đoạn</option>
+            </select>
+          </label>
+          <label class="chunk-option"><input id="readPunctuationToggle" type="checkbox" /> Đọc cả dấu câu</label>
+          <button id="toggleInputBtn" class="btn btn-primary" type="button">➕ Nhập dữ liệu bài nghe trực tiếp</button>
+          <button id="exportDataBtn" class="btn btn-light" type="button">💾 Xuất file data-dictation.js</button>
+        </div>
+      </div>
+      <div id="unitTabs" class="tabs" role="tablist" aria-label="Danh sách bài nghe"></div>
+    </section>
+
+    <section id="inputModal" class="modal-panel hidden" aria-labelledby="inputTitle">
+      <div class="row-between">
+        <strong id="inputTitle" style="color:#1e3a8a;font-size:15px;">✍️ Nhập / Cập nhật bài nghe trực tiếp</strong>
+        <button id="closeInputBtn" class="btn btn-light" type="button">✕ Đóng</button>
+      </div>
+      <label class="field-label" for="newUnitTitle">1. Tên bài học / Unit:</label>
+      <input id="newUnitTitle" type="text" class="text-field" placeholder="Ví dụ: Unit 4: Ethnic Groups of Viet Nam" />
+      <label class="field-label" for="rawSentencesInput">2. Nội dung bài nghe tiếng Anh:</label>
+      <textarea id="rawSentencesInput" rows="6" placeholder="Leisure time is important. It helps us relax.&#10;&#10;My friend enjoys reading books."></textarea>
+      <p class="form-help">Dùng dòng trống để phân tách các đoạn; nếu không có dòng trống, mỗi dòng là một đoạn. Câu trong đoạn được tách theo dấu . ? !. Nội dung sau dấu | sẽ tự động được bỏ.</p>
+      <div class="action-bar">
+        <button id="saveLessonBtn" class="btn btn-success" type="button">✔ Lưu & Tạo bài nghe ngay</button>
+        <button id="clearCustomBtn" class="btn btn-danger push-right" type="button">Xóa bài tự nhập</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="unitTitle">
+      <div class="row-between lesson-heading">
+        <div>
+          <h2 id="unitTitle">Bài luyện nghe</h2>
+          <p id="progressText">Câu 1 / 1</p>
+        </div>
+        <div class="toolbar">
+          <button id="appendixToggle" class="btn btn-light hidden" type="button" aria-expanded="false">📚 Phụ lục mở rộng (Tìm hiểu chuyên sâu)</button>
+          <button id="prevBtn" class="btn btn-light" type="button">◀ Câu trước</button>
+          <button id="nextBtn" class="btn btn-light" type="button">Câu tiếp ▶</button>
+        </div>
+      </div>
+      <div id="appendixBox" class="appendix-box hidden" role="region" aria-label="Phụ lục mở rộng"></div>
+
+      <div class="play-zone">
+        <div class="play-buttons">
+          <button id="playBtn" class="btn-play-big" type="button">🔊 Nghe câu này (Phím Ctrl)</button>
+          <button id="playWholeLessonBtn" class="btn-play-big btn-play-all" type="button">📖 Đọc cả bài</button>
+        </div>
+        <p class="play-tip">Mẹo: Nhấn phím <b>Ctrl</b> bất cứ lúc nào để nghe lại</p>
+      </div>
+
+      <label id="dictationInputLabel" class="field-label" for="userInput">GÕ LẠI CHÍNH XÁC CÂU BẠN VỪA NGHE:</label>
+      <textarea id="userInput" rows="3" placeholder="Nhập câu tiếng Anh vào đây..."></textarea>
+
+      <div class="action-bar">
+        <button id="checkBtn" class="btn btn-success" type="button">✔ Kiểm tra đáp án</button>
+        <button id="hintBtn" class="btn btn-warning" type="button">💡 Gợi ý từ tiếp theo</button>
+        <button id="revealBtn" class="btn btn-dark" type="button">👁 Hiện đáp án</button>
+        <button id="resetBtn" class="btn btn-light push-right" type="button">↺ Làm lại</button>
+      </div>
+
+      <div id="hintBox" class="hint-box hidden" role="status"></div>
+      <div id="resultBox" class="box-result hidden" aria-live="polite">
+        <div class="row-between" style="margin-bottom:8px;">
+          <strong class="eyebrow">KẾT QUẢ CHI TIẾT:</strong>
+          <span id="scoreBadge" style="font-size:12px;font-weight:700;color:#3730a3;background:#e0e7ff;padding:3px 10px;border-radius:99px;">0%</span>
+        </div>
+        <div id="diffOutput"></div>
+      </div>
+      <div id="answerBox" class="box-answer hidden" aria-live="polite">
+        <div class="answer-label">ĐÁP ÁN CHUẨN:</div>
+        <div id="correctText" class="answer-text"></div>
+      </div>
+    </section>
+  </main>
+  <footer>HENRY EDUTECH · Henry Dictation Studio Pro • Dữ liệu bài tự nhập được lưu trên thiết bị này</footer>
+
+  <script src="../00-TAI-NGUYEN-GOC/luyen-nghe/data-dictation.js"></script>
+  <script src="../00-TAI-NGUYEN-GOC/sentence-patterns.js"></script>
+  <script src="../00-TAI-NGUYEN-GOC/luyen-nghe/sentence-patterns-dictation.js"></script>
+  <script src="../henry-i18n.js"></script>
+  <script>
+    'use strict';
+
+    const DEFAULT_LESSONS = [
+      {
+        id: 'unit1-leisure-time',
+        title: 'Unit 1: Leisure Time',
+        sentences: [
+          { text: 'My brother spends most of his free time, playing computer games.' },
+          { text: 'Do you fancy joining our book club, this weekend?' },
+          { text: 'Skateboarding is quite dangerous, so you should wear a helmet.' },
+          { text: 'My sister is really into making crafts, especially paper flowers.' },
+          { text: 'We often surf the net, to look for interesting DIY projects.' },
+          { text: 'Teenagers nowadays prefer chatting online, rather than meeting face-to-face.' }
+        ]
+      },
+      {
+        id: 'unit2-life-in-the-countryside',
+        title: 'Unit 2: Life in the Countryside',
+        sentences: [
+          { text: 'Life in the countryside is peaceful, and the air is very fresh.' },
+          { text: 'Farmers work hard all day, harvesting rice in the vast fields.' },
+          { text: 'Children in my village love flying kites, on windy afternoons.' },
+          { text: 'My grandfather can ride a horse, much better than I can.' },
+          { text: 'The local people are extremely hospitable, welcoming every visitor warmly.' },
+          { text: 'Herders usually drive cattle home, before the sun sets.' }
+        ]
+      },
+      {
+        id: 'unit3-teenagers',
+        title: 'Unit 3: Teenagers',
+        sentences: [
+          { text: 'Teenagers often face pressure, from schoolwork and peer relationships.' },
+          { text: 'It is essential to get enough sleep, to keep your mind sharp.' },
+          { text: 'Many students join voluntary activities, to help disadvantaged children.' },
+          { text: 'Good time management helps teenagers, balance study and relaxation.' },
+          { text: 'Parents should listen and empathize, with their teenage children.' },
+          { text: 'Building self-confidence allows youths, to overcome future challenges.' }
+        ]
+      }
+    ];
+
+    const CUSTOM_LESSONS_KEY = 'henry_dictation_custom_lessons';
+    const SHARED_LESSONS_KEY = 'henry_studio_dictation_data';
+    const API_KEY_STORAGE_KEY = 'elevenlabs_api_key';
+    const VOICE_STORAGE_KEY = 'elevenlabs_voice_id';
+    const BROWSER_FALLBACK_STATUS = 'Dự phòng giọng trình duyệt (11Labs hết hạn/lỗi)';
+    const elements = {
+      apiKey: document.getElementById('elevenApikeyInput'),
+      clearApiKey: document.getElementById('clearApiKeyBtn'),
+      voice: document.getElementById('elevenVoiceselect'),
+      rate: document.getElementById('rateSelect'),
+      status: document.getElementById('ttsStatus'),
+      chunking: document.getElementById('chunkToggle'),
+      mode: document.getElementById('practiceModeSelect'),
+      readPunctuation: document.getElementById('readPunctuationToggle'),
+      tabs: document.getElementById('unitTabs'),
+      inputModal: document.getElementById('inputModal'),
+      unitTitle: document.getElementById('unitTitle'),
+      progress: document.getElementById('progressText'),
+      userInput: document.getElementById('userInput'),
+      resultBox: document.getElementById('resultBox'),
+      diffOutput: document.getElementById('diffOutput'),
+      score: document.getElementById('scoreBadge'),
+      answerBox: document.getElementById('answerBox'),
+      correctText: document.getElementById('correctText'),
+      hintBox: document.getElementById('hintBox'),
+      newTitle: document.getElementById('newUnitTitle'),
+      rawSentences: document.getElementById('rawSentencesInput'),
+      playBtn: document.getElementById('playBtn'),
+      playWholeLessonBtn: document.getElementById('playWholeLessonBtn'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      dictationInputLabel: document.getElementById('dictationInputLabel'),
+      appendixToggle: document.getElementById('appendixToggle'),
+      appendixBox: document.getElementById('appendixBox')
+    };
+
+    let customLessons = loadCustomLessons();
+    let lessons = [...DEFAULT_LESSONS, ...customLessons];
+    let activeLessonIndex = customLessons.length ? lessons.length - 1 : 0;
+    let sentenceIndex = 0;
+    let hintIndex = 0;
+    let isReadingAll = false;
+    let playbackGeneration = 0;
+    let activeAudio = null;
+    let activeObjectUrl = null;
+    let cancelActivePlayback = null;
+
+    function splitIntoSentences(paragraph) {
+      return (paragraph.match(/[^.!?]+[.!?]+(?:["')\]]*)|[^.!?]+$/g) || [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean);
+    }
+
+    function loadCustomLessons() {
+      try {
+        const saved = localStorage.getItem(CUSTOM_LESSONS_KEY);
+        const shared = localStorage.getItem(SHARED_LESSONS_KEY);
+        const parsedSources = [
+          Array.isArray(window.DICTATION_DATA) ? window.DICTATION_DATA : [],
+          saved ? JSON.parse(saved) : [],
+          shared ? JSON.parse(shared) : []
+        ];
+        if (parsedSources.some(source => !Array.isArray(source)) || parsedSources.flat().some((lesson) =>
+          !lesson || typeof lesson.id !== 'string' || typeof lesson.title !== 'string' ||
+          !Array.isArray(lesson.sentences) ||
+          lesson.sentences.some((sentence) => !sentence || typeof sentence.text !== 'string') ||
+          (lesson.paragraphs !== undefined &&
+            (!Array.isArray(lesson.paragraphs) || lesson.paragraphs.some((paragraph) => typeof paragraph !== 'string')))
+        )) {
+          throw new Error('Dữ liệu bài tự nhập không đúng định dạng.');
+        }
+        const lessonsById = new Map();
+        parsedSources.flat().forEach((lesson) => {
+          const paragraphs = (lesson.paragraphs && lesson.paragraphs.length
+            ? lesson.paragraphs
+            : lesson.sentences.map((sentence) => sentence.text))
+            .map((paragraph) => paragraph.split('|', 1)[0].trim())
+            .filter(Boolean);
+          const sentences = paragraphs.flatMap(splitIntoSentences).map((text) => ({ text }));
+          lessonsById.set(lesson.title.toLocaleLowerCase('vi'), { ...lesson, paragraphs, sentences });
+        });
+        return Array.from(lessonsById.values());
+      } catch (error) {
+        console.error('Không thể đọc dữ liệu bài nghe đã lưu:', error);
+        alert('Không thể đọc dữ liệu bài nghe đã lưu. Vui lòng kiểm tra bộ nhớ trình duyệt.');
+        return [];
+      }
+    }
+
+    function saveCustomLessons() {
+      try {
+        localStorage.setItem(CUSTOM_LESSONS_KEY, JSON.stringify(customLessons));
+      } catch (error) {
+        console.error('Không thể lưu dữ liệu bài nghe:', error);
+        alert('Không thể lưu bài nghe vào localStorage. Hãy kiểm tra dung lượng hoặc cài đặt trình duyệt.');
+        return false;
+      }
+      return true;
+    }
+
+    function currentLesson() {
+      return lessons[activeLessonIndex];
+    }
+
+    function practiceUnits() {
+      const lesson = currentLesson();
+      if (!lesson) return [];
+      if (elements.mode.value === 'paragraph') {
+        const paragraphs = lesson.paragraphs || lesson.sentences.map((sentence) => sentence.text);
+        let nextSentenceIndex = 0;
+        return paragraphs.map((text) => {
+          const sentenceCount = splitIntoSentences(text).length;
+          const unit = {
+            text,
+            startIndex: nextSentenceIndex,
+            endIndex: nextSentenceIndex + sentenceCount - 1
+          };
+          nextSentenceIndex += sentenceCount;
+          return unit;
+        });
+      }
+      return lesson.sentences.map((sentence, index) => ({
+        text: sentence.text,
+        startIndex: index,
+        endIndex: index
+      }));
+    }
+
+    function currentPracticeUnit() {
+      return practiceUnits()[sentenceIndex];
+    }
+
+    function renderTabs() {
+      elements.tabs.replaceChildren();
+      lessons.forEach((lesson, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `tab-btn${index === activeLessonIndex ? ' active' : ''}`;
+        button.textContent = `${lesson.title}${lesson.levelTag ? ` · ${lesson.levelTag}` : ''}`;
+        button.setAttribute('role', 'tab');
+        button.setAttribute('aria-selected', String(index === activeLessonIndex));
+        button.addEventListener('click', () => selectLesson(index));
+        elements.tabs.append(button);
+      });
+    }
+
+    function renderSentence() {
+      const lesson = currentLesson();
+      if (!lesson || !lesson.sentences.length) return;
+      const units = practiceUnits();
+      const unit = units[sentenceIndex];
+      elements.unitTitle.textContent = lesson.levelTag ? `${lesson.title} · ${lesson.levelTag}` : lesson.title;
+      const appendix = Array.isArray(lesson.appendix) ? lesson.appendix.filter(Boolean)
+        : typeof lesson.appendix === 'string' && lesson.appendix.trim() ? [lesson.appendix] : [];
+      elements.appendixToggle.classList.toggle('hidden', !appendix.length);
+      if (!appendix.length) elements.appendixBox.classList.add('hidden');
+      elements.appendixToggle.setAttribute('aria-expanded', String(!elements.appendixBox.classList.contains('hidden')));
+      elements.appendixBox.textContent = appendix.join('\n\n');
+      if (elements.mode.value === 'paragraph') {
+        elements.progress.textContent = `Paragraph ${sentenceIndex + 1} / ${units.length} (Câu ${unit.startIndex + 1}–${unit.endIndex + 1} / ${lesson.sentences.length})`;
+        elements.prevBtn.textContent = '◀ Đoạn trước';
+        elements.nextBtn.textContent = 'Đoạn tiếp ▶';
+        elements.playBtn.textContent = '🔊 Nghe đoạn này (Phím Ctrl)';
+        elements.dictationInputLabel.textContent = 'GÕ LẠI CHÍNH XÁC ĐOẠN BẠN VỪA NGHE:';
+      } else {
+        elements.progress.textContent = `Câu ${sentenceIndex + 1} / ${lesson.sentences.length}`;
+        elements.prevBtn.textContent = '◀ Câu trước';
+        elements.nextBtn.textContent = 'Câu tiếp ▶';
+        elements.playBtn.textContent = '🔊 Nghe câu này (Phím Ctrl)';
+        elements.dictationInputLabel.textContent = 'GÕ LẠI CHÍNH XÁC CÂU BẠN VỪA NGHE:';
+      }
+      resetCurrent(false);
+    }
+
+    function selectLesson(index) {
+      cancelPlayback();
+      activeLessonIndex = index;
+      sentenceIndex = 0;
+      renderTabs();
+      renderSentence();
+    }
+
+    function moveSentence(delta) {
+      const units = practiceUnits();
+      if (!units.length) return;
+      cancelPlayback();
+      sentenceIndex = (sentenceIndex + delta + units.length) % units.length;
+      renderSentence();
+    }
+
+    function normalizeWord(word) {
+      return word.toLowerCase().replace(/[^a-z0-9']/g, '');
+    }
+
+    function checkAnswer() {
+      const unit = currentPracticeUnit();
+      if (!unit) return;
+      const expected = unit.text.trim().split(/\s+/);
+      const actual = elements.userInput.value.trim() ? elements.userInput.value.trim().split(/\s+/) : [];
+      const total = Math.max(expected.length, actual.length);
+      let correct = 0;
+      elements.diffOutput.replaceChildren();
+
+      for (let index = 0; index < total; index += 1) {
+        const expectedWord = expected[index];
+        const actualWord = actual[index];
+        const isCorrect = expectedWord !== undefined && actualWord !== undefined &&
+          normalizeWord(expectedWord) === normalizeWord(actualWord);
+        if (isCorrect) correct += 1;
+        const word = document.createElement('span');
+        word.className = isCorrect ? 'word-ok' : 'word-err';
+        word.textContent = actualWord === undefined ? expectedWord : actualWord;
+        word.title = isCorrect ? 'Đúng' : expectedWord === undefined ? 'Từ thừa' : `Đáp án: ${expectedWord}`;
+        elements.diffOutput.append(word);
+      }
+
+      elements.score.textContent = `${total ? Math.round((correct / total) * 100) : 0}%`;
+      elements.resultBox.classList.remove('hidden');
+      saveDictationMistake(unit, total ? Math.round((correct / total) * 100) : 0);
+    }
+
+    function saveDictationMistake(unit, score) {
+      const storageKey = 'henry_dictation_mistake_history';
+      const lesson = currentLesson();
+      const entryId = `${lesson.id}:${elements.mode.value}:${sentenceIndex}`;
+      try {
+        const history = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        if (!Array.isArray(history)) throw new Error('Lịch sử lỗi chính tả không đúng định dạng.');
+        const existing = history.find((entry) => entry && entry.id === entryId);
+        if (score < 100) {
+          const entry = {
+            id: entryId,
+            source: 'Dictation',
+            type: 'sentence',
+            prompt: lesson.title,
+            answer: unit.text,
+            attempt: elements.userInput.value.trim(),
+            score,
+            needsReview: true,
+            createdAt: new Date().toISOString(),
+            count: existing ? (Number(existing.count) || 0) + 1 : 1
+          };
+          if (existing) Object.assign(existing, entry);
+          else history.push(entry);
+        } else if (existing) {
+          existing.needsReview = false;
+          existing.score = score;
+          existing.updatedAt = new Date().toISOString();
+        }
+        localStorage.setItem(storageKey, JSON.stringify(history));
+      } catch (error) {
+        console.error('Không thể lưu lịch sử lỗi chính tả:', error);
+        setStatus('Không lưu được lịch sử lỗi', 'error');
+      }
+    }
+
+    function showAnswer() {
+      const unit = currentPracticeUnit();
+      if (!unit) return;
+      elements.correctText.textContent = unit.text;
+      elements.answerBox.classList.remove('hidden');
+    }
+
+    function hintNextWord() {
+      const unit = currentPracticeUnit();
+      if (!unit) return;
+      const words = unit.text.trim().split(/\s+/);
+      const typedCount = elements.userInput.value.trim() ? elements.userInput.value.trim().split(/\s+/).length : 0;
+      const wordIndex = Math.min(Math.max(hintIndex, typedCount), words.length - 1);
+      hintIndex = wordIndex + 1;
+      elements.hintBox.textContent = `Từ tiếp theo: ${words[wordIndex]}`;
+      elements.hintBox.classList.remove('hidden');
+    }
+
+    function resetCurrent(stopAudio) {
+      if (stopAudio !== false) cancelPlayback();
+      elements.userInput.value = '';
+      elements.resultBox.classList.add('hidden');
+      elements.answerBox.classList.add('hidden');
+      elements.hintBox.classList.add('hidden');
+      elements.diffOutput.replaceChildren();
+      hintIndex = 0;
+    }
+
+    function toggleInputModal() {
+      const opening = elements.inputModal.classList.contains('hidden');
+      elements.inputModal.classList.toggle('hidden');
+      if (opening) {
+        const lesson = currentLesson();
+        if (lesson && lesson.id.startsWith('custom-')) {
+          elements.newTitle.value = lesson.title;
+          elements.rawSentences.value = (lesson.paragraphs || lesson.sentences.map((sentence) => sentence.text)).join('\n\n');
+        } else {
+          elements.newTitle.value = '';
+          elements.rawSentences.value = '';
+        }
+        elements.newTitle.focus();
+      }
+    }
+
+    function slugify(value) {
+      return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'bai-nghe';
+    }
+
+    function saveDirectLesson() {
+      const title = elements.newTitle.value.trim();
+      const rawText = elements.rawSentences.value.replace(/\r\n?/g, '\n').trim();
+      if (!title) {
+        alert('Vui lòng nhập tên Unit / bài học.');
+        elements.newTitle.focus();
+        return;
+      }
+      if (!rawText) {
+        alert('Vui lòng nhập nội dung bài nghe tiếng Anh.');
+        elements.rawSentences.focus();
+        return;
+      }
+
+      const hasBlankParagraphSeparators = /\n[ \t]*\n/.test(rawText);
+      const blocks = hasBlankParagraphSeparators
+        ? rawText.split(/\n[ \t]*\n+/)
+        : rawText.split('\n');
+      const paragraphs = blocks.map((block) => block.split('\n')
+        .map((line) => line.split('|', 1)[0].trim())
+        .filter(Boolean)
+        .join(' ')
+        .replace(/\s+/g, ' '))
+        .filter(Boolean);
+      const sentences = paragraphs.flatMap(splitIntoSentences).map((text) => ({ text }));
+      if (!sentences.length) {
+        alert('Không tìm thấy câu tiếng Anh trong nội dung đã nhập.');
+        elements.rawSentences.focus();
+        return;
+      }
+
+      const id = `custom-${slugify(title)}`;
+      const existingIndex = customLessons.findIndex((lesson) => lesson.id === id);
+      const lesson = { id, title, paragraphs, sentences };
+      if (existingIndex >= 0) customLessons[existingIndex] = lesson;
+      else customLessons.push(lesson);
+      if (!saveCustomLessons()) return;
+
+      lessons = [...DEFAULT_LESSONS, ...customLessons];
+      selectLesson(lessons.findIndex((item) => item.id === id));
+      elements.inputModal.classList.add('hidden');
+      alert('Đã lưu bài nghe vào localStorage và sẵn sàng luyện tập.');
+    }
+
+    function clearCustomLessons() {
+      if (!customLessons.length) {
+        alert('Chưa có bài nghe tự nhập để xóa.');
+        return;
+      }
+      if (!confirm('Xóa tất cả bài nghe tự nhập khỏi thiết bị này?')) return;
+      const previousId = currentLesson().id;
+      const previousIndex = DEFAULT_LESSONS.findIndex((lesson) => lesson.id === previousId);
+      customLessons = [];
+      if (!saveCustomLessons()) return;
+      lessons = [...DEFAULT_LESSONS];
+      selectLesson(previousIndex >= 0 ? previousIndex : 0);
+    }
+
+    function exportDataFile() {
+      const content = `window.DICTATION_DATA = ${JSON.stringify(lessons, null, 2)};\n`;
+      const blob = new Blob([content], { type: 'text/javascript;charset=utf-8' });
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = 'data-dictation.js';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    }
+
+    function setStatus(message, kind) {
+      elements.status.textContent = message;
+      elements.status.classList.toggle('error', kind === 'error');
+      elements.status.classList.toggle('cached', kind === 'cached');
+    }
+
+    function readLocalStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (error) {
+        console.error(`Không thể đọc cài đặt ${key}:`, error);
+        return null;
+      }
+    }
+
+    function writeLocalStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (error) {
+        console.error(`Không thể lưu cài đặt ${key}:`, error);
+        setStatus('Không lưu được cài đặt', 'error');
+      }
+    }
+
+    const databasePromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) {
+        reject(new Error('Trình duyệt không hỗ trợ IndexedDB.'));
+        return;
+      }
+      const request = indexedDB.open('HenryFlashcardDB', 1);
+      request.onupgradeneeded = (event) => {
+        const database = event.target.result;
+        if (!database.objectStoreNames.contains('audioCache')) database.createObjectStore('audioCache');
+      };
+      request.onsuccess = (event) => resolve(event.target.result);
+      request.onerror = () => reject(request.error || new Error('Không thể mở IndexedDB.'));
+    });
+
+    async function getCachedAudio(cacheKey) {
+      const database = await databasePromise;
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(['audioCache'], 'readonly');
+        const request = transaction.objectStore('audioCache').get(cacheKey);
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error || new Error('Không thể đọc audio cache.'));
+      });
+    }
+
+    async function setCachedAudio(cacheKey, blob) {
+      const database = await databasePromise;
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(['audioCache'], 'readwrite');
+        transaction.objectStore('audioCache').put(blob, cacheKey);
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error || new Error('Không thể ghi audio cache.'));
+        transaction.onabort = () => reject(transaction.error || new Error('Giao dịch ghi audio cache đã bị hủy.'));
+      });
+    }
+
+    function cancelPlayback() {
+      playbackGeneration += 1;
+      isReadingAll = false;
+      elements.playWholeLessonBtn.textContent = '📖 Đọc cả bài';
+      window.speechSynthesis?.cancel();
+      if (cancelActivePlayback) cancelActivePlayback();
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.src = '';
+        activeAudio = null;
+      }
+      if (activeObjectUrl) {
+        URL.revokeObjectURL(activeObjectUrl);
+        activeObjectUrl = null;
+      }
+    }
+
+    function playAudioBlob(blob, generation, cached) {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(blob);
+        const audio = new Audio(objectUrl);
+        audio.playbackRate = Number(elements.rate.value);
+        activeAudio = audio;
+        activeObjectUrl = objectUrl;
+        let finished = false;
+
+        const cleanup = () => {
+          if (finished) return;
+          finished = true;
+          audio.onended = null;
+          audio.onerror = null;
+          if (activeAudio === audio) activeAudio = null;
+          if (activeObjectUrl === objectUrl) activeObjectUrl = null;
+          URL.revokeObjectURL(objectUrl);
+          if (cancelActivePlayback === cancel) cancelActivePlayback = null;
+        };
+        const cancel = () => {
+          audio.pause();
+          cleanup();
+          resolve(false);
+        };
+        cancelActivePlayback = cancel;
+        audio.onended = () => {
+          cleanup();
+          if (generation === playbackGeneration) setStatus(cached ? 'ElevenLabs • Đã lưu cache' : 'ElevenLabs • Đang hoạt động', cached ? 'cached' : '');
+          resolve(true);
+        };
+        audio.onerror = () => {
+          cleanup();
+          reject(new Error('Không phát được audio ElevenLabs.'));
+        };
+        audio.play().catch((error) => {
+          cleanup();
+          reject(error);
+        });
+      });
+    }
+
+    async function getAvailableSpeechVoices() {
+      const synthesis = window.speechSynthesis;
+      if (!synthesis || typeof synthesis.getVoices !== 'function') return [];
+      try {
+        const voices = synthesis.getVoices();
+        if (voices.length || typeof synthesis.addEventListener !== 'function') return voices;
+        await new Promise((resolve) => {
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timeoutId);
+            synthesis.removeEventListener('voiceschanged', onVoicesChanged);
+            resolve();
+          };
+          const onVoicesChanged = () => {
+            if (synthesis.getVoices().length) finish();
+          };
+          const timeoutId = window.setTimeout(finish, 600);
+          synthesis.addEventListener('voiceschanged', onVoicesChanged);
+        });
+        return synthesis.getVoices();
+      } catch (error) {
+        console.warn('Không thể liệt kê giọng Web Speech, sẽ dùng giọng mặc định:', error);
+        return [];
+      }
+    }
+
+    function rankSpeechVoice(voice) {
+      const locale = String(voice.lang || '').replace('_', '-').toLowerCase();
+      if (!locale.startsWith('en-')) return 0;
+      const name = `${voice.name || ''} ${voice.voiceURI || ''}`.toLowerCase();
+      const isMicrosoftNatural = name.includes('microsoft') && name.includes('natural');
+      const isGoogle = name.includes('google');
+      const isUS = locale.startsWith('en-us');
+      const isUK = locale.startsWith('en-gb');
+      if (isMicrosoftNatural && isUS) return 100;
+      if (isGoogle && isUS) return 95;
+      if (isMicrosoftNatural && isUK) return 90;
+      if (isGoogle && isUK) return 85;
+      if (isMicrosoftNatural) return 80;
+      if (isUS) return 70;
+      if (isUK) return 60;
+      return 50;
+    }
+
+    function orderedSpeechVoices(voices) {
+      return voices
+        .map((voice) => ({ voice, rank: rankSpeechVoice(voice) }))
+        .filter((entry) => entry.rank > 0)
+        .sort((left, right) => right.rank - left.rank)
+        .slice(0, 3)
+        .map((entry) => entry.voice);
+    }
+
+    function speakWithBrowserVoice(text, generation, voice) {
+      return new Promise((resolve, reject) => {
+        const synthesis = window.speechSynthesis;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = voice && voice.lang ? voice.lang : 'en-US';
+        if (voice) utterance.voice = voice;
+        utterance.rate = Number(elements.rate.value);
+        let finished = false;
+        let timeoutId;
+        const cleanup = () => {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(timeoutId);
+          utterance.onend = null;
+          utterance.onerror = null;
+          if (cancelActivePlayback === cancel) cancelActivePlayback = null;
+        };
+        const cancel = () => {
+          cleanup();
+          resolve(false);
+        };
+        cancelActivePlayback = cancel;
+        utterance.onend = () => {
+          cleanup();
+          resolve(true);
+        };
+        utterance.onerror = (event) => {
+          cleanup();
+          if (generation !== playbackGeneration) resolve(false);
+          else reject(new Error(`Web Speech: ${event.error || 'không phát được âm thanh'}`));
+        };
+        timeoutId = window.setTimeout(() => {
+          cleanup();
+          synthesis.cancel();
+          reject(new Error('Web Speech không phản hồi kịp thời.'));
+        }, Math.max(15000, Math.min(120000, text.length * 250)));
+        try {
+          if (generation === playbackGeneration) synthesis.speak(utterance);
+          else cancel();
+        } catch (error) {
+          cleanup();
+          reject(error);
+        }
+      });
+    }
+
+    async function playWebSpeech(text, generation) {
+      const synthesis = window.speechSynthesis;
+      if (!synthesis || typeof synthesis.speak !== 'function') {
+        throw new Error('Trình duyệt không hỗ trợ Web Speech API.');
+      }
+      const voices = orderedSpeechVoices(await getAvailableSpeechVoices());
+      const candidates = [...voices, null];
+      let lastError = null;
+      for (const voice of candidates) {
+        if (generation !== playbackGeneration) return false;
+        try {
+          const played = await speakWithBrowserVoice(text, generation, voice);
+          if (played || generation !== playbackGeneration) return played;
+          lastError = new Error('Giọng trình duyệt đã dừng phát.');
+        } catch (error) {
+          lastError = error;
+          if (generation !== playbackGeneration) return false;
+          synthesis.cancel();
+        }
+      }
+      throw lastError || new Error('Không phát được giọng đọc trình duyệt.');
+    }
+
+    async function speakText(rawText, generation) {
+      const cleanText = rawText.trim().replace(/\s+/g, ' ');
+      if (!cleanText || generation !== playbackGeneration) return false;
+      const speechText = elements.readPunctuation.checked
+        ? cleanText.replace(/[,.?!;:]/g, (mark) => ({
+          ',': ', comma, ',
+          '.': ', period. ',
+          '?': ', question mark. ',
+          '!': ', exclamation mark. ',
+          ';': ', semicolon, ',
+          ':': ', colon, '
+        })[mark]).replace(/\s+/g, ' ')
+        : cleanText;
+      const apiKey = elements.apiKey.value.trim().replace(/[^\x20-\x7E]/g, '');
+      const voiceId = elements.voice.value;
+
+      if (apiKey) {
+        const cacheKey = `${voiceId}_${speechText}`;
+        try {
+          let cachedBlob = null;
+          try {
+            cachedBlob = await getCachedAudio(cacheKey);
+          } catch (error) {
+            console.warn('Không thể đọc IndexedDB audio cache:', error);
+          }
+          if (generation !== playbackGeneration) return false;
+          if (cachedBlob) return await playAudioBlob(cachedBlob, generation, true);
+          if (window.navigator && window.navigator.onLine === false) {
+            throw new Error('Không có kết nối mạng.');
+          }
+
+          setStatus('Đang tạo giọng đọc...', '');
+          const controller = typeof AbortController === 'function' ? new AbortController() : null;
+          const requestOptions = {
+            method: 'POST',
+            headers: {
+              Accept: 'audio/mpeg',
+              'Content-Type': 'application/json',
+              'xi-api-key': apiKey
+            },
+            body: JSON.stringify({
+              text: speechText,
+              model_id: 'eleven_flash_v2_5',
+              voice_settings: { stability: 0.5, similarity_boost: 0.75 }
+            })
+          };
+          if (controller) requestOptions.signal = controller.signal;
+          const timeoutId = window.setTimeout(() => {
+            if (controller) controller.abort();
+          }, 10000);
+          let response;
+          try {
+            response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, requestOptions);
+          } finally {
+            window.clearTimeout(timeoutId);
+          }
+          if (!response.ok) {
+            let detail = `Lỗi ${response.status}`;
+            try {
+              const errorJson = await response.json();
+              detail = errorJson.detail?.message || errorJson.message || detail;
+            } catch (error) {
+              console.warn('Không đọc được chi tiết lỗi ElevenLabs:', error);
+            }
+            throw new Error(detail);
+          }
+
+          const blob = await response.blob();
+          if (generation !== playbackGeneration) return false;
+          try {
+            await setCachedAudio(cacheKey, blob);
+          } catch (error) {
+            console.warn('Không thể lưu audio vào IndexedDB:', error);
+          }
+          return await playAudioBlob(blob, generation, false);
+        } catch (error) {
+          if (generation !== playbackGeneration) return false;
+          console.warn('ElevenLabs API không khả dụng, chuyển sang Web Speech API:', error);
+        }
+      }
+
+      setStatus(BROWSER_FALLBACK_STATUS, '');
+      try {
+        const played = await playWebSpeech(speechText, generation);
+        if (generation !== playbackGeneration || !played) return false;
+        setStatus(BROWSER_FALLBACK_STATUS, '');
+        return played;
+      } catch (error) {
+        if (generation !== playbackGeneration) return false;
+        setStatus(BROWSER_FALLBACK_STATUS, 'error');
+        console.error('Không thể phát bằng giọng trình duyệt dự phòng:', error);
+        alert(`Không thể phát âm thanh: ${error.message}`);
+        return false;
+      }
+    }
+
+    function splitIntoChunks(text) {
+      const chunks = text.match(/[^,;:.!?]+[,;:.!?]?/g);
+      return chunks ? chunks.map((chunk) => chunk.trim()).filter(Boolean) : [text];
+    }
+
+    async function playTextWithChunking(text, generation) {
+      const chunks = elements.chunking.checked ? splitIntoChunks(text) : [text];
+      for (let index = 0; index < chunks.length; index += 1) {
+        if (generation !== playbackGeneration) return false;
+        const played = await speakText(chunks[index], generation);
+        if (!played || generation !== playbackGeneration) return false;
+        if (index < chunks.length - 1) {
+          await new Promise((resolve) => window.setTimeout(resolve, 320));
+        }
+      }
+      return true;
+    }
+
+    async function playCurrentSentence() {
+      const unit = currentPracticeUnit();
+      if (!unit) return;
+      cancelPlayback();
+      const generation = playbackGeneration;
+      const finished = await playTextWithChunking(unit.text, generation);
+      if (finished && generation === playbackGeneration) setStatus('Sẵn sàng', '');
+    }
+
+    async function playWholeLesson() {
+      if (isReadingAll) {
+        cancelPlayback();
+        setStatus('Đã dừng đọc', '');
+        return;
+      }
+      const lesson = currentLesson();
+      if (!lesson || !lesson.sentences.length) return;
+      cancelPlayback();
+      isReadingAll = true;
+      elements.playWholeLessonBtn.textContent = '⏹ Dừng đọc';
+      const generation = playbackGeneration;
+      let completed = true;
+      for (const sentence of lesson.sentences) {
+        if (generation !== playbackGeneration) {
+          completed = false;
+          break;
+        }
+        const finished = await playTextWithChunking(sentence.text, generation);
+        if (!finished || generation !== playbackGeneration) {
+          completed = false;
+          break;
+        }
+      }
+      if (generation === playbackGeneration) {
+        isReadingAll = false;
+        elements.playWholeLessonBtn.textContent = '📖 Đọc cả bài';
+        setStatus(completed ? 'Sẵn sàng' : 'Đã dừng đọc', '');
+      }
+    }
+
+    elements.apiKey.value = readLocalStorage(API_KEY_STORAGE_KEY) || '';
+    const savedVoice = readLocalStorage(VOICE_STORAGE_KEY);
+    if (savedVoice && Array.from(elements.voice.options).some((option) => option.value === savedVoice)) {
+      elements.voice.value = savedVoice;
+    }
+    elements.apiKey.addEventListener('input', () => writeLocalStorage(API_KEY_STORAGE_KEY, elements.apiKey.value.trim()));
+    elements.clearApiKey.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(API_KEY_STORAGE_KEY);
+      } catch (error) {
+        console.error('Không thể xóa ElevenLabs API Key:', error);
+        setStatus('Không xóa được Key', 'error');
+        return;
+      }
+      elements.apiKey.value = '';
+      setStatus('Đã xóa Key', '');
+    });
+    elements.voice.addEventListener('change', () => writeLocalStorage(VOICE_STORAGE_KEY, elements.voice.value));
+    document.getElementById('toggleInputBtn').addEventListener('click', toggleInputModal);
+    document.getElementById('closeInputBtn').addEventListener('click', toggleInputModal);
+    document.getElementById('saveLessonBtn').addEventListener('click', saveDirectLesson);
+    document.getElementById('clearCustomBtn').addEventListener('click', clearCustomLessons);
+    document.getElementById('exportDataBtn').addEventListener('click', exportDataFile);
+    document.getElementById('prevBtn').addEventListener('click', () => moveSentence(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => moveSentence(1));
+    document.getElementById('playBtn').addEventListener('click', playCurrentSentence);
+    document.getElementById('playWholeLessonBtn').addEventListener('click', playWholeLesson);
+    elements.mode.addEventListener('change', () => {
+      cancelPlayback();
+      sentenceIndex = 0;
+      renderSentence();
+    });
+    document.getElementById('checkBtn').addEventListener('click', checkAnswer);
+    document.getElementById('hintBtn').addEventListener('click', hintNextWord);
+    document.getElementById('revealBtn').addEventListener('click', showAnswer);
+    document.getElementById('resetBtn').addEventListener('click', () => resetCurrent(true));
+    elements.appendixToggle.addEventListener('click', () => {
+      const isOpening = elements.appendixBox.classList.contains('hidden');
+      elements.appendixBox.classList.toggle('hidden', !isOpening);
+      elements.appendixToggle.setAttribute('aria-expanded', String(isOpening));
+    });
+    document.addEventListener('keydown', (event) => {
+      const target = event.target;
+      const isEditing = target instanceof HTMLElement &&
+        (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+      if (event.key === 'Control' && !event.repeat && !isEditing) {
+        event.preventDefault();
+        playCurrentSentence();
+      }
+    });
+    window.addEventListener('beforeunload', cancelPlayback);
+
+    renderTabs();
+    renderSentence();
+  </script>
+</body>
+</html>

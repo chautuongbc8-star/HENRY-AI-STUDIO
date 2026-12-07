@@ -1,0 +1,1682 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>HENRY EDUTECH</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #172033;
+      background: #f5f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #111827;
+      --muted: #748096;
+      --line: #e7eaf0;
+      --brand: #5b5ce2;
+      --brand-soft: #eeefff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .app { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar { position: sticky; top: 0; display: flex; width: 260px; height: 100vh; flex-direction: column; overflow-y: auto; padding: 21px 14px 16px; background: linear-gradient(180deg, #0f172a, #1e293b); color: #f1f5f9; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 3px 9px 23px; }
+    .brand-mark { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 12px; color: white; background: linear-gradient(140deg,#818cf8,#4f46e5); font-size: 15px; font-weight: 900; box-shadow: 0 6px 18px #4f46e544; }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .01em; }
+    .brand-caption { max-width: 180px; margin-top: 3px; color: #cbd5e1; font-size: 9px; line-height: 1.45; }
+    .nav-label { padding: 13px 10px 7px; color: #a7b3c5; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 4px; }
+    .nav-button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; border: 0; border-radius: 9px; color: #cbd1dc; background: transparent; text-align: left; font-size: 12px; font-weight: 650; transition: background .16s, color .16s, transform .16s; }
+    .nav-button:hover { color: white; background: #ffffff10; }
+    .nav-button.active { color: white; background: #4f46e5; box-shadow: 0 5px 14px #0002; }
+    .nav-icon { display: grid; width: 19px; place-items: center; color: #a5b4fc; font-size: 15px; }
+    .nav-button.active .nav-icon { color: white; }
+    .nav-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .side-footer { margin-top: auto; padding: 13px 10px 0; border-top: 1px solid #ffffff24; color: #cbd5e1; font-size: 10px; line-height: 1.6; }
+    .side-footer strong { color: #f1f5f9; }
+    .workspace { min-width: 0; }
+    .topbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 61px; padding: 0 28px; border-bottom: 1px solid var(--line); background: #ffffffed; backdrop-filter: blur(12px); }
+    .breadcrumb { color: #687386; font-size: 12px; }
+    .breadcrumb strong { color: #202b3d; font-weight: 750; }
+    .topbar-tools { display: flex; align-items: center; gap: 14px; }
+    .top-status { display: flex; align-items: center; gap: 8px; color: #607087; font-size: 11px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 3px #fef3c7; }
+    .content { width: min(1240px,100%); margin: 0 auto; padding: 32px 32px 56px; }
+    .view { animation: enter .23s ease both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 26px; }
+    .eyebrow { margin: 0 0 8px; color: var(--brand); font-size: 10px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 0; color: #111827; font-size: clamp(24px,3vw,32px); letter-spacing: -.04em; }
+    .hero-copy { max-width: 600px; margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid #e6e8f4; border-radius: 999px; color: #4b50ba; background: #f5f5ff; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 16px; }
+    .card { min-width: 0; padding: 19px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 3px 12px #17203306; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+    .card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .card-title h2 { margin: 0; font-size: 14px; letter-spacing: -.01em; }
+    .card-title p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .krashen-core-card { border: 1px solid #c7d2fe; background: linear-gradient(125deg,#f5f6ff,#fff 72%); box-shadow: 0 6px 20px #4f46e510; }
+    .krashen-core-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .krashen-core-header h2 { margin: 0; color: #24245f; font-size: 16px; line-height: 1.4; }
+    .krashen-core-header p { max-width: 780px; margin: 7px 0 0; color: #5d6680; font-size: 11px; line-height: 1.6; }
+    .krashen-core-rules { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; margin-top: 15px; }
+    .krashen-core-rule { min-width: 0; padding: 10px; border: 1px solid #e1e4ff; border-radius: 9px; background: #ffffffc9; }
+    .krashen-core-rule b { display: block; margin-bottom: 5px; color: #5b5ce2; font-size: 10px; }
+    .krashen-core-rule span { display: block; color: #2f3650; font-size: 10px; font-weight: 800; line-height: 1.45; }
+    .krashen-core-rule small { display: block; margin-top: 4px; color: #778096; font-size: 9px; line-height: 1.4; }
+    .krashen-core-footer { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #e2e5fa; color: #434a67; font-size: 10px; line-height: 1.6; }
+    .ingest-standard-banner { display: grid; grid-template-columns: minmax(0,1fr) 220px; align-items: end; gap: 14px; margin: 13px 0 15px; padding: 12px 13px; border: 1px solid #c7d2fe; border-radius: 10px; background: #f7f7ff; }
+    .ingest-standard-banner strong { display: block; color: #363b82; font-size: 11px; line-height: 1.5; }
+    .ingest-standard-banner p { margin: 5px 0 0; color: #657187; font-size: 10px; line-height: 1.6; }
+    .ingest-standard-banner .field-label { margin-top: 0; }
+    .core-analysis { margin: 0 0 12px; padding: 11px 12px; border: 1px solid #dfe3f7; border-radius: 9px; background: #fff; }
+    .core-analysis.aligned { border-color: #b7e4ca; background: #f4fcf6; }
+    .core-analysis.warning { border-color: #f1d9a8; background: #fffaf0; }
+    .core-analysis strong { color: #363b82; font-size: 10px; }
+    .core-analysis p { margin: 5px 0 0; color: #626d82; font-size: 10px; line-height: 1.55; }
+    .core-analysis .core-analysis-terms { color: #805c16; overflow-wrap: anywhere; }
+    .text-link { padding: 0; border: 0; color: #5357cf; background: none; font-size: 11px; font-weight: 750; }
+    .module-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
+    .module-card { display: flex; align-items: flex-start; gap: 11px; min-height: 85px; padding: 13px; border: 1px solid #eaecf2; border-radius: 11px; color: inherit; background: #fff; text-align: left; transition: border-color .16s, transform .16s, box-shadow .16s; }
+    .module-card:hover { transform: translateY(-2px); border-color: #bfc2ff; box-shadow: 0 8px 18px #3536a10c; }
+    .module-icon { display: grid; flex: 0 0 33px; width: 33px; height: 33px; place-items: center; border-radius: 10px; color: #4f46e5; background: var(--brand-soft); font-size: 15px; }
+    .module-card strong { display: block; margin: 2px 0 5px; font-size: 11px; line-height: 1.4; }
+    .module-card small { color: var(--muted); font-size: 10px; }
+    .resource-list { display: grid; gap: 8px; }
+    .resource-row { display: flex; align-items: center; gap: 11px; padding: 10px 11px; border: 1px solid #eef0f4; border-radius: 10px; background: #fff; }
+    .resource-symbol { display: grid; flex: 0 0 31px; width: 31px; height: 31px; place-items: center; border-radius: 9px; color: #5457c9; background: #f1f1ff; }
+    .resource-meta { min-width: 0; flex: 1; }
+    .resource-meta strong { display: block; font-size: 11px; }
+    .resource-meta code { display: block; margin-top: 4px; color: #81899a; font-family: Consolas, monospace; font-size: 9px; overflow-wrap: anywhere; }
+    html[lang="vi"] .lang-en, html[lang="en"] .lang-vi { display: none !important; }
+    .master-controls, .smart-link-form { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 10px; }
+    .master-control-search { grid-column: span 6; }
+    .master-control-filter { grid-column: span 3; }
+    .master-keywords { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 16px; }
+    .keyword-chip { padding: 6px 9px; border: 1px solid #e1e4f0; border-radius: 999px; color: #5357cf; background: #f8f8ff; font-size: 10px; font-weight: 700; }
+    .keyword-chip:hover { border-color: #bfc2ff; background: #f1f1ff; }
+    .blueprint-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .blueprint-item { min-width: 0; padding: 14px; border: 1px solid #e9ebf2; border-radius: 11px; background: #fff; }
+    .blueprint-item h3 { margin: 0; font-size: 12px; line-height: 1.5; }
+    .blueprint-item p { margin: 7px 0 0; color: #687386; font-size: 10px; line-height: 1.6; }
+    .blueprint-item ul { display: grid; gap: 6px; margin: 10px 0 0; padding-left: 17px; color: #39445a; font-size: 10px; line-height: 1.6; }
+    .blueprint-formulas { margin-top: 11px; padding: 10px 11px; border-left: 3px solid #7375e8; border-radius: 0 8px 8px 0; background: #f7f7ff; }
+    .blueprint-formulas > strong { color: #3e438f; font-size: 10px; }
+    .blueprint-formulas ol { display: grid; gap: 7px; margin: 8px 0 0; padding-left: 19px; color: #39445a; font-size: 10px; line-height: 1.55; }
+    .blueprint-formulas li strong { color: #313862; }
+    .blueprint-formula-note { margin-top: 8px !important; color: #6b7280 !important; font-size: 9px !important; }
+    .blueprint-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .blueprint-tag { padding: 4px 7px; border-radius: 999px; color: #5055ad; background: #f1f1ff; font-size: 9px; }
+    .master-sources { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+    .master-sources a { color: #5357cf; font-size: 10px; font-weight: 700; text-decoration: none; }
+    .master-sources a:hover { text-decoration: underline; }
+    .smart-field-title { grid-column: span 4; }
+    .smart-field-url { grid-column: span 5; }
+    .smart-field-category { grid-column: span 3; }
+    .smart-field-notes { grid-column: span 9; }
+    .smart-field-tags { grid-column: span 9; }
+    .smart-field-submit { display: flex; grid-column: span 3; align-items: flex-end; gap: 7px; }
+    .smart-field-submit .button { width: auto; flex: 1; }
+    .smart-tag-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .smart-tag-option { display: inline-flex; align-items: center; gap: 5px; padding: 6px 8px; border: 1px solid #e1e4f0; border-radius: 999px; color: #5055ad; background: #f8f8ff; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .smart-tag-option input { margin: 0; accent-color: #5657d9; }
+    .smart-link-tools { display: grid; grid-template-columns: minmax(0,1fr) 200px 180px; gap: 10px; margin: 14px 0 10px; }
+    .smart-link-item { align-items: flex-start; }
+    .smart-link-item .resource-meta p { margin: 5px 0 0; color: #778196; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+    .smart-link-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; }
+    .smart-link-open { color: #5357cf; font-size: 10px; font-weight: 750; text-decoration: none; }
+    .smart-link-open:hover { text-decoration: underline; }
+    .smart-link-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .presentation-overlay { width: min(1120px, calc(100vw - 28px)); max-width: none; padding: 0; overflow: hidden; border: 1px solid #dfe3eb; border-radius: 14px; color: #172033; box-shadow: 0 24px 80px #0005; }
+    .presentation-overlay::backdrop { background: #101827c9; backdrop-filter: blur(4px); }
+    .presentation-panel { display: flex; min-height: min(82vh, 760px); flex-direction: column; background: white; }
+    .presentation-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+    .presentation-toolbar strong { min-width: 0; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .presentation-toolbar-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .presentation-frame { flex: 1; min-height: 300px; background: #f8fafc; }
+    .presentation-frame .embed-frame { height: 100%; min-height: 65vh; }
+    .presentation-panel:fullscreen { width: 100vw; height: 100vh; background: white; }
+    .presentation-panel:fullscreen .presentation-frame .embed-frame { min-height: 0; }
+    .publish-bundle-button { white-space: nowrap; }
+    .resource-empty { padding: 14px; border: 1px dashed #dfe3eb; border-radius: 9px; color: #7a8497; font-size: 10px; line-height: 1.6; }
+    .copy-button { padding: 6px 9px; border: 1px solid #e5e7ed; border-radius: 7px; color: #4b5563; background: white; font-size: 10px; font-weight: 700; }
+    .copy-button:hover { border-color: #c6c7f7; color: #4f46e5; }
+    .field-label { display: block; margin: 11px 0 6px; color: #39445a; font-size: 10px; font-weight: 750; }
+    .text-field { width: 100%; min-height: 38px; padding: 9px 11px; border: 1px solid #dfe3eb; border-radius: 8px; color: #243047; background: white; font-size: 11px; }
+    .text-field:focus { outline: 3px solid #818cf822; border-color: #818cf8; }
+    .button { min-height: 35px; padding: 8px 12px; border: 1px solid #e2e5ed; border-radius: 8px; color: #354158; background: white; font-size: 10px; font-weight: 750; }
+    .button-primary { border-color: #5657d9; color: white; background: #5657d9; }
+    .button-primary:hover { background: #4546c4; }
+    .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .helper { margin: 8px 0 0; color: #81899a; font-size: 10px; line-height: 1.6; }
+    .ingest-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 12px; }
+    .ingest-tab { padding: 8px 11px; border: 1px solid #e2e5ed; border-radius: 8px; color: #48536a; background: #fff; font-size: 10px; font-weight: 750; }
+    .ingest-tab.active { border-color: #5657d9; color: #fff; background: #5657d9; }
+    .ingest-panel[hidden] { display: none; }
+    .ingest-panel textarea { min-height: 145px; resize: vertical; font-family: inherit; line-height: 1.6; }
+    .ingest-preview { margin-top: 15px; padding: 13px; border: 1px solid #e3e7f0; border-radius: 10px; background: #f8fafc; }
+    .ingest-preview h3 { margin: 0 0 9px; color: #263248; font-size: 11px; }
+    .preview-table { width: 100%; border-collapse: collapse; font-size: 10px; text-align: left; }
+    .preview-table th, .preview-table td { padding: 7px 8px; border-bottom: 1px solid #e5e9f1; vertical-align: top; }
+    .preview-table th { color: #58647a; background: #f1f4f9; }
+    .preview-meta { margin: 0 0 8px; color: #657187; font-size: 10px; }
+    .preview-appendix { margin-top: 10px; padding: 9px 10px; border: 1px solid #e8d9ff; border-radius: 8px; color: #54398a; background: #faf7ff; font-size: 10px; line-height: 1.6; white-space: pre-wrap; }
+    .preview-empty { margin: 0; color: #81899a; font-size: 10px; }
+    .ingest-status { min-height: 16px; margin: 9px 0 0; color: #526078; font-size: 10px; line-height: 1.5; }
+    .ingest-status.error { color: #be123c; }
+    .drive-state { display: flex; align-items: flex-start; gap: 11px; padding: 12px; border: 1px solid #f4e3ba; border-radius: 10px; background: #fffcf4; }
+    .drive-icon { display: grid; flex: 0 0 32px; width: 32px; height: 32px; place-items: center; border-radius: 9px; color: #b7791f; background: #fff2d6; font-size: 15px; }
+    .drive-state strong { display: block; color: #7a5417; font-size: 11px; }
+    .drive-state p { margin: 5px 0 0; color: #8e7750; font-size: 10px; line-height: 1.6; }
+    .embed-wrap { overflow: hidden; min-height: 220px; border: 1px dashed #d9deea; border-radius: 10px; background: #f8fafc; }
+    .embed-empty { display: grid; min-height: 220px; place-items: center; padding: 18px; color: #8992a4; text-align: center; font-size: 11px; line-height: 1.6; }
+    .embed-frame { display: block; width: 100%; height: 360px; border: 0; background: white; }
+    .module-shell { overflow: hidden; height: calc(100vh - 90px); min-height: 560px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 4px 18px #17203308; }
+    .module-frame { width: 100%; height: 100%; border: 0; background: white; }
+    .module-toolbar { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; color: #687386; font-size: 11px; }
+    .toast { position: fixed; right: 22px; bottom: 20px; z-index: 10; padding: 10px 14px; border-radius: 9px; color: white; background: #182135; box-shadow: 0 8px 24px #0002; font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s; }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .content { padding: 25px 20px 40px; }
+      .span-8 { grid-column: span 12; }
+      .span-4 { grid-column: span 12; }
+      .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 620px) {
+      .app { display: block; }
+      .sidebar { position: sticky; top: 0; z-index: 5; width: 100%; height: auto; overflow: visible; padding: 8px 10px; }
+      .brand { padding: 2px 6px 9px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .nav-label, .side-footer { display: none; }
+      .nav-list { display: flex; overflow-x: auto; gap: 5px; padding-bottom: 2px; }
+      .nav-button { flex: 0 0 auto; width: auto; padding: 8px 9px; font-size: 10px; }
+      .nav-icon { width: auto; }
+      .topbar { min-height: 45px; flex-wrap: wrap; gap: 7px; padding: 8px 14px; }
+      .topbar-tools { flex-wrap: wrap; justify-content: flex-end; }
+      .top-status { font-size: 9px; }
+      .publish-bundle-button { max-width: 170px; overflow: visible; text-overflow: clip; white-space: normal; }
+      .content { padding: 22px 14px 35px; }
+      .hero { flex-direction: column; }
+      .module-grid { grid-template-columns: 1fr; }
+      .krashen-core-rules { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .krashen-core-header { flex-direction: column; }
+      .ingest-standard-banner { grid-template-columns: 1fr; }
+      .blueprint-grid { grid-template-columns: 1fr; }
+      .master-control-search, .master-control-filter, .smart-field-title, .smart-field-url, .smart-field-category, .smart-field-notes, .smart-field-tags, .smart-field-submit { grid-column: span 12; }
+      .smart-link-tools { grid-template-columns: 1fr; }
+      .smart-link-actions { justify-content: flex-start; }
+      .presentation-toolbar { align-items: flex-start; flex-direction: column; }
+      .presentation-frame .embed-frame { min-height: 65vh; }
+      .module-shell { height: calc(100vh - 150px); min-height: 470px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <div>
+          <div class="brand-name">HENRY EDUTECH</div>
+          <div class="brand-caption">Studio Workspace</div>
+        </div>
+      </div>
+      <div class="nav-label">Không gian làm việc</div>
+      <nav class="nav-list" id="mainNav" aria-label="Điều hướng chính">
+        <button class="nav-button active" data-view="home"><span class="nav-icon">⌂</span><span class="nav-name">Tổng quan</span></button>
+        <button class="nav-button" data-view="resources"><span class="nav-icon">▤</span><span class="nav-name">Tài nguyên gốc</span></button>
+      </nav>
+      <div class="nav-label">Công cụ giảng dạy</div>
+      <nav class="nav-list" id="moduleNav" aria-label="Các module"></nav>
+      <div class="side-footer"><strong>HENRY EDUTECH</strong><br>Studio Workspace</div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb">HENRY EDUTECH <span aria-hidden="true"> / </span><strong id="breadcrumbName">Tổng quan</strong></div>
+        <div class="topbar-tools">
+          <button class="henry-language-toggle" type="button" data-language-toggle>🌐 VI | EN</button>
+          <button class="button publish-bundle-button" id="publishBundle" type="button">☁️ Xuất Gói Đồng Bộ (Publish Bundle)</button>
+          <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="henry-i18n.js"></script>
+  <script src="00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
+  <script src="00-TAI-NGUYEN-GOC/luyen-nghe/data-dictation.js"></script>
+  <script src="00-TAI-NGUYEN-GOC/ngu-phap-de-thi/data-exams.js"></script>
+  <script src="00-TAI-NGUYEN-GOC/master-reference.js"></script>
+  <script src="00-TAI-NGUYEN-GOC/henry-cloud-sync.js"></script>
+  <dialog class="presentation-overlay" id="canvaPresentationDialog" aria-labelledby="canvaPresentationTitle">
+    <div class="presentation-panel" id="canvaPresentationPanel">
+      <div class="presentation-toolbar">
+        <strong id="canvaPresentationTitle"></strong>
+        <div class="presentation-toolbar-actions">
+          <button class="button" id="canvaPresentationFullscreen" type="button">⛶ Toàn màn hình</button>
+          <a class="button" id="canvaPresentationOpenTab" href="#" target="_blank" rel="noopener noreferrer">↗ Mở tab Canva</a>
+          <button class="button" id="canvaPresentationClose" type="button">Đóng</button>
+        </div>
+      </div>
+      <div class="presentation-frame" id="canvaPresentationFrame"></div>
+    </div>
+  </dialog>
+  <script>
+    const moduleDirectory = "03-CONG-CU-GIANG-DAY/";
+    const sharedDataKeys = {
+      vocabulary: "henry_studio_flashcard_data",
+      dictation: "henry_studio_dictation_data",
+      exams: "henry_studio_exam_data"
+    };
+    const cloudSyncStorageKeys = [
+      sharedDataKeys.vocabulary,
+      sharedDataKeys.dictation,
+      sharedDataKeys.exams,
+      "henry_dictation_custom_lessons",
+      "henry_student_tracker_students",
+      "henry_student_tracker_mistakes",
+      "henry_flashcard_mistake_history",
+      "henry_dictation_mistake_history",
+      "henry_smart_link_hub",
+      "henry-canva-url"
+    ];
+    const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
+    const defaultModules = [
+      { file: "Henry-Flashcard-App.html", name: "Henry Flashcard", detail: "Ôn từ vựng theo Unit", icon: "▣" },
+      { file: "Henry-Dictation-App.html", name: "Henry Dictation", detail: "Luyện nghe chép chính tả", icon: "♫" },
+      { file: "Henry-Student-Tracker.html", name: "Cá nhân hóa & Học viên", detail: "Lộ trình riêng, gói học và báo cáo phụ huynh", icon: "♙" },
+      { file: "Henry-Exam-Generator.html", name: "Tạo đề kiểm tra", detail: "Tạo đề, mã đề và đáp án", icon: "✎" }
+    ];
+    const folders = [
+      { name: "Từ vựng", path: "00-TAI-NGUYEN-GOC/tu-vung/", icon: "Aa", note: "Tài liệu và dữ liệu từ vựng" },
+      { name: "Luyện nghe", path: "00-TAI-NGUYEN-GOC/luyen-nghe/", icon: "♫", note: "Audio, transcript và bài luyện nghe" },
+      { name: "Ngữ pháp & đề thi", path: "00-TAI-NGUYEN-GOC/ngu-phap-de-thi/", icon: "✓", note: "Chuyên đề ngữ pháp và ngân hàng đề" },
+      { name: "Media & Canva", path: "02-MEDIA-VA-CANVA/", icon: "▧", note: "Ảnh, video, bài trình chiếu và thiết kế" }
+    ];
+    const content = document.getElementById("content");
+    const mainNav = document.getElementById("mainNav");
+    const moduleNav = document.getElementById("moduleNav");
+    let activeView = "home";
+    let availableModules = defaultModules.slice();
+    let toastTimer;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2300);
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+
+    function localizedText(vietnamese, english) {
+      return `<span class="lang-vi">${escapeHtml(vietnamese)}</span><span class="lang-en">${escapeHtml(english)}</span>`;
+    }
+
+    function updateDriveStatus() {
+      let configured = false;
+      try { configured = Boolean(localStorage.getItem("henry-drive-folder-url")); } catch (error) { console.warn("Không thể đọc cài đặt Google Drive:", error); }
+      document.getElementById("driveTopStatus").textContent = configured ? "Đã lưu liên kết Drive · chưa xác thực API" : "Google Drive chưa cấu hình";
+    }
+
+    function updateNavigation() {
+      moduleNav.innerHTML = availableModules.map(module =>
+        `<button class="nav-button" data-module="${escapeHtml(module.file)}"><span class="nav-icon">${escapeHtml(module.icon || "◈")}</span><span class="nav-name">${escapeHtml(module.name)}</span></button>`
+      ).join("");
+      moduleNav.querySelectorAll("[data-module]").forEach(button => button.addEventListener("click", () => openModule(button.dataset.module)));
+      setActive(activeView);
+    }
+
+    function setActive(key) {
+      activeView = key;
+      document.querySelectorAll(".nav-button").forEach(button => {
+        const selected = button.dataset.view === key || button.dataset.module === key;
+        button.classList.toggle("active", selected);
+        if (selected) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    function bindDirectInput() {
+      const tabs = Array.from(content.querySelectorAll("[data-ingest-tab]"));
+      const panels = Array.from(content.querySelectorAll("[data-ingest-panel]"));
+      let activeType = "vocabulary";
+      const status = document.getElementById("ingestStatus");
+      const levelScale = document.getElementById("ingestLevelScale");
+      const setStatus = (message, isError) => {
+        status.textContent = message;
+        status.classList.toggle("error", Boolean(isError));
+      };
+      const inputs = [
+        ["vocabulary", "#vocabUnitTitle, #vocabRawInput"],
+        ["dictation", "#dictationUnitTitle, #dictationRawInput"],
+        ["exams", "#examUnitTitle, #examRawInput"]
+      ];
+      inputs.forEach(([type, selector]) => content.querySelectorAll(selector).forEach(input =>
+        input.addEventListener("input", () => {
+          if (activeType === type) renderIngestPreview(activeType);
+        })
+      ));
+      levelScale.addEventListener("change", () => renderIngestPreview(activeType));
+      tabs.forEach(tab => tab.addEventListener("click", () => {
+        activeType = tab.dataset.ingestTab;
+        tabs.forEach(item => {
+          const selected = item === tab;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-selected", String(selected));
+        });
+        panels.forEach(panel => { panel.hidden = panel.dataset.ingestPanel !== activeType; });
+        setStatus("", false);
+        renderIngestPreview(activeType);
+      }));
+      document.getElementById("ingestSave").addEventListener("click", () => {
+        try {
+          const record = makeIngestRecord(activeType);
+          const merged = upsertIngestRecord(getIngestRecords(activeType), record);
+          localStorage.setItem(sharedDataKeys[activeType], JSON.stringify(activeType === "vocabulary" ? { units: merged } : merged));
+          renderIngestPreview(activeType, record);
+          setStatus(`Đã lưu “${record.title}” vào localStorage dùng chung.`, false);
+          showToast("Đã nạp và đồng bộ dữ liệu.");
+        } catch (error) {
+          console.error("Không thể nạp dữ liệu trực tiếp:", error);
+          setStatus(error.message || "Không thể lưu dữ liệu. Hãy kiểm tra nội dung và dung lượng trình duyệt.", true);
+        }
+      });
+      document.getElementById("ingestExport").addEventListener("click", () => {
+        try {
+          const record = makeIngestRecord(activeType);
+          const records = upsertIngestRecord(getIngestRecords(activeType), record);
+          const fileContent = makeDataFile(activeType, records);
+          const blob = new Blob([fileContent], { type: "text/javascript;charset=utf-8" });
+          const objectUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = objectUrl;
+          link.download = ({ vocabulary: "data-flashcard.js", dictation: "data-dictation.js", exams: "data-exams.js" })[activeType];
+          document.body.append(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+          setStatus(`Đã tạo ${link.download}. Hãy lưu vào thư mục nguồn tương ứng trong 00-TAI-NGUYEN-GOC.`, false);
+        } catch (error) {
+          console.error("Không thể xuất dữ liệu:", error);
+          setStatus(error.message || "Không thể xuất tệp dữ liệu.", true);
+        }
+      });
+      renderIngestPreview(activeType);
+    }
+
+    function getIngestRecords(type) {
+      const source = {
+        vocabulary: window.FLASHCARD_DATA,
+        dictation: window.DICTATION_DATA,
+        exams: window.EXAM_DATA
+      }[type];
+      let sourceRecords = [];
+      if (type === "vocabulary" && source && typeof source === "object") {
+        sourceRecords = Array.isArray(source.units) ? source.units
+          : Object.keys(source).filter(key => source[key] && Array.isArray(source[key].words)).map(key => ({ ...source[key], key }));
+      } else if (Array.isArray(source)) {
+        sourceRecords = source;
+      }
+      const saved = JSON.parse(localStorage.getItem(sharedDataKeys[type]) || "null");
+      const savedRecords = Array.isArray(saved) ? saved : saved && Array.isArray(saved.units) ? saved.units : [];
+      const byTitle = new Map();
+      [...sourceRecords, ...savedRecords].forEach(item => {
+        if (item && typeof item.title === "string") byTitle.set(item.title.toLocaleLowerCase("vi"), item);
+      });
+      return Array.from(byTitle.values());
+    }
+
+    function upsertIngestRecord(records, record) {
+      const title = record.title.toLocaleLowerCase("vi");
+      return records.filter(item => item && typeof item.title === "string" && item.title.toLocaleLowerCase("vi") !== title).concat(record);
+    }
+
+    function makeIngestRecord(type) {
+      const config = {
+        vocabulary: { title: "vocabUnitTitle", input: "vocabRawInput" },
+        dictation: { title: "dictationUnitTitle", input: "dictationRawInput" },
+        exams: { title: "examUnitTitle", input: "examRawInput" }
+      }[type];
+      const title = document.getElementById(config.title).value.trim();
+      const raw = document.getElementById(config.input).value.trim();
+      if (!title) throw new Error("Vui lòng nhập tên Unit / chuyên đề.");
+      if (!raw) throw new Error("Vui lòng nhập nội dung cần nạp.");
+      const record = normalizeIngestRecord(type, title, raw);
+      return applyCoreStandard(type, record, document.getElementById("ingestLevelScale").value);
+    }
+
+    const appendixMarker = /^(?:note|lưu ý|grammar|ngữ pháp|mở rộng|collocations?|synonyms?|appendix|phụ lục)(?:\s*[:：–—-]|\s*$)/i;
+    const examSections = ["pronunciation", "stress", "grammar", "reading", "writing"];
+    const examSectionLabels = {
+      pronunciation: "Phát âm",
+      stress: "Trọng âm",
+      grammar: "Ngữ pháp - Từ vựng",
+      reading: "Đọc hiểu",
+      writing: "Viết lại câu"
+    };
+
+    function normalizeTextKey(value) {
+      return String(value).toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ").trim();
+    }
+
+    const commonEnglishWords = new Set(("a about above across after afterwards again against all almost also although always am an and another any anybody anyone anything are around as at " +
+      "be became because become becomes becoming been before being below between both but by " +
+      "can cannot could " +
+      "did do does doing done down during " +
+      "each either else enough even ever every everybody everyone everything example " +
+      "few find first for from further " +
+      "get give go goes going good great " +
+      "had has have having he her here hers herself him himself his how however " +
+      "i if in into is it its itself " +
+      "just " +
+      "keep kind know " +
+      "last later least less let like likely little long " +
+      "made make man many may me might more most much must my myself " +
+      "near need never new next no nor not nothing now " +
+      "of off often on once one only or other others our ours ourselves out over own " +
+      "part people place put " +
+      "quite " +
+      "rather really right " +
+      "said same saw say school see seem several she should since small so some somebody someone something sometimes still such " +
+      "take than that the their theirs them themselves then there these they thing things think this those through to together too " +
+      "under until up upon us use used using " +
+      "very " +
+      "was way we well were what whatever when whenever where whether which while who whoever whom whose why will with within without would " +
+      "year yes yet you your yours yourself yourselves " +
+      "able across act action actually add age air answer appear area ask away back bad based become begin better big book both bring call change child children class clear come company complete consider continue course create day different early end english important include information language learn learner lesson level life line listen little live look lot main mean meaning method minute moment move much name natural need number order organize page paper paragraph pattern period person phrase point practice problem process provide question read reason result right room rule run said sentence set show side simple small speak standard start state story student study sure teacher tell text time title topic turn understand unit usually value verb vocabulary word work world write").split(/\s+/));
+
+    function addVocabularyWords(target, source) {
+      if (!source || typeof source !== "object") return;
+      const records = Array.isArray(source.units) ? source.units
+        : Object.keys(source).filter(key => source[key] && Array.isArray(source[key].words)).map(key => source[key]);
+      records.forEach(unit => {
+        if (!unit || !Array.isArray(unit.words)) return;
+        unit.words.forEach(item => {
+          if (item && typeof item.word === "string") {
+            item.word.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)?.forEach(word => target.add(word.toLowerCase()));
+          }
+        });
+      });
+    }
+
+    function getKnownEnglishWords() {
+      const known = new Set(commonEnglishWords);
+      addVocabularyWords(known, window.FLASHCARD_DATA);
+      const stored = localStorage.getItem(sharedDataKeys.vocabulary);
+      if (stored) {
+        const saved = JSON.parse(stored);
+        if (saved && !Array.isArray(saved) && !Array.isArray(saved.units)) {
+          throw new Error("Kho từ vựng lưu trên thiết bị không đúng định dạng; hãy kiểm tra dữ liệu Flashcard.");
+        }
+        addVocabularyWords(known, saved);
+      }
+      return known;
+    }
+
+    function getLearnerFacingEnglish(type, record) {
+      if (type === "vocabulary") {
+        const examples = record.words.map(item => item.example).filter(Boolean);
+        return examples.length ? examples.join(" ") : record.words.map(item => item.word).join(" ");
+      }
+      if (type === "dictation") return record.paragraphs.join(" ");
+      const questions = examSections.flatMap(section => record.sections[section] || []);
+      return [record.passage, ...questions.flatMap(question => [question.prompt, ...(question.choices || [])])]
+        .filter(Boolean).join(" ");
+    }
+
+    function estimateSuggestedLevel(newPercent, scale) {
+      const cefrBands = [
+        [5, "A0"], [9, "A1"], [13, "A2"], [18, "B1"], [24, "B2"], [30, "C1"], [100, "C2"]
+      ];
+      const ieltsBands = [
+        [5, "Pre-IELTS"], [10, "Foundation"], [16, "Intermediate"], [23, "Upper-Intermediate"], [100, "Advanced"]
+      ];
+      return (scale === "ielts" ? ieltsBands : cefrBands).find(([limit]) => newPercent <= limit)[1];
+    }
+
+    function applyCoreStandard(type, record, scale) {
+      const known = getKnownEnglishWords();
+      const text = getLearnerFacingEnglish(type, record);
+      const tokens = (text.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || []).map(token => token.toLowerCase());
+      const unfamiliar = tokens.filter(token => !known.has(token));
+      const uniqueUnfamiliar = Array.from(new Set(unfamiliar));
+      const newPercent = tokens.length ? unfamiliar.length / tokens.length * 100 : 0;
+      const level = estimateSuggestedLevel(newPercent, scale);
+      const validScale = scale === "ielts" ? "ielts" : "cefr";
+      const withinTarget = newPercent >= 15 && newPercent <= 20;
+      record.levelTag = `${validScale === "cefr" ? "CEFR" : "IELTS"} ${level} · estimated`;
+      record.coreStandard = {
+        name: "Stephen Krashen",
+        version: 1,
+        scale: validScale,
+        targetFamiliarPercent: [80, 85],
+        targetNewPercent: [15, 20],
+        tokenCount: tokens.length,
+        newTokenCount: unfamiliar.length,
+        estimatedNewPercent: Number(newPercent.toFixed(1)),
+        suggestedLevel: level,
+        levelTag: record.levelTag,
+        targetStatus: withinTarget ? "within" : newPercent < 15 ? "below" : "above",
+        unfamiliarTerms: uniqueUnfamiliar.slice(0, 30),
+        levelMapping: "Internal novelty-band heuristic",
+        estimateNote: "Internal editorial estimate based on a common-word list and the current Flashcard bank; its novelty bands are not formal CEFR/IELTS criteria and do not measure an individual learner's knowledge."
+      };
+      return record;
+    }
+
+    function isNoiseLine(line) {
+      return !line || /^[\s\-–—_=*~|•·.]+$/u.test(line) || /^\d+$/.test(line) ||
+        /^page\s*\d+(?:\s+of\s+\d+)?$/i.test(line) || !/[A-Za-z\u00c0-\u024f]/.test(line);
+    }
+
+    function splitCleanContent(raw, title, type) {
+      const titleKey = normalizeTextKey(title);
+      const mainBlocks = [];
+      const appendix = [];
+      const blocks = String(raw).replace(/\r\n?/g, "\n").split(/\n[ \t]*\n+/);
+      let appendixMode = false;
+      blocks.forEach(block => {
+        const mainLines = [];
+        const appendixLines = [];
+        let inAppendix = appendixMode;
+        block.split("\n").forEach(rawLine => {
+          const line = rawLine.replace(/[\u200B-\u200D\uFEFF]/g, "").replace(/\t/g, " ").replace(/\s+/g, " ").trim();
+          const cleanLine = cleanOrdinal(line);
+          if (isNoiseLine(cleanLine)) return;
+          const lineKey = normalizeTextKey(cleanLine);
+          if ((lineKey && lineKey === titleKey) ||
+            (/^(?:unit|lesson)\s+\d+(?:\s*[:：–—-]|$)/i.test(cleanLine) &&
+              titleKey.startsWith(normalizeTextKey(cleanLine.match(/^(?:unit|lesson)\s+\d+/i)[0])))) return;
+          if (type === "vocabulary" && (/^(?:english|english word|word|từ tiếng anh|từ vựng|từ|no\.?|stt)\s*(?:\||$)/i.test(cleanLine) ||
+            (cleanLine.includes("|") && /(?:\bipa\b|pronunciation|phiên âm)/i.test(cleanLine) && /(?:\bmeaning\b|\btranslation\b|nghĩa)/i.test(cleanLine)))) return;
+          const bracketLabel = cleanLine.match(/^\[([^\]]+)\]$/);
+          const isAppendixHeading = appendixMarker.test(cleanLine) ||
+            Boolean(bracketLabel && /^(?:appendix|phụ lục|mở rộng|lưu ý|note|collocations?|synonyms?)\b/i.test(bracketLabel[1]));
+          if (isAppendixHeading) inAppendix = true;
+          if (inAppendix) {
+            if (!isAppendixHeading && type === "vocabulary" && parseVocabularyEntry(cleanLine)) {
+              inAppendix = false;
+              mainLines.push(cleanLine);
+            } else if (!isAppendixHeading && type === "exams" && /^\[[^\]]+\]$/.test(cleanLine)) {
+              inAppendix = false;
+              mainLines.push(line);
+            } else {
+              appendixLines.push(cleanLine);
+            }
+          } else {
+            mainLines.push(type === "exams" ? line : cleanLine);
+          }
+        });
+        appendixMode = inAppendix;
+        if (mainLines.length) mainBlocks.push(mainLines.join("\n"));
+        if (appendixLines.length) appendix.push(appendixLines.join("\n"));
+      });
+      return { mainBlocks, appendix: uniqueNonEmpty(appendix) };
+    }
+
+    function uniqueNonEmpty(values) {
+      return Array.from(new Set(values.map(value => String(value).trim()).filter(Boolean)));
+    }
+
+    function cleanOrdinal(value) {
+      return String(value).replace(/^\s*(?:(?:q(?:uestion)?\s*)?\d{1,3}[.)]\s*|(?:question|câu)\s*\d+\s*[:.)-]\s*|[•*]\s*)/i, "").trim();
+    }
+
+    function splitWordAndPos(value) {
+      const match = value.match(/^(.*?)\s*\((n|v|adj|adv|prep|conj|pron|det|phr\.?\s*v)\.?\)\s*$/i);
+      return match ? { word: match[1].trim(), pos: match[2].replace(/\.$/, "") } : { word: value.trim(), pos: "" };
+    }
+
+    function completeMeaning(value, pos) {
+      const meaning = String(value || "").trim();
+      return pos && !new RegExp(`\\(${pos.replace(/\./g, "\\.")}\\)`, "i").test(meaning)
+        ? `${meaning} (${pos})` : meaning;
+    }
+
+    function parseVocabularyEntry(rawLine) {
+      const line = cleanOrdinal(rawLine);
+      if (!line || /^(?:english|từ tiếng anh|english word|word)\s*(?:\||$)/i.test(line)) return null;
+      const inlineIpa = line.includes("|") ? null : line.match(/^(.*?)\s+\/([^/]+)\/\s*(?:\(([^)]+)\))?\s*(?:[—–-]\s*)?(.+)$/u);
+      if (inlineIpa) {
+        const head = splitWordAndPos(inlineIpa[1].trim());
+        const word = head.word.replace(/[,:;]+$/, "").trim();
+        const pos = inlineIpa[3] || head.pos;
+        const meaning = completeMeaning(inlineIpa[4], pos);
+        if (word && meaning) return { word, ipa: `/${inlineIpa[2].trim()}/`, meaning, example: "" };
+      }
+      const columns = line.split("|").map(column => column.trim()).filter(Boolean);
+      if (columns.length >= 2) {
+        const wordHead = splitWordAndPos(cleanOrdinal(columns[0]));
+        const word = wordHead.word.replace(/[,:;]+$/, "").trim();
+        const ipaMatch = columns[1].match(/(?:\/([^/]+)\/|\[([^\]]+)\])/);
+        const hasIpa = Boolean(ipaMatch);
+        const ipa = hasIpa ? `/${(ipaMatch[1] || ipaMatch[2]).trim()}/` : "";
+        const meaning = completeMeaning(hasIpa ? columns[2] : columns[1], wordHead.pos);
+        const example = hasIpa ? columns.slice(3).join(" | ") : columns.slice(2).join(" | ");
+        if (word && meaning) return { word, ipa, meaning, example };
+      }
+      const dash = line.match(/^(.+?)\s+[—–-]\s+(.+)$/u) || line.match(/^(.+?)\s*:\s*(.+)$/u);
+      if (dash) {
+        const head = splitWordAndPos(dash[1].trim());
+        if (head.word && dash[2].trim()) return { word: head.word, ipa: "", meaning: completeMeaning(dash[2], head.pos), example: "" };
+      }
+      const posDescription = line.match(/^(.+?)\s*\((n|v|adj|adv|prep|conj|pron|det|phr\.?\s*v)\.?\)\s+(.+)$/i);
+      if (posDescription) {
+        return {
+          word: posDescription[1].trim(),
+          ipa: "",
+          meaning: completeMeaning(posDescription[3], posDescription[2]),
+          example: ""
+        };
+      }
+      return null;
+    }
+
+    function normalizeIngestRecord(type, title, raw) {
+      const prepared = splitCleanContent(raw, title, type);
+      if (type === "vocabulary") {
+        const words = [];
+        const appendix = prepared.appendix.slice();
+        prepared.mainBlocks.join("\n").split("\n").forEach(line => {
+          const entry = parseVocabularyEntry(line);
+          if (entry) {
+            const duplicate = words.some(word => word.word.toLocaleLowerCase("en") === entry.word.toLocaleLowerCase("en") &&
+              word.meaning.toLocaleLowerCase("vi") === entry.meaning.toLocaleLowerCase("vi"));
+            if (!duplicate) words.push(entry);
+            return;
+          }
+          const previous = words[words.length - 1];
+          const example = line.replace(/^(?:example|ví dụ)\s*:\s*/i, "").trim();
+          const isLabeledExample = /^(?:example|ví dụ)\s*:/i.test(line);
+          if (previous && !previous.example && (isLabeledExample ||
+            (/^[\x20-\x7E]+$/.test(example) && /[.!?]["')\]]?$/.test(example) &&
+              example.toLocaleLowerCase("en").includes(previous.word.split(/\s+/)[0].toLocaleLowerCase("en"))))) {
+            previous.example = example;
+          } else {
+            appendix.push(line);
+          }
+        });
+        if (!words.length) throw new Error("Không tìm thấy từ hợp lệ. Hãy dùng “từ | phiên âm | nghĩa | ví dụ” hoặc “19. word /IPA/ (v) — nghĩa”.");
+        return {
+          title,
+          badge: title.match(/unit\s*\d+/i)?.[0] || title,
+          words: words.map((word, index) => ({ id: index + 1, ...word })),
+          appendix: uniqueNonEmpty(appendix)
+        };
+      }
+      if (type === "dictation") {
+        const paragraphs = prepared.mainBlocks.map(block =>
+          block.split("\n").flatMap(rawLine => {
+            const text = cleanOrdinal(rawLine).split("|", 1)[0].replace(/\s+/g, " ").trim();
+            const sentences = text.match(/[^.!?]+[.!?]+(?:["')\]]*)|[^.!?]+$/g) || [];
+            return sentences.map(sentence => sentence.trim())
+              .filter(sentence => /^[\x20-\x7E]+$/.test(sentence) && /[A-Za-z]/.test(sentence));
+          }).join(" ")
+        ).filter(Boolean);
+        const sentences = paragraphs.flatMap(paragraph =>
+          (paragraph.match(/[^.!?]+[.!?]+(?:["')\]]*)|[^.!?]+$/g) || []).map(text => text.trim()).filter(Boolean)
+        );
+        if (!sentences.length) throw new Error("Không tìm thấy câu tiếng Anh ASCII hợp lệ.");
+        return { id: `direct-${slugify(title)}`, title, paragraphs, sentences: sentences.map(text => ({ text })), appendix: prepared.appendix };
+      }
+      const parsed = parseExamRaw(prepared.mainBlocks.join("\n\n"));
+      if (!examSections.some(section => parsed.sections[section].length) && !parsed.passage) {
+        throw new Error("Không tìm thấy câu hỏi hoặc ngữ liệu đề thi hợp lệ.");
+      }
+      const record = { title, ...parsed, appendix: prepared.appendix };
+      record.rawText = serializeExamRecord(record);
+      return record;
+    }
+
+    function normalizeExamSection(label) {
+      const key = normalizeTextKey(label);
+      if (key.includes("phat am") || key.includes("pronunciation")) return "pronunciation";
+      if (key.includes("trong am") || key.includes("stress")) return "stress";
+      if (key.includes("viet") || key.includes("writing") || key.includes("rewrite") || key.includes("tu luan")) return "writing";
+      if (key.includes("doan doc") || key.includes("passage") || key.includes("ngu lieu")) return "passage";
+      if (key.includes("doc hieu") || key.includes("reading")) return "reading";
+      return "grammar";
+    }
+
+    function parseExamRaw(rawText) {
+      const sections = Object.fromEntries(examSections.map(section => [section, []]));
+      let section = "grammar";
+      let pending = null;
+      const passageLines = [];
+      const flush = () => {
+        if (pending && pending.prompt) finishQuestion(pending);
+        pending = null;
+      };
+      const finishQuestion = question => {
+        if (!question.prompt) return;
+        const answer = String(question.answer || "").replace(/^(?:đáp án|answer)\s*:\s*/i, "").trim();
+        const letter = answer.match(/^([A-D])(?:[\s.)-]|$)/i);
+        if (letter) {
+          question.answer = question.choices[letter[1].toUpperCase().charCodeAt(0) - 65] || answer;
+        } else {
+          question.answer = question.choices.find(choice => choice.toLocaleLowerCase("vi") === answer.toLocaleLowerCase("vi")) || answer;
+        }
+        sections[question.section].push({
+          prompt: question.prompt,
+          choices: question.choices,
+          answer: question.answer,
+          explanation: question.explanation
+        });
+      };
+      const addInlineQuestion = columns => {
+        const question = { section, prompt: cleanOrdinal(columns.shift()), choices: [], answer: "", explanation: "" };
+        columns.forEach(column => {
+          const choice = column.match(/^[A-D][.)]\s*(.*)$/i);
+          const answer = column.match(/^(?:đáp án|answer)\s*:\s*(.*)$/i);
+          const explanation = column.match(/^(?:giải thích|explanation)\s*:\s*(.*)$/i);
+          if (choice) question.choices.push(choice[1].trim());
+          else if (answer) question.answer = answer[1].trim();
+          else if (explanation) question.explanation = explanation[1].trim();
+          else if (!question.answer && /^[A-D]$/i.test(column)) question.answer = column.toUpperCase();
+          else if (!question.answer && question.choices.length >= 2) question.answer = column;
+          else if (!question.explanation) question.explanation = column;
+        });
+        finishQuestion(question);
+      };
+
+      String(rawText).split(/\r?\n/).forEach(rawLine => {
+        const line = rawLine.trim();
+        if (!line) return;
+        const header = line.match(/^\[([^\]]+)\]$/);
+        if (header) {
+          flush();
+          section = normalizeExamSection(header[1]);
+          return;
+        }
+        if (section === "passage") {
+          passageLines.push(cleanOrdinal(line));
+          return;
+        }
+        const columns = line.split("|").map(part => part.trim()).filter(Boolean);
+        if (columns.length > 1) {
+          flush();
+          addInlineQuestion(columns);
+          return;
+        }
+        const option = line.match(/^[A-D][.)]\s*(.*)$/i);
+        if (option) {
+          if (!pending) pending = { section, prompt: "", choices: [], answer: "", explanation: "" };
+          pending.choices.push(option[1].trim());
+          return;
+        }
+        const answerLetter = line.match(/^([A-D])$/i);
+        if (answerLetter && pending) { pending.answer = answerLetter[1].toUpperCase(); return; }
+        const answer = line.match(/^(?:đáp án|answer)\s*:\s*(.*)$/i);
+        const explanation = line.match(/^(?:giải thích|explanation)\s*:\s*(.*)$/i);
+        if (answer && pending) { pending.answer = answer[1].trim(); return; }
+        if (explanation && pending) { pending.explanation = explanation[1].trim(); return; }
+
+        const prompt = cleanOrdinal(line);
+        if (section === "reading" && !/[?]\s*$/.test(prompt)) {
+          flush();
+          passageLines.push(prompt);
+          return;
+        }
+        const startsNewPrompt = /^\s*(?:(?:q(?:uestion)?\s*)?\d+[.)]|(?:question|câu)\s*\d+\s*[:.)-])\s*/i.test(rawLine) ||
+          /^(?:rewrite|complete|translate|choose|what|which|where|why|when|how|who|fill)\b/i.test(prompt);
+        if (pending && (pending.choices.length || startsNewPrompt)) flush();
+        if (pending) pending.prompt = `${pending.prompt} ${prompt}`.replace(/\s+/g, " ").trim();
+        else pending = { section, prompt, choices: [], answer: "", explanation: "" };
+      });
+      flush();
+      return { sections, passage: passageLines.join("\n").trim() };
+    }
+
+    function serializeExamRecord(record) {
+      const blocks = [];
+      if (record.passage) blocks.push(`[Đoạn đọc]\n${record.passage}`);
+      examSections.forEach(section => {
+        const questions = record.sections[section] || [];
+        if (!questions.length) return;
+        const lines = questions.map(question => {
+          const fields = [question.prompt, ...question.choices.map((choice, index) => `${String.fromCharCode(65 + index)}. ${choice}`)];
+          if (question.answer) fields.push(`Đáp án: ${question.answer}`);
+          if (question.explanation) fields.push(`Giải thích: ${question.explanation}`);
+          return fields.join(" | ");
+        });
+        blocks.push(`[${examSectionLabels[section]}]\n${lines.join("\n")}`);
+      });
+      return blocks.join("\n\n");
+    }
+
+    function renderIngestPreview(type, suppliedRecord) {
+      const target = document.getElementById("ingestPreviewContent");
+      if (!target) return;
+      let record = suppliedRecord;
+      if (!record) {
+        const config = {
+          vocabulary: { title: "vocabUnitTitle", input: "vocabRawInput" },
+          dictation: { title: "dictationUnitTitle", input: "dictationRawInput" },
+          exams: { title: "examUnitTitle", input: "examRawInput" }
+        }[type];
+        const title = document.getElementById(config.title).value.trim();
+        const raw = document.getElementById(config.input).value.trim();
+        if (!title || !raw) {
+          target.innerHTML = '<p class="preview-empty">Nhập tên Unit và nội dung để xem dữ liệu sau khi chuẩn hóa.</p>';
+          return;
+        }
+        try {
+          record = applyCoreStandard(type, normalizeIngestRecord(type, title, raw), document.getElementById("ingestLevelScale").value);
+        } catch (error) {
+          target.innerHTML = `<p class="preview-empty">${escapeHtml(error.message)}</p>`;
+          return;
+        }
+      }
+
+      let table = "";
+      if (type === "vocabulary") {
+        table = `<table class="preview-table"><thead><tr><th>Từ</th><th>Phiên âm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody>${record.words.map(item =>
+          `<tr><td>${escapeHtml(item.word)}</td><td>${escapeHtml(item.ipa)}</td><td>${escapeHtml(item.meaning)}</td><td>${escapeHtml(item.example)}</td></tr>`
+        ).join("")}</tbody></table>`;
+      } else if (type === "dictation") {
+        let paragraphNumber = 0;
+        const rows = record.paragraphs.flatMap((paragraph, pIndex) => {
+          paragraphNumber = pIndex + 1;
+          return (paragraph.match(/[^.!?]+[.!?]+(?:["')\]]*)|[^.!?]+$/g) || []).map(sentence =>
+            `<tr><td>${paragraphNumber}</td><td>${escapeHtml(sentence.trim())}</td></tr>`
+          );
+        });
+        table = `<table class="preview-table"><thead><tr><th>Đoạn</th><th>Câu đã chuẩn hóa</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+      } else {
+        const rows = examSections.flatMap(section => (record.sections[section] || []).map(question =>
+          `<tr><td>${escapeHtml(examSectionLabels[section])}</td><td>${escapeHtml(question.prompt)}${question.choices.length ? `<br><small>${escapeHtml(question.choices.join(" · "))}</small>` : ""}</td><td>${escapeHtml(question.answer)}</td></tr>`
+        ));
+        if (record.passage) rows.unshift(`<tr><td>Ngữ liệu</td><td>${escapeHtml(record.passage)}</td><td></td></tr>`);
+        table = `<table class="preview-table"><thead><tr><th>Phần</th><th>Câu hỏi / ngữ liệu</th><th>Đáp án</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+      }
+      const mainCount = type === "vocabulary" ? `${record.words.length} từ`
+        : type === "dictation" ? `${record.sentences.length} câu · ${record.paragraphs.length} đoạn`
+          : `${examSections.reduce((sum, section) => sum + record.sections[section].length, 0)} câu hỏi`;
+      const appendix = record.appendix && record.appendix.length
+        ? `<div class="preview-appendix"><b>📚 Appendix (${record.appendix.length} mục)</b><br>${record.appendix.map(escapeHtml).join("<br><br>")}</div>` : "";
+      const analysis = record.coreStandard;
+      const status = analysis.targetStatus;
+      const statusText = status === "within"
+        ? localizedText("Đạt dải mục tiêu biên tập 15–20% từ mới.", "Within the 15–20% editorial target.")
+        : status === "below"
+          ? localizedText("Dưới dải mục tiêu; cân nhắc thêm yếu tố mới phù hợp.", "Below target; consider adding suitable new language.")
+          : localizedText("Trên dải mục tiêu; cân nhắc bổ sung ngữ cảnh quen thuộc.", "Above target; consider adding familiar context.");
+      const unfamiliarTerms = analysis.unfamiliarTerms.length
+        ? `<p class="core-analysis-terms"><span class="lang-vi">Từ mới ước tính: </span><span class="lang-en">Estimated new terms: </span>${analysis.unfamiliarTerms.map(escapeHtml).join(", ")}</p>` : "";
+      const analysisMarkup = `<aside class="core-analysis ${status === "within" ? "aligned" : "warning"}">
+        <strong>🧭 ${localizedText("Phân tích theo Kim chỉ nam Krashen", "Krashen Standard analysis")}</strong>
+        <p><b>${escapeHtml(record.levelTag)}</b> · ${localizedText("Từ mới ước tính:", "Estimated new tokens:")} ${analysis.estimatedNewPercent}% (${analysis.newTokenCount}/${analysis.tokenCount})</p>
+        <p>${statusText}</p>${unfamiliarTerms}
+        <p>${localizedText("Ngưỡng cấp độ là gợi ý biên tập nội bộ dựa trên tỷ lệ từ mới, không phải đánh giá năng lực CEFR/IELTS hay kiến thức thực tế của từng học viên. A0 là nhãn tiền-A1; các chặng IELTS không quy đổi thành band điểm.", "Level bands are internal editorial suggestions based on estimated new-token share—not formal CEFR/IELTS assessments or a measure of an individual learner's knowledge. A0 is a pre-A1 internal label; IELTS stages do not convert to band scores.")}</p>
+      </aside>`;
+      target.innerHTML = `${analysisMarkup}<p class="preview-meta"><b>${escapeHtml(record.title)}</b> · Luồng chính: ${mainCount}</p>${table}${appendix}`;
+    }
+
+    function slugify(value) {
+      return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "unit";
+    }
+
+    function makeDataFile(type, records) {
+      const globals = {
+        vocabulary: ["FLASHCARD_DATA", { units: records }],
+        dictation: ["DICTATION_DATA", records],
+        exams: ["EXAM_DATA", records]
+      }[type];
+      return `window.${globals[0]} = ${JSON.stringify(globals[1], null, 2)};\n`;
+    }
+
+    function titleFor(key) {
+      if (key === "home") return "Tổng quan";
+      if (key === "resources") return "Tài nguyên gốc";
+      const module = availableModules.find(item => item.file === key);
+      return module ? module.name : "Module";
+    }
+
+    function renderCoreStandardCard() {
+      const principles = [
+        ["Acquisition vs. Learning", "Thụ đắc trước phân tích", "Acquisition before explicit analysis"],
+        ["Input Hypothesis · i+1", "Đầu vào hiểu được, vừa tầm", "Comprehensible, level-appropriate input"],
+        ["Affective Filter", "Môi trường an toàn, ít áp lực", "Supportive, low-stress environment"],
+        ["Natural Order", "Tôn trọng mức sẵn sàng", "Respect learner readiness"],
+        ["Monitor Hypothesis", "Tách phản xạ khỏi kiểm tra quy tắc", "Separate fluency from rule checking"]
+      ];
+      return `
+        <section class="card span-12 krashen-core-card" aria-labelledby="krashenCoreTitle">
+          <div class="krashen-core-header">
+            <div>
+              <p class="eyebrow">${localizedText("Chuẩn sư phạm cốt lõi", "Core Pedagogical Standard")}</p>
+              <h2 id="krashenCoreTitle">${localizedText("🧭 KIM CHỈ NAM GỐC: 5 NGUYÊN LÝ STEPHEN KRASHEN", "🧭 CORE PEDAGOGICAL STANDARD: STEPHEN KRASHEN'S 5 HYPOTHESES")}</h2>
+              <p>${localizedText("Chuẩn ưu tiên cao nhất cho biên soạn, kiểm duyệt, cá nhân hóa và xuất bản học liệu trong HENRY EDUTECH.", "The highest-priority standard for creating, reviewing, personalizing, and publishing learning materials across HENRY EDUTECH.")}</p>
+            </div>
+            <a class="button button-primary" href="00-TAI-NGUYEN-GOC/KRASHEN-MANIFESTO.md" target="_blank" rel="noopener noreferrer">${localizedText("Đọc KRASHEN-MANIFESTO.md", "Read the Krashen Manifesto")}</a>
+          </div>
+          <div class="krashen-core-rules">${principles.map((principle, index) => `
+            <div class="krashen-core-rule"><b>0${index + 1}</b><span>${escapeHtml(principle[0])}</span><small>${localizedText(principle[1], principle[2])}</small></div>
+          `).join("")}</div>
+          <p class="krashen-core-footer">${localizedText("Quy ước i+1 nội bộ: hướng tới 80–85% từ/cụm quen thuộc + 15–20% yếu tố mới; nghe hiểu và Chunking trước phân tích; tách lượt Fluency khỏi Accuracy/Monitor.", "Internal i+1 editorial target: aim for 80–85% familiar language + 15–20% new elements; prioritize listening comprehension and chunking before analysis; separate fluency practice from accuracy/monitoring.")}</p>
+        </section>`;
+    }
+
+    function renderHome() {
+      setActive("home");
+      document.getElementById("breadcrumbName").textContent = titleFor("home");
+      content.innerHTML = `
+        <section class="view">
+          <div class="hero">
+            <div><p class="eyebrow">Studio Workspace</p><h1>HENRY EDUTECH</h1><p class="hero-copy">Mở công cụ, quản lý học liệu và trình chiếu Canva trong cùng một không gian làm việc.</p></div>
+            <span class="pill">● Workspace sẵn sàng</span>
+          </div>
+          <div class="grid">
+            ${renderCoreStandardCard()}
+            <section class="card span-12" aria-labelledby="directInputTitle">
+              <div class="card-title"><div><h2 id="directInputTitle">📥 Trạm Nạp Nguyên Liệu Thô · Chuẩn hóa &amp; Phân tầng</h2><p>Nhận nhiều kiểu văn bản thô, lọc nhiễu, tách Appendix và xem trước dữ liệu theo schema chuẩn trước khi đồng bộ.</p></div></div>
+              <div class="ingest-tabs" role="tablist" aria-label="Loại dữ liệu cần nạp">
+                <button class="ingest-tab active" type="button" role="tab" aria-selected="true" data-ingest-tab="vocabulary">Từ vựng (tu-vung)</button>
+                <button class="ingest-tab" type="button" role="tab" aria-selected="false" data-ingest-tab="dictation">Luyện nghe (luyen-nghe)</button>
+                <button class="ingest-tab" type="button" role="tab" aria-selected="false" data-ingest-tab="exams">Ngữ pháp &amp; Đề thi (ngu-phap-de-thi)</button>
+              </div>
+              <div class="ingest-standard-banner">
+                <div>
+                  <strong>${localizedText("🧭 Chuẩn hóa theo Kim chỉ nam Krashen (i+1 & Chunking)", "🧭 Normalize with the Krashen Core Standard (i+1 & Chunking)")}</strong>
+                  <p>${localizedText("Mục tiêu biên tập 80–85% quen thuộc / 15–20% từ mới. Phân tích là ước tính trên kho từ tham chiếu; giáo viên duyệt trước khi phát hành.", "Editorial target: 80–85% familiar / 15–20% new language. This is a reference-corpus estimate; teachers must review before publishing.")}</p>
+                </div>
+                <label><span class="field-label">${localizedText("Thang gợi ý cấp độ", "Suggested level scale")}</span><select class="text-field" id="ingestLevelScale"><option value="cefr">CEFR · A0–C2</option><option value="ielts">IELTS · Pre-IELTS–Advanced</option></select></label>
+              </div>
+              <div class="ingest-panel" data-ingest-panel="vocabulary">
+                <label class="field-label" for="vocabUnitTitle">Tên Unit</label>
+                <input class="text-field" id="vocabUnitTitle" type="text" placeholder="Ví dụ: Unit 4: Our Customs and Traditions">
+                <label class="field-label" for="vocabRawInput">Danh sách từ vựng thô</label>
+                <textarea class="text-field" id="vocabRawInput" placeholder="Từ tiếng Anh | phiên âm | nghĩa tiếng Việt | câu ví dụ&#10;custom | /ˈkʌstəm/ | phong tục | We have a custom of visiting our grandparents."></textarea>
+                <p class="helper">Hỗ trợ dấu |, dạng “19. weave /wiːv/ (v) — dệt...” kèm ví dụ dòng sau, hoặc văn bản thô. Các mục Note / Grammar / Collocation... được tách vào Appendix.</p>
+              </div>
+              <div class="ingest-panel" data-ingest-panel="dictation" hidden>
+                <label class="field-label" for="dictationUnitTitle">Tên Unit / bài nghe</label>
+                <input class="text-field" id="dictationUnitTitle" type="text" placeholder="Ví dụ: Unit 4: Our Customs and Traditions">
+                <label class="field-label" for="dictationRawInput">Nội dung bài nghe tiếng Anh thô</label>
+                <textarea class="text-field" id="dictationRawInput" placeholder="English paragraph with sentences.&#10;A blank line starts another paragraph."></textarea>
+                <p class="helper">Tách đoạn theo dòng trống, tách câu theo dấu . ? !, bỏ tiêu đề / dòng nhiễu và chỉ giữ câu tiếng Anh ASCII. Appendix không đi vào bài nghe chính.</p>
+              </div>
+              <div class="ingest-panel" data-ingest-panel="exams" hidden>
+                <label class="field-label" for="examUnitTitle">Tên chuyên đề / Unit</label>
+                <input class="text-field" id="examUnitTitle" type="text" placeholder="Ví dụ: Unit 4 - Past Simple">
+                <label class="field-label" for="examRawInput">Danh sách câu hỏi trắc nghiệm / tự luận thô</label>
+                <textarea class="text-field" id="examRawInput" placeholder="[Ngữ pháp - Từ vựng]&#10;She _____ to school every day. | A. go | B. goes | C. going | D. went | B | Giải thích đáp án.&#10;&#10;[Viết lại câu]&#10;Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen him for two years."></textarea>
+                <p class="helper">Hỗ trợ câu hỏi + lựa chọn A-D cùng dòng hoặc nhiều dòng, có thể đánh số. Note / Grammar / Mở rộng... được chuyển sang Appendix; các tiêu đề và dòng phân cách sẽ được lọc.</p>
+              </div>
+              <div class="button-row">
+                <button class="button button-primary" id="ingestSave" type="button">✔ Nạp &amp; Đồng bộ ngay</button>
+                <button class="button" id="ingestExport" type="button">💾 Xuất tệp lưu vào 00-TAI-NGUYEN-GOC</button>
+              </div>
+              <section class="ingest-preview" id="ingestPreview" aria-live="polite">
+                <h3>👁 Xem trước dữ liệu đã chuẩn hóa</h3>
+                <div id="ingestPreviewContent"><p class="preview-empty">Nhập nội dung để xem dữ liệu sau khi chuẩn hóa.</p></div>
+              </section>
+              <p class="ingest-status" id="ingestStatus" role="status" aria-live="polite"></p>
+              <p class="helper">Trình duyệt tải tệp đúng tên chuẩn xuống máy; hãy chọn thư mục gốc tương ứng khi lưu tệp. Dữ liệu localStorage chỉ dùng chung trong cùng hồ sơ trình duyệt.</p>
+            </section>
+            <section class="card span-8">
+              <div class="card-title"><div><h2>Công cụ giảng dạy</h2><p>Mở module ngay trong khung làm việc này.</p></div><button class="text-link" id="refreshModules">Làm mới danh sách</button></div>
+              <input id="moduleFolderPicker" type="file" webkitdirectory multiple accept=".html,.htm" hidden>
+              <div class="module-grid" id="moduleCards"></div>
+            </section>
+            <section class="card span-4">
+              <div class="card-title"><div><h2>Google Drive</h2><p>Trạng thái liên kết lưu trên thiết bị này.</p></div></div>
+              <div class="drive-state"><span class="drive-icon">◉</span><div><strong id="driveCardStatus">Chưa cấu hình liên kết</strong><p>Liên kết thư mục chỉ là lối tắt. Đồng bộ tự động cần ứng dụng Google Drive API và xác thực OAuth.</p></div></div>
+              <label class="field-label" for="driveUrl">Liên kết thư mục Google Drive</label>
+              <input class="text-field" id="driveUrl" type="url" placeholder="https://drive.google.com/drive/folders/...">
+              <div class="button-row"><button class="button button-primary" id="saveDrive">Lưu liên kết</button><button class="button" id="openDrive">Mở Drive</button></div>
+              <p class="helper">Không tải lên hay đồng bộ tệp tự động. Liên kết được lưu bằng localStorage của trình duyệt.</p>
+            </section>
+            <section class="card span-8">
+              <div class="card-title"><div><h2>Trình chiếu Canva</h2><p>Dán liên kết thiết kế Canva để nhúng trong workspace.</p></div></div>
+              <label class="field-label" for="canvaUrl">Liên kết Canva</label>
+              <input class="text-field" id="canvaUrl" type="url" placeholder="https://www.canva.com/design/.../view">
+              <div class="button-row"><button class="button button-primary" id="embedCanva">Nhúng trình chiếu</button><button class="button" id="clearCanva">Xóa</button></div>
+              <p class="helper">Thiết kế cần được chia sẻ với quyền xem và cho phép nhúng. Một số liên kết Canva có thể không mở trong iframe.</p>
+              <div class="embed-wrap" id="canvaEmbed" style="margin-top:13px"><div class="embed-empty">Dán liên kết Canva để xem bài trình chiếu tại đây.</div></div>
+            </section>
+            <section class="card span-4">
+              <div class="card-title"><div><h2>Tài nguyên gốc</h2><p>Cấu trúc học liệu đã chuẩn hóa.</p></div><button class="text-link" id="openResources">Xem tất cả</button></div>
+              <div class="resource-list">${folders.slice(0,3).map(folder => `<div class="resource-row"><span class="resource-symbol">${escapeHtml(folder.icon)}</span><div class="resource-meta"><strong>${escapeHtml(folder.name)}</strong><code>${escapeHtml(folder.path)}</code></div></div>`).join("")}</div>
+            </section>
+          </div>
+        </section>`;
+      renderModuleCards();
+      bindHomeActions();
+      restoreIntegrations();
+    }
+
+    function renderModuleCards() {
+      const target = document.getElementById("moduleCards");
+      if (!target) return;
+      target.innerHTML = availableModules.map(module =>
+        `<button class="module-card" data-open-module="${escapeHtml(module.file)}"><span class="module-icon">${escapeHtml(module.icon || "◈")}</span><span><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small></span></button>`
+      ).join("");
+      target.querySelectorAll("[data-open-module]").forEach(button => button.addEventListener("click", () => openModule(button.dataset.openModule)));
+    }
+
+    function bindHomeActions() {
+      bindDirectInput();
+      document.getElementById("refreshModules").addEventListener("click", async () => {
+        if (window.location.protocol === "file:") {
+          const picker = document.getElementById("moduleFolderPicker");
+          picker.value = "";
+          picker.click();
+          return;
+        }
+        await discoverModules();
+        renderHome();
+        showToast("Đã làm mới danh sách module.");
+      });
+      document.getElementById("moduleFolderPicker").addEventListener("change", event => {
+        const files = Array.from(event.target.files || []);
+        const found = new Map(defaultModules.map(module => [module.file.toLowerCase(), module]));
+        files.forEach(file => {
+          const relativePath = file.webkitRelativePath || file.name;
+          const moduleFolderIndex = relativePath.indexOf(`${moduleDirectory}`);
+          if (moduleFolderIndex < 0) return;
+          const fileName = relativePath.slice(moduleFolderIndex + moduleDirectory.length);
+          if (!/^[^/\\]+\.html?$/i.test(fileName)) return;
+          const existing = found.get(fileName.toLowerCase());
+          found.set(fileName.toLowerCase(), existing || {
+            file: fileName,
+            name: fileName.replace(/\.html?$/i, "").replace(/[-_]/g, " "),
+            detail: "Module giảng dạy",
+            icon: "◈"
+          });
+        });
+        if (files.length && found.size === defaultModules.length) {
+          showToast("Không tìm thấy thêm tệp HTML. Hãy chọn thư mục 03-CONG-CU-GIANG-DAY.");
+          return;
+        }
+        availableModules = Array.from(found.values());
+        updateNavigation();
+        renderModuleCards();
+        showToast(`Đã nhận diện ${availableModules.length} module.`);
+      });
+      document.getElementById("openResources").addEventListener("click", renderResources);
+      document.getElementById("saveDrive").addEventListener("click", () => {
+        const input = document.getElementById("driveUrl");
+        const value = input.value.trim();
+        if (value && !isHttpUrl(value)) { showToast("Nhập liên kết HTTPS hợp lệ."); return; }
+        try {
+          if (value) localStorage.setItem("henry-drive-folder-url", value);
+          else localStorage.removeItem("henry-drive-folder-url");
+        } catch (error) { showToast("Không thể lưu liên kết Drive trong trình duyệt."); console.error(error); return; }
+        updateDriveStatus();
+        renderDriveCardStatus();
+        showToast(value ? "Đã lưu liên kết Drive trên thiết bị này." : "Đã xóa liên kết Drive.");
+      });
+      document.getElementById("openDrive").addEventListener("click", () => {
+        const value = document.getElementById("driveUrl").value.trim();
+        if (!isHttpUrl(value)) { showToast("Hãy nhập và lưu một liên kết Drive hợp lệ trước."); return; }
+        window.open(value, "_blank", "noopener,noreferrer");
+      });
+      document.getElementById("embedCanva").addEventListener("click", () => {
+        const value = document.getElementById("canvaUrl").value.trim();
+        if (!isCanvaUrl(value) || new URL(value).protocol !== "https:") { showToast("Hãy nhập liên kết HTTPS từ Canva."); return; }
+        try { localStorage.setItem("henry-canva-url", value); } catch (error) { console.warn("Không thể lưu liên kết Canva:", error); }
+        renderCanvaEmbed(value);
+      });
+      document.getElementById("clearCanva").addEventListener("click", () => {
+        try { localStorage.removeItem("henry-canva-url"); } catch (error) { console.warn("Không thể xóa liên kết Canva:", error); }
+        document.getElementById("canvaUrl").value = "";
+        document.getElementById("canvaEmbed").innerHTML = '<div class="embed-empty">Dán liên kết Canva để xem bài trình chiếu tại đây.</div>';
+      });
+    }
+
+    function renderDriveCardStatus() {
+      const el = document.getElementById("driveCardStatus");
+      if (!el) return;
+      const hasUrl = Boolean(document.getElementById("driveUrl").value.trim());
+      el.textContent = hasUrl ? "Đã lưu liên kết · chưa đồng bộ API" : "Chưa cấu hình liên kết";
+    }
+
+    function restoreIntegrations() {
+      try {
+        const driveUrl = localStorage.getItem("henry-drive-folder-url") || "";
+        const canvaUrl = localStorage.getItem("henry-canva-url") || "";
+        document.getElementById("driveUrl").value = driveUrl;
+        document.getElementById("canvaUrl").value = canvaUrl;
+        renderDriveCardStatus();
+        if (canvaUrl) renderCanvaEmbed(canvaUrl);
+      } catch (error) {
+        console.warn("Không thể khôi phục liên kết đã lưu:", error);
+      }
+    }
+
+    function isHttpUrl(value) {
+      try { return ["http:", "https:"].includes(new URL(value).protocol); } catch (error) { return false; }
+    }
+
+    function renderCanvaEmbed(value) {
+      const frame = document.createElement("iframe");
+      frame.className = "embed-frame";
+      frame.title = "Bài trình chiếu Canva";
+      frame.loading = "lazy";
+      frame.allow = "fullscreen; autoplay";
+      frame.src = toCanvaEmbedUrl(value);
+      const target = document.getElementById("canvaEmbed");
+      target.replaceChildren(frame);
+    }
+
+    function toCanvaEmbedUrl(value) {
+      const parsedUrl = new URL(value);
+      if (!isCanvaUrl(value)) return value;
+      return `${parsedUrl.origin}${parsedUrl.pathname}?embed`;
+    }
+
+    function isCanvaUrl(value) {
+      try {
+        const parsedUrl = new URL(value);
+        return ["http:", "https:"].includes(parsedUrl.protocol) &&
+          (parsedUrl.hostname === "canva.com" || parsedUrl.hostname.endsWith(".canva.com")) &&
+          !parsedUrl.username && !parsedUrl.password;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function createCanvaFrame(value, title) {
+      const frame = document.createElement("iframe");
+      frame.className = "embed-frame";
+      frame.title = title;
+      frame.allow = "fullscreen; autoplay";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.src = toCanvaEmbedUrl(value);
+      return frame;
+    }
+
+    function openCanvaPresentation(link) {
+      const dialog = document.getElementById("canvaPresentationDialog");
+      const title = document.getElementById("canvaPresentationTitle");
+      const frameHost = document.getElementById("canvaPresentationFrame");
+      const openTab = document.getElementById("canvaPresentationOpenTab");
+      title.textContent = link.title;
+      openTab.href = link.url;
+      frameHost.replaceChildren(createCanvaFrame(link.url, link.title));
+      dialog.showModal();
+    }
+
+    function restoreCloudSyncBundle() {
+      const bundle = window.HENRY_CLOUD_SYNC_BUNDLE;
+      if (!bundle || bundle.schemaVersion !== 1 || typeof bundle.exportedAt !== "string" ||
+        !bundle.storage || typeof bundle.storage !== "object" || Array.isArray(bundle.storage)) return;
+      let previousValues;
+      let previousMarker;
+      try {
+        if (localStorage.getItem(cloudSyncAppliedKey) === bundle.exportedAt) return;
+        previousValues = cloudSyncStorageKeys.map(key => [key, localStorage.getItem(key)]);
+        previousMarker = localStorage.getItem(cloudSyncAppliedKey);
+        cloudSyncStorageKeys.forEach(key => {
+          if (!Object.prototype.hasOwnProperty.call(bundle.storage, key)) {
+            throw new TypeError(`Cloud sync bundle is missing ${key}.`);
+          }
+          const value = bundle.storage[key];
+          if (value === null) localStorage.removeItem(key);
+          else {
+            const serialized = JSON.stringify(value);
+            if (serialized === undefined) throw new TypeError(`Cloud sync value for ${key} is not serializable.`);
+            localStorage.setItem(key, serialized);
+          }
+        });
+        localStorage.setItem(cloudSyncAppliedKey, bundle.exportedAt);
+      } catch (error) {
+        try {
+          if (!previousValues) throw error;
+          previousValues.forEach(([key, value]) => {
+            if (value === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+          });
+          if (previousMarker === null) localStorage.removeItem(cloudSyncAppliedKey);
+          else localStorage.setItem(cloudSyncAppliedKey, previousMarker);
+        } catch (rollbackError) {
+          if (rollbackError !== error) console.error("Could not roll back a partial Cloud Sync bundle restore:", rollbackError);
+        }
+        console.error("Could not restore the Cloud Sync bundle:", error);
+        showToast("Không thể áp dụng Gói Đồng Bộ; dữ liệu trên thiết bị được giữ nguyên.");
+      }
+    }
+
+    function exportPublishBundle() {
+      const storage = {};
+      cloudSyncStorageKeys.forEach(key => {
+        const saved = localStorage.getItem(key);
+        storage[key] = saved === null ? null : JSON.parse(saved);
+      });
+      const savedLinks = Array.isArray(storage["henry_smart_link_hub"]) ? storage["henry_smart_link_hub"] : [];
+      const bundle = {
+        schemaVersion: 1,
+        exportedAt: new Date().toISOString(),
+        storage,
+        learningMaterials: {
+          vocabulary: storage[sharedDataKeys.vocabulary],
+          dictation: storage[sharedDataKeys.dictation],
+          exams: storage[sharedDataKeys.exams],
+          customDictationLessons: storage.henry_dictation_custom_lessons
+        },
+        studentData: {
+          profiles: storage.henry_student_tracker_students,
+          mistakes: storage.henry_student_tracker_mistakes,
+          flashcardHistory: storage.henry_flashcard_mistake_history,
+          dictationHistory: storage.henry_dictation_mistake_history
+        },
+        canvaLinks: {
+          saved: savedLinks.filter(item => item && item.category === "canva"),
+          legacyUrl: storage["henry-canva-url"]
+        }
+      };
+      const source = `window.HENRY_CLOUD_SYNC_BUNDLE = ${JSON.stringify(bundle, null, 2)
+        .replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")};\n`;
+      const blobUrl = URL.createObjectURL(new Blob([source], { type: "text/javascript;charset=utf-8" }));
+      const download = document.createElement("a");
+      download.href = blobUrl;
+      download.download = "henry-cloud-sync.js";
+      document.body.append(download);
+      download.click();
+      download.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    }
+
+    document.getElementById("publishBundle").addEventListener("click", () => {
+      if (!window.confirm("Gói này chứa hồ sơ và dữ liệu học tập của học viên. Tệp sẽ chỉ được tải về, không tự tải lên. Chỉ đưa henry-cloud-sync.js lên kho GitHub riêng tư; không đăng dữ liệu cá nhân lên kho công khai hoặc Canva. Bạn muốn tiếp tục xuất?")) return;
+      try {
+        exportPublishBundle();
+        showToast("Đã xuất henry-cloud-sync.js; hãy lưu vào 00-TAI-NGUYEN-GOC để dùng trên thiết bị khác.");
+      } catch (error) {
+        console.error("Could not export the Publish Bundle:", error);
+        showToast("Không thể xuất gói đồng bộ; hãy kiểm tra dữ liệu đã lưu và quyền tải tệp.");
+      }
+    });
+
+    document.getElementById("canvaPresentationClose").addEventListener("click", () => {
+      document.getElementById("canvaPresentationDialog").close();
+    });
+    document.getElementById("canvaPresentationDialog").addEventListener("click", event => {
+      if (event.target === event.currentTarget) event.currentTarget.close();
+    });
+    document.getElementById("canvaPresentationDialog").addEventListener("close", () => {
+      document.getElementById("canvaPresentationFrame").replaceChildren();
+    });
+    document.getElementById("canvaPresentationFullscreen").addEventListener("click", async () => {
+      try {
+        await document.getElementById("canvaPresentationPanel").requestFullscreen();
+      } catch (error) {
+        console.error("Could not enter fullscreen presentation mode:", error);
+        showToast("Trình duyệt không cấp quyền toàn màn hình.");
+      }
+    });
+
+    function renderResources() {
+      setActive("resources");
+      document.getElementById("breadcrumbName").textContent = titleFor("resources");
+      const reference = window.HENRY_MASTER_REFERENCE;
+      const sections = reference && Array.isArray(reference.sections) ? reference.sections : [];
+      const bilingual = value => `<span class="lang-vi">${escapeHtml(value.vi)}</span><span class="lang-en">${escapeHtml(value.en)}</span>`;
+      const keywordButtons = reference && Array.isArray(reference.keywords) ? reference.keywords.map(keyword =>
+        `<button class="keyword-chip" type="button" data-master-keyword="${escapeHtml(keyword.query)}">${bilingual(keyword)}</button>`
+      ).join("") : "";
+      const sourceLinks = reference && Array.isArray(reference.sources) ? reference.sources.map(source =>
+        `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${bilingual(source.label)}</a>`
+      ).join("") : "";
+      const renderBlueprintItem = section => `
+        <article class="blueprint-item" data-blueprint-item="${escapeHtml(section.id)}">
+          <h3>${bilingual(section.title)}</h3>
+          <p>${bilingual(section.summary)}</p>
+          <ul>${section.bullets.map(bullet => `<li>${bilingual(bullet)}</li>`).join("")}</ul>
+          ${Array.isArray(section.formulas) ? `
+          <div class="blueprint-formulas">
+            <strong><span class="lang-vi">5 công thức vàng — diễn giải thực hành</span><span class="lang-en">Five golden formulas — practical adaptations</span></strong>
+            <ol>${section.formulas.map(formula => `<li><strong>${bilingual(formula.title)}</strong> — ${bilingual(formula.note)}</li>`).join("")}</ol>
+          </div>
+          <p class="blueprint-formula-note">${bilingual(section.formulaCaveat)}</p>` : ""}
+          <div class="blueprint-tags">${section.tags.slice(0, 7).map(tag => `<span class="blueprint-tag">${escapeHtml(tag)}</span>`).join("")}</div>
+        </article>`;
+      const blueprintItems = sections.map(renderBlueprintItem).join("");
+      const blueprintUnavailable = !sections.length;
+      content.innerHTML = `
+        <section class="view">
+          <div class="hero"><div><p class="eyebrow">Thư viện học liệu</p><h1>Quản lý tài nguyên gốc</h1><p class="hero-copy">Các thư mục nguồn để tập hợp nội dung từ Triway và học liệu nội bộ. Chọn “Sao chép đường dẫn” để dùng trong File Explorer.</p></div><span class="pill">4 thư mục chuẩn hóa</span></div>
+          <div class="grid">
+            ${renderCoreStandardCard()}
+            <section class="card span-12">
+              <div class="card-title"><div><h2>📘 Cẩm Nang Tham Chiếu Tổng Quát (Master Blueprint)</h2><p>Tra cứu các trụ cột học thuật, phân tầng năng lực, vận hành và phòng vệ rủi ro.</p></div><a class="text-link" href="00-TAI-NGUYEN-GOC/MASTER-BLUEPRINT.md" target="_blank" rel="noopener noreferrer">Mở cẩm nang</a></div>
+              ${blueprintUnavailable ? '<p class="resource-empty">Không tải được dữ liệu Master Blueprint. Hãy kiểm tra tệp master-reference.js.</p>' : `
+              <div class="master-controls">
+                <label class="master-control-search"><span class="field-label">Tìm kiếm thông minh</span><input class="text-field" id="masterSearch" type="search" placeholder="Tìm Krashen, i+1, CEFR, IELTS, bản quyền..." autocomplete="off"></label>
+                <label class="master-control-filter"><span class="field-label">Cấp độ</span><select class="text-field" id="masterLevel"><option value="">Tất cả cấp độ</option><option>A0</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option><option value="IELTS">IELTS</option></select></label>
+                <label class="master-control-filter"><span class="field-label">Phương pháp / chủ đề</span><select class="text-field" id="masterMethod"><option value="">Tất cả chủ đề</option><option value="krashen">Krashen / i+1</option><option value="dual-goals">Mục tiêu kép ESL</option><option value="cefr">CEFR / IELTS</option><option value="operations">Vận hành</option><option value="risk">Phòng vệ rủi ro</option></select></label>
+              </div>
+              <p class="field-label">Gợi ý từ khóa tra cứu nhanh</p>
+              <div class="master-keywords">${keywordButtons}</div>
+              <div class="blueprint-grid" id="blueprintResults">${blueprintItems}</div>
+              <p class="resource-empty" id="blueprintEmpty" hidden>Không tìm thấy chủ đề phù hợp với bộ lọc.</p>
+              <div class="master-sources"><strong class="helper">Nguồn tham khảo:</strong>${sourceLinks}</div>
+              <p class="helper">A0 là nhãn chẩn đoán nội bộ/tiền-A1, không phải bậc CEFR chính thức. Các giai đoạn IELTS là lộ trình nội bộ, không quy đổi cứng sang CEFR hoặc band score. Khung rủi ro không thay thế tư vấn pháp lý.</p>`}
+            </section>
+            <section class="card span-12">
+              <div class="card-title"><div><h2>🎨 Trạm Gọi Tài Liệu Canva Tức Thì</h2><p>Thêm, sửa, xóa, phân loại, tìm nhanh và trình chiếu học liệu Canva ngay trong HENRY EDUTECH; các liên kết khác vẫn được hỗ trợ.</p></div></div>
+              <form class="smart-link-form" id="smartLinkForm" novalidate>
+                <label class="smart-field-title"><span class="field-label">Tên tài liệu</span><input class="text-field" name="title" type="text" maxlength="120" required placeholder="Ví dụ: Audio luyện nghe Unit 3"></label>
+                <label class="smart-field-url"><span class="field-label">Đường dẫn (URL)</span><input class="text-field" name="url" type="url" required placeholder="https://..."></label>
+                <label class="smart-field-category"><span class="field-label">Phân loại</span><select class="text-field" name="category"><option value="drive">Google Drive</option><option value="canva">Canva</option><option value="audio">Audio</option><option value="video">Video</option><option value="other">Khác</option></select></label>
+                <label class="smart-field-notes"><span class="field-label">Ghi chú chuyên môn</span><input class="text-field" name="note" type="text" maxlength="500" placeholder="Mục tiêu, cấp độ, cách dùng trong buổi học..."></label>
+                <fieldset class="smart-field-tags" style="min-width:0;margin:0;padding:0;border:0">
+                  <legend class="field-label">Thẻ phân loại nhanh (có thể chọn nhiều)</legend>
+                  <div class="smart-tag-options" aria-label="Thẻ phân loại nhanh">
+                    <label class="smart-tag-option"><input name="tags" type="checkbox" value="A0-A2">#A0-A2</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="B1-B2">#B1-B2</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="IELTS">#IELTS</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="THCS-THPT">#THCS-THPT</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="Grammar">#Grammar</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="Speaking">#Speaking</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="Game">#Game</label>
+                  </div>
+                </fieldset>
+                <div class="smart-field-submit"><button class="button button-primary" id="smartLinkSubmit" type="submit">＋ Thêm liên kết</button><button class="button" id="cancelSmartLinkEdit" type="button" hidden>Hủy sửa</button></div>
+              </form>
+              <p class="ingest-status" id="smartLinkStatus" role="status" aria-live="polite"></p>
+              <div class="smart-link-tools">
+                <input class="text-field" id="smartLinkSearch" type="search" placeholder="Lọc liên kết đã lưu..." autocomplete="off" aria-label="Lọc liên kết đã lưu">
+                <select class="text-field" id="smartLinkTagFilter" aria-label="Lọc theo thẻ"><option value="">Tất cả thẻ</option><option value="A0-A2">#A0-A2</option><option value="B1-B2">#B1-B2</option><option value="IELTS">#IELTS</option><option value="THCS-THPT">#THCS-THPT</option><option value="Grammar">#Grammar</option><option value="Speaking">#Speaking</option><option value="Game">#Game</option></select>
+                <select class="text-field" id="smartLinkCategoryFilter" aria-label="Lọc theo phân loại"><option value="">Tất cả loại</option><option value="drive">Google Drive</option><option value="canva">Canva</option><option value="audio">Audio</option><option value="video">Video</option><option value="other">Khác</option></select>
+              </div>
+              <div class="resource-list" id="smartLinkList"></div>
+            </section>
+            ${folders.map(folder => `
+            <section class="card span-6">
+              <div class="card-title"><div><h2>${escapeHtml(folder.icon)} &nbsp;${escapeHtml(folder.name)}</h2><p>${escapeHtml(folder.note)}</p></div></div>
+              <div class="resource-row"><span class="resource-meta"><code>${escapeHtml(folder.path)}</code></span><button class="copy-button" data-copy-path="${escapeHtml(folder.path)}">Sao chép</button></div>
+              <p class="helper">Đường dẫn đầy đủ: D:\\HENRY-AI-STUDIO\\${escapeHtml(folder.path.replaceAll("/", "\\"))}</p>
+            </section>`).join("")}
+            <section class="card span-12"><div class="card-title"><div><h2>Quản lý tệp và đồng bộ</h2><p>Trang HTML tĩnh không có quyền duyệt hoặc di chuyển tệp trên máy tính.</p></div></div><p class="helper">Mở thư mục bằng File Explorer để thêm học liệu. Trạng thái Google Drive hiện chỉ lưu liên kết chia sẻ; muốn đồng bộ thật cần cấu hình OAuth và Drive API trên một backend hoặc ứng dụng được cấp quyền.</p></section>
+          </div>
+        </section>`;
+
+      if (blueprintUnavailable) console.error("Master Blueprint data is unavailable. Check 00-TAI-NGUYEN-GOC/master-reference.js.");
+
+      if (!blueprintUnavailable) {
+        const searchInput = document.getElementById("masterSearch");
+        const levelFilter = document.getElementById("masterLevel");
+        const methodFilter = document.getElementById("masterMethod");
+        const results = document.getElementById("blueprintResults");
+        const emptyState = document.getElementById("blueprintEmpty");
+        const renderBlueprintResults = () => {
+          const query = normalizeTextKey(searchInput.value);
+          const level = levelFilter.value;
+          const method = methodFilter.value;
+          const filteredSections = sections.filter(section => {
+            const searchable = new Set(normalizeTextKey([
+              section.title.vi, section.title.en, section.summary.vi, section.summary.en,
+              ...section.bullets.flatMap(bullet => [bullet.vi, bullet.en]),
+              ...(section.formulas || []).flatMap(formula => [formula.title.vi, formula.title.en, formula.note.vi, formula.note.en]),
+              section.formulaCaveat ? section.formulaCaveat.vi : "",
+              section.formulaCaveat ? section.formulaCaveat.en : "",
+              ...section.tags, ...section.methods
+            ].join(" ")).split(" "));
+            const matchesQuery = !query || query.split(" ").filter(Boolean).every(token => searchable.has(token));
+            return matchesQuery &&
+              (!level || section.levels.includes(level)) &&
+              (!method || section.methods.includes(method));
+          });
+          results.innerHTML = filteredSections.map(renderBlueprintItem).join("");
+          emptyState.hidden = filteredSections.length > 0;
+        };
+        searchInput.addEventListener("input", renderBlueprintResults);
+        levelFilter.addEventListener("change", renderBlueprintResults);
+        methodFilter.addEventListener("change", renderBlueprintResults);
+        content.querySelectorAll("[data-master-keyword]").forEach(button => button.addEventListener("click", () => {
+          searchInput.value = button.dataset.masterKeyword;
+          levelFilter.value = "";
+          methodFilter.value = "";
+          renderBlueprintResults();
+        }));
+      }
+
+      const smartLinkStorageKey = "henry_smart_link_hub";
+      const allowedLinkCategories = ["drive", "canva", "audio", "video", "other"];
+      const allowedCanvaTags = ["A0-A2", "B1-B2", "IELTS", "THCS-THPT", "Grammar", "Speaking", "Game"];
+      const categoryLabels = { drive: "Google Drive", canva: "Canva", audio: "Audio", video: "Video", other: "Khác" };
+      const smartLinkList = document.getElementById("smartLinkList");
+      const smartLinkStatus = document.getElementById("smartLinkStatus");
+      const smartLinkSearch = document.getElementById("smartLinkSearch");
+      const smartLinkTagFilter = document.getElementById("smartLinkTagFilter");
+      const smartLinkCategoryFilter = document.getElementById("smartLinkCategoryFilter");
+      const smartLinkForm = document.getElementById("smartLinkForm");
+      const smartLinkSubmit = document.getElementById("smartLinkSubmit");
+      const cancelSmartLinkEdit = document.getElementById("cancelSmartLinkEdit");
+      let smartLinks = [];
+      let smartLinksReadFailed = false;
+      let editingSmartLinkId = "";
+
+      function setSmartLinkStatus(message, isError) {
+        smartLinkStatus.textContent = message;
+        smartLinkStatus.classList.toggle("error", Boolean(isError));
+      }
+
+      function isValidSmartLink(item) {
+        if (!item || typeof item.id !== "string" || typeof item.title !== "string" || !item.title.trim() ||
+          typeof item.url !== "string" || !isHttpUrl(item.url) || !allowedLinkCategories.includes(item.category) ||
+          typeof item.note !== "string" || typeof item.createdAt !== "string" ||
+          (item.tags !== undefined && (!Array.isArray(item.tags) || item.tags.some(tag => !allowedCanvaTags.includes(tag))))) return false;
+        const parsedUrl = new URL(item.url);
+        return !parsedUrl.username && !parsedUrl.password;
+      }
+
+      function readSmartLinks() {
+        try {
+          const saved = localStorage.getItem(smartLinkStorageKey);
+          if (saved === null) return [];
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed) || parsed.some(item => !isValidSmartLink(item))) {
+            throw new TypeError("Saved Smart Link Hub data has an invalid format.");
+          }
+          return parsed;
+        } catch (error) {
+          smartLinksReadFailed = true;
+          console.error("Could not read Smart Link Hub data:", error);
+          return [];
+        }
+      }
+
+      function renderSmartLinks() {
+        const query = normalizeTextKey(smartLinkSearch.value);
+        const category = smartLinkCategoryFilter.value;
+        const tag = smartLinkTagFilter.value;
+        const filteredLinks = smartLinks.filter(item => {
+          const tags = Array.isArray(item.tags) ? item.tags : [];
+          const searchable = normalizeTextKey([item.title, item.url, item.note, categoryLabels[item.category], ...tags].join(" "));
+          return (!query || searchable.includes(query)) && (!category || item.category === category) && (!tag || tags.includes(tag));
+        });
+        smartLinkList.innerHTML = filteredLinks.length ? filteredLinks.map(item => `
+          <div class="resource-row smart-link-item">
+            <span class="resource-symbol">${item.category === "audio" ? "♫" : item.category === "video" ? "▶" : item.category === "canva" ? "▧" : "↗"}</span>
+            <span class="resource-meta"><strong>${escapeHtml(item.title)} <span class="blueprint-tag">${escapeHtml(categoryLabels[item.category])}</span></strong>
+              <code>${escapeHtml(item.url)}</code>${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
+              ${Array.isArray(item.tags) && item.tags.length ? `<span class="smart-link-tags">${item.tags.map(tagName => `<span class="blueprint-tag">#${escapeHtml(tagName)}</span>`).join("")}</span>` : ""}
+            </span>
+            <span class="smart-link-actions">
+              ${item.category === "canva" ? `<button class="button button-primary" type="button" data-present-smart-link="${escapeHtml(item.id)}">▶ Trình chiếu ngay</button>` : ""}
+              <a class="smart-link-open" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${item.category === "canva" ? "↗ Mở tab Canva" : "Mở liên kết"}</a>
+              <button class="copy-button" type="button" data-edit-smart-link="${escapeHtml(item.id)}">Sửa</button>
+              <button class="copy-button" type="button" data-delete-smart-link="${escapeHtml(item.id)}" title="Xóa liên kết">Xóa</button></span>
+          </div>`).join("") : `<p class="resource-empty">${smartLinksReadFailed ? "Không thể hiển thị liên kết vì dữ liệu đã lưu không đọc được." : smartLinks.length ? "Không có liên kết khớp với bộ lọc." : "Chưa có liên kết nào. Thêm liên kết đầu tiên ở phía trên."}</p>`;
+        smartLinkList.querySelectorAll("[data-present-smart-link]").forEach(button => button.addEventListener("click", () => {
+          const item = smartLinks.find(link => link.id === button.dataset.presentSmartLink);
+          if (item) openCanvaPresentation(item);
+        }));
+        smartLinkList.querySelectorAll("[data-edit-smart-link]").forEach(button => button.addEventListener("click", () => {
+          const item = smartLinks.find(link => link.id === button.dataset.editSmartLink);
+          if (!item) return;
+          editingSmartLinkId = item.id;
+          smartLinkForm.elements.namedItem("title").value = item.title;
+          smartLinkForm.elements.namedItem("url").value = item.url;
+          smartLinkForm.elements.namedItem("category").value = item.category;
+          smartLinkForm.elements.namedItem("note").value = item.note;
+          const selectedTags = Array.isArray(item.tags) ? item.tags : [];
+          smartLinkForm.querySelectorAll('input[name="tags"]').forEach(input => {
+            input.checked = selectedTags.includes(input.value);
+          });
+          smartLinkSubmit.textContent = "💾 Cập nhật liên kết";
+          cancelSmartLinkEdit.hidden = false;
+          smartLinkForm.elements.namedItem("title").focus();
+        }));
+        smartLinkList.querySelectorAll("[data-delete-smart-link]").forEach(button => button.addEventListener("click", () => {
+          const nextLinks = smartLinks.filter(item => item.id !== button.dataset.deleteSmartLink);
+          try {
+            localStorage.setItem(smartLinkStorageKey, JSON.stringify(nextLinks));
+            smartLinks = nextLinks;
+            if (editingSmartLinkId === button.dataset.deleteSmartLink) resetSmartLinkForm();
+            setSmartLinkStatus("Đã xóa liên kết đã lưu.", false);
+            renderSmartLinks();
+          } catch (error) {
+            console.error("Could not delete Smart Link Hub entry:", error);
+            setSmartLinkStatus("Không thể cập nhật kho liên kết trong localStorage.", true);
+          }
+        }));
+      }
+
+      function resetSmartLinkForm() {
+        editingSmartLinkId = "";
+        smartLinkForm.reset();
+        smartLinkForm.querySelectorAll('input[name="tags"]').forEach(input => { input.checked = false; });
+        smartLinkSubmit.textContent = "＋ Thêm liên kết";
+        cancelSmartLinkEdit.hidden = true;
+      }
+
+      smartLinks = readSmartLinks();
+      if (smartLinksReadFailed) setSmartLinkStatus("Không thể đọc kho liên kết; dữ liệu lưu có thể bị lỗi hoặc trình duyệt chặn localStorage.", true);
+      renderSmartLinks();
+      smartLinkSearch.addEventListener("input", renderSmartLinks);
+      smartLinkTagFilter.addEventListener("change", renderSmartLinks);
+      smartLinkCategoryFilter.addEventListener("change", renderSmartLinks);
+      cancelSmartLinkEdit.addEventListener("click", resetSmartLinkForm);
+      smartLinkForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (smartLinksReadFailed) {
+          setSmartLinkStatus("Không thể lưu khi dữ liệu kho liên kết hiện tại chưa đọc được; hãy sao lưu hoặc sửa dữ liệu trước.", true);
+          return;
+        }
+        const title = form.elements.namedItem("title").value.trim();
+        const rawUrl = form.elements.namedItem("url").value.trim();
+        const category = form.elements.namedItem("category").value;
+        const note = form.elements.namedItem("note").value.trim();
+        const tags = Array.from(form.querySelectorAll('input[name="tags"]:checked'), input => input.value);
+        if (!title) { setSmartLinkStatus("Vui lòng nhập tên tài liệu.", true); return; }
+        if (!isHttpUrl(rawUrl)) { setSmartLinkStatus("URL không hợp lệ. Chỉ chấp nhận liên kết HTTP hoặc HTTPS.", true); return; }
+        if (!allowedLinkCategories.includes(category)) { setSmartLinkStatus("Hãy chọn một phân loại hợp lệ.", true); return; }
+        const parsedUrl = new URL(rawUrl);
+        if (parsedUrl.username || parsedUrl.password) { setSmartLinkStatus("URL không được chứa thông tin đăng nhập.", true); return; }
+        if (tags.some(tag => !allowedCanvaTags.includes(tag))) { setSmartLinkStatus("Thẻ phân loại không hợp lệ.", true); return; }
+        if (category === "canva" && (!isCanvaUrl(rawUrl) || parsedUrl.protocol !== "https:")) {
+          setSmartLinkStatus("Canva cần đường dẫn HTTPS hợp lệ từ canva.com.", true);
+          return;
+        }
+        const existing = editingSmartLinkId ? smartLinks.find(item => item.id === editingSmartLinkId) : null;
+        const updatedLink = {
+          id: existing ? existing.id : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+          title,
+          url: parsedUrl.href,
+          category,
+          note,
+          tags,
+          createdAt: existing ? existing.createdAt : new Date().toISOString(),
+          ...(existing ? { updatedAt: new Date().toISOString() } : {})
+        };
+        const nextLinks = existing
+          ? smartLinks.map(item => item.id === existing.id ? updatedLink : item)
+          : [updatedLink, ...smartLinks];
+        try {
+          localStorage.setItem(smartLinkStorageKey, JSON.stringify(nextLinks));
+          smartLinks = nextLinks;
+          smartLinksReadFailed = false;
+          resetSmartLinkForm();
+          setSmartLinkStatus(existing ? "Đã cập nhật liên kết." : "Đã lưu liên kết trên thiết bị này.", false);
+          renderSmartLinks();
+        } catch (error) {
+          console.error("Could not save Smart Link Hub entry:", error);
+          setSmartLinkStatus("Không thể lưu kho liên kết trong localStorage.", true);
+        }
+      });
+
+      content.querySelectorAll("[data-copy-path]").forEach(button => button.addEventListener("click", async () => {
+        const absolute = `D:\\HENRY-AI-STUDIO\\${button.dataset.copyPath.replaceAll("/", "\\")}`;
+        try { await navigator.clipboard.writeText(absolute); showToast("Đã sao chép đường dẫn thư mục."); }
+        catch (error) { showToast("Trình duyệt không cấp quyền clipboard."); console.warn("Không thể sao chép đường dẫn:", error); }
+      }));
+    }
+
+    function openModule(file) {
+      const module = availableModules.find(item => item.file === file);
+      setActive(file);
+      document.getElementById("breadcrumbName").textContent = titleFor(file);
+      content.innerHTML = `
+        <section class="view">
+          <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule">Tải lại module</button></div>
+          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${moduleDirectory}${encodeURIComponent(file)}"></iframe></div>
+        </section>`;
+      document.getElementById("reloadModule").addEventListener("click", () => {
+        const frame = document.getElementById("moduleFrame");
+        frame.src = `${moduleDirectory}${encodeURIComponent(file)}`;
+      });
+    }
+
+    async function discoverModules() {
+      const found = new Map(defaultModules.map(module => [module.file.toLowerCase(), module]));
+      if (window.location.protocol !== "file:") {
+        try {
+          const response = await fetch("modules.json", { cache: "no-store" });
+          if (response.ok) {
+            const manifest = await response.json();
+            if (Array.isArray(manifest)) manifest.forEach(entry => {
+              if (entry && typeof entry.file === "string" && /\.html?$/i.test(entry.file) && !entry.file.includes("/") && !entry.file.includes("\\")) {
+                const file = entry.file;
+                found.set(file.toLowerCase(), { file, name: entry.name || file.replace(/\.html?$/i, ""), detail: entry.detail || "Module giảng dạy", icon: entry.icon || "◈" });
+              }
+            });
+          }
+        } catch (error) {
+          if (error.name !== "TypeError") console.warn("Không đọc được modules.json:", error);
+        }
+        try {
+          const response = await fetch(moduleDirectory, { cache: "no-store" });
+          if (response.ok) {
+            const html = await response.text();
+            const documentListing = new DOMParser().parseFromString(html, "text/html");
+            documentListing.querySelectorAll("a[href]").forEach(anchor => {
+              let file = "";
+              try { file = decodeURIComponent(new URL(anchor.getAttribute("href"), window.location.href).pathname.split("/").pop()); } catch (error) { return; }
+              if (/\.html?$/i.test(file) && !found.has(file.toLowerCase())) {
+                found.set(file.toLowerCase(), { file, name: file.replace(/\.html?$/i, "").replace(/[-_]/g, " "), detail: "Module giảng dạy", icon: "◈" });
+              }
+            });
+          }
+        } catch (error) {
+          if (error.name !== "TypeError") console.warn("Không thể quét thư mục module:", error);
+        }
+      }
+      availableModules = Array.from(found.values());
+      updateNavigation();
+    }
+
+    mainNav.querySelector('[data-view="home"]').addEventListener("click", renderHome);
+    mainNav.querySelector('[data-view="resources"]').addEventListener("click", renderResources);
+    restoreCloudSyncBundle();
+    updateDriveStatus();
+    updateNavigation();
+    renderHome();
+    discoverModules().then(() => { if (activeView === "home") renderModuleCards(); });
+  </script>
+</body>
+</html>

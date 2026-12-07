@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>HENRY EDUTECH | Cá nhân hóa &amp; Học viên</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #172033;
+      background: #f5f7fb;
+      --ink: #111827;
+      --muted: #748096;
+      --line: #e7eaf0;
+      --brand: #5b5ce2;
+      --brand-soft: #eeefff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .page { width: min(1240px,100%); margin: 0 auto; padding: 28px 28px 52px; }
+    .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 22px; }
+    .eyebrow { margin: 0 0 8px; color: var(--brand); font-size: 10px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 0; color: #111827; font-size: clamp(24px,3vw,32px); letter-spacing: -.04em; }
+    .hero-copy { max-width: 700px; margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .brand-subtitle { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid #e6e8f4; border-radius: 999px; color: #4b50ba; background: #f5f5ff; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 15px; }
+    .card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 3px 12px #17203306; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+    .card-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+    .card-title h2 { margin: 0; font-size: 14px; letter-spacing: -.01em; }
+    .card-title p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .field-label { display: block; margin: 10px 0 5px; color: #39445a; font-size: 10px; font-weight: 750; }
+    .field { width: 100%; min-height: 37px; padding: 9px 10px; border: 1px solid #dfe3eb; border-radius: 8px; color: #243047; background: white; font-size: 11px; }
+    textarea.field { min-height: 67px; resize: vertical; line-height: 1.55; }
+    .field:focus { outline: 3px solid #818cf822; border-color: #818cf8; }
+    .button { min-height: 34px; padding: 8px 11px; border: 1px solid #e2e5ed; border-radius: 8px; color: #354158; background: white; font-size: 10px; font-weight: 750; }
+    .button:hover { border-color: #c6c7f7; color: #4f46e5; }
+    .primary { border-color: #5657d9; color: white; background: #5657d9; }
+    .primary:hover { border-color: #4546c4; color: white; background: #4546c4; }
+    .danger { color: #be123c; border-color: #fecdd3; background: #fff7f8; }
+    .success { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
+    .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 11px; }
+    .helper { margin: 8px 0 0; color: #81899a; font-size: 10px; line-height: 1.6; }
+    .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 11px; }
+    .form-grid .wide { grid-column: span 2; }
+    .student-select { width: min(260px,100%); min-height: 34px; padding: 7px 9px; border: 1px solid #dfe3eb; border-radius: 8px; color: #354158; background: white; font-size: 10px; }
+    .student-list, .mistake-list { display: grid; gap: 8px; }
+    .student-row { padding: 11px; border: 1px solid #edf0f5; border-radius: 10px; background: #fff; }
+    .student-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .student-top strong { display: block; font-size: 11px; }
+    .student-meta { margin-top: 4px; color: #81899a; font-size: 10px; }
+    .progress-track { height: 7px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: #edf0f6; }
+    .progress-bar { height: 100%; border-radius: inherit; background: linear-gradient(90deg,#6366f1,#38bdf8); }
+    .mistake-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 11px; border: 1px solid #edf0f5; border-radius: 10px; background: white; }
+    .mistake-row.resolved { background: #f8fafc; opacity: .8; }
+    .mistake-row strong { display: block; color: #253148; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+    .mistake-row p { margin: 4px 0 0; color: #6f7a8e; font-size: 10px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .mistake-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; color: #81899a; font-size: 9px; }
+    .tag { padding: 3px 6px; border-radius: 999px; color: #5555b7; background: #f0f0ff; font-weight: 750; }
+    .empty { margin: 0; padding: 17px; border: 1px dashed #dfe3eb; border-radius: 9px; color: #81899a; text-align: center; font-size: 10px; line-height: 1.6; }
+    .notice { min-height: 16px; margin: 9px 0 0; color: #526078; font-size: 10px; line-height: 1.5; }
+    .notice.error { color: #be123c; }
+    .report { padding: 21px; border: 1px solid #e2e8f0; border-radius: 13px; background: linear-gradient(145deg,#fff,#f8faff); }
+    .report-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; padding-bottom: 14px; border-bottom: 1px solid #e7eaf0; }
+    .report h3 { margin: 0; color: #242d42; font-size: 20px; letter-spacing: -.03em; }
+    .report-sub { margin: 5px 0 0; color: #7a8497; font-size: 10px; }
+    .report-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin: 15px 0; }
+    .stat { padding: 11px; border: 1px solid #edf0f5; border-radius: 10px; background: white; }
+    .stat b { display: block; color: #4f46e5; font-size: 20px; }
+    .stat span { color: #7a8497; font-size: 9px; }
+    .report h4 { margin: 15px 0 6px; color: #384258; font-size: 11px; }
+    .report-copy { margin: 0; color: #5f6b80; font-size: 11px; line-height: 1.7; white-space: pre-wrap; }
+    .report ul { margin: 0; padding-left: 18px; color: #5f6b80; font-size: 10px; line-height: 1.7; }
+    .footnote { margin: 12px 0 0; color: #81899a; font-size: 9px; line-height: 1.6; }
+    @media (max-width: 850px) { .span-7,.span-5 { grid-column: span 12; } }
+    @media (max-width: 580px) {
+      .page { padding: 22px 13px 35px; }
+      .hero { flex-direction: column; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .wide { grid-column: span 1; }
+      .student-top,.report-head { flex-direction: column; }
+      .report-stats { grid-template-columns: 1fr; }
+      .mistake-row { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #reportPreview, #reportPreview * { visibility: visible; }
+      #reportPreview { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; box-shadow: none; }
+      #reportPreview .report { border: 0; box-shadow: none; }
+      .print-hide { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">HENRY EDUTECH</p>
+        <h1>HENRY EDUTECH</h1>
+        <p class="brand-subtitle">Studio Workspace</p>
+        <p class="hero-copy"><strong>Cá nhân hóa &amp; Học viên.</strong> Theo dõi hồ sơ, biến lỗi thường gặp thành lộ trình ôn tập riêng, đóng gói bài học độc lập và gửi báo cáo tiến độ rõ ràng tới phụ huynh.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><button type="button" class="henry-language-toggle" data-language-toggle>🌐 VI | EN</button><span class="badge">♙ THEO DÕI HỌC VIÊN</span></div>
+    </header>
+
+    <div class="grid">
+      <section class="card span-7">
+        <div class="card-title">
+          <div><h2>👩‍🎓 Hồ sơ học viên</h2><p>Thêm, cập nhật tiến độ và lưu mục tiêu học tập trên thiết bị này.</p></div>
+          <button class="button" id="newStudentBtn" type="button">＋ Học viên mới</button>
+        </div>
+        <form id="studentForm">
+          <input id="studentId" type="hidden">
+          <div class="form-grid">
+            <label><span class="field-label">Tên học viên</span><input class="field" id="studentName" required maxlength="100" placeholder="Ví dụ: Nguyễn Minh Anh"></label>
+            <label><span class="field-label">Trình độ / Lớp</span><input class="field" id="studentLevel" maxlength="100" placeholder="Ví dụ: Tiếng Anh 8 · A2"></label>
+            <label class="wide"><span class="field-label">Mục tiêu cá nhân</span><textarea class="field" id="studentGoal" maxlength="500" placeholder="Ví dụ: Tự tin nghe hiểu và mở rộng vốn từ theo chủ đề"></textarea></label>
+            <label class="wide"><span class="field-label">Lỗ hổng kiến thức cần bổ sung</span><textarea class="field" id="studentGaps" maxlength="1000" placeholder="Mỗi dòng một từ, câu hoặc chủ điểm cần ôn"></textarea></label>
+            <label><span class="field-label">Tiến độ hoàn thành (%)</span><input class="field" id="studentProgress" type="number" min="0" max="100" step="1" value="0"></label>
+            <label><span class="field-label">Nhận xét của giáo viên</span><input class="field" id="studentComment" maxlength="500" placeholder="Nhận xét ngắn cho phụ huynh"></label>
+          </div>
+          <div class="button-row"><button class="button primary" id="saveStudentBtn" type="submit">Lưu hồ sơ</button><button class="button" id="cancelStudentEdit" type="button" hidden>Hủy chỉnh sửa</button></div>
+        </form>
+        <div class="student-list" id="studentList" style="margin-top:14px"></div>
+        <p class="footnote">Hồ sơ được lưu cục bộ trong trình duyệt, không tự động tải lên máy chủ.</p>
+      </section>
+
+      <section class="card span-5">
+        <div class="card-title">
+          <div><h2>🧠 Kho lỗ hổng kiến thức</h2><p>Đồng bộ mục cần ôn từ Flashcard/Dictation hoặc nhập ghi chú của giáo viên.</p></div>
+        </div>
+        <label class="field-label" for="mistakeStudent">Gắn mục ôn tập cho học viên</label>
+        <select class="field" id="mistakeStudent"></select>
+        <form id="mistakeForm">
+          <div class="form-grid">
+            <label><span class="field-label">Loại lỗ hổng</span><select class="field" id="mistakeType"><option value="vocabulary">Từ vựng</option><option value="sentence">Câu / chính tả</option><option value="grammar">Ngữ pháp</option></select></label>
+            <label><span class="field-label">Từ / câu / chủ điểm</span><input class="field" id="mistakePrompt" required maxlength="300" placeholder="Nội dung cần luyện"></label>
+            <label class="wide"><span class="field-label">Đáp án / nghĩa / gợi ý</span><textarea class="field" id="mistakeAnswer" maxlength="1000" placeholder="Đáp án đúng, nghĩa hoặc gợi ý"></textarea></label>
+            <label class="wide"><span class="field-label">Ghi chú thêm</span><input class="field" id="mistakeNote" maxlength="300" placeholder="Nguồn, chủ điểm, lỗi học viên hay mắc"></label>
+          </div>
+          <div class="button-row"><button class="button primary" type="submit">＋ Thêm vào lộ trình</button><button class="button" id="syncMistakes" type="button">⟳ Đồng bộ lịch sử học</button></div>
+        </form>
+        <p class="notice" id="storageNotice" role="status" aria-live="polite"></p>
+        <div class="mistake-list" id="mistakeList" style="margin-top:12px"></div>
+      </section>
+
+      <section class="card span-6">
+        <div class="card-title">
+          <div><h2>📦 Đóng gói &amp; thương mại hóa</h2><p>Tạo một tệp HTML độc lập, có Flashcard, Dictation, bài tập vá lỗ hổng và màn hình kích hoạt.</p></div>
+        </div>
+        <label class="field-label" for="packageStudent">Học viên</label>
+        <select class="student-select" id="packageStudent"></select>
+        <div class="form-grid" style="margin-top:6px">
+          <label><span class="field-label">Mã kích hoạt (License Key)</span><input class="field" id="licenseKey" maxlength="100" autocomplete="off" placeholder="Ví dụ: HENRY-MA-2026"></label>
+          <label><span class="field-label">Ngày hết hạn</span><input class="field" id="expirationDate" type="date"></label>
+        </div>
+        <div class="button-row"><button class="button primary" id="exportPackage" type="button">📦 Xuất Gói Học Cá Nhân (.html)</button></div>
+        <p class="helper">Tệp xuất chứa nội dung học đã chọn và chạy độc lập, không cần kết nối Tracker. Khóa phía trình duyệt phù hợp cấp quyền cơ bản; không thể chống sửa mã nguồn khi phát hành HTML tĩnh.</p>
+        <p class="notice" id="packageNotice" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card span-6">
+        <div class="card-title">
+          <div><h2>📊 Báo cáo tiến độ phụ huynh</h2><p>Xem trước mức độ hoàn thành, điểm yếu đã cải thiện và nhận xét giáo viên.</p></div>
+        </div>
+        <label class="field-label" for="reportStudent">Học viên</label>
+        <select class="student-select" id="reportStudent"></select>
+        <div class="button-row print-hide"><button class="button" id="printReport" type="button">🖨 In báo cáo</button><button class="button primary" id="copyReport" type="button">📋 Copy gửi Zalo</button></div>
+        <p class="notice" id="reportNotice" role="status" aria-live="polite"></p>
+        <div id="reportPreview" style="margin-top:12px"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../henry-i18n.js"></script>
+  <script>
+    'use strict';
+    const STORAGE_KEYS = {
+      students: 'henry_student_tracker_students',
+      mistakes: 'henry_student_tracker_mistakes',
+      flashcardHistory: 'henry_flashcard_mistake_history',
+      dictationHistory: 'henry_dictation_mistake_history'
+    };
+    const STUDENT_LABEL = 'Cá nhân hóa & Học viên';
+    let students = loadArray(STORAGE_KEYS.students, 'hồ sơ học viên');
+    let mistakes = loadArray(STORAGE_KEYS.mistakes, 'kho lỗ hổng');
+    let editingStudentId = '';
+    let selectedStudentId = '';
+    let lastReportText = '';
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, (char) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+
+    function loadArray(key, label) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || '[]');
+        if (!Array.isArray(value)) throw new Error('Dữ liệu không đúng định dạng mảng.');
+        return value;
+      } catch (error) {
+        console.error('Không thể đọc ' + label + ':', error);
+        showNotice('storageNotice', 'Không thể đọc ' + label + ' từ bộ nhớ trình duyệt.', true);
+        return [];
+      }
+    }
+
+    function saveArray(key, value, label) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (error) {
+        console.error('Không thể lưu ' + label + ':', error);
+        showNotice('storageNotice', 'Không thể lưu ' + label + '. Hãy kiểm tra dung lượng hoặc cài đặt trình duyệt.', true);
+        return false;
+      }
+    }
+
+    function showNotice(id, message, isError) {
+      const element = document.getElementById(id);
+      if (!element) return;
+      element.textContent = message;
+      element.classList.toggle('error', Boolean(isError));
+    }
+
+    function makeId() {
+      return 'student-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function activeStudent() {
+      return students.find((student) => student.id === selectedStudentId) || students[0] || null;
+    }
+
+    function render() {
+      if (!students.some((student) => student.id === selectedStudentId)) selectedStudentId = students[0] ? students[0].id : '';
+      renderStudentList();
+      renderStudentSelects();
+      renderMistakes();
+      renderReport();
+    }
+
+    function renderStudentSelects() {
+      const selects = ['mistakeStudent', 'packageStudent', 'reportStudent'];
+      const options = students.map((student) =>
+        '<option value="' + escapeHtml(student.id) + '">' + escapeHtml(student.name || 'Học viên') + '</option>'
+      ).join('');
+      selects.forEach((id) => {
+        const select = document.getElementById(id);
+        const previous = select.value;
+        select.innerHTML = students.length ? options : '<option value="">Thêm hồ sơ học viên trước</option>';
+        select.disabled = !students.length;
+        const selected = students.some((student) => student.id === previous) ? previous : selectedStudentId;
+        if (selected) select.value = selected;
+      });
+    }
+
+    function renderStudentList() {
+      const target = document.getElementById('studentList');
+      if (!students.length) {
+        target.innerHTML = '<p class="empty">Chưa có hồ sơ. Hãy nhập thông tin phía trên để bắt đầu cá nhân hóa lộ trình.</p>';
+        return;
+      }
+      target.innerHTML = students.map((student) => {
+        const progress = Math.max(0, Math.min(100, Number(student.progress) || 0));
+        const assignedCount = mistakes.filter((item) => item.studentId === student.id && item.needsReview !== false).length;
+        return '<article class="student-row"><div class="student-top"><div><strong>' + escapeHtml(student.name) +
+          '</strong><div class="student-meta">' + escapeHtml(student.level || 'Chưa đặt trình độ') + ' · ' + progress + '% hoàn thành · ' +
+          assignedCount + ' mục cần ôn</div></div><div class="button-row" style="margin:0"><button class="button" type="button" data-edit-student="' +
+          escapeHtml(student.id) + '">Sửa</button><button class="button danger" type="button" data-delete-student="' +
+          escapeHtml(student.id) + '">Xóa</button></div></div><div class="progress-track" aria-label="Tiến độ ' + progress +
+          '%"><div class="progress-bar" style="width:' + progress + '%"></div></div></article>';
+      }).join('');
+      target.querySelectorAll('[data-edit-student]').forEach((button) => button.addEventListener('click', () => editStudent(button.dataset.editStudent)));
+      target.querySelectorAll('[data-delete-student]').forEach((button) => button.addEventListener('click', () => deleteStudent(button.dataset.deleteStudent)));
+    }
+
+    function resetStudentForm() {
+      document.getElementById('studentForm').reset();
+      document.getElementById('studentId').value = '';
+      document.getElementById('studentProgress').value = '0';
+      editingStudentId = '';
+      document.getElementById('saveStudentBtn').textContent = 'Lưu hồ sơ';
+      document.getElementById('cancelStudentEdit').hidden = true;
+    }
+
+    function editStudent(id) {
+      const student = students.find((item) => item.id === id);
+      if (!student) return;
+      editingStudentId = id;
+      document.getElementById('studentId').value = id;
+      document.getElementById('studentName').value = student.name || '';
+      document.getElementById('studentLevel').value = student.level || '';
+      document.getElementById('studentGoal').value = student.goal || '';
+      document.getElementById('studentGaps').value = student.gaps || '';
+      document.getElementById('studentProgress').value = String(Math.max(0, Math.min(100, Number(student.progress) || 0)));
+      document.getElementById('studentComment').value = student.comment || '';
+      document.getElementById('saveStudentBtn').textContent = 'Lưu thay đổi';
+      document.getElementById('cancelStudentEdit').hidden = false;
+      document.getElementById('studentName').focus();
+    }
+
+    function deleteStudent(id) {
+      const student = students.find((item) => item.id === id);
+      if (!student || !window.confirm('Xóa hồ sơ ' + student.name + '? Các mục ôn tập sẽ được giữ lại ở trạng thái chưa gán.')) return;
+      const nextStudents = students.filter((item) => item.id !== id);
+      const nextMistakes = mistakes.map((item) => item.studentId === id ? Object.assign({}, item, { studentId: '' }) : item);
+      if (!saveArray(STORAGE_KEYS.students, nextStudents, 'hồ sơ học viên')) return;
+      if (!saveArray(STORAGE_KEYS.mistakes, nextMistakes, 'kho lỗ hổng')) return;
+      students = nextStudents;
+      mistakes = nextMistakes;
+      if (editingStudentId === id) resetStudentForm();
+      selectedStudentId = students[0] ? students[0].id : '';
+      render();
+    }
+
+    function normalizeType(type) {
+      return ['vocabulary', 'sentence', 'grammar'].includes(type) ? type : 'grammar';
+    }
+
+    function typeLabel(type) {
+      return ({ vocabulary: 'Từ vựng', sentence: 'Câu / chính tả', grammar: 'Ngữ pháp' })[normalizeType(type)];
+    }
+
+    function renderMistakes() {
+      const target = document.getElementById('mistakeList');
+      if (!mistakes.length) {
+        target.innerHTML = '<p class="empty">Kho chưa có lỗi cần ôn. Chọn “Đồng bộ lịch sử học” hoặc thêm mục bên trên.</p>';
+        return;
+      }
+      const ordered = mistakes.slice().sort((a, b) => Number(a.needsReview === false) - Number(b.needsReview === false));
+      target.innerHTML = ordered.map((item) => {
+        const assigned = students.find((student) => student.id === item.studentId);
+        const resolved = item.needsReview === false;
+        const studentOptions = students.map((student) => '<option value="' + escapeHtml(student.id) + '"' +
+          (student.id === item.studentId ? ' selected' : '') + '>' + escapeHtml(student.name) + '</option>').join('');
+        return '<article class="mistake-row' + (resolved ? ' resolved' : '') + '"><div><strong>' +
+          escapeHtml(item.prompt || 'Mục ôn tập') + '</strong>' +
+          (item.answer ? '<p>Đáp án: ' + escapeHtml(item.answer) + '</p>' : '') +
+          (item.note ? '<p>' + escapeHtml(item.note) + '</p>' : '') +
+          '<div class="mistake-meta"><span class="tag">' + escapeHtml(typeLabel(item.type)) + '</span><span>' +
+          escapeHtml(item.source || 'Giáo viên') + '</span><span>' + escapeHtml(assigned ? assigned.name : 'Chưa gán') +
+          '</span><span>' + (resolved ? 'Đã cải thiện' : 'Cần ôn') + '</span></div></div><div class="button-row" style="margin:0;align-content:start">' +
+          '<select class="field" style="min-width:125px" aria-label="Gán lỗ hổng cho học viên" data-assign-mistake="' + escapeHtml(item.id) +
+          '"><option value="">Chưa gán</option>' + studentOptions + '</select>' +
+          (resolved ? '<button class="button" type="button" data-reopen-mistake="' + escapeHtml(item.id) + '">Ôn lại</button>' :
+            '<button class="button success" type="button" data-resolve-mistake="' + escapeHtml(item.id) + '">Đã cải thiện</button>') +
+          '<button class="button danger" type="button" data-delete-mistake="' + escapeHtml(item.id) + '">Xóa</button></div></article>';
+      }).join('');
+      target.querySelectorAll('[data-assign-mistake]').forEach((select) => select.addEventListener('change', () => {
+        updateMistake(select.dataset.assignMistake, { studentId: select.value });
+      }));
+      target.querySelectorAll('[data-resolve-mistake],[data-reopen-mistake]').forEach((button) => button.addEventListener('click', () => {
+        updateMistake(button.dataset.resolveMistake || button.dataset.reopenMistake, { needsReview: button.hasAttribute('data-reopen-mistake') });
+      }));
+      target.querySelectorAll('[data-delete-mistake]').forEach((button) => button.addEventListener('click', () => {
+        const next = mistakes.filter((item) => item.id !== button.dataset.deleteMistake);
+        if (saveArray(STORAGE_KEYS.mistakes, next, 'kho lỗ hổng')) { mistakes = next; render(); }
+      }));
+    }
+
+    function updateMistake(id, changes) {
+      const next = mistakes.map((item) => item.id === id ? Object.assign({}, item, changes) : item);
+      if (saveArray(STORAGE_KEYS.mistakes, next, 'kho lỗ hổng')) { mistakes = next; render(); }
+    }
+
+    function parseSourceHistory(key, label) {
+      let raw;
+      try { raw = localStorage.getItem(key); }
+      catch (error) {
+        console.error('Không thể đọc lịch sử ' + label + ':', error);
+        showNotice('storageNotice', 'Không thể truy cập lịch sử ' + label + ' trong localStorage.', true);
+        return [];
+      }
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error('Lịch sử phải có định dạng mảng.');
+        return parsed;
+      } catch (error) {
+        console.error('Lịch sử ' + label + ' không hợp lệ:', error);
+        showNotice('storageNotice', 'Dữ liệu lịch sử ' + label + ' không đúng định dạng và đã được bỏ qua.', true);
+        return [];
+      }
+    }
+
+    function syncMistakeHistory() {
+      const imported = [
+        { key: STORAGE_KEYS.flashcardHistory, source: 'Flashcard' },
+        { key: STORAGE_KEYS.dictationHistory, source: 'Dictation' }
+      ];
+      const next = mistakes.slice();
+      let importedCount = 0;
+      imported.forEach((source) => {
+        parseSourceHistory(source.key, source.source).forEach((entry, index) => {
+          if (!entry || typeof entry !== 'object') return;
+          const prompt = String(entry.prompt || entry.word || entry.text || '').trim();
+          if (!prompt) return;
+          const sourceId = String(entry.id || index);
+          const sourceKey = source.key + ':' + sourceId;
+          const existingIndex = next.findIndex((item) => item.sourceKey === sourceKey);
+          const prior = existingIndex >= 0 ? next[existingIndex] : null;
+          const mapped = {
+            id: prior ? prior.id : makeId(),
+            sourceKey,
+            studentId: prior ? prior.studentId : '',
+            source: source.source,
+            type: source.source === 'Flashcard' ? 'vocabulary' : 'sentence',
+            prompt,
+            answer: String(entry.answer || entry.expected || ''),
+            note: String(entry.note || (entry.attempt ? 'Học viên đã nhập: ' + entry.attempt : '')),
+            score: Number.isFinite(Number(entry.score)) ? Number(entry.score) : null,
+            count: Math.max(1, Number(entry.count) || 1),
+            needsReview: entry.needsReview !== false,
+            updatedAt: entry.updatedAt || entry.createdAt || new Date().toISOString()
+          };
+          if (existingIndex >= 0) next[existingIndex] = Object.assign({}, prior, mapped);
+          else next.push(mapped);
+          importedCount += 1;
+        });
+      });
+      if (saveArray(STORAGE_KEYS.mistakes, next, 'kho lỗ hổng')) {
+        mistakes = next;
+        showNotice('storageNotice', 'Đã đồng bộ ' + importedCount + ' mục lịch sử từ Flashcard và Dictation. Gán từng mục cho học viên để cá nhân hóa.', false);
+        render();
+      }
+    }
+
+    function getSavedVocabulary() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem('henry_studio_flashcard_data') || 'null'); }
+      catch (error) { console.error('Dữ liệu Flashcard đã đồng bộ không hợp lệ:', error); }
+      const units = saved && Array.isArray(saved.units) ? saved.units
+        : saved && typeof saved === 'object' ? Object.keys(saved).filter((key) => saved[key] && Array.isArray(saved[key].words)).map((key) => Object.assign({ key }, saved[key])) : [];
+      return units.flatMap((unit) => (Array.isArray(unit.words) ? unit.words : [])
+        .filter((word) => word && typeof word.word === 'string')
+        .map((word) => ({ word: word.word, meaning: word.meaning || '', example: word.example || '', unit: unit.title || '' })));
+    }
+
+    function getSavedDictation() {
+      const saved = [];
+      ['henry_studio_dictation_data', 'henry_dictation_custom_lessons'].forEach((key) => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+          if (Array.isArray(parsed)) saved.push(...parsed);
+          else console.warn('Bỏ qua dữ liệu Dictation không đúng định dạng:', key);
+        } catch (error) {
+          console.error('Dữ liệu Dictation không hợp lệ:', key, error);
+        }
+      });
+      return saved.flatMap((lesson) => {
+        if (!lesson || typeof lesson !== 'object') return [];
+        const title = lesson.title || 'Bài luyện nghe';
+        const sentences = Array.isArray(lesson.sentences) ? lesson.sentences.map((item) => typeof item === 'string' ? item : item && item.text).filter(Boolean) : [];
+        const paragraphs = Array.isArray(lesson.paragraphs) ? lesson.paragraphs : [];
+        return [...sentences, ...paragraphs].map((text) => ({ title, text: String(text) }));
+      });
+    }
+
+    function splitGapLines(value) {
+      return String(value || '').split(/[\n,;]+/).map((text) => text.trim()).filter(Boolean);
+    }
+
+    function packageContentFor(student) {
+      const assigned = mistakes.filter((item) => item.studentId === student.id);
+      const gapTerms = splitGapLines(student.gaps);
+      const vocabularyHistory = assigned.filter((item) => item.type === 'vocabulary').map((item) => ({
+        word: item.prompt, meaning: item.answer || '', example: item.note || '', unit: 'Lộ trình riêng'
+      }));
+      const allVocabulary = getSavedVocabulary();
+      const normalize = (value) => String(value || '').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      const targetedTerms = new Set([...vocabularyHistory.map((item) => normalize(item.word)), ...gapTerms.map(normalize)]);
+      let selectedWords = vocabularyHistory.slice();
+      allVocabulary.forEach((item) => {
+        if (targetedTerms.has(normalize(item.word)) && !selectedWords.some((word) => normalize(word.word) === normalize(item.word))) selectedWords.push(item);
+      });
+      if (!selectedWords.length) selectedWords = allVocabulary.slice(0, 12);
+      if (!selectedWords.length) selectedWords = [
+        { word: 'improve', meaning: 'cải thiện', example: 'I want to improve my English.', unit: 'Khởi động' },
+        { word: 'practice', meaning: 'luyện tập', example: 'Practice makes progress.', unit: 'Khởi động' },
+        { word: 'understand', meaning: 'hiểu', example: 'I understand the lesson.', unit: 'Khởi động' }
+      ];
+
+      const dictationHistory = assigned.filter((item) => item.type === 'sentence' && item.answer).map((item) => ({
+        title: item.prompt || 'Câu cần luyện', text: item.answer
+      }));
+      const savedSentences = getSavedDictation();
+      let selectedSentences = dictationHistory.slice();
+      if (!selectedSentences.length) selectedSentences = savedSentences.slice(0, 8);
+      if (!selectedSentences.length) selectedSentences = [
+        { title: 'Luyện nghe nền tảng', text: 'I practice English a little every day.' },
+        { title: 'Luyện nghe nền tảng', text: 'Small steps can make a big difference.' }
+      ];
+      const exercises = assigned.filter((item) => item.type !== 'vocabulary').map((item) => ({
+        type: item.type, prompt: item.prompt, answer: item.answer || '', note: item.note || ''
+      }));
+      gapTerms.forEach((term) => {
+        if (!selectedWords.some((item) => normalize(item.word) === normalize(term)) &&
+          !exercises.some((item) => normalize(item.prompt) === normalize(term))) {
+          exercises.push({ type: 'grammar', prompt: term, answer: '', note: 'Lỗ hổng do giáo viên thiết lập trong hồ sơ.' });
+        }
+      });
+      return { student: { name: student.name, level: student.level || '', goal: student.goal || '' }, vocabulary: selectedWords, dictation: selectedSentences, exercises };
+    }
+
+    function packageHtml(data, licenseKey, expirationDate) {
+      const json = JSON.stringify({ ...data, licenseKey, expirationDate }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+      const template = `<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3730a3"><title>Henry EduTech — Personal Learning Pack</title>
+<style>
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1e293b;background:#f1f5f9;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f8fafc,#eef2ff 55%,#f1f5f9)}button,input,textarea{font:inherit}button{cursor:pointer}.header{padding:18px 22px;color:white;background:linear-gradient(120deg,#3730a3,#4f46e5 52%,#2563eb)}.header-inner{position:relative;width:min(980px,100%);margin:auto;padding-right:104px}.header h1{margin:0;font-size:21px}.header p{margin:6px 0 0;color:#dbeafe;font-size:12px}.package-language-toggle{position:absolute;top:0;right:0;padding:7px 9px;border:1px solid #ffffff70;border-radius:8px;color:#fff;background:#ffffff1a;font-size:11px;font-weight:800}.wrap{width:min(900px,100%);margin:22px auto;padding:0 15px 35px}.panel{padding:20px;border:1px solid #e2e8f0;border-radius:15px;background:#fff;box-shadow:0 3px 14px #0f172a0a}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tab{padding:9px 12px;border:1px solid #cbd5e1;border-radius:9px;color:#334155;background:#f8fafc;font-size:12px;font-weight:750}.tab.active,.primary{border-color:#4f46e5;color:white;background:#4f46e5}.content[hidden],.lock[hidden],.answer[hidden]{display:none}.content{display:grid;gap:13px}.eyebrow{color:#6366f1;font-size:10px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}.card{padding:17px;border:1px solid #e2e8f0;border-radius:13px;background:#fff}.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.word{font-size:25px;font-weight:850;color:#202b3d}.meaning{margin:10px 0;color:#4f46e5;font-size:16px;font-weight:750}.example{color:#64748b;font-size:13px;line-height:1.6}.button{padding:9px 12px;border:1px solid #dbe1ea;border-radius:8px;color:#334155;background:white;font-size:12px;font-weight:750}.field{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px}.status{min-height:19px;color:#58647a;font-size:12px}.status.error{color:#be123c}.tag{padding:4px 8px;border-radius:99px;color:#4f46e5;background:#eef2ff;font-size:10px;font-weight:800}.meter{height:8px;overflow:hidden;border-radius:99px;background:#e2e8f0}.meter span{display:block;height:100%;background:#4f46e5}.lock{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px;background:linear-gradient(140deg,#111827,#312e81)}.lock-card{width:min(440px,100%);max-height:calc(100vh - 36px);overflow-y:auto;margin:auto 0;padding:26px;border:1px solid #ffffff29;border-radius:18px;color:#e5e7eb;background:#ffffff10;backdrop-filter:blur(14px);box-shadow:0 20px 70px #0005}.lock-card h2{margin:0;font-size:22px}.lock-card p{color:#cbd5e1;font-size:12px;line-height:1.6}.lock-card label{display:block;margin:13px 0 6px;font-size:11px;font-weight:750}.lock-card input{width:100%;padding:11px;border:1px solid #ffffff40;border-radius:8px;color:#111827;background:white}.lock-card button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:8px;color:white;background:#6366f1;font-weight:800}.lock-status{min-height:18px;color:#fecdd3;font-size:11px}.notice{color:#cbd5e1!important;font-size:10px!important}@media(max-width:600px){.header{padding:15px}.header-inner{padding-right:0}.package-language-toggle{position:static;margin-top:12px}.wrap{margin-top:14px;padding:0 10px 25px}.panel{padding:14px}}
+</style><style>.package-language-toggle{position:fixed;top:10px;right:12px;z-index:10}@media(max-width:600px){.header-inner{padding-right:104px}.package-language-toggle{position:fixed;margin-top:0}}</style></head>
+<body><header class="header"><div class="header-inner"><h1 id="learnerTitle">Henry EduTech — Personal Learning Pack</h1><p>Studio Workspace</p><p id="learnerSubtitle"></p><button class="package-language-toggle" type="button" id="packageLanguageToggle">🌐 VI | EN</button></div></header>
+<main class="wrap"><section class="panel"><div class="row"><div><span class="eyebrow">Tiến độ luyện tập</span><p id="completionLabel" style="margin:5px 0;font-size:12px;color:#64748b"></p></div><span class="tag" id="licenseBadge"></span></div><div class="meter"><span id="completionMeter" style="width:0%"></span></div></section>
+<section class="panel" style="margin-top:13px"><nav class="tabs" aria-label="Khu vực học"><button class="tab active" data-tab="vocabulary">🗂 Flashcard</button><button class="tab" data-tab="dictation">🎧 Dictation</button><button class="tab" data-tab="exercises">🎯 Vá lỗ hổng</button></nav><section id="vocabulary" class="content"></section><section id="dictation" class="content" hidden></section><section id="exercises" class="content" hidden></section></section></main>
+<section class="lock" id="lock"><form class="lock-card" id="unlockForm"><p class="eyebrow" style="color:#c7d2fe">HENRY EDUTECH · PERSONAL LEARNING PACK</p><h2 id="lockTitle">Mở khóa gói học</h2><p id="lockDescription"></p><label for="keyInput">Mã kích hoạt (License Key)</label><input id="keyInput" autocomplete="off" required placeholder="Nhập mã do giáo viên cấp"><button type="submit">Kích hoạt gói học</button><p class="lock-status" id="lockStatus" role="status"></p><p class="notice">Mã kích hoạt được xác thực trên thiết bị này. Hãy liên hệ giáo viên nếu cần cấp lại quyền truy cập.</p></form></section>
+<script>
+'use strict';
+const pack=__PACKAGE_DATA__;
+const progressKey='henry_package_progress_'+encodeURIComponent(pack.student.name)+'_'+encodeURIComponent(pack.licenseKey);
+let progress={};
+try{progress=JSON.parse(localStorage.getItem(progressKey)||'{}');if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};}catch(error){console.error('Không thể đọc tiến độ học:',error);}
+let vocabIndex=0,dictationIndex=0,exerciseIndex=0;
+const byId=id=>document.getElementById(id);
+const packageTranslations={
+'Tiến độ luyện tập':'Practice progress','Mở khóa gói học':'Unlock your learning pack','Gói học đã hết hạn':'Learning pack expired',
+'Mã kích hoạt (License Key)':'Activation key (License Key)','Nhập mã do giáo viên cấp':'Enter the key provided by your teacher',
+'Kích hoạt gói học':'Activate learning pack','Mã kích hoạt được xác thực trên thiết bị này. Hãy liên hệ giáo viên nếu cần cấp lại quyền truy cập.':'The activation key is verified on this device. Contact your teacher if you need access restored.',
+'Nhập mã kích hoạt do giáo viên cấp. Gói học này dành riêng cho ':'Enter the activation key provided by your teacher. This learning pack was created for ',
+'. Hạn sử dụng: ':'. Valid until: ','không xác định':'not specified','Hết hạn:':'Expires:','Không xác định':'Not specified',
+'Mã kích hoạt chưa chính xác.':'The activation key is incorrect.','Gói học đã hết hạn. Vui lòng liên hệ giáo viên để gia hạn.':'This learning pack has expired. Contact your teacher to renew it.',
+' hoạt động hoàn thành · ':' activities complete · ','Khu vực học':'Learning areas','Vá lỗ hổng':'Knowledge gaps',
+'Chưa có thẻ từ vựng.':'No vocabulary cards available.','Thẻ ':'Card ','Nghe từ':'Listen to word','Chưa có nghĩa được cung cấp.':'No definition provided.',
+'Hiện nghĩa':'Show meaning','Ẩn nghĩa':'Hide meaning','Trước':'Previous','Tiếp':'Next','Đã nhớ':'Known','Đánh dấu đã nhớ':'Mark as known',
+'Chưa có câu luyện nghe.':'No dictation sentences available.','Luyện nghe':'Listening practice','Nghe câu':'Listen to sentence',
+'Nghe và nhập lại câu:':'Listen and type the sentence:','Nhập câu tiếng Anh...':'Type the English sentence...','Kiểm tra':'Check answer',
+'Chính xác! Đáp án:':'Correct! Answer:','Chưa chính xác. Đáp án:':'Not quite. Answer:','Lộ trình cá nhân':'Personal learning path',
+'Hoàn thành Flashcard và Dictation để củng cố kiến thức.':'Complete Flashcards and Dictation to reinforce your learning.',
+'Giáo viên chưa ghi nhận lỗ hổng bổ sung cho học viên này.':'Your teacher has not added any extra knowledge gaps yet.',
+'Ngữ pháp':'Grammar','Câu cần luyện':'Sentence practice','Nhập đáp án / ý nghĩa:':'Enter your answer / meaning:',
+'Thử tự trả lời trước...':'Try answering on your own first...','Đã ghi nhận câu trả lời.':'Answer recorded.',
+'Chưa chính xác. Gợi ý:':'Not quite. Hint:','Hãy nhập câu trả lời trước.':'Enter an answer first.',
+' · ':' · ','Đã':'Completed'
+};
+const packageTextState=new WeakMap(),packageAttributeState=new WeakMap();
+const packageEntries=Object.entries(packageTranslations).sort((a,b)=>b[0].length-a[0].length);
+function translatePackageText(value){let result=String(value);const trimmed=result.trim();if(packageTranslations[trimmed])return result.replace(trimmed,packageTranslations[trimmed]);packageEntries.forEach(([source,target])=>{if(source.length>2&&result.includes(source))result=result.split(source).join(target);});return result;}
+function translatePackageNode(node,language){if(node.nodeType===Node.TEXT_NODE){const parent=node.parentElement;if(!parent||parent.closest('script,style,textarea,code,pre'))return;let state=packageTextState.get(node);if(!state||node.nodeValue!==state.translated){state={original:node.nodeValue,translated:node.nodeValue};packageTextState.set(node,state);}const next=language==='en'?translatePackageText(state.original):state.original;if(node.nodeValue!==next)node.nodeValue=next;state.translated=next;return;}if(node.nodeType!==Node.ELEMENT_NODE&&node.nodeType!==Node.DOCUMENT_NODE)return;const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let text;while((text=walker.nextNode()))translatePackageNode(text,language);const elements=node.nodeType===Node.ELEMENT_NODE?[node,...node.querySelectorAll('[placeholder],[title],[aria-label],[alt]')]:Array.from(node.querySelectorAll('[placeholder],[title],[aria-label],[alt]'));elements.forEach(element=>['placeholder','title','aria-label','alt'].forEach(attribute=>{if(!element.hasAttribute(attribute))return;let state=packageAttributeState.get(element);if(!state){state={};packageAttributeState.set(element,state);}const current=element.getAttribute(attribute);if(!state[attribute]||current!==state[attribute].translated)state[attribute]={original:current,translated:current};const next=language==='en'?translatePackageText(state[attribute].original):state[attribute].original;if(current!==next)element.setAttribute(attribute,next);state[attribute].translated=next;}));}
+let packageLanguage='vi';
+function applyPackageLanguage(language){packageLanguage=language==='en'?'en':'vi';document.documentElement.lang=packageLanguage;translatePackageNode(document.documentElement,packageLanguage);const toggle=byId('packageLanguageToggle');toggle.setAttribute('aria-label',packageLanguage==='en'?'Switch interface language':'Chuyển ngôn ngữ giao diện');}
+function setPackageLanguage(language){packageLanguage=language==='en'?'en':'vi';try{localStorage.setItem('henry_ui_lang',packageLanguage);}catch(error){console.error('Could not save interface language preference:',error);}applyPackageLanguage(packageLanguage);}
+byId('packageLanguageToggle').addEventListener('click',()=>setPackageLanguage(packageLanguage==='vi'?'en':'vi'));
+window.addEventListener('storage',event=>{if(event.key==='henry_ui_lang')applyPackageLanguage(event.newValue==='en'?'en':'vi');});
+const packageObserver=new MutationObserver(records=>records.forEach(record=>{if(record.type==='characterData')translatePackageNode(record.target,packageLanguage);record.addedNodes.forEach(node=>translatePackageNode(node,packageLanguage));}));
+packageObserver.observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+let initialPackageLanguage='vi';try{initialPackageLanguage=localStorage.getItem('henry_ui_lang')==='en'?'en':'vi';}catch(error){console.error('Could not read interface language preference:',error);}
+const normalize=value=>String(value||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9']/g,' ').trim().replace(/\\s+/g,' ');
+const escape=value=>String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date().toISOString().slice(0,10);
+const expired=Boolean(pack.expirationDate&&today>pack.expirationDate);
+byId('learnerSubtitle').textContent=pack.student.name+(pack.student.level?' · '+pack.student.level:'')+' · '+(pack.student.goal||'Luyện tập theo lộ trình riêng');
+byId('licenseBadge').textContent='Hết hạn: '+(pack.expirationDate||'Không xác định');
+byId('lockDescription').textContent='Nhập mã kích hoạt do giáo viên cấp. Gói học này dành riêng cho '+pack.student.name+'. Hạn sử dụng: '+(pack.expirationDate||'không xác định')+'.';
+byId('lockTitle').textContent=expired?'Gói học đã hết hạn':'Mở khóa gói học';
+byId('unlockForm').addEventListener('submit',event=>{event.preventDefault();if(expired){byId('lockStatus').textContent='Gói học đã hết hạn. Vui lòng liên hệ giáo viên để gia hạn.';return;}if(byId('keyInput').value.trim()!==pack.licenseKey){byId('lockStatus').textContent='Mã kích hoạt chưa chính xác.';return;}byId('lock').hidden=true;});
+function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify(progress));}catch(error){console.error('Không thể lưu tiến độ học:',error);}}
+function countDone(){return Object.keys(progress).filter(key=>progress[key]===true).length;}
+function totalTasks(){return pack.vocabulary.length+pack.dictation.length+pack.exercises.length;}
+function updateMeter(){const total=totalTasks(),done=Math.min(total,countDone()),percent=total?Math.round(done/total*100):0;byId('completionLabel').textContent=done+' / '+total+' hoạt động hoàn thành · '+percent+'%';byId('completionMeter').style.width=percent+'%';}
+function setDone(key,value){progress[key]=Boolean(value);saveProgress();updateMeter();}
+function renderVocabulary(){const area=byId('vocabulary');if(!pack.vocabulary.length){area.innerHTML='<p>Chưa có thẻ từ vựng.</p>';return;}const item=pack.vocabulary[vocabIndex];const key='vocab:'+vocabIndex;area.innerHTML='<article class="card"><div class="row"><span class="tag">Thẻ '+(vocabIndex+1)+' / '+pack.vocabulary.length+'</span><button class="button" id="speakWord" type="button">🔊 Nghe từ</button></div><h2 class="word">'+escape(item.word)+'</h2><div class="answer" id="wordAnswer" hidden><p class="meaning">'+escape(item.meaning||'Chưa có nghĩa được cung cấp.')+'</p><p class="example">'+escape(item.example||item.unit||'')+'</p></div><div class="row"><button class="button" id="prevWord" type="button">◀ Trước</button><button class="button" id="flipWord" type="button">🔎 Hiện nghĩa</button><button class="button primary" id="markWord" type="button">'+(progress[key]?'✓ Đã nhớ':'Đánh dấu đã nhớ')+'</button><button class="button" id="nextWord" type="button">Tiếp ▶</button></div></article>';
+byId('speakWord').addEventListener('click',()=>{if('speechSynthesis'in window){const utterance=new SpeechSynthesisUtterance(item.word);utterance.lang='en-US';window.speechSynthesis.speak(utterance);}});
+byId('flipWord').addEventListener('click',()=>{const answer=byId('wordAnswer');answer.hidden=!answer.hidden;byId('flipWord').textContent=answer.hidden?'🔎 Hiện nghĩa':'↩ Ẩn nghĩa';});
+byId('prevWord').addEventListener('click',()=>{vocabIndex=(vocabIndex+pack.vocabulary.length-1)%pack.vocabulary.length;renderVocabulary();});
+byId('nextWord').addEventListener('click',()=>{vocabIndex=(vocabIndex+1)%pack.vocabulary.length;renderVocabulary();});
+byId('markWord').addEventListener('click',()=>{setDone(key,true);renderVocabulary();});}
+function renderDictation(){const area=byId('dictation');if(!pack.dictation.length){area.innerHTML='<p>Chưa có câu luyện nghe.</p>';return;}const item=pack.dictation[dictationIndex];const key='dictation:'+dictationIndex;area.innerHTML='<article class="card"><span class="tag">'+escape(item.title||'Luyện nghe')+' · '+(dictationIndex+1)+' / '+pack.dictation.length+'</span><div class="row" style="justify-content:flex-start;margin:12px 0"><button class="button primary" id="playSentence" type="button">🔊 Nghe câu</button><button class="button" id="prevSentence" type="button">◀ Trước</button><button class="button" id="nextSentence" type="button">Tiếp ▶</button></div><label for="dictationInput" style="display:block;margin:8px 0;font-size:12px;font-weight:750">Nghe và nhập lại câu:</label><textarea class="field" id="dictationInput" rows="3" placeholder="Nhập câu tiếng Anh..."></textarea><div class="row" style="margin-top:10px"><button class="button primary" id="checkDictation" type="button">Kiểm tra</button><span class="status" id="dictationStatus"></span></div></article>';
+byId('playSentence').addEventListener('click',()=>{if('speechSynthesis'in window){const utterance=new SpeechSynthesisUtterance(item.text);utterance.lang='en-US';window.speechSynthesis.speak(utterance);}});
+byId('prevSentence').addEventListener('click',()=>{dictationIndex=(dictationIndex+pack.dictation.length-1)%pack.dictation.length;renderDictation();});
+byId('nextSentence').addEventListener('click',()=>{dictationIndex=(dictationIndex+1)%pack.dictation.length;renderDictation();});
+byId('checkDictation').addEventListener('click',()=>{const correct=normalize(byId('dictationInput').value)===normalize(item.text);byId('dictationStatus').textContent=correct?'Chính xác! Đáp án: '+item.text:'Chưa chính xác. Đáp án: '+item.text;byId('dictationStatus').classList.toggle('error',!correct);if(correct)setDone(key,true);});}
+function renderExercises(){const area=byId('exercises');if(!pack.exercises.length){area.innerHTML='<article class="card"><h2 style="margin-top:0">Lộ trình cá nhân</h2><p>'+escape(pack.student.goal||'Hoàn thành Flashcard và Dictation để củng cố kiến thức.')+'</p><p class="example">Giáo viên chưa ghi nhận lỗ hổng bổ sung cho học viên này.</p></article>';return;}const item=pack.exercises[exerciseIndex];const key='exercise:'+exerciseIndex;area.innerHTML='<article class="card"><div class="row"><span class="tag">'+escape(item.type==='grammar'?'Ngữ pháp':'Câu cần luyện')+' · '+(exerciseIndex+1)+' / '+pack.exercises.length+'</span><span class="example">'+escape(item.note||'')+'</span></div><h2 style="font-size:18px;line-height:1.5">'+escape(item.prompt)+'</h2><label for="exerciseInput" style="display:block;margin:9px 0;font-size:12px;font-weight:750">Nhập đáp án / ý nghĩa:</label><textarea class="field" id="exerciseInput" rows="3" placeholder="Thử tự trả lời trước..."></textarea><div class="row" style="margin-top:10px"><button class="button primary" id="checkExercise" type="button">Kiểm tra</button><button class="button" id="prevExercise" type="button">◀ Trước</button><button class="button" id="nextExercise" type="button">Tiếp ▶</button><span class="status" id="exerciseStatus"></span></div></article>';
+byId('prevExercise').addEventListener('click',()=>{exerciseIndex=(exerciseIndex+pack.exercises.length-1)%pack.exercises.length;renderExercises();});
+byId('nextExercise').addEventListener('click',()=>{exerciseIndex=(exerciseIndex+1)%pack.exercises.length;renderExercises();});
+byId('checkExercise').addEventListener('click',()=>{const answer=String(item.answer||'').trim();const value=String(byId('exerciseInput').value||'').trim();const correct=answer?normalize(value)===normalize(answer):value.length>0;const status=byId('exerciseStatus');status.textContent=correct?(answer?'Chính xác!':'Đã ghi nhận câu trả lời.'):(answer?'Chưa chính xác. Gợi ý: '+answer:'Hãy nhập câu trả lời trước.');status.classList.toggle('error',!correct);if(correct)setDone(key,true);});}
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(tab=>tab.classList.toggle('active',tab===button));['vocabulary','dictation','exercises'].forEach(id=>byId(id).hidden=id!==button.dataset.tab);}));
+renderVocabulary();renderDictation();renderExercises();updateMeter();
+if(expired)byId('lockStatus').textContent='Gói học đã hết hạn. Vui lòng liên hệ giáo viên để gia hạn.';
+applyPackageLanguage(initialPackageLanguage);
+</scr${'ipt'}></body></html>`;
+      return template.replace('__PACKAGE_DATA__', json);
+    }
+
+    function slugify(value) {
+      return String(value || 'hoc-vien').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'hoc-vien';
+    }
+
+    function exportPackage() {
+      const student = students.find((item) => item.id === document.getElementById('packageStudent').value);
+      const key = document.getElementById('licenseKey').value.trim();
+      const expiration = document.getElementById('expirationDate').value;
+      if (!student) { showNotice('packageNotice', 'Hãy tạo và chọn hồ sơ học viên trước.', true); return; }
+      if (!key || !expiration) { showNotice('packageNotice', 'Hãy nhập Mã Kích Hoạt và Ngày Hết Hạn.', true); return; }
+      const data = packageContentFor(student);
+      try {
+        const html = packageHtml(data, key, expiration);
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Goi-hoc-' + slugify(student.name) + '.html';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showNotice('packageNotice', 'Đã tạo gói học cho ' + student.name + ' · ' + data.vocabulary.length + ' thẻ từ · ' +
+          data.dictation.length + ' câu nghe · ' + data.exercises.length + ' bài vá lỗ hổng.', false);
+      } catch (error) {
+        console.error('Không thể tạo gói học:', error);
+        showNotice('packageNotice', 'Không thể tạo tệp HTML. Vui lòng thử lại và kiểm tra dung lượng trình duyệt.', true);
+      }
+    }
+
+    function reportText(student) {
+      const studentItems = mistakes.filter((item) => item.studentId === student.id);
+      const resolved = studentItems.filter((item) => item.needsReview === false);
+      const active = studentItems.filter((item) => item.needsReview !== false);
+      const progress = Math.max(0, Math.min(100, Number(student.progress) || 0));
+      const strengths = resolved.length ? resolved.map((item) => '• ' + item.prompt).join('\n') : '• Chưa có mục nào được đánh dấu cải thiện.';
+      return 'BÁO CÁO TIẾN ĐỘ HỌC TẬP\nHọc viên: ' + student.name + '\nTrình độ/Lớp: ' + (student.level || 'Chưa cập nhật') +
+        '\nMức độ hoàn thành: ' + progress + '%\nMục yếu đã cải thiện: ' + resolved.length + '\nMục đang ôn tập: ' + active.length +
+        '\n\nĐiểm yếu đã cải thiện:\n' + strengths + '\n\nMục tiêu: ' + (student.goal || 'Chưa cập nhật') +
+        '\nNhận xét giáo viên: ' + (student.comment || 'Chưa có nhận xét.') + '\n\nHENRY EDUTECH';
+    }
+
+    function renderReport() {
+      const id = document.getElementById('reportStudent').value || selectedStudentId;
+      const student = students.find((item) => item.id === id);
+      const target = document.getElementById('reportPreview');
+      if (!student) {
+        lastReportText = '';
+        target.innerHTML = '<p class="empty">Tạo hồ sơ học viên để xem trước báo cáo.</p>';
+        return;
+      }
+      const items = mistakes.filter((item) => item.studentId === student.id);
+      const resolved = items.filter((item) => item.needsReview === false);
+      const active = items.filter((item) => item.needsReview !== false);
+      const progress = Math.max(0, Math.min(100, Number(student.progress) || 0));
+      lastReportText = reportText(student);
+      target.innerHTML = '<article class="report"><header class="report-head"><div><p class="eyebrow">HENRY EDUTECH · BÁO CÁO HỌC TẬP</p><h3>' +
+        escapeHtml(student.name) + '</h3><p class="report-sub">' + escapeHtml(student.level || 'Học viên') + ' · Báo cáo cá nhân hóa</p></div><span class="badge">' +
+        progress + '% hoàn thành</span></header><div class="report-stats"><div class="stat"><b>' + progress + '%</b><span>Mức độ hoàn thành</span></div><div class="stat"><b>' +
+        resolved.length + '</b><span>Điểm yếu đã cải thiện</span></div><div class="stat"><b>' + active.length + '</b><span>Mục đang ôn tập</span></div></div>' +
+        '<h4>🎯 Mục tiêu cá nhân</h4><p class="report-copy">' + escapeHtml(student.goal || 'Chưa cập nhật mục tiêu.') + '</p><h4>🌱 Điểm yếu đã cải thiện</h4>' +
+        (resolved.length ? '<ul>' + resolved.map((item) => '<li>' + escapeHtml(item.prompt) + '</li>').join('') + '</ul>' :
+          '<p class="report-copy">Các điểm tiến bộ sẽ xuất hiện khi giáo viên đánh dấu lỗ hổng đã cải thiện.</p>') +
+        '<h4>📝 Nhận xét của giáo viên</h4><p class="report-copy">' + escapeHtml(student.comment || 'Chưa có nhận xét.') +
+        '</p><p class="footnote">Báo cáo được tổng hợp từ hồ sơ và đánh giá của giáo viên trên thiết bị này.</p></article>';
+    }
+
+    async function copyReport() {
+      if (!lastReportText) { showNotice('reportNotice', 'Chưa có nội dung báo cáo để sao chép.', true); return; }
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(lastReportText);
+        else {
+          const field = document.createElement('textarea');
+          field.value = lastReportText;
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.append(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) throw new Error('Trình duyệt không cấp quyền sao chép.');
+        }
+        showNotice('reportNotice', 'Đã sao chép báo cáo. Bạn có thể dán trực tiếp vào Zalo.', false);
+      } catch (error) {
+        console.error('Không thể sao chép báo cáo:', error);
+        showNotice('reportNotice', 'Không thể sao chép tự động. Hãy thử cấp quyền clipboard cho trình duyệt.', true);
+      }
+    }
+
+    document.getElementById('studentForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const id = editingStudentId || makeId();
+      const current = students.find((item) => item.id === id) || {};
+      const student = Object.assign({}, current, {
+        id,
+        name: document.getElementById('studentName').value.trim(),
+        level: document.getElementById('studentLevel').value.trim(),
+        goal: document.getElementById('studentGoal').value.trim(),
+        gaps: document.getElementById('studentGaps').value.trim(),
+        progress: Math.max(0, Math.min(100, Number(document.getElementById('studentProgress').value) || 0)),
+        comment: document.getElementById('studentComment').value.trim()
+      });
+      const next = current.id ? students.map((item) => item.id === id ? student : item) : students.concat(student);
+      if (saveArray(STORAGE_KEYS.students, next, 'hồ sơ học viên')) {
+        students = next;
+        selectedStudentId = id;
+        resetStudentForm();
+        render();
+        showNotice('storageNotice', 'Đã lưu hồ sơ ' + student.name + '.', false);
+      }
+    });
+    document.getElementById('newStudentBtn').addEventListener('click', () => { resetStudentForm(); document.getElementById('studentName').focus(); });
+    document.getElementById('cancelStudentEdit').addEventListener('click', resetStudentForm);
+    document.getElementById('mistakeForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!students.length) {
+        showNotice('storageNotice', 'Hãy tạo hồ sơ học viên trước khi thêm lỗ hổng vào lộ trình.', true);
+        return;
+      }
+      const item = {
+        id: makeId(),
+        studentId: document.getElementById('mistakeStudent').value,
+        source: 'Giáo viên',
+        type: normalizeType(document.getElementById('mistakeType').value),
+        prompt: document.getElementById('mistakePrompt').value.trim(),
+        answer: document.getElementById('mistakeAnswer').value.trim(),
+        note: document.getElementById('mistakeNote').value.trim(),
+        needsReview: true,
+        createdAt: new Date().toISOString()
+      };
+      const next = mistakes.concat(item);
+      if (saveArray(STORAGE_KEYS.mistakes, next, 'kho lỗ hổng')) {
+        mistakes = next;
+        document.getElementById('mistakeForm').reset();
+        render();
+        showNotice('storageNotice', 'Đã thêm mục ôn tập vào lộ trình.', false);
+      }
+    });
+    document.getElementById('syncMistakes').addEventListener('click', syncMistakeHistory);
+    document.getElementById('exportPackage').addEventListener('click', exportPackage);
+    document.getElementById('reportStudent').addEventListener('change', renderReport);
+    document.getElementById('mistakeStudent').addEventListener('change', (event) => { selectedStudentId = event.target.value; });
+    document.getElementById('packageStudent').addEventListener('change', (event) => { selectedStudentId = event.target.value; });
+    document.getElementById('printReport').addEventListener('click', () => {
+      if (!lastReportText) { showNotice('reportNotice', 'Chưa có báo cáo để in.', true); return; }
+      window.print();
+    });
+    document.getElementById('copyReport').addEventListener('click', copyReport);
+
+    render();
+    syncMistakeHistory();
+  </script>
+</body>
+</html>
