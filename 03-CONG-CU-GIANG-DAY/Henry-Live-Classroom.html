@@ -74,8 +74,9 @@
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .meeting-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
     .meeting-controls .button { flex: 1; }
-    .media-settings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-top: 8px; }
+    .media-settings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto; gap: 7px; margin-top: 8px; }
     .media-settings .field-label { margin: 0 0 4px; }
+    .media-settings .button { align-self: end; min-height: 36px; }
     .video-gallery { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); align-content: center; gap: 8px; overflow: auto; padding: 8px; border-radius: 10px; background: #111827; }
     .video-tile { position: relative; display: grid; min-width: 0; min-height: 100px; aspect-ratio: 16 / 9; overflow: hidden; place-items: center; border: 1px solid #354155; border-radius: 9px; background: #1f2937; }
     .video-tile video { width: 100%; height: 100%; min-height: 0; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -150,6 +151,7 @@
       .room-toolbar label:nth-of-type(2) { min-width: 0; }
       .room-toolbar .button { width: 100%; }
       .media-settings { grid-template-columns: 1fr; }
+      .media-settings .button { width: 100%; }
       .room-row { grid-template-columns: 1fr 1fr; }
       .room-row .room-name { grid-column: span 2; }
       .video-card,.stage { height: 60vh; min-height: 390px; }
@@ -249,6 +251,7 @@
               <label><span class="field-label"><span class="lang-vi">Chất lượng video</span><span class="lang-en">Video quality</span></span><select class="field" id="videoQuality">
                 <option value="720">HD 720p</option><option value="1080" selected>Full HD 1080p 60fps</option><option value="2k">2K Ultra Smooth</option>
               </select></label>
+              <button class="button" id="refreshDevices" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-refresh-cw"></use></svg><span class="lang-vi">Làm mới thiết bị</span><span class="lang-en">Refresh Devices</span></button>
             </div>
             <p class="notice" id="meetingNotice" role="status" aria-live="polite"></p>
           </section>
@@ -375,15 +378,15 @@
     const STAGE_LABELS = { empty: 'Overview', flashcard: 'Flashcards', dictation: 'Dictation', exam: 'Exam', canva: 'Canva' };
     const VIDEO_PROFILES = {
       '720': {
-        constraints: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, min: 24 }, aspectRatio: { ideal: 1.7777777778 } },
+        width: 1280, height: 720, frameRate: 30,
         videoBitrate: 2500000
       },
       '1080': {
-        constraints: { width: { ideal: 1920, min: 1280 }, height: { ideal: 1080, min: 720 }, frameRate: { ideal: 60, min: 30 }, aspectRatio: { ideal: 1.7777777778 } },
+        width: 1920, height: 1080, frameRate: 60,
         videoBitrate: 3500000
       },
       '2k': {
-        constraints: { width: { ideal: 2560, min: 1920 }, height: { ideal: 1440, min: 1080 }, frameRate: { ideal: 60, min: 30 }, aspectRatio: { ideal: 1.7777777778 } },
+        width: 2560, height: 1440, frameRate: 60,
         videoBitrate: 4000000
       }
     };
@@ -404,6 +407,7 @@
     const pendingStudentCalls = new Map();
     const raisedHands = new Map();
     const generatedBreakoutRooms = [];
+    const mediaDeviceSwitching = { video: false, audio: false };
     let peer = null;
     let guestConnection = null;
     let studentCall = null;
@@ -512,18 +516,28 @@
       return new MediaStream(tracks);
     }
 
-    function selectedDeviceConstraints(kind) {
+    function selectedDeviceConstraints(kind, deviceId) {
       const selector = document.getElementById(kind === 'videoinput' ? 'cameraDevice' : 'microphoneDevice');
-      return selector && selector.value ? { deviceId: { exact: selector.value } } : {};
+      const selectedId = deviceId === undefined ? (selector && selector.value) : deviceId;
+      return selectedId ? { deviceId: { exact: selectedId } } : {};
+    }
+
+    function videoProfileConstraints(quality) {
+      const profile = VIDEO_PROFILES[quality] || VIDEO_PROFILES['1080'];
+      return {
+        width: { ideal: profile.width },
+        height: { ideal: profile.height },
+        frameRate: { ideal: profile.frameRate },
+        aspectRatio: { ideal: 1.7777777778 }
+      };
     }
 
     function videoCaptureConstraints(quality, deviceId) {
-      const profile = VIDEO_PROFILES[quality] || VIDEO_PROFILES['1080'];
-      return Object.assign({}, profile.constraints, deviceId ? { deviceId: { exact: deviceId } } : selectedDeviceConstraints('videoinput'));
+      return Object.assign(videoProfileConstraints(quality), selectedDeviceConstraints('videoinput', deviceId));
     }
 
     function audioCaptureConstraints(deviceId) {
-      return Object.assign({}, AUDIO_CONSTRAINTS, deviceId ? { deviceId: { exact: deviceId } } : selectedDeviceConstraints('audioinput'));
+      return Object.assign({}, AUDIO_CONSTRAINTS, selectedDeviceConstraints('audioinput', deviceId));
     }
 
     function captureConstraints() {
@@ -648,12 +662,24 @@
       const track = activeCameraTrack();
       if (track && track.applyConstraints) {
         try {
-          await track.applyConstraints(VIDEO_PROFILES[quality].constraints);
+          await track.applyConstraints(videoProfileConstraints(quality));
         } catch (error) {
-          console.error('Không thể áp dụng cấu hình chất lượng video:', error);
-          document.getElementById('videoQuality').value = previous;
-          showNotice('meetingNotice', 'Camera không hỗ trợ mức chất lượng đã chọn; cấu hình hiện tại được giữ nguyên.', 'The camera does not support the selected quality; current settings were kept.', true);
-          return;
+          console.warn('Camera không nhận cấu hình chất lượng ưu tiên; thử cấu hình mặc định:', error);
+          try {
+            await track.applyConstraints({});
+            currentVideoQuality = quality;
+            updateMediaCallBitrates();
+            showNotice('meetingNotice',
+              'Camera đã chuyển sang độ phân giải mặc định tương thích. Cuộc gọi vẫn tiếp tục.',
+              'Camera switched to its compatible default resolution. The call remains active.',
+              false);
+            return;
+          } catch (fallbackError) {
+            console.error('Không thể áp dụng cấu hình chất lượng video:', fallbackError);
+            document.getElementById('videoQuality').value = previous;
+            showNotice('meetingNotice', 'Camera không hỗ trợ mức chất lượng đã chọn; cấu hình hiện tại được giữ nguyên.', 'The camera does not support the selected quality; current settings were kept.', true);
+            return;
+          }
         }
       }
       currentVideoQuality = quality;
@@ -681,8 +707,11 @@
       selector.value = selectedId && Array.from(selector.options).some((option) => option.value === selectedId) ? selectedId : '';
     }
 
-    async function refreshMediaDevices(preferActiveTracks) {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    async function refreshMediaDevices(preferActiveTracks, showResult) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+        if (showResult) showNotice('meetingNotice', 'Trình duyệt không hỗ trợ liệt kê thiết bị media.', 'This browser cannot list media devices.', true);
+        return;
+      }
       try {
         const devices = await navigator.mediaDevices.enumerateDevices();
         const cameraTrackNow = activeCameraTrack();
@@ -693,10 +722,34 @@
           (preferActiveTracks && microphoneTrackNow && microphoneTrackNow.getSettings().deviceId) || '';
         populateDeviceSelector(document.getElementById('cameraDevice'), devices, 'videoinput', cameraId);
         populateDeviceSelector(document.getElementById('microphoneDevice'), devices, 'audioinput', microphoneId);
+        if (showResult) showNotice('meetingNotice', 'Đã làm mới danh sách camera và micro.', 'Camera and microphone lists refreshed.', false);
       } catch (error) {
         console.error('Không thể liệt kê thiết bị media:', error);
         showNotice('meetingNotice', 'Không thể liệt kê camera/micro trên thiết bị này.', 'Could not list cameras/microphones on this device.', true);
       }
+    }
+
+    async function openDeviceTrack(kind, deviceId) {
+      const preferredConstraints = kind === 'video'
+        ? { video: videoCaptureConstraints(currentVideoQuality, deviceId), audio: false }
+        : { audio: audioCaptureConstraints(deviceId), video: false };
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia(preferredConstraints);
+      } catch (preferredError) {
+        console.warn('Thiết bị không hỗ trợ đầy đủ cấu hình media; thử chế độ tương thích:', preferredError);
+        const selected = selectedDeviceConstraints(kind === 'video' ? 'videoinput' : 'audioinput', deviceId);
+        const fallback = kind === 'video'
+          ? { video: selected.deviceId ? selected : true, audio: false }
+          : { audio: selected.deviceId ? selected : true, video: false };
+        stream = await navigator.mediaDevices.getUserMedia(fallback);
+      }
+      const track = kind === 'video' ? stream.getVideoTracks()[0] : stream.getAudioTracks()[0];
+      if (!track) {
+        stream.getTracks().forEach((item) => item.stop());
+        throw new Error('The selected device did not provide a media track.');
+      }
+      return { stream: stream, track: track };
     }
 
     async function replaceTrackAcrossCalls(kind, newTrack) {
@@ -726,40 +779,65 @@
 
     async function switchMediaDevice(kind, deviceId, selector) {
       const oldTrack = kind === 'video' ? activeCameraTrack() : activeMicrophoneTrack();
-      if (!oldTrack || deviceId === (oldTrack.getSettings().deviceId || '')) return;
-      let replacementStream = null;
+      if (!oldTrack || mediaDeviceSwitching[kind] || deviceId === (oldTrack.getSettings().deviceId || '')) return;
+      mediaDeviceSwitching[kind] = true;
+      selector.disabled = true;
+      if (kind === 'video') document.getElementById('videoQuality').disabled = true;
       try {
-        replacementStream = await navigator.mediaDevices.getUserMedia(kind === 'video'
-          ? { video: videoCaptureConstraints(currentVideoQuality, deviceId), audio: false }
-          : { audio: audioCaptureConstraints(deviceId), video: false });
-        const newTrack = kind === 'video' ? replacementStream.getVideoTracks()[0] : replacementStream.getAudioTracks()[0];
-        if (!newTrack) throw new Error('The selected device did not provide a media track.');
-        newTrack.enabled = oldTrack.enabled;
-        if (!(isHost && kind === 'video' && screenTrack)) await replaceTrackAcrossCalls(kind, newTrack);
-        const stream = activeMediaStream();
-        stream.addTrack(newTrack);
-        stream.removeTrack(oldTrack);
-        if (isHost) {
-          if (kind === 'video') cameraTrack = newTrack;
-          else hostAudioTrack = newTrack;
-        }
+        const oldDeviceId = oldTrack.getSettings().deviceId || '';
+        const oldEnabled = oldTrack.enabled;
+        let opened = null;
         oldTrack.stop();
-        const previewStream = isHost ? currentHostStream() : studentStream;
-        addVideoTile(isHost ? 'teacher' : 'student-local', isHost ? 'Teacher' : document.getElementById('studentName').value.trim(), previewStream, true);
-        if (isHost && kind === 'audio') document.getElementById('hostMic').disabled = false;
-        if (isHost && kind === 'video') document.getElementById('hostCamera').disabled = false;
-        if (isStudent && kind === 'audio') document.getElementById('studentMic').disabled = studentMutedByHost;
-        if (isStudent && kind === 'video') document.getElementById('studentCamera').disabled = false;
+        try {
+          opened = await openDeviceTrack(kind, deviceId);
+          opened.track.enabled = oldEnabled;
+          if (!(isHost && kind === 'video' && screenTrack)) await replaceTrackAcrossCalls(kind, opened.track);
+        } catch (switchError) {
+          console.error('Không thể chuyển thiết bị media:', switchError);
+          if (opened) opened.stream.getTracks().forEach((track) => track.stop());
+          selector.value = oldDeviceId;
+          try {
+            const restored = await openDeviceTrack(kind, oldDeviceId);
+            restored.track.enabled = oldEnabled;
+            if (!(isHost && kind === 'video' && screenTrack)) await replaceTrackAcrossCalls(kind, restored.track);
+            installReplacementTrack(kind, oldTrack, restored.track);
+            showNotice('meetingNotice',
+              kind === 'video' ? 'Không thể mở camera mới; đã khôi phục camera trước đó.' : 'Không thể mở micro mới; đã khôi phục micro trước đó.',
+              kind === 'video' ? 'Could not open the new camera; the previous camera was restored.' : 'Could not open the new microphone; the previous microphone was restored.',
+              true);
+          } catch (recoveryError) {
+            console.error('Không thể khôi phục thiết bị media trước đó:', recoveryError);
+            showNotice('meetingNotice',
+              kind === 'video' ? 'Không thể mở camera mới hoặc khôi phục camera trước đó. Hãy kiểm tra thiết bị và quyền truy cập.' : 'Không thể mở micro mới hoặc khôi phục micro trước đó. Hãy kiểm tra thiết bị và quyền truy cập.',
+              kind === 'video' ? 'Could not open the new camera or restore the previous one. Check the device and permissions.' : 'Could not open the new microphone or restore the previous one. Check the device and permissions.',
+              true);
+          }
+          refreshMediaDevices(true);
+          return;
+        }
+        installReplacementTrack(kind, oldTrack, opened.track);
         refreshMediaDevices(true);
-      } catch (error) {
-        console.error('Không thể chuyển thiết bị media:', error);
-        if (replacementStream) replacementStream.getTracks().forEach((track) => track.stop());
-        selector.value = oldTrack.getSettings().deviceId || '';
-        showNotice('meetingNotice',
-          kind === 'video' ? 'Không thể chuyển sang camera đã chọn; kết nối hiện tại vẫn được giữ.' : 'Không thể chuyển sang micro đã chọn; kết nối hiện tại vẫn được giữ.',
-          kind === 'video' ? 'Could not switch to the selected camera; the current connection was kept.' : 'Could not switch to the selected microphone; the current connection was kept.',
-          true);
+      } finally {
+        mediaDeviceSwitching[kind] = false;
+        selector.disabled = false;
+        if (kind === 'video') document.getElementById('videoQuality').disabled = false;
       }
+    }
+
+    function installReplacementTrack(kind, oldTrack, newTrack) {
+      const stream = activeMediaStream();
+      stream.addTrack(newTrack);
+      stream.removeTrack(oldTrack);
+      if (isHost) {
+        if (kind === 'video') cameraTrack = newTrack;
+        else hostAudioTrack = newTrack;
+      }
+      const previewStream = isHost ? currentHostStream() : studentStream;
+      addVideoTile(isHost ? 'teacher' : 'student-local', isHost ? 'Teacher' : document.getElementById('studentName').value.trim(), previewStream, true);
+      if (isHost && kind === 'audio') document.getElementById('hostMic').disabled = false;
+      if (isHost && kind === 'video') document.getElementById('hostCamera').disabled = false;
+      if (isStudent && kind === 'audio') document.getElementById('studentMic').disabled = studentMutedByHost;
+      if (isStudent && kind === 'video') document.getElementById('studentCamera').disabled = false;
     }
 
     function showMediaCapabilityNotice(stream) {
@@ -1909,6 +1987,7 @@
     document.getElementById('microphoneDevice').addEventListener('change', (event) => {
       switchMediaDevice('audio', event.target.value, event.target);
     });
+    document.getElementById('refreshDevices').addEventListener('click', () => refreshMediaDevices(true, true));
     document.getElementById('videoQuality').addEventListener('change', (event) => applyVideoQuality(event.target.value));
     document.getElementById('joinRoom').addEventListener('click', startHost);
     document.getElementById('requestJoin').addEventListener('click', requestStudentJoin);
