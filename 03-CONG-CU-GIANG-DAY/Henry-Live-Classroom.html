@@ -61,20 +61,26 @@
     .helper { margin: 7px 0 0; color: #81899a; font-size: 9px; line-height: 1.6; }
     .notice { min-height: 16px; margin: 8px 0 0; color: #526078; font-size: 10px; line-height: 1.5; }
     .notice.error { color: #be123c; }
-    .room-toolbar { display: grid; grid-template-columns: minmax(220px,1fr) 150px auto auto auto; align-items: end; gap: 8px; margin-bottom: 12px; }
+    .room-toolbar { display: grid; grid-template-columns: minmax(220px,1fr) 150px auto auto; align-items: end; gap: 8px; margin-bottom: 12px; }
     .room-toolbar .field-label { margin-top: 0; }
     .room-toolbar .button { min-height: 37px; white-space: nowrap; }
     .class-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); gap: 14px; align-items: stretch; }
+    #classroomCard.classroom-focus .class-grid { grid-template-columns: minmax(0,1fr); }
+    #classroomCard.classroom-focus .stage { display: none; }
+    #classroomCard.classroom-focus .video-card { height: min(78vh,900px); min-height: 600px; }
+    #classroomCard:fullscreen { width: 100vw; height: 100vh; overflow-y: auto; border: 0; border-radius: 0; }
     .video-card { display: flex; min-width: 0; flex-direction: column; padding: 14px; border: 1px solid #e7eaf0; border-radius: 12px; background: #fbfcff; }
     .video-card,.stage { height: min(68vh,720px); min-height: 520px; }
     .video-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
     .video-head strong { font-size: 12px; }
+    .video-head-actions { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; }
+    .layout-toggle { white-space: nowrap; }
     .live-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; color: #64748b; background: #eef2f7; font-size: 9px; font-weight: 800; white-space: nowrap; }
     .live-pill.active { color: #047857; background: #ecfdf5; }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .meeting-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-    .meeting-controls .button { flex: 1; }
-    .media-settings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto; gap: 7px; margin-top: 8px; }
+    .meeting-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; padding: 8px 8px 4px; border: 1px solid #e7eaf0; border-bottom: 0; border-radius: 9px 9px 0 0; background: white; }
+    .meeting-controls .button { flex: 1 1 130px; min-width: 0; }
+    .media-settings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto; gap: 7px; margin-top: 0; padding: 0 8px 8px; border: 1px solid #e7eaf0; border-top: 0; border-radius: 0 0 9px 9px; background: white; }
     .media-settings .field-label { margin: 0 0 4px; }
     .media-settings .button { align-self: end; min-height: 36px; }
     .video-gallery { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); align-content: center; gap: 8px; overflow: auto; padding: 8px; border-radius: 10px; background: #111827; }
@@ -109,7 +115,8 @@
     .student-join-card { max-width: 560px; margin: 0 auto 16px; }
     .student-join-card .button { width: 100%; margin-top: 9px; }
     .student-room-code { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; border: 1px solid #e7eaf0; border-radius: 8px; background: #fbfcff; font-size: 10px; }
-    .student-room-code code { color: #4338ca; font-size: 11px; font-weight: 800; overflow-wrap: anywhere; }
+    .student-room-code code { color: #4338ca; font-size: 11px; font-weight: 800; word-break: break-word; overflow-wrap: anywhere; }
+    #roomLabel { word-break: break-word; overflow-wrap: anywhere; }
     .in-app-browser-tip { margin-top: 8px; }
     .student-status { min-height: 18px; margin-top: 8px; color: #526078; font-size: 10px; line-height: 1.5; }
     .student-status.error { color: #be123c; }
@@ -135,9 +142,19 @@
     .warning { padding: 9px 10px; border: 1px solid #fde68a; border-radius: 8px; color: #854d0e; background: #fffbeb; font-size: 9px; line-height: 1.6; }
     .breakout-item a { color: #4f46e5; font-weight: 750; text-decoration: none; }
     .breakout-item a:hover { text-decoration: underline; }
+    .admit-toast-container { position: fixed; z-index: 10000; top: 14px; right: 14px; display: grid; width: min(360px,calc(100vw - 28px)); gap: 8px; pointer-events: none; }
+    .admit-toast { display: grid; gap: 10px; padding: 13px; border: 1px solid #dbe3ee; border-radius: 12px; background: white; box-shadow: 0 12px 36px #1720332b; pointer-events: auto; }
+    .admit-toast-message { display: flex; min-width: 0; align-items: flex-start; gap: 9px; color: #344054; font-size: 12px; line-height: 1.45; }
+    .admit-toast-message .icon { color: #5b5ce2; }
+    .admit-toast-message strong { display: block; overflow-wrap: anywhere; color: #111827; }
+    .admit-toast-actions { display: flex; justify-content: flex-end; gap: 7px; }
+    .admit-toast-actions .button { min-width: 90px; }
+    .admit-toast-actions .admit-accept { border-color: #059669; color: white; background: #059669; }
+    .admit-toast-actions .admit-accept:hover { border-color: #047857; color: white; background: #047857; }
     @media (max-width: 980px) {
       .class-grid { grid-template-columns: 1fr; }
       .video-card,.stage { height: min(62vh,640px); min-height: 440px; }
+      #classroomCard.classroom-focus .video-card { height: min(78vh,900px); min-height: 540px; }
       .span-8,.span-7,.span-6,.span-5,.span-4 { grid-column: span 12; }
     }
     @media (max-width: 760px) {
@@ -148,6 +165,8 @@
     @media (max-width: 620px) {
       .page { padding: 20px 12px 32px; }
       .hero,.video-head { flex-direction: column; }
+      .video-head-actions { width: 100%; justify-content: space-between; }
+      .layout-toggle { white-space: normal; }
       .hero-actions { align-self: flex-end; }
       .room-toolbar { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
       .room-toolbar .room-name { grid-column: 1 / -1; }
@@ -158,6 +177,8 @@
       .room-row { grid-template-columns: 1fr 1fr; }
       .room-row .room-name { grid-column: span 2; }
       .video-card,.stage { height: 60vh; min-height: 390px; }
+      #classroomCard.classroom-focus .video-card { height: 70vh; min-height: 420px; }
+      .admit-toast-container { top: 8px; right: 8px; width: calc(100vw - 16px); }
     }
   </style>
 </head>
@@ -191,7 +212,10 @@
     <symbol id="lc-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
     <symbol id="lc-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></symbol>
     <symbol id="lc-rotate" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.64 9A7 7 0 0 1 17.4 6.6L20 12M4 12l2.6 5.4A7 7 0 0 0 18.36 15"/></symbol>
+    <symbol id="lc-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></symbol>
+    <symbol id="lc-minimize" viewBox="0 0 24 24"><path d="M8 3v5H3M16 3v5h5M21 16h-5v5M3 16h5v5"/></symbol>
   </svg>
+  <div class="admit-toast-container" id="admitToastContainer" aria-live="polite" aria-label="Admission requests / Yêu cầu duyệt"></div>
   <main class="page">
     <header class="hero">
       <div>
@@ -229,7 +253,6 @@
           <label class="room-name"><span class="field-label"><span class="lang-vi">Mã phòng (Room Code)</span><span class="lang-en">Room Code</span></span><input class="field" id="roomName" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
           <label><span class="field-label"><span class="lang-vi">Quy mô lớp</span><span class="lang-en">Class size</span></span><select class="field" id="classMode"><option value="pair">1–1</option><option value="group">Nhóm / Group</option></select></label>
           <button class="button primary" id="joinRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">Bắt đầu lớp học</span><span class="lang-en">Start class</span></button>
-          <button class="button" id="copyInvite" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-link"></use></svg><span class="lang-vi">Sao chép link mời</span><span class="lang-en">Copy invite link</span></button>
           <button class="button" id="newRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-plus"></use></svg><span class="lang-vi">Phòng mới</span><span class="lang-en">New room</span></button>
         </div>
         <div class="class-grid student-shared">
@@ -237,7 +260,10 @@
             <div class="video-head">
               <div><strong class="icon-heading" id="videoRoomHeading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">Phòng Video / Audio</span><span class="lang-en">Video / Audio room</span></strong>
                 <div class="helper"><span class="lang-vi">Mã phòng (Room Code): </span><span class="lang-en">Room Code: </span><b id="roomLabel"></b></div></div>
-              <span class="live-pill" id="meetingStatus"><span class="live-dot"></span><span id="meetingStatusText"></span></span>
+              <div class="video-head-actions">
+                <button class="button layout-toggle" id="toggleClassLayout" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-maximize"></use></svg><span class="lang-vi">Toàn màn hình lớp học</span><span class="lang-en">Focus classroom</span></button>
+                <span class="live-pill" id="meetingStatus"><span class="live-dot"></span><span id="meetingStatusText"></span></span>
+              </div>
             </div>
             <div id="meetingMount" class="video-gallery">
               <p class="video-empty" id="meetingEmpty"><span class="lang-vi">Video sẽ hiển thị khi lớp học bắt đầu.</span><span class="lang-en">Video appears when the class starts.</span></p>
@@ -246,6 +272,8 @@
               <button class="button" id="hostMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Tắt mic</span><span class="lang-en">Mute mic</span></button>
               <button class="button" id="hostCamera" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Tắt camera</span><span class="lang-en">Turn camera off</span></button>
               <button class="button" id="shareScreen" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-monitor-up"></use></svg><span class="lang-vi">Chia sẻ màn hình</span><span class="lang-en">Share screen</span></button>
+              <button class="button" id="copyInvite" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-link"></use></svg><span class="lang-vi">Sao chép link mời</span><span class="lang-en">Copy invite link</span></button>
+              <button class="button danger" id="endClass" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-x"></use></svg><span class="lang-vi">Kết thúc lớp</span><span class="lang-en">End class</span></button>
             </div>
             <div class="meeting-controls student-only" id="studentMeetingControls" hidden>
               <button class="button" id="studentMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Tắt mic</span><span class="lang-en">Mute mic</span></button>
@@ -278,7 +306,7 @@
           </section>
         </div>
         <p class="helper student-shared"><span class="lang-vi">Sân khấu học liệu được đồng bộ tới các thành viên đã duyệt trong phòng. Dùng “Chia sẻ màn hình” nếu cần cùng xem nội dung công cụ trên thiết bị giáo viên.</span><span class="lang-en">The learning stage syncs to approved room members. Use “Share screen” when the class needs to view a tool on the teacher's device.</span></p>
-        <p class="helper host-only"><span class="lang-vi">Kết nối WebRTC trực tiếp qua PeerJS; chế độ 1–1 giới hạn một học viên, chế độ nhóm phụ thuộc mạng/thiết bị và kết nối ngang hàng (không có TURN relay riêng).</span><span class="lang-en">Direct WebRTC through PeerJS; 1–1 admits one learner, while group size depends on network/device capacity and peer connectivity (no dedicated TURN relay).</span></p>
+        <p class="helper host-only"><span class="lang-vi">WebRTC dùng Google STUN; TURN OpenRelay cần credentials tạm thời do backend cấp qua window.HENRY_TURN_ICE_SERVERS. TURN giúp vượt NAT nhưng chất lượng vẫn tùy mạng và thiết bị.</span><span class="lang-en">WebRTC uses Google STUN; OpenRelay TURN requires temporary credentials from a backend via window.HENRY_TURN_ICE_SERVERS. TURN can help traverse NAT, but quality still depends on network and device.</span></p>
         <div class="divider"></div>
         <div class="tool-links host-only">
           <div class="tool-link-card">
@@ -443,6 +471,7 @@
     let timerRemaining = timerDuration;
     let timerInterval = null;
     let currentVideoQuality = '1080';
+    let joinAudioContext = null;
 
     function localeText(vietnamese, english) {
       const escape = (value) => String(value).replace(/[&<>"']/g, (char) =>
@@ -465,9 +494,9 @@
     }
 
     function makeRoomName() {
-      const randomBytes = window.crypto.getRandomValues(new Uint8Array(12));
-      const suffix = Array.from(randomBytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-      return 'henry-live-' + suffix;
+      const alphabet = 'abcdefghjkmnpqrstuvwxyz123456789';
+      const randomBytes = window.crypto.getRandomValues(new Uint8Array(8));
+      return Array.from(randomBytes, (byte) => alphabet[byte & 31]).join('');
     }
 
     function normalizeRoomName(value) {
@@ -508,6 +537,16 @@
       const pill = document.getElementById('meetingStatus');
       pill.classList.toggle('active', active);
       document.getElementById('meetingStatusText').innerHTML = localeText(vi, en);
+    }
+
+    function setClassroomFocus(focusMode) {
+      const card = document.getElementById('classroomCard');
+      const button = document.getElementById('toggleClassLayout');
+      card.classList.toggle('classroom-focus', focusMode);
+      button.setAttribute('aria-pressed', String(focusMode));
+      button.querySelector('use').setAttribute('href', focusMode ? '#lc-minimize' : '#lc-maximize');
+      button.querySelector('.lang-vi').textContent = focusMode ? 'Chia đôi với sân khấu học liệu' : 'Toàn màn hình lớp học';
+      button.querySelector('.lang-en').textContent = focusMode ? 'Split with learning stage' : 'Focus classroom';
     }
 
     function setStudentStatus(vi, en, isError) {
@@ -946,7 +985,56 @@
     }
 
     function peerOptions() {
-      return { debug: 1, config: { iceServers: PEER_ICE_SERVERS } };
+      const configuredTurnServers = window.HENRY_TURN_ICE_SERVERS;
+      const turnServers = Array.isArray(configuredTurnServers)
+        ? configuredTurnServers.filter((server) => {
+          if (!server || typeof server !== 'object') return false;
+          const urls = Array.isArray(server.urls) ? server.urls : [server.urls];
+          return urls.some((url) => typeof url === 'string' && /^turns?:/i.test(url))
+            && typeof server.username === 'string'
+            && typeof server.credential === 'string'
+            && Boolean(server.username && server.credential);
+        })
+        : [];
+      return { debug: 1, config: { iceServers: PEER_ICE_SERVERS.concat(turnServers) } };
+    }
+
+    function prepareJoinAudio() {
+      try {
+        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextConstructor) return;
+        if (!joinAudioContext) joinAudioContext = new AudioContextConstructor();
+        if (joinAudioContext.state === 'suspended') {
+          joinAudioContext.resume().catch((error) => console.warn('Âm báo xin vào lớp không được bật:', error));
+        }
+      } catch (error) {
+        console.warn('Không thể khởi tạo âm báo xin vào lớp:', error);
+      }
+    }
+
+    function playJoinChime() {
+      prepareJoinAudio();
+      if (!joinAudioContext) return;
+      const play = () => {
+        const now = joinAudioContext.currentTime;
+        const oscillator = joinAudioContext.createOscillator();
+        const gain = joinAudioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(740, now);
+        oscillator.frequency.exponentialRampToValueAtTime(1175, now + 0.12);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+        oscillator.connect(gain);
+        gain.connect(joinAudioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + 0.25);
+      };
+      if (joinAudioContext.state === 'suspended') {
+        joinAudioContext.resume().then(play).catch((error) => console.warn('Không thể phát âm báo xin vào lớp:', error));
+      } else {
+        play();
+      }
     }
 
     function clearPeerReconnect() {
@@ -1043,6 +1131,43 @@
       });
     }
 
+    function renderAdmissionToasts() {
+      const container = document.getElementById('admitToastContainer');
+      container.replaceChildren();
+      if (!isHost) return;
+      waitingParticipants.forEach((participant, peerId) => {
+        const toast = document.createElement('article');
+        toast.className = 'admit-toast';
+        toast.setAttribute('role', 'status');
+        const message = document.createElement('div');
+        message.className = 'admit-toast-message';
+        const icon = document.createElement('span');
+        icon.innerHTML = iconMarkup('users');
+        const copy = document.createElement('div');
+        const name = document.createElement('strong');
+        name.textContent = participant.name;
+        const description = document.createElement('span');
+        description.innerHTML = localeText('muốn tham gia lớp học này', 'wants to join this class');
+        copy.append(name, description);
+        message.append(icon, copy);
+        const actions = document.createElement('div');
+        actions.className = 'admit-toast-actions';
+        const reject = document.createElement('button');
+        reject.className = 'button danger';
+        reject.type = 'button';
+        reject.innerHTML = iconMarkup('x') + localeText('Từ chối', 'Reject');
+        reject.addEventListener('click', () => rejectParticipant(peerId));
+        const accept = document.createElement('button');
+        accept.className = 'button admit-accept';
+        accept.type = 'button';
+        accept.innerHTML = iconMarkup('check') + localeText('Chấp nhận', 'Admit');
+        accept.addEventListener('click', () => approveParticipant(peerId));
+        actions.append(reject, accept);
+        toast.append(message, actions);
+        container.appendChild(toast);
+      });
+    }
+
     function renderParticipants() {
       const list = document.getElementById('participantList');
       list.replaceChildren();
@@ -1131,6 +1256,7 @@
       sendTo(participant.connection, { type: 'rejected', reason: reason || 'denied' });
       waitingParticipants.delete(peerId);
       renderWaitingRoom();
+      renderAdmissionToasts();
       window.setTimeout(() => participant.connection.close(), 400);
     }
 
@@ -1164,6 +1290,7 @@
       if (!waiting.connection.open) {
         waitingParticipants.delete(peerId);
         renderWaitingRoom();
+        renderAdmissionToasts();
         return;
       }
       waitingParticipants.delete(peerId);
@@ -1172,6 +1299,7 @@
       sendTo(participant.connection, { type: 'approved', locked: roomLocked });
       sendInitialState(participant);
       renderWaitingRoom();
+      renderAdmissionToasts();
       renderParticipants();
       broadcastRoster();
     }
@@ -1221,9 +1349,12 @@
           return;
         }
         if (participants.has(peerId)) return;
+        const isNewRequest = !waitingParticipants.has(peerId);
         waitingParticipants.set(peerId, { name: name, connection: connection });
         sendTo(connection, { type: 'waiting' });
         renderWaitingRoom();
+        renderAdmissionToasts();
+        if (isNewRequest) playJoinChime();
         return;
       }
       const participant = participants.get(peerId);
@@ -1251,6 +1382,7 @@
         const participant = participants.get(connection.peer);
         if (participant && participant.connection === connection) removeParticipant(connection.peer, false);
         renderWaitingRoom();
+        renderAdmissionToasts();
       });
       connection.on('error', (error) => {
         console.error('Kênh dữ liệu học viên bị lỗi:', error);
@@ -1586,6 +1718,7 @@
       }
       const joinButton = document.getElementById('joinRoom');
       const startToken = ++hostStartToken;
+      prepareJoinAudio();
       document.getElementById('roomName').value = roomName;
       updateRoomLabel();
       joinButton.disabled = true;
@@ -1613,6 +1746,7 @@
           clearPeerReconnect();
           joinButton.disabled = true;
           document.getElementById('copyInvite').disabled = false;
+          document.getElementById('endClass').disabled = false;
           document.getElementById('newRoom').disabled = false;
           addVideoTile('teacher', 'Teacher · ' + peerId, currentHostStream(), true);
           setMeetingStatus(true,
@@ -1647,6 +1781,7 @@
         isHost = false;
         document.getElementById('newRoom').disabled = false;
         document.getElementById('copyInvite').disabled = true;
+        document.getElementById('endClass').disabled = true;
         document.getElementById('roomName').disabled = false;
         document.getElementById('classMode').disabled = false;
         if (peer) peer.destroy();
@@ -1743,6 +1878,7 @@
         });
         waitingParticipants.clear();
         renderWaitingRoom();
+        renderAdmissionToasts();
       }
       updateRoomLockButton();
       broadcastToStudents({ type: 'room-lock', locked: roomLocked });
@@ -1822,6 +1958,7 @@
       document.getElementById('hostMic').disabled = true;
       document.getElementById('hostCamera').disabled = true;
       document.getElementById('shareScreen').disabled = true;
+      document.getElementById('endClass').disabled = true;
       updateControlText('hostMic', 'Tắt mic', 'Mute mic');
       updateControlText('hostCamera', 'Tắt camera', 'Turn camera off');
       updateControlText('shareScreen', 'Chia sẻ màn hình', 'Share screen');
@@ -1843,6 +1980,7 @@
       empty.innerHTML = localeText('Video sẽ hiển thị khi lớp học bắt đầu.', 'Video appears when the class starts.');
       meetingMount.appendChild(empty);
       renderWaitingRoom();
+      renderAdmissionToasts();
       renderParticipants();
       renderHands();
       updateRoomLockButton();
@@ -2029,11 +2167,6 @@
       }
     }
 
-    function topicSlug(value) {
-      return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'speaking';
-    }
-
     function renderBreakouts() {
       const target = document.getElementById('breakoutList');
       if (!generatedBreakoutRooms.length) {
@@ -2060,9 +2193,12 @@
         return;
       }
       generatedBreakoutRooms.length = 0;
-      const slug = topicSlug(topic);
+      const usedRoomCodes = new Set([getRoomName()]);
       for (let index = 1; index <= count; index += 1) {
-        generatedBreakoutRooms.push({ name: getRoomName() + '-room-' + index + '-' + slug, topic: topic });
+        let roomName = makeRoomName();
+        while (usedRoomCodes.has(roomName)) roomName = makeRoomName();
+        usedRoomCodes.add(roomName);
+        generatedBreakoutRooms.push({ name: roomName, topic: topic });
       }
       renderBreakouts();
       await copyText(Array.from(generatedBreakoutRooms, (room, index) =>
@@ -2129,6 +2265,23 @@
       copyText(roomUrl(activeRoomName), 'meetingNotice',
         'Đã sao chép link mời. Nếu chạy bằng file://, hãy đăng trang lên HTTPS để học viên mở từ thiết bị khác.',
         'Invite link copied. If using file://, host this page over HTTPS so learners can open it from other devices.');
+    });
+    document.getElementById('endClass').addEventListener('click', stopMeeting);
+    document.getElementById('toggleClassLayout').addEventListener('click', async () => {
+      const card = document.getElementById('classroomCard');
+      const focusMode = !card.classList.contains('classroom-focus');
+      setClassroomFocus(focusMode);
+      try {
+        if (focusMode && card.requestFullscreen) await card.requestFullscreen();
+        else if (!focusMode && document.fullscreenElement === card) await document.exitFullscreen();
+      } catch (error) {
+        console.error('Không thể chuyển chế độ toàn màn hình:', error);
+        showNotice('meetingNotice', 'Trình duyệt không cho phép chế độ toàn màn hình; vẫn giữ bố cục tập trung video.', 'Fullscreen is unavailable; the focused video layout remains active.', true);
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const card = document.getElementById('classroomCard');
+      if (document.fullscreenElement !== card && card.classList.contains('classroom-focus')) setClassroomFocus(false);
     });
     document.getElementById('hostMic').addEventListener('click', () => toggleHostTrack('audio'));
     document.getElementById('hostCamera').addEventListener('click', () => toggleHostTrack('video'));
