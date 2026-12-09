@@ -114,8 +114,8 @@
     .admin-actions .button { min-height: 28px; padding: 5px 7px; font-size: 9px; }
     .student-join-card { max-width: 560px; margin: 0 auto 16px; }
     .student-join-card > .button { width: 100%; margin-top: 9px; }
-    .student-join-action { min-height: 52px; border-color: #059669; color: white; background: #059669; font-size: 15px; }
-    .student-join-action:hover { border-color: #047857; color: white; background: #047857; }
+    .student-join-action { min-height: 56px; border-color: #2563eb; color: white; background: #2563eb; font-size: 15px; }
+    .student-join-action:hover { border-color: #1d4ed8; color: white; background: #1d4ed8; }
     .student-room-code { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; border: 1px solid #e7eaf0; border-radius: 8px; background: #fbfcff; font-size: 10px; }
     .student-room-code code { color: #4338ca; font-size: 11px; font-weight: 800; word-break: break-word; overflow-wrap: anywhere; }
     #roomLabel { word-break: break-word; overflow-wrap: anywhere; }
@@ -172,7 +172,7 @@
     .host-admin-content > .card { grid-column: 1; padding: 13px; box-shadow: none; }
     .host-admin-content .media-settings { grid-template-columns: 1fr 1fr; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
     .host-admin-content .media-settings .field-label { margin-bottom: 4px; }
-    .host-entry .hero-copy { display: none; }
+    .host-entry .hero { display: none; }
     .host-entry .grid { display: block; }
     .host-entry .grid > :not(#classroomCard) { display: none !important; }
     .host-entry #classroomCard { width: min(620px,100%); margin: 0 auto; padding: 22px; }
@@ -181,7 +181,7 @@
     .host-entry .host-name-field { min-width: 0; }
     .host-entry h1 { font-size: clamp(22px,3vw,30px); }
     .host-entry .host-start-action { min-height: 44px; padding: 10px 16px; font-size: 12px; }
-    .host-advanced-settings, .entry-student-switch { grid-column: 1 / -1; }
+    .host-advanced-settings { grid-column: 1 / -1; }
     .host-advanced-settings { padding: 10px 12px; border: 1px solid #e7eaf0; border-radius: 9px; background: #fbfcff; }
     .host-advanced-settings summary, .device-settings summary { display: flex; align-items: center; gap: 7px; color: #475467; font-size: 10px; font-weight: 750; cursor: pointer; list-style: none; }
     .host-advanced-settings summary::-webkit-details-marker, .device-settings summary::-webkit-details-marker { display: none; }
@@ -190,7 +190,6 @@
     body.host-session-active .student-language-toggle { display: inline-flex; }
     .host-advanced-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(100px,.65fr) auto; align-items: end; gap: 8px; padding-top: 8px; }
     .host-advanced-fields .field-label { margin-top: 0; }
-    .entry-student-switch { width: 100%; color: #667085; }
     .device-settings { margin-top: 8px; }
     .device-settings[open] { padding-top: 8px; }
     .device-settings .media-settings { margin-top: 8px; }
@@ -214,16 +213,49 @@
     .chat-form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; margin-top: 6px; }
     .chat-form .field { min-height: 36px; }
     .chat-form .button { min-width: 72px; }
+    body.student-mode.student-approved .page { width: 100%; height: 100vh; height: 100dvh; max-width: none; overflow: hidden; padding: 0; }
+    body.student-mode.student-approved .hero,
+    body.student-mode.student-approved #classroomCard > .card-title { display: none !important; }
+    body.student-mode.student-approved .grid { display: block; height: 100%; }
+    body.student-mode.student-approved .grid > :not(#classroomCard) { display: none !important; }
+    body.student-mode.student-approved #classroomCard { position: static; display: block; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; box-shadow: none; }
+    body.student-mode.student-approved #classroomCard > :not(.class-grid),
+    body.student-mode.student-approved #classroomCard .class-grid > :not(.video-card) { display: none !important; }
+    body.student-mode.student-approved #classroomCard .class-grid,
+    body.student-mode.student-approved #classroomCard .video-card { display: contents; }
+    body.student-mode.student-approved #classroomCard .video-head,
+    body.student-mode.student-approved #classroomCard .meeting-controls,
+    body.student-mode.student-approved #classroomCard #deviceSettings,
+    body.student-mode.student-approved #classroomCard #meetingNotice { display: none !important; }
+    body.student-mode.student-approved #classroomCard .video-gallery { position: fixed; z-index: 0; inset: 0; display: grid; width: 100vw; height: 100vh; height: 100dvh; min-height: 0; place-items: center; padding: 0; overflow: hidden; border-radius: 0; background: #080b12; }
+    body.student-mode.student-approved #classroomCard .video-tile[data-video-key="teacher"] { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; border: 0; border-radius: 0; background: #080b12; }
+    body.student-mode.student-approved #classroomCard .video-tile[data-video-key="teacher"] video { object-fit: contain; }
+    body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] { position: absolute; z-index: 4; top: max(16px,env(safe-area-inset-top)); right: 16px; width: clamp(100px,18vw,190px); height: auto; min-height: 0; aspect-ratio: 3 / 4; border: 2px solid white; border-radius: 12px; box-shadow: 0 5px 16px #10182866; }
+    body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] video { object-fit: cover; }
+    body.student-mode.student-approved #classroomCard .video-tile[data-video-key^="learner-"] { display: none; }
+    body.student-mode.student-approved #classroomCard .video-flip { display: none; }
+    body.student-mode.student-approved .student-mobile-dock { position: fixed; z-index: 100; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 2px; padding: 8px 8px 7px; padding: 8px 8px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid #344054; background: #101828f5; box-shadow: 0 -8px 24px #10182825; }
+    body.student-mode.student-approved .mobile-dock-control { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; color: #f2f4f7; background: transparent; font-size: 9px; font-weight: 650; }
+    body.student-mode.student-approved .dock-icon-circle { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: white; background: #344054; }
+    body.student-mode.student-approved .dock-icon-circle .icon { width: 19px; height: 19px; }
+    body.student-mode.student-approved .mobile-dock-control:disabled { opacity: .45; }
+    body.student-mode.student-approved .mobile-dock-danger .dock-icon-circle { background: #d92d20; }
+    body.student-mode.student-approved .dock-control-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    body.student-mode.student-approved #classroomCard .live-interaction-panel { position: fixed; z-index: 90; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); left: 12px; display: none; max-height: min(52vh,440px); margin: 0; overflow-y: auto; box-shadow: 0 12px 36px #10182855; }
+    body.student-mode.student-approved.student-chat-open #classroomCard .live-interaction-panel { display: block; }
+    body.student-mode.student-approved #classroomCard .stage { display: none !important; }
     .reaction-float { position: absolute; z-index: 8; bottom: 8px; font-size: 32px; pointer-events: none; animation: reaction-rise 1.8s ease-out forwards; }
     @keyframes reaction-rise { from { opacity: 0; transform: translateY(0) scale(.7); } 15% { opacity: 1; } to { opacity: 0; transform: translateY(-180px) scale(1.25); } }
     .host-entry .student-join-card { display: none; }
     .student-mode:not(.student-approved) .hero { display: none !important; }
     .student-mode:not(.student-approved) .grid { display: none !important; }
     .student-mode:not(.student-approved) .page { width: min(560px,100%); padding-top: max(24px,10vh); }
-    .student-mode.student-direct-link #studentManualRoom { display: none; }
     .student-mode:not(.student-approved) .student-join-card { display: block; margin: 0 auto; }
-    .student-mode:not(.student-direct-link) #studentRoomCode { min-height: 54px; font-size: 20px; font-weight: 750; letter-spacing: .12em; text-align: center; }
     .host-entry-status { grid-column: 1 / -1; margin: 0; }
+    .host-entry-status:empty { display: none; }
+    .embedded .henry-language-toggle { display: none !important; }
+    .student-mode #studentRoomCode { display: none; }
+    .student-mode .student-join-card .card-title { margin-bottom: 12px; }
     body.host-session-active .page { width: 100%; height: 100vh; height: 100dvh; max-width: none; overflow-y: auto; padding: 10px 12px 96px; }
     body.host-session-active .hero { display: none; }
     body.host-session-active #classroomCard { display: flex; height: calc(100vh - 106px); height: calc(100dvh - 106px); min-height: 480px; flex-direction: column; overflow: hidden; padding: 12px; }
@@ -247,8 +279,6 @@
     .student-mobile-dock { display: none; }
     body.student-mode.student-approved #studentJoinCard { display: none !important; }
     body.student-mode.student-approved #classroomCard .video-card { overflow-y: auto; }
-    body.student-mode.student-approved:not(.student-stage-open) #classroomCard .stage { display: none !important; }
-    body.student-mode.student-approved.student-stage-open #classroomCard .stage { display: flex !important; height: auto; min-height: 58vh; margin-top: 12px; }
     body.student-mode.student-approved .video-tile[data-video-key="teacher"] { grid-column: 1 / -1; width: 100%; }
     @media (max-width: 980px) {
       .class-grid { grid-template-columns: 1fr; }
@@ -281,15 +311,16 @@
       .admit-toast-container { top: 8px; right: 8px; width: calc(100vw - 16px); }
     }
     @media (max-width: 760px) {
-      body.student-mode.student-approved .page { width: 100%; min-height: 100vh; min-height: 100dvh; padding: 0 0 84px; padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
+      body.student-mode.student-approved .page { width: 100%; min-height: 100vh; min-height: 100dvh; padding: 0; }
       body.student-mode.student-approved .hero { display: none !important; }
       body.student-mode.student-approved .grid { display: block; }
-      body.student-mode.student-approved #classroomCard { min-height: 0; margin: 0; padding: 10px 10px 14px; border: 0; border-radius: 0; box-shadow: none; }
+      body.student-mode.student-approved #classroomCard { min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
       body.student-mode.student-approved #classroomCard > .card-title,
       body.student-mode.student-approved #classroomCard > .helper,
       body.student-mode.student-approved #classroomCard > .divider,
       body.student-mode.student-approved #classroomCard > .tool-links { display: none !important; }
-      body.student-mode.student-approved #classroomCard .class-grid { display: block; }
+      body.student-mode.student-approved #classroomCard .class-grid,
+      body.student-mode.student-approved #classroomCard .video-card { display: contents; }
       body.student-mode.student-approved #classroomCard .video-card { height: auto; min-height: 0; padding: 0; border: 0; background: transparent; }
       body.student-mode.student-approved #classroomCard .video-card { overflow: visible; }
       body.student-mode.student-approved #classroomCard .video-head { align-items: center; flex-direction: row; justify-content: flex-end; margin-bottom: 7px; }
@@ -298,24 +329,7 @@
       body.student-mode.student-approved #classroomCard .meeting-controls,
       body.student-mode.student-approved #classroomCard .media-settings { display: none !important; }
       body.student-mode.student-approved #classroomCard .video-head-actions { width: auto; }
-      body.student-mode.student-approved #classroomCard .video-gallery { display: grid; height: auto; min-height: 62vh; flex: none; grid-template-columns: minmax(0,1fr); align-content: start; gap: 8px; overflow: visible; padding: 0; background: transparent; }
-      body.student-mode.student-approved #classroomCard .video-tile[data-video-key="teacher"] { height: 62vh; min-height: 360px; aspect-ratio: auto; border: 0; border-radius: 14px; background: #111827; }
-      body.student-mode.student-approved #classroomCard .video-tile[data-video-key="teacher"] video { object-fit: cover; }
-      body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] { position: absolute; z-index: 4; top: 12px; right: 12px; width: clamp(92px,28vw,132px); height: auto; min-height: 0; aspect-ratio: 3 / 4; border: 2px solid white; border-radius: 12px; box-shadow: 0 5px 16px #10182866; }
-      body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] video { object-fit: cover; }
-      body.student-mode.student-approved #classroomCard .video-tile[data-video-key^="learner-"] { min-height: 120px; aspect-ratio: 16 / 9; }
       body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] > span { right: 5px; bottom: 5px; max-width: calc(100% - 10px); padding: 3px 5px; font-size: 8px; }
-      body.student-mode.student-approved #classroomCard .video-flip { position: absolute; z-index: 2; top: 6px; left: 6px; display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #ffffff88; border-radius: 50%; color: white; background: #111827b8; }
-      body.student-mode.student-approved #classroomCard .stage { height: auto; min-height: 0; margin-top: 12px; }
-      body.student-mode.student-approved #deviceSettings { display: none !important; }
-      body.student-mode.student-approved .grid > section.student-shared { display: none !important; }
-      body.student-mode.student-approved .student-mobile-dock { position: fixed; z-index: 100; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 2px; padding: 8px 8px 7px; padding: 8px 8px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid #344054; background: #101828f5; box-shadow: 0 -8px 24px #10182825; }
-      body.student-mode.student-approved .mobile-dock-control { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; color: #f2f4f7; background: transparent; font-size: 9px; font-weight: 650; }
-      body.student-mode.student-approved .dock-icon-circle { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: white; background: #344054; }
-      body.student-mode.student-approved .dock-icon-circle .icon { width: 19px; height: 19px; }
-      body.student-mode.student-approved .mobile-dock-control:disabled { opacity: .45; }
-      body.student-mode.student-approved .mobile-dock-danger .dock-icon-circle { background: #d92d20; }
-      body.student-mode.student-approved .dock-control-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       body.host-session-active .host-bottom-bar { right: 4px; left: 4px; overflow-x: auto; padding: 6px; }
       body.host-session-active .host-bottom-bar .meeting-controls { min-width: max-content; }
       body.host-session-active .host-bottom-bar .meeting-controls .button { min-width: 68px; flex: 0 0 68px; padding: 5px 4px; font-size: 8px; }
@@ -381,15 +395,12 @@
 
     <section class="card student-join-card" id="studentJoinCard" hidden>
       <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Chào mừng đến lớp học</span><span class="lang-en">Welcome to class</span></h2>
-        <p><span class="lang-vi">Nhập tên của bạn rồi chạm nút xanh để gửi yêu cầu vào lớp.</span><span class="lang-en">Enter your name, then tap the green button to request access.</span></p></div><button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button></div>
-      <div id="studentManualRoom">
-        <label class="field-label" for="studentRoomCode"><span class="lang-vi">Mã phòng (6–8 ký tự)</span><span class="lang-en">Room code (6–8 characters)</span></label>
-        <input class="field" id="studentRoomCode" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="vd. abc12345 / e.g. abc12345">
-        <div class="student-room-code"><span><span class="lang-vi">Mã phòng hiện tại</span><span class="lang-en">Current room code</span></span><code id="studentRoomCodeDisplay"></code></div>
-      </div>
-      <label class="field-label" for="studentName"><span class="lang-vi">Họ tên</span><span class="lang-en">Full name</span></label>
+        <p><span class="lang-vi">Nhập tên của bạn rồi chạm nút xanh để gửi yêu cầu vào lớp.</span><span class="lang-en">Enter your name, then tap the green button to request access.</span></p></div></div>
+      <div class="student-room-code"><span><span class="lang-vi">Mã phòng đang kết nối</span><span class="lang-en">Connecting room</span></span><code id="studentRoomCodeDisplay"></code></div>
+      <input id="studentRoomCode" type="hidden" value="">
+      <label class="field-label" for="studentName"><span class="lang-vi">Tên của bạn</span><span class="lang-en">Your name</span></label>
       <input class="field" id="studentName" maxlength="60" autocomplete="name" required>
-      <button class="button primary student-join-action" id="requestJoin" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">Vào lớp ngay</span><span class="lang-en">Join class now</span></button>
+      <button class="button primary student-join-action" id="requestJoin" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">🚀 Vào lớp ngay</span><span class="lang-en">🚀 Join class now (1-Click)</span></button>
       <p class="warning in-app-browser-tip" id="inAppBrowserTip" hidden><span class="lang-vi">Mẹo: Nếu gặp lỗi kết nối, hãy bấm dấu 3 chấm (⋮) góc trên và chọn “Mở bằng trình duyệt Chrome / Safari”.</span><span class="lang-en">Tip: If you have connection trouble, tap the three-dot menu (⋮) and choose “Open in Chrome / Safari”.</span></p>
       <p class="student-status" id="studentStatus" role="status" aria-live="polite"></p>
     </section>
@@ -403,7 +414,7 @@
         </div>
         <div class="room-toolbar host-only" id="hostEntryControls">
           <label class="host-name-field"><span class="field-label"><span class="lang-vi">Tên giảng viên</span><span class="lang-en">Teacher name</span></span><input class="field" id="teacherName" maxlength="60" autocomplete="name" placeholder="Tên của bạn / Your name" required></label>
-          <button class="button primary host-start-action" id="joinRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">Bắt đầu lớp học</span><span class="lang-en">Start class</span></button>
+          <button class="button primary host-start-action" id="joinRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">▶ Bắt đầu lớp học</span><span class="lang-en">▶ Start Class</span></button>
           <details class="host-advanced-settings">
             <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-settings"></use></svg><span class="lang-vi">Tùy chọn lớp học</span><span class="lang-en">Class options</span></summary>
             <div class="host-advanced-fields">
@@ -412,7 +423,6 @@
               <button class="button" id="newRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-plus"></use></svg><span class="lang-vi">Tạo mã mới</span><span class="lang-en">New room code</span></button>
             </div>
           </details>
-          <button class="button entry-student-switch" id="showStudentEntry" type="button"><span class="lang-vi">Kết nối nhanh tới phòng học đang mở</span><span class="lang-en">Quick-connect to an open classroom</span></button>
           <p class="notice host-entry-status" id="hostEntryStatus" role="status" aria-live="polite"></p>
         </div>
         <div class="class-grid student-shared">
@@ -614,9 +624,13 @@
         <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg></span>
         <span class="dock-control-label"><span class="lang-vi">Giơ tay</span><span class="lang-en">Raise</span></span>
       </button>
-      <button class="mobile-dock-control" id="mobileOpenStage" type="button" aria-expanded="false">
-        <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-layers"></use></svg></span>
-        <span class="dock-control-label"><span class="lang-vi">Học liệu</span><span class="lang-en">Materials</span></span>
+      <button class="mobile-dock-control" id="mobileSwitchCamera" type="button" aria-label="Đổi camera / Switch camera">
+        <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-rotate"></use></svg></span>
+        <span class="dock-control-label"><span class="lang-vi">Đổi cam</span><span class="lang-en">Flip cam</span></span>
+      </button>
+      <button class="mobile-dock-control" id="mobileOpenChat" type="button" aria-expanded="false" aria-controls="liveInteractionPanel">
+        <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-messages"></use></svg></span>
+        <span class="dock-control-label"><span class="lang-vi">Chat / Phản xạ</span><span class="lang-en">Chat / Reflex</span></span>
       </button>
       <button class="mobile-dock-control mobile-dock-danger" id="mobileLeaveClass" type="button">
         <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-log-out"></use></svg></span>
@@ -628,6 +642,30 @@
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
     'use strict';
+    function syncEmbeddedLanguage() {
+      if (window.self !== window.top) {
+        document.body.classList.add('embedded');
+      } else {
+        return;
+      }
+      const sync = () => {
+        const parentLanguage = window.parent.HenryI18n
+          ? window.parent.HenryI18n.getLanguage()
+          : window.parent.document.documentElement.lang;
+        if (parentLanguage && window.HenryI18n) window.HenryI18n.setLanguage(parentLanguage);
+      };
+      try {
+        sync();
+        new MutationObserver(sync).observe(window.parent.document.documentElement, {
+          attributes: true,
+          attributeFilter: ['lang']
+        });
+      } catch (error) {
+        console.warn('Không thể đồng bộ ngôn ngữ với trang cha:', error);
+      }
+    }
+
+    syncEmbeddedLanguage();
     const TRACKER_KEYS = { students: 'henry_student_tracker_students', mistakes: 'henry_student_tracker_mistakes' };
     const STAGE_LABELS = { empty: 'Overview', flashcard: 'Flashcards', dictation: 'Dictation', exam: 'Exam', canva: 'Canva' };
     const PEER_ICE_SERVERS = [
@@ -738,7 +776,7 @@
 
     function getTeacherName() {
       return document.getElementById('teacherName').value.trim().replace(/\s+/g, ' ').slice(0, 60) ||
-        (currentLanguage() === 'en' ? 'Teacher' : 'Giáo viên');
+        'Henry';
     }
 
     function readSavedName(key) {
@@ -843,7 +881,7 @@
     function updateRoomLabel() {
       const roomName = getRoomName();
       document.getElementById('roomLabel').textContent = roomName || (currentLanguage() === 'en' ? 'Enter a room name' : 'Nhập tên phòng');
-      document.getElementById('studentRoomCodeDisplay').textContent = roomName || (currentLanguage() === 'en' ? 'Enter a room code' : 'Nhập mã phòng');
+      document.getElementById('studentRoomCodeDisplay').textContent = roomName || (currentLanguage() === 'en' ? 'No room code' : 'Chưa có mã phòng');
     }
 
     function copyTextFallback(value) {
@@ -897,14 +935,10 @@
       button.querySelector('.lang-en').textContent = focusMode ? 'Split with learning stage' : 'Focus classroom';
     }
 
-    function toggleStudentStage() {
-      const open = document.body.classList.toggle('student-stage-open');
-      const button = document.getElementById('mobileOpenStage');
-      button.setAttribute('aria-expanded', String(open));
-      button.querySelector('.lang-vi').textContent = open ? 'Đóng học liệu' : 'Học liệu';
-      button.querySelector('.lang-en').textContent = open ? 'Hide materials' : 'Materials';
-      if (open) document.querySelector('.stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      else document.getElementById('meetingMount').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function toggleStudentChat() {
+      const open = document.body.classList.toggle('student-chat-open');
+      document.getElementById('mobileOpenChat').setAttribute('aria-expanded', String(open));
+      if (open) document.getElementById('chatInput').focus();
     }
 
     function syncStudentMobileDock() {
@@ -2181,11 +2215,7 @@
     async function startHost() {
       if (isHost || peer) return;
       const teacherInput = document.getElementById('teacherName');
-      if (!teacherInput.value.trim()) {
-        teacherInput.setCustomValidity(currentLanguage() === 'en' ? 'Enter your name to start class.' : 'Vui lòng nhập tên giảng viên.');
-        teacherInput.reportValidity();
-        return;
-      }
+      teacherInput.value = teacherInput.value.trim().replace(/\s+/g, ' ') || 'Henry';
       teacherInput.setCustomValidity('');
       const roomName = getRoomName();
       if (!roomName) {
@@ -2400,7 +2430,6 @@
       removeVideoTile('student-local');
       removeVideoTile('teacher');
       document.body.classList.remove('student-approved');
-      document.body.classList.remove('student-stage-open');
       document.getElementById('studentMobileDock').hidden = true;
       document.getElementById('studentMeetingControls').hidden = true;
       document.getElementById('studentMic').disabled = true;
@@ -2411,9 +2440,8 @@
       updateControlText('raiseHand', 'Giơ tay', 'Raise hand');
       document.getElementById('interactionRaiseHand').querySelector('.lang-vi').textContent = 'Giơ tay';
       document.getElementById('interactionRaiseHand').querySelector('.lang-en').textContent = 'Raise hand';
-      document.getElementById('mobileOpenStage').setAttribute('aria-expanded', 'false');
-      document.getElementById('mobileOpenStage').querySelector('.lang-vi').textContent = 'Học liệu';
-      document.getElementById('mobileOpenStage').querySelector('.lang-en').textContent = 'Materials';
+      document.body.classList.remove('student-chat-open');
+      document.getElementById('mobileOpenChat').setAttribute('aria-expanded', 'false');
       syncStudentMobileDock();
       setMeetingStatus(false, 'Chưa kết nối', 'Not connected');
       setStudentStatus(vi, en, true);
@@ -2725,7 +2753,7 @@
     const linkedRoom = normalizeRoomName(pageParams.get('room'));
     const hostLink = pageParams.get('role') === 'host' || pageParams.get('host') === '1';
     isStudent = !hostLink && (pageParams.get('role') === 'student' || pageParams.has('room'));
-    document.getElementById('teacherName').value = readSavedName('henry_live_teacher_name');
+    document.getElementById('teacherName').value = readSavedName('henry_live_teacher_name') || 'Henry';
     document.getElementById('studentName').value = readSavedName('henry_live_student_name');
     if (!isStudent) {
       document.body.classList.add('host-entry');
@@ -2737,12 +2765,11 @@
     document.getElementById('roomName').value = pageParams.has('room') ? linkedRoom : makeRoomName();
     if (isStudent) {
       document.body.classList.add('student-mode');
-      if (linkedRoom) document.body.classList.add('student-direct-link');
       document.getElementById('studentMobileDock').hidden = true;
       document.getElementById('studentJoinCard').hidden = false;
       document.getElementById('studentRoomCode').value = linkedRoom;
       if (!linkedRoom) {
-        setStudentStatus('Nhập mã phòng để gửi yêu cầu vào lớp.', 'Enter a room code to request access.', false);
+        setStudentStatus('Thiếu mã phòng. Hãy mở đường liên kết lớp học do giảng viên gửi.', 'Room code is missing. Open the class link shared by your teacher.', true);
       }
       syncStudentMobileDock();
       const userAgent = navigator.userAgent || '';
@@ -2779,20 +2806,6 @@
     document.getElementById('videoQuality').addEventListener('change', (event) => applyVideoQuality(event.target.value));
     document.getElementById('joinRoom').addEventListener('click', startHost);
     document.getElementById('requestJoin').addEventListener('click', requestStudentJoin);
-    document.getElementById('showStudentEntry').addEventListener('click', () => {
-      isStudent = true;
-      document.body.classList.remove('host-entry');
-      document.body.classList.add('student-mode');
-      document.getElementById('studentJoinCard').hidden = false;
-      document.getElementById('studentRoomCode').value = '';
-      const userAgent = navigator.userAgent || '';
-      const mobileDevice = /android|iphone|ipad|ipod/i.test(userAgent);
-      const inAppBrowser = /zalo|fbav|fban|fb_iab|fb4a|messenger/i.test(userAgent);
-      document.getElementById('inAppBrowserTip').hidden = !(mobileDevice && inAppBrowser);
-      setStudentStatus('Nhập mã phòng để gửi yêu cầu vào lớp.', 'Enter a room code to request access.', false);
-      updateRoomLabel();
-      document.getElementById('studentRoomCode').focus();
-    });
     document.getElementById('studentName').addEventListener('keydown', (event) => {
       if (event.key === 'Enter') requestStudentJoin();
     });
@@ -2897,7 +2910,8 @@
     document.getElementById('mobileStudentMic').addEventListener('click', () => document.getElementById('studentMic').click());
     document.getElementById('mobileStudentCamera').addEventListener('click', () => document.getElementById('studentCamera').click());
     document.getElementById('mobileRaiseHand').addEventListener('click', () => document.getElementById('raiseHand').click());
-    document.getElementById('mobileOpenStage').addEventListener('click', toggleStudentStage);
+    document.getElementById('mobileSwitchCamera').addEventListener('click', flipStudentCamera);
+    document.getElementById('mobileOpenChat').addEventListener('click', toggleStudentChat);
     document.getElementById('mobileLeaveClass').addEventListener('click', stopMeeting);
     document.getElementById('raiseHand').addEventListener('click', () => {
       if (!studentApproved || !guestConnection) return;
