@@ -83,7 +83,7 @@
     .media-settings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto; gap: 7px; margin-top: 0; padding: 0 8px 8px; border: 1px solid #e7eaf0; border-top: 0; border-radius: 0 0 9px 9px; background: white; }
     .media-settings .field-label { margin: 0 0 4px; }
     .media-settings .button { align-self: end; min-height: 36px; }
-    .video-gallery { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); align-content: center; gap: 8px; overflow: auto; padding: 8px; border-radius: 10px; background: #111827; }
+    .video-gallery { position: relative; display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); align-content: center; gap: 8px; overflow: auto; padding: 8px; border-radius: 10px; background: #111827; }
     .video-tile { position: relative; display: grid; min-width: 0; min-height: 100px; aspect-ratio: 16 / 9; overflow: hidden; place-items: center; border: 1px solid #354155; border-radius: 9px; background: #1f2937; }
     .video-tile video { width: 100%; height: 100%; min-height: 0; aspect-ratio: 16 / 9; object-fit: cover; }
     .video-tile span { position: absolute; right: 7px; bottom: 7px; max-width: calc(100% - 14px); overflow: hidden; padding: 4px 7px; border-radius: 5px; color: white; background: #111827d9; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
@@ -151,6 +151,48 @@
     .admit-toast-actions .button { min-width: 90px; }
     .admit-toast-actions .admit-accept { border-color: #059669; color: white; background: #059669; }
     .admit-toast-actions .admit-accept:hover { border-color: #047857; color: white; background: #047857; }
+    .icon-button { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #e2e5ed; border-radius: 9px; color: #475467; background: white; }
+    .video-tile video { object-fit: contain; background: #080b12; }
+    .video-tile > span { z-index: 1; font-size: 11px; }
+    .video-flip { display: none; }
+    .host-bottom-bar { display: none; position: fixed; z-index: 70; right: 12px; bottom: 12px; left: 12px; justify-content: center; max-width: 1000px; margin: 0 auto; padding: 8px; border: 1px solid #273244; border-radius: 16px; background: #111827f2; box-shadow: 0 10px 32px #10182838; }
+    .host-bottom-bar[hidden], .student-mobile-dock[hidden], .host-admin-drawer[hidden] { display: none !important; }
+    .host-bottom-bar .meeting-controls { display: flex; flex: 1; flex-wrap: nowrap; justify-content: center; gap: 7px; margin: 0; padding: 0; border: 0; background: transparent; }
+    .host-bottom-bar .meeting-controls .button { display: flex; min-width: 0; min-height: 52px; flex: 1 1 0; flex-direction: column; gap: 4px; padding: 6px 8px; border-color: #344054; border-radius: 11px; color: #f2f4f7; background: #1d2939; font-size: 9px; white-space: nowrap; }
+    .host-bottom-bar .meeting-controls .button:hover { border-color: #667085; color: white; background: #344054; }
+    .host-bottom-bar .meeting-controls .button.danger { border-color: #b42318; color: white; background: #b42318; }
+    .host-bottom-bar .meeting-controls .button.danger:hover { background: #912018; }
+    .host-bottom-bar .meeting-controls .button:disabled { opacity: .45; }
+    .host-admin-drawer { position: fixed; z-index: 80; top: 12px; right: 12px; bottom: 84px; display: flex; width: min(420px,calc(100vw - 24px)); flex-direction: column; padding: 14px; border: 1px solid #e4e7ec; border-radius: 16px; background: #f9fafb; box-shadow: 0 16px 48px #10182840; }
+    .host-admin-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #e4e7ec; }
+    .host-admin-drawer-head h2 { margin: 0; font-size: 14px; }
+    .host-admin-content { display: grid; min-height: 0; grid-template-columns: minmax(0,1fr); gap: 10px; overflow-y: auto; padding-top: 10px; }
+    .host-admin-content > .card { grid-column: 1; padding: 13px; box-shadow: none; }
+    .host-admin-content .media-settings { grid-template-columns: 1fr 1fr; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .host-admin-content .media-settings .field-label { margin-bottom: 4px; }
+    body.host-session-active .page { width: 100%; height: 100vh; height: 100dvh; max-width: none; overflow-y: auto; padding: 10px 12px 96px; }
+    body.host-session-active .hero { display: none; }
+    body.host-session-active #classroomCard { display: flex; height: calc(100vh - 106px); height: calc(100dvh - 106px); min-height: 480px; flex-direction: column; overflow: hidden; padding: 12px; }
+    body.host-session-active #classroomCard:fullscreen { height: 100vh; height: 100dvh; }
+    body.host-session-active #classroomCard > .card-title,
+    body.host-session-active #classroomCard > .room-toolbar,
+    body.host-session-active #classroomCard > .helper,
+    body.host-session-active #classroomCard > .divider,
+    body.host-session-active #classroomCard > .tool-links { display: none !important; }
+    body.host-session-active #classroomCard .class-grid { min-height: 0; flex: 1; }
+    body.host-session-active #classroomCard .video-card,
+    body.host-session-active #classroomCard .stage { height: auto; min-height: 0; }
+    body.host-session-active #classroomCard .video-card { padding: 10px; }
+    body.host-session-active #classroomCard .video-gallery { min-height: 0; }
+    body.host-session-active #classroomCard .layout-toggle { display: none; }
+    body.host-session-active #hostBottomBar { display: flex; }
+    #classroomCard.classroom-stage-hidden .class-grid { grid-template-columns: minmax(0,1fr); }
+    #classroomCard.classroom-stage-hidden .stage { display: none; }
+    .student-mobile-dock { display: none; }
+    body.student-mode.student-approved #studentJoinCard { display: none !important; }
+    body.student-mode.student-approved:not(.student-stage-open) #classroomCard .stage { display: none !important; }
+    body.student-mode.student-approved.student-stage-open #classroomCard .stage { display: flex !important; height: auto; min-height: 58vh; margin-top: 12px; }
+    body.student-mode.student-approved .video-tile[data-video-key="teacher"] { grid-column: 1 / -1; width: 100%; }
     @media (max-width: 980px) {
       .class-grid { grid-template-columns: 1fr; }
       .video-card,.stage { height: min(62vh,640px); min-height: 440px; }
@@ -180,6 +222,50 @@
       #classroomCard.classroom-focus .video-card { height: 70vh; min-height: 420px; }
       .admit-toast-container { top: 8px; right: 8px; width: calc(100vw - 16px); }
     }
+    @media (max-width: 760px) {
+      body.student-mode.student-approved .page { width: 100%; min-height: 100vh; min-height: 100dvh; padding: 0 0 84px; padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
+      body.student-mode.student-approved .hero { display: none !important; }
+      body.student-mode.student-approved .grid { display: block; }
+      body.student-mode.student-approved #classroomCard { min-height: 0; margin: 0; padding: 10px 10px 14px; border: 0; border-radius: 0; box-shadow: none; }
+      body.student-mode.student-approved #classroomCard > .card-title,
+      body.student-mode.student-approved #classroomCard > .helper,
+      body.student-mode.student-approved #classroomCard > .divider,
+      body.student-mode.student-approved #classroomCard > .tool-links { display: none !important; }
+      body.student-mode.student-approved #classroomCard .class-grid { display: block; }
+      body.student-mode.student-approved #classroomCard .video-card { height: auto; min-height: 0; padding: 0; border: 0; background: transparent; }
+      body.student-mode.student-approved #classroomCard .video-head { align-items: center; flex-direction: row; justify-content: flex-end; margin-bottom: 7px; }
+      body.student-mode.student-approved #classroomCard .video-head > div:first-child,
+      body.student-mode.student-approved #classroomCard .layout-toggle,
+      body.student-mode.student-approved #classroomCard .meeting-controls,
+      body.student-mode.student-approved #classroomCard .media-settings { display: none !important; }
+      body.student-mode.student-approved #classroomCard .video-head-actions { width: auto; }
+      body.student-mode.student-approved #classroomCard .video-gallery { display: grid; height: auto; min-height: 62vh; flex: none; grid-template-columns: minmax(0,1fr); align-content: start; gap: 8px; overflow: visible; padding: 0; background: transparent; }
+      body.student-mode.student-approved #classroomCard .video-tile[data-video-key="teacher"] { height: 62vh; min-height: 360px; aspect-ratio: auto; border: 0; border-radius: 14px; background: #111827; }
+      body.student-mode.student-approved #classroomCard .video-tile[data-video-key="teacher"] video { object-fit: cover; }
+      body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] { position: absolute; z-index: 4; top: 12px; right: 12px; width: clamp(92px,28vw,132px); height: auto; min-height: 0; aspect-ratio: 3 / 4; border: 2px solid white; border-radius: 12px; box-shadow: 0 5px 16px #10182866; }
+      body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] video { object-fit: cover; }
+      body.student-mode.student-approved #classroomCard .video-tile[data-video-key^="learner-"] { min-height: 120px; aspect-ratio: 16 / 9; }
+      body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] > span { right: 5px; bottom: 5px; max-width: calc(100% - 10px); padding: 3px 5px; font-size: 8px; }
+      body.student-mode.student-approved #classroomCard .video-flip { position: absolute; z-index: 2; top: 6px; left: 6px; display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #ffffff88; border-radius: 50%; color: white; background: #111827b8; }
+      body.student-mode.student-approved #classroomCard .stage { height: auto; min-height: 0; margin-top: 12px; }
+      body.student-mode.student-approved .grid > section.student-shared { display: none !important; }
+      body.student-mode.student-approved .student-mobile-dock { position: fixed; z-index: 100; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 2px; padding: 8px 8px 7px; padding: 8px 8px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid #344054; background: #101828f5; box-shadow: 0 -8px 24px #10182825; }
+      body.student-mode.student-approved .mobile-dock-control { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; color: #f2f4f7; background: transparent; font-size: 9px; font-weight: 650; }
+      body.student-mode.student-approved .dock-icon-circle { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: white; background: #344054; }
+      body.student-mode.student-approved .dock-icon-circle .icon { width: 19px; height: 19px; }
+      body.student-mode.student-approved .mobile-dock-control:disabled { opacity: .45; }
+      body.student-mode.student-approved .mobile-dock-danger .dock-icon-circle { background: #d92d20; }
+      body.student-mode.student-approved .dock-control-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      body.host-session-active .host-bottom-bar { right: 4px; left: 4px; overflow-x: auto; padding: 6px; }
+      body.host-session-active .host-bottom-bar .meeting-controls { min-width: max-content; }
+      body.host-session-active .host-bottom-bar .meeting-controls .button { min-width: 68px; flex: 0 0 68px; padding: 5px 4px; font-size: 8px; }
+      body.host-session-active #classroomCard .class-grid { display: block; overflow-y: auto; }
+      body.host-session-active #classroomCard .video-card { height: min(62vh,560px); min-height: 360px; }
+      body.host-session-active #classroomCard .stage { height: 50vh; min-height: 300px; margin-top: 10px; }
+    }
+    @media (max-width: 980px) and (min-width: 761px) {
+      body.host-session-active #classroomCard .class-grid { grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); }
+    }
   </style>
 </head>
 <body>
@@ -195,7 +281,9 @@
     <symbol id="lc-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="lc-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></symbol>
     <symbol id="lc-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
+    <symbol id="lc-camera-off" viewBox="0 0 24 24"><path d="m2 2 20 20M10.6 6H14a2 2 0 0 1 2 2v.6M16 13v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1"/><path d="m16 10 5-3v10l-5-3"/></symbol>
     <symbol id="lc-monitor-up" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 13V7m-3 3 3-3 3 3"/></symbol>
+    <symbol id="lc-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
     <symbol id="lc-hand" viewBox="0 0 24 24"><path d="M8 13V5a2 2 0 0 1 4 0v6-8a2 2 0 0 1 4 0v8-6a2 2 0 0 1 4 0v9a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.6-2.8L2 15a2 2 0 0 1 3-2.6l3 3"/></symbol>
     <symbol id="lc-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
     <symbol id="lc-audio-lines" viewBox="0 0 24 24"><path d="M2 10v4M6 6v12M10 3v18M14 7v10M18 5v14M22 10v4"/></symbol>
@@ -268,19 +356,12 @@
             <div id="meetingMount" class="video-gallery">
               <p class="video-empty" id="meetingEmpty"><span class="lang-vi">Video sẽ hiển thị khi lớp học bắt đầu.</span><span class="lang-en">Video appears when the class starts.</span></p>
             </div>
-            <div class="meeting-controls host-only" id="hostMeetingControls">
-              <button class="button" id="hostMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Tắt mic</span><span class="lang-en">Mute mic</span></button>
-              <button class="button" id="hostCamera" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Tắt camera</span><span class="lang-en">Turn camera off</span></button>
-              <button class="button" id="shareScreen" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-monitor-up"></use></svg><span class="lang-vi">Chia sẻ màn hình</span><span class="lang-en">Share screen</span></button>
-              <button class="button" id="copyInvite" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-link"></use></svg><span class="lang-vi">Sao chép link mời</span><span class="lang-en">Copy invite link</span></button>
-              <button class="button danger" id="endClass" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-x"></use></svg><span class="lang-vi">Kết thúc lớp</span><span class="lang-en">End class</span></button>
-            </div>
             <div class="meeting-controls student-only" id="studentMeetingControls" hidden>
               <button class="button" id="studentMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Tắt mic</span><span class="lang-en">Mute mic</span></button>
               <button class="button" id="studentCamera" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Tắt camera</span><span class="lang-en">Turn camera off</span></button>
               <button class="button" id="raiseHand" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg><span class="lang-vi">Giơ tay</span><span class="lang-en">Raise hand</span></button>
             </div>
-            <div class="media-settings student-shared">
+            <div class="media-settings student-shared" id="mediaSettings">
               <label><span class="field-label"><span class="lang-vi">Camera</span><span class="lang-en">Camera</span></span><select class="field" id="cameraDevice"><option value="">Mặc định / Default camera</option></select></label>
               <label><span class="field-label"><span class="lang-vi">Micro</span><span class="lang-en">Microphone</span></span><select class="field" id="microphoneDevice"><option value="">Mặc định / Default microphone</option></select></label>
               <label><span class="field-label"><span class="lang-vi">Chất lượng video</span><span class="lang-en">Video quality</span></span><select class="field" id="videoQuality">
@@ -305,6 +386,24 @@
             </div>
           </section>
         </div>
+        <aside class="host-admin-drawer" id="hostAdminDrawer" role="dialog" aria-modal="false" aria-labelledby="hostAdminHeading" hidden>
+          <div class="host-admin-drawer-head">
+            <h2 class="icon-heading" id="hostAdminHeading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Danh sách &amp; duyệt lớp</span><span class="lang-en">People &amp; admission</span></h2>
+            <button class="icon-button" id="closeAdminDrawer" type="button" aria-label="Đóng / Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-x"></use></svg></button>
+          </div>
+          <div class="host-admin-content" id="hostAdminContent"></div>
+        </aside>
+        <nav class="host-bottom-bar" id="hostBottomBar" aria-label="Điều khiển chủ phòng / Host controls" hidden>
+          <div class="meeting-controls host-only" id="hostMeetingControls">
+            <button class="button" id="hostMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Mic</span><span class="lang-en">Mic</span></button>
+            <button class="button" id="hostCamera" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Camera</span><span class="lang-en">Camera</span></button>
+            <button class="button" id="shareScreen" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-monitor-up"></use></svg><span class="lang-vi">Chia sẻ</span><span class="lang-en">Share</span></button>
+            <button class="button host-bottom-action" id="hostStageToggle" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-layers"></use></svg><span class="lang-vi">Học liệu</span><span class="lang-en">Stage</span></button>
+            <button class="button host-bottom-action" id="hostAdminToggle" type="button" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Danh sách</span><span class="lang-en">People</span></button>
+            <button class="button" id="copyInvite" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-link"></use></svg><span class="lang-vi">Sao chép link</span><span class="lang-en">Copy link</span></button>
+            <button class="button danger" id="endClass" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-x"></use></svg><span class="lang-vi">Kết thúc</span><span class="lang-en">End class</span></button>
+          </div>
+        </nav>
         <p class="helper student-shared"><span class="lang-vi">Sân khấu học liệu được đồng bộ tới các thành viên đã duyệt trong phòng. Dùng “Chia sẻ màn hình” nếu cần cùng xem nội dung công cụ trên thiết bị giáo viên.</span><span class="lang-en">The learning stage syncs to approved room members. Use “Share screen” when the class needs to view a tool on the teacher's device.</span></p>
         <p class="helper host-only"><span class="lang-vi">WebRTC dùng Google STUN; TURN OpenRelay cần credentials tạm thời do backend cấp qua window.HENRY_TURN_ICE_SERVERS. TURN giúp vượt NAT nhưng chất lượng vẫn tùy mạng và thiết bị.</span><span class="lang-en">WebRTC uses Google STUN; OpenRelay TURN requires temporary credentials from a backend via window.HENRY_TURN_ICE_SERVERS. TURN can help traverse NAT, but quality still depends on network and device.</span></p>
         <div class="divider"></div>
@@ -323,20 +422,20 @@
         <p class="helper host-only"><span class="lang-vi">Duyệt/từ chối và điều khiển mic là lệnh từ trình duyệt chủ phòng tới ứng dụng học viên; chưa có xác thực danh tính hay máy chủ điều phối riêng.</span><span class="lang-en">Admission and microphone controls are browser-to-client commands; this static app has no identity verification or dedicated moderation server.</span></p>
       </section>
 
-      <section class="card span-6 host-only">
+      <section class="card span-6 host-only" id="waitingRoomCard">
         <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Phòng chờ duyệt</span><span class="lang-en">Waiting Room</span></h2>
           <p><span class="lang-vi">Xem yêu cầu và duyệt hoặc từ chối từng học viên.</span><span class="lang-en">Review and approve or reject each learner request.</span></p></div></div>
         <div class="admin-list" id="waitingList"><p class="empty-small"><span class="lang-vi">Chưa có yêu cầu vào lớp.</span><span class="lang-en">No join requests yet.</span></p></div>
       </section>
 
-      <section class="card span-6 host-only">
+      <section class="card span-6 host-only" id="participantCard">
         <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Học viên trong lớp</span><span class="lang-en">Learners in class</span></h2>
           <p><span class="lang-vi">Điều khiển quyền mic, khóa phòng hoặc mời học viên ra.</span><span class="lang-en">Manage microphones, lock the room, or remove a learner.</span></p></div>
           <button class="button" id="lockRoom" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-lock"></use></svg><span class="lang-vi">Khóa phòng học</span><span class="lang-en">Lock Room</span></button></div>
         <div class="admin-list" id="participantList"><p class="empty-small"><span class="lang-vi">Chưa có học viên.</span><span class="lang-en">No learners yet.</span></p></div>
       </section>
 
-      <section class="card span-6 host-only">
+      <section class="card span-6 host-only" id="handCard">
         <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg><span class="lang-vi">Giơ tay phát biểu</span><span class="lang-en">Raise hand</span></h2><p><span class="lang-vi">Danh sách cập nhật từ yêu cầu của học viên đã duyệt.</span><span class="lang-en">Updated from hand-raise requests by admitted learners.</span></p></div></div>
         <div class="hand-list" id="handList"><p class="empty-small"><span class="lang-vi">Chưa có học viên giơ tay.</span><span class="lang-en">No raised hands yet.</span></p></div>
       </section>
@@ -404,6 +503,28 @@
       </section>
     </div>
   </main>
+    <nav class="student-mobile-dock" id="studentMobileDock" aria-label="Điều khiển học viên / Student controls" hidden>
+      <button class="mobile-dock-control" id="mobileStudentMic" type="button" aria-label="Bật hoặc tắt mic / Toggle microphone" disabled>
+        <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg></span>
+        <span class="dock-control-label"><span class="lang-vi">Mic</span><span class="lang-en">Mic</span></span>
+      </button>
+      <button class="mobile-dock-control" id="mobileStudentCamera" type="button" aria-label="Bật hoặc tắt camera / Toggle camera" disabled>
+        <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg></span>
+        <span class="dock-control-label"><span class="lang-vi">Camera</span><span class="lang-en">Camera</span></span>
+      </button>
+      <button class="mobile-dock-control" id="mobileRaiseHand" type="button" aria-label="Giơ tay / Raise hand">
+        <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg></span>
+        <span class="dock-control-label"><span class="lang-vi">Giơ tay</span><span class="lang-en">Raise</span></span>
+      </button>
+      <button class="mobile-dock-control" id="mobileOpenStage" type="button" aria-expanded="false">
+        <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-layers"></use></svg></span>
+        <span class="dock-control-label"><span class="lang-vi">Học liệu</span><span class="lang-en">Materials</span></span>
+      </button>
+      <button class="mobile-dock-control mobile-dock-danger" id="mobileLeaveClass" type="button">
+        <span class="dock-icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-log-out"></use></svg></span>
+        <span class="dock-control-label"><span class="lang-vi">Rời lớp</span><span class="lang-en">Leave</span></span>
+      </button>
+    </nav>
 
   <script src="../henry-i18n.js"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -549,6 +670,39 @@
       button.querySelector('.lang-en').textContent = focusMode ? 'Split with learning stage' : 'Focus classroom';
     }
 
+    function toggleStudentStage() {
+      const open = document.body.classList.toggle('student-stage-open');
+      const button = document.getElementById('mobileOpenStage');
+      button.setAttribute('aria-expanded', String(open));
+      button.querySelector('.lang-vi').textContent = open ? 'Đóng học liệu' : 'Học liệu';
+      button.querySelector('.lang-en').textContent = open ? 'Hide materials' : 'Materials';
+      if (open) document.querySelector('.stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else document.getElementById('meetingMount').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function syncStudentMobileDock() {
+      const controls = [
+        ['studentMic', 'mobileStudentMic'],
+        ['studentCamera', 'mobileStudentCamera'],
+        ['raiseHand', 'mobileRaiseHand']
+      ];
+      controls.forEach(([sourceId, mobileId]) => {
+        const source = document.getElementById(sourceId);
+        const mobile = document.getElementById(mobileId);
+        if (!source || !mobile) return;
+        const sourceVi = source.querySelector('.lang-vi');
+        const sourceEn = source.querySelector('.lang-en');
+        const mobileVi = mobile.querySelector('.lang-vi');
+        const mobileEn = mobile.querySelector('.lang-en');
+        if (sourceVi && mobileVi) mobileVi.textContent = sourceVi.textContent;
+        if (sourceEn && mobileEn) mobileEn.textContent = sourceEn.textContent;
+        const sourceIcon = source.querySelector('use');
+        const mobileIcon = mobile.querySelector('use');
+        if (sourceIcon && mobileIcon) mobileIcon.setAttribute('href', sourceIcon.getAttribute('href'));
+        mobile.disabled = source.disabled;
+      });
+    }
+
     function setStudentStatus(vi, en, isError) {
       const status = document.getElementById('studentStatus');
       status.innerHTML = localeText(vi, en);
@@ -560,6 +714,13 @@
       if (!button) return;
       button.querySelector('.lang-vi').textContent = vi;
       button.querySelector('.lang-en').textContent = en;
+      const iconName = buttonId === 'studentMic' || buttonId === 'hostMic'
+        ? (vi === 'Bật mic' || vi === 'Mic đã bị tắt' ? 'mic-off' : 'mic')
+        : buttonId === 'studentCamera' || buttonId === 'hostCamera'
+          ? (vi === 'Bật camera' ? 'camera-off' : 'camera')
+          : null;
+      if (iconName && button.querySelector('use')) button.querySelector('use').setAttribute('href', '#lc-' + iconName);
+      syncStudentMobileDock();
     }
 
     function currentHostStream() {
@@ -878,6 +1039,35 @@
       }
     }
 
+    async function flipStudentCamera() {
+      if (!studentApproved || !studentStream || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      try {
+        const cameras = (await navigator.mediaDevices.enumerateDevices()).filter((device) => device.kind === 'videoinput');
+        if (cameras.length < 2) {
+          showNotice('meetingNotice', 'Thiết bị chưa có camera trước/sau để chuyển đổi.', 'No alternate front/back camera is available.', true);
+          return;
+        }
+        const currentTrack = activeCameraTrack();
+        const currentSettings = currentTrack && currentTrack.getSettings ? currentTrack.getSettings() : {};
+        const currentId = currentSettings.deviceId || document.getElementById('cameraDevice').value;
+        const currentIndex = cameras.findIndex((device) => device.deviceId === currentId);
+        const wantsFront = currentSettings.facingMode === 'environment';
+        const oppositeCamera = cameras.find((device) =>
+          wantsFront
+            ? /front|user|facetime/i.test(device.label)
+            : /back|rear|environment/i.test(device.label));
+        const nextCamera = oppositeCamera && oppositeCamera.deviceId !== currentId
+          ? oppositeCamera
+          : cameras[(currentIndex < 0 ? 1 : currentIndex + 1) % cameras.length];
+        const selector = document.getElementById('cameraDevice');
+        selector.value = nextCamera.deviceId;
+        await switchMediaDevice('video', nextCamera.deviceId, selector);
+      } catch (error) {
+        console.error('Không thể chuyển camera trước/sau:', error);
+        showNotice('meetingNotice', 'Không thể chuyển camera. Hãy kiểm tra quyền truy cập thiết bị.', 'Could not switch cameras. Check camera permissions.', true);
+      }
+    }
+
     function installReplacementTrack(kind, oldTrack, newTrack) {
       const stream = activeMediaStream();
       stream.addTrack(newTrack);
@@ -892,6 +1082,7 @@
       if (isHost && kind === 'video') document.getElementById('hostCamera').disabled = false;
       if (isStudent && kind === 'audio') document.getElementById('studentMic').disabled = studentMutedByHost;
       if (isStudent && kind === 'video') document.getElementById('studentCamera').disabled = false;
+      syncStudentMobileDock();
     }
 
     function showMediaCapabilityNotice(stream) {
@@ -909,12 +1100,24 @@
       if (!tile) {
         tile = document.createElement('div');
         tile.className = 'video-tile';
+        tile.dataset.videoKey = key;
         const video = document.createElement('video');
         video.autoplay = true;
         video.playsInline = true;
         video.muted = Boolean(muted);
         const label = document.createElement('span');
-        tile.append(video, label);
+        label.className = 'video-name';
+        if (key === 'student-local') {
+          const flipButton = document.createElement('button');
+          flipButton.className = 'video-flip';
+          flipButton.type = 'button';
+          flipButton.setAttribute('aria-label', 'Lật camera trước/sau / Switch front/back camera');
+          flipButton.innerHTML = iconMarkup('rotate');
+          flipButton.addEventListener('click', flipStudentCamera);
+          tile.append(video, label, flipButton);
+        } else {
+          tile.append(video, label);
+        }
         videoTiles.set(key, { tile: tile, video: video, label: label });
         meetingMount.appendChild(tile);
       }
@@ -1399,7 +1602,9 @@
         studentApproved = true;
         document.body.classList.add('student-approved');
         document.getElementById('studentMeetingControls').hidden = false;
+        document.getElementById('studentMobileDock').hidden = false;
         document.getElementById('requestJoin').disabled = true;
+        syncStudentMobileDock();
         setStudentStatus('Đã được duyệt vào lớp.', 'You have been admitted to class.', false);
         setMeetingStatus(true, 'Đã vào lớp', 'In classroom');
         sendTo(guestConnection, { type: 'approved-ready' });
@@ -1441,6 +1646,10 @@
         studentMutedByHost = Boolean(message.muted);
         if (studentStream) studentStream.getAudioTracks().forEach((track) => { track.enabled = !studentMutedByHost; });
         document.getElementById('studentMic').disabled = studentMutedByHost || !studentStream || !studentStream.getAudioTracks().length;
+        updateControlText('studentMic',
+          studentMutedByHost ? 'Mic đã bị tắt' : (studentStream && studentStream.getAudioTracks()[0] && studentStream.getAudioTracks()[0].enabled ? 'Tắt mic' : 'Bật mic'),
+          studentMutedByHost ? 'Muted by teacher' : (studentStream && studentStream.getAudioTracks()[0] && studentStream.getAudioTracks()[0].enabled ? 'Mute mic' : 'Unmute mic'));
+        syncStudentMobileDock();
         showNotice('meetingNotice',
           studentMutedByHost ? 'Giáo viên đã tắt mic của bạn.' : 'Giáo viên đã cho phép bạn bật mic.',
           studentMutedByHost ? 'The teacher muted your microphone.' : 'The teacher allowed you to unmute.',
@@ -1586,6 +1795,8 @@
         showMediaCapabilityNotice(studentStream);
         document.getElementById('studentMic').disabled = studentMutedByHost || !studentStream.getAudioTracks().length;
         document.getElementById('studentCamera').disabled = !studentStream.getVideoTracks().length;
+        updateControlText('studentMic', studentMutedByHost ? 'Mic đã bị tắt' : 'Tắt mic', studentMutedByHost ? 'Muted by teacher' : 'Mute mic');
+        updateControlText('studentCamera', 'Tắt camera', 'Turn camera off');
         addVideoTile('student-local', document.getElementById('studentName').value.trim(), stream, true);
         pendingStudentCalls.forEach((pending, peerId) => {
           const member = studentRoster.get(peerId);
@@ -1726,6 +1937,8 @@
       document.getElementById('roomName').disabled = true;
       document.getElementById('classMode').disabled = true;
       activeRoomName = roomName;
+      document.body.classList.add('host-session-active');
+      document.getElementById('hostBottomBar').hidden = false;
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Camera and microphone access requires HTTPS or localhost.');
         hostStream = await acquireMedia();
@@ -1744,6 +1957,8 @@
         hostPeer.on('open', (peerId) => {
           if (peer !== hostPeer) return;
           clearPeerReconnect();
+          document.body.classList.add('host-session-active');
+          document.getElementById('hostBottomBar').hidden = false;
           joinButton.disabled = true;
           document.getElementById('copyInvite').disabled = false;
           document.getElementById('endClass').disabled = false;
@@ -1779,6 +1994,8 @@
         hostAudioTrack = null;
         activeRoomName = '';
         isHost = false;
+        document.body.classList.remove('host-session-active');
+        document.getElementById('hostBottomBar').hidden = true;
         document.getElementById('newRoom').disabled = false;
         document.getElementById('copyInvite').disabled = true;
         document.getElementById('endClass').disabled = true;
@@ -1906,6 +2123,8 @@
       removeVideoTile('student-local');
       removeVideoTile('teacher');
       document.body.classList.remove('student-approved');
+      document.body.classList.remove('student-stage-open');
+      document.getElementById('studentMobileDock').hidden = true;
       document.getElementById('studentMeetingControls').hidden = true;
       document.getElementById('studentMic').disabled = true;
       document.getElementById('studentCamera').disabled = true;
@@ -1913,6 +2132,10 @@
       updateControlText('studentMic', 'Tắt mic', 'Mute mic');
       updateControlText('studentCamera', 'Tắt camera', 'Turn camera off');
       updateControlText('raiseHand', 'Giơ tay', 'Raise hand');
+      document.getElementById('mobileOpenStage').setAttribute('aria-expanded', 'false');
+      document.getElementById('mobileOpenStage').querySelector('.lang-vi').textContent = 'Học liệu';
+      document.getElementById('mobileOpenStage').querySelector('.lang-en').textContent = 'Materials';
+      syncStudentMobileDock();
       setMeetingStatus(false, 'Chưa kết nối', 'Not connected');
       setStudentStatus(vi, en, true);
     }
@@ -1928,6 +2151,18 @@
       }
       hostStartToken += 1;
       clearPeerReconnect();
+      document.body.classList.remove('host-session-active');
+      document.getElementById('hostBottomBar').hidden = true;
+      document.getElementById('hostAdminDrawer').hidden = true;
+      document.getElementById('hostAdminToggle').setAttribute('aria-expanded', 'false');
+      document.getElementById('classroomCard').classList.remove('classroom-stage-hidden');
+      document.getElementById('hostStageToggle').setAttribute('aria-pressed', 'false');
+      document.getElementById('hostStageToggle').querySelector('.lang-vi').textContent = 'Học liệu';
+      document.getElementById('hostStageToggle').querySelector('.lang-en').textContent = 'Stage';
+      setClassroomFocus(false);
+      if (document.fullscreenElement === document.getElementById('classroomCard') && document.exitFullscreen) {
+        document.exitFullscreen().catch((error) => console.warn('Không thể thoát chế độ toàn màn hình:', error));
+      }
       if (peer) {
         const connections = Array.from(participants.values(), (participant) => participant.connection)
           .concat(Array.from(waitingParticipants.values(), (participant) => participant.connection));
@@ -2210,14 +2445,22 @@
     const linkedRoom = normalizeRoomName(pageParams.get('room'));
     const hostLink = pageParams.get('role') === 'host' || pageParams.get('host') === '1';
     isStudent = !hostLink && (pageParams.get('role') === 'student' || pageParams.has('room'));
+    if (!isStudent) {
+      const adminContent = document.getElementById('hostAdminContent');
+      ['waitingRoomCard', 'participantCard', 'handCard', 'mediaSettings'].forEach((id) => {
+        adminContent.appendChild(document.getElementById(id));
+      });
+    }
     document.getElementById('roomName').value = pageParams.has('room') ? linkedRoom : makeRoomName();
     if (isStudent) {
       document.body.classList.add('student-mode');
+      document.getElementById('studentMobileDock').hidden = true;
       document.getElementById('studentJoinCard').hidden = false;
       document.getElementById('studentRoomCode').value = linkedRoom;
       if (!linkedRoom) {
         setStudentStatus('Nhập mã phòng để gửi yêu cầu vào lớp.', 'Enter a room code to request access.', false);
       }
+      syncStudentMobileDock();
       const userAgent = navigator.userAgent || '';
       const mobileDevice = /android|iphone|ipad|ipod/i.test(userAgent);
       const inAppBrowser = /zalo|fbav|fban|fb_iab|fb4a|messenger/i.test(userAgent);
@@ -2267,6 +2510,28 @@
         'Invite link copied. If using file://, host this page over HTTPS so learners can open it from other devices.');
     });
     document.getElementById('endClass').addEventListener('click', stopMeeting);
+    document.getElementById('hostStageToggle').addEventListener('click', () => {
+      const hidden = document.getElementById('classroomCard').classList.toggle('classroom-stage-hidden');
+      const button = document.getElementById('hostStageToggle');
+      button.setAttribute('aria-pressed', String(!hidden));
+      button.querySelector('.lang-vi').textContent = hidden ? 'Mở học liệu' : 'Học liệu';
+      button.querySelector('.lang-en').textContent = hidden ? 'Show stage' : 'Stage';
+    });
+    document.getElementById('hostAdminToggle').addEventListener('click', () => {
+      const drawer = document.getElementById('hostAdminDrawer');
+      drawer.hidden = !drawer.hidden;
+      document.getElementById('hostAdminToggle').setAttribute('aria-expanded', String(!drawer.hidden));
+    });
+    document.getElementById('closeAdminDrawer').addEventListener('click', () => {
+      document.getElementById('hostAdminDrawer').hidden = true;
+      document.getElementById('hostAdminToggle').setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !document.getElementById('hostAdminDrawer').hidden) {
+        document.getElementById('hostAdminDrawer').hidden = true;
+        document.getElementById('hostAdminToggle').setAttribute('aria-expanded', 'false');
+      }
+    });
     document.getElementById('toggleClassLayout').addEventListener('click', async () => {
       const card = document.getElementById('classroomCard');
       const focusMode = !card.classList.contains('classroom-focus');
@@ -2288,6 +2553,11 @@
     document.getElementById('shareScreen').addEventListener('click', toggleScreenShare);
     document.getElementById('studentMic').addEventListener('click', () => toggleStudentTrack('audio'));
     document.getElementById('studentCamera').addEventListener('click', () => toggleStudentTrack('video'));
+    document.getElementById('mobileStudentMic').addEventListener('click', () => document.getElementById('studentMic').click());
+    document.getElementById('mobileStudentCamera').addEventListener('click', () => document.getElementById('studentCamera').click());
+    document.getElementById('mobileRaiseHand').addEventListener('click', () => document.getElementById('raiseHand').click());
+    document.getElementById('mobileOpenStage').addEventListener('click', toggleStudentStage);
+    document.getElementById('mobileLeaveClass').addEventListener('click', stopMeeting);
     document.getElementById('raiseHand').addEventListener('click', () => {
       if (!studentApproved || !guestConnection) return;
       studentHandRaised = !studentHandRaised;
