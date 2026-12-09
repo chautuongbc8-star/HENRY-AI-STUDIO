@@ -34,7 +34,10 @@
     .nav-button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; border: 0; border-radius: 9px; color: #cbd1dc; background: transparent; text-align: left; font-size: 12px; font-weight: 650; transition: background .16s, color .16s, transform .16s; }
     .nav-button:hover { color: white; background: #ffffff10; }
     .nav-button.active { color: white; background: #4f46e5; box-shadow: 0 5px 14px #0002; }
-    .nav-icon { display: grid; width: 19px; place-items: center; color: #a5b4fc; font-size: 15px; }
+    .nav-icon { display: grid; width: 19px; place-items: center; color: #a5b4fc; }
+    .line-icon { display: inline-block; width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+    .nav-icon .line-icon { width: 18px; height: 18px; }
+    .icon-heading { display: inline-flex; align-items: center; gap: 8px; }
     .nav-button.active .nav-icon { color: white; }
     .nav-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .side-footer { margin-top: auto; padding: 13px 10px 0; border-top: 1px solid #ffffff24; color: #cbd5e1; font-size: 10px; line-height: 1.6; }
@@ -42,7 +45,7 @@
     .workspace { min-width: 0; }
     .topbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 61px; padding: 0 28px; border-bottom: 1px solid var(--line); background: #ffffffed; backdrop-filter: blur(12px); }
     .breadcrumb { color: #687386; font-size: 12px; }
-    .breadcrumb strong { color: #202b3d; font-weight: 750; }
+    .breadcrumb strong { display: inline-flex; align-items: center; gap: 6px; color: #202b3d; font-weight: 750; }
     .topbar-tools { display: flex; align-items: center; gap: 14px; }
     .top-status { display: flex; align-items: center; gap: 8px; color: #607087; font-size: 11px; }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 3px #fef3c7; }
@@ -53,7 +56,8 @@
     .eyebrow { margin: 0 0 8px; color: var(--brand); font-size: 10px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
     h1 { margin: 0; color: #111827; font-size: clamp(24px,3vw,32px); letter-spacing: -.04em; }
     .hero-copy { max-width: 600px; margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid #e6e8f4; border-radius: 999px; color: #4b50ba; background: #f5f5ff; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #e6e8f4; border-radius: 999px; color: #4b50ba; background: #f5f5ff; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .pill::before { width: 7px; height: 7px; border-radius: 50%; background: #10b981; content: ""; }
     .grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 16px; }
     .card { min-width: 0; padding: 19px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 3px 12px #17203306; }
     .span-8 { grid-column: span 8; }
@@ -87,7 +91,10 @@
     .module-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
     .module-card { display: flex; align-items: flex-start; gap: 11px; min-height: 85px; padding: 13px; border: 1px solid #eaecf2; border-radius: 11px; color: inherit; background: #fff; text-align: left; transition: border-color .16s, transform .16s, box-shadow .16s; }
     .module-card:hover { transform: translateY(-2px); border-color: #bfc2ff; box-shadow: 0 8px 18px #3536a10c; }
-    .module-icon { display: grid; flex: 0 0 33px; width: 33px; height: 33px; place-items: center; border-radius: 10px; color: #4f46e5; background: var(--brand-soft); font-size: 15px; }
+    .module-icon { display: grid; flex: 0 0 33px; width: 33px; height: 33px; place-items: center; border-radius: 10px; color: #4f46e5; background: var(--brand-soft); }
+    .module-icon .line-icon { width: 19px; height: 19px; }
+    .resource-symbol .line-icon { width: 17px; height: 17px; }
+    .button .line-icon { width: 15px; height: 15px; }
     .module-card strong { display: block; margin: 2px 0 5px; font-size: 11px; line-height: 1.4; }
     .module-card small { color: var(--muted); font-size: 10px; }
     .resource-list { display: grid; gap: 8px; }
@@ -132,7 +139,7 @@
     .smart-link-item { align-items: flex-start; }
     .smart-link-item .resource-meta p { margin: 5px 0 0; color: #778196; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
     .smart-link-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; }
-    .smart-link-open { color: #5357cf; font-size: 10px; font-weight: 750; text-decoration: none; }
+    .smart-link-open { display: inline-flex; align-items: center; gap: 5px; color: #5357cf; font-size: 10px; font-weight: 750; text-decoration: none; }
     .smart-link-open:hover { text-decoration: underline; }
     .smart-link-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .presentation-overlay { width: min(1120px, calc(100vw - 28px)); max-width: none; padding: 0; overflow: hidden; border: 1px solid #dfe3eb; border-radius: 14px; color: #172033; box-shadow: 0 24px 80px #0005; }
@@ -152,7 +159,7 @@
     .field-label { display: block; margin: 11px 0 6px; color: #39445a; font-size: 10px; font-weight: 750; }
     .text-field { width: 100%; min-height: 38px; padding: 9px 11px; border: 1px solid #dfe3eb; border-radius: 8px; color: #243047; background: white; font-size: 11px; }
     .text-field:focus { outline: 3px solid #818cf822; border-color: #818cf8; }
-    .button { min-height: 35px; padding: 8px 12px; border: 1px solid #e2e5ed; border-radius: 8px; color: #354158; background: white; font-size: 10px; font-weight: 750; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 35px; padding: 8px 12px; border: 1px solid #e2e5ed; border-radius: 8px; color: #354158; background: white; font-size: 10px; font-weight: 750; }
     .button-primary { border-color: #5657d9; color: white; background: #5657d9; }
     .button-primary:hover { background: #4546c4; }
     .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
@@ -198,7 +205,7 @@
       .nav-label, .side-footer { display: none; }
       .nav-list { display: flex; overflow-x: auto; gap: 5px; padding-bottom: 2px; }
       .nav-button { flex: 0 0 auto; width: auto; padding: 8px 9px; font-size: 10px; }
-      .nav-icon { width: auto; }
+      .nav-icon { width: 19px; }
       .topbar { min-height: 45px; flex-wrap: wrap; gap: 7px; padding: 8px 14px; }
       .topbar-tools { flex-wrap: wrap; justify-content: flex-end; }
       .top-status { font-size: 9px; }
@@ -231,8 +238,8 @@
       </div>
       <div class="nav-label">Không gian làm việc</div>
       <nav class="nav-list" id="mainNav" aria-label="Điều hướng chính">
-        <button class="nav-button active" data-view="home"><span class="nav-icon">⌂</span><span class="nav-name">Tổng quan</span></button>
-        <button class="nav-button" data-view="resources"><span class="nav-icon">▤</span><span class="nav-name">Tài nguyên gốc</span></button>
+        <button class="nav-button active" data-view="home"><span class="nav-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M9 21V12h6v9"/></svg></span><span class="nav-name">Tổng quan</span></button>
+        <button class="nav-button" data-view="resources"><span class="nav-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span class="nav-name">Tài nguyên gốc</span></button>
       </nav>
       <div class="nav-label">Công cụ giảng dạy</div>
       <nav class="nav-list" id="moduleNav" aria-label="Các module"></nav>
@@ -243,8 +250,8 @@
       <header class="topbar">
         <div class="breadcrumb">HENRY EDUTECH <span aria-hidden="true"> / </span><strong id="breadcrumbName">Tổng quan</strong></div>
         <div class="topbar-tools">
-          <button class="henry-language-toggle" type="button" data-language-toggle>🌐 VI | EN</button>
-          <button class="button publish-bundle-button" id="publishBundle" type="button">☁️ Xuất Gói Đồng Bộ (Publish Bundle)</button>
+          <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
+          <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> Xuất Gói Đồng Bộ (Publish Bundle)</button>
           <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
         </div>
       </header>
@@ -263,8 +270,8 @@
       <div class="presentation-toolbar">
         <strong id="canvaPresentationTitle"></strong>
         <div class="presentation-toolbar-actions">
-          <button class="button" id="canvaPresentationFullscreen" type="button">⛶ Toàn màn hình</button>
-          <a class="button" id="canvaPresentationOpenTab" href="#" target="_blank" rel="noopener noreferrer">↗ Mở tab Canva</a>
+          <button class="button" id="canvaPresentationFullscreen" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Toàn màn hình</button>
+          <a class="button" id="canvaPresentationOpenTab" href="#" target="_blank" rel="noopener noreferrer"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg> Mở tab Canva</a>
           <button class="button" id="canvaPresentationClose" type="button">Đóng</button>
         </div>
       </div>
@@ -292,17 +299,17 @@
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
     const defaultModules = [
-      { file: "Henry-Live-Classroom.html", name: "🎥 Phòng Học Trực Tuyến (Live Class)", detail: "Live Teaching Command Center · Video, học liệu & luyện nói", icon: "🎥" },
-      { file: "Henry-Flashcard-App.html", name: "Henry Flashcard", detail: "Ôn từ vựng theo Unit", icon: "▣" },
-      { file: "Henry-Dictation-App.html", name: "Henry Dictation", detail: "Luyện nghe chép chính tả", icon: "♫" },
-      { file: "Henry-Student-Tracker.html", name: "Cá nhân hóa & Học viên", detail: "Lộ trình riêng, gói học và báo cáo phụ huynh", icon: "♙" },
-      { file: "Henry-Exam-Generator.html", name: "Tạo đề kiểm tra", detail: "Tạo đề, mã đề và đáp án", icon: "✎" }
+      { file: "Henry-Live-Classroom.html", name: "Phòng Học Trực Tuyến (Live Class)", detail: "Live Teaching Command Center · Video, học liệu & luyện nói", icon: "video" },
+      { file: "Henry-Flashcard-App.html", name: "Henry Flashcard", detail: "Ôn từ vựng theo Unit", icon: "cards" },
+      { file: "Henry-Dictation-App.html", name: "Henry Dictation", detail: "Luyện nghe chép chính tả", icon: "audio" },
+      { file: "Henry-Student-Tracker.html", name: "Cá nhân hóa & Học viên", detail: "Lộ trình riêng, gói học và báo cáo phụ huynh", icon: "users" },
+      { file: "Henry-Exam-Generator.html", name: "Tạo đề kiểm tra", detail: "Tạo đề, mã đề và đáp án", icon: "file-check" }
     ];
     const folders = [
-      { name: "Từ vựng", path: "00-TAI-NGUYEN-GOC/tu-vung/", icon: "Aa", note: "Tài liệu và dữ liệu từ vựng" },
-      { name: "Luyện nghe", path: "00-TAI-NGUYEN-GOC/luyen-nghe/", icon: "♫", note: "Audio, transcript và bài luyện nghe" },
-      { name: "Ngữ pháp & đề thi", path: "00-TAI-NGUYEN-GOC/ngu-phap-de-thi/", icon: "✓", note: "Chuyên đề ngữ pháp và ngân hàng đề" },
-      { name: "Media & Canva", path: "02-MEDIA-VA-CANVA/", icon: "▧", note: "Ảnh, video, bài trình chiếu và thiết kế" }
+      { name: "Từ vựng", path: "00-TAI-NGUYEN-GOC/tu-vung/", icon: "cards", note: "Tài liệu và dữ liệu từ vựng" },
+      { name: "Luyện nghe", path: "00-TAI-NGUYEN-GOC/luyen-nghe/", icon: "audio", note: "Audio, transcript và bài luyện nghe" },
+      { name: "Ngữ pháp & đề thi", path: "00-TAI-NGUYEN-GOC/ngu-phap-de-thi/", icon: "file-check", note: "Chuyên đề ngữ pháp và ngân hàng đề" },
+      { name: "Media & Canva", path: "02-MEDIA-VA-CANVA/", icon: "image", note: "Ảnh, video, bài trình chiếu và thiết kế" }
     ];
     const content = document.getElementById("content");
     const mainNav = document.getElementById("mainNav");
@@ -327,6 +334,32 @@
       return `<span class="lang-vi">${escapeHtml(vietnamese)}</span><span class="lang-en">${escapeHtml(english)}</span>`;
     }
 
+    const iconPaths = {
+      home: '<path d="m3 10 9-7 9 7"/><path d="M9 21V12h6v9"/>',
+      video: '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
+      cards: '<rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 8h6M8 12h6"/><path d="M20 7v12a2 2 0 0 1-2 2H8"/>',
+      audio: '<path d="M2 10v4M6 6v12M10 3v18M14 7v10M18 5v14M22 10v4"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+      'file-check': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 15l2.5 2.5L16 12"/>',
+      image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+      'book-open': '<path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18a2 2 0 0 0 2 2h3a4 4 0 0 1 4 2 4 4 0 0 1 4-2h3a2 2 0 0 0 2-2"/>',
+      compass: '<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+      inbox: '<path d="M4 4h16l2 11v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4z"/><path d="M2 15h6l2 3h4l2-3h6"/>',
+      check: '<path d="m5 12 4 4L19 6"/>',
+      save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+      eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+      palette: '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 22a10 10 0 1 1 10-10c0 1.7-1.3 3-3 3h-1.8a1.7 1.7 0 0 0-1.4 2.7 2 2 0 0 1-1.6 3.3Z"/>',
+      external: '<path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      presentation: '<path d="M2 3h20"/><path d="M12 17v4M8 21h8"/><rect x="4" y="3" width="16" height="14" rx="2"/>',
+      grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>'
+    };
+
+    function iconSvg(name) {
+      const path = Object.prototype.hasOwnProperty.call(iconPaths, name) ? iconPaths[name] : iconPaths.grid;
+      return `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+    }
+
     function updateDriveStatus() {
       let configured = false;
       try { configured = Boolean(localStorage.getItem("henry-drive-folder-url")); } catch (error) { console.warn("Không thể đọc cài đặt Google Drive:", error); }
@@ -335,7 +368,7 @@
 
     function updateNavigation() {
       moduleNav.innerHTML = availableModules.map(module =>
-        `<button class="nav-button" data-module="${escapeHtml(module.file)}"><span class="nav-icon">${escapeHtml(module.icon || "◈")}</span><span class="nav-name">${escapeHtml(module.name)}</span></button>`
+        `<button class="nav-button" data-module="${escapeHtml(module.file)}"><span class="nav-icon">${iconSvg(module.icon)}</span><span class="nav-name">${escapeHtml(module.name)}</span></button>`
       ).join("");
       moduleNav.querySelectorAll("[data-module]").forEach(button => button.addEventListener("click", () => openModule(button.dataset.module)));
       setActive(activeView);
@@ -909,7 +942,7 @@
         : type === "dictation" ? `${record.sentences.length} câu · ${record.paragraphs.length} đoạn`
           : `${examSections.reduce((sum, section) => sum + record.sections[section].length, 0)} câu hỏi`;
       const appendix = record.appendix && record.appendix.length
-        ? `<div class="preview-appendix"><b>📚 Appendix (${record.appendix.length} mục)</b><br>${record.appendix.map(escapeHtml).join("<br><br>")}</div>` : "";
+        ? `<div class="preview-appendix"><b class="icon-heading">${iconSvg("book-open")} Appendix (${record.appendix.length} mục)</b><br>${record.appendix.map(escapeHtml).join("<br><br>")}</div>` : "";
       const analysis = record.coreStandard;
       const status = analysis.targetStatus;
       const statusText = status === "within"
@@ -920,7 +953,7 @@
       const unfamiliarTerms = analysis.unfamiliarTerms.length
         ? `<p class="core-analysis-terms"><span class="lang-vi">Từ mới ước tính: </span><span class="lang-en">Estimated new terms: </span>${analysis.unfamiliarTerms.map(escapeHtml).join(", ")}</p>` : "";
       const analysisMarkup = `<aside class="core-analysis ${status === "within" ? "aligned" : "warning"}">
-        <strong>🧭 ${localizedText("Phân tích theo Kim chỉ nam Krashen", "Krashen Standard analysis")}</strong>
+        <strong class="icon-heading">${iconSvg("compass")} ${localizedText("Phân tích theo Kim chỉ nam Krashen", "Krashen Standard analysis")}</strong>
         <p><b>${escapeHtml(record.levelTag)}</b> · ${localizedText("Từ mới ước tính:", "Estimated new tokens:")} ${analysis.estimatedNewPercent}% (${analysis.newTokenCount}/${analysis.tokenCount})</p>
         <p>${statusText}</p>${unfamiliarTerms}
         <p>${localizedText("Ngưỡng cấp độ là gợi ý biên tập nội bộ dựa trên tỷ lệ từ mới, không phải đánh giá năng lực CEFR/IELTS hay kiến thức thực tế của từng học viên. A0 là nhãn tiền-A1; các chặng IELTS không quy đổi thành band điểm.", "Level bands are internal editorial suggestions based on estimated new-token share—not formal CEFR/IELTS assessments or a measure of an individual learner's knowledge. A0 is a pre-A1 internal label; IELTS stages do not convert to band scores.")}</p>
@@ -949,6 +982,13 @@
       return module ? module.name : "Module";
     }
 
+    function setBreadcrumb(key) {
+      const icon = key === "home" ? "home"
+        : key === "resources" ? "book-open"
+          : (availableModules.find(item => item.file === key) || {}).icon || "grid";
+      document.getElementById("breadcrumbName").innerHTML = `${iconSvg(icon)}${escapeHtml(titleFor(key))}`;
+    }
+
     function renderCoreStandardCard() {
       const principles = [
         ["Acquisition vs. Learning", "Thụ đắc trước phân tích", "Acquisition before explicit analysis"],
@@ -962,7 +1002,7 @@
           <div class="krashen-core-header">
             <div>
               <p class="eyebrow">${localizedText("Chuẩn sư phạm cốt lõi", "Core Pedagogical Standard")}</p>
-              <h2 id="krashenCoreTitle">${localizedText("🧭 KIM CHỈ NAM GỐC: 5 NGUYÊN LÝ STEPHEN KRASHEN", "🧭 CORE PEDAGOGICAL STANDARD: STEPHEN KRASHEN'S 5 HYPOTHESES")}</h2>
+              <h2 class="icon-heading" id="krashenCoreTitle">${iconSvg("compass")} ${localizedText("KIM CHỈ NAM GỐC: 5 NGUYÊN LÝ STEPHEN KRASHEN", "CORE PEDAGOGICAL STANDARD: STEPHEN KRASHEN'S 5 HYPOTHESES")}</h2>
               <p>${localizedText("Chuẩn ưu tiên cao nhất cho biên soạn, kiểm duyệt, cá nhân hóa và xuất bản học liệu trong HENRY EDUTECH.", "The highest-priority standard for creating, reviewing, personalizing, and publishing learning materials across HENRY EDUTECH.")}</p>
             </div>
             <a class="button button-primary" href="00-TAI-NGUYEN-GOC/KRASHEN-MANIFESTO.md" target="_blank" rel="noopener noreferrer">${localizedText("Đọc KRASHEN-MANIFESTO.md", "Read the Krashen Manifesto")}</a>
@@ -976,17 +1016,17 @@
 
     function renderHome() {
       setActive("home");
-      document.getElementById("breadcrumbName").textContent = titleFor("home");
+      setBreadcrumb("home");
       content.innerHTML = `
         <section class="view">
           <div class="hero">
             <div><p class="eyebrow">Studio Workspace</p><h1>HENRY EDUTECH</h1><p class="hero-copy">Mở công cụ, quản lý học liệu và trình chiếu Canva trong cùng một không gian làm việc.</p></div>
-            <span class="pill">● Workspace sẵn sàng</span>
+            <span class="pill">${localizedText("Workspace sẵn sàng", "Workspace ready")}</span>
           </div>
           <div class="grid">
             ${renderCoreStandardCard()}
             <section class="card span-12" aria-labelledby="directInputTitle">
-              <div class="card-title"><div><h2 id="directInputTitle">📥 Trạm Nạp Nguyên Liệu Thô · Chuẩn hóa &amp; Phân tầng</h2><p>Nhận nhiều kiểu văn bản thô, lọc nhiễu, tách Appendix và xem trước dữ liệu theo schema chuẩn trước khi đồng bộ.</p></div></div>
+              <div class="card-title"><div><h2 class="icon-heading" id="directInputTitle">${iconSvg("inbox")} Trạm Nạp Nguyên Liệu Thô · Chuẩn hóa &amp; Phân tầng</h2><p>Nhận nhiều kiểu văn bản thô, lọc nhiễu, tách Appendix và xem trước dữ liệu theo schema chuẩn trước khi đồng bộ.</p></div></div>
               <div class="ingest-tabs" role="tablist" aria-label="Loại dữ liệu cần nạp">
                 <button class="ingest-tab active" type="button" role="tab" aria-selected="true" data-ingest-tab="vocabulary">Từ vựng (tu-vung)</button>
                 <button class="ingest-tab" type="button" role="tab" aria-selected="false" data-ingest-tab="dictation">Luyện nghe (luyen-nghe)</button>
@@ -994,7 +1034,7 @@
               </div>
               <div class="ingest-standard-banner">
                 <div>
-                  <strong>${localizedText("🧭 Chuẩn hóa theo Kim chỉ nam Krashen (i+1 & Chunking)", "🧭 Normalize with the Krashen Core Standard (i+1 & Chunking)")}</strong>
+                  <strong class="icon-heading">${iconSvg("compass")} ${localizedText("Chuẩn hóa theo Kim chỉ nam Krashen (i+1 & Chunking)", "Normalize with the Krashen Core Standard (i+1 & Chunking)")}</strong>
                   <p>${localizedText("Mục tiêu biên tập 80–85% quen thuộc / 15–20% từ mới. Phân tích là ước tính trên kho từ tham chiếu; giáo viên duyệt trước khi phát hành.", "Editorial target: 80–85% familiar / 15–20% new language. This is a reference-corpus estimate; teachers must review before publishing.")}</p>
                 </div>
                 <label><span class="field-label">${localizedText("Thang gợi ý cấp độ", "Suggested level scale")}</span><select class="text-field" id="ingestLevelScale"><option value="cefr">CEFR · A0–C2</option><option value="ielts">IELTS · Pre-IELTS–Advanced</option></select></label>
@@ -1021,11 +1061,11 @@
                 <p class="helper">Hỗ trợ câu hỏi + lựa chọn A-D cùng dòng hoặc nhiều dòng, có thể đánh số. Note / Grammar / Mở rộng... được chuyển sang Appendix; các tiêu đề và dòng phân cách sẽ được lọc.</p>
               </div>
               <div class="button-row">
-                <button class="button button-primary" id="ingestSave" type="button">✔ Nạp &amp; Đồng bộ ngay</button>
-                <button class="button" id="ingestExport" type="button">💾 Xuất tệp lưu vào 00-TAI-NGUYEN-GOC</button>
+                <button class="button button-primary" id="ingestSave" type="button">${iconSvg("check")} Nạp &amp; Đồng bộ ngay</button>
+                <button class="button" id="ingestExport" type="button">${iconSvg("save")} Xuất tệp lưu vào 00-TAI-NGUYEN-GOC</button>
               </div>
               <section class="ingest-preview" id="ingestPreview" aria-live="polite">
-                <h3>👁 Xem trước dữ liệu đã chuẩn hóa</h3>
+                <h3 class="icon-heading">${iconSvg("eye")} Xem trước dữ liệu đã chuẩn hóa</h3>
                 <div id="ingestPreviewContent"><p class="preview-empty">Nhập nội dung để xem dữ liệu sau khi chuẩn hóa.</p></div>
               </section>
               <p class="ingest-status" id="ingestStatus" role="status" aria-live="polite"></p>
@@ -1054,7 +1094,7 @@
             </section>
             <section class="card span-4">
               <div class="card-title"><div><h2>Tài nguyên gốc</h2><p>Cấu trúc học liệu đã chuẩn hóa.</p></div><button class="text-link" id="openResources">Xem tất cả</button></div>
-              <div class="resource-list">${folders.slice(0,3).map(folder => `<div class="resource-row"><span class="resource-symbol">${escapeHtml(folder.icon)}</span><div class="resource-meta"><strong>${escapeHtml(folder.name)}</strong><code>${escapeHtml(folder.path)}</code></div></div>`).join("")}</div>
+              <div class="resource-list">${folders.slice(0,3).map(folder => `<div class="resource-row"><span class="resource-symbol">${iconSvg(folder.icon)}</span><div class="resource-meta"><strong>${escapeHtml(folder.name)}</strong><code>${escapeHtml(folder.path)}</code></div></div>`).join("")}</div>
             </section>
           </div>
         </section>`;
@@ -1067,7 +1107,7 @@
       const target = document.getElementById("moduleCards");
       if (!target) return;
       target.innerHTML = availableModules.map(module =>
-        `<button class="module-card" data-open-module="${escapeHtml(module.file)}"><span class="module-icon">${escapeHtml(module.icon || "◈")}</span><span><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small></span></button>`
+        `<button class="module-card" data-open-module="${escapeHtml(module.file)}"><span class="module-icon">${iconSvg(module.icon)}</span><span><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small></span></button>`
       ).join("");
       target.querySelectorAll("[data-open-module]").forEach(button => button.addEventListener("click", () => openModule(button.dataset.openModule)));
     }
@@ -1099,7 +1139,7 @@
             file: fileName,
             name: fileName.replace(/\.html?$/i, "").replace(/[-_]/g, " "),
             detail: "Module giảng dạy",
-            icon: "◈"
+            icon: "grid"
           });
         });
         if (files.length && found.size === defaultModules.length) {
@@ -1326,7 +1366,7 @@
 
     function renderResources() {
       setActive("resources");
-      document.getElementById("breadcrumbName").textContent = titleFor("resources");
+      setBreadcrumb("resources");
       const reference = window.HENRY_MASTER_REFERENCE;
       const sections = reference && Array.isArray(reference.sections) ? reference.sections : [];
       const bilingual = value => `<span class="lang-vi">${escapeHtml(value.vi)}</span><span class="lang-en">${escapeHtml(value.en)}</span>`;
@@ -1357,7 +1397,7 @@
           <div class="grid">
             ${renderCoreStandardCard()}
             <section class="card span-12">
-              <div class="card-title"><div><h2>📘 Cẩm Nang Tham Chiếu Tổng Quát (Master Blueprint)</h2><p>Tra cứu các trụ cột học thuật, phân tầng năng lực, vận hành và phòng vệ rủi ro.</p></div><a class="text-link" href="00-TAI-NGUYEN-GOC/MASTER-BLUEPRINT.md" target="_blank" rel="noopener noreferrer">Mở cẩm nang</a></div>
+              <div class="card-title"><div><h2 class="icon-heading">${iconSvg("book-open")} Cẩm Nang Tham Chiếu Tổng Quát (Master Blueprint)</h2><p>Tra cứu các trụ cột học thuật, phân tầng năng lực, vận hành và phòng vệ rủi ro.</p></div><a class="text-link" href="00-TAI-NGUYEN-GOC/MASTER-BLUEPRINT.md" target="_blank" rel="noopener noreferrer">Mở cẩm nang</a></div>
               ${blueprintUnavailable ? '<p class="resource-empty">Không tải được dữ liệu Master Blueprint. Hãy kiểm tra tệp master-reference.js.</p>' : `
               <div class="master-controls">
                 <label class="master-control-search"><span class="field-label">Tìm kiếm thông minh</span><input class="text-field" id="masterSearch" type="search" placeholder="Tìm Krashen, i+1, CEFR, IELTS, bản quyền..." autocomplete="off"></label>
@@ -1372,7 +1412,7 @@
               <p class="helper">A0 là nhãn chẩn đoán nội bộ/tiền-A1, không phải bậc CEFR chính thức. Các giai đoạn IELTS là lộ trình nội bộ, không quy đổi cứng sang CEFR hoặc band score. Khung rủi ro không thay thế tư vấn pháp lý.</p>`}
             </section>
             <section class="card span-12">
-              <div class="card-title"><div><h2>🎨 Trạm Gọi Tài Liệu Canva Tức Thì</h2><p>Thêm, sửa, xóa, phân loại, tìm nhanh và trình chiếu học liệu Canva ngay trong HENRY EDUTECH; các liên kết khác vẫn được hỗ trợ.</p></div></div>
+              <div class="card-title"><div><h2 class="icon-heading">${iconSvg("palette")} Trạm Gọi Tài Liệu Canva Tức Thì</h2><p>Thêm, sửa, xóa, phân loại, tìm nhanh và trình chiếu học liệu Canva ngay trong HENRY EDUTECH; các liên kết khác vẫn được hỗ trợ.</p></div></div>
               <form class="smart-link-form" id="smartLinkForm" novalidate>
                 <label class="smart-field-title"><span class="field-label">Tên tài liệu</span><input class="text-field" name="title" type="text" maxlength="120" required placeholder="Ví dụ: Audio luyện nghe Unit 3"></label>
                 <label class="smart-field-url"><span class="field-label">Đường dẫn (URL)</span><input class="text-field" name="url" type="url" required placeholder="https://..."></label>
@@ -1384,7 +1424,7 @@
                     <label class="smart-tag-option"><input name="tags" type="checkbox" value="A0-A2">#A0-A2</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="B1-B2">#B1-B2</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="IELTS">#IELTS</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="THCS-THPT">#THCS-THPT</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="Grammar">#Grammar</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="Speaking">#Speaking</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="Game">#Game</label>
                   </div>
                 </fieldset>
-                <div class="smart-field-submit"><button class="button button-primary" id="smartLinkSubmit" type="submit">＋ Thêm liên kết</button><button class="button" id="cancelSmartLinkEdit" type="button" hidden>Hủy sửa</button></div>
+                <div class="smart-field-submit"><button class="button button-primary" id="smartLinkSubmit" type="submit">${iconSvg("plus")} Thêm liên kết</button><button class="button" id="cancelSmartLinkEdit" type="button" hidden>Hủy sửa</button></div>
               </form>
               <p class="ingest-status" id="smartLinkStatus" role="status" aria-live="polite"></p>
               <div class="smart-link-tools">
@@ -1396,7 +1436,7 @@
             </section>
             ${folders.map(folder => `
             <section class="card span-6">
-              <div class="card-title"><div><h2>${escapeHtml(folder.icon)} &nbsp;${escapeHtml(folder.name)}</h2><p>${escapeHtml(folder.note)}</p></div></div>
+              <div class="card-title"><div><h2 class="icon-heading">${iconSvg(folder.icon)} ${escapeHtml(folder.name)}</h2><p>${escapeHtml(folder.note)}</p></div></div>
               <div class="resource-row"><span class="resource-meta"><code>${escapeHtml(folder.path)}</code></span><button class="copy-button" data-copy-path="${escapeHtml(folder.path)}">Sao chép</button></div>
               <p class="helper">Đường dẫn đầy đủ: D:\\HENRY-AI-STUDIO\\${escapeHtml(folder.path.replaceAll("/", "\\"))}</p>
             </section>`).join("")}
@@ -1501,14 +1541,14 @@
         });
         smartLinkList.innerHTML = filteredLinks.length ? filteredLinks.map(item => `
           <div class="resource-row smart-link-item">
-            <span class="resource-symbol">${item.category === "audio" ? "♫" : item.category === "video" ? "▶" : item.category === "canva" ? "▧" : "↗"}</span>
+            <span class="resource-symbol">${iconSvg(item.category === "audio" ? "audio" : item.category === "video" ? "video" : item.category === "canva" ? "palette" : "external")}</span>
             <span class="resource-meta"><strong>${escapeHtml(item.title)} <span class="blueprint-tag">${escapeHtml(categoryLabels[item.category])}</span></strong>
               <code>${escapeHtml(item.url)}</code>${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
               ${Array.isArray(item.tags) && item.tags.length ? `<span class="smart-link-tags">${item.tags.map(tagName => `<span class="blueprint-tag">#${escapeHtml(tagName)}</span>`).join("")}</span>` : ""}
             </span>
             <span class="smart-link-actions">
-              ${item.category === "canva" ? `<button class="button button-primary" type="button" data-present-smart-link="${escapeHtml(item.id)}">▶ Trình chiếu ngay</button>` : ""}
-              <a class="smart-link-open" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${item.category === "canva" ? "↗ Mở tab Canva" : "Mở liên kết"}</a>
+              ${item.category === "canva" ? `<button class="button button-primary" type="button" data-present-smart-link="${escapeHtml(item.id)}">${iconSvg("presentation")} Trình chiếu ngay</button>` : ""}
+              <a class="smart-link-open" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${iconSvg("external")} ${item.category === "canva" ? "Mở tab Canva" : "Mở liên kết"}</a>
               <button class="copy-button" type="button" data-edit-smart-link="${escapeHtml(item.id)}">Sửa</button>
               <button class="copy-button" type="button" data-delete-smart-link="${escapeHtml(item.id)}" title="Xóa liên kết">Xóa</button></span>
           </div>`).join("") : `<p class="resource-empty">${smartLinksReadFailed ? "Không thể hiển thị liên kết vì dữ liệu đã lưu không đọc được." : smartLinks.length ? "Không có liên kết khớp với bộ lọc." : "Chưa có liên kết nào. Thêm liên kết đầu tiên ở phía trên."}</p>`;
@@ -1528,7 +1568,7 @@
           smartLinkForm.querySelectorAll('input[name="tags"]').forEach(input => {
             input.checked = selectedTags.includes(input.value);
           });
-          smartLinkSubmit.textContent = "💾 Cập nhật liên kết";
+          smartLinkSubmit.innerHTML = `${iconSvg("save")} Cập nhật liên kết`;
           cancelSmartLinkEdit.hidden = false;
           smartLinkForm.elements.namedItem("title").focus();
         }));
@@ -1551,7 +1591,7 @@
         editingSmartLinkId = "";
         smartLinkForm.reset();
         smartLinkForm.querySelectorAll('input[name="tags"]').forEach(input => { input.checked = false; });
-        smartLinkSubmit.textContent = "＋ Thêm liên kết";
+        smartLinkSubmit.innerHTML = `${iconSvg("plus")} Thêm liên kết`;
         cancelSmartLinkEdit.hidden = true;
       }
 
@@ -1621,7 +1661,7 @@
     function openModule(file) {
       const module = availableModules.find(item => item.file === file);
       setActive(file);
-      document.getElementById("breadcrumbName").textContent = titleFor(file);
+      setBreadcrumb(file);
       content.innerHTML = `
         <section class="view">
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule">Tải lại module</button></div>
@@ -1643,7 +1683,7 @@
             if (Array.isArray(manifest)) manifest.forEach(entry => {
               if (entry && typeof entry.file === "string" && /\.html?$/i.test(entry.file) && !entry.file.includes("/") && !entry.file.includes("\\")) {
                 const file = entry.file;
-                found.set(file.toLowerCase(), { file, name: entry.name || file.replace(/\.html?$/i, ""), detail: entry.detail || "Module giảng dạy", icon: entry.icon || "◈" });
+                found.set(file.toLowerCase(), { file, name: entry.name || file.replace(/\.html?$/i, ""), detail: entry.detail || "Module giảng dạy", icon: entry.icon || "grid" });
               }
             });
           }
@@ -1659,7 +1699,7 @@
               let file = "";
               try { file = decodeURIComponent(new URL(anchor.getAttribute("href"), window.location.href).pathname.split("/").pop()); } catch (error) { return; }
               if (/\.html?$/i.test(file) && !found.has(file.toLowerCase())) {
-                found.set(file.toLowerCase(), { file, name: file.replace(/\.html?$/i, "").replace(/[-_]/g, " "), detail: "Module giảng dạy", icon: "◈" });
+                found.set(file.toLowerCase(), { file, name: file.replace(/\.html?$/i, "").replace(/[-_]/g, " "), detail: "Module giảng dạy", icon: "grid" });
               }
             });
           }

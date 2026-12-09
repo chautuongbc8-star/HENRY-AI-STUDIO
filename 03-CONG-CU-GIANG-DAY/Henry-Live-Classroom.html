@@ -24,6 +24,11 @@
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     html[lang="vi"] .lang-en, html[lang="en"] .lang-vi { display: none !important; }
+    .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { display: inline-block; width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+    .icon-lg { width: 19px; height: 19px; }
+    .icon-heading { display: inline-flex; align-items: center; gap: 8px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .page { width: min(1440px,100%); margin: 0 auto; padding: 26px 26px 46px; }
     .hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
     .eyebrow { margin: 0 0 7px; color: var(--brand); font-size: 10px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
@@ -45,7 +50,7 @@
     .field { width: 100%; min-height: 36px; padding: 8px 10px; border: 1px solid #dfe3eb; border-radius: 8px; color: #243047; background: white; font-size: 11px; }
     textarea.field { min-height: 66px; resize: vertical; line-height: 1.5; }
     .field:focus { outline: 3px solid #818cf822; border-color: #818cf8; }
-    .button { min-height: 34px; padding: 8px 10px; border: 1px solid #e2e5ed; border-radius: 8px; color: #354158; background: white; font-size: 10px; font-weight: 750; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 8px 10px; border: 1px solid #e2e5ed; border-radius: 8px; color: #354158; background: white; font-size: 10px; font-weight: 750; }
     .button:hover { border-color: #c6c7f7; color: #4f46e5; }
     .button:disabled { cursor: not-allowed; opacity: .5; }
     .primary { border-color: #5657d9; color: white; background: #5657d9; }
@@ -55,25 +60,29 @@
     .helper { margin: 7px 0 0; color: #81899a; font-size: 9px; line-height: 1.6; }
     .notice { min-height: 16px; margin: 8px 0 0; color: #526078; font-size: 10px; line-height: 1.5; }
     .notice.error { color: #be123c; }
-    .class-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(340px,.92fr); gap: 14px; align-items: stretch; }
+    .room-toolbar { display: grid; grid-template-columns: minmax(220px,1fr) 150px auto auto auto; align-items: end; gap: 8px; margin-bottom: 12px; }
+    .room-toolbar .field-label { margin-top: 0; }
+    .room-toolbar .button { min-height: 37px; white-space: nowrap; }
+    .class-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); gap: 14px; align-items: stretch; }
     .video-card { display: flex; min-width: 0; flex-direction: column; padding: 14px; border: 1px solid #e7eaf0; border-radius: 12px; background: #fbfcff; }
+    .video-card,.stage { height: min(68vh,720px); min-height: 520px; }
     .video-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
     .video-head strong { font-size: 12px; }
     .live-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; color: #64748b; background: #eef2f7; font-size: 9px; font-weight: 800; white-space: nowrap; }
     .live-pill.active { color: #047857; background: #ecfdf5; }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .video-placeholder { display: grid; min-height: 340px; flex: 1; place-items: center; padding: 22px; border: 1px dashed #cbd5e1; border-radius: 10px; color: #748096; background: radial-gradient(ellipse at center,#f8f9ff,#eef2f8); text-align: center; font-size: 11px; line-height: 1.65; }
+    .video-placeholder { display: grid; min-height: 0; flex: 1; place-items: center; padding: 22px; border: 1px dashed #cbd5e1; border-radius: 10px; color: #748096; background: radial-gradient(ellipse at center,#f8f9ff,#eef2f8); text-align: center; font-size: 11px; line-height: 1.65; }
     .video-placeholder strong { display: block; margin-bottom: 5px; color: #354158; font-size: 13px; }
-    .video-frame { width: 100%; height: 420px; min-height: 390px; flex: 0 0 auto; overflow: hidden; border: 0; border-radius: 10px; background: #101827; }
+    .video-frame { width: 100%; min-height: 0; flex: 1 1 0; overflow: hidden; border: 0; border-radius: 10px; background: #101827; }
     .meeting-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
     .meeting-controls .button { flex: 1; }
-    .stage { display: flex; min-height: 430px; flex-direction: column; overflow: hidden; border: 1px solid #e7eaf0; border-radius: 12px; background: #fff; }
+    .stage { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e7eaf0; border-radius: 12px; background: #fff; }
     .stage-tabs { display: flex; gap: 5px; overflow-x: auto; padding: 9px; border-bottom: 1px solid #e7eaf0; background: #fbfcff; }
-    .stage-tab { flex: 0 0 auto; padding: 7px 9px; border: 1px solid transparent; border-radius: 7px; color: #59657a; background: transparent; font-size: 9px; font-weight: 750; }
+    .stage-tab { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 7px 9px; border: 1px solid transparent; border-radius: 7px; color: #59657a; background: transparent; font-size: 9px; font-weight: 750; }
     .stage-tab.active { border-color: #dedffc; color: #4f46e5; background: #f1f1ff; }
-    .stage-content { display: flex; min-height: 360px; flex: 1; flex-direction: column; padding: 11px; }
-    .stage-empty { display: grid; min-height: 330px; flex: 1; place-items: center; padding: 22px; border: 1px dashed #dfe3eb; border-radius: 9px; color: #81899a; text-align: center; font-size: 10px; line-height: 1.6; }
-    .stage-frame { width: 100%; min-height: 350px; flex: 1; border: 0; border-radius: 8px; background: #f8fafc; }
+    .stage-content { display: flex; min-height: 0; flex: 1; flex-direction: column; padding: 11px; }
+    .stage-empty { display: grid; min-height: 0; flex: 1; place-items: center; padding: 22px; border: 1px dashed #dfe3eb; border-radius: 9px; color: #81899a; text-align: center; font-size: 10px; line-height: 1.6; }
+    .stage-frame { width: 100%; min-height: 0; flex: 1; border: 0; border-radius: 8px; background: #f8fafc; }
     .stage-input-row { display: flex; gap: 7px; margin-bottom: 9px; }
     .stage-input-row .field { flex: 1; }
     .timer-display { margin: 13px 0 10px; color: #312e81; text-align: center; font-variant-numeric: tabular-nums; font-size: clamp(32px,5vw,47px); font-weight: 850; letter-spacing: -.05em; }
@@ -98,23 +107,56 @@
     .breakout-item a:hover { text-decoration: underline; }
     @media (max-width: 980px) {
       .class-grid { grid-template-columns: 1fr; }
+      .video-card,.stage { height: min(62vh,640px); min-height: 440px; }
       .span-8,.span-7,.span-5,.span-4 { grid-column: span 12; }
+    }
+    @media (max-width: 760px) {
+      .room-toolbar { grid-template-columns: minmax(0,1fr) auto auto auto; }
+      .room-toolbar .room-name { grid-column: 1 / -1; }
+      .room-toolbar label:nth-of-type(2) { min-width: 125px; }
     }
     @media (max-width: 620px) {
       .page { padding: 20px 12px 32px; }
       .hero,.video-head { flex-direction: column; }
       .hero-actions { align-self: flex-end; }
+      .room-toolbar { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+      .room-toolbar .room-name { grid-column: 1 / -1; }
+      .room-toolbar label:nth-of-type(2) { min-width: 0; }
+      .room-toolbar .button { width: 100%; }
       .room-row { grid-template-columns: 1fr 1fr; }
       .room-row .room-name { grid-column: span 2; }
       .video-placeholder { min-height: 260px; }
-      .video-frame { height: 320px; min-height: 300px; }
-      .stage { min-height: 390px; }
-      .stage-content { min-height: 320px; }
-      .stage-empty,.stage-frame { min-height: 300px; }
+      .video-card,.stage { height: 60vh; min-height: 390px; }
+      .video-frame { min-height: 0; }
     }
   </style>
 </head>
 <body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="lc-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
+    <symbol id="lc-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"/></symbol>
+    <symbol id="lc-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="lc-refresh-cw" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.64 9A7 7 0 0 1 17.4 6.6L20 12M4 12l2.6 5.4A7 7 0 0 0 18.36 15"/></symbol>
+    <symbol id="lc-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></symbol>
+    <symbol id="lc-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
+    <symbol id="lc-monitor-up" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 13V7m-3 3 3-3 3 3"/></symbol>
+    <symbol id="lc-hand" viewBox="0 0 24 24"><path d="M8 13V5a2 2 0 0 1 4 0v6-8a2 2 0 0 1 4 0v8-6a2 2 0 0 1 4 0v9a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.6-2.8L2 15a2 2 0 0 1 3-2.6l3 3"/></symbol>
+    <symbol id="lc-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="lc-audio-lines" viewBox="0 0 24 24"><path d="M2 10v4M6 6v12M10 3v18M14 7v10M18 5v14M22 10v4"/></symbol>
+    <symbol id="lc-file-check" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 15l2.5 2.5L16 12"/></symbol>
+    <symbol id="lc-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 22a10 10 0 1 1 10-10c0 1.7-1.3 3-3 3h-1.8a1.7 1.7 0 0 0-1.4 2.7 2 2 0 0 1-1.6 3.3Z"/></symbol>
+    <symbol id="lc-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18a2 2 0 0 0 2 2h3a4 4 0 0 1 4 2 4 4 0 0 1 4-2h3a2 2 0 0 0 2-2"/></symbol>
+    <symbol id="lc-external" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="lc-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="lc-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="lc-zap" viewBox="0 0 24 24"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11z"/></symbol>
+    <symbol id="lc-messages" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="lc-brain" viewBox="0 0 24 24"><path d="M12 18V5a3 3 0 0 0-5.7-1.3A4 4 0 0 0 4 11a4 4 0 0 0 1 7.9A3 3 0 0 0 12 18ZM12 5a3 3 0 0 1 5.7-1.3A4 4 0 0 1 20 11a4 4 0 0 1-1 7.9A3 3 0 0 1 12 18"/></symbol>
+    <symbol id="lc-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+    <symbol id="lc-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+    <symbol id="lc-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></symbol>
+    <symbol id="lc-rotate" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.64 9A7 7 0 0 1 17.4 6.6L20 12M4 12l2.6 5.4A7 7 0 0 0 18.36 15"/></symbol>
+  </svg>
   <main class="page">
     <header class="hero">
       <div>
@@ -123,58 +165,56 @@
         <p class="hero-copy"><span class="lang-vi">Live Teaching Command Center — kết nối lớp học, trình chiếu học liệu và tổ chức phản xạ ESL trong cùng một không gian.</span><span class="lang-en">Live Teaching Command Center — bring video, learning materials, and ESL reflex practice into one workspace.</span></p>
       </div>
       <div class="hero-actions">
-        <button class="henry-language-toggle" type="button" data-language-toggle>🌐 VI | EN</button>
-        <span class="badge"><span class="lang-vi">🎓 LIVE TEACHING</span><span class="lang-en">🎓 LIVE TEACHING</span></span>
+        <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
+        <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg> LIVE TEACHING</span>
       </div>
     </header>
 
     <div class="grid">
       <section class="card span-12" aria-labelledby="liveClassTitle">
         <div class="card-title">
-          <div><h2 id="liveClassTitle"><span class="lang-vi">🎥 Live Sync Stage · Phòng học &amp; sân khấu học liệu</span><span class="lang-en">🎥 Live Sync Stage · Classroom &amp; learning stage</span></h2>
+          <div><h2 class="icon-heading" id="liveClassTitle"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">Live Sync Stage · Phòng học &amp; sân khấu học liệu</span><span class="lang-en">Live Sync Stage · Classroom &amp; learning stage</span></h2>
             <p><span class="lang-vi">Video tương tác bên trái; Flashcard, Dictation, đề kiểm tra hoặc Canva bên phải.</span><span class="lang-en">Interactive video on the left; Flashcards, Dictation, exams, or Canva on the right.</span></p></div>
           <span class="badge"><span class="lang-vi">Không giới hạn thời lượng trong ứng dụng</span><span class="lang-en">No in-app session timer</span></span>
         </div>
+        <div class="room-toolbar">
+          <label class="room-name"><span class="field-label"><span class="lang-vi">Tên phòng</span><span class="lang-en">Room name</span></span><input class="field" id="roomName" maxlength="64" autocomplete="off"></label>
+          <label><span class="field-label"><span class="lang-vi">Quy mô lớp</span><span class="lang-en">Class size</span></span><select class="field" id="classMode"><option value="pair">1–1</option><option value="group">Nhóm / Group</option></select></label>
+          <button class="button primary" id="joinRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">Bắt đầu lớp học</span><span class="lang-en">Start class</span></button>
+          <button class="button" id="copyInvite" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-link"></use></svg><span class="lang-vi">Sao chép link mời</span><span class="lang-en">Copy invite link</span></button>
+          <button class="button" id="newRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-plus"></use></svg><span class="lang-vi">Phòng mới</span><span class="lang-en">New room</span></button>
+        </div>
         <div class="class-grid">
-          <section class="video-card" aria-label="Video classroom">
+          <section class="video-card" aria-labelledby="videoRoomHeading">
             <div class="video-head">
-              <div><strong><span class="lang-vi">Phòng Video / Audio</span><span class="lang-en">Video / Audio room</span></strong>
+              <div><strong class="icon-heading" id="videoRoomHeading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">Phòng Video / Audio</span><span class="lang-en">Video / Audio room</span></strong>
                 <div class="helper"><span class="lang-vi">Phòng: </span><span class="lang-en">Room: </span><b id="roomLabel"></b></div></div>
               <span class="live-pill" id="meetingStatus"><span class="live-dot"></span><span id="meetingStatusText"></span></span>
             </div>
-            <div class="room-row">
-              <label class="room-name"><span class="field-label"><span class="lang-vi">Tên phòng tự động (có thể sửa)</span><span class="lang-en">Auto-generated room name (editable)</span></span><input class="field" id="roomName" maxlength="64" autocomplete="off"></label>
-              <label><span class="field-label"><span class="lang-vi">Quy mô</span><span class="lang-en">Class size</span></span><select class="field" id="classMode"><option value="pair">1–1</option><option value="group">Nhóm nhiều người / Group</option></select></label>
-              <button class="button primary" id="joinRoom" type="button"><span class="lang-vi">▶ Vào phòng</span><span class="lang-en">▶ Join room</span></button>
-            </div>
-            <div class="button-row">
-              <button class="button" id="copyInvite" type="button">🔗 <span class="lang-vi">Copy link mời</span><span class="lang-en">Copy invite link</span></button>
-              <button class="button" id="newRoom" type="button">✦ <span class="lang-vi">Tạo phòng mới</span><span class="lang-en">New room</span></button>
-              <span class="helper"><span class="lang-vi">Mic, camera, chia sẻ màn hình và chat khả dụng trong Jitsi.</span><span class="lang-en">Microphone, camera, screen sharing, and chat are available in Jitsi.</span></span>
-            </div>
             <div id="meetingMount" class="video-placeholder">
-              <div><strong>🎙️ <span class="lang-vi">Không gian lớp học của bạn</span><span class="lang-en">Your classroom space</span></strong>
+              <div><strong class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">Không gian lớp học của bạn</span><span class="lang-en">Your classroom space</span></strong>
                 <span class="lang-vi">Tạo phòng, gửi link mời rồi vào lớp. Học viên mở cùng link và chọn “Vào phòng”.</span><span class="lang-en">Create a room, share the invite, then join. Learners open the same link and select “Join room”.</span></div>
             </div>
             <div class="meeting-controls">
-              <button class="button" data-meeting-command="toggleAudio" type="button">🎙 <span class="lang-vi">Mic</span><span class="lang-en">Mic</span></button>
-              <button class="button" data-meeting-command="toggleVideo" type="button">📷 <span class="lang-vi">Camera</span><span class="lang-en">Camera</span></button>
-              <button class="button" data-meeting-command="toggleShareScreen" type="button">🖥 <span class="lang-vi">Chia sẻ màn hình</span><span class="lang-en">Share screen</span></button>
-              <button class="button" id="raiseHand" type="button">✋ <span class="lang-vi">Giơ tay</span><span class="lang-en">Raise hand</span></button>
+              <button class="button" data-meeting-command="toggleAudio" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Mic</span><span class="lang-en">Mic</span></button>
+              <button class="button" data-meeting-command="toggleVideo" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Camera</span><span class="lang-en">Camera</span></button>
+              <button class="button" data-meeting-command="toggleShareScreen" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-monitor-up"></use></svg><span class="lang-vi">Chia sẻ màn hình</span><span class="lang-en">Share screen</span></button>
+              <button class="button" id="raiseHand" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg><span class="lang-vi">Giơ tay</span><span class="lang-en">Raise hand</span></button>
             </div>
             <p class="notice" id="meetingNotice" role="status" aria-live="polite"></p>
           </section>
 
-          <section class="stage" aria-label="Learning material stage">
-            <div class="stage-tabs" role="tablist">
+          <section class="stage" aria-labelledby="stageHeading">
+            <h3 class="sr-only" id="stageHeading"><span class="lang-vi">Sân khấu học liệu</span><span class="lang-en">Learning material stage</span></h3>
+            <div class="stage-tabs" role="tablist" aria-labelledby="stageHeading">
               <button class="stage-tab active" data-stage="empty" type="button"><span class="lang-vi">Sân khấu</span><span class="lang-en">Stage</span></button>
-              <button class="stage-tab" data-stage="flashcard" type="button">▣ Flashcard</button>
-              <button class="stage-tab" data-stage="dictation" type="button">♫ Dictation</button>
-              <button class="stage-tab" data-stage="exam" type="button"><span class="lang-vi">✎ Đề kiểm tra</span><span class="lang-en">✎ Exam</span></button>
-              <button class="stage-tab" data-stage="canva" type="button">🎨 Canva</button>
+              <button class="stage-tab" data-stage="flashcard" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-layers"></use></svg> Flashcard</button>
+              <button class="stage-tab" data-stage="dictation" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-audio-lines"></use></svg> Dictation</button>
+              <button class="stage-tab" data-stage="exam" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-file-check"></use></svg><span class="lang-vi">Đề kiểm tra</span><span class="lang-en">Exam</span></button>
+              <button class="stage-tab" data-stage="canva" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-palette"></use></svg> Canva</button>
             </div>
             <div class="stage-content" id="stageContent">
-              <div class="stage-empty"><div><strong>📚 <span class="lang-vi">Chọn học liệu để bắt đầu</span><span class="lang-en">Choose a resource to begin</span></strong><span class="lang-vi">Mở công cụ ngay trong sân khấu để cùng luyện tập.</span><span class="lang-en">Open a tool in the stage and practice together.</span></div></div>
+              <div class="stage-empty"><div><strong class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-book-open"></use></svg><span class="lang-vi">Chọn học liệu để bắt đầu</span><span class="lang-en">Choose a resource to begin</span></strong><span class="lang-vi">Mở công cụ ngay trong sân khấu để cùng luyện tập.</span><span class="lang-en">Open a tool in the stage and practice together.</span></div></div>
             </div>
           </section>
         </div>
@@ -185,24 +225,24 @@
           <div class="tool-link-card">
             <label class="field-label" for="zoomUrl"><span class="lang-vi">Dự phòng · Zoom</span><span class="lang-en">Backup · Zoom</span></label>
             <input class="field" id="zoomUrl" type="url" placeholder="https://zoom.us/join" value="https://zoom.us/join">
-            <button class="button" data-open-fallback="zoomUrl" type="button">↗ <span class="lang-vi">Mở Zoom</span><span class="lang-en">Open Zoom</span></button>
+            <button class="button" data-open-fallback="zoomUrl" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-external"></use></svg><span class="lang-vi">Mở Zoom</span><span class="lang-en">Open Zoom</span></button>
           </div>
           <div class="tool-link-card">
             <label class="field-label" for="meetUrl"><span class="lang-vi">Dự phòng · Google Meet</span><span class="lang-en">Backup · Google Meet</span></label>
             <input class="field" id="meetUrl" type="url" placeholder="https://meet.google.com/" value="https://meet.google.com/">
-            <button class="button" data-open-fallback="meetUrl" type="button">↗ <span class="lang-vi">Mở Google Meet</span><span class="lang-en">Open Google Meet</span></button>
+            <button class="button" data-open-fallback="meetUrl" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-external"></use></svg><span class="lang-vi">Mở Google Meet</span><span class="lang-en">Open Google Meet</span></button>
           </div>
         </div>
         <p class="helper"><span class="lang-vi">Jitsi Meet được cung cấp qua meet.jit.si; cần kết nối Internet và quyền truy cập camera/mic. Thời lượng và khả dụng phụ thuộc dịch vụ lưu trữ Jitsi.</span><span class="lang-en">Jitsi Meet is provided by meet.jit.si; Internet access and camera/microphone permissions are required. Session availability is subject to the Jitsi host service.</span></p>
       </section>
 
       <section class="card span-4">
-        <div class="card-title"><div><h2>✋ <span class="lang-vi">Giơ tay phát biểu</span><span class="lang-en">Raise hand</span></h2><p><span class="lang-vi">Danh sách cập nhật từ sự kiện giơ tay trong phòng Jitsi.</span><span class="lang-en">Updated from raise-hand events in the Jitsi room.</span></p></div></div>
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg><span class="lang-vi">Giơ tay phát biểu</span><span class="lang-en">Raise hand</span></h2><p><span class="lang-vi">Danh sách cập nhật từ sự kiện giơ tay trong phòng Jitsi.</span><span class="lang-en">Updated from raise-hand events in the Jitsi room.</span></p></div></div>
         <div class="hand-list" id="handList"><p class="empty-small"><span class="lang-vi">Chưa có học viên giơ tay.</span><span class="lang-en">No raised hands yet.</span></p></div>
       </section>
 
       <section class="card span-4">
-        <div class="card-title"><div><h2>⏱ <span class="lang-vi">Đồng hồ luyện phản xạ</span><span class="lang-en">Reflex practice timer</span></h2><p><span class="lang-vi">Đếm ngược độc lập để luyện nói theo lượt.</span><span class="lang-en">A standalone countdown for timed speaking rounds.</span></p></div></div>
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-clock"></use></svg><span class="lang-vi">Đồng hồ luyện phản xạ</span><span class="lang-en">Reflex practice timer</span></h2><p><span class="lang-vi">Đếm ngược độc lập để luyện nói theo lượt.</span><span class="lang-en">A standalone countdown for timed speaking rounds.</span></p></div></div>
         <div class="timer-display" id="timerDisplay" aria-live="off">00:30</div>
         <div class="timer-presets" id="timerPresets">
           <button class="button selected" data-seconds="30" type="button">30s</button>
@@ -210,14 +250,14 @@
           <button class="button" data-seconds="120" type="button">2 <span class="lang-vi">phút</span><span class="lang-en">min</span></button>
         </div>
         <div class="button-row" style="justify-content:center">
-          <button class="button primary" id="timerStart" type="button">▶ <span class="lang-vi">Bắt đầu</span><span class="lang-en">Start</span></button>
-          <button class="button" id="timerReset" type="button">↺ <span class="lang-vi">Đặt lại</span><span class="lang-en">Reset</span></button>
+          <button class="button primary" id="timerStart" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">Bắt đầu</span><span class="lang-en">Start</span></button>
+          <button class="button" id="timerReset" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-rotate"></use></svg><span class="lang-vi">Đặt lại</span><span class="lang-en">Reset</span></button>
         </div>
         <p class="timer-help"><span class="lang-vi">Dùng cho câu hỏi nhanh, role-play hoặc speaking challenge.</span><span class="lang-en">Use for quick prompts, role-play, or a speaking challenge.</span></p>
       </section>
 
       <section class="card span-4">
-        <div class="card-title"><div><h2>⚡ <span class="lang-vi">Quick Reflex Board</span><span class="lang-en">Quick Reflex Board</span></h2><p><span class="lang-vi">Gửi câu trả lời qua chat Jitsi để cả lớp cùng xem.</span><span class="lang-en">Send answers through Jitsi chat for the whole room to see.</span></p></div></div>
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-zap"></use></svg><span class="lang-vi">Quick Reflex Board</span><span class="lang-en">Quick Reflex Board</span></h2><p><span class="lang-vi">Gửi câu trả lời qua chat Jitsi để cả lớp cùng xem.</span><span class="lang-en">Send answers through Jitsi chat for the whole room to see.</span></p></div></div>
         <label class="field-label" for="reflexName"><span class="lang-vi">Tên hiển thị (tùy chọn)</span><span class="lang-en">Display name (optional)</span></label>
         <input class="field" id="reflexName" maxlength="40" autocomplete="name" placeholder="Tên học viên / Learner name">
         <label class="field-label" for="reflexAnswer"><span class="lang-vi">Câu trả lời nhanh</span><span class="lang-en">Quick answer</span></label>
@@ -230,19 +270,19 @@
       </section>
 
       <section class="card span-7">
-        <div class="card-title"><div><h2>🧩 <span class="lang-vi">Breakout Rooms · Luyện nói nhóm nhỏ</span><span class="lang-en">Breakout Rooms · Small-group speaking</span></h2><p><span class="lang-vi">Tạo 2–4 phòng theo chủ đề; học viên dùng link phòng phụ và link phòng chính để quay về.</span><span class="lang-en">Create 2–4 topic rooms; learners use a room link and the main-room link to return.</span></p></div></div>
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Breakout Rooms · Luyện nói nhóm nhỏ</span><span class="lang-en">Breakout Rooms · Small-group speaking</span></h2><p><span class="lang-vi">Tạo 2–4 phòng theo chủ đề; học viên dùng link phòng phụ và link phòng chính để quay về.</span><span class="lang-en">Create 2–4 topic rooms; learners use a room link and the main-room link to return.</span></p></div></div>
         <div class="room-row">
           <label><span class="field-label"><span class="lang-vi">Chủ đề luyện nói</span><span class="lang-en">Speaking topic</span></span><input class="field" id="breakoutTopic" maxlength="80" placeholder="e.g. Weekend plans"></label>
           <label><span class="field-label"><span class="lang-vi">Số phòng</span><span class="lang-en">Rooms</span></span><select class="field" id="breakoutCount"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
           <button class="button primary" id="createBreakouts" type="button"><span class="lang-vi">Tạo phòng</span><span class="lang-en">Create rooms</span></button>
         </div>
         <div class="breakout-list" id="breakoutList"><p class="empty-small"><span class="lang-vi">Chưa tạo phòng phụ.</span><span class="lang-en">No breakout rooms created yet.</span></p></div>
-        <div class="button-row"><button class="button" id="copyMainRoom" type="button">↩ <span class="lang-vi">Copy link gọi về phòng chính</span><span class="lang-en">Copy main-room return link</span></button></div>
+        <div class="button-row"><button class="button" id="copyMainRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-link"></use></svg><span class="lang-vi">Copy link gọi về phòng chính</span><span class="lang-en">Copy main-room return link</span></button></div>
         <p class="warning" style="margin-top:10px"><span class="lang-vi">Mỗi phòng phụ là một phòng Jitsi riêng. Giáo viên chia sẻ link phòng chính để học viên tự quay lại; việc chia nhóm/gọi về không được điều khiển tập trung bởi meet.jit.si.</span><span class="lang-en">Each breakout is a separate Jitsi room. Share the main-room link for learners to return; meet.jit.si does not provide centralized move/recall control here.</span></p>
       </section>
 
       <section class="card span-5">
-        <div class="card-title"><div><h2>🧠 <span class="lang-vi">Lưu lỗi sai vào Hồ sơ học viên</span><span class="lang-en">Save a mistake to Student Tracker</span></h2><p><span class="lang-vi">Ghi mục cần ôn vào Henry-Student-Tracker trên cùng hồ sơ trình duyệt.</span><span class="lang-en">Add a review item to Henry Student Tracker in the same browser profile.</span></p></div></div>
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-brain"></use></svg><span class="lang-vi">Lưu lỗi sai vào Hồ sơ học viên</span><span class="lang-en">Save a mistake to Student Tracker</span></h2><p><span class="lang-vi">Ghi mục cần ôn vào Henry-Student-Tracker trên cùng hồ sơ trình duyệt.</span><span class="lang-en">Add a review item to Henry Student Tracker in the same browser profile.</span></p></div></div>
         <label class="field-label" for="studentSelect"><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></label>
         <select class="field" id="studentSelect"><option value="">Đang tải hồ sơ… / Loading profiles…</option></select>
         <label class="field-label" for="mistakeType"><span class="lang-vi">Loại lỗi</span><span class="lang-en">Mistake type</span></label>
@@ -256,8 +296,8 @@
         <label class="field-label" for="mistakeAnswer"><span class="lang-vi">Đáp án đúng hoặc gợi ý (tùy chọn)</span><span class="lang-en">Correct answer or hint (optional)</span></label>
         <input class="field" id="mistakeAnswer" maxlength="1000" placeholder="Answer / hint">
         <div class="button-row">
-          <button class="button primary" id="saveMistake" type="button">💾 <span class="lang-vi">Lưu vào hồ sơ học viên</span><span class="lang-en">Save to student profile</span></button>
-          <a class="button" href="Henry-Student-Tracker.html" target="_blank" rel="noopener noreferrer">↗ <span class="lang-vi">Mở Tracker</span><span class="lang-en">Open Tracker</span></a>
+          <button class="button primary" id="saveMistake" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-save"></use></svg><span class="lang-vi">Lưu vào hồ sơ học viên</span><span class="lang-en">Save to student profile</span></button>
+          <a class="button" href="Henry-Student-Tracker.html" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-external"></use></svg><span class="lang-vi">Mở Tracker</span><span class="lang-en">Open Tracker</span></a>
         </div>
         <p class="notice" id="trackerNotice" role="status" aria-live="polite"></p>
         <p class="helper"><span class="lang-vi">Cần mở trang qua cùng origin/trình duyệt với Tracker để dùng chung dữ liệu cục bộ.</span><span class="lang-en">Open this page under the same origin/browser profile as Tracker to share local data.</span></p>
@@ -269,9 +309,9 @@
   <script>
     'use strict';
     const TRACKER_KEYS = { students: 'henry_student_tracker_students', mistakes: 'henry_student_tracker_mistakes' };
-    const REFLEX_PREFIX = '⚡ Quick Reflex · ';
-    const STAGE_PREFIX = '📚 Learning stage: ';
-    const CANVA_PREFIX = '🎨 Canva presentation · ';
+    const REFLEX_PREFIX = 'Quick Reflex: ';
+    const STAGE_PREFIX = 'Learning stage: ';
+    const CANVA_PREFIX = 'Canva presentation: ';
     const STAGE_LABELS = { empty: 'Overview', flashcard: 'Flashcards', dictation: 'Dictation', exam: 'Exam', canva: 'Canva' };
     const meetingMount = document.getElementById('meetingMount');
     let conferenceApi = null;
@@ -293,6 +333,10 @@
 
     function currentLanguage() {
       return window.HenryI18n ? window.HenryI18n.getLanguage() : 'vi';
+    }
+
+    function iconMarkup(name, large) {
+      return '<svg class="icon' + (large ? ' icon-lg' : '') + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-' + name + '"></use></svg>';
     }
 
     function showNotice(id, vietnamese, english, isError) {
@@ -372,7 +416,7 @@
       raisedHands.clear();
       renderHands();
       meetingMount.className = 'video-placeholder';
-      meetingMount.innerHTML = '<div><strong>🎙️ ' + localeText('Không gian lớp học của bạn', 'Your classroom space') + '</strong>' +
+      meetingMount.innerHTML = '<div><strong class="icon-heading">' + iconMarkup('video', true) + localeText('Không gian lớp học của bạn', 'Your classroom space') + '</strong>' +
         localeText('Tạo phòng, gửi link mời rồi vào lớp. Học viên mở cùng link và chọn “Vào phòng”.', 'Create a room, share the invite, then join. Learners open the same link and select “Join room”.') + '</div>';
       setMeetingStatus(false, 'Chưa kết nối', 'Not connected');
     }
@@ -508,7 +552,7 @@
         return;
       }
       target.innerHTML = Array.from(raisedHands.values()).map((name) =>
-        '<div class="hand-item"><span>✋ ' + escapeHtml(name) + '</span><span class="badge">' + localeText('Đang chờ', 'Waiting') + '</span></div>'
+        '<div class="hand-item"><span class="icon-heading">' + iconMarkup('hand') + escapeHtml(name) + '</span><span class="badge">' + localeText('Đang chờ', 'Waiting') + '</span></div>'
       ).join('');
     }
 
@@ -538,25 +582,25 @@
       timerInterval = null;
       timerRemaining = timerDuration;
       formatTimer(timerRemaining);
-      document.getElementById('timerStart').innerHTML = '▶ ' + localeText('Bắt đầu', 'Start');
+      document.getElementById('timerStart').innerHTML = iconMarkup('play') + localeText('Bắt đầu', 'Start');
     }
 
     function startTimer() {
       if (timerInterval) {
         window.clearInterval(timerInterval);
         timerInterval = null;
-        document.getElementById('timerStart').innerHTML = '▶ ' + localeText('Tiếp tục', 'Resume');
+        document.getElementById('timerStart').innerHTML = iconMarkup('play') + localeText('Tiếp tục', 'Resume');
         return;
       }
       if (timerRemaining <= 0) timerRemaining = timerDuration;
-      document.getElementById('timerStart').innerHTML = 'Ⅱ ' + localeText('Tạm dừng', 'Pause');
+      document.getElementById('timerStart').innerHTML = iconMarkup('pause') + localeText('Tạm dừng', 'Pause');
       timerInterval = window.setInterval(() => {
         timerRemaining -= 1;
         formatTimer(timerRemaining);
         if (timerRemaining <= 0) {
           window.clearInterval(timerInterval);
           timerInterval = null;
-          document.getElementById('timerStart').innerHTML = '↻ ' + localeText('Bắt đầu lại', 'Start again');
+          document.getElementById('timerStart').innerHTML = iconMarkup('rotate') + localeText('Bắt đầu lại', 'Start again');
         }
       }, 1000);
     }
@@ -593,7 +637,7 @@
         return;
       }
       document.getElementById('stageContent').innerHTML =
-        '<div class="stage-empty"><div><strong>📚 ' + localeText('Chọn học liệu để bắt đầu', 'Choose a resource to begin') + '</strong>' +
+        '<div class="stage-empty"><div><strong class="icon-heading">' + iconMarkup('book-open', true) + localeText('Chọn học liệu để bắt đầu', 'Choose a resource to begin') + '</strong>' +
         localeText('Mở công cụ ngay trong sân khấu để cùng luyện tập.', 'Open a tool in the stage and practice together.') + '</div></div>';
     }
 
@@ -708,7 +752,7 @@
       const mainUrl = roomUrl(getRoomName());
       target.innerHTML = generatedBreakoutRooms.map((room, index) =>
         '<div class="breakout-item"><span><strong>' + localeText('Phòng ', 'Room ') + (index + 1) + '</strong> · ' + escapeHtml(room.topic) + '</span>' +
-        '<a href="' + escapeHtml(roomUrl(room.name)) + '" target="_blank" rel="noopener noreferrer">' + localeText('Mở phòng ↗', 'Open room ↗') + '</a></div>'
+        '<a class="icon-heading" href="' + escapeHtml(roomUrl(room.name)) + '" target="_blank" rel="noopener noreferrer">' + localeText('Mở phòng', 'Open room') + iconMarkup('external') + '</a></div>'
       ).join('');
       target.dataset.mainUrl = mainUrl;
     }

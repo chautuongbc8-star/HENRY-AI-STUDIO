@@ -12,7 +12,7 @@
     'Henry Flashcard': 'Flashcard',
     'Henry Dictation': 'Dictation',
     'Tạo đề kiểm tra': 'Exam Generator',
-    '🎥 Phòng Học Trực Tuyến (Live Class)': '🎥 Live Classroom (Live Class)',
+    'Phòng Học Trực Tuyến (Live Class)': 'Live Classroom (Live Class)',
     'Live Teaching Command Center · Video, học liệu & luyện nói': 'Live Teaching Command Center · Video, learning resources & speaking practice',
     'Ôn từ vựng theo Unit': 'Study vocabulary by unit',
     'Luyện nghe chép chính tả': 'Listening and dictation practice',
