@@ -93,6 +93,34 @@
     .stage-tab { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 7px 9px; border: 1px solid transparent; border-radius: 7px; color: #59657a; background: transparent; font-size: 9px; font-weight: 750; }
     .stage-tab.active { border-color: #dedffc; color: #4f46e5; background: #f1f1ff; }
     .stage-content { display: flex; min-height: 0; flex: 1; flex-direction: column; padding: 11px; }
+    .host-dashboard { display: flex; min-width: 0; min-height: 0; flex-direction: column; overflow: hidden; border: 1px solid #e7eaf0; border-radius: 12px; background: white; }
+    .dashboard-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; padding: 8px; border-bottom: 1px solid #e7eaf0; background: #fbfcff; }
+    .dashboard-tab { display: flex; min-width: 0; min-height: 42px; align-items: center; justify-content: center; gap: 6px; padding: 7px; border: 1px solid transparent; border-radius: 8px; color: #59657a; background: transparent; font-size: 10px; font-weight: 750; line-height: 1.3; }
+    .dashboard-tab.active { border-color: #dedffc; color: #4f46e5; background: #f1f1ff; }
+    .dashboard-tab .icon { width: 15px; height: 15px; }
+    .dashboard-tab-label { min-width: 0; text-align: left; }
+    .dashboard-panel { display: none; min-height: 0; flex: 1; flex-direction: column; gap: 10px; overflow-y: auto; padding: 10px; }
+    .dashboard-panel.active { display: flex; }
+    .dashboard-panel > .card { width: 100%; flex: 0 0 auto; padding: 12px; box-shadow: none; }
+    .dashboard-panel .card-title { align-items: center; margin-bottom: 8px; }
+    .dashboard-panel .card-title p { margin-top: 3px; }
+    .dashboard-panel .admin-list, .dashboard-panel .hand-list { margin-top: 7px; }
+    .dashboard-count { min-width: 22px; padding: 3px 6px; border-radius: 999px; color: #9f1239; background: #ffe4e6; text-align: center; font-size: 9px; font-weight: 850; }
+    .dashboard-count:empty { display: none; }
+    .activity-log { display: grid; max-height: 180px; gap: 6px; margin: 0; overflow-y: auto; padding: 0; list-style: none; }
+    .activity-log li { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: baseline; gap: 8px; padding: 7px 8px; border: 1px solid #edf0f5; border-radius: 8px; color: #475467; background: #fbfcff; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+    .activity-log time { color: #7b8496; font-variant-numeric: tabular-nums; font-size: 9px; font-weight: 750; }
+    .dashboard-activity { flex: 1 1 auto !important; min-height: 120px; }
+    .dashboard-activity .card-title { margin-bottom: 9px; }
+    .dashboard-chat-panel > #dashboardChatSlot { display: flex; min-height: 0; flex-direction: column; gap: 10px; }
+    .dashboard-chat-panel .live-interaction-panel { display: block; min-height: 0; flex: 1; margin: 0; }
+    .dashboard-chat-panel .chat-transcript { max-height: min(34vh,300px); min-height: 140px; }
+    .dashboard-materials-panel { overflow-x: hidden; overflow-y: auto; }
+    .dashboard-materials-panel .stage { min-height: 0; height: 100%; flex: 1; }
+    .dashboard-materials-panel .stage-tabs { flex: 0 0 auto; }
+    .dashboard-materials-panel .device-settings { flex: 0 0 auto; margin: 0; }
+    .student-stage-toolbar { display: none; }
+    .student-material-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 9px; border: 1px solid #dfe3eb; border-radius: 8px; color: #344054; background: white; font-size: 10px; font-weight: 750; }
     .stage-empty { display: grid; min-height: 0; flex: 1; place-items: center; padding: 22px; border: 1px dashed #dfe3eb; border-radius: 9px; color: #81899a; text-align: center; font-size: 10px; line-height: 1.6; }
     .stage-frame { width: 100%; min-height: 0; flex: 1; border: 0; border-radius: 8px; background: #f8fafc; }
     .stage-input-row { display: flex; gap: 7px; margin-bottom: 9px; }
@@ -221,6 +249,7 @@
     body.student-mode.student-approved #classroomCard { position: static; display: block; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; box-shadow: none; }
     body.student-mode.student-approved #classroomCard > :not(.class-grid),
     body.student-mode.student-approved #classroomCard .class-grid > :not(.video-card) { display: none !important; }
+    body.student-mode.student-approved #classroomCard .class-grid > .host-dashboard { display: contents !important; }
     body.student-mode.student-approved #classroomCard .class-grid,
     body.student-mode.student-approved #classroomCard .video-card { display: contents; }
     body.student-mode.student-approved #classroomCard .video-head,
@@ -243,7 +272,15 @@
     body.student-mode.student-approved .dock-control-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     body.student-mode.student-approved #classroomCard .live-interaction-panel { position: fixed; z-index: 90; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); left: 12px; display: none; max-height: min(52vh,440px); margin: 0; overflow-y: auto; box-shadow: 0 12px 36px #10182855; }
     body.student-mode.student-approved.student-chat-open #classroomCard .live-interaction-panel { display: block; }
-    body.student-mode.student-approved #classroomCard .stage { display: none !important; }
+    body.student-mode.student-approved .host-dashboard { display: contents; }
+    body.student-mode.student-approved .dashboard-tabs,
+    body.student-mode.student-approved .dashboard-panel:not(.dashboard-materials-panel) { display: none !important; }
+    body.student-mode.student-approved .dashboard-materials-panel { display: none; }
+    body.student-mode.student-approved.student-material-open .dashboard-materials-panel { position: fixed; z-index: 96; right: 10px; bottom: calc(78px + env(safe-area-inset-bottom)); left: 10px; display: flex; height: min(48vh,440px); max-height: calc(100dvh - 100px); gap: 6px; padding: 8px; overflow: hidden; border: 1px solid #d0d5dd; border-radius: 14px; background: #fffffff5; box-shadow: 0 12px 36px #10182855; }
+    body.student-mode.student-approved .student-stage-toolbar { display: flex; min-height: 34px; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 8px; }
+    body.student-mode.student-approved .dashboard-materials-panel .stage { display: flex; min-height: 0; height: auto; flex: 1; }
+    body.student-mode.student-approved.student-material-collapsed .dashboard-materials-panel { height: 56px; }
+    body.student-mode.student-approved.student-material-collapsed .dashboard-materials-panel .stage { display: none; }
     .reaction-float { position: absolute; z-index: 8; bottom: 8px; font-size: 32px; pointer-events: none; animation: reaction-rise 1.8s ease-out forwards; }
     @keyframes reaction-rise { from { opacity: 0; transform: translateY(0) scale(.7); } 15% { opacity: 1; } to { opacity: 0; transform: translateY(-180px) scale(1.25); } }
     .host-entry .student-join-card { display: none; }
@@ -268,7 +305,9 @@
     body.host-session-active #hostEntryStatus { display: none; }
     body.host-session-active #classroomCard .class-grid { min-height: 0; flex: 1; }
     body.host-session-active #classroomCard .video-card,
-    body.host-session-active #classroomCard .stage { height: auto; min-height: 0; }
+    body.host-session-active #classroomCard .stage,
+    body.host-session-active #classroomCard .host-dashboard { height: auto; min-height: 0; }
+    body.host-session-active #classroomCard .host-dashboard { max-height: 100%; }
     body.host-session-active #classroomCard .video-card { padding: 10px; }
     body.host-session-active #classroomCard .video-card { overflow-y: auto; }
     body.host-session-active #classroomCard .video-gallery { height: min(44vh,460px); min-height: 180px; flex: 0 0 auto; }
@@ -335,7 +374,12 @@
       body.host-session-active .host-bottom-bar .meeting-controls .button { min-width: 68px; flex: 0 0 68px; padding: 5px 4px; font-size: 8px; }
       body.host-session-active #classroomCard .class-grid { display: block; overflow-y: auto; }
       body.host-session-active #classroomCard .video-card { height: min(62vh,560px); min-height: 360px; }
-      body.host-session-active #classroomCard .stage { height: 50vh; min-height: 300px; margin-top: 10px; }
+      body.host-session-active #classroomCard .host-dashboard { height: min(58vh,560px); min-height: 330px; margin-top: 10px; }
+      body.host-session-active #classroomCard .dashboard-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      body.host-session-active #classroomCard .dashboard-tab { flex-direction: column; gap: 3px; font-size: 9px; }
+      body.host-session-active #classroomCard .dashboard-panel { padding: 7px; }
+      body.host-session-active #classroomCard .dashboard-materials-panel .stage { height: auto; min-height: 0; margin-top: 0; }
+      body.student-mode.student-approved.student-material-open .dashboard-materials-panel { bottom: calc(82px + env(safe-area-inset-bottom)); height: min(48vh,440px); }
     }
     @media (max-width: 980px) and (min-width: 761px) {
       body.host-session-active #classroomCard .class-grid { grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); }
@@ -463,7 +507,6 @@
                 <button class="button reaction-button" type="button" data-class-reaction="👍" aria-label="Thích / Like">👍</button>
                 <button class="button reaction-button" type="button" data-class-reaction="👏" aria-label="Vỗ tay / Applause">👏</button>
                 <button class="button reaction-button" type="button" data-class-reaction="❤️" aria-label="Yêu thích / Love">❤️</button>
-                <button class="button host-only" id="shareCurrentStage" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-monitor-up"></use></svg><span class="lang-vi">Chiếu học liệu cho học viên</span><span class="lang-en">Show materials to learners</span></button>
               </div>
               <div class="chat-box">
                 <p class="chat-label"><span class="lang-vi">Chat &amp; Phản xạ nhanh</span><span class="lang-en">Chat &amp; quick reflex</span></p>
@@ -480,34 +523,62 @@
             </section>
           </section>
 
-          <section class="stage" aria-labelledby="stageHeading">
-            <h3 class="sr-only" id="stageHeading"><span class="lang-vi">Sân khấu học liệu</span><span class="lang-en">Learning material stage</span></h3>
-            <div class="stage-tabs" role="tablist" aria-labelledby="stageHeading">
-              <button class="stage-tab active" data-stage="empty" type="button"><span class="lang-vi">Sân khấu</span><span class="lang-en">Stage</span></button>
-              <button class="stage-tab" data-stage="flashcard" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-layers"></use></svg> Flashcard</button>
-              <button class="stage-tab" data-stage="dictation" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-audio-lines"></use></svg> Dictation</button>
-              <button class="stage-tab" data-stage="exam" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-file-check"></use></svg><span class="lang-vi">Đề kiểm tra</span><span class="lang-en">Exam</span></button>
-              <button class="stage-tab" data-stage="canva" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-palette"></use></svg> Canva</button>
+          <aside class="host-dashboard" id="hostDashboard" aria-label="Bảng điều hành / Classroom dashboard">
+            <div class="dashboard-tabs" role="tablist" aria-label="Bảng điều hành lớp học / Classroom dashboard tabs">
+              <button class="dashboard-tab active" id="dashboardPeopleTab" type="button" role="tab" aria-selected="true" aria-controls="dashboardPeoplePanel" data-dashboard-tab="people">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="dashboard-tab-label"><span class="lang-vi">👥 Học viên &amp; Duyệt lớp</span><span class="lang-en">👥 Learners &amp; Admission</span></span><span class="dashboard-count" id="waitingCount" aria-label="Số người chờ"></span>
+              </button>
+              <button class="dashboard-tab" id="dashboardChatTab" type="button" role="tab" aria-selected="false" aria-controls="dashboardChatPanel" data-dashboard-tab="chat">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-messages"></use></svg><span class="dashboard-tab-label"><span class="lang-vi">💬 Chat &amp; Phản xạ</span><span class="lang-en">💬 Chat &amp; Reflex</span></span>
+              </button>
+              <button class="dashboard-tab" id="dashboardMaterialsTab" type="button" role="tab" aria-selected="false" aria-controls="dashboardMaterialsPanel" data-dashboard-tab="materials">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-layers"></use></svg><span class="dashboard-tab-label"><span class="lang-vi">📚 Học liệu &amp; Trình chiếu</span><span class="lang-en">📚 Materials &amp; Sharing</span></span>
+              </button>
             </div>
-            <div class="stage-content" id="stageContent">
-              <div class="stage-empty"><div><strong class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-book-open"></use></svg><span class="lang-vi">Chọn học liệu để bắt đầu</span><span class="lang-en">Choose a resource to begin</span></strong><span class="lang-vi">Mở công cụ ngay trong sân khấu để cùng luyện tập.</span><span class="lang-en">Open a tool in the stage and practice together.</span></div></div>
-            </div>
-          </section>
+            <section class="dashboard-panel dashboard-people-panel active" id="dashboardPeoplePanel" role="tabpanel" aria-labelledby="dashboardPeopleTab" data-dashboard-panel="people">
+              <div id="dashboardWaitingSlot"></div>
+              <div id="dashboardMembersSlot"></div>
+              <section class="card dashboard-activity" id="activityCard" aria-labelledby="activityHeading">
+                <div class="card-title"><div><h3 class="icon-heading" id="activityHeading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-clock"></use></svg><span class="lang-vi">Nhật ký Ra / Vào lớp trực tiếp</span><span class="lang-en">Live Join / Leave Activity</span></h3></div></div>
+                <ul class="activity-log" id="activityLog" aria-live="polite"><li class="empty-small"><span class="lang-vi">Nhật ký sẽ xuất hiện khi học viên xin vào hoặc rời lớp.</span><span class="lang-en">Activity appears when a learner requests access or leaves.</span></li></ul>
+              </section>
+            </section>
+            <section class="dashboard-panel dashboard-chat-panel" id="dashboardChatPanel" role="tabpanel" aria-labelledby="dashboardChatTab" data-dashboard-panel="chat" hidden>
+              <div id="dashboardHandsSlot"></div>
+              <div id="dashboardChatSlot"></div>
+            </section>
+            <section class="dashboard-panel dashboard-materials-panel" id="dashboardMaterialsPanel" role="tabpanel" aria-labelledby="dashboardMaterialsTab" data-dashboard-panel="materials" hidden>
+              <div class="student-stage-toolbar">
+                <strong class="icon-heading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-layers"></use></svg><span class="lang-vi">Học liệu của lớp</span><span class="lang-en">Class materials</span></strong>
+                <button class="student-material-toggle" id="studentStageToggle" type="button" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-minimize"></use></svg><span class="lang-vi">Thu gọn</span><span class="lang-en">Collapse</span></button>
+              </div>
+              <div class="button-row host-only" style="margin-top:0">
+                <button class="button primary" id="shareCurrentStage" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-monitor-up"></use></svg><span class="lang-vi">📡 Chiếu học liệu cho học viên</span><span class="lang-en">📡 Show learning materials</span></button>
+              </div>
+              <section class="stage" aria-labelledby="stageHeading">
+                <h3 class="sr-only" id="stageHeading"><span class="lang-vi">Sân khấu học liệu</span><span class="lang-en">Learning material stage</span></h3>
+                <div class="stage-tabs" role="tablist" aria-labelledby="stageHeading">
+                  <button class="stage-tab active" data-stage="empty" type="button"><span class="lang-vi">Sân khấu</span><span class="lang-en">Stage</span></button>
+                  <button class="stage-tab" data-stage="flashcard" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-layers"></use></svg> Flashcard</button>
+                  <button class="stage-tab" data-stage="dictation" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-audio-lines"></use></svg> Dictation</button>
+                  <button class="stage-tab" data-stage="exam" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-file-check"></use></svg><span class="lang-vi">Đề kiểm tra</span><span class="lang-en">Exam</span></button>
+                  <button class="stage-tab" data-stage="canva" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-palette"></use></svg> Canva</button>
+                </div>
+                <div class="stage-content" id="stageContent">
+                  <div class="stage-empty"><div><strong class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-book-open"></use></svg><span class="lang-vi">Chọn học liệu để bắt đầu</span><span class="lang-en">Choose a resource to begin</span></strong><span class="lang-vi">Mở công cụ ngay trong sân khấu để cùng luyện tập.</span><span class="lang-en">Open a tool in the stage and practice together.</span></div></div>
+                </div>
+              </section>
+              <div id="dashboardDeviceSettingsSlot"></div>
+            </section>
+          </aside>
         </div>
-        <aside class="host-admin-drawer" id="hostAdminDrawer" role="dialog" aria-modal="false" aria-labelledby="hostAdminHeading" hidden>
-          <div class="host-admin-drawer-head">
-            <h2 class="icon-heading" id="hostAdminHeading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Danh sách &amp; duyệt lớp</span><span class="lang-en">People &amp; admission</span></h2>
-            <button class="icon-button" id="closeAdminDrawer" type="button" aria-label="Đóng / Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-x"></use></svg></button>
-          </div>
-          <div class="host-admin-content" id="hostAdminContent"></div>
-        </aside>
         <nav class="host-bottom-bar" id="hostBottomBar" aria-label="Điều khiển chủ phòng / Host controls" hidden>
           <div class="meeting-controls host-only" id="hostMeetingControls">
             <button class="button" id="hostMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Mic</span><span class="lang-en">Mic</span></button>
             <button class="button" id="hostCamera" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Camera</span><span class="lang-en">Camera</span></button>
             <button class="button" id="shareScreen" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-monitor-up"></use></svg><span class="lang-vi">Chia sẻ</span><span class="lang-en">Share</span></button>
             <button class="button host-bottom-action" id="hostStageToggle" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-layers"></use></svg><span class="lang-vi">Học liệu</span><span class="lang-en">Stage</span></button>
-            <button class="button host-bottom-action" id="hostAdminToggle" type="button" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Danh sách</span><span class="lang-en">People</span></button>
+            <button class="button host-bottom-action" id="hostAdminToggle" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Danh sách</span><span class="lang-en">People</span></button>
             <button class="button" id="copyInvite" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-link"></use></svg><span class="lang-vi">Sao chép link</span><span class="lang-en">Copy link</span></button>
             <button class="button danger" id="endClass" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-x"></use></svg><span class="lang-vi">Kết thúc</span><span class="lang-en">End class</span></button>
           </div>
@@ -531,13 +602,13 @@
       </section>
 
       <section class="card span-6 host-only" id="waitingRoomCard">
-        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Phòng chờ duyệt</span><span class="lang-en">Waiting Room</span></h2>
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Chờ duyệt vào lớp</span><span class="lang-en">Waiting for admission</span></h2>
           <p><span class="lang-vi">Xem yêu cầu và duyệt hoặc từ chối từng học viên.</span><span class="lang-en">Review and approve or reject each learner request.</span></p></div></div>
         <div class="admin-list" id="waitingList"><p class="empty-small"><span class="lang-vi">Chưa có yêu cầu vào lớp.</span><span class="lang-en">No join requests yet.</span></p></div>
       </section>
 
       <section class="card span-6 host-only" id="participantCard">
-        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Học viên trong lớp</span><span class="lang-en">Learners in class</span></h2>
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Thành viên trong lớp</span><span class="lang-en">Members in class</span></h2>
           <p><span class="lang-vi">Điều khiển quyền mic, khóa phòng hoặc mời học viên ra.</span><span class="lang-en">Manage microphones, lock the room, or remove a learner.</span></p></div>
           <button class="button" id="lockRoom" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-lock"></use></svg><span class="lang-vi">Khóa phòng học</span><span class="lang-en">Lock Room</span></button></div>
         <div class="admin-list" id="participantList"><p class="empty-small"><span class="lang-vi">Chưa có học viên.</span><span class="lang-en">No learners yet.</span></p></div>
@@ -563,7 +634,7 @@
         <p class="timer-help"><span class="lang-vi">Dùng cho câu hỏi nhanh, role-play hoặc speaking challenge.</span><span class="lang-en">Use for quick prompts, role-play, or a speaking challenge.</span></p>
       </section>
 
-      <section class="card span-4 student-shared">
+      <section class="card span-4 student-shared" id="quickReflexCard">
         <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-zap"></use></svg><span class="lang-vi">Quick Reflex Board</span><span class="lang-en">Quick Reflex Board</span></h2><p><span class="lang-vi">Câu trả lời được chia sẻ qua kết nối trực tiếp với chủ phòng.</span><span class="lang-en">Answers are shared through the direct host connection.</span></p></div></div>
         <label class="field-label" for="reflexName"><span class="lang-vi">Tên hiển thị (tùy chọn)</span><span class="lang-en">Display name (optional)</span></label>
         <input class="field" id="reflexName" maxlength="40" autocomplete="name" placeholder="Tên học viên / Learner name">
@@ -925,6 +996,40 @@
       document.getElementById('meetingStatusText').innerHTML = localeText(vi, en);
     }
 
+    function selectHostDashboardTab(tabName) {
+      document.querySelectorAll('[data-dashboard-tab]').forEach((tab) => {
+        const selected = tab.dataset.dashboardTab === tabName;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-selected', String(selected));
+      });
+      document.querySelectorAll('[data-dashboard-panel]').forEach((panel) => {
+        const selected = panel.dataset.dashboardPanel === tabName;
+        panel.classList.toggle('active', selected);
+        panel.hidden = !selected;
+      });
+      document.getElementById('hostStageToggle').setAttribute('aria-pressed', String(tabName === 'materials'));
+      document.getElementById('hostAdminToggle').setAttribute('aria-pressed', String(tabName === 'people'));
+    }
+
+    function appendRoomActivity(name, viEvent, enEvent) {
+      const log = document.getElementById('activityLog');
+      const placeholder = log.querySelector('.empty-small');
+      if (placeholder) placeholder.remove();
+      const item = document.createElement('li');
+      const timestamp = new Date();
+      const time = document.createElement('time');
+      time.dateTime = timestamp.toISOString();
+      time.textContent = timestamp.toLocaleTimeString(currentLanguage() === 'en' ? 'en' : 'vi', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      const description = document.createElement('span');
+      description.textContent = name + ' ' + localeText(viEvent, enEvent);
+      item.append(time, description);
+      log.prepend(item);
+      while (log.children.length > 30) log.lastElementChild.remove();
+    }
+
     function setClassroomFocus(focusMode) {
       const card = document.getElementById('classroomCard');
       const button = document.getElementById('toggleClassLayout');
@@ -939,6 +1044,26 @@
       const open = document.body.classList.toggle('student-chat-open');
       document.getElementById('mobileOpenChat').setAttribute('aria-expanded', String(open));
       if (open) document.getElementById('chatInput').focus();
+    }
+
+    function setStudentMaterialsOpen(open) {
+      document.body.classList.toggle('student-material-open', open);
+      if (open) document.body.classList.remove('student-material-collapsed');
+      const button = document.getElementById('studentStageToggle');
+      button.setAttribute('aria-expanded', String(open && !document.body.classList.contains('student-material-collapsed')));
+      if (open) {
+        button.innerHTML = iconMarkup('minimize') +
+          '<span class="lang-vi">Thu gọn</span><span class="lang-en">Collapse</span>';
+      }
+    }
+
+    function toggleStudentMaterials() {
+      const collapsed = document.body.classList.toggle('student-material-collapsed');
+      const button = document.getElementById('studentStageToggle');
+      button.setAttribute('aria-expanded', String(!collapsed));
+      button.innerHTML = iconMarkup(collapsed ? 'maximize' : 'minimize') +
+        '<span class="lang-vi">' + (collapsed ? 'Mở rộng' : 'Thu gọn') + '</span>' +
+        '<span class="lang-en">' + (collapsed ? 'Expand' : 'Collapse') + '</span>';
     }
 
     function syncStudentMobileDock() {
@@ -1277,6 +1402,7 @@
             restored.track.enabled = oldEnabled;
             if (!(isHost && kind === 'video' && screenTrack)) await replaceTrackAcrossCalls(kind, restored.track);
             installReplacementTrack(kind, oldTrack, restored.track);
+            if (isHost && kind === 'video' && !screenTrack) await setOutboundVideoTrack(restored.track);
             showNotice('meetingNotice',
               kind === 'video' ? 'Không thể mở camera mới; đã khôi phục camera trước đó.' : 'Không thể mở micro mới; đã khôi phục micro trước đó.',
               kind === 'video' ? 'Could not open the new camera; the previous camera was restored.' : 'Could not open the new microphone; the previous microphone was restored.',
@@ -1292,6 +1418,7 @@
           return;
         }
         installReplacementTrack(kind, oldTrack, opened.track);
+        if (isHost && kind === 'video' && !screenTrack) await setOutboundVideoTrack(opened.track);
         refreshMediaDevices(true);
       } finally {
         mediaDeviceSwitching[kind] = false;
@@ -1363,8 +1490,11 @@
         tile.className = 'video-tile';
         tile.dataset.videoKey = key;
         const video = document.createElement('video');
+        video.setAttribute('autoplay', '');
+        video.setAttribute('playsinline', '');
         video.autoplay = true;
         video.playsInline = true;
+        if (muted) video.setAttribute('muted', '');
         video.muted = Boolean(muted);
         const label = document.createElement('span');
         label.className = 'video-name';
@@ -1386,9 +1516,11 @@
       tile.label.textContent = name;
       tile.video.srcObject = stream;
       tile.video.muted = Boolean(muted);
+      if (muted) tile.video.setAttribute('muted', '');
+      else tile.video.removeAttribute('muted');
       const empty = document.getElementById('meetingEmpty');
       if (empty) empty.remove();
-      tile.video.play().catch((error) => console.warn('Không thể tự phát video:', error));
+      tile.video.play().catch(() => {});
     }
 
     function removeVideoTile(key) {
@@ -1570,6 +1702,12 @@
     function renderWaitingRoom() {
       const list = document.getElementById('waitingList');
       list.replaceChildren();
+      const waitingCount = document.getElementById('waitingCount');
+      waitingCount.textContent = String(waitingParticipants.size);
+      waitingCount.setAttribute('aria-label', localeText(
+        waitingParticipants.size + ' người đang chờ duyệt',
+        waitingParticipants.size + ' learners awaiting admission'
+      ));
       if (!waitingParticipants.size) {
         list.innerHTML = '<p class="empty-small">' + localeText('Chưa có yêu cầu vào lớp.', 'No join requests yet.') + '</p>';
         return;
@@ -1584,12 +1722,12 @@
         const approve = document.createElement('button');
         approve.className = 'button primary';
         approve.type = 'button';
-        approve.innerHTML = iconMarkup('check') + localeText('Duyệt vào lớp', 'Approve');
+        approve.innerHTML = iconMarkup('check') + localeText('✔ Duyệt', '✔ Admit');
         approve.addEventListener('click', () => approveParticipant(peerId));
         const reject = document.createElement('button');
         reject.className = 'button danger';
         reject.type = 'button';
-        reject.innerHTML = iconMarkup('x') + localeText('Từ chối', 'Reject');
+        reject.innerHTML = iconMarkup('x') + localeText('✖ Từ chối', '✖ Reject');
         reject.addEventListener('click', () => rejectParticipant(peerId));
         actions.append(approve, reject);
         row.append(name, actions);
@@ -1653,13 +1791,13 @@
         mute.className = 'button';
         mute.type = 'button';
         mute.innerHTML = iconMarkup(participant.muted ? 'mic' : 'mic-off') + (participant.muted
-          ? localeText('Cho phép mở mic', 'Allow mic')
-          : localeText('Tắt mic học viên', 'Mute learner'));
+          ? localeText('Bật Mic', 'Unmute')
+          : localeText('Tắt Mic', 'Mute'));
         mute.addEventListener('click', () => setParticipantMuted(peerId, !participant.muted));
         const kick = document.createElement('button');
         kick.className = 'button danger';
         kick.type = 'button';
-        kick.innerHTML = iconMarkup('x') + localeText('Mời ra khỏi phòng', 'Remove from room');
+        kick.innerHTML = iconMarkup('x') + localeText('Mời ra', 'Remove');
         kick.addEventListener('click', () => removeParticipant(peerId, true));
         actions.append(mute, kick);
         row.append(name, actions);
@@ -1691,6 +1829,7 @@
     function removeParticipant(peerId, kicked) {
       const participant = participants.get(peerId);
       if (!participant) return;
+      appendRoomActivity(participant.name, kicked ? 'đã bị mời ra khỏi lớp.' : 'đã rời lớp.', kicked ? 'was removed from class.' : 'left the class.');
       if (kicked) sendTo(participant.connection, { type: 'kicked' });
       const call = participantCalls.get(peerId);
       if (call) call.close();
@@ -1728,7 +1867,8 @@
 
     function sendInitialState(participant) {
       const activeTab = document.querySelector('.stage-tab.active');
-      sendTo(participant.connection, { type: 'stage', stage: activeTab ? activeTab.dataset.stage : 'empty' });
+      const activeStage = activeTab ? activeTab.dataset.stage : 'empty';
+      sendTo(participant.connection, { type: 'stage', stage: activeStage, open: activeStage !== 'empty' });
       sendTo(participant.connection, {
         type: 'timer-state',
         duration: timerDuration,
@@ -1762,6 +1902,7 @@
       waitingParticipants.delete(peerId);
       const participant = { peerId: peerId, name: waiting.name, connection: waiting.connection, muted: false };
       participants.set(peerId, participant);
+      appendRoomActivity(participant.name, 'đã vào lớp.', 'joined the class.');
       sendTo(participant.connection, { type: 'approved', locked: roomLocked });
       sendInitialState(participant);
       renderWaitingRoom();
@@ -1770,25 +1911,48 @@
       broadcastRoster();
     }
 
-    function startParticipantCall(peerId) {
+    function startParticipantCall(peerId, replaceExisting) {
       const participant = participants.get(peerId);
-      if (!participant || participantCalls.has(peerId) || !peer) return;
-      const call = peer.call(peerId, currentHostStream(), {
-        metadata: { type: 'teacher', name: getTeacherName() },
-        sdpTransform: transformMediaSdp
-      });
+      const previousCall = participantCalls.get(peerId);
+      if (!participant || (!replaceExisting && previousCall) || !peer) return;
+      let call;
+      try {
+        call = peer.call(peerId, currentHostStream(), {
+          metadata: { type: 'teacher', name: getTeacherName() },
+          sdpTransform: transformMediaSdp
+        });
+      } catch (error) {
+        console.error('Không thể bắt đầu luồng video với học viên:', error);
+        showNotice('meetingNotice', 'Không thể bắt đầu luồng video với học viên.', 'Could not start the video stream to this learner.', true);
+        return;
+      }
       if (!call) {
         showNotice('meetingNotice', 'Không thể bắt đầu luồng video với học viên.', 'Could not start the video stream to this learner.', true);
         return;
       }
       participantCalls.set(peerId, call);
       call.on('stream', (stream) => {
+        if (participantCalls.get(peerId) !== call) return;
         addVideoTile('student-' + peerId, participant.name, stream, false);
+        const videoEl = videoTiles.get('student-' + peerId).video;
+        videoEl.play().catch(() => {});
         updateMediaCallBitrates();
+        if (previousCall && previousCall !== call) previousCall.close();
       });
-      call.on('close', () => removeVideoTile('student-' + peerId));
+      call.on('close', () => {
+        if (participantCalls.get(peerId) !== call) return;
+        if (previousCall && previousCall !== call && previousCall.open) participantCalls.set(peerId, previousCall);
+        else {
+          participantCalls.delete(peerId);
+          removeVideoTile('student-' + peerId);
+        }
+      });
       call.on('error', (error) => {
         console.error('Luồng video học viên bị lỗi:', error);
+        if (participantCalls.get(peerId) === call) {
+          if (previousCall && previousCall !== call && previousCall.open) participantCalls.set(peerId, previousCall);
+          else participantCalls.delete(peerId);
+        }
         showNotice('meetingNotice', 'Luồng video của học viên bị gián đoạn.', 'Learner video stream was interrupted.', true);
       });
     }
@@ -1820,7 +1984,10 @@
         sendTo(connection, { type: 'waiting' });
         renderWaitingRoom();
         renderAdmissionToasts();
-        if (isNewRequest) playJoinChime();
+        if (isNewRequest) {
+          appendRoomActivity(name, 'vừa xin vào lớp.', 'just requested to join.');
+          playJoinChime();
+        }
         return;
       }
       const participant = participants.get(peerId);
@@ -1919,11 +2086,13 @@
         message.type === 'kicked' ? 'You were removed from the class.' : 'The teacher ended the class.');
       } else if (message.type === 'stage' && Object.prototype.hasOwnProperty.call(STAGE_LABELS, message.stage)) {
         selectStage(message.stage, false);
+        if (message.open !== false) setStudentMaterialsOpen(true);
       } else if (message.type === 'canva' && typeof message.url === 'string') {
         try {
           const url = getCanvaEmbedUrl(message.url);
           if (!document.querySelector('[data-stage="canva"]').classList.contains('active')) selectStage('canva', false);
           stageFrame(url, 'Canva presentation');
+          setStudentMaterialsOpen(true);
         } catch (error) {
           console.warn('Bỏ qua liên kết Canva không hợp lệ:', error);
         }
@@ -1977,6 +2146,8 @@
       studentPeerCalls.set(call.peer, call);
       call.on('stream', (stream) => {
         addVideoTile('learner-' + call.peer, member.name, stream, false);
+        const videoEl = videoTiles.get('learner-' + call.peer).video;
+        videoEl.play().catch(() => {});
         updateMediaCallBitrates();
       });
       call.on('close', () => {
@@ -2048,6 +2219,8 @@
         studentPeerCalls.set(peerId, call);
         call.on('stream', (stream) => {
           addVideoTile('learner-' + peerId, member.name, stream, false);
+          const videoEl = videoTiles.get('learner-' + peerId).video;
+          videoEl.play().catch(() => {});
           updateMediaCallBitrates();
         });
         call.on('close', () => {
@@ -2077,6 +2250,10 @@
         call.close();
         return;
       }
+      if (studentCall && studentStream) {
+        bindTeacherMediaCall(call, studentStream, studentCall);
+        return;
+      }
       studentCall = call;
       acquireMedia().then(async (stream) => {
         if (!studentApproved) {
@@ -2098,16 +2275,7 @@
           if (member) setUpLearnerCall(pending.call, member);
         });
         connectToLearners();
-        call.on('stream', (hostMedia) => {
-          addVideoTile('teacher', (call.metadata && call.metadata.name) || 'Teacher', hostMedia, false);
-          updateMediaCallBitrates();
-        });
-        call.on('close', () => removeVideoTile('teacher'));
-        call.on('error', (error) => {
-          console.error('Luồng video giáo viên bị lỗi:', error);
-          showNotice('meetingNotice', 'Luồng video của giáo viên bị gián đoạn.', 'Teacher video stream was interrupted.', true);
-        });
-        call.answer(stream, { sdpTransform: transformMediaSdp });
+        bindTeacherMediaCall(call, stream, null);
       }).catch((error) => {
         console.error('Không thể mở camera/mic học viên:', error);
         sendTo(guestConnection, { type: 'media-error' });
@@ -2116,6 +2284,33 @@
         setStudentStatus('Không mở được camera/mic. Hãy kiểm tra quyền truy cập của trình duyệt.',
           'Could not access camera/microphone. Check browser permissions.', true);
       });
+    }
+
+    function bindTeacherMediaCall(call, localStream, previousCall) {
+      studentCall = call;
+      call.on('stream', (hostMedia) => {
+        if (studentCall !== call) return;
+        addVideoTile('teacher', (call.metadata && call.metadata.name) || 'Teacher', hostMedia, false);
+        const videoEl = videoTiles.get('teacher').video;
+        videoEl.play().catch(() => {});
+        updateMediaCallBitrates();
+        if (previousCall && previousCall !== call) previousCall.close();
+      });
+      call.on('close', () => {
+        if (studentCall === call) {
+          studentCall = null;
+          removeVideoTile('teacher');
+        }
+      });
+      call.on('error', (error) => {
+        console.error('Luồng video giáo viên bị lỗi:', error);
+        if (studentCall === call) {
+          if (previousCall && previousCall !== call && previousCall.open) studentCall = previousCall;
+          else studentCall = null;
+        }
+        showNotice('meetingNotice', 'Luồng video của giáo viên bị gián đoạn.', 'Teacher video stream was interrupted.', true);
+      });
+      call.answer(localStream, { sdpTransform: transformMediaSdp });
     }
 
     function connectStudentData(name, roomName) {
@@ -2241,6 +2436,7 @@
       activeRoomName = roomName;
       document.body.classList.remove('host-entry');
       document.body.classList.add('host-session-active');
+      selectHostDashboardTab('people');
       document.getElementById('hostBottomBar').hidden = false;
       showNotice('meetingNotice', 'Đang mở camera, micro và kết nối phòng học…', 'Opening camera, microphone, and classroom connection…', false);
       try {
@@ -2315,15 +2511,15 @@
       }
     }
 
-    function setOutboundVideoTrack(track) {
-      participantCalls.forEach((call) => {
-        const connection = call.peerConnection;
-        if (!connection) return;
-        const sender = connection.getSenders().find((item) => item.track && item.track.kind === 'video');
-        if (sender) sender.replaceTrack(track).catch((error) => {
-          console.error('Không thể thay đổi luồng video gửi tới học viên:', error);
-          showNotice('meetingNotice', 'Không thể cập nhật video tới một học viên.', 'Could not update video for a learner.', true);
-        });
+    async function setOutboundVideoTrack(track) {
+      try {
+        await replaceTrackAcrossCalls('video', track);
+      } catch (error) {
+        console.error('Không thể thay đổi luồng video gửi tới học viên:', error);
+        showNotice('meetingNotice', 'Đang kết nối lại video với học viên.', 'Reconnecting video for learners.', true);
+      }
+      participants.forEach((participant, peerId) => {
+        if (participant.connection.open) startParticipantCall(peerId, true);
       });
     }
 
@@ -2442,6 +2638,8 @@
       document.getElementById('interactionRaiseHand').querySelector('.lang-en').textContent = 'Raise hand';
       document.body.classList.remove('student-chat-open');
       document.getElementById('mobileOpenChat').setAttribute('aria-expanded', 'false');
+      setStudentMaterialsOpen(false);
+      document.body.classList.remove('student-material-collapsed');
       syncStudentMobileDock();
       setMeetingStatus(false, 'Chưa kết nối', 'Not connected');
       setStudentStatus(vi, en, true);
@@ -2461,8 +2659,7 @@
       document.body.classList.remove('host-session-active');
       document.body.classList.add('host-entry');
       document.getElementById('hostBottomBar').hidden = true;
-      document.getElementById('hostAdminDrawer').hidden = true;
-      document.getElementById('hostAdminToggle').setAttribute('aria-expanded', 'false');
+      document.getElementById('hostAdminToggle').setAttribute('aria-pressed', 'false');
       document.getElementById('classroomCard').classList.remove('classroom-stage-hidden');
       document.getElementById('hostStageToggle').setAttribute('aria-pressed', 'false');
       document.getElementById('hostStageToggle').querySelector('.lang-vi').textContent = 'Học liệu';
@@ -2597,7 +2794,10 @@
 
     function selectStage(stage, broadcast) {
       document.querySelectorAll('.stage-tab').forEach((tab) => tab.classList.toggle('active', tab.dataset.stage === stage));
-      if (broadcast && isHost) broadcastToStudents({ type: 'stage', stage: stage });
+      if (broadcast && isHost) {
+        selectHostDashboardTab('materials');
+        broadcastToStudents({ type: 'stage', stage: stage, open: true });
+      }
       const tools = {
         flashcard: ['Henry-Flashcard-App.html', 'Flashcard'],
         dictation: ['Henry-Dictation-App.html', 'Dictation'],
@@ -2757,10 +2957,12 @@
     document.getElementById('studentName').value = readSavedName('henry_live_student_name');
     if (!isStudent) {
       document.body.classList.add('host-entry');
-      const adminContent = document.getElementById('hostAdminContent');
-      ['waitingRoomCard', 'participantCard', 'handCard', 'deviceSettings'].forEach((id) => {
-        adminContent.appendChild(document.getElementById(id));
-      });
+      document.getElementById('dashboardWaitingSlot').appendChild(document.getElementById('waitingRoomCard'));
+      document.getElementById('dashboardMembersSlot').appendChild(document.getElementById('participantCard'));
+      document.getElementById('dashboardHandsSlot').appendChild(document.getElementById('handCard'));
+      document.getElementById('dashboardChatSlot').appendChild(document.getElementById('liveInteractionPanel'));
+      document.getElementById('dashboardChatSlot').appendChild(document.getElementById('quickReflexCard'));
+      document.getElementById('dashboardDeviceSettingsSlot').appendChild(document.getElementById('deviceSettings'));
     }
     document.getElementById('roomName').value = pageParams.has('room') ? linkedRoom : makeRoomName();
     if (isStudent) {
@@ -2835,17 +3037,17 @@
     });
     document.getElementById('shareCurrentStage').addEventListener('click', () => {
       if (!isHost || !peer || !peer.open) {
-        showNotice('interactionNotice', 'Chủ phòng chưa kết nối xong.', 'The host connection is not ready yet.', true);
+        showNotice('meetingNotice', 'Chủ phòng chưa kết nối xong.', 'The host connection is not ready yet.', true);
         return;
       }
       const tab = document.querySelector('.stage-tab.active');
       const stage = tab ? tab.dataset.stage : 'empty';
-      broadcastToStudents({ type: 'stage', stage: stage });
+      broadcastToStudents({ type: 'stage', stage: stage, open: true });
       if (stage === 'canva') {
         const frame = document.querySelector('#stageContent iframe');
         if (frame) broadcastToStudents({ type: 'canva', url: frame.src });
       }
-      showNotice('interactionNotice', 'Đã chiếu học liệu đang mở cho học viên.', 'Current material shared with learners.', false);
+      showNotice('meetingNotice', 'Đã chiếu học liệu đang mở cho học viên.', 'Current material shared with learners.', false);
     });
     document.getElementById('newRoom').addEventListener('click', () => {
       stopMeeting();
@@ -2865,26 +3067,15 @@
     });
     document.getElementById('endClass').addEventListener('click', stopMeeting);
     document.getElementById('hostStageToggle').addEventListener('click', () => {
-      const hidden = document.getElementById('classroomCard').classList.toggle('classroom-stage-hidden');
-      const button = document.getElementById('hostStageToggle');
-      button.setAttribute('aria-pressed', String(!hidden));
-      button.querySelector('.lang-vi').textContent = hidden ? 'Mở học liệu' : 'Học liệu';
-      button.querySelector('.lang-en').textContent = hidden ? 'Show stage' : 'Stage';
+      selectHostDashboardTab('materials');
+      document.getElementById('hostStageToggle').setAttribute('aria-pressed', 'true');
     });
     document.getElementById('hostAdminToggle').addEventListener('click', () => {
-      const drawer = document.getElementById('hostAdminDrawer');
-      drawer.hidden = !drawer.hidden;
-      document.getElementById('hostAdminToggle').setAttribute('aria-expanded', String(!drawer.hidden));
+      selectHostDashboardTab('people');
     });
-    document.getElementById('closeAdminDrawer').addEventListener('click', () => {
-      document.getElementById('hostAdminDrawer').hidden = true;
-      document.getElementById('hostAdminToggle').setAttribute('aria-expanded', 'false');
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !document.getElementById('hostAdminDrawer').hidden) {
-        document.getElementById('hostAdminDrawer').hidden = true;
-        document.getElementById('hostAdminToggle').setAttribute('aria-expanded', 'false');
-      }
+    document.getElementById('studentStageToggle').addEventListener('click', toggleStudentMaterials);
+    document.querySelectorAll('[data-dashboard-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => selectHostDashboardTab(tab.dataset.dashboardTab));
     });
     document.getElementById('toggleClassLayout').addEventListener('click', async () => {
       const card = document.getElementById('classroomCard');
