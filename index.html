@@ -89,7 +89,7 @@
     .core-analysis .core-analysis-terms { color: #805c16; overflow-wrap: anywhere; }
     .text-link { padding: 0; border: 0; color: #5357cf; background: none; font-size: 11px; font-weight: 750; }
     .module-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
-    .module-card { display: flex; align-items: flex-start; gap: 11px; min-height: 85px; padding: 13px; border: 1px solid #eaecf2; border-radius: 11px; color: inherit; background: #fff; text-align: left; transition: border-color .16s, transform .16s, box-shadow .16s; }
+    .module-card { display: flex; align-items: flex-start; gap: 11px; min-height: 85px; padding: 13px; border: 1px solid #eaecf2; border-radius: 11px; color: inherit; background: #fff; text-align: left; text-decoration: none; transition: border-color .16s, transform .16s, box-shadow .16s; }
     .module-card:hover { transform: translateY(-2px); border-color: #bfc2ff; box-shadow: 0 8px 18px #3536a10c; }
     .module-icon { display: grid; flex: 0 0 33px; width: 33px; height: 33px; place-items: center; border-radius: 10px; color: #4f46e5; background: var(--brand-soft); }
     .module-icon .line-icon { width: 19px; height: 19px; }
@@ -97,6 +97,10 @@
     .button .line-icon { width: 15px; height: 15px; }
     .module-card strong { display: block; margin: 2px 0 5px; font-size: 11px; line-height: 1.4; }
     .module-card small { color: var(--muted); font-size: 10px; }
+    .live-class-card { align-items: center; }
+    .live-class-card-content { min-width: 0; flex: 1; }
+    .live-class-card-content small { display: block; margin-bottom: 9px; }
+    .live-class-quick-open { min-height: 31px; padding: 6px 9px; font-size: 10px; }
     .resource-list { display: grid; gap: 8px; }
     .resource-row { display: flex; align-items: center; gap: 11px; padding: 10px 11px; border: 1px solid #eef0f4; border-radius: 10px; background: #fff; }
     .resource-symbol { display: grid; flex: 0 0 31px; width: 31px; height: 31px; place-items: center; border-radius: 9px; color: #5457c9; background: #f1f1ff; }
@@ -299,7 +303,7 @@
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
     const defaultModules = [
-      { file: "Henry-Live-Classroom.html", name: "Phòng Học Trực Tuyến (Live Class)", detail: "Live Teaching Command Center · Video, học liệu & luyện nói", icon: "video" },
+      { file: "Henry-Live-Classroom.html", name: "Phòng Học Trực Tuyến (Live Class)", detail: "Vào lớp 1 chạm · Video, chat & học liệu", icon: "video" },
       { file: "Henry-Flashcard-App.html", name: "Henry Flashcard", detail: "Ôn từ vựng theo Unit", icon: "cards" },
       { file: "Henry-Dictation-App.html", name: "Henry Dictation", detail: "Luyện nghe chép chính tả", icon: "audio" },
       { file: "Henry-Student-Tracker.html", name: "Cá nhân hóa & Học viên", detail: "Lộ trình riêng, gói học và báo cáo phụ huynh", icon: "users" },
@@ -1106,9 +1110,14 @@
     function renderModuleCards() {
       const target = document.getElementById("moduleCards");
       if (!target) return;
-      target.innerHTML = availableModules.map(module =>
-        `<button class="module-card" data-open-module="${escapeHtml(module.file)}"><span class="module-icon">${iconSvg(module.icon)}</span><span><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small></span></button>`
-      ).join("");
+      target.innerHTML = availableModules.map(module => {
+        const icon = `<span class="module-icon">${iconSvg(module.icon)}</span>`;
+        if (module.file.toLowerCase() === "henry-live-classroom.html") {
+          const href = `${moduleDirectory}${encodeURIComponent(module.file)}`;
+          return `<article class="module-card live-class-card">${icon}<span class="live-class-card-content"><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small><a class="button button-primary live-class-quick-open" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${iconSvg("video")} Mở phòng học</a></span></article>`;
+        }
+        return `<button class="module-card" data-open-module="${escapeHtml(module.file)}">${icon}<span><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small></span></button>`;
+      }).join("");
       target.querySelectorAll("[data-open-module]").forEach(button => button.addEventListener("click", () => openModule(button.dataset.openModule)));
     }
 
