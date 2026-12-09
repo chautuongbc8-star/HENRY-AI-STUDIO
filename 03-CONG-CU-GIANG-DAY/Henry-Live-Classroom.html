@@ -41,6 +41,7 @@
     .span-12 { grid-column: span 12; }
     .span-8 { grid-column: span 8; }
     .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
     .span-5 { grid-column: span 5; }
     .span-4 { grid-column: span 4; }
     .card-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -71,11 +72,13 @@
     .live-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; color: #64748b; background: #eef2f7; font-size: 9px; font-weight: 800; white-space: nowrap; }
     .live-pill.active { color: #047857; background: #ecfdf5; }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .video-placeholder { display: grid; min-height: 0; flex: 1; place-items: center; padding: 22px; border: 1px dashed #cbd5e1; border-radius: 10px; color: #748096; background: radial-gradient(ellipse at center,#f8f9ff,#eef2f8); text-align: center; font-size: 11px; line-height: 1.65; }
-    .video-placeholder strong { display: block; margin-bottom: 5px; color: #354158; font-size: 13px; }
-    .video-frame { width: 100%; min-height: 0; flex: 1 1 0; overflow: hidden; border: 0; border-radius: 10px; background: #101827; }
     .meeting-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
     .meeting-controls .button { flex: 1; }
+    .video-gallery { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); align-content: center; gap: 8px; overflow: auto; padding: 8px; border-radius: 10px; background: #111827; }
+    .video-tile { position: relative; display: grid; min-width: 0; min-height: 130px; overflow: hidden; place-items: center; border: 1px solid #354155; border-radius: 9px; background: #1f2937; }
+    .video-tile video { width: 100%; height: 100%; min-height: 130px; object-fit: cover; }
+    .video-tile span { position: absolute; right: 7px; bottom: 7px; max-width: calc(100% - 14px); overflow: hidden; padding: 4px 7px; border-radius: 5px; color: white; background: #111827d9; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .video-empty { align-self: center; justify-self: center; color: #d1d5db; text-align: center; font-size: 11px; }
     .stage { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e7eaf0; border-radius: 12px; background: #fff; }
     .stage-tabs { display: flex; gap: 5px; overflow-x: auto; padding: 9px; border-bottom: 1px solid #e7eaf0; background: #fbfcff; }
     .stage-tab { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 7px 9px; border: 1px solid transparent; border-radius: 7px; color: #59657a; background: transparent; font-size: 9px; font-weight: 750; }
@@ -95,6 +98,27 @@
     .answer-item strong { color: #4f46e5; }
     .hand-list, .breakout-list { display: grid; gap: 7px; margin-top: 9px; }
     .hand-item, .breakout-item { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 8px 9px; border: 1px solid #edf0f5; border-radius: 8px; color: #384258; background: #fbfcff; font-size: 10px; }
+    .admin-list { display: grid; gap: 7px; margin-top: 9px; }
+    .admin-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px; border: 1px solid #edf0f5; border-radius: 8px; background: #fbfcff; }
+    .admin-row strong { min-width: 0; overflow: hidden; color: #384258; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .admin-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 5px; }
+    .admin-actions .button { min-height: 28px; padding: 5px 7px; font-size: 9px; }
+    .student-join-card { max-width: 560px; margin: 0 auto 16px; }
+    .student-join-card .button { width: 100%; margin-top: 9px; }
+    .student-status { min-height: 18px; margin-top: 8px; color: #526078; font-size: 10px; line-height: 1.5; }
+    .student-status.error { color: #be123c; }
+    .student-mode .host-only { display: none !important; }
+    .student-mode:not(.student-approved) #classroomCard,
+    .student-mode:not(.student-approved) .student-shared { display: none !important; }
+    .student-mode .student-only { display: flex; }
+    .student-only[hidden] { display: none !important; }
+    .student-mode #timerStart,
+    .student-mode #timerReset,
+    .student-mode #timerPresets,
+    .student-mode label[for="reflexName"],
+    .student-mode #reflexName { display: none !important; }
+    .student-mode [data-save-answer] { display: none !important; }
+    .student-mode .stage-tab { pointer-events: none; }
     .empty-small { margin: 0; color: #8791a3; font-size: 10px; line-height: 1.55; }
     .room-row { display: grid; grid-template-columns: minmax(0,1fr) 120px auto; gap: 7px; align-items: end; }
     .tool-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -108,7 +132,7 @@
     @media (max-width: 980px) {
       .class-grid { grid-template-columns: 1fr; }
       .video-card,.stage { height: min(62vh,640px); min-height: 440px; }
-      .span-8,.span-7,.span-5,.span-4 { grid-column: span 12; }
+      .span-8,.span-7,.span-6,.span-5,.span-4 { grid-column: span 12; }
     }
     @media (max-width: 760px) {
       .room-toolbar { grid-template-columns: minmax(0,1fr) auto auto auto; }
@@ -125,9 +149,7 @@
       .room-toolbar .button { width: 100%; }
       .room-row { grid-template-columns: 1fr 1fr; }
       .room-row .room-name { grid-column: span 2; }
-      .video-placeholder { min-height: 260px; }
       .video-card,.stage { height: 60vh; min-height: 390px; }
-      .video-frame { min-height: 0; }
     }
   </style>
 </head>
@@ -138,6 +160,11 @@
     <symbol id="lc-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="lc-refresh-cw" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.64 9A7 7 0 0 1 17.4 6.6L20 12M4 12l2.6 5.4A7 7 0 0 0 18.36 15"/></symbol>
     <symbol id="lc-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></symbol>
+    <symbol id="lc-mic-off" viewBox="0 0 24 24"><path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 9V5a3 3 0 0 0-5.8-1"/><path d="M5 10v2a7 7 0 0 0 12 4.9M19 10v2a7 7 0 0 1-.7 3M12 19v3M8 22h8M2 2l20 20"/></symbol>
+    <symbol id="lc-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="lc-x" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="lc-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="lc-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></symbol>
     <symbol id="lc-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
     <symbol id="lc-monitor-up" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 13V7m-3 3 3-3 3 3"/></symbol>
     <symbol id="lc-hand" viewBox="0 0 24 24"><path d="M8 13V5a2 2 0 0 1 4 0v6-8a2 2 0 0 1 4 0v8-6a2 2 0 0 1 4 0v9a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.6-2.8L2 15a2 2 0 0 1 3-2.6l3 3"/></symbol>
@@ -170,35 +197,47 @@
       </div>
     </header>
 
+    <section class="card student-join-card" id="studentJoinCard" hidden>
+      <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Xin vào lớp học</span><span class="lang-en">Request to join class</span></h2>
+        <p><span class="lang-vi">Nhập họ tên để gửi yêu cầu vào phòng đang mở.</span><span class="lang-en">Enter your name to request access to the open classroom.</span></p></div></div>
+      <label class="field-label" for="studentName"><span class="lang-vi">Họ tên</span><span class="lang-en">Full name</span></label>
+      <input class="field" id="studentName" maxlength="60" autocomplete="name" required>
+      <button class="button primary" id="requestJoin" type="button"><span class="lang-vi">Xin vào lớp</span><span class="lang-en">Request to Join</span></button>
+      <p class="student-status" id="studentStatus" role="status" aria-live="polite"></p>
+    </section>
+
     <div class="grid">
-      <section class="card span-12" aria-labelledby="liveClassTitle">
+      <section class="card span-12" id="classroomCard" aria-labelledby="liveClassTitle">
         <div class="card-title">
           <div><h2 class="icon-heading" id="liveClassTitle"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">Live Sync Stage · Phòng học &amp; sân khấu học liệu</span><span class="lang-en">Live Sync Stage · Classroom &amp; learning stage</span></h2>
             <p><span class="lang-vi">Video tương tác bên trái; Flashcard, Dictation, đề kiểm tra hoặc Canva bên phải.</span><span class="lang-en">Interactive video on the left; Flashcards, Dictation, exams, or Canva on the right.</span></p></div>
           <span class="badge"><span class="lang-vi">Không giới hạn thời lượng trong ứng dụng</span><span class="lang-en">No in-app session timer</span></span>
         </div>
-        <div class="room-toolbar">
+        <div class="room-toolbar host-only">
           <label class="room-name"><span class="field-label"><span class="lang-vi">Tên phòng</span><span class="lang-en">Room name</span></span><input class="field" id="roomName" maxlength="64" autocomplete="off"></label>
           <label><span class="field-label"><span class="lang-vi">Quy mô lớp</span><span class="lang-en">Class size</span></span><select class="field" id="classMode"><option value="pair">1–1</option><option value="group">Nhóm / Group</option></select></label>
           <button class="button primary" id="joinRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">Bắt đầu lớp học</span><span class="lang-en">Start class</span></button>
           <button class="button" id="copyInvite" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-link"></use></svg><span class="lang-vi">Sao chép link mời</span><span class="lang-en">Copy invite link</span></button>
           <button class="button" id="newRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-plus"></use></svg><span class="lang-vi">Phòng mới</span><span class="lang-en">New room</span></button>
         </div>
-        <div class="class-grid">
+        <div class="class-grid student-shared">
           <section class="video-card" aria-labelledby="videoRoomHeading">
             <div class="video-head">
               <div><strong class="icon-heading" id="videoRoomHeading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">Phòng Video / Audio</span><span class="lang-en">Video / Audio room</span></strong>
                 <div class="helper"><span class="lang-vi">Phòng: </span><span class="lang-en">Room: </span><b id="roomLabel"></b></div></div>
               <span class="live-pill" id="meetingStatus"><span class="live-dot"></span><span id="meetingStatusText"></span></span>
             </div>
-            <div id="meetingMount" class="video-placeholder">
-              <div><strong class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">Không gian lớp học của bạn</span><span class="lang-en">Your classroom space</span></strong>
-                <span class="lang-vi">Tạo phòng, gửi link mời rồi vào lớp. Học viên mở cùng link và chọn “Vào phòng”.</span><span class="lang-en">Create a room, share the invite, then join. Learners open the same link and select “Join room”.</span></div>
+            <div id="meetingMount" class="video-gallery">
+              <p class="video-empty" id="meetingEmpty"><span class="lang-vi">Video sẽ hiển thị khi lớp học bắt đầu.</span><span class="lang-en">Video appears when the class starts.</span></p>
             </div>
-            <div class="meeting-controls">
-              <button class="button" data-meeting-command="toggleAudio" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Mic</span><span class="lang-en">Mic</span></button>
-              <button class="button" data-meeting-command="toggleVideo" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Camera</span><span class="lang-en">Camera</span></button>
-              <button class="button" data-meeting-command="toggleShareScreen" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-monitor-up"></use></svg><span class="lang-vi">Chia sẻ màn hình</span><span class="lang-en">Share screen</span></button>
+            <div class="meeting-controls host-only" id="hostMeetingControls">
+              <button class="button" id="hostMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Tắt mic</span><span class="lang-en">Mute mic</span></button>
+              <button class="button" id="hostCamera" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Tắt camera</span><span class="lang-en">Turn camera off</span></button>
+              <button class="button" id="shareScreen" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-monitor-up"></use></svg><span class="lang-vi">Chia sẻ màn hình</span><span class="lang-en">Share screen</span></button>
+            </div>
+            <div class="meeting-controls student-only" id="studentMeetingControls" hidden>
+              <button class="button" id="studentMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Tắt mic</span><span class="lang-en">Mute mic</span></button>
+              <button class="button" id="studentCamera" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Tắt camera</span><span class="lang-en">Turn camera off</span></button>
               <button class="button" id="raiseHand" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg><span class="lang-vi">Giơ tay</span><span class="lang-en">Raise hand</span></button>
             </div>
             <p class="notice" id="meetingNotice" role="status" aria-live="polite"></p>
@@ -218,10 +257,10 @@
             </div>
           </section>
         </div>
-        <p class="helper"><span class="lang-vi">Tab học liệu được đồng bộ tới trang Live Class đang kết nối cùng phòng. Nội dung bên trong mỗi công cụ chạy riêng trên từng thiết bị; dùng “Chia sẻ màn hình” trong Jitsi để cả lớp cùng xem/thảo luận.</span><span class="lang-en">Learning-stage tabs sync to Live Class pages connected to the same room. Each tool runs independently on each device; use Jitsi “Share screen” for the class to view and discuss the same screen.</span></p>
-        <p class="helper"><span class="lang-vi">Chế độ 1–1 / nhóm là nhãn tổ chức buổi học; số người tham gia thực tế theo cấu hình của Jitsi.</span><span class="lang-en">1–1 / group is a teaching-mode label; actual participant capacity follows Jitsi settings.</span></p>
+        <p class="helper student-shared"><span class="lang-vi">Sân khấu học liệu được đồng bộ tới các thành viên đã duyệt trong phòng. Dùng “Chia sẻ màn hình” nếu cần cùng xem nội dung công cụ trên thiết bị giáo viên.</span><span class="lang-en">The learning stage syncs to approved room members. Use “Share screen” when the class needs to view a tool on the teacher's device.</span></p>
+        <p class="helper host-only"><span class="lang-vi">Kết nối WebRTC trực tiếp qua PeerJS; chế độ 1–1 giới hạn một học viên, chế độ nhóm phụ thuộc mạng/thiết bị và kết nối ngang hàng (không có TURN relay riêng).</span><span class="lang-en">Direct WebRTC through PeerJS; 1–1 admits one learner, while group size depends on network/device capacity and peer connectivity (no dedicated TURN relay).</span></p>
         <div class="divider"></div>
-        <div class="tool-links">
+        <div class="tool-links host-only">
           <div class="tool-link-card">
             <label class="field-label" for="zoomUrl"><span class="lang-vi">Dự phòng · Zoom</span><span class="lang-en">Backup · Zoom</span></label>
             <input class="field" id="zoomUrl" type="url" placeholder="https://zoom.us/join" value="https://zoom.us/join">
@@ -233,15 +272,28 @@
             <button class="button" data-open-fallback="meetUrl" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-external"></use></svg><span class="lang-vi">Mở Google Meet</span><span class="lang-en">Open Google Meet</span></button>
           </div>
         </div>
-        <p class="helper"><span class="lang-vi">Jitsi Meet được cung cấp qua meet.jit.si; cần kết nối Internet và quyền truy cập camera/mic. Thời lượng và khả dụng phụ thuộc dịch vụ lưu trữ Jitsi.</span><span class="lang-en">Jitsi Meet is provided by meet.jit.si; Internet access and camera/microphone permissions are required. Session availability is subject to the Jitsi host service.</span></p>
+        <p class="helper host-only"><span class="lang-vi">Duyệt/từ chối và điều khiển mic là lệnh từ trình duyệt chủ phòng tới ứng dụng học viên; chưa có xác thực danh tính hay máy chủ điều phối riêng.</span><span class="lang-en">Admission and microphone controls are browser-to-client commands; this static app has no identity verification or dedicated moderation server.</span></p>
       </section>
 
-      <section class="card span-4">
-        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg><span class="lang-vi">Giơ tay phát biểu</span><span class="lang-en">Raise hand</span></h2><p><span class="lang-vi">Danh sách cập nhật từ sự kiện giơ tay trong phòng Jitsi.</span><span class="lang-en">Updated from raise-hand events in the Jitsi room.</span></p></div></div>
+      <section class="card span-6 host-only">
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Phòng chờ duyệt</span><span class="lang-en">Waiting Room</span></h2>
+          <p><span class="lang-vi">Xem yêu cầu và duyệt hoặc từ chối từng học viên.</span><span class="lang-en">Review and approve or reject each learner request.</span></p></div></div>
+        <div class="admin-list" id="waitingList"><p class="empty-small"><span class="lang-vi">Chưa có yêu cầu vào lớp.</span><span class="lang-en">No join requests yet.</span></p></div>
+      </section>
+
+      <section class="card span-6 host-only">
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Học viên trong lớp</span><span class="lang-en">Learners in class</span></h2>
+          <p><span class="lang-vi">Điều khiển quyền mic, khóa phòng hoặc mời học viên ra.</span><span class="lang-en">Manage microphones, lock the room, or remove a learner.</span></p></div>
+          <button class="button" id="lockRoom" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-lock"></use></svg><span class="lang-vi">Khóa phòng học</span><span class="lang-en">Lock Room</span></button></div>
+        <div class="admin-list" id="participantList"><p class="empty-small"><span class="lang-vi">Chưa có học viên.</span><span class="lang-en">No learners yet.</span></p></div>
+      </section>
+
+      <section class="card span-6 host-only">
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg><span class="lang-vi">Giơ tay phát biểu</span><span class="lang-en">Raise hand</span></h2><p><span class="lang-vi">Danh sách cập nhật từ yêu cầu của học viên đã duyệt.</span><span class="lang-en">Updated from hand-raise requests by admitted learners.</span></p></div></div>
         <div class="hand-list" id="handList"><p class="empty-small"><span class="lang-vi">Chưa có học viên giơ tay.</span><span class="lang-en">No raised hands yet.</span></p></div>
       </section>
 
-      <section class="card span-4">
+      <section class="card span-4 student-shared">
         <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-clock"></use></svg><span class="lang-vi">Đồng hồ luyện phản xạ</span><span class="lang-en">Reflex practice timer</span></h2><p><span class="lang-vi">Đếm ngược độc lập để luyện nói theo lượt.</span><span class="lang-en">A standalone countdown for timed speaking rounds.</span></p></div></div>
         <div class="timer-display" id="timerDisplay" aria-live="off">00:30</div>
         <div class="timer-presets" id="timerPresets">
@@ -256,8 +308,8 @@
         <p class="timer-help"><span class="lang-vi">Dùng cho câu hỏi nhanh, role-play hoặc speaking challenge.</span><span class="lang-en">Use for quick prompts, role-play, or a speaking challenge.</span></p>
       </section>
 
-      <section class="card span-4">
-        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-zap"></use></svg><span class="lang-vi">Quick Reflex Board</span><span class="lang-en">Quick Reflex Board</span></h2><p><span class="lang-vi">Gửi câu trả lời qua chat Jitsi để cả lớp cùng xem.</span><span class="lang-en">Send answers through Jitsi chat for the whole room to see.</span></p></div></div>
+      <section class="card span-4 student-shared">
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-zap"></use></svg><span class="lang-vi">Quick Reflex Board</span><span class="lang-en">Quick Reflex Board</span></h2><p><span class="lang-vi">Câu trả lời được chia sẻ qua kết nối trực tiếp với chủ phòng.</span><span class="lang-en">Answers are shared through the direct host connection.</span></p></div></div>
         <label class="field-label" for="reflexName"><span class="lang-vi">Tên hiển thị (tùy chọn)</span><span class="lang-en">Display name (optional)</span></label>
         <input class="field" id="reflexName" maxlength="40" autocomplete="name" placeholder="Tên học viên / Learner name">
         <label class="field-label" for="reflexAnswer"><span class="lang-vi">Câu trả lời nhanh</span><span class="lang-en">Quick answer</span></label>
@@ -269,7 +321,7 @@
         <p class="notice" id="reflexNotice" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="card span-7">
+      <section class="card span-7 host-only">
         <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Breakout Rooms · Luyện nói nhóm nhỏ</span><span class="lang-en">Breakout Rooms · Small-group speaking</span></h2><p><span class="lang-vi">Tạo 2–4 phòng theo chủ đề; học viên dùng link phòng phụ và link phòng chính để quay về.</span><span class="lang-en">Create 2–4 topic rooms; learners use a room link and the main-room link to return.</span></p></div></div>
         <div class="room-row">
           <label><span class="field-label"><span class="lang-vi">Chủ đề luyện nói</span><span class="lang-en">Speaking topic</span></span><input class="field" id="breakoutTopic" maxlength="80" placeholder="e.g. Weekend plans"></label>
@@ -278,10 +330,10 @@
         </div>
         <div class="breakout-list" id="breakoutList"><p class="empty-small"><span class="lang-vi">Chưa tạo phòng phụ.</span><span class="lang-en">No breakout rooms created yet.</span></p></div>
         <div class="button-row"><button class="button" id="copyMainRoom" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-link"></use></svg><span class="lang-vi">Copy link gọi về phòng chính</span><span class="lang-en">Copy main-room return link</span></button></div>
-        <p class="warning" style="margin-top:10px"><span class="lang-vi">Mỗi phòng phụ là một phòng Jitsi riêng. Giáo viên chia sẻ link phòng chính để học viên tự quay lại; việc chia nhóm/gọi về không được điều khiển tập trung bởi meet.jit.si.</span><span class="lang-en">Each breakout is a separate Jitsi room. Share the main-room link for learners to return; meet.jit.si does not provide centralized move/recall control here.</span></p>
+        <p class="warning" style="margin-top:10px"><span class="lang-vi">Mỗi phòng phụ cần một trình duyệt giáo viên mở phòng ở chế độ Chủ phòng; sao chép link học viên riêng cho từng nhóm.</span><span class="lang-en">Each breakout needs a teacher browser hosting that room; copy its separate learner link for each group.</span></p>
       </section>
 
-      <section class="card span-5">
+      <section class="card span-5 host-only">
         <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-brain"></use></svg><span class="lang-vi">Lưu lỗi sai vào Hồ sơ học viên</span><span class="lang-en">Save a mistake to Student Tracker</span></h2><p><span class="lang-vi">Ghi mục cần ôn vào Henry-Student-Tracker trên cùng hồ sơ trình duyệt.</span><span class="lang-en">Add a review item to Henry Student Tracker in the same browser profile.</span></p></div></div>
         <label class="field-label" for="studentSelect"><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></label>
         <select class="field" id="studentSelect"><option value="">Đang tải hồ sơ… / Loading profiles…</option></select>
@@ -306,24 +358,42 @@
   </main>
 
   <script src="../henry-i18n.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
     'use strict';
     const TRACKER_KEYS = { students: 'henry_student_tracker_students', mistakes: 'henry_student_tracker_mistakes' };
-    const REFLEX_PREFIX = 'Quick Reflex: ';
-    const STAGE_PREFIX = 'Learning stage: ';
-    const CANVA_PREFIX = 'Canva presentation: ';
     const STAGE_LABELS = { empty: 'Overview', flashcard: 'Flashcards', dictation: 'Dictation', exam: 'Exam', canva: 'Canva' };
     const meetingMount = document.getElementById('meetingMount');
-    let conferenceApi = null;
-    let scriptPromise = null;
+    const waitingParticipants = new Map();
+    const participants = new Map();
+    const participantCalls = new Map();
+    const videoTiles = new Map();
+    const studentRoster = new Map();
+    const studentPeerCalls = new Map();
+    const pendingStudentCalls = new Map();
+    const raisedHands = new Map();
+    const generatedBreakoutRooms = [];
+    let peer = null;
+    let guestConnection = null;
+    let studentCall = null;
+    let localPeerId = '';
+    let hostStream = null;
+    let studentStream = null;
+    let cameraTrack = null;
+    let hostAudioTrack = null;
+    let screenTrack = null;
+    let activeRoomName = '';
+    let roomLocked = false;
+    let isHost = false;
+    let isStudent = false;
+    let studentApproved = false;
+    let studentMutedByHost = false;
+    let studentHandRaised = false;
+    let studentDenied = false;
+    let hostStartToken = 0;
     let timerDuration = 30;
     let timerRemaining = timerDuration;
     let timerInterval = null;
-    const raisedHands = new Map();
-    const participants = new Map();
-    const outgoingAnswers = new Map();
-    const generatedBreakoutRooms = [];
-    let localParticipantId = '';
 
     function localeText(vietnamese, english) {
       const escape = (value) => String(value).replace(/[&<>"']/g, (char) =>
@@ -359,11 +429,12 @@
       return normalizeRoomName(document.getElementById('roomName').value);
     }
 
-    function roomUrl(roomName) {
+    function roomUrl(roomName, asHost) {
       const url = new URL(window.location.href);
       url.hash = '';
       url.search = '';
       url.searchParams.set('room', roomName);
+      if (asHost) url.searchParams.set('host', '1');
       return url.toString();
     }
 
@@ -382,167 +453,208 @@
       }
     }
 
-    function loadJitsiApi() {
-      if (window.JitsiMeetExternalAPI) return Promise.resolve();
-      if (scriptPromise) return scriptPromise;
-      scriptPromise = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://meet.jit.si/external_api.js';
-        script.async = true;
-        script.onload = () => window.JitsiMeetExternalAPI ? resolve() : reject(new Error('Jitsi Meet API did not initialize.'));
-        script.onerror = () => reject(new Error('Could not load Jitsi Meet API.'));
-        document.head.appendChild(script);
-      });
-      return scriptPromise.catch((error) => {
-        scriptPromise = null;
-        throw error;
-      });
-    }
-
     function setMeetingStatus(active, vi, en) {
       const pill = document.getElementById('meetingStatus');
       pill.classList.toggle('active', active);
       document.getElementById('meetingStatusText').innerHTML = localeText(vi, en);
     }
 
-    function stopMeeting() {
-      if (conferenceApi) {
-        const previousApi = conferenceApi;
-        conferenceApi = null;
-        previousApi.dispose();
+    function setStudentStatus(vi, en, isError) {
+      const status = document.getElementById('studentStatus');
+      status.innerHTML = localeText(vi, en);
+      status.classList.toggle('error', Boolean(isError));
+    }
+
+    function updateControlText(buttonId, vi, en) {
+      const button = document.getElementById(buttonId);
+      if (!button) return;
+      button.querySelector('.lang-vi').textContent = vi;
+      button.querySelector('.lang-en').textContent = en;
+    }
+
+    function currentHostStream() {
+      const tracks = [];
+      const video = screenTrack && screenTrack.readyState === 'live' ? screenTrack : cameraTrack;
+      if (video && video.readyState === 'live') tracks.push(video);
+      if (hostAudioTrack && hostAudioTrack.readyState === 'live') tracks.push(hostAudioTrack);
+      return new MediaStream(tracks);
+    }
+
+    async function acquireMedia() {
+      try {
+        return await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+      } catch (combinedError) {
+        let audioStream = null;
+        let videoStream = null;
+        try {
+          audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (error) {
+          console.warn('Không thể cấp quyền micro:', error);
+        }
+        try {
+          videoStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        } catch (error) {
+          console.warn('Không thể cấp quyền camera:', error);
+        }
+        const tracks = [];
+        if (audioStream) tracks.push(...audioStream.getAudioTracks());
+        if (videoStream) tracks.push(...videoStream.getVideoTracks());
+        if (!tracks.length) throw combinedError;
+        return new MediaStream(tracks);
       }
-      localParticipantId = '';
-      participants.clear();
-      raisedHands.clear();
-      renderHands();
-      meetingMount.className = 'video-placeholder';
-      meetingMount.innerHTML = '<div><strong class="icon-heading">' + iconMarkup('video', true) + localeText('Không gian lớp học của bạn', 'Your classroom space') + '</strong>' +
-        localeText('Tạo phòng, gửi link mời rồi vào lớp. Học viên mở cùng link và chọn “Vào phòng”.', 'Create a room, share the invite, then join. Learners open the same link and select “Join room”.') + '</div>';
-      setMeetingStatus(false, 'Chưa kết nối', 'Not connected');
     }
 
-    function bindConferenceEvents(api) {
-      api.addListener('participantJoined', (event) => {
-        if (conferenceApi !== api) return;
-        if (event.id) participants.set(event.id, event.displayName || event.formattedDisplayName || 'Học viên');
-      });
-      api.addListener('participantLeft', (event) => {
-        if (conferenceApi !== api) return;
-        if (event.id) {
-          participants.delete(event.id);
-          raisedHands.delete(event.id);
-          renderHands();
-        }
-      });
-      api.addListener('raiseHandUpdated', (event) => {
-        if (conferenceApi !== api) return;
-        if (!event.id) return;
-        const displayName = participants.get(event.id) || event.name || ('Học viên ' + event.id.slice(0, 5));
-        if (event.handRaised) raisedHands.set(event.id, displayName);
-        else raisedHands.delete(event.id);
-        renderHands();
-      });
-      api.addListener('chatMessageReceived', (event) => {
-        if (conferenceApi !== api) return;
-        if (!event.message) return;
-        if (event.from && localParticipantId && event.from === localParticipantId) return;
-        if (event.message.indexOf(STAGE_PREFIX) === 0) {
-          const label = event.message.slice(STAGE_PREFIX.length);
-          const stage = Object.keys(STAGE_LABELS).find((key) => STAGE_LABELS[key] === label);
-          if (stage && !document.querySelector('[data-stage="' + stage + '"]').classList.contains('active')) selectStage(stage, false);
-          return;
-        }
-        if (event.message.indexOf(CANVA_PREFIX) === 0) {
-          try {
-            const url = getCanvaEmbedUrl(event.message.slice(CANVA_PREFIX.length));
-            if (!document.querySelector('[data-stage="canva"]').classList.contains('active')) selectStage('canva', false);
-            stageFrame(url, 'Canva presentation');
-          } catch (error) {
-            console.warn('Bỏ qua liên kết Canva không hợp lệ trong lớp:', error);
-          }
-          return;
-        }
-        if (event.message.indexOf(REFLEX_PREFIX) !== 0) return;
-        const answer = event.message.slice(REFLEX_PREFIX.length);
-        const separator = answer.indexOf(': ');
-        if (separator <= 0) return;
-        const name = answer.slice(0, separator);
-        const text = answer.slice(separator + 2);
-        const key = name + '\u0000' + text;
-        const pending = outgoingAnswers.get(key);
-        if (pending && pending.length) {
-          window.clearTimeout(pending.shift());
-          if (!pending.length) outgoingAnswers.delete(key);
-          return;
-        }
-        renderAnswer(name || event.nick || 'Learner', text);
-      });
+    function showMediaCapabilityNotice(stream) {
+      const hasAudio = stream.getAudioTracks().length > 0;
+      const hasVideo = stream.getVideoTracks().length > 0;
+      if (hasAudio && hasVideo) return;
+      showNotice('meetingNotice',
+        hasAudio ? 'Camera không khả dụng; lớp học tiếp tục chỉ có âm thanh.' : 'Micro không khả dụng; lớp học tiếp tục chỉ có video.',
+        hasAudio ? 'Camera unavailable; class will continue with audio only.' : 'Microphone unavailable; class will continue with video only.',
+        true);
     }
 
-    async function joinRoom() {
-      const roomName = getRoomName();
-      if (!roomName) {
-        showNotice('meetingNotice', 'Tên phòng không hợp lệ. Hãy nhập chữ hoặc số.', 'Invalid room name. Use letters or numbers.', true);
+    function addVideoTile(key, name, stream, muted) {
+      let tile = videoTiles.get(key);
+      if (!tile) {
+        tile = document.createElement('div');
+        tile.className = 'video-tile';
+        const video = document.createElement('video');
+        video.autoplay = true;
+        video.playsInline = true;
+        video.muted = Boolean(muted);
+        const label = document.createElement('span');
+        tile.append(video, label);
+        videoTiles.set(key, { tile: tile, video: video, label: label });
+        meetingMount.appendChild(tile);
+      }
+      tile = videoTiles.get(key);
+      tile.label.textContent = name;
+      tile.video.srcObject = stream;
+      tile.video.muted = Boolean(muted);
+      const empty = document.getElementById('meetingEmpty');
+      if (empty) empty.remove();
+      tile.video.play().catch((error) => console.warn('Không thể tự phát video:', error));
+    }
+
+    function removeVideoTile(key) {
+      const tile = videoTiles.get(key);
+      if (!tile) return;
+      tile.video.srcObject = null;
+      tile.tile.remove();
+      videoTiles.delete(key);
+      if (!videoTiles.size && !document.getElementById('meetingEmpty')) {
+        const empty = document.createElement('p');
+        empty.className = 'video-empty';
+        empty.id = 'meetingEmpty';
+        empty.innerHTML = localeText('Video sẽ hiển thị khi lớp học bắt đầu.', 'Video appears when the class starts.');
+        meetingMount.appendChild(empty);
+      }
+    }
+
+    function sendTo(connection, message) {
+      if (!connection || !connection.open) return false;
+      try {
+        connection.send(message);
+        return true;
+      } catch (error) {
+        console.error('Không gửi được thông điệp PeerJS:', error);
+        return false;
+      }
+    }
+
+    function broadcastToStudents(message) {
+      participants.forEach((participant) => sendTo(participant.connection, message));
+    }
+
+    function broadcastRoster() {
+      const roster = Array.from(participants.values(), (participant) => ({
+        peerId: participant.peerId,
+        name: participant.name
+      }));
+      broadcastToStudents({ type: 'roster', participants: roster });
+    }
+
+    function setPeerError(error) {
+      console.error('Lỗi kết nối PeerJS:', error);
+      const vi = error.type === 'unavailable-id'
+        ? 'Tên phòng đang được sử dụng. Hãy tạo phòng mới.'
+        : error.type === 'peer-unavailable'
+          ? 'Không tìm thấy chủ phòng. Hãy kiểm tra link hoặc chờ giáo viên mở lớp.'
+          : 'Không thể kết nối PeerJS. Kiểm tra Internet và thử lại.';
+      const en = error.type === 'unavailable-id'
+        ? 'That room ID is already in use. Create a new room.'
+        : error.type === 'peer-unavailable'
+          ? 'Host not found. Check the invite link or wait for the teacher to start class.'
+          : 'Could not connect to PeerJS. Check Internet access and try again.';
+      if (isStudent) {
+        setStudentStatus(vi, en, true);
+        if (!studentApproved) document.getElementById('requestJoin').disabled = false;
+      }
+      else showNotice('meetingNotice', vi, en, true);
+    }
+
+    function renderWaitingRoom() {
+      const list = document.getElementById('waitingList');
+      list.replaceChildren();
+      if (!waitingParticipants.size) {
+        list.innerHTML = '<p class="empty-small">' + localeText('Chưa có yêu cầu vào lớp.', 'No join requests yet.') + '</p>';
         return;
       }
-      if (conferenceApi) {
-        const previousApi = conferenceApi;
-        conferenceApi = null;
-        previousApi.dispose();
+      waitingParticipants.forEach((participant, peerId) => {
+        const row = document.createElement('div');
+        row.className = 'admin-row';
+        const name = document.createElement('strong');
+        name.textContent = participant.name;
+        const actions = document.createElement('div');
+        actions.className = 'admin-actions';
+        const approve = document.createElement('button');
+        approve.className = 'button primary';
+        approve.type = 'button';
+        approve.innerHTML = iconMarkup('check') + localeText('Duyệt vào lớp', 'Approve');
+        approve.addEventListener('click', () => approveParticipant(peerId));
+        const reject = document.createElement('button');
+        reject.className = 'button danger';
+        reject.type = 'button';
+        reject.innerHTML = iconMarkup('x') + localeText('Từ chối', 'Reject');
+        reject.addEventListener('click', () => rejectParticipant(peerId));
+        actions.append(approve, reject);
+        row.append(name, actions);
+        list.appendChild(row);
+      });
+    }
+
+    function renderParticipants() {
+      const list = document.getElementById('participantList');
+      list.replaceChildren();
+      document.getElementById('lockRoom').disabled = !isHost;
+      if (!participants.size) {
+        list.innerHTML = '<p class="empty-small">' + localeText('Chưa có học viên.', 'No learners yet.') + '</p>';
+        return;
       }
-      localParticipantId = '';
-      participants.clear();
-      raisedHands.clear();
-      renderHands();
-      const joinButton = document.getElementById('joinRoom');
-      joinButton.disabled = true;
-      showNotice('meetingNotice', 'Đang kết nối Jitsi Meet…', 'Connecting to Jitsi Meet…', false);
-      try {
-        await loadJitsiApi();
-        meetingMount.className = 'video-frame';
-        meetingMount.innerHTML = '';
-        conferenceApi = new window.JitsiMeetExternalAPI('meet.jit.si', {
-          roomName: roomName,
-          parentNode: meetingMount,
-          width: '100%',
-          height: '100%',
-          configOverwrite: {
-            prejoinPageEnabled: false,
-            enableWelcomePage: false,
-            startWithAudioMuted: false,
-            startWithVideoMuted: false,
-            disableDeepLinking: true,
-            subject: 'Henry Live Class · ' + (document.getElementById('classMode').value === 'pair' ? '1:1' : 'Group')
-          },
-          interfaceConfigOverwrite: {
-            TOOLBAR_BUTTONS: ['microphone', 'camera', 'desktop', 'chat', 'raisehand', 'participants-pane', 'tileview', 'hangup']
-          }
-        });
-        const api = conferenceApi;
-        bindConferenceEvents(api);
-        api.addListener('videoConferenceJoined', () => {
-          if (conferenceApi !== api) return;
-          if (typeof api.getMyUserId === 'function') {
-            try { localParticipantId = api.getMyUserId(); }
-            catch (error) { console.warn('Không thể xác định participant ID của giáo viên:', error); }
-          }
-          setMeetingStatus(true, 'Đang trong lớp', 'In classroom');
-          showNotice('meetingNotice', 'Đã kết nối. Dùng thanh công cụ Jitsi hoặc các nút điều khiển bên dưới video.', 'Connected. Use the Jitsi toolbar or the controls below the video.', false);
-        });
-        api.addListener('videoConferenceLeft', () => {
-          if (conferenceApi !== api) return;
-          setMeetingStatus(false, 'Đã rời phòng', 'Left room');
-        });
-        api.addListener('readyToClose', () => {
-          if (conferenceApi === api) stopMeeting();
-        });
-      } catch (error) {
-        console.error('Không thể kết nối Jitsi Meet:', error);
-        stopMeeting();
-        showNotice('meetingNotice', 'Không thể khởi tạo phòng Jitsi. Hãy kiểm tra kết nối Internet, quyền camera/mic và thử lại.', 'Could not start the Jitsi room. Check Internet access and camera/microphone permissions, then try again.', true);
-      } finally {
-        joinButton.disabled = false;
-      }
+      participants.forEach((participant, peerId) => {
+        const row = document.createElement('div');
+        row.className = 'admin-row';
+        const name = document.createElement('strong');
+        name.textContent = participant.name;
+        const actions = document.createElement('div');
+        actions.className = 'admin-actions';
+        const mute = document.createElement('button');
+        mute.className = 'button';
+        mute.type = 'button';
+        mute.innerHTML = iconMarkup(participant.muted ? 'mic' : 'mic-off') + (participant.muted
+          ? localeText('Cho phép mở mic', 'Allow mic')
+          : localeText('Tắt mic học viên', 'Mute learner'));
+        mute.addEventListener('click', () => setParticipantMuted(peerId, !participant.muted));
+        const kick = document.createElement('button');
+        kick.className = 'button danger';
+        kick.type = 'button';
+        kick.innerHTML = iconMarkup('x') + localeText('Mời ra khỏi phòng', 'Remove from room');
+        kick.addEventListener('click', () => removeParticipant(peerId, true));
+        actions.append(mute, kick);
+        row.append(name, actions);
+        list.appendChild(row);
+      });
     }
 
     function renderHands() {
@@ -551,9 +663,726 @@
         target.innerHTML = '<p class="empty-small">' + localeText('Chưa có học viên giơ tay.', 'No raised hands yet.') + '</p>';
         return;
       }
-      target.innerHTML = Array.from(raisedHands.values()).map((name) =>
-        '<div class="hand-item"><span class="icon-heading">' + iconMarkup('hand') + escapeHtml(name) + '</span><span class="badge">' + localeText('Đang chờ', 'Waiting') + '</span></div>'
-      ).join('');
+      target.replaceChildren();
+      raisedHands.forEach((name) => {
+        const row = document.createElement('div');
+        row.className = 'hand-item';
+        const label = document.createElement('span');
+        label.className = 'icon-heading';
+        label.innerHTML = iconMarkup('hand') + escapeHtml(name);
+        const status = document.createElement('span');
+        status.className = 'badge';
+        status.innerHTML = localeText('Đang chờ', 'Waiting');
+        row.append(label, status);
+        target.appendChild(row);
+      });
+    }
+
+    function removeParticipant(peerId, kicked) {
+      const participant = participants.get(peerId);
+      if (!participant) return;
+      if (kicked) sendTo(participant.connection, { type: 'kicked' });
+      const call = participantCalls.get(peerId);
+      if (call) call.close();
+      participantCalls.delete(peerId);
+      participants.delete(peerId);
+      raisedHands.delete(peerId);
+      removeVideoTile('student-' + peerId);
+      renderParticipants();
+      renderHands();
+      broadcastRoster();
+      if (kicked) window.setTimeout(() => participant.connection.close(), 300);
+      else participant.connection.close();
+    }
+
+    function setParticipantMuted(peerId, muted) {
+      const participant = participants.get(peerId);
+      if (!participant) return;
+      if (!sendTo(participant.connection, { type: 'set-mic-muted', muted: muted })) {
+        showNotice('meetingNotice', 'Không gửi được lệnh điều khiển mic tới học viên.', 'Could not send the microphone command to this learner.', true);
+        return;
+      }
+      participant.muted = muted;
+      renderParticipants();
+    }
+
+    function rejectParticipant(peerId, reason) {
+      const participant = waitingParticipants.get(peerId);
+      if (!participant) return;
+      sendTo(participant.connection, { type: 'rejected', reason: reason || 'denied' });
+      waitingParticipants.delete(peerId);
+      renderWaitingRoom();
+      window.setTimeout(() => participant.connection.close(), 400);
+    }
+
+    function sendInitialState(participant) {
+      const activeTab = document.querySelector('.stage-tab.active');
+      sendTo(participant.connection, { type: 'stage', stage: activeTab ? activeTab.dataset.stage : 'empty' });
+      sendTo(participant.connection, {
+        type: 'timer-state',
+        duration: timerDuration,
+        remaining: timerRemaining,
+        running: Boolean(timerInterval)
+      });
+      sendTo(participant.connection, { type: 'room-lock', locked: roomLocked });
+      sendTo(participant.connection, {
+        type: 'roster',
+        participants: Array.from(participants.values(), (member) => ({ peerId: member.peerId, name: member.name }))
+      });
+      if (document.querySelector('[data-stage="canva"]').classList.contains('active')) {
+        const frame = document.querySelector('#stageContent iframe');
+        if (frame) sendTo(participant.connection, { type: 'canva', url: frame.src });
+      }
+    }
+
+    function approveParticipant(peerId) {
+      const waiting = waitingParticipants.get(peerId);
+      if (!waiting || roomLocked) return;
+      if (document.getElementById('classMode').value === 'pair' && participants.size >= 1) {
+        rejectParticipant(peerId, 'full');
+        return;
+      }
+      if (!waiting.connection.open) {
+        waitingParticipants.delete(peerId);
+        renderWaitingRoom();
+        return;
+      }
+      waitingParticipants.delete(peerId);
+      const participant = { peerId: peerId, name: waiting.name, connection: waiting.connection, muted: false };
+      participants.set(peerId, participant);
+      sendTo(participant.connection, { type: 'approved', locked: roomLocked });
+      sendInitialState(participant);
+      renderWaitingRoom();
+      renderParticipants();
+      broadcastRoster();
+    }
+
+    function startParticipantCall(peerId) {
+      const participant = participants.get(peerId);
+      if (!participant || participantCalls.has(peerId) || !peer) return;
+      const call = peer.call(peerId, currentHostStream(), { metadata: { type: 'teacher', name: 'Henry Live Classroom host' } });
+      if (!call) {
+        showNotice('meetingNotice', 'Không thể bắt đầu luồng video với học viên.', 'Could not start the video stream to this learner.', true);
+        return;
+      }
+      participantCalls.set(peerId, call);
+      call.on('stream', (stream) => addVideoTile('student-' + peerId, participant.name, stream, false));
+      call.on('close', () => removeVideoTile('student-' + peerId));
+      call.on('error', (error) => {
+        console.error('Luồng video học viên bị lỗi:', error);
+        showNotice('meetingNotice', 'Luồng video của học viên bị gián đoạn.', 'Learner video stream was interrupted.', true);
+      });
+    }
+
+    function handleHostMessage(connection, message) {
+      if (!message || typeof message !== 'object') return;
+      const peerId = connection.peer;
+      if (message.type === 'join-request') {
+        const name = typeof message.name === 'string' ? message.name.trim().replace(/\s+/g, ' ').slice(0, 60) : '';
+        if (!name) {
+          sendTo(connection, { type: 'rejected' });
+          window.setTimeout(() => connection.close(), 400);
+          return;
+        }
+        if (roomLocked) {
+          sendTo(connection, { type: 'rejected', reason: 'locked', locked: true });
+          window.setTimeout(() => connection.close(), 400);
+          return;
+        }
+        const queuedOthers = waitingParticipants.size - (waitingParticipants.has(peerId) ? 1 : 0);
+        if (document.getElementById('classMode').value === 'pair' && participants.size + queuedOthers >= 1) {
+          sendTo(connection, { type: 'rejected', reason: 'full' });
+          window.setTimeout(() => connection.close(), 400);
+          return;
+        }
+        if (participants.has(peerId)) return;
+        waitingParticipants.set(peerId, { name: name, connection: connection });
+        sendTo(connection, { type: 'waiting' });
+        renderWaitingRoom();
+        return;
+      }
+      const participant = participants.get(peerId);
+      if (!participant || participant.connection !== connection) return;
+      if (message.type === 'approved-ready') {
+        startParticipantCall(peerId);
+      } else if (message.type === 'answer' && typeof message.text === 'string') {
+        const text = message.text.trim().slice(0, 300);
+        if (!text) return;
+        renderAnswer(participant.name, text);
+        broadcastToStudents({ type: 'answer', name: participant.name, text: text });
+      } else if (message.type === 'raise-hand') {
+        if (message.raised) raisedHands.set(peerId, participant.name);
+        else raisedHands.delete(peerId);
+        renderHands();
+      } else if (message.type === 'media-error') {
+        showNotice('meetingNotice', participant.name + ' chưa cấp quyền camera/mic.', participant.name + ' did not grant camera/microphone access.', true);
+      }
+    }
+
+    function bindHostConnection(connection) {
+      connection.on('data', (message) => handleHostMessage(connection, message));
+      connection.on('close', () => {
+        waitingParticipants.delete(connection.peer);
+        const participant = participants.get(connection.peer);
+        if (participant && participant.connection === connection) removeParticipant(connection.peer, false);
+        renderWaitingRoom();
+      });
+      connection.on('error', (error) => {
+        console.error('Kênh dữ liệu học viên bị lỗi:', error);
+        showNotice('meetingNotice', 'Kết nối dữ liệu với một học viên bị gián đoạn.', 'A learner data connection was interrupted.', true);
+      });
+    }
+
+    function handleStudentMessage(message) {
+      if (!message || typeof message !== 'object') return;
+      if (message.type === 'waiting') {
+        studentDenied = false;
+        setStudentStatus('Đã gửi yêu cầu. Vui lòng chờ giáo viên duyệt.', 'Request sent. Please wait for teacher approval.', false);
+      } else if (message.type === 'approved') {
+        studentApproved = true;
+        document.body.classList.add('student-approved');
+        document.getElementById('studentMeetingControls').hidden = false;
+        document.getElementById('requestJoin').disabled = true;
+        setStudentStatus('Đã được duyệt vào lớp.', 'You have been admitted to class.', false);
+        setMeetingStatus(true, 'Đã vào lớp', 'In classroom');
+        sendTo(guestConnection, { type: 'approved-ready' });
+      } else if (message.type === 'rejected') {
+        studentDenied = true;
+        document.getElementById('requestJoin').disabled = true;
+        const rejectionVi = message.locked
+          ? 'Phòng học đang khóa. Hãy liên hệ giáo viên.'
+          : message.reason === 'full'
+            ? 'Phòng 1–1 đã đủ người.'
+            : 'Yêu cầu chưa được duyệt. Bạn có thể gửi yêu cầu lại.';
+        const rejectionEn = message.locked
+          ? 'The room is locked. Please contact the teacher.'
+          : message.reason === 'full'
+            ? 'The 1–1 room is full.'
+            : 'Request was not approved. You can try again.';
+        setStudentStatus(rejectionVi, rejectionEn, true);
+        window.setTimeout(() => {
+          if (!guestConnection || !guestConnection.open) document.getElementById('requestJoin').disabled = false;
+        }, 500);
+      } else if (message.type === 'kicked' || message.type === 'host-ended') {
+        leaveStudentRoom(message.type === 'kicked'
+          ? 'Bạn đã được mời ra khỏi phòng học.'
+          : 'Giáo viên đã kết thúc lớp học.',
+        message.type === 'kicked' ? 'You were removed from the class.' : 'The teacher ended the class.');
+      } else if (message.type === 'stage' && Object.prototype.hasOwnProperty.call(STAGE_LABELS, message.stage)) {
+        selectStage(message.stage, false);
+      } else if (message.type === 'canva' && typeof message.url === 'string') {
+        try {
+          const url = getCanvaEmbedUrl(message.url);
+          if (!document.querySelector('[data-stage="canva"]').classList.contains('active')) selectStage('canva', false);
+          stageFrame(url, 'Canva presentation');
+        } catch (error) {
+          console.warn('Bỏ qua liên kết Canva không hợp lệ:', error);
+        }
+      } else if (message.type === 'answer' && typeof message.text === 'string' && typeof message.name === 'string') {
+        renderAnswer(message.name, message.text.slice(0, 300));
+      } else if (message.type === 'set-mic-muted') {
+        studentMutedByHost = Boolean(message.muted);
+        if (studentStream) studentStream.getAudioTracks().forEach((track) => { track.enabled = !studentMutedByHost; });
+        document.getElementById('studentMic').disabled = studentMutedByHost || !studentStream || !studentStream.getAudioTracks().length;
+        showNotice('meetingNotice',
+          studentMutedByHost ? 'Giáo viên đã tắt mic của bạn.' : 'Giáo viên đã cho phép bạn bật mic.',
+          studentMutedByHost ? 'The teacher muted your microphone.' : 'The teacher allowed you to unmute.',
+          false);
+      } else if (message.type === 'room-lock') {
+        setStudentStatus(message.locked ? 'Phòng đã khóa, không nhận thêm học viên.' : 'Phòng đang mở.',
+          message.locked ? 'Room locked; no more learners can join.' : 'Room is open.', false);
+      } else if (message.type === 'timer-state') {
+        timerDuration = Number(message.duration) || 30;
+        timerRemaining = Number(message.remaining) || 0;
+        formatTimer(timerRemaining);
+        document.querySelectorAll('#timerPresets [data-seconds]').forEach((button) => {
+          button.classList.toggle('selected', Number(button.dataset.seconds) === timerDuration);
+        });
+      } else if (message.type === 'roster' && Array.isArray(message.participants)) {
+        updateStudentRoster(message.participants);
+      }
+    }
+
+    function setUpLearnerCall(call, member) {
+      if (!studentApproved || !studentStream || !member || studentPeerCalls.has(call.peer)) {
+        if (studentPeerCalls.get(call.peer) !== call) call.close();
+        return;
+      }
+      const pending = pendingStudentCalls.get(call.peer);
+      if (pending) {
+        window.clearTimeout(pending.timeout);
+        pendingStudentCalls.delete(call.peer);
+      }
+      studentPeerCalls.set(call.peer, call);
+      call.on('stream', (stream) => addVideoTile('learner-' + call.peer, member.name, stream, false));
+      call.on('close', () => {
+        if (studentPeerCalls.get(call.peer) === call) studentPeerCalls.delete(call.peer);
+        removeVideoTile('learner-' + call.peer);
+      });
+      call.on('error', (error) => {
+        console.error('Luồng video học viên bị lỗi:', error);
+        showNotice('meetingNotice', 'Luồng video của một học viên bị gián đoạn.', 'A learner video stream was interrupted.', true);
+      });
+      call.answer(studentStream);
+    }
+
+    function queueLearnerCall(call) {
+      const previous = pendingStudentCalls.get(call.peer);
+      if (previous) {
+        call.close();
+        return;
+      }
+      const pending = { call: call, timeout: null };
+      pending.timeout = window.setTimeout(() => {
+        if (pendingStudentCalls.get(call.peer) !== pending) return;
+        pendingStudentCalls.delete(call.peer);
+        call.close();
+      }, 15000);
+      pendingStudentCalls.set(call.peer, pending);
+    }
+
+    function updateStudentRoster(entries) {
+      const next = new Map();
+      entries.forEach((member) => {
+        if (member && typeof member.peerId === 'string' && typeof member.name === 'string') {
+          next.set(member.peerId, { peerId: member.peerId, name: member.name.slice(0, 60) });
+        }
+      });
+      studentRoster.clear();
+      next.forEach((member, peerId) => studentRoster.set(peerId, member));
+      pendingStudentCalls.forEach((pending, peerId) => {
+        const member = studentRoster.get(peerId);
+        if (member) setUpLearnerCall(pending.call, member);
+        else {
+          window.clearTimeout(pending.timeout);
+          pendingStudentCalls.delete(peerId);
+          pending.call.close();
+        }
+      });
+      studentPeerCalls.forEach((call, peerId) => {
+        if (!studentRoster.has(peerId)) {
+          studentPeerCalls.delete(peerId);
+          call.close();
+          removeVideoTile('learner-' + peerId);
+        }
+      });
+      connectToLearners();
+    }
+
+    function connectToLearners() {
+      if (!studentApproved || !studentStream || !peer || !localPeerId) return;
+      studentRoster.forEach((member, peerId) => {
+        if (peerId === localPeerId || localPeerId.localeCompare(peerId) >= 0 || studentPeerCalls.has(peerId)) return;
+        const call = peer.call(peerId, studentStream, {
+          metadata: { type: 'learner', name: document.getElementById('studentName').value.trim() }
+        });
+        if (!call) {
+          showNotice('meetingNotice', 'Không thể kết nối video với một học viên.', 'Could not connect video to a learner.', true);
+          return;
+        }
+        studentPeerCalls.set(peerId, call);
+        call.on('stream', (stream) => addVideoTile('learner-' + peerId, member.name, stream, false));
+        call.on('close', () => {
+          if (studentPeerCalls.get(peerId) === call) studentPeerCalls.delete(peerId);
+          removeVideoTile('learner-' + peerId);
+        });
+        call.on('error', (error) => {
+          console.error('Kết nối video ngang hàng bị lỗi:', error);
+          showNotice('meetingNotice', 'Kết nối video với một học viên bị gián đoạn.', 'Peer video connection was interrupted.', true);
+        });
+      });
+    }
+
+    function handleStudentCall(call) {
+      if (!studentApproved) {
+        call.close();
+        return;
+      }
+      const callType = call.metadata && call.metadata.type;
+      if (callType === 'learner') {
+        const member = studentRoster.get(call.peer);
+        if (member && studentStream) setUpLearnerCall(call, member);
+        else queueLearnerCall(call);
+        return;
+      }
+      if (callType !== 'teacher') {
+        call.close();
+        return;
+      }
+      studentCall = call;
+      acquireMedia().then((stream) => {
+        if (!studentApproved) {
+          stream.getTracks().forEach((track) => track.stop());
+          call.close();
+          return;
+        }
+        studentStream = stream;
+        studentStream.getAudioTracks().forEach((track) => { track.enabled = !studentMutedByHost; });
+        showMediaCapabilityNotice(studentStream);
+        document.getElementById('studentMic').disabled = studentMutedByHost || !studentStream.getAudioTracks().length;
+        document.getElementById('studentCamera').disabled = !studentStream.getVideoTracks().length;
+        addVideoTile('student-local', document.getElementById('studentName').value.trim(), stream, true);
+        pendingStudentCalls.forEach((pending, peerId) => {
+          const member = studentRoster.get(peerId);
+          if (member) setUpLearnerCall(pending.call, member);
+        });
+        connectToLearners();
+        call.on('stream', (hostMedia) => addVideoTile('teacher', 'Teacher', hostMedia, false));
+        call.on('close', () => removeVideoTile('teacher'));
+        call.on('error', (error) => {
+          console.error('Luồng video giáo viên bị lỗi:', error);
+          showNotice('meetingNotice', 'Luồng video của giáo viên bị gián đoạn.', 'Teacher video stream was interrupted.', true);
+        });
+        call.answer(stream);
+      }).catch((error) => {
+        console.error('Không thể mở camera/mic học viên:', error);
+        sendTo(guestConnection, { type: 'media-error' });
+        call.close();
+        studentCall = null;
+        setStudentStatus('Không mở được camera/mic. Hãy kiểm tra quyền truy cập của trình duyệt.',
+          'Could not access camera/microphone. Check browser permissions.', true);
+      });
+    }
+
+    function connectStudentData(name, roomName) {
+      studentDenied = false;
+      const connection = peer.connect(roomName, { reliable: true, metadata: { name: name } });
+      guestConnection = connection;
+      let opened = false;
+      const timeout = window.setTimeout(() => {
+        if (!opened && guestConnection === connection) {
+          studentDenied = true;
+          setStudentStatus('Không tìm thấy phòng đang mở. Hãy kiểm tra đường link hoặc thử lại sau.',
+            'No active room found. Check the invite link or try again later.', true);
+          document.getElementById('requestJoin').disabled = false;
+          guestConnection = null;
+          connection.close();
+        }
+      }, 15000);
+      connection.on('open', () => {
+        opened = true;
+        window.clearTimeout(timeout);
+        sendTo(connection, { type: 'join-request', name: name });
+        setStudentStatus('Đang gửi yêu cầu vào lớp…', 'Sending join request…', false);
+      });
+      connection.on('data', handleStudentMessage);
+      connection.on('close', () => {
+        if (guestConnection === connection) guestConnection = null;
+        if (studentApproved) {
+          leaveStudentRoom('Kết nối với chủ phòng đã đóng.', 'The host connection closed.');
+        } else if (!studentDenied) {
+          setStudentStatus('Kết nối tới phòng đã đóng. Hãy thử gửi yêu cầu lại.',
+            'The room connection closed. Please try requesting again.', true);
+          document.getElementById('requestJoin').disabled = false;
+        }
+      });
+      connection.on('error', (error) => {
+        console.error('Kênh dữ liệu tới chủ phòng bị lỗi:', error);
+        setStudentStatus('Không kết nối được với chủ phòng.', 'Could not connect to the host.', true);
+      });
+    }
+
+    function requestStudentJoin() {
+      const name = document.getElementById('studentName').value.trim().replace(/\s+/g, ' ').slice(0, 60);
+      const roomName = getRoomName();
+      if (!name) {
+        setStudentStatus('Hãy nhập họ tên trước khi gửi yêu cầu.', 'Enter your name before requesting access.', true);
+        document.getElementById('studentName').focus();
+        return;
+      }
+      if (!roomName) {
+        setStudentStatus('Link phòng không hợp lệ.', 'Invalid room link.', true);
+        return;
+      }
+      if (!window.Peer) {
+        setStudentStatus('Không tải được PeerJS. Kiểm tra kết nối Internet rồi tải lại trang.',
+          'PeerJS could not load. Check Internet access and reload the page.', true);
+        return;
+      }
+      document.getElementById('requestJoin').disabled = true;
+      setStudentStatus('Đang kết nối tới chủ phòng…', 'Connecting to the host…', false);
+      const connect = () => connectStudentData(name, roomName);
+      if (peer && peer.open) {
+        connect();
+        return;
+      }
+      try {
+        peer = new Peer(undefined, { debug: 1 });
+        peer.on('open', (peerId) => {
+          localPeerId = peerId;
+          connect();
+        });
+        peer.on('call', handleStudentCall);
+        peer.on('error', setPeerError);
+      } catch (error) {
+        console.error('Không thể khởi tạo PeerJS cho học viên:', error);
+        document.getElementById('requestJoin').disabled = false;
+        setStudentStatus('Không thể khởi tạo kết nối PeerJS.', 'Could not initialize PeerJS.', true);
+      }
+    }
+
+    async function startHost() {
+      if (isHost || peer) return;
+      const roomName = getRoomName();
+      if (!roomName) {
+        showNotice('meetingNotice', 'Tên phòng không hợp lệ. Hãy nhập chữ hoặc số.', 'Invalid room name. Use letters or numbers.', true);
+        return;
+      }
+      if (!window.Peer) {
+        showNotice('meetingNotice', 'Không tải được PeerJS. Kiểm tra kết nối Internet rồi tải lại trang.', 'PeerJS could not load. Check Internet access and reload the page.', true);
+        return;
+      }
+      const joinButton = document.getElementById('joinRoom');
+      const startToken = ++hostStartToken;
+      joinButton.disabled = true;
+      document.getElementById('roomName').disabled = true;
+      document.getElementById('classMode').disabled = true;
+      activeRoomName = roomName;
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Camera and microphone access requires HTTPS or localhost.');
+        hostStream = await acquireMedia();
+        if (startToken !== hostStartToken) {
+          hostStream.getTracks().forEach((track) => track.stop());
+          hostStream = null;
+          return;
+        }
+        cameraTrack = hostStream.getVideoTracks()[0] || null;
+        hostAudioTrack = hostStream.getAudioTracks()[0] || null;
+        isHost = true;
+        const hostPeer = new Peer(roomName, { debug: 1 });
+        peer = hostPeer;
+        hostPeer.on('open', (peerId) => {
+          if (peer !== hostPeer) return;
+          joinButton.disabled = true;
+          document.getElementById('newRoom').disabled = false;
+          addVideoTile('teacher', 'Teacher · ' + peerId, currentHostStream(), true);
+          setMeetingStatus(true, 'Đang mở phòng', 'Hosting class');
+          showNotice('meetingNotice', 'Lớp đã mở. Chia sẻ link mời và duyệt học viên trong Phòng chờ.', 'Class is open. Share the invite and approve learners in the Waiting Room.', false);
+          showMediaCapabilityNotice(hostStream);
+          renderParticipants();
+        });
+        hostPeer.on('connection', bindHostConnection);
+        hostPeer.on('error', (error) => {
+          setPeerError(error);
+          if (error.type === 'unavailable-id' || error.type === 'server-error' || error.type === 'socket-error') stopMeeting();
+        });
+        updateControlText('hostMic', 'Tắt mic', 'Mute mic');
+        updateControlText('hostCamera', 'Tắt camera', 'Turn camera off');
+        document.getElementById('hostMic').disabled = !hostAudioTrack;
+        document.getElementById('hostCamera').disabled = !cameraTrack;
+        document.getElementById('shareScreen').disabled = false;
+      } catch (error) {
+        if (startToken !== hostStartToken) return;
+        console.error('Không thể mở phòng WebRTC:', error);
+        if (hostStream) hostStream.getTracks().forEach((track) => track.stop());
+        hostStream = null;
+        cameraTrack = null;
+        hostAudioTrack = null;
+        activeRoomName = '';
+        isHost = false;
+        document.getElementById('newRoom').disabled = false;
+        document.getElementById('roomName').disabled = false;
+        document.getElementById('classMode').disabled = false;
+        if (peer) peer.destroy();
+        peer = null;
+        showNotice('meetingNotice', 'Không thể mở camera/mic hoặc khởi tạo PeerJS. Cần cấp quyền thiết bị và mở trang qua HTTPS.', 'Could not access camera/microphone or initialize PeerJS. Grant device permissions and use HTTPS.', true);
+      } finally {
+        joinButton.disabled = isHost;
+      }
+    }
+
+    function setOutboundVideoTrack(track) {
+      participantCalls.forEach((call) => {
+        const connection = call.peerConnection;
+        if (!connection) return;
+        const sender = connection.getSenders().find((item) => item.track && item.track.kind === 'video');
+        if (sender) sender.replaceTrack(track).catch((error) => {
+          console.error('Không thể thay đổi luồng video gửi tới học viên:', error);
+          showNotice('meetingNotice', 'Không thể cập nhật video tới một học viên.', 'Could not update video for a learner.', true);
+        });
+      });
+    }
+
+    async function toggleScreenShare() {
+      if (!isHost) return;
+      if (screenTrack) {
+        stopScreenShare();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        showNotice('meetingNotice', 'Trình duyệt này không hỗ trợ chia sẻ màn hình.', 'This browser does not support screen sharing.', true);
+        return;
+      }
+      try {
+        const display = await navigator.mediaDevices.getDisplayMedia({ video: true });
+        screenTrack = display.getVideoTracks()[0] || null;
+        if (!screenTrack) throw new Error('No display video track was provided.');
+        screenTrack.onended = stopScreenShare;
+        await setOutboundVideoTrack(screenTrack);
+        addVideoTile('teacher', 'Teacher · Screen share', currentHostStream(), true);
+        updateControlText('shareScreen', 'Dừng chia sẻ', 'Stop sharing');
+      } catch (error) {
+        console.error('Không thể chia sẻ màn hình:', error);
+        showNotice('meetingNotice', 'Không thể bắt đầu chia sẻ màn hình. Hãy kiểm tra quyền của trình duyệt.', 'Could not start screen sharing. Check browser permissions.', true);
+      }
+    }
+
+    function stopScreenShare() {
+      if (!screenTrack) return;
+      const previousTrack = screenTrack;
+      screenTrack = null;
+      previousTrack.onended = null;
+      previousTrack.stop();
+      setOutboundVideoTrack(cameraTrack);
+      if (hostStream) addVideoTile('teacher', 'Teacher', currentHostStream(), true);
+      updateControlText('shareScreen', 'Chia sẻ màn hình', 'Share screen');
+    }
+
+    function toggleHostTrack(kind) {
+      const track = kind === 'audio' ? hostAudioTrack : cameraTrack;
+      if (!track) return;
+      track.enabled = !track.enabled;
+      if (kind === 'audio') {
+        updateControlText('hostMic', track.enabled ? 'Tắt mic' : 'Bật mic', track.enabled ? 'Mute mic' : 'Unmute mic');
+      } else {
+        updateControlText('hostCamera', track.enabled ? 'Tắt camera' : 'Bật camera', track.enabled ? 'Turn camera off' : 'Turn camera on');
+      }
+    }
+
+    function toggleStudentTrack(kind) {
+      if (!studentStream || (kind === 'audio' && studentMutedByHost)) return;
+      const tracks = kind === 'audio' ? studentStream.getAudioTracks() : studentStream.getVideoTracks();
+      if (!tracks.length) return;
+      tracks.forEach((track) => { track.enabled = !track.enabled; });
+      const enabled = tracks[0].enabled;
+      updateControlText(kind === 'audio' ? 'studentMic' : 'studentCamera',
+        enabled ? (kind === 'audio' ? 'Tắt mic' : 'Tắt camera') : (kind === 'audio' ? 'Bật mic' : 'Bật camera'),
+        enabled ? (kind === 'audio' ? 'Mute mic' : 'Turn camera off') : (kind === 'audio' ? 'Unmute mic' : 'Turn camera on'));
+    }
+
+    function updateRoomLockButton() {
+      const button = document.getElementById('lockRoom');
+      button.disabled = !isHost;
+      updateControlText('lockRoom', roomLocked ? 'Mở khóa phòng' : 'Khóa phòng học', roomLocked ? 'Unlock Room' : 'Lock Room');
+      button.querySelector('use').setAttribute('href', roomLocked ? '#lc-unlock' : '#lc-lock');
+    }
+
+    function toggleRoomLock() {
+      if (!isHost) return;
+      roomLocked = !roomLocked;
+      if (roomLocked) {
+        waitingParticipants.forEach((participant) => {
+          sendTo(participant.connection, { type: 'rejected', locked: true });
+          window.setTimeout(() => participant.connection.close(), 300);
+        });
+        waitingParticipants.clear();
+        renderWaitingRoom();
+      }
+      updateRoomLockButton();
+      broadcastToStudents({ type: 'room-lock', locked: roomLocked });
+    }
+
+    function leaveStudentRoom(vi, en) {
+      studentApproved = false;
+      studentDenied = true;
+      studentMutedByHost = false;
+      studentHandRaised = false;
+      studentStream?.getTracks().forEach((track) => track.stop());
+      studentStream = null;
+      studentPeerCalls.forEach((call) => call.close());
+      studentPeerCalls.clear();
+      pendingStudentCalls.forEach((pending) => {
+        window.clearTimeout(pending.timeout);
+        pending.call.close();
+      });
+      pendingStudentCalls.clear();
+      studentRoster.clear();
+      if (studentCall) studentCall.close();
+      studentCall = null;
+      if (guestConnection) guestConnection.close();
+      guestConnection = null;
+      removeVideoTile('student-local');
+      removeVideoTile('teacher');
+      document.body.classList.remove('student-approved');
+      document.getElementById('studentMeetingControls').hidden = true;
+      document.getElementById('studentMic').disabled = true;
+      document.getElementById('studentCamera').disabled = true;
+      document.getElementById('requestJoin').disabled = false;
+      updateControlText('studentMic', 'Tắt mic', 'Mute mic');
+      updateControlText('studentCamera', 'Tắt camera', 'Turn camera off');
+      updateControlText('raiseHand', 'Giơ tay', 'Raise hand');
+      setMeetingStatus(false, 'Chưa kết nối', 'Not connected');
+      setStudentStatus(vi, en, true);
+    }
+
+    function stopMeeting() {
+      if (isStudent) {
+        leaveStudentRoom('Bạn đã rời phòng học.', 'You left the class.');
+        if (peer) peer.destroy();
+        peer = null;
+        isStudent = false;
+        return;
+      }
+      hostStartToken += 1;
+      if (peer) {
+        const connections = Array.from(participants.values(), (participant) => participant.connection)
+          .concat(Array.from(waitingParticipants.values(), (participant) => participant.connection));
+        const calls = Array.from(participantCalls.values());
+        broadcastToStudents({ type: 'host-ended' });
+        const activePeer = peer;
+        window.setTimeout(() => {
+          connections.forEach((connection) => connection.close());
+          calls.forEach((call) => call.close());
+          activePeer.destroy();
+        }, 300);
+      }
+      if (hostStream) hostStream.getTracks().forEach((track) => track.stop());
+      if (screenTrack) {
+        screenTrack.onended = null;
+        screenTrack.stop();
+      }
+      hostStream = null;
+      cameraTrack = null;
+      hostAudioTrack = null;
+      screenTrack = null;
+      activeRoomName = '';
+      if (timerInterval) window.clearInterval(timerInterval);
+      timerInterval = null;
+      timerRemaining = timerDuration;
+      formatTimer(timerRemaining);
+      document.getElementById('timerStart').innerHTML = iconMarkup('play') + localeText('Bắt đầu', 'Start');
+      document.getElementById('hostMic').disabled = true;
+      document.getElementById('hostCamera').disabled = true;
+      document.getElementById('shareScreen').disabled = true;
+      updateControlText('hostMic', 'Tắt mic', 'Mute mic');
+      updateControlText('hostCamera', 'Tắt camera', 'Turn camera off');
+      updateControlText('shareScreen', 'Chia sẻ màn hình', 'Share screen');
+      peer = null;
+      isHost = false;
+      roomLocked = false;
+      waitingParticipants.clear();
+      participants.clear();
+      participantCalls.clear();
+      raisedHands.clear();
+      videoTiles.forEach((tile) => {
+        tile.video.srcObject = null;
+        tile.tile.remove();
+      });
+      videoTiles.clear();
+      const empty = document.createElement('p');
+      empty.className = 'video-empty';
+      empty.id = 'meetingEmpty';
+      empty.innerHTML = localeText('Video sẽ hiển thị khi lớp học bắt đầu.', 'Video appears when the class starts.');
+      meetingMount.appendChild(empty);
+      renderWaitingRoom();
+      renderParticipants();
+      renderHands();
+      updateRoomLockButton();
+      setMeetingStatus(false, 'Chưa kết nối', 'Not connected');
+      document.getElementById('joinRoom').disabled = false;
+      document.getElementById('newRoom').disabled = false;
+      document.getElementById('roomName').disabled = false;
+      document.getElementById('classMode').disabled = false;
     }
 
     function escapeHtml(value) {
@@ -578,29 +1407,36 @@
     }
 
     function resetTimer() {
+      if (isStudent) return;
       if (timerInterval) window.clearInterval(timerInterval);
       timerInterval = null;
       timerRemaining = timerDuration;
       formatTimer(timerRemaining);
       document.getElementById('timerStart').innerHTML = iconMarkup('play') + localeText('Bắt đầu', 'Start');
+      if (isHost) broadcastToStudents({ type: 'timer-state', duration: timerDuration, remaining: timerRemaining, running: false });
     }
 
     function startTimer() {
+      if (isStudent) return;
       if (timerInterval) {
         window.clearInterval(timerInterval);
         timerInterval = null;
         document.getElementById('timerStart').innerHTML = iconMarkup('play') + localeText('Tiếp tục', 'Resume');
+        if (isHost) broadcastToStudents({ type: 'timer-state', duration: timerDuration, remaining: timerRemaining, running: false });
         return;
       }
       if (timerRemaining <= 0) timerRemaining = timerDuration;
       document.getElementById('timerStart').innerHTML = iconMarkup('pause') + localeText('Tạm dừng', 'Pause');
+      if (isHost) broadcastToStudents({ type: 'timer-state', duration: timerDuration, remaining: timerRemaining, running: true });
       timerInterval = window.setInterval(() => {
         timerRemaining -= 1;
         formatTimer(timerRemaining);
+        if (isHost) broadcastToStudents({ type: 'timer-state', duration: timerDuration, remaining: timerRemaining, running: true });
         if (timerRemaining <= 0) {
           window.clearInterval(timerInterval);
           timerInterval = null;
           document.getElementById('timerStart').innerHTML = iconMarkup('rotate') + localeText('Bắt đầu lại', 'Start again');
+          if (isHost) broadcastToStudents({ type: 'timer-state', duration: timerDuration, remaining: timerRemaining, running: false });
         }
       }, 1000);
     }
@@ -611,14 +1447,7 @@
 
     function selectStage(stage, broadcast) {
       document.querySelectorAll('.stage-tab').forEach((tab) => tab.classList.toggle('active', tab.dataset.stage === stage));
-      if (broadcast && conferenceApi) {
-        try {
-          conferenceApi.executeCommand('sendChatMessage', STAGE_PREFIX + (STAGE_LABELS[stage] || STAGE_LABELS.empty));
-        } catch (error) {
-          console.error('Không thể đồng bộ sân khấu học liệu:', error);
-          showNotice('meetingNotice', 'Không thể gửi trạng thái sân khấu qua chat Jitsi.', 'Could not sync the learning stage through Jitsi chat.', true);
-        }
-      }
+      if (broadcast && isHost) broadcastToStudents({ type: 'stage', stage: stage });
       const tools = {
         flashcard: ['Henry-Flashcard-App.html', 'Flashcard'],
         dictation: ['Henry-Dictation-App.html', 'Dictation'],
@@ -651,14 +1480,7 @@
         return;
       }
       stageFrame(url, 'Canva presentation');
-      if (conferenceApi) {
-        try {
-          conferenceApi.executeCommand('sendChatMessage', CANVA_PREFIX + url);
-        } catch (error) {
-          console.error('Không thể chia sẻ liên kết Canva qua Jitsi:', error);
-          showNotice('meetingNotice', 'Đã nhúng Canva cục bộ nhưng không thể gửi liên kết qua chat Jitsi.', 'Canva is embedded locally, but its link could not be sent through Jitsi chat.', true);
-        }
-      }
+      if (isHost) broadcastToStudents({ type: 'canva', url: url });
     }
 
     function getCanvaEmbedUrl(value) {
@@ -752,7 +1574,7 @@
       const mainUrl = roomUrl(getRoomName());
       target.innerHTML = generatedBreakoutRooms.map((room, index) =>
         '<div class="breakout-item"><span><strong>' + localeText('Phòng ', 'Room ') + (index + 1) + '</strong> · ' + escapeHtml(room.topic) + '</span>' +
-        '<a class="icon-heading" href="' + escapeHtml(roomUrl(room.name)) + '" target="_blank" rel="noopener noreferrer">' + localeText('Mở phòng', 'Open room') + iconMarkup('external') + '</a></div>'
+        '<span class="icon-heading"><a href="' + escapeHtml(roomUrl(room.name, true)) + '" target="_blank" rel="noopener noreferrer">' + localeText('Mở chủ phòng', 'Open as host') + '</a> · <a href="' + escapeHtml(roomUrl(room.name)) + '" target="_blank" rel="noopener noreferrer">' + localeText('Link học viên', 'Learner link') + '</a></span></div>'
       ).join('');
       target.dataset.mainUrl = mainUrl;
     }
@@ -775,17 +1597,37 @@
       }
       renderBreakouts();
       await copyText(Array.from(generatedBreakoutRooms, (room, index) =>
-        'Room ' + (index + 1) + ' · ' + room.topic + ': ' + roomUrl(room.name)).join('\n'),
+        'Room ' + (index + 1) + ' · ' + room.topic + '\nHost: ' + roomUrl(room.name, true) + '\nLearners: ' + roomUrl(room.name)).join('\n\n'),
         'meetingNotice', 'Đã tạo phòng phụ và sao chép danh sách link.', 'Breakout rooms created and room links copied.');
     }
 
-    document.getElementById('roomName').value = new URLSearchParams(window.location.search).get('room') || makeRoomName();
+    const pageParams = new URLSearchParams(window.location.search);
+    const linkedRoom = normalizeRoomName(pageParams.get('room'));
+    const hostLink = pageParams.get('host') === '1';
+    isStudent = Boolean(pageParams.has('room') && !hostLink);
+    document.getElementById('roomName').value = pageParams.has('room') ? linkedRoom : makeRoomName();
+    if (isStudent) {
+      document.body.classList.add('student-mode');
+      document.getElementById('studentJoinCard').hidden = false;
+      if (!linkedRoom) {
+        setStudentStatus('Link phòng không hợp lệ.', 'Invalid room link.', true);
+        document.getElementById('requestJoin').disabled = true;
+      }
+    }
     updateRoomLabel();
     setMeetingStatus(false, 'Chưa kết nối', 'Not connected');
+    renderWaitingRoom();
+    renderParticipants();
+    renderHands();
+    updateRoomLockButton();
     loadStudents();
 
     document.getElementById('roomName').addEventListener('input', updateRoomLabel);
-    document.getElementById('joinRoom').addEventListener('click', joinRoom);
+    document.getElementById('joinRoom').addEventListener('click', startHost);
+    document.getElementById('requestJoin').addEventListener('click', requestStudentJoin);
+    document.getElementById('studentName').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') requestStudentJoin();
+    });
     document.getElementById('newRoom').addEventListener('click', () => {
       stopMeeting();
       document.getElementById('roomName').value = makeRoomName();
@@ -794,7 +1636,7 @@
       updateRoomLabel();
     });
     document.getElementById('copyInvite').addEventListener('click', () => {
-      const roomName = getRoomName();
+      const roomName = activeRoomName || getRoomName();
       if (!roomName) {
         showNotice('meetingNotice', 'Tên phòng không hợp lệ.', 'Invalid room name.', true);
         return;
@@ -803,28 +1645,29 @@
         'Đã sao chép link mời. Nếu chạy bằng file://, hãy đăng trang lên HTTPS để học viên mở từ thiết bị khác.',
         'Invite link copied. If using file://, host this page over HTTPS so learners can open it from other devices.');
     });
-    document.querySelectorAll('[data-meeting-command]').forEach((button) => button.addEventListener('click', () => {
-      if (!conferenceApi) {
-        showNotice('meetingNotice', 'Vào phòng Jitsi trước khi dùng điều khiển.', 'Join the Jitsi room before using meeting controls.', true);
-        return;
-      }
-      try {
-        conferenceApi.executeCommand(button.dataset.meetingCommand);
-      } catch (error) {
-        console.error('Không thể thực hiện điều khiển cuộc họp:', error);
-        showNotice('meetingNotice', 'Không thể thực hiện điều khiển. Hãy dùng thanh công cụ Jitsi trong video.', 'Could not run that control. Use the Jitsi toolbar in the video.', true);
-      }
-    }));
+    document.getElementById('hostMic').addEventListener('click', () => toggleHostTrack('audio'));
+    document.getElementById('hostCamera').addEventListener('click', () => toggleHostTrack('video'));
+    document.getElementById('shareScreen').addEventListener('click', toggleScreenShare);
+    document.getElementById('studentMic').addEventListener('click', () => toggleStudentTrack('audio'));
+    document.getElementById('studentCamera').addEventListener('click', () => toggleStudentTrack('video'));
     document.getElementById('raiseHand').addEventListener('click', () => {
-      if (!conferenceApi) {
-        showNotice('meetingNotice', 'Vào phòng Jitsi trước khi giơ tay.', 'Join the Jitsi room before raising your hand.', true);
+      if (!studentApproved || !guestConnection) return;
+      studentHandRaised = !studentHandRaised;
+      if (!sendTo(guestConnection, { type: 'raise-hand', raised: studentHandRaised })) {
+        studentHandRaised = !studentHandRaised;
+        showNotice('meetingNotice', 'Không gửi được yêu cầu giơ tay.', 'Could not send the hand-raise request.', true);
         return;
       }
-      conferenceApi.executeCommand('toggleRaiseHand');
+      updateControlText('raiseHand', studentHandRaised ? 'Hạ tay' : 'Giơ tay', studentHandRaised ? 'Lower hand' : 'Raise hand');
     });
-    document.querySelectorAll('[data-stage]').forEach((tab) => tab.addEventListener('click', () => selectStage(tab.dataset.stage, true)));
+    document.getElementById('lockRoom').addEventListener('click', toggleRoomLock);
+    document.querySelectorAll('[data-stage]').forEach((tab) => tab.addEventListener('click', () => {
+      if (isStudent) return;
+      selectStage(tab.dataset.stage, true);
+    }));
     document.querySelectorAll('[data-open-fallback]').forEach((button) => button.addEventListener('click', () => openFallback(button.dataset.openFallback)));
     document.getElementById('timerPresets').addEventListener('click', (event) => {
+      if (isStudent) return;
       const button = event.target.closest('[data-seconds]');
       if (!button) return;
       timerDuration = Number(button.dataset.seconds);
@@ -838,36 +1681,27 @@
       const input = document.getElementById('reflexAnswer');
       const text = input.value.trim();
       if (!text) return;
-      if (!conferenceApi) {
-        showNotice('reflexNotice', 'Vào phòng Jitsi trước để gửi câu trả lời cho cả lớp.', 'Join the Jitsi room first to share answers with the class.', true);
+      if (isStudent && (!studentApproved || !guestConnection)) {
+        showNotice('reflexNotice', 'Đợi được duyệt vào lớp trước khi gửi câu trả lời.', 'Wait until admitted before sending an answer.', true);
         return;
       }
-      const name = (document.getElementById('reflexName').value.trim() || (currentLanguage() === 'en' ? 'Learner' : 'Học viên')).replace(/[:\r\n]/g, ' ');
-      const key = name + '\u0000' + text;
-      const pending = outgoingAnswers.get(key) || [];
-      let timeoutId;
-      timeoutId = window.setTimeout(() => {
-        const current = outgoingAnswers.get(key);
-        if (!current) return;
-        const index = current.indexOf(timeoutId);
-        if (index !== -1) current.splice(index, 1);
-        if (!current.length) outgoingAnswers.delete(key);
-      }, 10000);
-      pending.push(timeoutId);
-      outgoingAnswers.set(key, pending);
-      try {
-        conferenceApi.executeCommand('sendChatMessage', REFLEX_PREFIX + name + ': ' + text);
+      const name = isStudent
+        ? document.getElementById('studentName').value.trim()
+        : (document.getElementById('reflexName').value.trim() || (currentLanguage() === 'en' ? 'Teacher' : 'Giáo viên'));
+      if (isStudent) {
+        if (!sendTo(guestConnection, { type: 'answer', text: text })) {
+          showNotice('reflexNotice', 'Không thể gửi câu trả lời tới chủ phòng.', 'Could not send the answer to the host.', true);
+          return;
+        }
+        showNotice('reflexNotice', 'Đã gửi câu trả lời cho giáo viên.', 'Answer sent to the teacher.', false);
+      } else if (isHost) {
         renderAnswer(name, text);
-        showNotice('reflexNotice', 'Đã gửi câu trả lời vào chat Jitsi của lớp.', 'Answer sent to the class Jitsi chat.', false);
-        input.value = '';
-      } catch (error) {
-        window.clearTimeout(timeoutId);
-        const index = pending.indexOf(timeoutId);
-        if (index !== -1) pending.splice(index, 1);
-        if (!pending.length) outgoingAnswers.delete(key);
-        console.error('Không thể gửi câu trả lời qua Jitsi:', error);
-        showNotice('reflexNotice', 'Không thể gửi qua chat Jitsi. Hãy kiểm tra kết nối hoặc dùng chat trong phòng.', 'Could not send through Jitsi chat. Check the connection or use in-room chat.', true);
+        broadcastToStudents({ type: 'answer', name: name, text: text });
+        showNotice('reflexNotice', 'Đã chia sẻ câu trả lời với lớp.', 'Answer shared with the class.', false);
+      } else {
+        showNotice('reflexNotice', 'Chủ phòng chưa bắt đầu lớp học.', 'The host has not started class.', true);
       }
+      input.value = '';
     });
     document.getElementById('saveMistake').addEventListener('click', saveMistake);
     document.getElementById('answerList').addEventListener('click', (event) => {
@@ -879,14 +1713,15 @@
     });
     document.getElementById('createBreakouts').addEventListener('click', startBreakouts);
     document.getElementById('copyMainRoom').addEventListener('click', () => {
-      if (!getRoomName()) {
+      const roomName = activeRoomName || getRoomName();
+      if (!roomName) {
         showNotice('meetingNotice', 'Tên phòng chính không hợp lệ.', 'Invalid main-room name.', true);
         return;
       }
-      copyText(roomUrl(getRoomName()), 'meetingNotice', 'Đã sao chép link phòng chính.', 'Main-room link copied.');
+      copyText(roomUrl(roomName), 'meetingNotice', 'Đã sao chép link phòng chính.', 'Main-room link copied.');
     });
     window.addEventListener('beforeunload', () => {
-      if (conferenceApi) conferenceApi.dispose();
+      stopMeeting();
       if (timerInterval) window.clearInterval(timerInterval);
     });
   </script>
