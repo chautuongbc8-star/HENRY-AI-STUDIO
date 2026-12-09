@@ -74,9 +74,11 @@
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .meeting-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
     .meeting-controls .button { flex: 1; }
+    .media-settings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-top: 8px; }
+    .media-settings .field-label { margin: 0 0 4px; }
     .video-gallery { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); align-content: center; gap: 8px; overflow: auto; padding: 8px; border-radius: 10px; background: #111827; }
-    .video-tile { position: relative; display: grid; min-width: 0; min-height: 130px; overflow: hidden; place-items: center; border: 1px solid #354155; border-radius: 9px; background: #1f2937; }
-    .video-tile video { width: 100%; height: 100%; min-height: 130px; object-fit: cover; }
+    .video-tile { position: relative; display: grid; min-width: 0; min-height: 100px; aspect-ratio: 16 / 9; overflow: hidden; place-items: center; border: 1px solid #354155; border-radius: 9px; background: #1f2937; }
+    .video-tile video { width: 100%; height: 100%; min-height: 0; aspect-ratio: 16 / 9; object-fit: cover; }
     .video-tile span { position: absolute; right: 7px; bottom: 7px; max-width: calc(100% - 14px); overflow: hidden; padding: 4px 7px; border-radius: 5px; color: white; background: #111827d9; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
     .video-empty { align-self: center; justify-self: center; color: #d1d5db; text-align: center; font-size: 11px; }
     .stage { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e7eaf0; border-radius: 12px; background: #fff; }
@@ -147,6 +149,7 @@
       .room-toolbar .room-name { grid-column: 1 / -1; }
       .room-toolbar label:nth-of-type(2) { min-width: 0; }
       .room-toolbar .button { width: 100%; }
+      .media-settings { grid-template-columns: 1fr; }
       .room-row { grid-template-columns: 1fr 1fr; }
       .room-row .room-name { grid-column: span 2; }
       .video-card,.stage { height: 60vh; min-height: 390px; }
@@ -239,6 +242,13 @@
               <button class="button" id="studentMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Tắt mic</span><span class="lang-en">Mute mic</span></button>
               <button class="button" id="studentCamera" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-camera"></use></svg><span class="lang-vi">Tắt camera</span><span class="lang-en">Turn camera off</span></button>
               <button class="button" id="raiseHand" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-hand"></use></svg><span class="lang-vi">Giơ tay</span><span class="lang-en">Raise hand</span></button>
+            </div>
+            <div class="media-settings student-shared">
+              <label><span class="field-label"><span class="lang-vi">Camera</span><span class="lang-en">Camera</span></span><select class="field" id="cameraDevice"><option value="">Mặc định / Default camera</option></select></label>
+              <label><span class="field-label"><span class="lang-vi">Micro</span><span class="lang-en">Microphone</span></span><select class="field" id="microphoneDevice"><option value="">Mặc định / Default microphone</option></select></label>
+              <label><span class="field-label"><span class="lang-vi">Chất lượng video</span><span class="lang-en">Video quality</span></span><select class="field" id="videoQuality">
+                <option value="720">HD 720p</option><option value="1080" selected>Full HD 1080p 60fps</option><option value="2k">2K Ultra Smooth</option>
+              </select></label>
             </div>
             <p class="notice" id="meetingNotice" role="status" aria-live="polite"></p>
           </section>
@@ -363,6 +373,27 @@
     'use strict';
     const TRACKER_KEYS = { students: 'henry_student_tracker_students', mistakes: 'henry_student_tracker_mistakes' };
     const STAGE_LABELS = { empty: 'Overview', flashcard: 'Flashcards', dictation: 'Dictation', exam: 'Exam', canva: 'Canva' };
+    const VIDEO_PROFILES = {
+      '720': {
+        constraints: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, min: 24 }, aspectRatio: { ideal: 1.7777777778 } },
+        videoBitrate: 2500000
+      },
+      '1080': {
+        constraints: { width: { ideal: 1920, min: 1280 }, height: { ideal: 1080, min: 720 }, frameRate: { ideal: 60, min: 30 }, aspectRatio: { ideal: 1.7777777778 } },
+        videoBitrate: 3500000
+      },
+      '2k': {
+        constraints: { width: { ideal: 2560, min: 1920 }, height: { ideal: 1440, min: 1080 }, frameRate: { ideal: 60, min: 30 }, aspectRatio: { ideal: 1.7777777778 } },
+        videoBitrate: 4000000
+      }
+    };
+    const AUDIO_CONSTRAINTS = {
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true,
+      sampleRate: { ideal: 48000 },
+      channelCount: { ideal: 1 }
+    };
     const meetingMount = document.getElementById('meetingMount');
     const waitingParticipants = new Map();
     const participants = new Map();
@@ -394,6 +425,7 @@
     let timerDuration = 30;
     let timerRemaining = timerDuration;
     let timerInterval = null;
+    let currentVideoQuality = '1080';
 
     function localeText(vietnamese, english) {
       const escape = (value) => String(value).replace(/[&<>"']/g, (char) =>
@@ -480,27 +512,253 @@
       return new MediaStream(tracks);
     }
 
+    function selectedDeviceConstraints(kind) {
+      const selector = document.getElementById(kind === 'videoinput' ? 'cameraDevice' : 'microphoneDevice');
+      return selector && selector.value ? { deviceId: { exact: selector.value } } : {};
+    }
+
+    function videoCaptureConstraints(quality, deviceId) {
+      const profile = VIDEO_PROFILES[quality] || VIDEO_PROFILES['1080'];
+      return Object.assign({}, profile.constraints, deviceId ? { deviceId: { exact: deviceId } } : selectedDeviceConstraints('videoinput'));
+    }
+
+    function audioCaptureConstraints(deviceId) {
+      return Object.assign({}, AUDIO_CONSTRAINTS, deviceId ? { deviceId: { exact: deviceId } } : selectedDeviceConstraints('audioinput'));
+    }
+
+    function captureConstraints() {
+      return {
+        audio: audioCaptureConstraints(),
+        video: videoCaptureConstraints(currentVideoQuality)
+      };
+    }
+
     async function acquireMedia() {
+      const constraints = captureConstraints();
       try {
-        return await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+        return await navigator.mediaDevices.getUserMedia(constraints);
       } catch (combinedError) {
         let audioStream = null;
         let videoStream = null;
         try {
-          audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioStream = await navigator.mediaDevices.getUserMedia({ audio: constraints.audio });
         } catch (error) {
           console.warn('Không thể cấp quyền micro:', error);
         }
         try {
-          videoStream = await navigator.mediaDevices.getUserMedia({ video: true });
+          videoStream = await navigator.mediaDevices.getUserMedia({ video: constraints.video });
         } catch (error) {
-          console.warn('Không thể cấp quyền camera:', error);
+          console.warn('Không thể mở camera với cấu hình ưu tiên; thử cấu hình tương thích:', error);
+          try {
+            const selected = selectedDeviceConstraints('videoinput');
+            videoStream = await navigator.mediaDevices.getUserMedia({ video: selected.deviceId ? selected : true });
+          } catch (fallbackError) {
+            console.warn('Không thể cấp quyền camera:', fallbackError);
+          }
         }
         const tracks = [];
         if (audioStream) tracks.push(...audioStream.getAudioTracks());
         if (videoStream) tracks.push(...videoStream.getVideoTracks());
         if (!tracks.length) throw combinedError;
         return new MediaStream(tracks);
+      }
+    }
+
+    function activeMediaStream() {
+      return isHost ? hostStream : (isStudent ? studentStream : null);
+    }
+
+    function activeCameraTrack() {
+      return isHost ? cameraTrack : (studentStream && studentStream.getVideoTracks()[0]) || null;
+    }
+
+    function activeMicrophoneTrack() {
+      return isHost ? hostAudioTrack : (studentStream && studentStream.getAudioTracks()[0]) || null;
+    }
+
+    function activeMediaCalls() {
+      if (isHost) return Array.from(participantCalls.values());
+      if (isStudent) return [studentCall].concat(Array.from(studentPeerCalls.values())).filter(Boolean);
+      return [];
+    }
+
+    function updateMediaCallBitrates() {
+      const profile = VIDEO_PROFILES[currentVideoQuality] || VIDEO_PROFILES['1080'];
+      activeMediaCalls().forEach((call) => {
+        const connection = call.peerConnection;
+        if (!connection) return;
+        connection.getSenders().forEach((sender) => {
+          if (!sender.track || !sender.getParameters || !sender.setParameters) return;
+          try {
+            const parameters = sender.getParameters();
+            if (!parameters.encodings || !parameters.encodings.length) return;
+            parameters.encodings[0].maxBitrate = sender.track.kind === 'audio' ? 128000 : profile.videoBitrate;
+            sender.setParameters(parameters).catch((error) => {
+              console.error('Không thể áp dụng bitrate media:', error);
+              showNotice('meetingNotice', 'Trình duyệt không áp dụng được giới hạn bitrate cho một kết nối.', 'The browser could not apply the bitrate limit to one connection.', true);
+            });
+          } catch (error) {
+            console.error('Không thể áp dụng bitrate media:', error);
+            showNotice('meetingNotice', 'Trình duyệt không áp dụng được giới hạn bitrate cho một kết nối.', 'The browser could not apply the bitrate limit to one connection.', true);
+          }
+        });
+      });
+    }
+
+    function transformMediaSdp(sdp) {
+      const profile = VIDEO_PROFILES[currentVideoQuality] || VIDEO_PROFILES['1080'];
+      const sections = sdp.split(/(?=^m=)/m);
+      return sections.map((section) => {
+        const lines = section.split(/\r?\n/);
+        const media = lines[0].match(/^m=(audio|video)\b/);
+        if (!media) return section;
+        const kind = media[1];
+        const bandwidth = kind === 'audio' ? 128 : Math.round(profile.videoBitrate / 1000);
+        const bandwidthIndex = lines.findIndex((line) => /^b=AS:\d+/.test(line));
+        if (bandwidthIndex >= 0) lines[bandwidthIndex] = 'b=AS:' + bandwidth;
+        else {
+          const connectionIndex = lines.findIndex((line) => /^c=/.test(line));
+          lines.splice(connectionIndex >= 0 ? connectionIndex + 1 : 1, 0, 'b=AS:' + bandwidth);
+        }
+        if (kind === 'audio') {
+          const opus = lines.find((line) => /^a=rtpmap:\d+\s+opus\/48000(?:\/\d+)?/i.test(line));
+          const payload = opus && opus.match(/^a=rtpmap:(\d+)/i);
+          if (payload) {
+            const fmtpPattern = new RegExp('^a=fmtp:' + payload[1] + '\\s*', 'i');
+            const fmtpIndex = lines.findIndex((line) => fmtpPattern.test(line));
+            const parameters = fmtpIndex >= 0 ? lines[fmtpIndex].replace(fmtpPattern, '').split(';') : [];
+            const managed = ['maxaveragebitrate', 'stereo', 'sprop-stereo', 'useinbandfec'];
+            const preserved = parameters.filter((parameter) => {
+              const name = parameter.split('=')[0].trim().toLowerCase();
+              return name && managed.indexOf(name) < 0;
+            });
+            preserved.push('maxaveragebitrate=128000', 'stereo=0', 'sprop-stereo=0', 'useinbandfec=1');
+            const fmtpLine = 'a=fmtp:' + payload[1] + ' ' + preserved.join(';');
+            if (fmtpIndex >= 0) lines[fmtpIndex] = fmtpLine;
+            else lines.splice(lines.indexOf(opus) + 1, 0, fmtpLine);
+          }
+        }
+        return lines.join('\r\n');
+      }).join('');
+    }
+
+    async function applyVideoQuality(quality) {
+      if (!VIDEO_PROFILES[quality]) return;
+      const previous = currentVideoQuality;
+      const track = activeCameraTrack();
+      if (track && track.applyConstraints) {
+        try {
+          await track.applyConstraints(VIDEO_PROFILES[quality].constraints);
+        } catch (error) {
+          console.error('Không thể áp dụng cấu hình chất lượng video:', error);
+          document.getElementById('videoQuality').value = previous;
+          showNotice('meetingNotice', 'Camera không hỗ trợ mức chất lượng đã chọn; cấu hình hiện tại được giữ nguyên.', 'The camera does not support the selected quality; current settings were kept.', true);
+          return;
+        }
+      }
+      currentVideoQuality = quality;
+      updateMediaCallBitrates();
+      const settings = track && track.getSettings ? track.getSettings() : null;
+      const actual = settings && settings.width && settings.height
+        ? settings.width + '×' + settings.height + (settings.frameRate ? ' · ' + Math.round(settings.frameRate) + ' fps' : '')
+        : '';
+      showNotice('meetingNotice',
+        actual ? 'Đã áp dụng chất lượng video (' + actual + '). Thiết bị và mạng có thể tự điều chỉnh.' : 'Đã áp dụng cấu hình chất lượng video. Thiết bị và mạng có thể tự điều chỉnh.',
+        actual ? 'Video quality applied (' + actual + '). Device and network may adapt.' : 'Video quality settings applied. Device and network may adapt.',
+        false);
+    }
+
+    function populateDeviceSelector(selector, devices, kind, selectedId) {
+      const isCamera = kind === 'videoinput';
+      const defaultLabel = isCamera ? 'Mặc định / Default camera' : 'Mặc định / Default microphone';
+      selector.options.length = 0;
+      selector.add(new Option(defaultLabel, ''));
+      devices.forEach((device, index) => {
+        if (device.kind !== kind) return;
+        const option = new Option(device.label || ((isCamera ? 'Camera ' : 'Microphone ') + (index + 1)), device.deviceId);
+        selector.add(option);
+      });
+      selector.value = selectedId && Array.from(selector.options).some((option) => option.value === selectedId) ? selectedId : '';
+    }
+
+    async function refreshMediaDevices(preferActiveTracks) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const cameraTrackNow = activeCameraTrack();
+        const microphoneTrackNow = activeMicrophoneTrack();
+        const cameraId = document.getElementById('cameraDevice').value ||
+          (preferActiveTracks && cameraTrackNow && cameraTrackNow.getSettings().deviceId) || '';
+        const microphoneId = document.getElementById('microphoneDevice').value ||
+          (preferActiveTracks && microphoneTrackNow && microphoneTrackNow.getSettings().deviceId) || '';
+        populateDeviceSelector(document.getElementById('cameraDevice'), devices, 'videoinput', cameraId);
+        populateDeviceSelector(document.getElementById('microphoneDevice'), devices, 'audioinput', microphoneId);
+      } catch (error) {
+        console.error('Không thể liệt kê thiết bị media:', error);
+        showNotice('meetingNotice', 'Không thể liệt kê camera/micro trên thiết bị này.', 'Could not list cameras/microphones on this device.', true);
+      }
+    }
+
+    async function replaceTrackAcrossCalls(kind, newTrack) {
+      const replacements = [];
+      try {
+        for (const call of activeMediaCalls()) {
+          const connection = call.peerConnection;
+          if (!connection) continue;
+          const senders = connection.getSenders().filter((sender) => sender.track && sender.track.kind === kind);
+          for (const sender of senders) {
+            const oldTrack = sender.track;
+            await sender.replaceTrack(newTrack);
+            replacements.push({ sender: sender, oldTrack: oldTrack });
+          }
+        }
+      } catch (error) {
+        for (const replacement of replacements.reverse()) {
+          try {
+            await replacement.sender.replaceTrack(replacement.oldTrack);
+          } catch (rollbackError) {
+            console.error('Không thể khôi phục track sau khi đổi thiết bị:', rollbackError);
+          }
+        }
+        throw error;
+      }
+    }
+
+    async function switchMediaDevice(kind, deviceId, selector) {
+      const oldTrack = kind === 'video' ? activeCameraTrack() : activeMicrophoneTrack();
+      if (!oldTrack || deviceId === (oldTrack.getSettings().deviceId || '')) return;
+      let replacementStream = null;
+      try {
+        replacementStream = await navigator.mediaDevices.getUserMedia(kind === 'video'
+          ? { video: videoCaptureConstraints(currentVideoQuality, deviceId), audio: false }
+          : { audio: audioCaptureConstraints(deviceId), video: false });
+        const newTrack = kind === 'video' ? replacementStream.getVideoTracks()[0] : replacementStream.getAudioTracks()[0];
+        if (!newTrack) throw new Error('The selected device did not provide a media track.');
+        newTrack.enabled = oldTrack.enabled;
+        if (!(isHost && kind === 'video' && screenTrack)) await replaceTrackAcrossCalls(kind, newTrack);
+        const stream = activeMediaStream();
+        stream.addTrack(newTrack);
+        stream.removeTrack(oldTrack);
+        if (isHost) {
+          if (kind === 'video') cameraTrack = newTrack;
+          else hostAudioTrack = newTrack;
+        }
+        oldTrack.stop();
+        const previewStream = isHost ? currentHostStream() : studentStream;
+        addVideoTile(isHost ? 'teacher' : 'student-local', isHost ? 'Teacher' : document.getElementById('studentName').value.trim(), previewStream, true);
+        if (isHost && kind === 'audio') document.getElementById('hostMic').disabled = false;
+        if (isHost && kind === 'video') document.getElementById('hostCamera').disabled = false;
+        if (isStudent && kind === 'audio') document.getElementById('studentMic').disabled = studentMutedByHost;
+        if (isStudent && kind === 'video') document.getElementById('studentCamera').disabled = false;
+        refreshMediaDevices(true);
+      } catch (error) {
+        console.error('Không thể chuyển thiết bị media:', error);
+        if (replacementStream) replacementStream.getTracks().forEach((track) => track.stop());
+        selector.value = oldTrack.getSettings().deviceId || '';
+        showNotice('meetingNotice',
+          kind === 'video' ? 'Không thể chuyển sang camera đã chọn; kết nối hiện tại vẫn được giữ.' : 'Không thể chuyển sang micro đã chọn; kết nối hiện tại vẫn được giữ.',
+          kind === 'video' ? 'Could not switch to the selected camera; the current connection was kept.' : 'Could not switch to the selected microphone; the current connection was kept.',
+          true);
       }
     }
 
@@ -760,13 +1018,19 @@
     function startParticipantCall(peerId) {
       const participant = participants.get(peerId);
       if (!participant || participantCalls.has(peerId) || !peer) return;
-      const call = peer.call(peerId, currentHostStream(), { metadata: { type: 'teacher', name: 'Henry Live Classroom host' } });
+      const call = peer.call(peerId, currentHostStream(), {
+        metadata: { type: 'teacher', name: 'Henry Live Classroom host' },
+        sdpTransform: transformMediaSdp
+      });
       if (!call) {
         showNotice('meetingNotice', 'Không thể bắt đầu luồng video với học viên.', 'Could not start the video stream to this learner.', true);
         return;
       }
       participantCalls.set(peerId, call);
-      call.on('stream', (stream) => addVideoTile('student-' + peerId, participant.name, stream, false));
+      call.on('stream', (stream) => {
+        addVideoTile('student-' + peerId, participant.name, stream, false);
+        updateMediaCallBitrates();
+      });
       call.on('close', () => removeVideoTile('student-' + peerId));
       call.on('error', (error) => {
         console.error('Luồng video học viên bị lỗi:', error);
@@ -914,7 +1178,10 @@
         pendingStudentCalls.delete(call.peer);
       }
       studentPeerCalls.set(call.peer, call);
-      call.on('stream', (stream) => addVideoTile('learner-' + call.peer, member.name, stream, false));
+      call.on('stream', (stream) => {
+        addVideoTile('learner-' + call.peer, member.name, stream, false);
+        updateMediaCallBitrates();
+      });
       call.on('close', () => {
         if (studentPeerCalls.get(call.peer) === call) studentPeerCalls.delete(call.peer);
         removeVideoTile('learner-' + call.peer);
@@ -923,7 +1190,7 @@
         console.error('Luồng video học viên bị lỗi:', error);
         showNotice('meetingNotice', 'Luồng video của một học viên bị gián đoạn.', 'A learner video stream was interrupted.', true);
       });
-      call.answer(studentStream);
+      call.answer(studentStream, { sdpTransform: transformMediaSdp });
     }
 
     function queueLearnerCall(call) {
@@ -974,14 +1241,18 @@
       studentRoster.forEach((member, peerId) => {
         if (peerId === localPeerId || localPeerId.localeCompare(peerId) >= 0 || studentPeerCalls.has(peerId)) return;
         const call = peer.call(peerId, studentStream, {
-          metadata: { type: 'learner', name: document.getElementById('studentName').value.trim() }
+          metadata: { type: 'learner', name: document.getElementById('studentName').value.trim() },
+          sdpTransform: transformMediaSdp
         });
         if (!call) {
           showNotice('meetingNotice', 'Không thể kết nối video với một học viên.', 'Could not connect video to a learner.', true);
           return;
         }
         studentPeerCalls.set(peerId, call);
-        call.on('stream', (stream) => addVideoTile('learner-' + peerId, member.name, stream, false));
+        call.on('stream', (stream) => {
+          addVideoTile('learner-' + peerId, member.name, stream, false);
+          updateMediaCallBitrates();
+        });
         call.on('close', () => {
           if (studentPeerCalls.get(peerId) === call) studentPeerCalls.delete(peerId);
           removeVideoTile('learner-' + peerId);
@@ -1010,7 +1281,7 @@
         return;
       }
       studentCall = call;
-      acquireMedia().then((stream) => {
+      acquireMedia().then(async (stream) => {
         if (!studentApproved) {
           stream.getTracks().forEach((track) => track.stop());
           call.close();
@@ -1018,6 +1289,7 @@
         }
         studentStream = stream;
         studentStream.getAudioTracks().forEach((track) => { track.enabled = !studentMutedByHost; });
+        refreshMediaDevices(true);
         showMediaCapabilityNotice(studentStream);
         document.getElementById('studentMic').disabled = studentMutedByHost || !studentStream.getAudioTracks().length;
         document.getElementById('studentCamera').disabled = !studentStream.getVideoTracks().length;
@@ -1027,13 +1299,16 @@
           if (member) setUpLearnerCall(pending.call, member);
         });
         connectToLearners();
-        call.on('stream', (hostMedia) => addVideoTile('teacher', 'Teacher', hostMedia, false));
+        call.on('stream', (hostMedia) => {
+          addVideoTile('teacher', 'Teacher', hostMedia, false);
+          updateMediaCallBitrates();
+        });
         call.on('close', () => removeVideoTile('teacher'));
         call.on('error', (error) => {
           console.error('Luồng video giáo viên bị lỗi:', error);
           showNotice('meetingNotice', 'Luồng video của giáo viên bị gián đoạn.', 'Teacher video stream was interrupted.', true);
         });
-        call.answer(stream);
+        call.answer(stream, { sdpTransform: transformMediaSdp });
       }).catch((error) => {
         console.error('Không thể mở camera/mic học viên:', error);
         sendTo(guestConnection, { type: 'media-error' });
@@ -1149,6 +1424,7 @@
         cameraTrack = hostStream.getVideoTracks()[0] || null;
         hostAudioTrack = hostStream.getAudioTracks()[0] || null;
         isHost = true;
+        refreshMediaDevices(true);
         const hostPeer = new Peer(roomName, { debug: 1 });
         peer = hostPeer;
         hostPeer.on('open', (peerId) => {
@@ -1621,8 +1897,19 @@
     renderHands();
     updateRoomLockButton();
     loadStudents();
+    refreshMediaDevices(false);
+    if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+      navigator.mediaDevices.addEventListener('devicechange', () => refreshMediaDevices(true));
+    }
 
     document.getElementById('roomName').addEventListener('input', updateRoomLabel);
+    document.getElementById('cameraDevice').addEventListener('change', (event) => {
+      switchMediaDevice('video', event.target.value, event.target);
+    });
+    document.getElementById('microphoneDevice').addEventListener('change', (event) => {
+      switchMediaDevice('audio', event.target.value, event.target);
+    });
+    document.getElementById('videoQuality').addEventListener('change', (event) => applyVideoQuality(event.target.value));
     document.getElementById('joinRoom').addEventListener('click', startHost);
     document.getElementById('requestJoin').addEventListener('click', requestStudentJoin);
     document.getElementById('studentName').addEventListener('keydown', (event) => {
