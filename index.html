@@ -292,6 +292,7 @@
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
     const defaultModules = [
+      { file: "Henry-Live-Classroom.html", name: "🎥 Phòng Học Trực Tuyến (Live Class)", detail: "Live Teaching Command Center · Video, học liệu & luyện nói", icon: "🎥" },
       { file: "Henry-Flashcard-App.html", name: "Henry Flashcard", detail: "Ôn từ vựng theo Unit", icon: "▣" },
       { file: "Henry-Dictation-App.html", name: "Henry Dictation", detail: "Luyện nghe chép chính tả", icon: "♫" },
       { file: "Henry-Student-Tracker.html", name: "Cá nhân hóa & Học viên", detail: "Lộ trình riêng, gói học và báo cáo phụ huynh", icon: "♙" },
@@ -1624,7 +1625,7 @@
       content.innerHTML = `
         <section class="view">
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule">Tải lại module</button></div>
-          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${moduleDirectory}${encodeURIComponent(file)}"></iframe></div>
+          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${moduleDirectory}${encodeURIComponent(file)}" allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div>
         </section>`;
       document.getElementById("reloadModule").addEventListener("click", () => {
         const frame = document.getElementById("moduleFrame");
