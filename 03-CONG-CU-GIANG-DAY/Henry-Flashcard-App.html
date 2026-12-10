@@ -9,7 +9,7 @@
 <body class="bg-gradient-to-br from-slate-50 via-indigo-50/30 to-blue-50/50 min-h-screen text-slate-800 font-sans">
     
     <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col lg:flex-row justify-between items-center gap-4">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col xl:flex-row justify-between items-center gap-4">
             <div class="flex items-center space-x-3">
                 <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-200">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
@@ -23,9 +23,9 @@
             <button type="button" class="henry-language-toggle" data-language-toggle>🌐 VI | EN</button>
 
             <!-- Speech Controls: Accent & Speed Slider + Quick Presets -->
-            <div class="flex flex-wrap items-center gap-4 bg-slate-100/80 p-3 rounded-2xl border border-slate-200">
+            <div class="flex flex-nowrap items-center gap-2 bg-slate-100/80 p-2 rounded-2xl border border-slate-200 max-w-full overflow-x-auto">
                 <!-- Accent Selector -->
-                <div class="flex items-center gap-2">
+                <div class="flex flex-nowrap items-center gap-2 shrink-0 whitespace-nowrap">
                     <span class="text-xs font-bold text-slate-600">Giọng đọc:</span>
                     <select id="accentSelect" class="bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <option value="en-US">Anh - Mỹ (en-US)</option>
@@ -36,13 +36,13 @@
                 <div class="h-6 w-[1px] bg-slate-300 hidden sm:block"></div>
 
                 <!-- ElevenLabs Controls -->
-                <div class="flex items-center gap-2 flex-wrap">
+                <div class="flex flex-nowrap items-center gap-2 shrink-0 whitespace-nowrap">
                     <div class="flex items-center gap-1.5">
                         <span class="text-xs font-bold text-slate-600" title="ElevenLabs API Key">ElevenLabs API:</span>
                         <input type="password" id="elevenApiKeyInput" placeholder="API Key..." class="bg-white border border-slate-300 text-slate-700 text-xs rounded-lg px-2 py-1.5 w-24 sm:w-32 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <button id="clearApiKeyBtn" class="px-2 py-1.5 bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-bold rounded-lg border border-slate-300 transition" title="Xóa sạch API Key đã lưu">Xóa Key</button>
                     </div>
-                    <select id="elevenVoiceSelect" class="bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <select id="elevenVoiceSelect" class="w-44 max-w-[180px] bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <option value="EXAVITQu4vr4xnSDxMaL">Sarah (Nữ Mỹ - Nhẹ nhàng, tự nhiên)</option>
                         <option value="cgSgspJ2msm6clMCkdW9">Jessica (Nữ Mỹ - Thân thiện, biểu cảm)</option>
                         <option value="Xb7hH8MSUJpSbSDYk0k2">Alice (Nữ Anh - Rõ ràng, chuẩn sư phạm)</option>
@@ -55,7 +55,7 @@
                 <div class="h-6 w-[1px] bg-slate-300 hidden sm:block"></div>
 
                 <!-- Speed Control & Slider -->
-                <div class="flex items-center gap-3">
+                <div class="flex flex-nowrap items-center gap-3 shrink-0 whitespace-nowrap">
                     <div class="flex items-center gap-1.5">
                         <span class="text-xs font-bold text-slate-600">Tốc độ:</span>
                         <span id="speedValDisplay" class="text-xs font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 min-w-[38px] text-center">1.0x</span>
