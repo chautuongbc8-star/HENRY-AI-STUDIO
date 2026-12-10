@@ -36,12 +36,16 @@
   .api-row select{min-height:34px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;max-width:100%}
   .status{padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#bbf7d0;font-size:11px;font-weight:700}
   .status.error{background:#fff1f2;color:#be123c}.status.cached{background:#e0f2fe;color:#0369a1}
-  .stage{margin:16px 0;text-align:center}
-  .flip{perspective:1200px;max-width:100%}
-  .flip-inner{position:relative;width:100%;min-height:320px;transform-style:preserve-3d;transition:transform .55s}
-  .flip.flipped .flip-inner{transform:rotateY(180deg)}
-  .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 22px;background:#fff;border:1px solid #e2e8f0;border-radius:22px;box-shadow:0 8px 26px rgba(15,23,42,.08);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-  .face.back{transform:rotateY(180deg)}
+  .stage{margin:0;text-align:center}
+  .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .topbar .sel{flex:1 1 150px;min-width:0;width:auto}
+  .topbar .btn{flex:0 0 auto}
+  /* Single-face card: front/back are rendered into ONE element from the
+     current word only, so an example can never belong to another card. */
+  .card{position:relative;width:100%;max-width:100%;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:36px 22px;background:#fff;border:1px solid #e2e8f0;border-radius:22px;box-shadow:0 8px 26px rgba(15,23,42,.08);overflow:hidden;text-align:center;cursor:pointer}
+  .word-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;max-width:100%}
+  .back-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-width:100%}
+  .back-head .word{font-size:clamp(20px,5vw,28px)}
   .badge-num{position:absolute;top:14px;left:18px;font-size:12px;font-weight:800;color:#6366f1;background:#eef2ff;padding:4px 11px;border-radius:999px}
   .badge-mark{position:absolute;top:14px;right:18px;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px}
   .badge-mark.known{background:#d1fae5;color:#065f46}.badge-mark.review{background:#fef3c7;color:#92400e}
@@ -58,55 +62,44 @@
   .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#4f46e5,#2563eb);transition:width .3s}
   .hint{font-size:12px;color:#94a3b8}
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media(max-width:560px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}.pad-row{flex-direction:column}.pad-row>*{width:100%}}
+  @media(max-width:560px){.card{min-height:300px;padding:44px 14px 22px}.topbar .sel{flex:1 1 100px}}
 </style>
 </head>
 <body>
 <header><div class="wrap header-inner">
   <div class="title-group" style="flex:1;min-width:160px"><h1>HENRY EDUTECH</h1><p>Studio Workspace · 🎴 Henry Flashcard Studio</p></div>
   <button type="button" class="henry-language-toggle" data-language-toggle>🌐 VI | EN</button>
-  <button type="button" id="gearBtn" class="btn btn-gear" title="Cấu hình ElevenLabs API" aria-expanded="false" aria-controls="apiPanel">⚙️</button>
 </div></header>
 
 <main class="wrap" style="padding-top:16px;padding-bottom:34px;display:flex;flex-direction:column;gap:14px">
-  <!-- KHU VỰC 1: THANH CHỌN BÀI -->
+  <!-- THANH TRÊN 1 HÀNG: Khối lớp + Unit + Xáo trộn + ⚙️ thu gọn -->
   <section class="card-bar" aria-label="Chọn bài học">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-      <div><label class="lbl" for="gradeSelect">Khối lớp</label>
-        <select id="gradeSelect" class="sel"></select></div>
-      <div><label class="lbl" for="unitSelect">Unit / Bài học</label>
-        <select id="unitSelect" class="sel"></select></div>
-      <div><span class="lbl">Bộ lọc</span>
-        <div class="seg" role="group" aria-label="Bộ lọc thẻ">
-          <button type="button" id="filterAllBtn" class="btn btn-light on">Tất cả</button>
-          <button type="button" id="filterReviewBtn" class="btn btn-light">Cần ôn lại</button>
-        </div></div>
-      <div><span class="lbl">&nbsp;</span>
-        <button type="button" id="shuffleBtn" class="btn btn-primary" style="width:100%">🔀 Xáo trộn (Shuffle)</button></div>
+    <div class="topbar">
+      <select id="gradeSelect" class="sel" aria-label="Chọn khối lớp"></select>
+      <select id="unitSelect" class="sel" aria-label="Chọn Unit"></select>
+      <button type="button" id="shuffleBtn" class="btn btn-primary">🔀 Xáo trộn</button>
+      <button type="button" id="gearBtn" class="btn btn-light" title="Cài đặt giọng đọc / ElevenLabs" aria-expanded="false" aria-controls="settingsPanel">⚙️</button>
     </div>
-    <p id="deckInfo" style="margin:10px 0 0;font-size:12px;color:#64748b;font-weight:600"></p>
-  </section>
-
-  <!-- KHU VỰC 2: THANH ÂM THANH -->
-  <section class="card-bar" aria-label="Âm thanh">
-    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px" class="pad-row">
-      <div><span class="lbl">Giọng đọc</span>
-        <div class="seg" role="group" aria-label="Giọng đọc">
-          <button type="button" id="voiceUSBtn" class="btn btn-light on">US 🇺🇸</button>
-          <button type="button" id="voiceUKBtn" class="btn btn-light">UK 🇬🇧</button>
-        </div></div>
-      <div><span class="lbl">Tốc độ</span>
-        <div class="seg" role="group" aria-label="Tốc độ đọc">
-          <button type="button" class="btn btn-light speed-btn" data-rate="0.6">0.6x</button>
-          <button type="button" class="btn btn-light speed-btn" data-rate="0.8">0.8x</button>
-          <button type="button" class="btn btn-light speed-btn on" data-rate="1">1.0x</button>
-          <button type="button" class="btn btn-light speed-btn" data-rate="1.2">1.2x</button>
-        </div></div>
-      <div><span class="lbl">Trạng thái</span>
-        <span id="ttsStatus" class="status" role="status" aria-live="polite" style="display:inline-block">Sẵn sàng</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px">
+      <span style="font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#64748b">Bộ lọc</span>
+      <button type="button" id="filterAllBtn" class="btn btn-light on" style="padding:5px 10px">Tất cả</button>
+      <button type="button" id="filterReviewBtn" class="btn btn-light" style="padding:5px 10px">Cần ôn lại</button>
+      <span id="deckInfo" style="font-size:12px;color:#64748b;font-weight:600;margin-left:auto"></span>
     </div>
-    <div id="apiPanel" class="api-panel hidden">
-      <strong style="font-size:13px;color:#3730a3">⚙️ ElevenLabs API (mặc định ẩn)</strong>
+    <!-- Panel cài đặt giọng đọc: chỉ mở khi bấm ⚙️ -->
+    <div id="settingsPanel" class="api-panel hidden">
+      <strong style="font-size:13px;color:#3730a3">⚙️ Cài đặt giọng đọc</strong>
+      <div class="api-row">
+        <span style="font-size:12px;font-weight:700;color:#334155">Giọng:</span>
+        <button type="button" id="voiceUSBtn" class="btn btn-light on" style="padding:5px 10px">US 🇺🇸</button>
+        <button type="button" id="voiceUKBtn" class="btn btn-light" style="padding:5px 10px">UK 🇬🇧</button>
+        <span style="font-size:12px;font-weight:700;color:#334155">Tốc độ:</span>
+        <button type="button" class="btn btn-light speed-btn" data-rate="0.6" style="padding:5px 10px">0.6x</button>
+        <button type="button" class="btn btn-light speed-btn" data-rate="0.8" style="padding:5px 10px">0.8x</button>
+        <button type="button" class="btn btn-light speed-btn on" data-rate="1" style="padding:5px 10px">1.0x</button>
+        <button type="button" class="btn btn-light speed-btn" data-rate="1.2" style="padding:5px 10px">1.2x</button>
+        <span id="ttsStatus" class="status" role="status" aria-live="polite">Sẵn sàng</span>
+      </div>
       <div class="api-row">
         <input type="password" id="elevenApiKeyInput" autocomplete="off" placeholder="Dán ElevenLabs API Key..." aria-label="ElevenLabs API Key">
         <button type="button" id="clearApiKeyBtn" class="btn" style="background:#e11d48;color:#fff">Xóa Key</button>
@@ -125,31 +118,32 @@
     </div>
   </section>
 
-  <!-- KHU VỰC 3: SÂN KHẤU FLASHCARD -->
+  <!-- THẺ FLASHCARD: 1 thẻ duy nhất, nghĩa + ví dụ luôn từ đúng từ hiện tại -->
   <section class="card-bar stage" style="margin:0" aria-label="Thẻ flashcard hiện tại" aria-live="polite">
     <div id="unitTitleText" style="font-weight:800;color:#3730a3;font-size:15px;margin-bottom:8px"></div>
-    <div id="flipCard" class="flip" role="button" tabindex="0" aria-label="Nhấn để lật thẻ" title="Nhấn để lật thẻ (Space)">
-      <div class="flip-inner">
-        <div class="face front">
-          <span class="badge-num" id="cardNumFront">#1</span>
-          <span class="badge-mark hidden" id="markFront"></span>
+    <!-- Mặt trước: Từ + IPA + Loa (renderCard điền đúng từ hiện tại).
+         Sau khi lật: renderCard vẽ tiếp Nghĩa + Ví dụ CỦA CHÍNH từ đó vào cùng thẻ này. -->
+    <div id="flipCard" class="card" role="button" tabindex="0" aria-label="Nhấn để lật thẻ" title="Nhấn để lật thẻ (Space)">
+      <span class="badge-num" id="cardNumFront">#1</span>
+      <span class="badge-mark hidden" id="markFront"></span>
+      <div id="frontView">
+        <div class="word-row">
           <div class="word" id="wordText"></div>
-          <div class="ipa" id="ipaText"></div>
-          <div class="pos" id="posText"></div>
           <button type="button" id="speakWordBtn" class="speaker" title="Nghe phát âm từ">🔊</button>
-          <p class="hint">Nhấn vào thẻ hoặc phím Space để lật xem đáp án</p>
         </div>
-        <div class="face back">
-          <span class="badge-num" id="cardNumBack">#1</span>
-          <span class="badge-mark hidden" id="markBack"></span>
-          <div class="meaning" id="meaningText"></div>
-          <div class="example" id="exampleText"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-            <button type="button" id="speakWordBtnBack" class="speaker small" title="Nghe phát âm từ">🔊</button>
-            <button type="button" id="speakExampleBtn" class="speaker small" title="Nghe câu ví dụ">💬</button>
-          </div>
-          <p class="hint">Nhấn vào thẻ hoặc phím Space để lật lại</p>
+        <div class="ipa" id="ipaText"></div>
+        <div class="pos" id="posText"></div>
+        <p class="hint" style="margin:10px 0 0">Nhấn vào thẻ hoặc phím Space để lật xem đáp án</p>
+      </div>
+      <div id="backView" class="hidden">
+        <div class="back-head">
+          <span class="word" id="wordTextBack"></span>
+          <button type="button" id="speakWordBtnBack" class="speaker small" title="Nghe phát âm từ">🔊</button>
         </div>
+        <div class="meaning" id="meaningText"></div>
+        <div class="example" id="exampleText"></div>
+        <button type="button" id="speakExampleBtn" class="speaker small" title="Nghe câu ví dụ">💬</button>
+        <p class="hint" style="margin:10px 0 0">Nhấn vào thẻ hoặc phím Space để lật lại</p>
       </div>
     </div>
 
@@ -165,7 +159,7 @@
 
     <div class="nav-row">
       <button type="button" id="prevBtn" class="btn btn-light">← Trước</button>
-      <button type="button" id="flipBtn" class="btn btn-primary">Lật thẻ (Space)</button>
+      <button type="button" id="flipBtn" class="btn btn-primary">Lật thẻ</button>
       <button type="button" id="nextBtn" class="btn btn-light">Tiếp theo →</button>
     </div>
     <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
@@ -270,7 +264,7 @@
     $('emptyState').classList.toggle('hidden', !empty);
     $('flipCard').classList.toggle('hidden', empty);
     $('knownBtn').disabled = $('reviewBtn').disabled = empty;
-    $('prevBtn').disabled = $('nextBtn').disabled = empty;
+    $('prevBtn').disabled = $('nextBtn').disabled = $('flipBtn').disabled = empty;
     if (empty) {
       $('emptyText').textContent = u && u.words.length && state.filter === 'review'
         ? 'Chưa có từ nào được đánh dấu "Cần ôn lại" trong Unit này.' : 'Chưa có thẻ nào.';
@@ -278,21 +272,36 @@
       $('progressText').textContent = 'Thẻ 0 / 0';
       return;
     }
+    // SINGLE SOURCE OF TRUTH: một lần render duy nhất từ đúng thẻ hiện tại
+    // state.deck[state.idx]. Mặt trước (từ + IPA + loa) và mặt sau
+    // (nghĩa + câu ví dụ) đều điền từ biến w này -> không thể lệch sang từ
+    // trước/sau. Mỗi lần chuyển thẻ luôn trở về mặt trước.
     state.flipped = false;
-    $('flipCard').classList.remove('flipped');
     $('wordText').textContent = w.word;
     $('ipaText').textContent = w.ipa;
     $('posText').textContent = w.pos;
+    $('wordTextBack').textContent = w.word;
     $('meaningText').textContent = w.meaning;
     $('exampleText').textContent = w.example ? '"' + w.example + '"' : '';
+    $('frontView').classList.remove('hidden');
+    $('backView').classList.add('hidden');
+    $('flipBtn').textContent = 'Lật thẻ';
     var num = '#' + (state.idx + 1);
-    $('cardNumFront').textContent = num; $('cardNumBack').textContent = num;
+    $('cardNumFront').textContent = num;
     var m = marks[wordKey(w)];
-    setMarkBadge($('markFront'), m, w); setMarkBadge($('markBack'), m, w);
+    setMarkBadge($('markFront'), m, w);
     $('progressFill').style.width = Math.round(((state.idx + 1) / total) * 100) + '%';
     $('progressText').textContent = 'Thẻ ' + (state.idx + 1) + ' / ' + total;
   }
-  function flipCard() { if (!state.deck[state.idx]) return; state.flipped = !state.flipped; $('flipCard').classList.toggle('flipped', state.flipped); }
+  function flipCard() {
+    if (!state.deck[state.idx]) return;
+    state.flipped = !state.flipped;
+    // Chỉ đổi mặt hiển thị; nội dung đã được renderCard() điền sẵn từ
+    // chính thẻ hiện tại nên nghĩa/ví dụ luôn khớp 100% với từ ở mặt trước.
+    $('frontView').classList.toggle('hidden', state.flipped);
+    $('backView').classList.toggle('hidden', !state.flipped);
+    $('flipBtn').textContent = state.flipped ? 'Lật lại' : 'Lật thẻ';
+  }
   function go(delta) {
     if (!state.deck.length) return;
     state.idx = (state.idx + delta + state.deck.length) % state.deck.length;
@@ -302,9 +311,9 @@
     var w = state.deck[state.idx]; if (!w) return;
     var k = wordKey(w);
     if (kind === 'known') delete marks[k]; else marks[k] = 'review';
-    saveHistory(); renderCard();
-    if (state.filter === 'review' && kind === 'known') buildDeck();
-    renderCard();
+    saveHistory();
+    if (state.filter === 'review' && kind === 'known') buildDeck(); // reset idx=0
+    renderCard(); // render đúng 1 lần, sau khi deck đã ổn định
   }
 
   // ====== TTS: ElevenLabs (nếu có key) -> fallback Web Speech API ======
@@ -437,7 +446,7 @@
       });
     });
     $('gearBtn').addEventListener('click', function () {
-      var p = $('apiPanel');
+      var p = $('settingsPanel');
       var open = p.classList.toggle('hidden') === false;
       $('gearBtn').setAttribute('aria-expanded', String(open));
     });

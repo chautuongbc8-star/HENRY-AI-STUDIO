@@ -1677,14 +1677,15 @@
       const module = availableModules.find(item => item.file === file);
       setActive(file);
       setBreadcrumb(file);
+      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}`;
       content.innerHTML = `
         <section class="view">
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule">Tải lại module</button></div>
-          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${moduleDirectory}${encodeURIComponent(file)}" allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div>
+          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${bustSrc()}" allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div>
         </section>`;
       document.getElementById("reloadModule").addEventListener("click", () => {
         const frame = document.getElementById("moduleFrame");
-        frame.src = `${moduleDirectory}${encodeURIComponent(file)}`;
+        frame.src = bustSrc();
       });
     }
 
