@@ -428,10 +428,10 @@
     body.host-session-active #classroomCard .video-gallery.sharing-screen .video-tile[data-video-key="teacher"] { width: auto; height: auto; aspect-ratio: auto; }
     body.host-session-active #classroomCard .video-tile[data-video-key="host-local-preview"] video { object-fit: cover; }
     body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] { top: auto; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); }
-    .student-entry-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-    .student-entry-mark { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 14px; color: white; background: #2563eb; font-size: 28px; font-weight: 850; }
-    .student-entry-brand strong { display: block; color: #111827; font-size: 14px; letter-spacing: .01em; }
-    .student-entry-brand span { display: block; margin-top: 3px; color: #667085; font-size: 11px; }
+    .student-entry-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .student-entry-mark { display: grid; width: 56px; height: 56px; flex: 0 0 auto; place-items: center; border-radius: 16px; color: white; background: #2563eb; font-size: 32px; font-weight: 850; }
+    .student-entry-brand strong { display: block; color: #111827; font-size: 16px; letter-spacing: .01em; font-weight: 850; }
+    .student-entry-brand span { display: block; margin-top: 2px; color: #667085; font-size: 12px; font-weight: 700; }
     .student-mode:not(.student-approved) .student-join-card { padding: 26px; border-radius: 20px; box-shadow: 0 20px 60px #10182814; }
     .student-mode:not(.student-approved) .student-join-card .card-title,
     .student-mode:not(.student-approved) .student-room-code,
@@ -504,17 +504,17 @@
     </header>
 
     <section class="card student-join-card" id="studentJoinCard" hidden>
-      <div class="student-entry-brand" aria-label="HENRY EDUTECH — Studio Workspace">
+      <div class="student-entry-brand" aria-label="H — HENRY EDUTECH | Studio Workspace">
         <div class="student-entry-mark" aria-hidden="true">H</div>
-        <div><strong>HENRY EDUTECH</strong><span>Studio Workspace</span></div>
+        <div><strong>— HENRY EDUTECH</strong><span>| Studio Workspace</span></div>
       </div>
       <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Chào mừng đến lớp học</span><span class="lang-en">Welcome to class</span></h2>
         <p><span class="lang-vi">Nhập tên của bạn rồi chạm nút xanh để gửi yêu cầu vào lớp.</span><span class="lang-en">Enter your name, then tap the green button to request access.</span></p></div></div>
       <div class="student-room-code"><span><span class="lang-vi">Mã phòng đang kết nối</span><span class="lang-en">Connecting room</span></span><code id="studentRoomCodeDisplay"></code></div>
       <input id="studentRoomCode" type="hidden" value="">
-      <label class="field-label" for="studentName"><span class="lang-vi">Tên của bạn</span><span class="lang-en">Your name</span></label>
+      <label class="field-label" for="studentName"><span class="lang-vi">Tên học viên</span><span class="lang-en">Student name</span></label>
       <input class="field" id="studentName" maxlength="60" autocomplete="name" required>
-      <button class="button primary student-join-action" id="requestJoin" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">Xin vào lớp</span><span class="lang-en">Join Now</span></button>
+      <button class="button primary student-join-action" id="requestJoin" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">Xin vào lớp (1-Click Join)</span><span class="lang-en">Join Class (1-Click Join)</span></button>
       <p class="warning in-app-browser-tip" id="inAppBrowserTip" hidden><span class="lang-vi">Mẹo: Nếu gặp lỗi kết nối, hãy bấm dấu 3 chấm (⋮) góc trên và chọn “Mở bằng trình duyệt Chrome / Safari”.</span><span class="lang-en">Tip: If you have connection trouble, tap the three-dot menu (⋮) and choose “Open in Chrome / Safari”.</span></p>
       <p class="student-status" id="studentStatus" role="status" aria-live="polite"></p>
     </section>
@@ -600,7 +600,7 @@
             </div>
             <div class="dashboard-tabs" role="tablist" aria-label="Bảng điều hành lớp học / Classroom dashboard tabs">
               <button class="dashboard-tab active" id="dashboardPeopleTab" type="button" role="tab" aria-selected="true" aria-controls="dashboardPeoplePanel" data-dashboard-tab="people">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="dashboard-tab-label"><span class="lang-vi">👥 Học viên &amp; Duyệt lớp</span><span class="lang-en">👥 Learners &amp; Admission</span></span><span class="dashboard-count" id="waitingCount" aria-label="Số người chờ"></span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="dashboard-tab-label"><span class="lang-vi">👥 Thành viên &amp; Duyệt lớp</span><span class="lang-en">👥 Members &amp; Admission</span></span><span class="dashboard-count" id="waitingCount" aria-label="Số người chờ"></span>
               </button>
               <button class="dashboard-tab" id="dashboardChatTab" type="button" role="tab" aria-selected="false" aria-controls="dashboardChatPanel" data-dashboard-tab="chat">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-messages"></use></svg><span class="dashboard-tab-label"><span class="lang-vi">💬 Chat &amp; Phản xạ</span><span class="lang-en">💬 Chat &amp; Reflex</span></span>
@@ -677,7 +677,7 @@
       </section>
 
       <section class="card span-6 host-only" id="waitingRoomCard">
-        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Chờ duyệt vào lớp</span><span class="lang-en">Waiting for admission</span></h2>
+        <div class="card-title"><div><h2 class="icon-heading"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">👥 Thành viên &amp; Duyệt lớp</span><span class="lang-en">👥 Members &amp; Admission</span></h2>
           <p><span class="lang-vi">Xem yêu cầu và duyệt hoặc từ chối từng học viên.</span><span class="lang-en">Review and approve or reject each learner request.</span></p></div></div>
         <div class="admin-list" id="waitingList"><p class="empty-small"><span class="lang-vi">Chưa có yêu cầu vào lớp.</span><span class="lang-en">No join requests yet.</span></p></div>
       </section>
