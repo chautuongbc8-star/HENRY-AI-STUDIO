@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111827">
-  <title>H — HENRY EDUTECH | Studio Workspace · Google Meet Hub</title>
+  <title>H — HENRY EDUTECH | Studio Workspace · Trạm Điều Phối Lớp Học Đa Nền Tảng (Multi-Platform Live Class Hub)</title>
   <style>
     :root{color-scheme:light;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172033;background:#f5f7fb;--ink:#111827;--muted:#748096;--line:#e7eaf0;--brand:#5b5ce2;--brand-dark:#4546c4;--blue:#1a73e8;--blue-dark:#1765cc;--green:#00832e;--green-dark:#006a27;font-synthesis:none;text-rendering:optimizeLegibility}
     *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}
@@ -42,6 +42,14 @@
     .guest-avatar{display:grid;width:58px;height:58px;margin-bottom:16px;place-items:center;border-radius:18px;color:#fff;background:linear-gradient(145deg,#34a853,var(--green-dark));font-size:27px;font-weight:850;box-shadow:0 10px 24px #00832e2e}
     .meet-dots{display:inline-flex;gap:5px;align-items:center}.meet-dots i{width:8px;height:8px;border-radius:50%}
     .meet-dots i:nth-child(1){background:#ea4335}.meet-dots i:nth-child(2){background:#fbbc04}.meet-dots i:nth-child(3){background:#34a853}.meet-dots i:nth-child(4){background:#4285f4}
+    .platform-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+    .platform-tab{min-height:52px;padding:10px 8px;border:1px solid var(--line);border-radius:12px;color:#39445a;background:#fbfcff;font-size:12px;font-weight:800;line-height:1.4}
+    .platform-tab:hover{border-color:#c6c7f7;color:#4f46e5}
+    .platform-tab[aria-selected="true"]{border-color:#818cf8;color:#4338ca;background:#eef2ff;box-shadow:inset 0 0 0 1px #818cf8}
+    .platform-panel{margin-top:10px;padding:12px;border:1px solid #edf0f5;border-radius:12px;color:var(--muted);background:#fbfcff;font-size:12px;line-height:1.6}
+    .platform-panel .btn{min-height:46px;margin-top:8px}
+    .jitsi-row{display:grid;gap:8px;margin-top:10px}
+    .jitsi-row .btn{margin-top:0}
     footer{margin-top:18px;color:#98a2b3;text-align:center;font-size:10px;line-height:1.6}
     @media(max-width:520px){.page{padding:18px 12px 36px}.card{padding:22px 18px;border-radius:16px}.brand-name{font-size:12px}}
 
@@ -63,7 +71,7 @@
       <div class="brand-mark" aria-hidden="true">H</div>
       <div>
         <p class="brand-name">H — HENRY EDUTECH | Studio Workspace</p>
-        <p class="brand-sub">Google Meet Hub</p>
+        <p class="brand-sub"><span class="lang-vi">Trạm Điều Phối Lớp Học Đa Nền Tảng</span><span class="lang-en">Multi-Platform Live Class Hub</span></p>
       </div>
     </div>
     <div class="lang-wrap"><button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button></div>
@@ -72,20 +80,41 @@
   <main>
     <section id="hostCard" class="card" aria-labelledby="hostTitle">
       <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">Chế độ Giảng viên · Host</span><span class="lang-en">Host mode</span></p>
-      <h1 id="hostTitle"><span class="lang-vi">Trạm Điều Phối Google Meet Chính Chủ 1-Chạm</span><span class="lang-en">1-Tap Official Google Meet Hub</span></h1>
-      <p class="lead"><span class="lang-vi">Dán link phòng cố định của Thầy một lần duy nhất. Từ nay, chỉ cần 1 chạm để mở phòng dạy và gửi thiệp mời cho học viên qua Zalo.</span><span class="lang-en">Paste your permanent room link once. From now on, just one tap opens your classroom and sends the invitation to students via Zalo.</span></p>
+      <h1 id="hostTitle"><span class="lang-vi">Trạm Điều Phối Lớp Học Đa Nền Tảng (Multi-Platform Live Class Hub)</span><span class="lang-en">Multi-Platform Live Class Hub</span></h1>
+      <p class="lead"><span class="lang-vi">Chọn nền tảng dạy trực tuyến, dán hoặc tạo link phòng một lần duy nhất. Từ nay, chỉ cần 1 chạm để mở phòng dạy và gửi thiệp mời cho học viên qua Zalo.</span><span class="lang-en">Choose your online teaching platform, then paste or create your room link once. From now on, just one tap opens your classroom and sends the invitation to students via Zalo.</span></p>
 
-      <label class="field-label" for="meetUrlInput"><span class="lang-vi">Link phòng Google Meet cố định của Thầy</span><span class="lang-en">Teacher's permanent Google Meet room link</span></label>
+      <div class="platform-tabs" role="tablist" aria-label="Chọn nền tảng lớp học trực tuyến">
+        <button id="platformTabGoogle" class="platform-tab" type="button" role="tab" data-platform="google" aria-selected="true" aria-controls="platformPanelGoogle"><span class="lang-vi">Google Meet (1-1 &amp; Nhóm nhỏ)</span><span class="lang-en">Google Meet (1-1 &amp; Small Groups)</span></button>
+        <button id="platformTabJitsi" class="platform-tab" type="button" role="tab" data-platform="jitsi" aria-selected="false" aria-controls="platformPanelJitsi"><span class="lang-vi">Jitsi Meet 24/7 (Không giới hạn giờ &amp; Chia phòng)</span><span class="lang-en">Jitsi Meet 24/7 (Unlimited Time &amp; Breakout Rooms)</span></button>
+        <button id="platformTabOther" class="platform-tab" type="button" role="tab" data-platform="other" aria-selected="false" aria-controls="platformPanelOther"><span class="lang-vi">Nền tảng khác (Zoom / Teams)</span><span class="lang-en">Other Platforms (Zoom / Teams)</span></button>
+      </div>
+
+      <div id="platformPanelGoogle" class="platform-panel" role="tabpanel" aria-labelledby="platformTabGoogle">
+        <span class="lang-vi">Tạo phòng Google Meet mới rồi dán link phòng cố định vào ô bên dưới để lưu dùng lâu dài.</span><span class="lang-en">Create a new Google Meet room, then paste its permanent link into the field below.</span>
+        <a class="btn btn-ghost" href="https://meet.google.com/new" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-plus"></use></svg><span class="lang-vi">Tạo phòng Google Meet mới</span><span class="lang-en">Create a new Google Meet room</span></a>
+      </div>
+      <div id="platformPanelJitsi" class="platform-panel" role="tabpanel" aria-labelledby="platformTabJitsi" hidden>
+        <span class="lang-vi">Phòng Jitsi miễn phí, mở 24/7, không giới hạn thời gian và hỗ trợ chia phòng thảo luận. Thầy sửa tên phòng tùy ý — link bên dưới tự cập nhật để gửi thiệp mời.</span><span class="lang-en">Free Jitsi room, open 24/7 with no time limit and breakout-room support. Edit the room name freely — the link below updates automatically for invitations.</span>
+        <div class="jitsi-row">
+          <label class="field-label" for="jitsiRoomInput" style="margin:0"><span class="lang-vi">Tên phòng Jitsi</span><span class="lang-en">Jitsi room name</span></label>
+          <input id="jitsiRoomInput" class="field" type="text" autocomplete="off" spellcheck="false" maxlength="60" placeholder="HenryEdutech_LopTiengAnh06">
+          <button id="openJitsiBtn" class="btn btn-ghost" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-external"></use></svg><span class="lang-vi">Mở phòng Jitsi ngay</span><span class="lang-en">Open Jitsi room now</span></button>
+        </div>
+      </div>
+      <div id="platformPanelOther" class="platform-panel" role="tabpanel" aria-labelledby="platformTabOther" hidden>
+        <span class="lang-vi">Dán bất kỳ đường link phòng học trực tuyến nào khác (Zoom, Microsoft Teams,…) vào ô bên dưới — hệ thống sẽ lưu và gắn đúng link đó vào thiệp mời học viên.</span><span class="lang-en">Paste any other online classroom link (Zoom, Microsoft Teams,…) into the field below — it will be saved and attached exactly to the student invitation.</span>
+      </div>
+
+      <label class="field-label" for="meetUrlInput"><span id="meetUrlLabel" class="lang-vi">Link phòng Google Meet cố định của Thầy</span><span id="meetUrlLabelEn" class="lang-en">Teacher's permanent Google Meet room link</span></label>
       <input id="meetUrlInput" class="field" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://meet.google.com/xxx-xxxx-xxx">
       <p id="savedPill" class="saved-pill" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-check"></use></svg><span class="lang-vi">Đã lưu vĩnh viễn trên thiết bị này</span><span class="lang-en">Saved permanently on this device</span></p>
       <div id="currentLinkBox" class="current-link" hidden>
-        <span><span class="lang-vi">Phòng Google Meet hiện tại</span><span class="lang-en">Current Google Meet room</span></span>
+        <span><span class="lang-vi">Phòng học trực tuyến hiện tại</span><span class="lang-en">Current online classroom</span></span>
         <b id="currentLinkText"></b>
       </div>
 
       <div class="actions">
-        <a id="newMeetBtn" class="btn btn-ghost" href="https://meet.google.com/new" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-plus"></use></svg><span class="lang-vi">Tạo phòng Google Meet mới</span><span class="lang-en">Create a new Google Meet room</span></a>
-        <button id="openMeetBtn" class="btn btn-meet" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">▶ Mở Phòng Dạy Google Meet</span><span class="lang-en">▶ Open Google Meet Classroom</span></button>
+        <button id="openMeetBtn" class="btn btn-meet" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">▶ Mở Phòng Dạy Trực Tuyến</span><span class="lang-en">▶ Open Live Classroom</span></button>
         <button id="copyInviteBtn" class="btn" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-copy"></use></svg><span class="lang-vi">📋 Sao chép Thiệp Mời cho Học Viên</span><span class="lang-en">📋 Copy Student Invitation Card</span></button>
       </div>
       <p id="hostNotice" class="notice" role="status" aria-live="polite"></p>
@@ -93,9 +122,9 @@
       <section class="steps">
         <h2><span class="lang-vi">Cách dùng nhanh trong 30 giây</span><span class="lang-en">Quick start in 30 seconds</span></h2>
         <ol>
-          <li><span class="lang-vi"><strong>Tạo phòng cố định:</strong> bấm “Tạo phòng Google Meet mới”, tạo một phòng rồi sao chép link của phòng.</span><span class="lang-en"><strong>Create a permanent room:</strong> select "Create a new Google Meet room", create a room, then copy its link.</span></li>
-          <li><span class="lang-vi"><strong>Dán và lưu link:</strong> link sẽ tự lưu vào trình duyệt để dùng mãi mãi.</span><span class="lang-en"><strong>Paste and save:</strong> the link is saved in your browser permanently.</span></li>
-          <li><span class="lang-vi"><strong>Mở phòng dạy:</strong> chia sẻ màn hình Canva, Flashcard hoặc Dictation ngay trong Google Meet.</span><span class="lang-en"><strong>Open your classroom:</strong> share your Canva, Flashcard, or Dictation screen inside Google Meet.</span></li>
+          <li><span class="lang-vi"><strong>Chọn nền tảng:</strong> Google Meet để tạo phòng mới, Jitsi Meet 24/7 không giới hạn giờ (sửa tên phòng tùy ý), hoặc Nền tảng khác để dán link Zoom/Teams.</span><span class="lang-en"><strong>Choose a platform:</strong> Google Meet to create a new room, Jitsi 24/7 with unlimited time (edit the room name freely), or Other to paste a Zoom/Teams link.</span></li>
+          <li><span class="lang-vi"><strong>Dán và lưu link:</strong> link sẽ tự lưu vào trình duyệt để dùng mãi mãi và tự gắn vào thiệp mời học viên.</span><span class="lang-en"><strong>Paste and save:</strong> the link is saved in your browser permanently and attached to the student invitation.</span></li>
+          <li><span class="lang-vi"><strong>Mở phòng dạy:</strong> chia sẻ màn hình Canva, Flashcard hoặc Dictation ngay trong phòng học đã chọn.</span><span class="lang-en"><strong>Open your classroom:</strong> share your Canva, Flashcard, or Dictation screen inside the selected classroom.</span></li>
           <li><span class="lang-vi"><strong>Gửi thiệp mời:</strong> dán nội dung đã sao chép vào Zalo cho học viên.</span><span class="lang-en"><strong>Send the invitation:</strong> paste the copied message into Zalo for your students.</span></li>
         </ol>
       </section>
@@ -104,7 +133,7 @@
       <div class="guest-avatar" aria-hidden="true">H</div>
       <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-send"></use></svg><span class="lang-vi">Thiệp mời lớp học trực tuyến</span><span class="lang-en">Online classroom invitation</span></p>
       <h1 id="guestTitle"><span class="lang-vi">Chào mừng em vào lớp học trực tuyến của Thầy Henry!</span><span class="lang-en">Welcome to Teacher Henry's online classroom!</span></h1>
-      <p class="lead"><span class="lang-vi">Thầy Henry trân trọng mời em tham gia lớp học trên Google Meet. Nhập tên của em rồi bấm nút bên dưới để vào lớp ngay — không cần cài thêm phần mềm, trình duyệt hoặc ứng dụng Google Meet trên điện thoại đều mở được.</span><span class="lang-en">Teacher Henry warmly invites you to join the class on Google Meet. Enter your name and tap the button below to join right away — no extra software needed; it opens in your browser or the Google Meet app on your phone.</span></p>
+      <p class="lead"><span class="lang-vi">Thầy Henry trân trọng mời em tham gia lớp học trực tuyến. Nhập tên của em rồi bấm nút bên dưới để vào lớp ngay trên nền tảng Thầy đã chọn.</span><span class="lang-en">Teacher Henry warmly invites you to join the online class. Enter your name and tap the button below to join right away on the platform your teacher selected.</span></p>
 
       <label class="field-label" for="studentNameInput"><span class="lang-vi">Tên học viên</span><span class="lang-en">Student name</span></label>
       <input id="studentNameInput" class="field" type="text" autocomplete="name" maxlength="60" placeholder="Ví dụ: Nguyễn Minh Anh">
@@ -113,16 +142,18 @@
         <a id="joinMeetBtn" class="btn btn-join" href="#" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">🚀 Vào Lớp Học Ngay (1-Click Join)</span><span class="lang-en">🚀 Join Class Now (1-Click Join)</span></a>
       </div>
       <p id="guestNotice" class="notice" role="status" aria-live="polite"></p>
-      <p class="lead" style="margin-top:14px"><span class="meet-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span class="lang-vi">Google Meet · Vào lớp bằng tài khoản Google cá nhân là đủ.</span><span class="lang-en">Google Meet · A personal Google account is all you need.</span></p>
+      <p class="lead" style="margin-top:14px"><span class="meet-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span id="guestPlatformText"></span></p>
     </section>
   </main>
-  <footer><span class="lang-vi">H — HENRY EDUTECH | Studio Workspace · Trạm điều phối Google Meet chính chủ 1-chạm</span><span class="lang-en">H — HENRY EDUTECH | Studio Workspace · 1-tap official Google Meet hub</span></footer>
+  <footer><span class="lang-vi">H — HENRY EDUTECH | Studio Workspace · Trạm Điều Phối Lớp Học Đa Nền Tảng (Multi-Platform Live Class Hub)</span><span class="lang-en">H — HENRY EDUTECH | Studio Workspace · Multi-Platform Live Class Hub</span></footer>
 <script src="../henry-i18n.js"></script>
 <script>
 (function () {
   'use strict';
 
   var MEET_KEY = 'henry_google_meet_url';
+  var PLATFORM_KEY = 'henry_live_classroom_platform';
+  var JITSI_ROOM_KEY = 'henry_jitsi_room_name';
   var NAME_KEY = 'henry_student_name';
 
   // Tu an thanh VI|EN khi nam trong iframe cua index.html + dong bo ngon ngu voi trang cha
@@ -143,18 +174,57 @@
   function store(key, value) { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch (e) {} }
   function read(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
 
-  // Chuan hoa: chap nhan URL day du, ten mien tran, hoac ma phong xxx-xxxx-xxx
-  function normalizeMeetUrl(value) {
+  // Nhan dien nen tang tu URL: Google Meet / Jitsi / Zoom / Teams / khac
+  function detectPlatform(url) {
+    var host = '';
+    try { host = new URL(url).hostname.toLowerCase(); }
+    catch (e) {
+      try { host = new URL('https://' + String(url || '')).hostname.toLowerCase(); } catch (e2) { return 'other'; }
+    }
+    if (host === 'meet.google.com') return 'google';
+    if (host === 'meet.jit.si' || host === 'jitsi.org') return 'jitsi';
+    return 'other';
+  }
+  function platformName(platform, viCustom, enCustom) {
+    if (platform === 'google') return t('Google Meet', 'Google Meet');
+    if (platform === 'jitsi') return t('Jitsi Meet 24/7', 'Jitsi Meet 24/7');
+    return viCustom || enCustom || t('lớp học trực tuyến của Thầy Henry', "Teacher Henry's online classroom");
+  }
+  // Chuan hoa URL da nen tang: Google Meet chap nhan ma phong xxx-xxxx-xxx;
+  // o tab Jitsi chap nhan ten phong tran; bat ky link https hop nao (Zoom/Teams/...)
+  // deu duoc chap nhan va Guest se tu nhan dien dung nen tang tu chinh URL.
+  function normalizeMeetUrl(value, platform) {
     var v = String(value || '').trim().replace(/\s+/g, '');
     if (!v) return '';
     if (/^[a-z]{3}-[a-z]{4}-[a-z]{3}$/i.test(v)) v = 'https://meet.google.com/' + v.toLowerCase();
+    else if (platform === 'jitsi' && !/[/?#.]/.test(v) && !/^https?:\/\//i.test(v)) {
+      v = jitsiUrlFromRoom(v);
+      if (!v) return '';
+    }
     else if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
     try {
       var u = new URL(v);
-      if (u.protocol !== 'https:' || u.hostname !== 'meet.google.com') return '';
+      if (u.protocol !== 'https:') return '';
+      if (!u.hostname || u.hostname.indexOf('.') === -1) return '';
       u.hash = '';
       return u.toString();
     } catch (e) { return ''; }
+  }
+  function randomRoomCode() {
+    var chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+    var code = '';
+    for (var i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+    return code;
+  }
+  function sanitizeJitsiRoom(value) {
+    var room = String(value || '').trim().replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60);
+    if (!room) return '';
+    if (!/^HenryEdutech_/i.test(room)) room = 'HenryEdutech_' + room;
+    return room;
+  }
+  function jitsiUrlFromRoom(room) {
+    var clean = sanitizeJitsiRoom(room);
+    return clean ? 'https://meet.jit.si/' + encodeURIComponent(clean) : '';
   }
 
   function setNotice(id, text, kind) {
@@ -175,9 +245,94 @@
   var currentText = document.getElementById('currentLinkText');
   var openBtn = document.getElementById('openMeetBtn');
   var copyBtn = document.getElementById('copyInviteBtn');
+  var jitsiInput = document.getElementById('jitsiRoomInput');
+  var openJitsiBtn = document.getElementById('openJitsiBtn');
+  var platformTabs = Array.prototype.slice.call(document.querySelectorAll('.platform-tab'));
+  var platformPanels = {
+    google: document.getElementById('platformPanelGoogle'),
+    jitsi: document.getElementById('platformPanelJitsi'),
+    other: document.getElementById('platformPanelOther')
+  };
+  var currentPlatform = read(PLATFORM_KEY) || 'google';
+  if (currentPlatform !== 'google' && currentPlatform !== 'jitsi' && currentPlatform !== 'other') currentPlatform = 'google';
+
+  var PLATFORM_UI = {
+    google: {
+      labelVi: 'Link phòng Google Meet cố định của Thầy', labelEn: "Teacher's permanent Google Meet room link",
+      placeholder: 'https://meet.google.com/xxx-xxxx-xxx',
+      errVi: 'Link chưa hợp lệ. Hãy dán link Google Meet dạng https://meet.google.com/... hoặc mã phòng xxx-xxxx-xxx.',
+      errEn: 'Invalid link. Paste a Google Meet link like https://meet.google.com/... or a room code xxx-xxxx-xxx.'
+    },
+    jitsi: {
+      labelVi: 'Link phòng Jitsi Meet 24/7 của Thầy', labelEn: "Teacher's Jitsi Meet 24/7 room link",
+      placeholder: 'https://meet.jit.si/HenryEdutech_xxxxxxxx',
+      errVi: 'Link chưa hợp lệ. Hãy sửa tên phòng Jitsi ở tab Jitsi hoặc dán link https://meet.jit.si/...',
+      errEn: 'Invalid link. Edit the Jitsi room name in the Jitsi tab or paste a https://meet.jit.si/... link.'
+    },
+    other: {
+      labelVi: 'Link phòng học trực tuyến khác của Thầy (Zoom / Teams /…)', labelEn: "Teacher's other online classroom link (Zoom / Teams /…)",
+      placeholder: 'https://zoom.us/j/... hoặc https://teams.microsoft.com/l/meetup-join/...',
+      errVi: 'Link chưa hợp lệ. Hãy dán một đường link phòng học https:// hợp lệ (Zoom, Teams hoặc nền tảng khác).',
+      errEn: 'Invalid link. Paste a valid https:// classroom link (Zoom, Teams, or another platform).'
+    }
+  };
+
+  function applyPlatformUI() {
+    var ui = PLATFORM_UI[currentPlatform] || PLATFORM_UI.google;
+    var labelViEl = document.getElementById('meetUrlLabel');
+    var labelEnEl = document.getElementById('meetUrlLabelEn');
+    if (labelViEl) labelViEl.textContent = ui.labelVi;
+    if (labelEnEl) labelEnEl.textContent = ui.labelEn;
+    meetInput.placeholder = ui.placeholder;
+    platformTabs.forEach(function (tab) {
+      var active = tab.getAttribute('data-platform') === currentPlatform;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (platformPanels[tab.getAttribute('data-platform')]) platformPanels[tab.getAttribute('data-platform')].hidden = !active;
+    });
+  }
+
+  function setPlatform(next, opts) {
+    opts = opts || {};
+    currentPlatform = next;
+    store(PLATFORM_KEY, next);
+    applyPlatformUI();
+    if (next === 'jitsi' && !opts.keepInput) {
+      var savedRoom = read(JITSI_ROOM_KEY);
+      var room = savedRoom || ('HenryEdutech_' + randomRoomCode());
+      if (jitsiInput) jitsiInput.value = room;
+      var jitsiUrl = jitsiUrlFromRoom(room);
+      if (jitsiUrl) meetInput.value = jitsiUrl;
+    }
+    refreshHost(!!opts.fromUser);
+    if (next === 'jitsi' && jitsiInput && typeof jitsiInput.focus === 'function') jitsiInput.focus();
+  }
+
+  platformTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { setPlatform(tab.getAttribute('data-platform'), { fromUser: true }); });
+  });
+
+  if (jitsiInput) {
+    jitsiInput.addEventListener('input', function () {
+      var clean = sanitizeJitsiRoom(jitsiInput.value);
+      if (clean) {
+        store(JITSI_ROOM_KEY, clean);
+        meetInput.value = jitsiUrlFromRoom(clean);
+      }
+      refreshHost(true);
+    });
+  }
+  if (openJitsiBtn) {
+    openJitsiBtn.addEventListener('click', function () {
+      var url = jitsiUrlFromRoom(jitsiInput ? jitsiInput.value : '');
+      if (!url) { setNotice('hostNotice', t('Hãy nhập tên phòng Jitsi trước khi mở phòng.', 'Enter a Jitsi room name before opening the room.'), 'error'); return; }
+      meetInput.value = url;
+      refreshHost(false);
+      window.open(url, '_blank', 'noopener');
+    });
+  }
 
   function refreshHost(fromInput) {
-    var url = normalizeMeetUrl(meetInput.value);
+    var url = normalizeMeetUrl(meetInput.value, currentPlatform);
     var hasSaved = !!read(MEET_KEY);
     savedPill.hidden = !(url && hasSaved && url === read(MEET_KEY));
     currentBox.hidden = !url;
@@ -185,21 +340,36 @@
     openBtn.disabled = !url;
     copyBtn.disabled = !url;
     if (!url) {
-      if (meetInput.value.trim()) setNotice('hostNotice', t('Link chưa hợp lệ. Hãy dán link Google Meet dạng https://meet.google.com/...', 'Invalid link. Paste a Google Meet link like https://meet.google.com/...'), 'error');
+      if (meetInput.value.trim()) {
+        var ui = PLATFORM_UI[currentPlatform] || PLATFORM_UI.google;
+        setNotice('hostNotice', t(ui.errVi, ui.errEn), 'error');
+      }
       else if (fromInput) setNotice('hostNotice', '', '');
       return '';
     }
     store(MEET_KEY, url);
+    store(PLATFORM_KEY, currentPlatform);
     savedPill.hidden = false;
-    if (fromInput) setNotice('hostNotice', t('Đã lưu link phòng cố định. Từ nay chỉ cần bấm “Mở Phòng Dạy”.', 'Permanent room link saved. Just tap “Open Classroom” from now on.'), 'ok');
+    if (fromInput) setNotice('hostNotice', t('Đã lưu link phòng cố định trên nền tảng đã chọn. Từ nay chỉ cần bấm “Mở Phòng Dạy”.', 'Permanent room link saved on the selected platform. Just tap “Open Classroom” from now on.'), 'ok');
     return url;
   }
 
-  meetInput.addEventListener('input', function () { refreshHost(true); });
+  meetInput.addEventListener('input', function () {
+    if (currentPlatform === 'jitsi') {
+      try {
+        var parsed = new URL(meetInput.value.trim());
+        if (parsed.hostname === 'meet.jit.si' || parsed.hostname === 'jitsi.org') {
+          var room = decodeURIComponent(parsed.pathname.replace(/^\//, '')).split('/')[0];
+          if (room) { store(JITSI_ROOM_KEY, room); if (jitsiInput) jitsiInput.value = room; }
+        }
+      } catch (e) {}
+    }
+    refreshHost(true);
+  });
   meetInput.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !openBtn.disabled) openMeetBtnClick(); });
 
   function openMeetBtnClick() {
-    var url = normalizeMeetUrl(meetInput.value);
+    var url = normalizeMeetUrl(meetInput.value, currentPlatform);
     if (!url) return;
     window.open(url, '_blank', 'noopener');
   }
@@ -221,23 +391,25 @@
 
   function buildInviteText(meetUrl) {
     var base = window.location.origin + window.location.pathname;
-    var inviteUrl = base + '?meet=' + encodeURIComponent(meetUrl);
+    var inviteUrl = base + '?role=guest&meet=' + encodeURIComponent(meetUrl);
+    var actualPlatform = detectPlatform(meetUrl);
     if (isEn()) {
       return '💌 INVITATION — Teacher Henry\'s Online Classroom\n\n' +
-        'Hello! Teacher Henry warmly invites you to join our online class on Google Meet.\n' +
+        'Hello! Teacher Henry warmly invites you to join our online class on ' + platformName(actualPlatform, '', 'Teacher Henry\'s online classroom') + '.\n' +
         '👉 Tap here to join in 1 click: ' + inviteUrl + '\n\n' +
-        'See you in class! — HENRY EDUTECH · Studio Workspace';
+        'See you in class! — H — HENRY EDUTECH | Studio Workspace · Multi-Platform Live Class Hub';
     }
     return '💌 THƯ MỜI — Lớp Học Trực Tuyến của Thầy Henry\n\n' +
-      'Xin chào em! Thầy Henry trân trọng mời em vào lớp học trực tuyến trên Google Meet.\n' +
+      'Xin chào em! Thầy Henry trân trọng mời em vào lớp học trực tuyến trên ' + platformName(actualPlatform, 'lớp học trực tuyến của Thầy Henry', '') + '.\n' +
       '👉 Bấm vào đây để vào lớp ngay (1 chạm): ' + inviteUrl + '\n\n' +
-      'Hẹn gặp em trong lớp! — H — HENRY EDUTECH | Studio Workspace';
+      'Hẹn gặp em trong lớp! — H — HENRY EDUTECH | Studio Workspace · Trạm Điều Phối Lớp Học Đa Nền Tảng';
   }
 
   function copyInvite() {
-    var url = normalizeMeetUrl(meetInput.value);
+    var url = normalizeMeetUrl(meetInput.value, currentPlatform);
     if (!url) {
-      setNotice('hostNotice', t('Hãy dán link Google Meet hợp lệ trước khi sao chép thiệp mời.', 'Paste a valid Google Meet link before copying the invitation.'), 'error');
+      var ui = PLATFORM_UI[currentPlatform] || PLATFORM_UI.google;
+      setNotice('hostNotice', t('Hãy dán link phòng học hợp lệ trên nền tảng đã chọn trước khi sao chép thiệp mời. ' + ui.errVi, 'Paste a valid classroom link on the selected platform before copying the invitation. ' + ui.errEn), 'error');
       meetInput.focus();
       return;
     }
@@ -258,18 +430,27 @@
   }
   copyBtn.addEventListener('click', copyInvite);
 
-  // ---- Che do: Guest khi co ?meet=..., nguoc lai Host mac dinh ----
+  // ---- Che do Guest 1-cham: ?role=guest&meet=<encodedUrl> (chap nhan ca link cu ?meet=...) ----
   var hostCard = document.getElementById('hostCard');
   var guestCard = document.getElementById('guestCard');
   var nameInput = document.getElementById('studentNameInput');
   var joinBtn = document.getElementById('joinMeetBtn');
   var gMeet = guestMeetUrl();
+  var gPlatform = gMeet ? detectPlatform(gMeet) : '';
 
   if (gMeet) {
     hostCard.hidden = true;
     guestCard.hidden = false;
-    document.title = t('H — HENRY EDUTECH | Thiệp Mời Lớp Học Trực Tuyến', 'H — HENRY EDUTECH | Online Classroom Invitation');
+    document.title = t('H — HENRY EDUTECH | Thiệp Mời Học Viên 1-Chạm', 'H — HENRY EDUTECH | 1-Tap Student Invitation');
     joinBtn.href = gMeet;
+    var guestPlatformEl = document.getElementById('guestPlatformText');
+    if (guestPlatformEl) {
+      guestPlatformEl.textContent = gPlatform === 'google'
+        ? t('Google Meet · Vào lớp bằng tài khoản Google cá nhân là đủ.', 'Google Meet · A personal Google account is all you need.')
+        : gPlatform === 'jitsi'
+          ? t('Jitsi Meet 24/7 · Mở ngay trên trình duyệt, không cần cài đặt.', 'Jitsi Meet 24/7 · Opens right in your browser, no install needed.')
+          : t('Nền tảng lớp học trực tuyến của Thầy Henry · Bấm nút bên trên để vào lớp ngay.', "Teacher Henry's online classroom platform · Tap the button above to join now.");
+    }
     nameInput.value = read(NAME_KEY);
     nameInput.addEventListener('input', function () {
       store(NAME_KEY, nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 60));
@@ -283,11 +464,28 @@
         return;
       }
       store(NAME_KEY, name);
-      setNotice('guestNotice', t('Chúc em học vui cùng Thầy Henry! Đang mở Google Meet...', 'Have a great lesson with Teacher Henry! Opening Google Meet...'), 'ok');
+      joinBtn.href = gMeet;
+      setNotice('guestNotice', t('Chúc em học vui cùng Thầy Henry! Đang mở phòng học...', 'Have a great lesson with Teacher Henry! Opening your classroom...'), 'ok');
     });
   } else {
-    var savedMeet = normalizeMeetUrl(read(MEET_KEY));
-    if (savedMeet) meetInput.value = savedMeet;
+    // Chua co lua chon nen tang da luu: tu nhan dien tab theo link phong da luu truoc do
+    if (!read(PLATFORM_KEY) && read(MEET_KEY)) currentPlatform = detectPlatform(read(MEET_KEY));
+    applyPlatformUI();
+    var savedMeet = normalizeMeetUrl(read(MEET_KEY), currentPlatform);
+    if (savedMeet) {
+      meetInput.value = savedMeet;
+      if (currentPlatform === 'jitsi') {
+        try {
+          var savedRoom = decodeURIComponent(new URL(savedMeet).pathname.replace(/^\//, '')).split('/')[0];
+          if (savedRoom) { store(JITSI_ROOM_KEY, savedRoom); if (jitsiInput) jitsiInput.value = savedRoom; }
+        } catch (e) {}
+      }
+    } else if (currentPlatform === 'jitsi') {
+      var initialRoom = read(JITSI_ROOM_KEY) || ('HenryEdutech_' + randomRoomCode());
+      if (jitsiInput) jitsiInput.value = initialRoom;
+      var initialJitsiUrl = jitsiUrlFromRoom(initialRoom);
+      if (initialJitsiUrl) meetInput.value = initialJitsiUrl;
+    }
     refreshHost(false);
   }
 })();
