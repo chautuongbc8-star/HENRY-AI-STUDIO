@@ -4,336 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
-<title>H — HENRY EDUTECH | Studio Workspace · Google Meet Live Class</title>
+<title>H — HENRY EDUTECH | Studio Workspace · Live Class</title>
 <style>
-:root{color-scheme:light;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172033;background:#f5f7fb;--ink:#111827;--muted:#748096;--line:#e7eaf0;--brand-dark:#4546c4;--blue:#1a73e8;--blue-dark:#1765cc;--green:#00832e;--green-dark:#006a27;--red:#d93025;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}
-[hidden]{display:none!important}html[lang="vi"] .lang-en,html[lang="en"] .lang-vi{display:none!important}
-.icon-library{position:absolute;width:0;height:0;overflow:hidden}
-.icon{display:inline-block;width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
-.page{width:min(720px,100%);margin:0 auto;padding:28px 18px 44px}body.embedded .page{padding-top:16px}body.embedded .lang-wrap{display:none!important}
-.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand-mark{display:grid;width:46px;height:46px;flex:0 0 auto;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(145deg,#6d6ef0,var(--brand-dark));font-size:23px;font-weight:850;box-shadow:0 8px 20px #5b5ce238}
+:root{color-scheme:light;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172033;background:#f5f7fb;--ink:#111827;--muted:#748096;--line:#e7eaf0;--brand-dark:#4546c4;font-synthesis:none}
+*{box-sizing:border-box}html[lang="vi"] .lang-en,html[lang="en"] .lang-vi{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px 18px}
+.page{width:min(640px,100%);text-align:center}
+.brand-mark{display:grid;width:84px;height:84px;margin:0 auto 18px;place-items:center;border-radius:24px;color:#4f46e5;background:#eef2ff;border:1px solid #dfe1fb}
+.brand-mark svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .brand-name{margin:0;font-size:13px;font-weight:850;letter-spacing:.04em}
-.brand-sub{margin:2px 0 0;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.top-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
-.btn-preview{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px dashed #c7d2fe;border-radius:999px;color:#4338ca;background:#eef2ff;font-size:11px;font-weight:750}
-.btn-preview:hover{background:#e0e7ff}
-.card{padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 34px #1720330d}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:5px 10px;border:1px solid #dfe1fb;border-radius:999px;color:#4b50ba;background:#f5f5ff;font-size:9px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-h1{margin:0;color:var(--ink);font-size:clamp(23px,4vw,30px);line-height:1.25;letter-spacing:-.03em}
-.lead{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.65}
-.field-label{display:block;margin:0 0 6px;color:#39445a;font-size:12px;font-weight:750}
-.field{width:100%;min-height:44px;padding:10px 12px;border:1px solid #dfe3eb;border-radius:12px;color:#243047;background:#fff;font-size:13px}
-.field:focus{outline:3px solid #818cf822;border-color:#818cf8}.field::placeholder{color:#98a2b3}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border:1px solid #e2e5ed;border-radius:12px;color:#354158;background:#fff;font-size:14px;font-weight:750;text-decoration:none;transition:background .15s,border-color .15s}
-.btn:hover{border-color:#c6c7f7;color:#4f46e5}
-.btn-block{width:100%}.btn-ghost{border-color:#c7d2fe;color:#4338ca;background:#eef2ff}
-.btn-ghost:hover{border-color:#a5b4fc;color:#3730a3;background:#e0e7ff}
-.btn-meet{border-color:var(--blue);color:#fff;background:var(--blue);min-height:52px;font-size:15px;box-shadow:0 8px 22px #1a73e833}
-.btn-meet:hover{border-color:var(--blue-dark);color:#fff;background:var(--blue-dark)}
-.btn-join{border-color:var(--green);color:#fff;background:var(--green);min-height:60px;font-size:17px;box-shadow:0 10px 26px #00832e33;width:100%}
-.btn-join:hover{border-color:var(--green-dark);color:#fff;background:var(--green-dark)}
-.btn-small{min-height:40px;padding:8px 12px;font-size:12px}
-.btn:disabled{cursor:not-allowed;opacity:.5;box-shadow:none}
-.actions{display:grid;gap:10px;margin-top:18px}
-.notice{min-height:20px;margin:10px 0 0;color:#526078;font-size:12px;line-height:1.55}
-.notice.ok{color:#047857}.notice.error{color:#be123c}
-.section-title{display:flex;align-items:center;gap:8px;margin:26px 0 4px;color:var(--ink);font-size:14px;font-weight:850}
-.section-desc{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.6}
-.session-row{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fbfcff;margin-bottom:10px}
-.session-row.is-live{border-color:#fda4af;background:#fff1f2;box-shadow:inset 0 0 0 1px #fda4af}
-.session-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.session-name{color:#39445a;font-size:12px;font-weight:850}.session-time{color:var(--muted);font-size:11px;font-weight:700}
-.live-badge{display:none;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;color:#fff;background:var(--red);font-size:10px;font-weight:850;letter-spacing:.06em}
-.session-row.is-live .live-badge{display:inline-flex}
-.live-dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.session-inputs{display:grid;grid-template-columns:1fr auto;gap:8px}
-.btn-live-set{min-height:40px}
-.session-row.is-live .btn-live-set{border-color:#fecdd3;color:#be123c;background:#ffe4e6}
-.timer-box{margin-top:10px;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-align:center}
-.timer-display{color:var(--ink);font-size:clamp(34px,8vw,48px);font-weight:850;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.1}
-.timer-session{color:#2563eb;font-size:12px;font-weight:800;margin-top:2px}
-.timer-next{color:var(--muted);font-size:12px;margin-top:4px}
-.timer-btns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.breakout-box{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fbfcff}
-.breakout-row{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:8px}
-.breakout-row .field{min-height:40px}
-.breakout-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
-.breakout-toggle strong{color:#1e40af;font-size:13px}
-.switch{position:relative;width:48px;height:27px;flex:0 0 auto;border:0;border-radius:999px;background:#cbd5e1;transition:background .2s}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0003;transition:left .2s}
-.switch[aria-checked="true"]{background:var(--green)}.switch[aria-checked="true"]::after{left:24px}
-.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.guest-avatar{display:grid;width:58px;height:58px;margin-bottom:16px;place-items:center;border-radius:18px;color:#fff;background:linear-gradient(145deg,#34a853,var(--green-dark));font-size:27px;font-weight:850;box-shadow:0 10px 24px #00832e2e}
-.meet-dots{display:inline-flex;gap:5px;align-items:center}.meet-dots i{width:8px;height:8px;border-radius:50%}
-.meet-dots i:nth-child(1){background:#ea4335}.meet-dots i:nth-child(2){background:#fbbc04}.meet-dots i:nth-child(3){background:#34a853}.meet-dots i:nth-child(4){background:#4285f4}
-.steps{margin:20px 0 0;padding:16px 18px;border:1px solid #edf0f5;border-radius:14px;background:#fbfcff}
-.steps h2{margin:0 0 8px;color:var(--ink);font-size:12px}.steps ol{margin:0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.75}.steps strong{color:#39445a}
-footer{margin-top:18px;color:#98a2b3;text-align:center;font-size:10px;line-height:1.6}
-@media(max-width:520px){.page{padding:18px 12px 36px}.card{padding:22px 18px;border-radius:16px}.brand-name{font-size:12px}.session-inputs{grid-template-columns:1fr}.room-grid{grid-template-columns:1fr}.topbar{flex-wrap:wrap}}
+.brand-sub{margin:4px 0 22px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.card{padding:38px 28px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 34px #1720330d}
+.badge{display:inline-flex;margin:0 0 12px;padding:5px 12px;border:1px solid #dfe1fb;border-radius:999px;color:#4b50ba;background:#f5f5ff;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:0;color:var(--ink);font-size:clamp(28px,6vw,40px);line-height:1.15;letter-spacing:-.03em}
+.status{margin:10px 0 0;color:#4f46e5;font-size:14px;font-weight:800}
+.lead{margin:8px auto 0;max-width:460px;color:var(--muted);font-size:13px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:24px;min-height:48px;padding:12px 20px;border:1px solid #4546c4;border-radius:12px;color:#fff;background:#4546c4;font-size:14px;font-weight:750;text-decoration:none}
+.btn:hover{background:#3730a3;border-color:#3730a3}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+footer{margin-top:18px;color:#98a2b3;font-size:10px}
 </style>
 </head>
 <body>
-<svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<symbol id="lc-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
-<symbol id="lc-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="lc-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-<symbol id="lc-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-<symbol id="lc-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
-<symbol id="lc-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol>
-<symbol id="lc-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="lc-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
-<symbol id="lc-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
-<symbol id="lc-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
-<symbol id="lc-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-<symbol id="lc-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-</svg>
-<div class="page">
-<header class="topbar">
-<div class="brand"><div class="brand-mark" aria-hidden="true">H</div><div>
+<main class="page">
+<div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></div>
 <p class="brand-name">H — HENRY EDUTECH | Studio Workspace</p>
-<p class="brand-sub"><span class="lang-vi">Phòng Học Google Meet của Thầy Henry</span><span class="lang-en">Teacher Henry's Google Meet Classroom</span></p>
-</div></div>
-<div class="top-actions">
-<div class="lang-wrap"><button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button></div>
-<button id="previewGuestBtn" class="btn-preview" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-eye"></use></svg><span class="lang-vi">Xem thử Thiệp mời Khách / Guest</span><span class="lang-en">Preview Guest Invitation</span></button>
-</div>
-</header>
-<main>
-<section id="hostCard" class="card" aria-labelledby="hostTitle">
-<p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span>CHỦ PHÒNG · HOST</span></p>
-<h1 id="hostTitle"><span class="lang-vi">Lớp Học Google Meet Liên Hoàn 180 Phút</span><span class="lang-en">180-Minute Linked Google Meet Class</span></h1>
-<p class="lead"><span class="lang-vi">Sẵn sàng phục vụ: Thầy Henry. Lưu sẵn 3 phiên Google Meet cố định, đánh dấu phiên đang LIVE và gửi thiệp mời 1 chạm cho học viên — vượt giới hạn 60 phút của Google Meet miễn phí.</span><span class="lang-en">Ready, Teacher Henry. Save 3 permanent Google Meet sessions, mark the LIVE session and send a 1-tap invitation — beyond the free 60-minute limit.</span></p>
-<h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">Chiến Thuật Xa Luân Chiến — 3 Phiên Liên Hoàn</span><span class="lang-en">Relay Strategy — 3 Linked Sessions</span></h2>
-<p class="section-desc"><span class="lang-vi">Lưu 3 link phòng cố định. Đánh dấu phiên đang diễn ra để thiệp mời học viên luôn trỏ đúng phiên LIVE. Chuông nhẹ sẽ kêu ở phút 55 trong mỗi phiên để nhắc chuyển phiên.</span><span class="lang-en">Save 3 permanent room links. Mark the live session so student invitations always point to the right LIVE room. A soft bell rings at minute 55 of each session.</span></p>
-<div id="sessionsWrap"></div>
-<div class="timer-box">
-<p class="field-label" style="text-align:center"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-clock"></use></svg> <span class="lang-vi">Đồng hồ buổi dạy · Session Timer</span><span class="lang-en">Session Timer</span></p>
-<div id="timerDisplay" class="timer-display" aria-live="off">00:00:00</div>
-<div id="timerSession" class="timer-session"><span class="lang-vi">Phiên 1 · 0–60 phút</span><span class="lang-en">Session 1 · 0–60 min</span></div>
-<div id="timerNext" class="timer-next"></div>
-<div class="timer-btns">
-<button id="timerStartBtn" class="btn btn-ghost btn-small" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-play"></use></svg><span class="lang-vi">Bắt đầu</span><span class="lang-en">Start</span></button>
-<button id="timerPauseBtn" class="btn btn-small" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-pause"></use></svg><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span></button>
-<button id="timerResetBtn" class="btn btn-small" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-reset"></use></svg><span class="lang-vi">Đặt lại</span><span class="lang-en">Reset</span></button>
-</div>
-</div>
-<h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Chia phòng thảo luận nhóm (Nhóm 1 – Nhóm 4)</span><span class="lang-en">Breakout Rooms (Groups 1–4)</span></h2>
-<p class="section-desc"><span class="lang-vi">Lưu sẵn 4 link phòng nhóm nhỏ. Khi bật “Đang mở thảo luận nhóm”, thiệp mời học viên sẽ tự hiện các nút vào nhóm tương ứng.</span><span class="lang-en">Save 4 small-group room links. When “Group discussion open” is on, the student invitation automatically shows the group join buttons.</span></p>
-<details class="breakout-box"><summary style="cursor:pointer;font-size:13px;font-weight:800;color:#39445a"><span class="lang-vi">Mở cấu hình 4 phòng nhóm</span><span class="lang-en">Open the 4 group-room settings</span></summary>
-<div id="breakoutWrap" style="margin-top:14px"></div>
-</details>
-<div class="breakout-toggle" style="margin-top:10px"><strong><span class="lang-vi">Đang mở thảo luận nhóm</span><span class="lang-en">Group discussion open</span></strong><button id="breakoutToggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Đang mở thảo luận nhóm"></button></div>
-<div class="actions">
-<button id="openLiveBtn" class="btn btn-meet btn-block" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">▶ Mở Phòng Đang LIVE</span><span class="lang-en">▶ Open LIVE Room</span></button>
-<button id="copyInviteBtn" class="btn btn-block" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-copy"></use></svg><span class="lang-vi">📋 Sao chép Thiệp Mời cho Học Viên</span><span class="lang-en">📋 Copy Student Invitation</span></button>
-</div>
-<p id="hostNotice" class="notice" role="status" aria-live="polite"></p>
-<section class="steps"><h2><span class="lang-vi">Cách dùng nhanh</span><span class="lang-en">Quick start</span></h2><ol>
-<li><span class="lang-vi"><strong>Dán 3 link phiên:</strong> bấm “Tạo link mới” cạnh mỗi phiên để tạo phòng trên meet.google.com, rồi dán link cố định vào. Link tự lưu vĩnh viễn.</span><span class="lang-en"><strong>Paste 3 session links:</strong> tap “New link” beside each session to create a room at meet.google.com, then paste the permanent link. Saved forever.</span></li>
-<li><span class="lang-vi"><strong>Bắt đầu buổi dạy:</strong> bấm Bắt đầu đồng hồ, đánh dấu phiên đang LIVE. Ở phút 55 có chuông nhẹ nhắc chuyển phiên tiếp theo.</span><span class="lang-en"><strong>Start the lesson:</strong> press Start on the timer and mark the LIVE session. A soft bell at minute 55 reminds you to switch.</span></li>
-<li><span class="lang-vi"><strong>Chia nhóm:</strong> lưu 4 link nhóm nhỏ rồi bật công tắc thảo luận — học viên thấy ngay nút vào Nhóm 1/2/3/4 trên thiệp mời.</span><span class="lang-en"><strong>Break out:</strong> save 4 group links, switch discussion on — students instantly see Group 1/2/3/4 buttons on their invitation.</span></li>
-<li><span class="lang-vi"><strong>Gửi thiệp mời:</strong> sao chép thiệp mời dán vào Zalo, hoặc bấm “👁 Xem thử” ở góc trên để kiểm tra giao diện học viên.</span><span class="lang-en"><strong>Send invitations:</strong> copy the invitation into Zalo, or tap “👁 Preview” at the top to check the student view.</span></li>
-</ol></section>
+<p class="brand-sub">Live Class</p>
+<section class="card">
+<p class="badge"><span class="lang-vi">Sắp ra mắt</span><span class="lang-en">Coming Soon</span></p>
+<h1>Live Class</h1>
+<p class="status"><span class="lang-vi">Coming Soon / Đang tái thiết kế từ đầu</span><span class="lang-en">Coming Soon / Being rebuilt from scratch</span></p>
+<p class="lead"><span class="lang-vi">Không gian lớp học trực tuyến đang được tái thiết kế hoàn toàn để mang lại trải nghiệm học tập nhẹ nhàng, ổn định và sang trọng hơn. Thầy Henry sẽ sớm quay trở lại!</span><span class="lang-en">The online classroom is being completely redesigned for a lighter, more stable and elegant learning experience. Teacher Henry will be back very soon!</span></p>
+<a class="btn" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M9 21V12h6v9"/></svg><span class="lang-vi">Quay về Tổng quan (Overview)</span><span class="lang-en">Back to Overview</span></a>
 </section>
-<section id="guestCard" class="card" aria-labelledby="guestTitle" hidden>
-<div class="guest-avatar" aria-hidden="true">H</div>
-<p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-send"></use></svg><span class="lang-vi">Thiệp mời lớp học Google Meet</span><span class="lang-en">Google Meet classroom invitation</span></p>
-<h1 id="guestTitle"><span class="lang-vi">Chào mừng em vào lớp của Thầy Henry!</span><span class="lang-en">Welcome to Teacher Henry's class!</span></h1>
-<p class="lead"><span class="lang-vi">Thầy Henry mời em vào lớp học Google Meet. Nhập tên của em rồi bấm nút bên dưới để vào phòng đang diễn ra ngay.</span><span class="lang-en">Teacher Henry invites you to the Google Meet class. Enter your name and tap below to join the live room right away.</span></p>
-<label class="field-label" for="studentNameInput" style="margin-top:18px"><span class="lang-vi">Tên học viên</span><span class="lang-en">Student name</span></label>
-<input id="studentNameInput" class="field" type="text" autocomplete="name" maxlength="60" placeholder="Ví dụ: Nguyễn Minh Anh">
-<div class="actions">
-<a id="joinMeetBtn" class="btn btn-join" href="#" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-video"></use></svg><span class="lang-vi">🚀 Vào Lớp Ngay</span><span class="lang-en">🚀 Join Class Now</span></a>
-</div>
-<div id="guestBreakout" hidden>
-<h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Vào phòng thảo luận nhóm</span><span class="lang-en">Join your breakout room</span></h2>
-<div id="guestRoomGrid" class="room-grid"></div>
-</div>
-<p id="guestNotice" class="notice" role="status" aria-live="polite"></p>
-<p class="lead" style="margin-top:14px"><span class="meet-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span id="guestPlatformText"></span></p>
-</section>
+<footer>H — HENRY EDUTECH | Studio Workspace · Live Class</footer>
 </main>
-<footer><span>H — HENRY EDUTECH | Studio Workspace · Google Meet Live Class</span></footer>
-</div>
 <script src="../henry-i18n.js"></script>
 <script>
-(function () {
-  'use strict';
-  var S_KEY='henry_meet_sessions_v1', L_KEY='henry_meet_live_v1', R_KEY='henry_meet_rooms_v1', B_KEY='henry_meet_breakout_on_v1', NAME_KEY='henry_student_name', OLD_MEET_KEY='henry_google_meet_url';
-  if (window.self!==window.top){document.body.classList.add('embedded');try{var sync=function(){var p=window.parent.HenryI18n?window.parent.HenryI18n.getLanguage():window.parent.document.documentElement.lang;if(p&&window.HenryI18n)window.HenryI18n.setLanguage(p);};sync();new MutationObserver(sync).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(e){}}
-  function isEn(){return !!(window.HenryI18n&&window.HenryI18n.getLanguage()==='en');}
-  function t(vi,en){return isEn()?en:vi;}
-  function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}
-  function read(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
-  function readJSON(k,fb){try{var v=JSON.parse(read(k));return Array.isArray(v)?v:fb;}catch(e){return fb;}}
-  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
-  function setNotice(id,text,kind){var el=document.getElementById(id);if(!el)return;el.textContent=text||'';el.className='notice'+(kind?' '+kind:'');}
-  function normalizeMeetUrl(value){
-    var v=String(value||'').trim().replace(/\s+/g,'');if(!v)return '';
-    if(/^[a-z]{3}-[a-z]{4}-[a-z]{3}$/i.test(v))v='https://meet.google.com/'+v.toLowerCase();
-    else if(!/^https?:\/\//i.test(v))v='https://'+v;
-    try{var u=new URL(v);if(u.protocol!=='https:')return '';if(u.hostname.toLowerCase()!=='meet.google.com')return '';u.hash='';return u.toString();}catch(e){return '';}
-  }
-  var sessions=readJSON(S_KEY,['','','']);
-  while(sessions.length<3)sessions.push('');
-  sessions=sessions.slice(0,3).map(function(x){return normalizeMeetUrl(x);});
-  if(!sessions[0]&&!sessions[1]&&!sessions[2]){var old=normalizeMeetUrl(read(OLD_MEET_KEY));if(old)sessions[0]=old;}
-  var rooms=readJSON(R_KEY,['','','','']);
-  while(rooms.length<4)rooms.push('');rooms=rooms.slice(0,4).map(function(x){return normalizeMeetUrl(x);});
-  var liveIdx=parseInt(read(L_KEY),10);if(!(liveIdx>=0&&liveIdx<3))liveIdx=0;
-  var breakoutOn=read(B_KEY)==='1';
-  var SESSIONS=[{vi:'Phiên 1',en:'Session 1',range:'0–60 phút · 0–60 min'},{vi:'Phiên 2',en:'Session 2',range:'60–120 phút · 60–120 min'},{vi:'Phiên 3',en:'Session 3',range:'120–180 phút · 120–180 min'}];
-  function saveState(){
-    store(S_KEY,JSON.stringify(sessions));store(L_KEY,String(liveIdx));store(R_KEY,JSON.stringify(rooms));store(B_KEY,breakoutOn?'1':'0');
-    var lu=liveUrl();var ob=document.getElementById('openLiveBtn');if(ob)ob.disabled=!lu;
-  }
-  function liveUrl(){return sessions[liveIdx]||sessions[0]||sessions[1]||sessions[2]||'';}
-  function liveIndexEffective(){if(sessions[liveIdx])return liveIdx;for(var i=0;i<3;i++)if(sessions[i])return i;return liveIdx;}
-  var wrap=document.getElementById('sessionsWrap');
-  if(wrap){
-    wrap.innerHTML=sessions.map(function(url,i){
-      return '<div class="session-row'+(i===liveIdx?' is-live':'')+'" data-session="'+i+'">'
-      +'<div class="session-head"><span><span class="session-name"><span class="lang-vi">'+SESSIONS[i].vi+'</span><span class="lang-en">'+SESSIONS[i].en+'</span></span> <span class="session-time">'+SESSIONS[i].range+'</span></span>'
-      +'<span class="live-badge"><span class="live-dot"></span>LIVE · <span class="lang-vi">Đang diễn ra</span><span class="lang-en">Live now</span></span></span></div>'
-      +'<label class="field-label" for="sessionInput'+i+'"><span class="lang-vi">Link phòng Google Meet · Phiên '+(i+1)+'</span><span class="lang-en">Google Meet room link · Session '+(i+1)+'</span></label>'
-      +'<div class="session-inputs"><input id="sessionInput'+i+'" class="field" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://meet.google.com/xxx-xxxx-xxx" value="'+esc(url)+'">'
-      +'<span style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn btn-ghost btn-small" href="https://meet.google.com/new" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-plus"></use></svg><span class="lang-vi">Tạo link mới</span><span class="lang-en">New link</span></a>'
-      +'<button class="btn btn-small btn-live-set" type="button" data-live="'+i+'"><span class="lang-vi">Đánh dấu LIVE</span><span class="lang-en">Mark LIVE</span></button></span></div></div>';
-    }).join('');
-  }
-  var bWrap=document.getElementById('breakoutWrap');
-  if(bWrap){
-    bWrap.innerHTML=rooms.map(function(url,i){
-      return '<div class="breakout-row"><label class="field-label" style="margin:0" for="roomInput'+i+'"><span class="lang-vi">Nhóm '+(i+1)+'</span><span class="lang-en">Group '+(i+1)+'</span></label>'
-      +'<input id="roomInput'+i+'" class="field" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://meet.google.com/xxx-xxxx-xxx" value="'+esc(url)+'">'
-      +'<a class="btn btn-ghost btn-small" href="https://meet.google.com/new" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-plus"></use></svg><span class="lang-vi">Tạo link mới</span><span class="lang-en">New link</span></a></div>';
-    }).join('');
-  }
-function refreshLiveUI(){
-    Array.prototype.forEach.call(document.querySelectorAll('.session-row'),function(row){row.classList.toggle('is-live',parseInt(row.getAttribute('data-session'),10)===liveIdx);});
-    var tg=document.getElementById('breakoutToggle');if(tg)tg.setAttribute('aria-checked',breakoutOn?'true':'false');
-    saveState();
-  }
-  function bindInput(id,arr,i,kind){
-    var el=document.getElementById(id);if(!el)return;
-    el.addEventListener('input',function(){
-      var raw=el.value.trim();var n=normalizeMeetUrl(raw);arr[i]=n;
-      if(raw&&!n)setNotice('hostNotice',t('Link chưa hợp lệ. Hãy dán link Google Meet dạng https://meet.google.com/... hoặc mã phòng xxx-xxxx-xxx.','Invalid link. Paste a Google Meet link like https://meet.google.com/... or a room code xxx-xxxx-xxx.'),'error');
-      else if(n)setNotice('hostNotice',t('Đã lưu link Google Meet.','Google Meet link saved.'),'ok');
-      saveState();
-    });
-    el.addEventListener('keydown',function(e){if(e.key==='Enter'){var u=normalizeMeetUrl(el.value);if(u)window.open(u,'_blank','noopener');}});
-    void kind;
-  }
-  sessions.forEach(function(_,i){bindInput('sessionInput'+i,sessions,i,'s');});
-  rooms.forEach(function(_,i){bindInput('roomInput'+i,rooms,i,'r');});
-  Array.prototype.forEach.call(document.querySelectorAll('[data-live]'),function(btn){
-    btn.addEventListener('click',function(){
-      liveIdx=parseInt(btn.getAttribute('data-live'),10);
-      if(!sessions[liveIdx]){setNotice('hostNotice',t('Hãy dán link Google Meet cho phiên này trước khi đánh dấu LIVE.','Paste a Google Meet link for this session before marking it LIVE.'),'error');var inp=document.getElementById('sessionInput'+liveIdx);if(inp)inp.focus();refreshLiveUI();return;}
-      refreshLiveUI();
-      setNotice('hostNotice',t('Phiên '+(liveIdx+1)+' đang LIVE. Thiệp mời học viên sẽ trỏ tới phiên này.','Session '+(liveIdx+1)+' is LIVE. Student invitations will point here.'),'ok');
-    });
-  });
-  var toggleBtn=document.getElementById('breakoutToggle');
-  if(toggleBtn)toggleBtn.addEventListener('click',function(){breakoutOn=!breakoutOn;refreshLiveUI();setNotice('hostNotice',breakoutOn?t('Đã bật chia phòng thảo luận. Thiệp mời sẽ hiện Nhóm 1–4.','Breakout rooms on. Invitations will show Groups 1–4.'):t('Đã tắt chia phòng thảo luận.','Breakout rooms off.'),'ok');});
-  var openBtn=document.getElementById('openLiveBtn');
-  if(openBtn)openBtn.addEventListener('click',function(){var u=liveUrl();if(u)window.open(u,'_blank','noopener');});
-  function guestInviteUrl(){
-    var base=window.location.origin+window.location.pathname;
-    var p=new URLSearchParams();p.set('role','guest');
-    var u=liveUrl();if(u)p.set('meet',u);
-    if(breakoutOn){rooms.forEach(function(r,i){if(r)p.set('room'+(i+1),r);});if(rooms.some(function(r){return !!r;}))p.set('breakout','1');}
-    return base+'?'+p.toString();
-  }
-  function buildInviteText(){
-    var url=guestInviteUrl();var li=liveIndexEffective();
-    if(isEn())return '💌 INVITATION — Teacher Henry\'s Google Meet Class\n\nHello! Teacher Henry invites you to join our Google Meet class (Session '+(li+1)+' is LIVE now).\n👉 Tap here to join in 1 click: '+url+'\n\nSee you in class! — H — HENRY EDUTECH | Studio Workspace';
-    return '💌 THƯ MỜI — Lớp Học Google Meet của Thầy Henry\n\nXin chào em! Thầy Henry trân trọng mời em vào lớp học Google Meet (Phiên '+(li+1)+' đang diễn ra).\n👉 Bấm vào đây để vào lớp ngay (1 chạm): '+url+'\n\nHẹn gặp em trong lớp! — H — HENRY EDUTECH | Studio Workspace';
-  }
-  function copyFallback(v){var f=document.createElement('textarea');f.value=v;f.setAttribute('readonly','');f.style.position='fixed';f.style.opacity='0';document.body.appendChild(f);try{f.select();if(!document.execCommand('copy'))throw new Error('copy rejected');}finally{if(f.isConnected)f.remove();}}
-  var copyBtn=document.getElementById('copyInviteBtn');
-  if(copyBtn)copyBtn.addEventListener('click',function(){
-    if(!liveUrl()){setNotice('hostNotice',t('Hãy dán ít nhất 1 link Google Meet cho phiên đang LIVE trước khi sao chép thiệp mời.','Paste at least 1 Google Meet link for the LIVE session before copying the invitation.'),'error');return;}
-    var text=buildInviteText();
-    var done=function(){setNotice('hostNotice',t('✓ Đã sao chép thiệp mời! Hãy dán vào Zalo để gửi cho học viên.','✓ Invitation copied! Paste it into Zalo for your students.'),'ok');};
-    var fail=function(){setNotice('hostNotice',t('Không thể sao chép tự động. Hãy kiểm tra quyền clipboard của trình duyệt.','Could not copy automatically. Check your browser clipboard permission.'),'error');};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){try{copyFallback(text);done();}catch(e){fail();}});
-    else{try{copyFallback(text);done();}catch(e){fail();}}
-  });
-  var previewBtn=document.getElementById('previewGuestBtn');
-  if(previewBtn)previewBtn.addEventListener('click',function(){window.open(guestInviteUrl(),'_blank','noopener');});
-var elapsed=0,running=false,timerId=null,bellDone={};
-  var disp=document.getElementById('timerDisplay'),tSess=document.getElementById('timerSession'),tNext=document.getElementById('timerNext');
-  function pad(n){return (n<10?'0':'')+n;}
-  function fmt(s){s=Math.max(0,Math.floor(s));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);}
-  function ringBell(){
-    try{
-      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=new AC();
-      [880,1174.66].forEach(function(fr,i){
-        var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=fr;
-        var t0=ctx.currentTime+i*0.35;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.18,t0+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+1.1);
-        o.connect(g);g.connect(ctx.destination);o.start(t0);o.stop(t0+1.2);
-      });
-      setTimeout(function(){try{ctx.close();}catch(e){}},2200);
-    }catch(e){}
-  }
-  function renderTimer(){
-    if(disp)disp.textContent=fmt(elapsed);
-    var idx=elapsed>=7200?2:elapsed>=3600?1:0;
-    if(tSess){var s=idx+1;tSess.innerHTML='<span class="lang-vi">Phiên '+s+' · '+(idx*60)+'–'+((idx+1)*60)+' phút</span><span class="lang-en">Session '+s+' · '+(idx*60)+'–'+((idx+1)*60)+' min</span>';}
-    if(tNext){
-      var remain=(idx+1)*3600-elapsed;
-      if(elapsed>=10800)tNext.textContent=t('Đã hết 180 phút buổi học. Hẹn gặp lại em buổi sau!','180 minutes complete. See you next class!');
-      else tNext.textContent=t('Còn '+fmt(remain)+' trong phiên '+(idx+1)+' · Chuông nhắc chuyển phiên ở phút 55 mỗi phiên.','Remaining in Session '+(idx+1)+': '+fmt(remain)+' · Bell at minute 55 of each session.');
-    }
-    [3300,6900,10500].forEach(function(mark){
-      if(elapsed>=mark&&!bellDone[mark]){bellDone[mark]=true;ringBell();setNotice('hostNotice',t('🔔 Đã đến phút 55 của phiên — chuẩn bị chuyển sang phiên tiếp theo nhé Thầy!','🔔 Minute 55 — get ready to switch to the next session!'),'ok');}
-    });
-  }
-  function stopTick(){if(timerId){clearInterval(timerId);timerId=null;}}
-  var startBtn=document.getElementById('timerStartBtn'),pauseBtn=document.getElementById('timerPauseBtn'),resetBtn=document.getElementById('timerResetBtn');
-  if(startBtn)startBtn.addEventListener('click',function(){
-    if(running)return;running=true;
-    timerId=setInterval(function(){elapsed+=1;renderTimer();},1000);renderTimer();
-    setNotice('hostNotice',t('Đồng hồ buổi dạy đã bắt đầu.','Session timer started.'),'ok');
-  });
-  if(pauseBtn)pauseBtn.addEventListener('click',function(){running=false;stopTick();renderTimer();setNotice('hostNotice',t('Đã tạm dừng đồng hồ.','Timer paused.'),'ok');});
-  if(resetBtn)resetBtn.addEventListener('click',function(){running=false;stopTick();elapsed=0;bellDone={};renderTimer();setNotice('hostNotice',t('Đã đặt lại đồng hồ về 00:00:00.','Timer reset to 00:00:00.'),'ok');});
-  renderTimer();refreshLiveUI();
-var hostCard=document.getElementById('hostCard'),guestCard=document.getElementById('guestCard');
-  var nameInput=document.getElementById('studentNameInput'),joinBtn=document.getElementById('joinMeetBtn');
-  var qs;try{qs=new URLSearchParams(window.location.search);}catch(e){qs=new URLSearchParams();}
-  var gMeet=normalizeMeetUrl(qs.get('meet')||'');
-  if(qs.get('role')==='guest'||gMeet){
-    if(hostCard)hostCard.hidden=true;if(guestCard)guestCard.hidden=false;
-    var pv=document.getElementById('previewGuestBtn');if(pv)pv.hidden=true;
-    document.title=t('H — HENRY EDUTECH | Thiệp Mời Học Viên','H — HENRY EDUTECH | Student Invitation');
-    if(joinBtn&&gMeet)joinBtn.href=gMeet;
-    var gp=document.getElementById('guestPlatformText');
-    if(gp)gp.textContent=t('Google Meet · Vào lớp bằng tài khoản Google cá nhân là đủ.','Google Meet · A personal Google account is all you need.');
-    var gRooms=[1,2,3,4].map(function(n){return normalizeMeetUrl(qs.get('room'+n)||'');});
-    var gOn=qs.get('breakout')==='1'&&gRooms.some(function(x){return !!x;});
-    var gBox=document.getElementById('guestBreakout'),gGrid=document.getElementById('guestRoomGrid');
-    if(gOn&&gBox&&gGrid){
-      gBox.hidden=false;
-      gGrid.innerHTML=gRooms.map(function(url,i){
-        if(!url)return '';
-        return '<a class="btn btn-ghost" href="'+esc(url)+'" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-users"></use></svg><span class="lang-vi">Vào Nhóm '+(i+1)+'</span><span class="lang-en">Join Group '+(i+1)+'</span></a>';
-      }).join('');
-    }
-    if(nameInput){
-      nameInput.value=read(NAME_KEY);
-      nameInput.addEventListener('input',function(){store(NAME_KEY,nameInput.value.trim().replace(/\s+/g,' ').slice(0,60));if(nameInput.value.trim())setNotice('guestNotice','','');});
-    }
-    function needName(){var n=nameInput?nameInput.value.trim().replace(/\s+/g,' ').slice(0,60):'';if(!n){setNotice('guestNotice',t('Em hãy nhập tên của mình trước khi vào lớp nhé!','Please enter your name before joining the class!'),'error');if(nameInput)nameInput.focus();return false;}store(NAME_KEY,n);return true;}
-    if(joinBtn)joinBtn.addEventListener('click',function(e){if(!gMeet){e.preventDefault();setNotice('guestNotice',t('Thiệp mời chưa có link lớp học. Em hãy báo Thầy Henry nhé!','This invitation has no class link yet. Please tell Teacher Henry!'),'error');return;}if(!needName()){e.preventDefault();return;}joinBtn.href=gMeet;setNotice('guestNotice',t('Chúc em học vui cùng Thầy Henry! Đang mở phòng học...','Have a great lesson with Teacher Henry! Opening your classroom...'),'ok');});
-    if(gGrid)gGrid.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;if(!needName()){e.preventDefault();return;}setNotice('guestNotice',t('Đang mở phòng nhóm...','Opening your group room...'),'ok');});
-  }
+(function(){'use strict';var b=document.querySelector('.btn');if(b)b.addEventListener('click',function(e){try{if(window.self!==window.top){e.preventDefault();window.top.location.href='../index.html';}}catch(err){}});})();
 </script>
 </body>
 </html>
