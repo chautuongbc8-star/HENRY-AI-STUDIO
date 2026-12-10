@@ -3,207 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#3730a3">
+<meta name="theme-color" content="#1e3a8a">
 <title>HENRY EDUTECH | Flashcard Studio</title>
 <style>
-  :root{color-scheme:light;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#1e293b;background:#eef2ff;--ind:#4f46e5;--ind-d:#3730a3}
+  :root{color-scheme:light;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#1e293b;background:#eef2ff;--navy:#1e3a8a;--ind:#4f46e5}
   html,body{max-width:100%;box-sizing:border-box;overflow-x:hidden}
   *,*::before,*::after{box-sizing:border-box}
-  body{margin:0;min-height:100vh;width:100%;max-width:100%;overflow-x:hidden;background:linear-gradient(145deg,#f8fafc,#eef2ff 55%,#f1f5f9);font-synthesis:none;text-rendering:optimizeLegibility}
+  body{margin:0;min-height:100vh;width:100%;overflow-x:hidden;background:linear-gradient(145deg,#f8fafc,#eef2ff 55%,#f1f5f9);font-synthesis:none;text-rendering:optimizeLegibility}
   button,input,select{font:inherit;max-width:100%}
   button{cursor:pointer}
-  .wrap{max-width:min(880px,100%);margin:0 auto;padding:0 14px;box-sizing:border-box}
-  header{position:sticky;top:0;z-index:20;color:#fff;background:linear-gradient(120deg,#3730a3,#4f46e5 48%,#2563eb);box-shadow:0 5px 22px rgba(30,41,59,.18)}
-  .header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0}
-  .title-group h1{margin:0;font-size:19px;letter-spacing:.35px}
-  .title-group p{margin:3px 0 0;color:#dbeafe;font-size:12px}
-  .card-bar{background:rgba(255,255,255,.97);border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 3px 14px rgba(15,23,42,.05);padding:14px}
-  .lbl{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#64748b;margin-bottom:6px}
-  .sel{width:100%;min-height:38px;padding:8px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#1e293b;font-size:13px;font-weight:600}
-  .btn{border:1px solid transparent;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:700;transition:transform .12s,filter .12s,background .12s;white-space:nowrap}
-  .btn:hover{filter:brightness(1.06)} .btn:active{transform:scale(.98)}
-  .btn-primary{background:var(--ind);color:#fff}.btn-check{background:#059669;color:#fff}.btn-warn{background:#d97706;color:#fff}
-  .btn-light{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}.btn-gear{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);padding:6px 9px}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-  .seg{display:flex;gap:6px;flex-wrap:wrap}
-  .seg .btn{flex:1}
-  .on{background:var(--ind)!important;color:#fff!important;border-color:var(--ind)!important}
-  :focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .wrap{max-width:min(1240px,100%);margin:0 auto;padding:0 16px;box-sizing:border-box}
+  header{position:sticky;top:0;z-index:20;color:#fff;background:linear-gradient(120deg,#1e3a8a,#2563eb);box-shadow:0 5px 22px rgba(30,41,59,.18)}
+  .header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 0}
+  .title-group{display:flex;align-items:center;gap:12px;flex:1 1 300px;min-width:0}
+  .book-icon{display:flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:#fff;color:#2563eb;box-shadow:0 4px 12px rgba(15,23,42,.25)}
+  .title-group h1{margin:0;font-size:24px;letter-spacing:.3px;line-height:1.15}
+  .title-group p{margin:3px 0 0;color:#bfdbfe;font-size:12px}
+  .grade-select{margin-left:2px;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+  .grade-select option{color:#1e293b}
+  .audio-controls{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .audio-controls .lbl{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#bfdbfe;white-space:nowrap}
+  .audio-controls input[type=range]{width:130px;accent-color:#fff;cursor:pointer}
+  .btn{border:1px solid #cbd5e1;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:700;background:#fff;color:#334155;transition:transform .12s,filter .12s,background .12s;white-space:nowrap}
+  .btn:hover{filter:brightness(1.05)} .btn:active{transform:scale(.98)} .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-light{background:#eef2ff;color:#1e3a8a;border-color:#c7d2fe}
+  .on{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+  .btn-header{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn-header.on{background:#fff!important;color:#1e3a8a!important;border-color:#fff!important}
   .hidden{display:none!important}
-  .api-panel{margin-top:10px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
+  :focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .status{padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.35);color:#bbf7d0;font-size:11px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .status.error{background:#fff1f2;color:#be123c}
+  .api-panel{margin-top:10px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;color:#334155}
   .api-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
   .api-row input[type=password]{flex:1;min-width:140px;min-height:34px;padding:6px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px}
   .api-row select{min-height:34px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;max-width:100%}
-  .status{padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#bbf7d0;font-size:11px;font-weight:700}
-  .status.error{background:#fff1f2;color:#be123c}.status.cached{background:#e0f2fe;color:#0369a1}
-  .stage{margin:0;text-align:center}
-  .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-  .topbar .sel{flex:1 1 150px;min-width:0;width:auto}
-  .topbar .btn{flex:0 0 auto}
-  /* Single-face card: front/back are rendered into ONE element from the
-     current word only, so an example can never belong to another card. */
-  .card{position:relative;width:100%;max-width:100%;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:36px 22px;background:#fff;border:1px solid #e2e8f0;border-radius:22px;box-shadow:0 8px 26px rgba(15,23,42,.08);overflow:hidden;text-align:center;cursor:pointer}
-  .word-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;max-width:100%}
-  .back-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-width:100%}
-  .back-head .word{font-size:clamp(20px,5vw,28px)}
-  .badge-num{position:absolute;top:14px;left:18px;font-size:12px;font-weight:800;color:#6366f1;background:#eef2ff;padding:4px 11px;border-radius:999px}
-  .badge-mark{position:absolute;top:14px;right:18px;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px}
+</style>
+  .api-panel .status{background:#e0f2fe;color:#0369a1}
+  .pills-bar{background:rgba(255,255,255,.97);border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 3px 14px rgba(15,23,42,.05);padding:14px}
+  .lbl{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#64748b;margin-bottom:8px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{border:1px solid #e2e8f0;background:#fff;color:#334155;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;transition:background .15s,color .15s,transform .12s}
+  .pill:hover{background:#eff6ff}.pill:active{transform:scale(.96)}
+  .pill.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+  .pill:disabled{opacity:.4;cursor:not-allowed}
+  .unit-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 14px}
+  .unit-badge{background:#1e3a8a;color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.03em}
+  .unit-title{margin:0;font-size:clamp(20px,3.5vw,28px);font-weight:900;color:#1e1b4b}
+  .unit-tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .total-chip{background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:1024px){.grid3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid3{grid-template-columns:1fr}.title-group h1{font-size:20px}}
+  .vcard{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:1rem;box-shadow:0 4px 16px rgba(15,23,42,.06);padding:20px;cursor:pointer;transition:box-shadow .2s,transform .15s,border-color .2s;text-align:left}
+  .vcard:hover{box-shadow:0 10px 28px rgba(15,23,42,.12);transform:translateY(-2px)}
+  .vcard.open{border-color:#93c5fd;box-shadow:0 10px 28px rgba(30,58,138,.16)}
+  .vcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .num-badge{font-size:11px;font-weight:800;color:#1e3a8a;background:#dbeafe;padding:3px 10px;border-radius:999px}
+  .speaker{border:0;border-radius:999px;width:42px;height:42px;flex:0 0 auto;font-size:18px;background:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.35);transition:transform .12s}
+  .speaker:hover{transform:scale(1.08)} .speaker:active{transform:scale(.94)}
+  .speaker.small{width:34px;height:34px;font-size:14px;background:#1e3a8a}
+  .vword{margin:10px 0 2px;font-size:26px;font-weight:900;color:#0f172a;line-height:1.2;overflow-wrap:anywhere}
+  .vipa{font-size:16px;font-weight:700;color:#2563eb;overflow-wrap:anywhere}
+  .vpos{font-size:12px;font-weight:700;font-style:italic;color:#64748b;margin-top:2px}
+  .vmeaning-lbl{margin:14px 0 2px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+  .vmeaning{font-size:16px;font-weight:800;color:#0f172a;line-height:1.45;overflow-wrap:anywhere}
+  .vexpand{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease,margin .3s ease}
+  .vcard.open .vexpand{max-height:240px;opacity:1;margin-top:12px}
+  .vexample{font-size:14px;font-style:italic;color:#475569;line-height:1.55}
+  .vexample-row{display:flex;align-items:flex-start;gap:8px}
+  .vexample-row .speaker{margin-top:1px}
+  .badge-mark{position:absolute;top:14px;left:64px;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px}
   .badge-mark.known{background:#d1fae5;color:#065f46}.badge-mark.review{background:#fef3c7;color:#92400e}
-  .word{font-size:clamp(28px,7vw,46px);font-weight:900;color:#1e1b4b;line-height:1.15;overflow-wrap:anywhere}
-  .ipa{font-size:clamp(16px,4vw,20px);color:#6366f1;font-weight:700}
-  .meaning{font-size:clamp(18px,4.5vw,24px);font-weight:800;color:#0f172a;overflow-wrap:anywhere}
-  .example{font-size:clamp(14px,3.5vw,17px);font-style:italic;color:#475569;line-height:1.55;overflow-wrap:anywhere}
-  .pos{font-size:12px;font-weight:700;color:#64748b;font-style:italic}
-  .speaker{border:0;border-radius:999px;width:56px;height:56px;font-size:24px;background:var(--ind);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.4)}
-  .speaker.small{width:42px;height:42px;font-size:18px}
-  .mark-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
-  .nav-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-  .progress{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin:12px 0 6px}
-  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#4f46e5,#2563eb);transition:width .3s}
-  .hint{font-size:12px;color:#94a3b8}
-  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media(max-width:560px){.card{min-height:300px;padding:44px 14px 22px}.topbar .sel{flex:1 1 100px}}
+  .empty-state{text-align:center;padding:34px 12px;background:#fff;border:1px dashed #cbd5e1;border-radius:1rem;color:#64748b;font-weight:700}
 </style>
 </head>
 <body>
 <header><div class="wrap header-inner">
-  <div class="title-group" style="flex:1;min-width:160px"><h1>HENRY EDUTECH</h1><p>Studio Workspace · 🎴 Henry Flashcard Studio</p></div>
-  <button type="button" class="henry-language-toggle" data-language-toggle>🌐 VI | EN</button>
+  <div class="title-group">
+    <span class="book-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+    <div>
+      <h1 id="gradeTitle">Tiếng Anh 8</h1>
+      <p>Global Success • Tích hợp Web Speech API</p>
+    </div>
+    <select id="gradeSelect" class="grade-select" aria-label="Chọn khối lớp"></select>
+  </div>
+  <div class="audio-controls">
+    <span class="lbl" id="speedLabel">Tốc độ: 1.0x</span>
+    <input type="range" id="speedRange" min="0.6" max="1.2" step="0.1" value="1" aria-label="Tốc độ phát âm">
+    <button type="button" class="btn btn-header speed-btn" data-rate="0.6">0.6x</button>
+    <button type="button" class="btn btn-header speed-btn" data-rate="0.8">0.8x</button>
+    <button type="button" class="btn btn-header speed-btn on" data-rate="1">1.0x</button>
+    <button type="button" class="btn btn-header speed-btn" data-rate="1.2">1.2x</button>
+    <button type="button" id="voiceUSBtn" class="btn btn-header on" title="Giọng Mỹ">US 🇺🇸</button>
+    <button type="button" id="voiceUKBtn" class="btn btn-header" title="Giọng Anh">UK 🇬🇧</button>
+    <button type="button" class="henry-language-toggle" data-language-toggle>🌐 VI | EN</button>
+    <span id="ttsStatus" class="status" role="status" aria-live="polite">Sẵn sàng</span>
+  </div>
 </div></header>
-
-<main class="wrap" style="padding-top:16px;padding-bottom:34px;display:flex;flex-direction:column;gap:14px">
-  <!-- THANH TRÊN 1 HÀNG: Khối lớp + Unit + Xáo trộn + ⚙️ thu gọn -->
-  <section class="card-bar" aria-label="Chọn bài học">
-    <div class="topbar">
-      <select id="gradeSelect" class="sel" aria-label="Chọn khối lớp"></select>
-      <select id="unitSelect" class="sel" aria-label="Chọn Unit"></select>
-      <button type="button" id="shuffleBtn" class="btn btn-primary">🔀 Xáo trộn</button>
-      <button type="button" id="gearBtn" class="btn btn-light" title="Cài đặt giọng đọc / ElevenLabs" aria-expanded="false" aria-controls="settingsPanel">⚙️</button>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px">
-      <span style="font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#64748b">Bộ lọc</span>
-      <button type="button" id="filterAllBtn" class="btn btn-light on" style="padding:5px 10px">Tất cả</button>
-      <button type="button" id="filterReviewBtn" class="btn btn-light" style="padding:5px 10px">Cần ôn lại</button>
-      <span id="deckInfo" style="font-size:12px;color:#64748b;font-weight:600;margin-left:auto"></span>
-    </div>
-    <!-- Panel cài đặt giọng đọc: chỉ mở khi bấm ⚙️ -->
-    <div id="settingsPanel" class="api-panel hidden">
-      <strong style="font-size:13px;color:#3730a3">⚙️ Cài đặt giọng đọc</strong>
-      <div class="api-row">
-        <span style="font-size:12px;font-weight:700;color:#334155">Giọng:</span>
-        <button type="button" id="voiceUSBtn" class="btn btn-light on" style="padding:5px 10px">US 🇺🇸</button>
-        <button type="button" id="voiceUKBtn" class="btn btn-light" style="padding:5px 10px">UK 🇬🇧</button>
-        <span style="font-size:12px;font-weight:700;color:#334155">Tốc độ:</span>
-        <button type="button" class="btn btn-light speed-btn" data-rate="0.6" style="padding:5px 10px">0.6x</button>
-        <button type="button" class="btn btn-light speed-btn" data-rate="0.8" style="padding:5px 10px">0.8x</button>
-        <button type="button" class="btn btn-light speed-btn on" data-rate="1" style="padding:5px 10px">1.0x</button>
-        <button type="button" class="btn btn-light speed-btn" data-rate="1.2" style="padding:5px 10px">1.2x</button>
-        <span id="ttsStatus" class="status" role="status" aria-live="polite">Sẵn sàng</span>
-      </div>
-      <div class="api-row">
-        <input type="password" id="elevenApiKeyInput" autocomplete="off" placeholder="Dán ElevenLabs API Key..." aria-label="ElevenLabs API Key">
-        <button type="button" id="clearApiKeyBtn" class="btn" style="background:#e11d48;color:#fff">Xóa Key</button>
-      </div>
-      <div class="api-row">
-        <label for="elevenVoiceSelect" style="font-size:12px;font-weight:700;color:#334155">Giọng ElevenLabs:</label>
-        <select id="elevenVoiceSelect" aria-label="Chọn giọng ElevenLabs">
-          <option value="EXAVITQu4vr4xnSDxMaL">Sarah (Nữ Mỹ - Tự nhiên)</option>
-          <option value="cgSgspJ2msm6clMCkdW9">Jessica (Nữ Mỹ - Biểu cảm)</option>
-          <option value="Xb7hH8MSUJpSbSDYk0k2">Alice (Nữ Anh - Sư phạm)</option>
-          <option value="cjVigY5qzO86Huf0OWal">Eric (Nam Mỹ - Truyền cảm)</option>
-          <option value="JBFqnCBrd6RMkjVDRZzb">George (Nam Anh - Ấm áp)</option>
-        </select>
-      </div>
-      <p style="margin:8px 0 0;font-size:11px;color:#64748b">Không có / sai Key sẽ tự fallback sang Web Speech API. Key dùng chung với Dictation (`elevenlabs_api_key`).</p>
-    </div>
+<main class="wrap" style="padding-top:18px;padding-bottom:34px">
+  <section class="pills-bar" aria-label="Chọn unit học tập">
+    <span class="lbl" for="unitPills">CHỌN UNIT HỌC TẬP (1 - 12):</span>
+    <div class="pills" id="unitPills" role="tablist" aria-label="Danh sách Unit"></div>
   </section>
-
-  <!-- THẺ FLASHCARD: 1 thẻ duy nhất, nghĩa + ví dụ luôn từ đúng từ hiện tại -->
-  <section class="card-bar stage" style="margin:0" aria-label="Thẻ flashcard hiện tại" aria-live="polite">
-    <div id="unitTitleText" style="font-weight:800;color:#3730a3;font-size:15px;margin-bottom:8px"></div>
-    <!-- Mặt trước: Từ + IPA + Loa (renderCard điền đúng từ hiện tại).
-         Sau khi lật: renderCard vẽ tiếp Nghĩa + Ví dụ CỦA CHÍNH từ đó vào cùng thẻ này. -->
-    <div id="flipCard" class="card" role="button" tabindex="0" aria-label="Nhấn để lật thẻ" title="Nhấn để lật thẻ (Space)">
-      <span class="badge-num" id="cardNumFront">#1</span>
-      <span class="badge-mark hidden" id="markFront"></span>
-      <div id="frontView">
-        <div class="word-row">
-          <div class="word" id="wordText"></div>
-          <button type="button" id="speakWordBtn" class="speaker" title="Nghe phát âm từ">🔊</button>
-        </div>
-        <div class="ipa" id="ipaText"></div>
-        <div class="pos" id="posText"></div>
-        <p class="hint" style="margin:10px 0 0">Nhấn vào thẻ hoặc phím Space để lật xem đáp án</p>
-      </div>
-      <div id="backView" class="hidden">
-        <div class="back-head">
-          <span class="word" id="wordTextBack"></span>
-          <button type="button" id="speakWordBtnBack" class="speaker small" title="Nghe phát âm từ">🔊</button>
-        </div>
-        <div class="meaning" id="meaningText"></div>
-        <div class="example" id="exampleText"></div>
-        <button type="button" id="speakExampleBtn" class="speaker small" title="Nghe câu ví dụ">💬</button>
-        <p class="hint" style="margin:10px 0 0">Nhấn vào thẻ hoặc phím Space để lật lại</p>
-      </div>
+  <div class="unit-head">
+    <span class="unit-badge" id="unitBadge">Unit 1</span>
+    <h2 class="unit-title" id="unitTitleText">Unit 1: Leisure Time</h2>
+    <div class="unit-tools">
+      <span class="total-chip" id="totalWords">Tổng số từ: 0</span>
+      <button type="button" id="shuffleBtn" class="btn btn-light">🔀 Trộn thẻ</button>
+      <button type="button" id="resetBtn" class="btn btn-light">↺ Đặt lại</button>
     </div>
-
-    <div id="emptyState" class="hidden" style="padding:26px 8px">
-      <div style="font-size:34px">📭</div>
-      <p id="emptyText" style="font-weight:700;color:#334155;margin:6px 0 0">Chưa có thẻ nào.</p>
+  </div>
+  <section id="cardGrid" class="grid3" aria-live="polite" aria-label="Thẻ từ vựng"></section>
+  <div id="emptyState" class="empty-state hidden" style="margin-top:18px">
+    <div style="font-size:34px">📭</div>
+    <p id="emptyText" style="margin:6px 0 0">Chưa có thẻ nào.</p>
+  </div>
+  <div class="api-panel" style="margin-top:22px">
+    <strong style="font-size:13px;color:#1e3a8a">⚙️ Cài đặt giọng đọc nâng cao (ElevenLabs)</strong>
+    <div class="api-row">
+      <input type="password" id="elevenApiKeyInput" autocomplete="off" placeholder="Dán ElevenLabs API Key..." aria-label="ElevenLabs API Key">
+      <button type="button" id="clearApiKeyBtn" class="btn" style="background:#e11d48;color:#fff;border-color:#e11d48">Xóa Key</button>
     </div>
-
-    <div class="mark-row">
-      <button type="button" id="knownBtn" class="btn btn-check">✓ Đã nhớ</button>
-      <button type="button" id="reviewBtn" class="btn btn-warn">⚑ Cần ôn lại</button>
+    <div class="api-row">
+      <label for="elevenVoiceSelect" style="font-size:12px;font-weight:700;color:#334155">Giọng ElevenLabs:</label>
+      <select id="elevenVoiceSelect" aria-label="Chọn giọng ElevenLabs">
+        <option value="EXAVITQu4vr4xnSDxMaL">Sarah (Nữ Mỹ - Tự nhiên)</option>
+        <option value="cgSgspJ2msm6clMCkdW9">Jessica (Nữ Mỹ - Biểu cảm)</option>
+        <option value="Xb7hH8MSUJpSbSDYk0k2">Alice (Nữ Anh - Sư phạm)</option>
+        <option value="cjVigY5qzO86Huf0OWal">Eric (Nam Mỹ - Truyền cảm)</option>
+        <option value="JBFqnCBrd6RMkjVDRZzb">George (Nam Anh - Ấm áp)</option>
+      </select>
     </div>
-
-    <div class="nav-row">
-      <button type="button" id="prevBtn" class="btn btn-light">← Trước</button>
-      <button type="button" id="flipBtn" class="btn btn-primary">Lật thẻ</button>
-      <button type="button" id="nextBtn" class="btn btn-light">Tiếp theo →</button>
-    </div>
-    <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-    <p id="progressText" style="margin:2px 0 0;font-size:12px;font-weight:700;color:#64748b">Thẻ 0 / 0</p>
-  </section>
-  <footer style="text-align:center;font-size:12px;color:#94a3b8">HENRY EDUTECH · Studio Workspace · Henry Flashcard Studio</footer>
+    <p style="margin:8px 0 0;font-size:11px;color:#64748b">Không có / sai Key sẽ tự fallback sang Web Speech API. Key dùng chung với Dictation (`elevenlabs_api_key`).</p>
+  </div>
+  <footer style="text-align:center;font-size:12px;color:#94a3b8;margin-top:22px">HENRY EDUTECH · Studio Workspace · Henry Flashcard Studio</footer>
 </main>
-
 <script src="data-vocab.js"></script>
 <script src="../00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
 <script src="../henry-i18n.js"></script>
 <script>
 (function () {
   'use strict';
-  // Xóa key cũ bị lệch chỉ số (gây card meanings sai lệch ở bản cũ) — chỉ purge, không đụng data gốc.
   ['henry_studio_flashcard_data'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
-
-  var MISTAKE_KEY = 'henry_flashcard_mistake_history';   // dùng chung Student Tracker + Cloud Sync
-  var API_KEY = 'elevenlabs_api_key', VOICE_KEY = 'elevenlabs_voice_id'; // dùng chung Dictation
+  var MISTAKE_KEY = 'henry_flashcard_mistake_history';
+  var API_KEY = 'elevenlabs_api_key', VOICE_KEY = 'elevenlabs_voice_id';
   var $ = function (id) { return document.getElementById(id); };
 
-  // ====== Nạp dữ liệu gốc: window.VOCAB_DATA -> adapter data-flashcard.js -> window.FLASHCARD_DATA ======
-  var RAW = window.FLASHCARD_DATA && Array.isArray(window.FLASHCARD_DATA.units) ? window.FLASHCARD_DATA.units : [];
+  // ====== Nạp dữ liệu gốc (giữ nguyên): data-vocab.js -> adapter -> FLASHCARD_DATA ======
+  var RAW = (window.FLASHCARD_DATA && Array.isArray(window.FLASHCARD_DATA.units)) ? window.FLASHCARD_DATA.units : [];
   var UNITS = RAW.filter(function (u) { return u && Array.isArray(u.words) && u.words.length; })
     .map(function (u) {
-      return { key: String(u.key), title: u.title || ('Unit ' + u.key), words: u.words.map(function (w, i) {
-        return { id: (w.id != null ? String(w.id) : String(i + 1)), word: String(w.word || ''),
-          ipa: String(w.ipa || ''), meaning: String(w.meaning || ''), example: String(w.example || ''),
-          pos: String(w.pos || w.type || '') };
-      }) };
+      return { key: String(u.key), title: u.title || ('Unit ' + u.key), badge: u.badge || ('Unit ' + u.key),
+        grade: u.grade != null ? Number(u.grade) : null,
+        words: u.words.map(function (w, i) {
+          return { id: (w.id != null ? String(w.id) : String(i + 1)), word: String(w.word || ''),
+            ipa: String(w.ipa || ''), meaning: String(w.meaning || ''), example: String(w.example || ''),
+            pos: String(w.pos || w.type || ''), collocation: String(w.collocation || w.collocations || '') };
+        }) };
     });
-
-  // Grade 6–12: dữ liệu gốc hiện không gắn grade -> gán suy từ tiêu đề (Grade 8 mặc định, đúng Global Success).
-  // Khi data gốc bổ sung field grade/levelTag, dropdown sẽ tự lọc theo đúng grade.
   function unitGrade(u) {
-    var g = u.grade != null ? Number(u.grade) : null;
+    var g = u.grade;
     if (!g) { var m = String(u.title).match(/grade\s*(\d{1,2})/i); g = m ? Number(m[1]) : 8; }
     return (g >= 6 && g <= 12) ? g : 8;
   }
-
-  var state = { grade: 8, unitKey: '', filter: 'all', deck: [], idx: 0, flipped: false, accent: 'en-US', rate: 1 };
-  var marks = {}; // { "<unitKey>|<wordId>": "known" | "review" } — key theo id từ, KHÔNG theo index
-
-  function wordKey(w) { return state.unitKey + '|' + w.id; }
+  var state = { grade: 8, unitKey: '', accent: 'en-US', rate: 1 };
+  var displayOrder = []; // danh sách từ đang hiển thị (có thể đã trộn), mỗi phần tử là chính word object gốc
+  var marks = {};
+  function wordKey(unitKey, w) { return unitKey + '|' + w.id; }
   function loadMarks() {
     marks = {};
     try {
@@ -231,98 +199,12 @@
       localStorage.setItem(MISTAKE_KEY, JSON.stringify(h));
     } catch (e) { console.error('Không lưu được lịch sử ôn:', e); }
   }
-
   function currentUnit() { return UNITS.find(function (u) { return u.key === state.unitKey; }); }
-  function buildDeck() {
-    var u = currentUnit();
-    var words = u ? u.words.slice() : [];
-    if (state.filter === 'review') words = words.filter(function (w) { return marks[wordKey(w)] === 'review'; });
-    state.deck = words;
-    state.idx = 0;
-  }
-  function shuffleDeck() {
-    for (var i = state.deck.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = state.deck[i]; state.deck[i] = state.deck[j]; state.deck[j] = t;
-    }
-    state.idx = 0;
-  }
-  function setMarkBadge(el, m, word) {
-    if (!m) { el.classList.add('hidden'); el.textContent = ''; return; }
-    el.classList.remove('hidden');
-    el.className = 'badge-mark ' + m;
-    el.textContent = m === 'known' ? '✓ Đã nhớ' : '⚑ Cần ôn lại';
-    el.title = word ? word.word : '';
-  }
-  function renderCard() {
-    var u = currentUnit(), w = state.deck[state.idx];
-    $('unitTitleText').textContent = u ? u.title : '';
-    var total = state.deck.length;
-    $('deckInfo').textContent = u ? (u.title + ' · ' + total + '/' + u.words.length + ' thẻ' +
-      (state.filter === 'review' ? ' (đang lọc: Cần ôn lại)' : '')) : 'Chưa nạp được dữ liệu gốc.';
-    var empty = !w;
-    $('emptyState').classList.toggle('hidden', !empty);
-    $('flipCard').classList.toggle('hidden', empty);
-    $('knownBtn').disabled = $('reviewBtn').disabled = empty;
-    $('prevBtn').disabled = $('nextBtn').disabled = $('flipBtn').disabled = empty;
-    if (empty) {
-      $('emptyText').textContent = u && u.words.length && state.filter === 'review'
-        ? 'Chưa có từ nào được đánh dấu "Cần ôn lại" trong Unit này.' : 'Chưa có thẻ nào.';
-      $('progressFill').style.width = '0%';
-      $('progressText').textContent = 'Thẻ 0 / 0';
-      return;
-    }
-    // SINGLE SOURCE OF TRUTH: một lần render duy nhất từ đúng thẻ hiện tại
-    // state.deck[state.idx]. Mặt trước (từ + IPA + loa) và mặt sau
-    // (nghĩa + câu ví dụ) đều điền từ biến w này -> không thể lệch sang từ
-    // trước/sau. Mỗi lần chuyển thẻ luôn trở về mặt trước.
-    state.flipped = false;
-    $('wordText').textContent = w.word;
-    $('ipaText').textContent = w.ipa;
-    $('posText').textContent = w.pos;
-    $('wordTextBack').textContent = w.word;
-    $('meaningText').textContent = w.meaning;
-    $('exampleText').textContent = w.example ? '"' + w.example + '"' : '';
-    $('frontView').classList.remove('hidden');
-    $('backView').classList.add('hidden');
-    $('flipBtn').textContent = 'Lật thẻ';
-    var num = '#' + (state.idx + 1);
-    $('cardNumFront').textContent = num;
-    var m = marks[wordKey(w)];
-    setMarkBadge($('markFront'), m, w);
-    $('progressFill').style.width = Math.round(((state.idx + 1) / total) * 100) + '%';
-    $('progressText').textContent = 'Thẻ ' + (state.idx + 1) + ' / ' + total;
-  }
-  function flipCard() {
-    if (!state.deck[state.idx]) return;
-    state.flipped = !state.flipped;
-    // Chỉ đổi mặt hiển thị; nội dung đã được renderCard() điền sẵn từ
-    // chính thẻ hiện tại nên nghĩa/ví dụ luôn khớp 100% với từ ở mặt trước.
-    $('frontView').classList.toggle('hidden', state.flipped);
-    $('backView').classList.toggle('hidden', !state.flipped);
-    $('flipBtn').textContent = state.flipped ? 'Lật lại' : 'Lật thẻ';
-  }
-  function go(delta) {
-    if (!state.deck.length) return;
-    state.idx = (state.idx + delta + state.deck.length) % state.deck.length;
-    renderCard();
-  }
-  function markCurrent(kind) {
-    var w = state.deck[state.idx]; if (!w) return;
-    var k = wordKey(w);
-    if (kind === 'known') delete marks[k]; else marks[k] = 'review';
-    saveHistory();
-    if (state.filter === 'review' && kind === 'known') buildDeck(); // reset idx=0
-    renderCard(); // render đúng 1 lần, sau khi deck đã ổn định
-  }
+  function unitsForGrade(g) { return UNITS.filter(function (u) { return unitGrade(u) === g; }); }
 
-  // ====== TTS: ElevenLabs (nếu có key) -> fallback Web Speech API ======
+  // ====== TTS: ElevenLabs (nếu có key) -> fallback Web Speech API (giữ nguyên logic gốc) ======
   var audioEl = null;
-  function setStatus(text, cls) {
-    var s = $('ttsStatus');
-    s.className = 'status' + (cls ? ' ' + cls : '');
-    s.textContent = text;
-  }
+  function setStatus(text, cls) { var s = $('ttsStatus'); if (!s) return; s.className = 'status' + (cls ? ' ' + cls : ''); s.textContent = text; }
   function cleanKey(v) { return String(v || '').trim().replace(/[^\x20-\x7E]/g, ''); }
   function speakWeb(text) {
     if (!('speechSynthesis' in window)) { setStatus('Trình duyệt không hỗ trợ đọc', 'error'); return; }
@@ -337,15 +219,14 @@
     var text = String(raw || '').trim().replace(/\s+/g, ' ');
     if (!text) return;
     if (audioEl) { audioEl.pause(); audioEl = null; }
-    var apiKey = cleanKey($('elevenApiKeyInput').value);
-    var voiceId = $('elevenVoiceSelect').value;
+    var apiKey = cleanKey($('elevenApiKeyInput') ? $('elevenApiKeyInput').value : '');
+    var voiceId = $('elevenVoiceSelect') ? $('elevenVoiceSelect').value : '';
     if (apiKey) {
       try {
         var res = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(voiceId), {
           method: 'POST',
           headers: { 'Accept': 'audio/mpeg', 'Content-Type': 'application/json', 'xi-api-key': apiKey },
-          body: JSON.stringify({ text: text, model_id: 'eleven_flash_v2_5',
-            voice_settings: { stability: 0.5, similarity_boost: 0.75 } })
+          body: JSON.stringify({ text: text, model_id: 'eleven_flash_v2_5', voice_settings: { stability: 0.5, similarity_boost: 0.75 } })
         });
         if (!res.ok) throw new Error('Lỗi ' + res.status);
         var blob = await res.blob();
@@ -354,20 +235,81 @@
         await audioEl.play();
         setStatus('11Labs · ' + state.rate.toFixed(1) + 'x — ' + text.slice(0, 28), '');
         return;
-      } catch (e) {
-        setStatus('11Labs lỗi (' + (e.message || 'API') + ') → giọng trình duyệt', 'error');
-      }
-    } else {
-      setStatus('Giọng trình duyệt · ' + state.rate.toFixed(1) + 'x — ' + text.slice(0, 28), '');
-    }
+      } catch (e) { setStatus('11Labs lỗi (' + (e.message || 'API') + ') → giọng trình duyệt', 'error'); }
+    } else { setStatus('Giọng trình duyệt · ' + state.rate.toFixed(1) + 'x — ' + text.slice(0, 28), ''); }
     speakWeb(text);
   }
-  function speakCurrent(kind) {
-    var w = state.deck[state.idx]; if (!w) return;
-    speakText(kind === 'example' ? w.example : w.word);
+
+  function shuffleArray(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
   }
 
-  // ====== Dropdown Grade (6–12) + Unit (từ dữ liệu gốc) ======
+  // ====== Render Unit pills (1-12), Unit đang chọn nền #1e3a8a ======
+  function renderPills() {
+    var box = $('unitPills'); box.innerHTML = '';
+    var byKey = {};
+    unitsForGrade(state.grade).forEach(function (u) { byKey[u.key] = u; });
+    for (var n = 1; n <= 12; n++) {
+      var key = String(n), u = byKey[key];
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pill' + (state.unitKey === key ? ' active' : '');
+      b.textContent = 'Unit ' + n;
+      b.disabled = !u;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', state.unitKey === key ? 'true' : 'false');
+      if (u) b.title = u.title + ' · ' + u.words.length + ' thẻ';
+      (function (k) { b.addEventListener('click', function () { selectUnit(k); }); })(key);
+      box.appendChild(b);
+    }
+  }
+
+  // ====== Render lưới thẻ 3 cột: mỗi thẻ điền từ ĐÚNG 1 word object ======
+  function renderGrid() {
+    var u = currentUnit(), grid = $('cardGrid');
+    grid.innerHTML = '';
+    $('emptyState').classList.add('hidden');
+    if (!u) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa nạp được dữ liệu gốc.'; $('totalWords').textContent = 'Tổng số từ: 0'; return; }
+    $('unitBadge').textContent = u.badge;
+    $('unitTitleText').textContent = u.title;
+    $('totalWords').textContent = 'Tổng số từ: ' + u.words.length;
+    if (!displayOrder.length) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa có thẻ nào trong Unit này.'; return; }
+    displayOrder.forEach(function (w, i) {
+      var card = document.createElement('article');
+      card.className = 'vcard'; card.tabIndex = 0;
+      card.setAttribute('aria-label', 'Thẻ ' + w.word + '. Nhấn để xem câu ví dụ.');
+      var m = marks[wordKey(state.unitKey, w)];
+      var inner = '';
+      inner += '<div class="vcard-top"><span class="num-badge">#' + (i + 1) + '</span>'
+        + '<button type="button" class="speaker" data-speak="word" title="Nghe phát âm từ: ' + escAttr(w.word) + '" aria-label="Nghe phát âm ' + escAttr(w.word) + '">🔊</button></div>';
+      if (m) inner += '<span class="badge-mark ' + m + '">' + (m === 'known' ? '✓ Đã nhớ' : '⚑ Cần ôn lại') + '</span>';
+      inner += '<div class="vword">' + escHtml(w.word) + '</div>';
+      if (w.ipa) inner += '<div class="vipa">' + escHtml(w.ipa) + '</div>';
+      if (w.pos) inner += '<div class="vpos">' + escHtml(w.pos) + '</div>';
+      inner += '<div class="vmeaning-lbl">NGHĨA TIẾNG VIỆT</div>';
+      inner += '<div class="vmeaning">' + escHtml(w.meaning) + (w.pos ? ' <span style="color:#2563eb;font-weight:700">(' + escHtml(w.pos) + ')</span>' : '') + '</div>';
+      if (w.collocation) inner += '<div style="font-size:13px;color:#475569;margin-top:6px"><b>Collocation:</b> ' + escHtml(w.collocation) + '</div>';
+      inner += '<div class="vexpand"><div class="vexample-row">'
+        + '<button type="button" class="speaker small" data-speak="example" title="Nghe câu ví dụ" aria-label="Nghe câu ví dụ">💬</button>'
+        + '<span class="vexample">' + escHtml(w.example ? '"' + w.example + '"' : '') + '</span></div></div>';
+      card.innerHTML = inner;
+      var speakWordBtn = card.querySelector('[data-speak="word"]');
+      var speakExBtn = card.querySelector('[data-speak="example"]');
+      if (speakWordBtn) speakWordBtn.addEventListener('click', function (e) { e.stopPropagation(); speakText(w.word); });
+      if (speakExBtn) speakExBtn.addEventListener('click', function (e) { e.stopPropagation(); speakText(w.example); });
+      card.addEventListener('click', function () { card.classList.toggle('open'); });
+      grid.appendChild(card);
+    });
+  }
+  function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function escAttr(s) { return escHtml(s).replace(/"/g, '&quot;'); }
+  function selectUnit(key) {
+    state.unitKey = key;
+    var u = currentUnit();
+    displayOrder = u ? u.words.slice() : [];
+    renderPills(); renderGrid();
+  }
+
   function fillGrades() {
     var sel = $('gradeSelect'); sel.innerHTML = '';
     var present = {};
@@ -375,35 +317,12 @@
     for (var g = 6; g <= 12; g++) {
       var o = document.createElement('option');
       o.value = String(g);
-      o.textContent = 'Grade ' + g + (present[g] ? '' : ' (chưa có dữ liệu)');
+      o.textContent = 'Khối ' + g + (present[g] ? '' : ' (chưa có dữ liệu)');
       o.disabled = !present[g];
       sel.appendChild(o);
     }
     sel.value = String(state.grade);
-  }
-  function unitsForGrade(g) { return UNITS.filter(function (u) { return unitGrade(u) === g; }); }
-  function fillUnits() {
-    var sel = $('unitSelect'); sel.innerHTML = '';
-    unitsForGrade(state.grade).forEach(function (u) {
-      var o = document.createElement('option');
-      o.value = u.key; o.textContent = u.title + ' (' + u.words.length + ' thẻ)';
-      sel.appendChild(o);
-    });
-    if (!sel.options.length) {
-      var o2 = document.createElement('option');
-      o2.value = ''; o2.textContent = 'Chưa có Unit cho Grade ' + state.grade;
-      sel.appendChild(o2);
-    }
-  }
-  function applyUnit() {
-    state.unitKey = $('unitSelect').value || '';
-    buildDeck(); renderCard();
-  }
-  function setFilter(f) {
-    state.filter = f;
-    $('filterAllBtn').classList.toggle('on', f === 'all');
-    $('filterReviewBtn').classList.toggle('on', f === 'review');
-    buildDeck(); renderCard();
+    $('gradeTitle').textContent = 'Tiếng Anh ' + state.grade;
   }
   function setAccent(a) {
     state.accent = a;
@@ -411,8 +330,15 @@
     $('voiceUKBtn').classList.toggle('on', a === 'en-GB');
     if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
   }
+  function setRate(r) {
+    state.rate = Math.min(1.2, Math.max(0.6, r || 1));
+    $('speedLabel').textContent = 'Tốc độ: ' + state.rate.toFixed(1) + 'x';
+    var range = $('speedRange'); if (range) range.value = String(state.rate);
+    document.querySelectorAll('.speed-btn').forEach(function (x) {
+      x.classList.toggle('on', Math.abs((parseFloat(x.dataset.rate) || 1) - state.rate) < 0.01);
+    });
+  }
 
-  // ====== Khởi tạo + gắn sự kiện ======
   function init() {
     loadMarks();
     var savedKey = cleanKey(localStorage.getItem(API_KEY) || '');
@@ -421,34 +347,26 @@
     if (savedVoice && Array.prototype.some.call($('elevenVoiceSelect').options, function (o) { return o.value === savedVoice; }))
       $('elevenVoiceSelect').value = savedVoice;
 
-    fillGrades(); fillUnits();
+    fillGrades();
     var first = unitsForGrade(state.grade)[0];
-    if (first) { $('unitSelect').value = first.key; }
-    applyUnit();
+    state.unitKey = first ? first.key : '';
+    displayOrder = first ? first.words.slice() : [];
+    $('gradeTitle').textContent = 'Tiếng Anh ' + state.grade;
+    renderPills(); renderGrid(); setRate(1);
 
     $('gradeSelect').addEventListener('change', function (e) {
       state.grade = Number(e.target.value) || 8;
-      fillUnits();
+      $('gradeTitle').textContent = 'Tiếng Anh ' + state.grade;
       var f = unitsForGrade(state.grade)[0];
-      if (f) $('unitSelect').value = f.key;
-      applyUnit();
+      selectUnit(f ? f.key : '');
     });
-    $('unitSelect').addEventListener('change', applyUnit);
-    $('filterAllBtn').addEventListener('click', function () { setFilter('all'); });
-    $('filterReviewBtn').addEventListener('click', function () { setFilter('review'); });
-    $('shuffleBtn').addEventListener('click', function () { shuffleDeck(); renderCard(); });
+    $('shuffleBtn').addEventListener('click', function () { if (displayOrder.length) { shuffleArray(displayOrder); renderGrid(); } });
+    $('resetBtn').addEventListener('click', function () { var u = currentUnit(); if (u) { displayOrder = u.words.slice(); renderGrid(); } });
     $('voiceUSBtn').addEventListener('click', function () { setAccent('en-US'); });
     $('voiceUKBtn').addEventListener('click', function () { setAccent('en-GB'); });
+    $('speedRange').addEventListener('input', function (e) { setRate(parseFloat(e.target.value) || 1); });
     document.querySelectorAll('.speed-btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.rate = parseFloat(b.dataset.rate) || 1;
-        document.querySelectorAll('.speed-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
-      });
-    });
-    $('gearBtn').addEventListener('click', function () {
-      var p = $('settingsPanel');
-      var open = p.classList.toggle('hidden') === false;
-      $('gearBtn').setAttribute('aria-expanded', String(open));
+      b.addEventListener('click', function () { setRate(parseFloat(b.dataset.rate) || 1); });
     });
     $('elevenApiKeyInput').addEventListener('input', function (e) {
       var v = cleanKey(e.target.value);
@@ -463,29 +381,9 @@
     $('elevenVoiceSelect').addEventListener('change', function (e) {
       try { localStorage.setItem(VOICE_KEY, e.target.value); } catch (err) {}
     });
-
-    $('flipCard').addEventListener('click', function (e) {
-      if (e.target.closest('button')) return;
-      flipCard();
-    });
-    $('flipBtn').addEventListener('click', flipCard);
-    $('prevBtn').addEventListener('click', function () { go(-1); });
-    $('nextBtn').addEventListener('click', function () { go(1); });
-    $('knownBtn').addEventListener('click', function () { markCurrent('known'); });
-    $('reviewBtn').addEventListener('click', function () { markCurrent('review'); });
-    $('speakWordBtn').addEventListener('click', function (e) { e.stopPropagation(); speakCurrent('word'); });
-    $('speakWordBtnBack').addEventListener('click', function (e) { e.stopPropagation(); speakCurrent('word'); });
-    $('speakExampleBtn').addEventListener('click', function (e) { e.stopPropagation(); speakCurrent('example'); });
-
-    document.addEventListener('keydown', function (e) {
-      var t = e.target;
-      var tag = t && t.tagName;
-      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
-      if (e.code === 'Space' || e.key === ' ') { e.preventDefault(); flipCard(); }
-      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        go(e.key === 'ArrowRight' ? 1 : -1);
-      }
+    $('cardGrid').addEventListener('keydown', function (e) {
+      var card = e.target.closest ? e.target.closest('.vcard') : null;
+      if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); card.classList.toggle('open'); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -494,3 +392,6 @@
 </script>
 </body>
 </html>
+
+
+
