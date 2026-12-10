@@ -426,6 +426,12 @@
       border: 2px solid white; border-radius: 12px; box-shadow: 0 8px 26px #0008;
     }
     body.host-session-active #classroomCard .video-gallery.sharing-screen .video-tile[data-video-key="teacher"] { width: auto; height: auto; aspect-ratio: auto; }
+    /* Màn hình chia sẻ: không cắt (cover) → Guest thấy toàn bộ màn hình Host trên PC + điện thoại */
+    .video-gallery.sharing-screen .video-tile[data-video-key="teacher"] video { object-fit: contain !important; }
+    body.student-mode.student-approved #classroomCard .video-gallery.sharing-screen .video-tile[data-video-key="teacher"] video { object-fit: contain; }
+    /* Jitsi stage: lấp đầy sân khấu khi đang chia sẻ màn hình */
+    .video-gallery.sharing-screen #jitsiContainer { display: block !important; width: 100%; height: 100%; min-height: 360px; }
+    .video-gallery.sharing-screen #jitsiContainer iframe { width: 100% !important; height: 100% !important; border: 0; }
     body.host-session-active #classroomCard .video-tile[data-video-key="host-local-preview"] video { object-fit: cover; }
     body.student-mode.student-approved #classroomCard .video-tile[data-video-key="student-local"] { top: auto; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); }
     .student-entry-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
@@ -552,6 +558,8 @@
             </div>
             <div id="meetingMount" class="video-gallery">
               <p class="video-empty" id="meetingEmpty"><span class="lang-vi">Video sẽ hiển thị khi lớp học bắt đầu.</span><span class="lang-en">Video appears when the class starts.</span></p>
+              <!-- Jitsi Meet iframe container: JitsiMeetExternalAPI creates the real iframe inside this node (parentNode). -->
+              <div id="jitsiContainer" style="display:none; width:100%; height:100%; min-height:360px; position:relative; z-index:20;"></div>
             </div>
             <div class="meeting-controls student-only" id="studentMeetingControls" hidden>
               <button class="button" id="studentMic" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-mic"></use></svg><span class="lang-vi">Tắt mic</span><span class="lang-en">Mute mic</span></button>
@@ -788,6 +796,31 @@
 
   <script src="../henry-i18n.js"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://meet.jit.si/external_api.js"></script>
+  <script>
+    // ===== Jitsi Meet: cấp quyền display-capture cho iframe ngay khi khởi tạo =====
+    // Sửa lỗi Guest không thấy màn hình chia sẻ: iframe Jitsi cần allow="display-capture"
+    // và configOverwrite.desktopSharingFrameRate để Host chia sẻ mượt, Guest xem rõ trên PC + mobile.
+    (function initJitsiPermissions() {
+      var JITSI_ALLOW = "camera; microphone; display-capture; fullscreen; clipboard-read; clipboard-write; autoplay";
+      function applyJitsiAllow() {
+        // Gán ngay khi khởi tạo: tìm iframe thật Jitsi tạo trong #jitsiContainer (hoặc #jitsiFrame cũ)
+        var box = document.getElementById('jitsiContainer');
+        var frame = document.getElementById('jitsiFrame') || (box && box.querySelector('iframe'));
+        if (frame) frame.setAttribute('allow', JITSI_ALLOW);
+        return frame;
+      }
+      // Gọi lại sau videoConferenceJoined (ở phần init Jitsi bên dưới) để Guest thấy màn hình Host.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyJitsiAllow);
+      } else {
+        applyJitsiAllow();
+      }
+      window.__applyJitsiAllow = applyJitsiAllow;
+      window.__jitsiAllowValue = JITSI_ALLOW;
+    })();
+  </script>
+
   <script>
     'use strict';
     function syncEmbeddedLanguage() {
@@ -845,6 +878,9 @@
       channelCount: { ideal: 1 }
     };
     const meetingMount = document.getElementById('meetingMount');
+    const jitsiContainer = document.getElementById('jitsiContainer');
+    let jitsiApi = null; // JitsiMeetExternalAPI instance (Host chia sẻ màn hình từ đây, Guest xem)
+    let jitsiScreenSharing = false; // Host đang chia sẻ màn hình qua Jitsi hay không
     const seenClassEventIds = new Set();
     const waitingParticipants = new Map();
     const participants = new Map();
@@ -1200,6 +1236,88 @@
       if (video && video.readyState === 'live') tracks.push(video);
       if (hostAudioTrack && hostAudioTrack.readyState === 'live') tracks.push(hostAudioTrack);
       return new MediaStream(tracks);
+    }
+
+    // ===== Jitsi Meet: sửa lỗi Guest không thấy màn hình chia sẻ của Host =====
+    // 1) iframe.allow chứa display-capture ngay khi khởi tạo + sau videoConferenceJoined.
+    // 2) configOverwrite.desktopSharingFrameRate {min:15,max:30} để Host chia sẻ mượt, Guest xem rõ.
+    // 3) Tự chuyển sân khấu: stageView (ưu tiên màn hình chia sẻ) khi share, tileView khi dừng.
+    function applyJitsiIframeAllow() {
+      var allow = window.__jitsiAllowValue ||
+        'camera; microphone; display-capture; fullscreen; clipboard-read; clipboard-write; autoplay';
+      var frame = null;
+      try { frame = jitsiApi && jitsiApi.getIFrame ? jitsiApi.getIFrame() : null; } catch (e) { frame = null; }
+      frame = frame || document.getElementById('jitsiFrame') || (jitsiContainer && jitsiContainer.querySelector('iframe'));
+      if (frame) frame.setAttribute('allow', allow);
+      if (window.__applyJitsiAllow) window.__applyJitsiAllow();
+      return frame;
+    }
+
+    function setJitsiStageView(sharing) {
+      if (!jitsiApi) return;
+      try {
+        if (sharing) {
+          jitsiApi.executeCommand('setLargeVideoParticipant'); // giữ màn hình chia sẻ làm video lớn
+          jitsiApi.executeCommand('setTileView', false); // tắt tileView -> stageView ưu tiên màn hình
+        } else {
+          jitsiApi.executeCommand('setTileView', true); // trở lại lưới tile khi dừng chia sẻ
+        }
+      } catch (error) {
+        console.warn('Không chuyển được bố cục sân khấu Jitsi:', error);
+      }
+    }
+
+    function initJitsiMeet(roomName, displayName) {
+      if (!window.JitsiMeetExternalAPI || !jitsiContainer) return null;
+      if (jitsiApi) { try { jitsiApi.dispose(); } catch (e) {} jitsiApi = null; }
+      jitsiScreenSharing = false;
+      jitsiApi = new JitsiMeetExternalAPI('meet.jit.si', {
+        roomName: roomName,
+        parentNode: jitsiContainer,
+        width: '100%',
+        height: '100%',
+        userInfo: { displayName: displayName },
+        configOverwrite: {
+          desktopSharingFrameRate: { min: 15, max: 30 },
+          startWithVideoMuted: false,
+          startWithAudioMuted: false,
+          tileView: false
+        },
+        interfaceConfigOverwrite: {
+          TILE_VIEW: false,
+          SHOW_JITSI_WATERMARK: false
+        }
+      });
+      // (1) Cấp đầy đủ quyền display-capture cho iframe ngay khi khởi tạo
+      applyJitsiIframeAllow();
+      // (2) Gán lại allow sau videoConferenceJoined + tự chuyển stage/tile theo trạng thái chia sẻ
+      jitsiApi.addEventListener('videoConferenceJoined', function () {
+        applyJitsiIframeAllow();
+        setJitsiStageView(jitsiScreenSharing);
+      });
+      jitsiApi.addEventListener('screenSharingStatusChanged', function (event) {
+        jitsiScreenSharing = Boolean(event && event.on);
+        setJitsiStageView(jitsiScreenSharing);
+        if (jitsiScreenSharing) meetingMount.classList.add('sharing-screen');
+        else meetingMount.classList.remove('sharing-screen');
+        // Đồng bộ ngay sang Guest qua PeerJS để Guest (kể cả chưa vào Jitsi) chuyển stageView
+        if (isHost) broadcastToStudents({ type: 'host-screen-share', sharing: jitsiScreenSharing });
+      });
+      jitsiApi.addEventListener('participantJoined', function () {
+        // Guest mới vào phòng: đảm bảo vẫn ở stageView nếu Host đang chia sẻ
+        applyJitsiIframeAllow();
+        setJitsiStageView(jitsiScreenSharing);
+      });
+      return jitsiApi;
+    }
+
+    function disposeJitsiMeet() {
+      if (jitsiApi) {
+        try { jitsiApi.dispose(); } catch (e) {}
+        jitsiApi = null;
+      }
+      jitsiScreenSharing = false;
+      if (jitsiContainer) jitsiContainer.style.display = 'none';
     }
 
     function selectedDeviceConstraints(kind, deviceId) {
@@ -1980,6 +2098,11 @@
         type: 'roster',
         participants: Array.from(participants.values(), (member) => ({ peerId: member.peerId, name: member.name }))
       });
+      // Gửi luôn trạng thái chia sẻ màn hình (dù Jitsi hay PeerJS) để Guest chuyển sang stageView
+      sendTo(participant.connection, {
+        type: 'host-screen-share',
+        sharing: Boolean(jitsiScreenSharing || screenTrack)
+      });
       if (activeStageShared) {
         const activeTab = document.querySelector('.stage-tab.active');
         const stage = activeTab ? activeTab.dataset.stage : 'empty';
@@ -2157,6 +2280,9 @@
         setStudentStatus('Đã được duyệt vào lớp.', 'You have been admitted to class.', false);
         setMeetingStatus(true, 'Đã vào lớp', 'In classroom');
         sendTo(guestConnection, { type: 'approved-ready' });
+        // Vào cùng phòng Jitsi với Host để thấy màn hình chia sẻ (stageView)
+        if (jitsiContainer) jitsiContainer.style.display = 'block';
+        initJitsiMeet(getRoomName(), document.getElementById('studentName').value.trim());
       } else if (message.type === 'rejected') {
         studentDenied = true;
         document.getElementById('requestJoin').disabled = true;
@@ -2191,7 +2317,13 @@
         } catch (error) {
           console.warn('Bỏ qua liên kết Canva không hợp lệ:', error);
         }
+      } else if (message.type === 'host-screen-share') {
+        // Host bắt đầu/dừng chia sẻ màn hình: Guest chuyển stage <-> tile để không bị cắt nội dung
+        meetingMount.classList.toggle('sharing-screen', Boolean(message.sharing));
+        refreshTeacherVideo();
+        if (jitsiApi) setJitsiStageView(Boolean(message.sharing));
       } else if (message.type === 'host-video-track') {
+        meetingMount.classList.toggle('sharing-screen', message.source === 'screen');
         refreshTeacherVideo();
       } else if (message.type === 'host-hand' && message.raised === true && typeof message.id === 'string') {
         showClassReaction('✋', message.id);
@@ -2570,6 +2702,9 @@
         hostPeer.on('open', (peerId) => {
           if (peer !== hostPeer) return;
           clearPeerReconnect();
+          // Khởi tạo Jitsi cùng phòng để nút Chia sẻ màn hình dùng toggleShareScreen
+          if (jitsiContainer) jitsiContainer.style.display = 'block';
+          initJitsiMeet(activeRoomName || roomName, getTeacherName());
           document.body.classList.add('host-session-active');
           document.getElementById('hostBottomBar').hidden = false;
           joinButton.disabled = true;
@@ -2647,6 +2782,12 @@
 
     async function toggleScreenShare() {
       if (!isHost) return;
+      // Ưu tiên Jitsi: chuẩn lệnh toggleShareScreen + stageView cho Guest thấy màn hình Host.
+      if (jitsiApi) {
+        applyJitsiIframeAllow();
+        jitsiApi.executeCommand('toggleShareScreen');
+        return;
+      }
       if (screenTrack) {
         stopScreenShare();
         return;
@@ -2754,6 +2895,8 @@
     }
 
     function leaveStudentRoom(vi, en) {
+      disposeJitsiMeet();
+      meetingMount.classList.remove('sharing-screen');
       clearClassInteraction();
       studentApproved = false;
       studentDenied = true;
@@ -2804,6 +2947,7 @@
         return;
       }
       hostStartToken += 1;
+      disposeJitsiMeet();
       clearPeerReconnect();
       clearClassInteraction();
       activeStageShared = false;
