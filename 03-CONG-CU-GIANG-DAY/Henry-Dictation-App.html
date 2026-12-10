@@ -206,9 +206,6 @@
   </main>
   <footer>HENRY EDUTECH · Henry Dictation Studio Pro • Dữ liệu bài tự nhập được lưu trên thiết bị này</footer>
 
-  <script src="../00-TAI-NGUYEN-GOC/luyen-nghe/data-dictation.js"></script>
-  <script src="../00-TAI-NGUYEN-GOC/sentence-patterns.js"></script>
-  <script src="../00-TAI-NGUYEN-GOC/luyen-nghe/sentence-patterns-dictation.js"></script>
   <script src="../henry-i18n.js"></script>
   <script>
     'use strict';
@@ -305,6 +302,14 @@
         .filter(Boolean);
     }
 
+    function isRemovedLesson(lesson) {
+      const id = lesson && typeof lesson.id === 'string' ? lesson.id.toLowerCase() : '';
+      const title = lesson && typeof lesson.title === 'string' ? lesson.title.toLowerCase() : '';
+      return id === 'krashen-five-principles-fluency' ||
+        id === 'group-c-sentence-patterns-65-100' ||
+        /100 english sentence patterns|advanced sentence patterns|krashen.*(?:5|five).*principles/i.test(title);
+    }
+
     function loadCustomLessons() {
       try {
         const saved = localStorage.getItem(CUSTOM_LESSONS_KEY);
@@ -313,7 +318,7 @@
           Array.isArray(window.DICTATION_DATA) ? window.DICTATION_DATA : [],
           saved ? JSON.parse(saved) : [],
           shared ? JSON.parse(shared) : []
-        ];
+        ].map(source => Array.isArray(source) ? source.filter(lesson => !isRemovedLesson(lesson)) : source);
         if (parsedSources.some(source => !Array.isArray(source)) || parsedSources.flat().some((lesson) =>
           !lesson || typeof lesson.id !== 'string' || typeof lesson.title !== 'string' ||
           !Array.isArray(lesson.sentences) ||

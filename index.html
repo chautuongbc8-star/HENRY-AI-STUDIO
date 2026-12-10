@@ -32,7 +32,9 @@
     .nav-label { padding: 13px 10px 7px; color: #a7b3c5; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .nav-list { display: grid; gap: 4px; }
     .nav-button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; border: 0; border-radius: 9px; color: #cbd1dc; background: transparent; text-align: left; font-size: 12px; font-weight: 650; transition: background .16s, color .16s, transform .16s; }
+    .nav-button:disabled { cursor: not-allowed; }
     .nav-button:hover { color: white; background: #ffffff10; }
+    .nav-button:disabled:hover { color: #cbd1dc; background: transparent; }
     .nav-button.active { color: white; background: #4f46e5; box-shadow: 0 5px 14px #0002; }
     .nav-icon { display: grid; width: 19px; place-items: center; color: #a5b4fc; }
     .line-icon { display: inline-block; width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
@@ -40,6 +42,8 @@
     .icon-heading { display: inline-flex; align-items: center; gap: 8px; }
     .nav-button.active .nav-icon { color: white; }
     .nav-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-meta { display: grid; min-width: 0; gap: 3px; }
+    .nav-coming-soon { color: #fcd34d; font-size: 8px; font-weight: 700; line-height: 1.3; }
     .side-footer { margin-top: auto; padding: 13px 10px 0; border-top: 1px solid #ffffff24; color: #cbd5e1; font-size: 10px; line-height: 1.6; }
     .side-footer strong { color: #f1f5f9; }
     .workspace { min-width: 0; }
@@ -264,6 +268,7 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="henry-i18n.js"></script>
+  <script src="03-CONG-CU-GIANG-DAY/data-vocab.js"></script>
   <script src="00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
   <script src="00-TAI-NGUYEN-GOC/luyen-nghe/data-dictation.js"></script>
   <script src="00-TAI-NGUYEN-GOC/ngu-phap-de-thi/data-exams.js"></script>
@@ -303,11 +308,12 @@
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
     const defaultModules = [
-      { file: "Henry-Live-Classroom.html", name: "Phòng Học Trực Tuyến (Live Class)", detail: "Vào lớp 1 chạm · Video, chat & học liệu", icon: "video" },
+      { file: "Henry-Live-Classroom.html", name: "Live Class", detail: "Vào lớp 1 chạm · Video, chat & học liệu", icon: "video" },
       { file: "Henry-Flashcard-App.html", name: "Henry Flashcard", detail: "Ôn từ vựng theo Unit", icon: "cards" },
       { file: "Henry-Dictation-App.html", name: "Henry Dictation", detail: "Luyện nghe chép chính tả", icon: "audio" },
       { file: "Henry-Student-Tracker.html", name: "Cá nhân hóa & Học viên", detail: "Lộ trình riêng, gói học và báo cáo phụ huynh", icon: "users" },
-      { file: "Henry-Exam-Generator.html", name: "Tạo đề kiểm tra", detail: "Tạo đề, mã đề và đáp án", icon: "file-check" }
+      { file: "Henry-Exam-Generator.html", name: "Tạo đề kiểm tra", detail: "Tạo đề, mã đề và đáp án", icon: "file-check" },
+      { file: "steam-english-lab", name: "STEAM English Lab", detail: "Math, Science, Technology & Art in English", icon: "palette", comingSoon: true }
     ];
     const folders = [
       { name: "Từ vựng", path: "00-TAI-NGUYEN-GOC/tu-vung/", icon: "cards", note: "Tài liệu và dữ liệu từ vựng" },
@@ -372,9 +378,9 @@
 
     function updateNavigation() {
       moduleNav.innerHTML = availableModules.map(module =>
-        `<button class="nav-button" data-module="${escapeHtml(module.file)}"><span class="nav-icon">${iconSvg(module.icon)}</span><span class="nav-name">${escapeHtml(module.name)}</span></button>`
+        `<button class="nav-button"${module.comingSoon ? " disabled aria-disabled=\"true\"" : ""} data-module="${escapeHtml(module.file)}"><span class="nav-icon">${iconSvg(module.icon)}</span><span class="nav-meta"><span class="nav-name">${escapeHtml(module.name)}</span>${module.comingSoon ? '<small class="nav-coming-soon">Coming Soon / Sắp ra mắt</small>' : ""}</span></button>`
       ).join("");
-      moduleNav.querySelectorAll("[data-module]").forEach(button => button.addEventListener("click", () => openModule(button.dataset.module)));
+      moduleNav.querySelectorAll("[data-module]:not(:disabled)").forEach(button => button.addEventListener("click", () => openModule(button.dataset.module)));
       setActive(activeView);
     }
 
@@ -1110,7 +1116,7 @@
     function renderModuleCards() {
       const target = document.getElementById("moduleCards");
       if (!target) return;
-      target.innerHTML = availableModules.map(module => {
+      target.innerHTML = availableModules.filter(module => !module.comingSoon).map(module => {
         const icon = `<span class="module-icon">${iconSvg(module.icon)}</span>`;
         if (module.file.toLowerCase() === "henry-live-classroom.html") {
           const href = `${moduleDirectory}${encodeURIComponent(module.file)}`;

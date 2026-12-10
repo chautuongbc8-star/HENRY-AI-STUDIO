@@ -109,9 +109,6 @@
         <p>HENRY EDUTECH • Flashcard Từ Vựng Tiếng Anh 8 · Thiết kế chuyên biệt cho Global Success</p>
     </footer>
 
-    <script src="../00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
-    <script src="../00-TAI-NGUYEN-GOC/sentence-patterns.js"></script>
-    <script src="../00-TAI-NGUYEN-GOC/tu-vung/sentence-patterns-flashcard.js"></script>
     <script src="../henry-i18n.js"></script>
     <script>
         const unitsData = {
@@ -788,6 +785,9 @@
                 : Object.keys(source).filter(key => source[key] && Array.isArray(source[key].words)).map(key => ({ ...source[key], key }));
             records.forEach((unit, index) => {
                 if (!unit || typeof unit.title !== "string" || !Array.isArray(unit.words)) return;
+                const sourceKey = typeof unit.key === "string" ? unit.key.toLowerCase() : "";
+                if (sourceKey === "krashen-methodology" || sourceKey === "sentence-patterns-1-100" ||
+                    /100 english sentence patterns|100 mẫu câu|advanced sentence patterns|krashen.*(?:principles|hypotheses)|(?:5|five).*principles.*krashen/i.test(unit.title)) return;
                 const numberMatch = unit.title.match(/unit\s*(\d+)/i);
                 const key = unit.key || (numberMatch ? numberMatch[1] : `custom-${slugify(unit.title)}`);
                 unitsData[key] = {
