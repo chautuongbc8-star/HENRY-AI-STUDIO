@@ -206,6 +206,10 @@
     .hf-title-group h1 { margin: 0; font-size: 24px; line-height: 1.15; letter-spacing: .02em; }
     .hf-title-group p { margin: 3px 0 0; color: #bfdbfe; font-size: 12px; }
     .hf-grade-select { margin-left: 2px; padding: 6px 8px; border: 1px solid #ffffff8c; border-radius: 8px; color: #fff; background: #ffffff24; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .hf-audio-controls input[type="password"] { width: 130px; min-height: 32px; padding: 5px 8px; border: 0; border-radius: 7px; color: #1e293b; background: #fff; font-size: 12px; }
+    .hf-audio-controls select { min-height: 32px; padding: 5px 8px; border: 0; border-radius: 7px; color: #1e293b; background: #fff; font-size: 12px; }
+    .hf-audio-controls select option { color: #1e293b; }
+    .hf-btn-danger { border-color: #fda4af; color: #fff; background: #e11d48; }
     .hf-grade-select option { color: #1e293b; }
     .hf-audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
     .hf-speed-label { color: #bfdbfe; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
@@ -1747,10 +1751,25 @@
     }
     function hfUnitsForGrade(grade) { return hfUnits().filter(unit => hfUnitGrade(unit) === grade); }
     function hfCurrentUnit() { return hfUnitsForGrade(hfState.grade).find(unit => unit.key === hfState.unitKey) || null; }
+    const HF_TTS_KEY = "elevenlabs_api_key", HF_VOICE_KEY = "elevenlabs_voice_id";
+    let hfAudioEl = null;
+    function hfCleanKey(value) { return String(value || "").trim().replace(/[^\x20-\x7E]/g, ""); }
+    function hfReadKey() { try { return hfCleanKey(localStorage.getItem(HF_TTS_KEY) || ""); } catch (e) { return ""; } }
+    function hfReadVoiceId() {
+      let saved = ""; try { saved = localStorage.getItem(HF_VOICE_KEY) || ""; } catch (e) {}
+      const sel = document.getElementById("hfElevenVoiceselect");
+      return saved || (sel ? sel.value : "");
+    }
+    function hfSyncTtsFromStorage() {
+      const keyEl = document.getElementById("hfElevenApikeyInput");
+      const voiceEl = document.getElementById("hfElevenVoiceselect");
+      const savedKey = hfReadKey();
+      if (keyEl && keyEl.value !== savedKey) keyEl.value = savedKey;
+      let savedVoice = ""; try { savedVoice = localStorage.getItem(HF_VOICE_KEY) || ""; } catch (e) {}
+      if (voiceEl && savedVoice && Array.from(voiceEl.options).some(option => option.value === savedVoice)) voiceEl.value = savedVoice;
+    }
     function hfSetStatus(text) { const el = document.getElementById("hfTtsStatus"); if (el) el.textContent = text; }
-    function hfSpeak(rawText) {
-      const text = String(rawText || "").trim().replace(/\s+/g, " ");
-      if (!text) return;
+    function hfSpeakWeb(text) {
       if (!("speechSynthesis" in window)) { hfSetStatus("Trình duyệt không hỗ trợ đọc"); return; }
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
@@ -1758,26 +1777,36 @@
       utterance.rate = hfState.rate;
       const voices = window.speechSynthesis.getVoices().filter(voice => voice.lang && voice.lang.toLowerCase().indexOf(hfState.accent.toLowerCase()) === 0);
       if (voices[0]) utterance.voice = voices[0];
-      hfSetStatus("Đang đọc · " + hfState.rate.toFixed(1) + "x — " + text.slice(0, 28));
       window.speechSynthesis.speak(utterance);
+    }
+    async function hfSpeak(rawText) {
+      const text = String(rawText || "").trim().replace(/\s+/g, " ");
+      if (!text) return;
+      if (hfAudioEl) { hfAudioEl.pause(); hfAudioEl = null; }
+      const apiKey = hfReadKey();
+      const voiceId = hfReadVoiceId();
+      if (apiKey) {
+        try {
+          const res = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId), {
+            method: "POST",
+            headers: { "Accept": "audio/mpeg", "Content-Type": "application/json", "xi-api-key": apiKey },
+            body: JSON.stringify({ text, model_id: "eleven_flash_v2_5", voice_settings: { stability: 0.5, similarity_boost: 0.75 } })
+          });
+          if (!res.ok) throw new Error("Lỗi " + res.status);
+          const blob = await res.blob();
+          hfAudioEl = new Audio(URL.createObjectURL(blob));
+          hfAudioEl.playbackRate = hfState.rate;
+          await hfAudioEl.play();
+          hfSetStatus("11Labs · " + hfState.rate.toFixed(1) + "x — " + text.slice(0, 28));
+          return;
+        } catch (e) { hfSetStatus("11Labs lỗi (" + (e.message || "API") + ") → giọng trình duyệt"); }
+      } else { hfSetStatus("Giọng trình duyệt · " + hfState.rate.toFixed(1) + "x — " + text.slice(0, 28)); }
+      hfSpeakWeb(text);
     }
     function hfSetRate(value) {
       hfState.rate = Math.min(1.2, Math.max(0.6, Number(value) || 1));
-      const label = document.getElementById("hfSpeedLabel");
-      const range = document.getElementById("hfSpeedRange");
-      if (label) label.textContent = "Tốc độ: " + hfState.rate.toFixed(1) + "x";
-      if (range) range.value = String(hfState.rate);
-      document.querySelectorAll(".hf-speed-btn").forEach(btn => {
-        btn.classList.toggle("is-active", Math.abs((Number(btn.dataset.rate) || 1) - hfState.rate) < 0.01);
-      });
-    }
-    function hfSetAccent(accent) {
-      hfState.accent = accent;
-      const us = document.getElementById("hfVoiceUS");
-      const uk = document.getElementById("hfVoiceUK");
-      if (us) us.classList.toggle("is-active", accent === "en-US");
-      if (uk) uk.classList.toggle("is-active", accent === "en-GB");
-      if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+      const sel = document.getElementById("hfRateSelect");
+      if (sel) sel.value = String(hfState.rate);
     }
 
     function hfRenderPills() {
@@ -1817,7 +1846,7 @@
       const title = document.getElementById("hfUnitTitle");
       if (badge) badge.textContent = unit.badge;
       if (title) title.textContent = unit.title;
-      total.textContent = "Tổng số từ: " + unit.words.length;
+      total.innerHTML = localizedText("Tổng số từ: " + unit.words.length, "Total words: " + unit.words.length);
       if (!hfState.displayOrder.length && empty) { empty.hidden = false; emptyText.textContent = "Chưa có thẻ nào trong Unit này."; return; }
       grid.innerHTML = hfState.displayOrder.map((w, i) => `
         <article class="hf-card">
@@ -1825,7 +1854,7 @@
           <div class="hf-word">${escapeHtml(w.word)}</div>
           ${w.ipa ? `<div class="hf-ipa">${escapeHtml(w.ipa)}</div>` : ""}
           ${w.pos ? `<div class="hf-pos">${escapeHtml(w.pos)}</div>` : ""}
-          <div class="hf-meaning-label">NGHĨA TIẾNG VIỆT</div>
+          <div class="hf-meaning-label">${localizedText("NGHĨA TIẾNG VIỆT", "VIETNAMESE MEANING")}</div>
           <div class="hf-meaning">${escapeHtml(w.meaning)}${w.pos ? ` <span style="color:#2563eb;font-weight:700">(${escapeHtml(w.pos)})</span>` : ""}</div>
           ${w.collocation ? `<div class="hf-collocation"><b>Collocation:</b> ${escapeHtml(w.collocation)}</div>` : ""}
           ${w.example ? `<div class="hf-example-row"><button type="button" class="hf-speaker small" data-hf-speak-example="${i}" title="Nghe câu ví dụ" aria-label="Nghe câu ví dụ">💬</button><p class="hf-example">"${escapeHtml(w.example)}"</p></div>` : ""}
@@ -1876,29 +1905,37 @@
                 <select id="hfGradeSelect" class="hf-grade-select" aria-label="Chọn khối lớp">${gradeOptions}</select>
               </div>
               <div class="hf-audio-controls">
-                <span class="hf-speed-label" id="hfSpeedLabel">Tốc độ: 1.0x</span>
-                <input type="range" id="hfSpeedRange" class="hf-range" min="0.6" max="1.2" step="0.1" value="1" aria-label="Tốc độ phát âm">
-                <button type="button" class="hf-btn hf-btn-header hf-speed-btn" data-rate="0.6">0.6x</button>
-                <button type="button" class="hf-btn hf-btn-header hf-speed-btn" data-rate="0.8">0.8x</button>
-                <button type="button" class="hf-btn hf-btn-header hf-speed-btn is-active" data-rate="1">1.0x</button>
-                <button type="button" class="hf-btn hf-btn-header hf-speed-btn" data-rate="1.2">1.2x</button>
-                <button type="button" id="hfVoiceUS" class="hf-btn hf-btn-header is-active" title="Giọng Mỹ">US 🇺🇸</button>
-                <button type="button" id="hfVoiceUK" class="hf-btn hf-btn-header" title="Giọng Anh">UK 🇬🇧</button>
+                <label for="hfElevenApikeyInput" style="font-weight:700;color:#fde68a;">ElevenLabs Key:</label>
+                <input id="hfElevenApikeyInput" type="password" autocomplete="off" placeholder="Dán API Key..." aria-label="ElevenLabs API Key">
+                <button type="button" id="hfClearApiKeyBtn" class="hf-btn hf-btn-danger">Xóa Key</button>
+                <select id="hfElevenVoiceselect" aria-label="Chọn giọng đọc">
+                  <option value="EXAVITQu4vr4xnSDxMaL">Sarah (Nữ Mỹ - Tự nhiên)</option>
+                  <option value="cgSgspJ2msm6clMCkdW9">Jessica (Nữ Mỹ - Biểu cảm)</option>
+                  <option value="Xb7hH8MSUJpSbSDYk0k2">Alice (Nữ Anh - Sư phạm)</option>
+                  <option value="cjVigY5qzO86Huf0OWal">Eric (Nam Mỹ - Truyền cảm)</option>
+                  <option value="JBFqnCBsd6RMkjVDRZzb">George (Nam Anh - Ấm áp)</option>
+                </select>
+                <select id="hfRateSelect" aria-label="Tốc độ đọc">
+                  <option value="0.6">0.6x</option>
+                  <option value="0.8">0.8x</option>
+                  <option value="1" selected>1.0x (Normal)</option>
+                  <option value="1.2">1.2x</option>
+                </select>
                 <span id="hfTtsStatus" class="hf-status" role="status" aria-live="polite">Sẵn sàng</span>
               </div>
             </div>
             <div class="hf-body">
               <section class="hf-pills-card" aria-label="Chọn unit học tập">
-                <span class="hf-label">Chọn Unit học tập (1 - 12):</span>
+                <span class="hf-label">${localizedText("CHỌN UNIT HỌC TẬP (1 - 12):", "CHOOSE A UNIT (1 - 12):")}</span>
                 <div class="hf-pills" id="hfUnitPills" role="tablist" aria-label="Danh sách Unit"></div>
               </section>
               <div class="hf-unit-head">
                 <span class="hf-unit-badge" id="hfUnitBadge">Unit 1</span>
                 <h2 class="hf-unit-title" id="hfUnitTitle">Unit 1</h2>
                 <div class="hf-unit-tools">
-                  <span class="hf-total-chip" id="hfTotalWords">Tổng số từ: 0</span>
-                  <button type="button" id="hfShuffleBtn" class="hf-btn hf-tool-btn">🔀 Trộn thẻ</button>
-                  <button type="button" id="hfResetBtn" class="hf-btn hf-tool-btn">↺ Đặt lại</button>
+                  <span class="hf-total-chip" id="hfTotalWords">${localizedText("Tổng số từ: 0", "Total words: 0")}</span>
+                  <button type="button" id="hfShuffleBtn" class="hf-btn hf-tool-btn">🔀 ${localizedText("Trộn thẻ", "Shuffle cards")}</button>
+                  <button type="button" id="hfResetBtn" class="hf-btn hf-tool-btn">↺ ${localizedText("Đặt lại", "Reset order")}</button>
                 </div>
               </div>
               <section id="hfCardGrid" class="hf-grid" aria-label="Thẻ từ vựng"></section>
@@ -1906,10 +1943,10 @@
             </div>
           </div>
         </section>`;
+      hfSyncTtsFromStorage();
       hfRenderPills();
       hfRenderGrid();
       hfSetRate(hfState.rate);
-      hfSetAccent(hfState.accent);
       const title = document.getElementById("hfGradeTitle");
       if (title) title.textContent = "Tiếng Anh " + hfState.grade;
       document.getElementById("hfGradeSelect")?.addEventListener("change", event => {
@@ -1920,10 +1957,20 @@
       });
       document.getElementById("hfShuffleBtn")?.addEventListener("click", hfShuffle);
       document.getElementById("hfResetBtn")?.addEventListener("click", () => hfSelectUnit(hfState.unitKey));
-      document.getElementById("hfVoiceUS")?.addEventListener("click", () => hfSetAccent("en-US"));
-      document.getElementById("hfVoiceUK")?.addEventListener("click", () => hfSetAccent("en-GB"));
-      document.getElementById("hfSpeedRange")?.addEventListener("input", event => hfSetRate(event.target.value));
-      document.querySelectorAll(".hf-speed-btn").forEach(btn => btn.addEventListener("click", () => hfSetRate(btn.dataset.rate)));
+      document.getElementById("hfRateSelect")?.addEventListener("change", event => hfSetRate(event.target.value));
+      document.getElementById("hfElevenApikeyInput")?.addEventListener("input", event => {
+        const value = hfCleanKey(event.target.value);
+        try { localStorage.setItem(HF_TTS_KEY, value); } catch (e) {}
+        if (!value) hfSetStatus("Sẵn sàng");
+      });
+      document.getElementById("hfClearApiKeyBtn")?.addEventListener("click", () => {
+        try { localStorage.removeItem(HF_TTS_KEY); } catch (e) { hfSetStatus("Không xóa được Key"); return; }
+        const input = document.getElementById("hfElevenApikeyInput"); if (input) input.value = "";
+        hfSetStatus("Đã xóa Key");
+      });
+      document.getElementById("hfElevenVoiceselect")?.addEventListener("change", event => {
+        try { localStorage.setItem(HF_VOICE_KEY, event.target.value); } catch (e) {}
+      });
       if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
     }
 
