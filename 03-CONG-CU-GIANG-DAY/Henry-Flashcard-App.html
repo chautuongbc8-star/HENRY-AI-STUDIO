@@ -79,6 +79,8 @@
   .vexample{font-size:14px;font-style:italic;color:#475569;line-height:1.55}
   .vexample-row{display:flex;align-items:flex-start;gap:8px}
   .vexample-row .speaker{margin-top:1px}
+  .wave-word{display:inline-block;border-radius:6px;padding:1px 3px;margin:0 1px;border-bottom:2px solid transparent;transition:all 0.16s ease}
+  .wave-word.wave-active{transform:translateY(-2px) scale(1.06);background:#e0e7ff;color:#4338ca;border-bottom-color:#f97316;font-weight:800}
   .badge-mark{position:absolute;top:14px;left:64px;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px}
   .badge-mark.known{background:#eff6ff;color:#1e3a8a}.badge-mark.review{background:#fef3c7;color:#92400e}
   .empty-state{text-align:center;padding:34px 12px;background:#fff;border:1px dashed #cbd5e1;border-radius:1rem;color:#64748b;font-weight:700}
@@ -546,6 +548,58 @@
     if (vs[0]) u.voice = vs[0];
     window.speechSynthesis.speak(u);
   }
+  // ====== Karaoke Wave: highlight từng từ theo thời gian thực ======
+  var waveTimer=null, waveEls=[];
+  function clearWave(){ if(waveTimer){clearTimeout(waveTimer);waveTimer=null;} waveEls.forEach(function(el){el.classList.remove('wave-active');}); waveEls=[]; }
+  function waveActivate(idx){ waveEls.forEach(function(el,i){ el.classList.toggle('wave-active', i===idx); }); }
+  function buildWaveWords(containerEl,text){
+    if(!containerEl) return [];
+    var clean=String(text||'').trim().replace(/\s+/g,' ');
+    containerEl.innerHTML=clean.split(' ').filter(Boolean).map(function(w){
+      return '<span class="wave-word">'+escHtml(w)+'</span>';
+    }).join(' ');
+    return Array.prototype.slice.call(containerEl.querySelectorAll('.wave-word'));
+  }
+  function speakSentenceWithWave(text, containerEl, rate){
+    var clean=String(text||'').trim().replace(/\s+/g,' ');
+    if(!clean) return;
+    if(audioEl){ audioEl.pause(); audioEl=null; }
+    clearWave();
+    waveEls=buildWaveWords(containerEl,clean);
+    if(!('speechSynthesis' in window)){ setStatus('Trình duyệt không hỗ trợ đọc','error'); return; }
+    var r=rate||state.rate||1;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(clean);
+    u.lang=state.accent; u.rate=r;
+    var vs=window.speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(state.accent.toLowerCase())===0;});
+    if(vs[0]) u.voice=vs[0];
+    var startedAt=0, boundarySeen=false;
+    // Fallback timer dự phòng theo ký tự/âm tiết × rate (chạy song song, onboundary ghi đè khi có)
+    var offsets=[],pos=0;
+    clean.split(' ').forEach(function(w){ offsets.push(pos); pos+=w.length+1; });
+    function fallbackTick(){
+      if(boundarySeen||!startedAt) return;
+      var elapsed=(Date.now()-startedAt)/1000*r; // giây tương đương rate=1
+      var charPos=elapsed*15; // ~15 ký tự/giây ở rate=1
+      var idx=0;
+      for(var i=0;i<offsets.length;i++){ if(offsets[i]<=charPos) idx=i; else break; }
+      if(idx<waveEls.length) waveActivate(idx);
+      if(idx<waveEls.length-1) waveTimer=setTimeout(fallbackTick,120);
+    }
+    u.onboundary=function(ev){
+      boundarySeen=true;
+      if(waveTimer){clearTimeout(waveTimer);waveTimer=null;}
+      var ci=ev.charIndex||0, idx=0;
+      for(var i=0;i<offsets.length;i++){ if(offsets[i]<=ci) idx=i; else break; }
+      // Một số trình duyệt báo boundary theo từng âm tiết trong từ — giữ nguyên idx vừa tính
+      if(idx<waveEls.length) waveActivate(idx);
+    };
+    u.onstart=function(){ startedAt=Date.now(); waveActivate(0); waveTimer=setTimeout(fallbackTick,120); };
+    u.onend=function(){ clearWave(); };
+    u.onerror=function(){ clearWave(); };
+    window.speechSynthesis.speak(u);
+    if(!startedAt){ startedAt=Date.now(); waveActivate(0); waveTimer=setTimeout(fallbackTick,120); }
+  }
   async function speakText(raw) {
     var text = String(raw || '').trim().replace(/\s+/g, ' ');
     if (!text) return;
@@ -825,7 +879,8 @@
       inner += '<div class="vmeaning">' + escHtml(w.meaning) + (w.pos ? ' <span style="color:#2563eb;font-weight:700">(' + escHtml(w.pos) + ')</span>' : '') + '</div>';
       if (w.collocation) inner += '<div style="font-size:13px;color:#475569;margin-top:6px"><b>Collocation:</b> ' + escHtml(w.collocation) + '</div>';
       inner += '<div class="vexpand"><div class="vexample-row">'
-        + '<button type="button" class="speaker small" data-speak="example" title="Play Native — Nghe câu ví dụ mẫu" aria-label="Nghe câu ví dụ">' + SVG_EXAMPLE + '</button>'
+        + '<button type="button" class="speaker small" data-speak="example" title="Play Native — Nghe câu ví dụ mẫu (sóng âm dẫn chữ)" aria-label="Nghe câu ví dụ">' + SVG_EXAMPLE + '</button>'
+        + (w.example ? '<button type="button" class="slow-btn" data-speak-slow="example" title="Nghe chậm 0.65x câu ví dụ (sóng âm dẫn chữ)" aria-label="Nghe chậm 0.65x câu ví dụ">' + SVG_SLOW + '<span>0.65x</span></button>' : '')
         + '<span class="vexample">' + escHtml(w.example ? '"' + w.example + '"' : '') + '</span></div></div></div>';
       inner += '<div class="coach-panel hidden" data-coach="word" aria-live="polite"></div>';
       inner += '<div class="coach-panel hidden" data-coach="sentence" aria-live="polite"></div>';
@@ -838,7 +893,10 @@
       var speakExBtn = card.querySelector('[data-speak="example"]');
       var slowBtn = card.querySelector('[data-speak-slow="word"]');
       if (speakWordBtn) speakWordBtn.addEventListener('click', function (e) { e.stopPropagation(); speakText(w.word); });
-      if (speakExBtn) speakExBtn.addEventListener('click', function (e) { e.stopPropagation(); speakText(w.example); });
+      var exEl = card.querySelector('.vexample');
+      var slowExBtn = card.querySelector('[data-speak-slow="example"]');
+      if (speakExBtn) speakExBtn.addEventListener('click', function (e) { e.stopPropagation(); speakSentenceWithWave(w.example, exEl, state.rate); });
+      if (slowExBtn) slowExBtn.addEventListener('click', function (e) { e.stopPropagation(); speakSentenceWithWave(w.example, exEl, 0.65); });
       if (slowBtn) slowBtn.addEventListener('click', function (e) { e.stopPropagation(); speakSlow(w.word); });
       card.querySelectorAll('[data-record]').forEach(function (rb) {
         rb.addEventListener('click', function (e) { e.stopPropagation(); startRecording(card, w, rb.getAttribute('data-record') === 'sentence' ? 'sentence' : 'word', rb); });
