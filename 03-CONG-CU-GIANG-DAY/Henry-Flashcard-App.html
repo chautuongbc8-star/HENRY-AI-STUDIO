@@ -90,7 +90,7 @@
     <p class="subtitle"><svg class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:4px"><rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 8h6M8 12h6M20 7v12a2 2 0 0 1-2 2H8"/></svg>Henry Flashcard Studio Pro · Ôn từ vựng thông minh • Phát âm chuẩn</p>
   </div>
   <div class="tts-bar" aria-label="Cài đặt giọng đọc">
-    <button type="button" class="henry-language-toggle" data-language-toggle>🌐 VI | EN</button>
+    <button type="button" class="henry-language-toggle" data-language-toggle><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg> VI | EN</button>
     <label for="elevenApikeyInput" style="font-weight:700;color:#fde68a;">ElevenLabs Key:</label>
     <input id="elevenApikeyInput" type="password" autocomplete="off" placeholder="Dán API Key..." aria-label="ElevenLabs API Key" />
     <button id="clearApiKeyBtn" class="btn btn-danger" type="button">Xóa Key</button>
@@ -131,13 +131,13 @@
     <h2 class="unit-title" id="unitTitleText">Unit 1: Leisure Time</h2>
     <div class="unit-tools">
       <span class="total-chip" id="totalWords">Tổng số từ: 0</span>
-      <button type="button" id="shuffleBtn" class="btn btn-light">🔀 Trộn thẻ</button>
-      <button type="button" id="resetBtn" class="btn btn-light">↺ Đặt lại</button>
+      <button type="button" id="shuffleBtn" class="btn btn-light"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="m2 4 3 3M2 20l3-3"/><path d="M22 4h-5a4 4 0 0 0-3.2 1.6L5 14"/><path d="m22 20h-5a4 4 0 0 1-3.2-1.6L9 14"/><path d="M16 4h6v6M16 20h6v-6"/></svg> Trộn thẻ</button>
+      <button type="button" id="resetBtn" class="btn btn-light"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg> Đặt lại</button>
     </div>
   </div>
   <section id="cardGrid" class="grid3" aria-live="polite" aria-label="Thẻ từ vựng"></section>
   <div id="emptyState" class="empty-state hidden" style="margin-top:18px">
-    <div style="font-size:34px">📭</div>
+    <div style="font-size:34px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M4 4h16l2 11v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4z"/><path d="M2 15h6l2 3h4l2-3h6"/></svg></div>
     <p id="emptyText" style="margin:6px 0 0">Chưa có thẻ nào.</p>
   </div>
   <footer style="text-align:center;font-size:12px;color:#94a3b8;margin-top:22px">HENRY EDUTECH · Studio Workspace · Henry Flashcard Studio</footer>
@@ -290,7 +290,7 @@
       var inner = '';
       inner += '<div class="vcard-top"><span class="num-badge">#' + (i + 1) + '</span>'
         + '<button type="button" class="speaker" data-speak="word" title="Nghe phát âm từ: ' + escAttr(w.word) + '" aria-label="Nghe phát âm ' + escAttr(w.word) + '">' + SVG_SPEAKER + '</button></div>';
-      if (m) inner += '<span class="badge-mark ' + m + '">' + (m === 'known' ? '✓ Đã nhớ' : '⚑ Cần ôn lại') + '</span>';
+      if (m) inner += '<span class="badge-mark ' + m + '">' + (m === 'known' ? '<svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Đã nhớ' : '<svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Cần ôn lại') + '</span>';
       inner += '<div class="vword">' + escHtml(w.word) + '</div>';
       if (w.ipa) inner += '<div class="vipa">' + escHtml(w.ipa) + '</div>';
       if (w.pos) inner += '<div class="vpos">' + escHtml(w.pos) + '</div>';
