@@ -44,6 +44,17 @@
     .appendix-panel summary { cursor: pointer; font-weight: 800; }
     .appendix-entry { margin-top: 9px; padding-top: 8px; border-top: 1px solid #ddd6fe; white-space: pre-wrap; }
     .format-box { margin-top: 9px; padding: 9px 10px; border: 1px solid #dfe3ff; border-radius: 8px; color: #4647a5; background: #f6f6ff; font-family: Consolas, monospace; font-size: 9px; line-height: 1.7; overflow-wrap: anywhere; }
+    .cycle-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+    .cycle-btn { flex: 1 1 46%; min-height: 34px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; color: #334155; background: #ffffff; font-size: 10px; font-weight: 700; line-height: 1.35; }
+    .cycle-btn:hover { border-color: #a5b4fc; background: #eef2ff; }
+    .cycle-btn.active { border-color: var(--brand); color: #ffffff; background: var(--brand); box-shadow: 0 4px 12px rgba(79, 70, 229, .25); }
+    .syllabus-box { margin-top: 10px; padding: 11px 12px; border: 1px solid #c7d2fe; border-radius: 10px; color: #3730a3; background: #eef2ff; font-size: 10px; line-height: 1.6; }
+    .syllabus-box b { color: #312e81; }
+    .syllabus-box ul { margin: 4px 0 8px 16px; padding: 0; }
+    .one-click-btn { width: 100%; margin-top: 6px; border-color: var(--brand); color: #ffffff; background: var(--brand); }
+    .one-click-btn:hover { background: #4338ca; }
+    .bespoke-header { margin: 10px 0 0; padding: 8px 10px; border: 1px solid #c7d2fe; border-left: 4px solid var(--brand); border-radius: 6px; color: #312e81; background: #eef2ff; font-size: 10px; text-align: center; }
+    .bespoke-header span { color: #64748b; font-size: 9px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
     .toggle-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; color: #455168; font-size: 10px; line-height: 1.5; }
     .toggle-row input { margin-top: 2px; accent-color: var(--brand); }
     .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
@@ -120,6 +131,33 @@
     <section class="panel controls" aria-labelledby="configTitle">
       <h2 class="section-heading" id="configTitle">Thiết lập đề kiểm tra</h2>
       <p class="section-copy">Chọn cấu trúc đề, phạm vi kiến thức và số mã đề cần tạo.</p>
+      <label class="field-label" for="gradeSelect">Khối lớp | Grade</label>
+      <select class="field" id="gradeSelect">
+        <option value="6">Grade 6</option>
+        <option value="7">Grade 7</option>
+        <option value="8" selected>Grade 8</option>
+        <option value="9">Grade 9</option>
+        <option value="10">Grade 10</option>
+        <option value="11">Grade 11</option>
+        <option value="12">Grade 12</option>
+      </select>
+      <label class="field-label">Chu kỳ đánh giá | Assessment Cycle</label>
+      <div class="cycle-grid" id="cycleGrid" role="group" aria-label="Chu kỳ đánh giá">
+        <button type="button" class="cycle-btn active" data-cycle="midterm1">Midterm 1 / Giữa HK1</button>
+        <button type="button" class="cycle-btn" data-cycle="final1">Final 1 / Cuối HK1</button>
+        <button type="button" class="cycle-btn" data-cycle="midterm2">Midterm 2 / Giữa HK2</button>
+        <button type="button" class="cycle-btn" data-cycle="final2">Final 2 / Cuối HK2</button>
+        <button type="button" class="cycle-btn" data-cycle="mock">Mock Exam / Thi Thử</button>
+        <button type="button" class="cycle-btn" data-cycle="theory">Theory &amp; Grammar / Lý Thuyết Trọng Tâm</button>
+        <button type="button" class="cycle-btn" data-cycle="speaking">Listening &amp; Speaking / Nghe &amp; Nói Theo Chủ Đề</button>
+      </div>
+      <div class="syllabus-box" id="syllabusPanel" aria-live="polite">
+        <div id="syllabusContent"></div>
+        <button type="button" class="button one-click-btn" id="oneClickBtn">1-Click Generate Exam</button>
+      </div>
+      <label class="field-label" for="bespokeName">Student / Class Name — Bespoke Exam Header</label>
+      <input class="field" id="bespokeName" type="text" placeholder="Ví dụ: Nguyễn Văn A / 8A1">
+      <p class="help">Đóng dấu cá nhân hóa sẽ tự động in trang trọng lên tiêu đề đề thi và phiếu đáp án khi in / xuất Word. Nhập dạng “Tên học viên / Lớp” để điền sẵn vào mục Họ và tên + Lớp.</p>
       <label class="field-label" for="examType">Loại đề</label>
       <select class="field" id="examType">
         <option value="15">Kiểm tra 15 phút</option>
@@ -235,6 +273,58 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
       "60": { pronunciation: 3, stress: 3, grammar: 10, reading: 5, writing: 4 },
       semester: { pronunciation: 4, stress: 4, grammar: 18, reading: 8, writing: 6 }
     };
+
+    const GRADED_SYLLABI = {
+      "6": { phonetics: "Âm /e/–/æ/, /əʊ/–/aʊ/; phát âm đuôi -s/-es và -ed cơ bản; trọng âm từ 2 âm tiết.", vocabulary: "School, family & friends, my house & neighbourhood, natural wonders, hobbies.", grammar: "Present Simple, Present Continuous, Articles a/an/the, Adjectives, Prepositions of place/time." },
+      "7": { phonetics: "Âm /ʌ/–/ə/, cụm phụ âm đầu/cuối; trọng âm từ 2–3 âm tiết thường gặp.", vocabulary: "Hobbies, music & arts, food & drink, neighbourhood, community services, healthy living.", grammar: "Past Simple, Future Simple (will / be going to), Quantifiers, Comparatives, Adverbs of frequency." },
+      "8": { phonetics: "Phân biệt /ɪ/–/iː/, phát âm đuôi -ed/-ing; trọng âm tính từ kết đuôi -able/-ible.", vocabulary: "Schools & leisure activities, body & health, life in the countryside, ethnic groups, communication, science & technology.", grammar: "Present Perfect, Comparatives of Equality, used to, Question Words, be going to, Articles." },
+      "9": { phonetics: "Trọng âm tính từ ghép; cụm phụ âm /tʃ/–/dʒ/ trong câu; nối âm cơ bản.", vocabulary: "Local environment, city life, pressure & emotions, traditional crafts, wonders of the world, lifestyle.", grammar: "Reported Speech cơ bản, Conditional Type 1 & 2, Passive Voice, Relative Clauses, Phrasal Verbs." },
+      "10": { phonetics: "Trọng âm từ 3+ âm tiết; dạng yếu (weak forms) trong câu.", vocabulary: "Family life, lifestyle & health, community, natural wonders, inventions, music & culture.", grammar: "Present Simple (incl. passive), Present Continuous, Comparatives, To-infinitives, V-ing forms, Relative Clauses." },
+      "11": { phonetics: "Trọng âm dịch chuyển theo hậu tố; ngữ điệu câu trần thuật & nghi vấn Yes/No.", vocabulary: "Health & lifestyle, education & jobs, urban & rural life, ASEAN, global issues, heritage preservation.", grammar: "Present Perfect Continuous, Past Perfect, Passive Voice nâng cao, Reported Speech, Conditional Types, Participle Clauses." },
+      "12": { phonetics: "Trọng âm hậu tố -tion/-sion/-ity; trọng âm câu (sentence stress).", vocabulary: "Family life & generational gaps, education & careers, urbanisation, artificial intelligence, world heritage.", grammar: "Reported Speech nâng cao, Mixed Conditionals, Advanced Passive, Relative Clauses, Cleft Sentences, Subjunctive (should)." }
+    };
+    const CYCLE_SYLLABI = {
+      midterm1: { label: "Midterm 1 / Giữa HK1", examType: "60", phonetics: "Phạm vi: các Unit đầu HK1.", vocabulary: "Từ vựng trọng tâm các Unit đầu HK1 theo khối lớp.", grammar: "Cấu trúc cốt lõi đã học đến giữa HK1; tránh lan sang HK2.", formats: "Phát âm + Trọng âm (MCQ), Ngữ pháp–Từ vựng, Đọc hiểu đoạn ngắn, Viết lại câu." },
+      final1: { label: "Final 1 / Cuối HK1", examType: "semester", phonetics: "Tổng ôn toàn bộ HK1.", vocabulary: "Toàn bộ từ vựng HK1 theo khối lớp, ưu tiên collocations thường gặp.", grammar: "Toàn bộ cấu trúc HK1, mức độ tăng dần theo từng câu.", formats: "Đề 60 phút cấu trúc chuẩn: Phát âm, Trọng âm, Ngữ pháp–Từ vựng, Đọc hiểu, Viết lại câu." },
+      midterm2: { label: "Midterm 2 / Giữa HK2", examType: "60", phonetics: "Phạm vi: các Unit đầu HK2 + ôn điểm ngữ âm HK1.", vocabulary: "Từ vựng trọng tâm đầu HK2 theo khối lớp.", grammar: "Cấu trúc mới của HK2 đến thời điểm thi giữa kỳ.", formats: "Phát âm + Trọng âm (MCQ), Ngữ pháp–Từ vựng, Đọc hiểu, Viết lại câu." },
+      final2: { label: "Final 2 / Cuối HK2", examType: "semester", phonetics: "Tổng ôn toàn bộ năm học.", vocabulary: "Trọng tâm HK2, kèm vòng lặp từ vựng HK1 dễ nhầm.", grammar: "Tổng hợp HK2 + ôn cấu trúc HK1 hay sai nhất.", formats: "Đề tổng kết năm học 60 phút, đầy đủ 5 phần, đáp án kèm giải thích chi tiết." },
+      mock: { label: "Mock Exam / Thi Thử", examType: "semester", phonetics: "Phụ âm/nguyên âm hay gây nhiễu theo khối lớp.", vocabulary: "Trộn chủ đề toàn năm, ưu tiên từ dễ nhầm nghĩa.", grammar: "Trộn cấu trúc theo ma trận đề thi thử, tăng độ khó cuối đề.", formats: "Mô phỏng đề thật: thứ tự phần thi chuẩn, nhiều mã đề trộn câu & lựa chọn." },
+      theory: { label: "Theory & Grammar / Lý Thuyết Trọng Tâm", examType: "15", phonetics: "Chỉ giữ mức nhận diện nhanh.", vocabulary: "Collocations & word formation cốt lõi theo khối lớp.", grammar: "Trọng tâm lý thuyết: MCQ ngữ pháp nâng cao + viết lại câu biến đổi cấu trúc.", formats: "Ngắn gọn, tập trung ngữ pháp trọng tâm; bật sẵn đáp án kèm giải thích chi tiết." },
+      speaking: { label: "Listening & Speaking / Nghe & Nói Theo Chủ Đề", examType: "15", phonetics: "Nghe–nói theo chủ đề: từ vựng phát âm dễ sai khi giới thiệu bản thân.", vocabulary: "Từ vựng giao tiếp theo chủ đề Unit của khối lớp (school, family, hobbies...).", grammar: "Mẫu câu giao tiếp (giới thiệu, hỏi–đáp, trình bày ý kiến ngắn).", formats: "Đoạn đọc đóng vai trò transcript phần Nghe; kèm câu hỏi thảo luận/role-play theo chủ đề và gợi ý đáp án mẫu." }
+    };
+    let activeCycle = "midterm1";
+
+    function getSyllabus() {
+      const grade = document.getElementById("gradeSelect").value;
+      const g = GRADED_SYLLABI[grade] || GRADED_SYLLABI["8"];
+      const c = CYCLE_SYLLABI[activeCycle] || CYCLE_SYLLABI.midterm1;
+      return {
+        title: `Grade ${grade} — ${c.label}`,
+        phonetics: `${g.phonetics} ${c.phonetics}`,
+        vocabulary: `${g.vocabulary} ${c.vocabulary}`,
+        grammar: `${g.grammar} ${c.grammar}`,
+        formats: c.formats
+      };
+    }
+
+    function renderSyllabus() {
+      const s = getSyllabus();
+      document.getElementById("syllabusContent").innerHTML =
+        `<b>${escapeHtml(s.title)}</b><ul>` +
+        `<li><b>Ngữ âm:</b> ${escapeHtml(s.phonetics)}</li>` +
+        `<li><b>Từ vựng trọng tâm:</b> ${escapeHtml(s.vocabulary)}</li>` +
+        `<li><b>Cấu trúc ngữ pháp cốt lõi:</b> ${escapeHtml(s.grammar)}</li>` +
+        `<li><b>Dạng bài thường gặp:</b> ${escapeHtml(s.formats)}</li></ul>`;
+    }
+
+    function oneClickGenerate() {
+      const cycle = CYCLE_SYLLABI[activeCycle];
+      document.getElementById("examType").value = cycle.examType;
+      document.getElementById("showAnswers").checked = true;
+      generate();
+      document.getElementById("output").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     const output = document.getElementById("output");
     const status = document.getElementById("status");
     let generatedPapers = [];
@@ -550,6 +640,13 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
       let questionNumber = 0;
       const className = document.getElementById("className").value.trim();
       const schoolName = document.getElementById("schoolName").value.trim();
+      const bespokeRaw = document.getElementById("bespokeName").value.trim();
+      const bespokeParts = bespokeRaw.split("/").map(part => part.trim());
+      const bespokeStudent = bespokeParts[0] || "";
+      const bespokeClass = bespokeParts[1] || className;
+      const bespokeHeader = bespokeRaw
+        ? `<div class="bespoke-header"><span>Student / Class Name</span><br><b>${escapeHtml(bespokeRaw)}</b> — Grade ${escapeHtml(document.getElementById("gradeSelect").value)} — ${escapeHtml((CYCLE_SYLLABI[activeCycle] || {}).label || "")}</div>`
+        : "";
       const sections = ["pronunciation", "stress", "grammar", "reading", "writing"].map(key => {
         let body = "";
         if (key === "reading" && paper.passage) body += `<div class="passage">${escapeHtml(paper.passage)}</div>`;
@@ -561,7 +658,8 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
           <div class="school-lines">${schoolName ? escapeHtml(schoolName) : "TRƯỜNG: ........................................"}<br>ĐỀ KIỂM TRA MÔN TIẾNG ANH</div>
           <div class="paper-title"><h3>${escapeHtml(examLabel)}</h3><p>Thời gian làm bài: ${duration} phút</p><p><b>Mã đề: ${paper.code}</b></p></div>
         </header>
-        <div class="candidate-info"><div>Họ và tên: ........................................................</div><div>Lớp: ${className ? escapeHtml(className) : "................"}</div><div>Điểm: ............................</div><div>Số báo danh: ............................</div></div>
+        ${bespokeHeader}
+        <div class="candidate-info"><div>Họ và tên: ${bespokeStudent ? escapeHtml(bespokeStudent) : "........................................................"}</div><div>Lớp: ${bespokeClass ? escapeHtml(bespokeClass) : "................"}</div><div>Điểm: ............................</div><div>Số báo danh: ............................</div></div>
         <div class="instructions"><b>Hướng dẫn:</b> Làm bài trực tiếp trên đề hoặc giấy kiểm tra. Với câu trắc nghiệm, chọn một đáp án đúng nhất. Phần viết trình bày câu trả lời đầy đủ.</div>
         ${sections}
         <div class="signoff">——— Hết ———</div>
@@ -575,7 +673,8 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
         setStatus("Số mã đề cần nằm trong khoảng 1 đến 10.", true);
         return;
       }
-      const examLabel = document.getElementById("examType").selectedOptions[0].text;
+      const baseLabel = document.getElementById("examType").selectedOptions[0].text;
+      const examLabel = `${baseLabel} — Grade ${document.getElementById("gradeSelect").value} — ${(CYCLE_SYLLABI[activeCycle] || {}).label || ""}`;
       const duration = type === "semester" ? 60 : Number(type);
       const unit = document.getElementById("unitSelect").value;
       const custom = parseDirectInput(document.getElementById("rawBank").value);
@@ -613,7 +712,7 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
         .passage{margin:8px 0;padding:9px;border-left:3px solid #818cf8;background:#f8fafc;font-size:9pt;line-height:1.6;white-space:pre-wrap}
         .question{margin:8px 0 11px;font-size:9pt;line-height:1.55;page-break-inside:avoid}.question-stem{margin:0 0 5px}
         .choices{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;padding-left:12px}.answer{margin-top:5px;padding:5px;background:#eff6ff;color:#1e3a8a}
-        .explanation{background:#f8fafc;color:#475569}.signoff{margin-top:20px;text-align:right;font-style:italic}
+        .explanation{background:#f8fafc;color:#475569}.signoff{margin-top:20px;text-align:right;font-style:italic}.bespoke-header{margin:10px 0 0;padding:8px;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;background:#eef2ff;color:#312e81;font-size:9pt;text-align:center}
       </style></head><body>${contentHtml}</body></html>`;
       const blob = new Blob(["\ufeff", documentHtml], { type: "application/msword;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -626,6 +725,16 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    document.querySelectorAll(".cycle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCycle = btn.dataset.cycle;
+        document.querySelectorAll(".cycle-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderSyllabus();
+      });
+    });
+    document.getElementById("gradeSelect").addEventListener("change", renderSyllabus);
+    document.getElementById("oneClickBtn").addEventListener("click", oneClickGenerate);
+    document.getElementById("bespokeName").addEventListener("input", () => { if (generatedPapers.length) generate(); });
     document.getElementById("generateBtn").addEventListener("click", generate);
     document.getElementById("printBtn").addEventListener("click", () => window.print());
     document.getElementById("wordBtn").addEventListener("click", exportWord);
@@ -634,6 +743,7 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
     });
     loadSharedExamRecords();
     initUnits();
+    renderSyllabus();
     document.getElementById("unitSelect").addEventListener("change", renderAppendixPanel);
     renderAppendixPanel();
   </script>
