@@ -259,7 +259,7 @@
         <div class="breadcrumb">HENRY EDUTECH <span aria-hidden="true"> / </span><strong id="breadcrumbName">Tổng quan</strong></div>
         <div class="topbar-tools">
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
-          <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> Xuất Gói Đồng Bộ (Publish Bundle)</button>
+          <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> <span class="lang-vi">Xuất Gói Đồng Bộ</span><span class="lang-en">Export Publish Bundle</span></button>
           <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
         </div>
       </header>
@@ -308,12 +308,12 @@
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
     const defaultModules = [
-      { file: "Henry-Live-Classroom.html", name: "Live Class", detail: "Vào lớp 1 chạm · Video, chat & học liệu", icon: "video", comingSoon: true },
       { file: "Henry-Flashcard-App.html", name: "Henry Flashcard", detail: "Ôn từ vựng theo Unit", icon: "cards" },
       { file: "Henry-Dictation-App.html", name: "Henry Dictation", detail: "Luyện nghe chép chính tả", icon: "audio" },
       { file: "Henry-Student-Tracker.html", name: "Cá nhân hóa & Học viên", detail: "Lộ trình riêng, gói học và báo cáo phụ huynh", icon: "users" },
       { file: "Henry-Exam-Generator.html", name: "Tạo đề kiểm tra", detail: "Tạo đề, mã đề và đáp án", icon: "file-check" },
-      { file: "steam-english-lab", name: "STEAM English Lab", detail: "Math, Science, Technology & Art in English", icon: "palette", comingSoon: true }
+      { file: "steam-english-lab", name: "STEAM English Lab", detail: "Math, Science, Technology & Art in English", icon: "palette", comingSoon: true },
+      { file: "Henry-Live-Classroom.html", name: "Live Class", detail: "Vào lớp 1 chạm · Video, chat & học liệu", icon: "video", comingSoon: true }
     ];
     const folders = [
       { name: "Từ vựng", path: "00-TAI-NGUYEN-GOC/tu-vung/", icon: "cards", note: "Tài liệu và dữ liệu từ vựng" },
@@ -378,7 +378,7 @@
 
     function updateNavigation() {
       moduleNav.innerHTML = availableModules.map(module =>
-        `<button class="nav-button"${module.comingSoon ? " disabled aria-disabled=\"true\"" : ""} data-module="${escapeHtml(module.file)}"><span class="nav-icon">${iconSvg(module.icon)}</span><span class="nav-meta"><span class="nav-name">${escapeHtml(module.name)}</span>${module.comingSoon ? '<small class="nav-coming-soon">Coming Soon / Sắp ra mắt</small>' : ""}</span></button>`
+        `<button class="nav-button"${module.comingSoon ? " disabled aria-disabled=\"true\"" : ""} data-module="${escapeHtml(module.file)}"><span class="nav-icon">${iconSvg(module.icon)}</span><span class="nav-meta"><span class="nav-name">${escapeHtml(module.name)}</span>${module.comingSoon ? `<small class="nav-coming-soon">${localizedText("Sắp ra mắt", "Coming Soon")}</small>` : ""}</span></button>`
       ).join("");
       moduleNav.querySelectorAll("[data-module]:not(:disabled)").forEach(button => button.addEventListener("click", () => openModule(button.dataset.module)));
       setActive(activeView);

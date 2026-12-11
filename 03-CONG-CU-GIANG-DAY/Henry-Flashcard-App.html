@@ -4,12 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1e3a8a">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <title>HENRY EDUTECH | Flashcard Studio</title>
 <style>
-  :root{color-scheme:light;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#1e293b;background:#f8fafc;--navy:#1e3a8a;--ind:#4f46e5}
-  html,body{max-width:100%;box-sizing:border-box;overflow-x:hidden}
+  :root{color-scheme:light;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;color:#1e293b;background:#f8fafc;--navy:#1e3a8a;--ind:#4f46e5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;text-size-adjust:100%}
+  html,body{max-width:100%;box-sizing:border-box;overflow-x:hidden;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   *,*::before,*::after{box-sizing:border-box}
-  body{margin:0;min-height:100vh;width:100%;overflow-x:hidden;background:#f8fafc;font-synthesis:none;text-rendering:optimizeLegibility}
+  body{margin:0;min-height:100vh;width:100%;overflow-x:hidden;background:#f8fafc;font-synthesis:none;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;text-size-adjust:100%}
+  .sharp-icon{display:block;flex:0 0 auto}
   button,input,select{font:inherit;max-width:100%}
   button{cursor:pointer}
   .wrap{max-width:min(1240px,100%);margin:0 auto;padding:0 16px;box-sizing:border-box}
@@ -55,12 +60,12 @@
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   @media(max-width:1024px){.grid3{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:640px){.grid3{grid-template-columns:1fr}.title-group h1{font-size:20px}}
-  .vcard{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:1rem;box-shadow:0 4px 16px rgba(15,23,42,.06);padding:20px;cursor:pointer;transition:box-shadow .2s,transform .15s,border-color .2s;text-align:left}
-  .vcard:hover{box-shadow:0 10px 28px rgba(15,23,42,.12);transform:translateY(-2px)}
+  .vcard{position:relative;background:#f0f7ff;border:1px solid #bfdbfe;border-radius:1rem;box-shadow:0 4px 16px rgba(15,23,42,.06);padding:20px;cursor:pointer;transition:box-shadow .2s,transform .15s,border-color .2s,background .2s;text-align:left}
+  .vcard:hover{background:#e0f2fe;box-shadow:0 10px 28px rgba(15,23,42,.12);transform:translateY(-2px)}
   .vcard.open{border-color:#93c5fd;box-shadow:0 10px 28px rgba(30,58,138,.16)}
   .vcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
   .num-badge{font-size:11px;font-weight:800;color:#1e3a8a;background:#dbeafe;padding:3px 10px;border-radius:999px}
-  .speaker{border:0;border-radius:999px;width:42px;height:42px;flex:0 0 auto;font-size:18px;background:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.35);transition:transform .12s}
+  .speaker{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;width:42px;height:42px;flex:0 0 auto;font-size:18px;background:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.35);transition:transform .12s}
   .speaker:hover{transform:scale(1.08)} .speaker:active{transform:scale(.94)}
   .speaker.small{width:34px;height:34px;font-size:14px;background:#1e3a8a}
   .vword{margin:10px 0 2px;font-size:26px;font-weight:900;color:#0f172a;line-height:1.2;overflow-wrap:anywhere}
@@ -82,7 +87,7 @@
   <div class="title-group">
     <h1>HENRY EDUTECH</h1>
     <p>Studio Workspace</p>
-    <p class="subtitle">🎴 Henry Flashcard Studio Pro · Ôn từ vựng thông minh • Phát âm chuẩn</p>
+    <p class="subtitle"><svg class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:4px"><rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 8h6M8 12h6M20 7v12a2 2 0 0 1-2 2H8"/></svg>Henry Flashcard Studio Pro · Ôn từ vựng thông minh • Phát âm chuẩn</p>
   </div>
   <div class="tts-bar" aria-label="Cài đặt giọng đọc">
     <button type="button" class="henry-language-toggle" data-language-toggle>🌐 VI | EN</button>
@@ -151,6 +156,8 @@
   var MISTAKE_KEY = 'henry_flashcard_mistake_history';
   var API_KEY = 'elevenlabs_api_key', VOICE_KEY = 'elevenlabs_voice_id';
   var $ = function (id) { return document.getElementById(id); };
+  var SVG_SPEAKER = '<svg class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>';
+  var SVG_EXAMPLE = '<svg class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>';
 
   // ====== Nạp dữ liệu gốc (giữ nguyên): data-vocab.js -> adapter -> FLASHCARD_DATA ======
   var RAW = (window.FLASHCARD_DATA && Array.isArray(window.FLASHCARD_DATA.units)) ? window.FLASHCARD_DATA.units : [];
@@ -282,7 +289,7 @@
       var m = marks[wordKey(state.unitKey, w)];
       var inner = '';
       inner += '<div class="vcard-top"><span class="num-badge">#' + (i + 1) + '</span>'
-        + '<button type="button" class="speaker" data-speak="word" title="Nghe phát âm từ: ' + escAttr(w.word) + '" aria-label="Nghe phát âm ' + escAttr(w.word) + '">🔊</button></div>';
+        + '<button type="button" class="speaker" data-speak="word" title="Nghe phát âm từ: ' + escAttr(w.word) + '" aria-label="Nghe phát âm ' + escAttr(w.word) + '">' + SVG_SPEAKER + '</button></div>';
       if (m) inner += '<span class="badge-mark ' + m + '">' + (m === 'known' ? '✓ Đã nhớ' : '⚑ Cần ôn lại') + '</span>';
       inner += '<div class="vword">' + escHtml(w.word) + '</div>';
       if (w.ipa) inner += '<div class="vipa">' + escHtml(w.ipa) + '</div>';
@@ -291,7 +298,7 @@
       inner += '<div class="vmeaning">' + escHtml(w.meaning) + (w.pos ? ' <span style="color:#2563eb;font-weight:700">(' + escHtml(w.pos) + ')</span>' : '') + '</div>';
       if (w.collocation) inner += '<div style="font-size:13px;color:#475569;margin-top:6px"><b>Collocation:</b> ' + escHtml(w.collocation) + '</div>';
       inner += '<div class="vexpand"><div class="vexample-row">'
-        + '<button type="button" class="speaker small" data-speak="example" title="Nghe câu ví dụ" aria-label="Nghe câu ví dụ">💬</button>'
+        + '<button type="button" class="speaker small" data-speak="example" title="Nghe câu ví dụ" aria-label="Nghe câu ví dụ">' + SVG_EXAMPLE + '</button>'
         + '<span class="vexample">' + escHtml(w.example ? '"' + w.example + '"' : '') + '</span></div></div>';
       card.innerHTML = inner;
       var speakWordBtn = card.querySelector('[data-speak="word"]');
