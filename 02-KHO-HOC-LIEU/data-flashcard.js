@@ -489,6 +489,153 @@ window.FLASHCARD_DATA = {
           "example": "I will upload my homework to the class website."
         }
       ]
+    },
+    {
+      "key": "4",
+      "title": "Unit 4: Ethnic Groups of Viet Nam",
+      "badge": "Unit 4",
+      "words": [
+        {
+          "id": 1,
+          "word": "communal house",
+          "ipa": "/kəˈmjuːnəl haʊs/",
+          "meaning": "(n) — nhà rông, nhà sinh hoạt cộng đồng",
+          "example": "The villagers often meet at the communal house for special events."
+        },
+        {
+          "id": 2,
+          "word": "costume",
+          "ipa": "/ˈkɒstjuːm/",
+          "meaning": "(n) — trang phục",
+          "example": "The dancers are wearing traditional costumes."
+        },
+        {
+          "id": 3,
+          "word": "ethnic (group)",
+          "ipa": "/ˈeθnɪk ɡruːp/",
+          "meaning": "(n) — (nhóm) dân tộc",
+          "example": "There are many different ethnic groups in Viet Nam."
+        },
+        {
+          "id": 4,
+          "word": "feature",
+          "ipa": "/ˈfiːtʃə/",
+          "meaning": "(n) — nét, đặc điểm",
+          "example": "The stilt house has some interesting features."
+        },
+        {
+          "id": 5,
+          "word": "flute",
+          "ipa": "/fluːt/",
+          "meaning": "(n) — sáo (nhạc cụ)",
+          "example": "He can play the flute very well."
+        },
+        {
+          "id": 6,
+          "word": "folk",
+          "ipa": "/fəʊk/",
+          "meaning": "(adj) — thuộc về dân gian, truyền thống",
+          "example": "They enjoy listening to folk music."
+        },
+        {
+          "id": 7,
+          "word": "gong",
+          "ipa": "/ɡɒŋ/",
+          "meaning": "(n) — cái cồng, cái chiêng",
+          "example": "The sound of the gong is an important part of the festival."
+        },
+        {
+          "id": 8,
+          "word": "harvest",
+          "ipa": "/ˈhɑːvɪst/",
+          "meaning": "(n) — vụ mùa",
+          "example": "The villagers celebrate after the harvest."
+        },
+        {
+          "id": 9,
+          "word": "highland",
+          "ipa": "/ˈhaɪlənd/",
+          "meaning": "(n) — vùng cao, cao nguyên",
+          "example": "Many ethnic groups live in the highlands of Viet Nam."
+        },
+        {
+          "id": 10,
+          "word": "livestock",
+          "ipa": "/ˈlaɪvstɒk/",
+          "meaning": "(n) — gia súc (mở rộng: poultry /ˈpəʊltri/ (n) — gia cầm)",
+          "example": "Farmers raise livestock near their homes."
+        },
+        {
+          "id": 11,
+          "word": "minority",
+          "ipa": "/maɪˈnɒrəti/",
+          "meaning": "(n) — dân tộc thiểu số (trái nghĩa: majority /məˈdʒɒrəti/ — đa số)",
+          "example": "The Tay are one of the largest ethnic minorities in Viet Nam."
+        },
+        {
+          "id": 12,
+          "word": "monument",
+          "ipa": "/ˈmɒnjʊmənt/",
+          "meaning": "(n) — đài tưởng niệm",
+          "example": "We visited an old monument in the town."
+        },
+        {
+          "id": 13,
+          "word": "post",
+          "ipa": "/pəʊst/",
+          "meaning": "(n) — cột nhà",
+          "example": "The wooden posts support the house."
+        },
+        {
+          "id": 14,
+          "word": "raise",
+          "ipa": "/reɪz/",
+          "meaning": "(v) — chăn nuôi",
+          "example": "Many families raise chickens and pigs."
+        },
+        {
+          "id": 15,
+          "word": "staircase",
+          "ipa": "/ˈsteəkeɪs/",
+          "meaning": "(n) — cầu thang bộ",
+          "example": "We climbed the staircase to the upper floor."
+        },
+        {
+          "id": 16,
+          "word": "statue",
+          "ipa": "/ˈstætʃuː/",
+          "meaning": "(n) — tượng",
+          "example": "There is a large statue in the centre of the village."
+        },
+        {
+          "id": 17,
+          "word": "stilt house",
+          "ipa": "/ˈstɪlt haʊs/",
+          "meaning": "(n) — nhà sàn",
+          "example": "The family lives in a traditional stilt house."
+        },
+        {
+          "id": 18,
+          "word": "terraced",
+          "ipa": "/ˈterəst/",
+          "meaning": "(adj) — hình bậc thang (ruộng bậc thang)",
+          "example": "We saw beautiful terraced fields in the mountains."
+        },
+        {
+          "id": 19,
+          "word": "weave",
+          "ipa": "/wiːv/",
+          "meaning": "(v) — dệt, đan lát",
+          "example": "The women weave beautiful traditional fabrics."
+        },
+        {
+          "id": 20,
+          "word": "wooden",
+          "ipa": "/ˈwʊdn/",
+          "meaning": "(adj) — bằng gỗ",
+          "example": "They live in a wooden house."
+        }
+      ]
     }
   ]
 };
