@@ -343,9 +343,18 @@
     .bespoke-share-input.is-ready { border-width:2px; box-shadow:0 0 0 3px #99f6e433; }
     .bespoke-copy-mini { flex:0 0 auto; padding:0 14px; border:1px solid #0d9488; border-radius:8px; color:#fff; background:#0d9488; font-size:10px; font-weight:850; cursor:pointer; }
     .bespoke-copy-mini:hover { background:#0f766e; }
-    .exit-preview-btn { position:fixed; top:70px; right:14px; z-index:300; display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 16px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:11px; font-weight:850; box-shadow:0 10px 24px rgba(13,148,136,.35); cursor:pointer; }
+    .bespoke-generated-link { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 32px 0; padding:12px 16px; border:2px solid #14b8a6; border-radius:12px; background:#ccfbf1; color:#134e4a; box-shadow:0 6px 20px rgba(20,184,166,.25); }
+    .bespoke-generated-link[hidden] { display:none; }
+    .bespoke-generated-link .lbl { font-size:11px; font-weight:900; color:#0f766e; white-space:nowrap; }
+    .bespoke-generated-link input { flex:1 1 260px; min-width:0; padding:8px 10px; border:1px solid #14b8a6; border-radius:8px; background:#fff; color:#0f766e; font-size:11px; font-weight:700; }
+    .bespoke-generated-link input:focus { outline:2px solid #5eead4; }
+    .bespoke-generated-link .copy-btn { flex:0 0 auto; height:34px; padding:0 16px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:11px; font-weight:850; cursor:pointer; }
+    .bespoke-generated-link .copy-btn:hover { background:#0f766e; }
+    .bespoke-panel .bespoke-generated-link { margin:0 0 10px; }
+    @media (max-width: 620px) { .bespoke-generated-link { margin:10px 14px 0; } }
+    .exit-preview-btn { position:fixed; top:70px; right:14px; z-index:300; display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 16px; border:1px solid #ea580c; border-radius:999px; color:#fff; background:#f97316; font-size:11px; font-weight:850; box-shadow:0 10px 24px rgba(249,115,22,.4); cursor:pointer; }
     .exit-preview-btn[hidden] { display:none; }
-    .exit-preview-btn:hover { background:#0f766e; }
+    .exit-preview-btn:hover { background:#ea580c; }
     .sidebar-toggle { display:none; align-items:center; gap:6px; min-height:32px; padding:6px 12px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#ffffff; font-size:11px; font-weight:850; cursor:pointer; }
     .bespoke-panel-actions { position: sticky; bottom: 0; flex: 0 0 auto; flex-shrink: 0; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:0; padding:10px 16px; background:#fff; border-top:1px solid #e2e8f0; z-index:1; }
     .bespoke-panel-actions .publish-bundle-button { height:36px; min-height:36px; padding:0 14px; border-radius:999px; white-space:nowrap; line-height:1.2; }
@@ -522,13 +531,13 @@
             </select>
             <input class="bespoke-name sr-only-topbar-name" id="bespokeClientName" type="text" maxlength="120" autocomplete="off" placeholder="Tên đối tượng / Client name" aria-hidden="true" tabindex="-1">
             <button class="bespoke-modules-btn" id="bespokeModulesBtn" type="button" aria-expanded="false" aria-controls="bespokePanel"><span class="lang-vi">Customize</span><span class="lang-en">Customize</span></button>
-            <button class="bespoke-share" id="bespokeCopyShare" type="button" title="Tạo link cho khách & sao chép — Admin vẫn ở Commander"><span class="lang-vi">Tạo &amp; Sao chép Link Chia Sẻ</span><span class="lang-en">Generate &amp; Copy Share Link</span></button>
-            <button class="bespoke-preview-btn" id="bespokePreviewBtn" type="button" title="Xem thử giao diện học viên/đối tác"><span class="lang-vi">Xem thử</span><span class="lang-en">Preview View</span></button>
+            <button class="bespoke-share" id="bespokeCopyShare" type="button" title="Tạo link cho khách & sao chép — Admin vẫn ở Commander"><span class="lang-vi">Generate &amp; Copy Link</span><span class="lang-en">Generate &amp; Copy Link</span></button>
+            <button class="bespoke-preview-btn" id="bespokePreviewBtn" type="button" title="Xem thử giao diện học viên/đối tác"><span class="lang-vi">Preview Student View</span><span class="lang-en">Preview Student View</span></button>
           </form>
           <section class="bespoke-panel" id="bespokePanel" hidden aria-label="Customize Modules">
             <div class="bespoke-panel-head">
               <h3><span class="lang-vi">Customize Modules — Tinh chỉnh theo đối tượng</span><span class="lang-en">Customize Modules</span></h3>
-              <p class="helper"><span class="lang-vi">Gói hồ sơ tự động tick sẵn; Admin tích thêm/bỏ bớt theo đánh giá thực tế, rồi bấm Generate &amp; Copy Share Link để lấy link gửi khách (Admin vẫn ở Commander), hoặc Preview View để xem thử giao diện học viên.</span><span class="lang-en">Persona presets pre-tick modules; adjust freely, then Generate &amp; Copy Share Link to get the client link (Admin stays in Commander), or Preview View to preview the learner interface.</span></p>
+              <p class="helper"><span class="lang-vi">Gói hồ sơ tự động tick sẵn; Admin tích thêm/bỏ bớt theo đánh giá thực tế, rồi bấm Generate &amp; Copy Link để lấy link gửi khách (Admin vẫn ở Commander), hoặc Preview Student View để xem thử giao diện học viên.</span><span class="lang-en">Persona presets pre-tick modules; adjust freely, then Generate &amp; Copy Link to get the client link (Admin stays in Commander), or Preview Student View to preview the learner interface.</span></p>
             </div>
             <div class="bespoke-panel-body">
               <div class="bespoke-mod-grid" id="bespokeModGrid"></div>
@@ -549,16 +558,21 @@
                 <input class="bespoke-name" id="bespokeCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••"></div>
               </div>
               <input class="bespoke-preview" id="bespokePreview" type="text" readonly aria-label="Bespoke URL preview">
-              <label class="flabel" for="bespokeShareLink"><span class="lang-vi">Đường link chia sẻ cho khách (bấm Generate để tạo)</span><span class="lang-en">Share link for client (press Generate to create)</span></label>
+              <label class="flabel" for="bespokeShareLink"><span class="lang-vi">Đường link chia sẻ cho khách (bấm Generate &amp; Copy Link để tạo)</span><span class="lang-en">Share link for client (press Generate &amp; Copy Link to create)</span></label>
               <div class="bespoke-share-box">
-                <input class="bespoke-share-input" id="bespokeShareLink" type="text" readonly placeholder="Chưa tạo link — bấm Generate & Copy Share Link" aria-label="Share link for client">
-                <button class="bespoke-copy-mini" id="bespokeCopyGenerated" type="button"><span class="lang-vi">Sao chép</span><span class="lang-en">Copy</span></button>
+                <input class="bespoke-share-input" id="bespokeShareLink" type="text" readonly placeholder="Chưa tạo link — bấm Generate & Copy Link" aria-label="Share link for client">
+                <button class="bespoke-copy-mini" id="bespokeCopyGenerated" type="button"><span class="lang-vi">Copy Link</span><span class="lang-en">Copy Link</span></button>
+              </div>
+              <div class="bespoke-generated-link" id="bespokeGeneratedLinkPanel" hidden>
+                <span class="lbl"><span class="lang-vi">Link chia sẻ vừa tạo:</span><span class="lang-en">Generated share link:</span></span>
+                <input id="bespokeGeneratedLinkPanelInput" type="text" readonly aria-label="Generated share link">
+                <button class="copy-btn" id="bespokeCopyGeneratedPanelLink" type="button"><span class="lang-vi">Copy Link</span><span class="lang-en">Copy Link</span></button>
               </div>
             </div>
             <div class="bespoke-panel-actions">
-              <button class="bespoke-generate" id="bespokeGenerate" type="button" title="Tạo link gửi khách & tự động sao chép — Admin vẫn ở Commander"><span class="lang-vi">Tạo &amp; Sao chép Link Chia Sẻ</span><span class="lang-en">Generate &amp; Copy Share Link</span></button>
-              <button class="bespoke-preview-btn" id="bespokePreviewPanelBtn" type="button" title="Xem thử giao diện học viên/đối tác — bấm Exit Preview để quay về Commander"><span class="lang-vi">Xem thử</span><span class="lang-en">Preview View</span></button>
-              <button class="bespoke-apply" id="bespokeApply" type="button" hidden aria-hidden="true"><span class="lang-vi">Apply</span><span class="lang-en">Apply</span></button>
+              <button class="bespoke-generate" id="bespokeGenerate" type="button" title="Tạo link gửi khách & tự động sao chép — Admin vẫn ở Commander"><span class="lang-vi">Generate &amp; Copy Link</span><span class="lang-en">Generate &amp; Copy Link</span></button>
+              <button class="bespoke-preview-btn" id="bespokePreviewPanelBtn" type="button" title="Xem thử giao diện học viên/đối tác — bấm Exit Preview để quay về Commander"><span class="lang-vi">Preview Student View</span><span class="lang-en">Preview Student View</span></button>
+              <button class="bespoke-apply" id="bespokeApply" type="button" title="Tạo link chia sẻ, tự động sao chép & hiển thị ngay bên dưới — Admin vẫn ở Commander, không chuyển sang giao diện học viên"><span class="lang-vi">Generate &amp; Copy Link</span><span class="lang-en">Generate &amp; Copy Link</span></button>
               <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> <span class="lang-vi">Xuất Gói Đồng Bộ</span><span class="lang-en">Export Publish Bundle</span></button>
               <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
             </div>
@@ -567,11 +581,16 @@
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
         </div>
       </header>
+      <section class="bespoke-generated-link" id="bespokeGeneratedLink" hidden aria-live="polite">
+        <span class="lbl"><span class="lang-vi">Link chia sẻ vừa tạo (Admin vẫn ở Commander):</span><span class="lang-en">Generated share link (Admin stays in Commander):</span></span>
+        <input id="bespokeGeneratedLinkInput" type="text" readonly aria-label="Generated share link">
+        <button class="copy-btn" id="bespokeCopyGeneratedLink" type="button"><span class="lang-vi">Copy Link</span><span class="lang-en">Copy Link</span></button>
+      </section>
       <section class="bespoke-banner" id="bespokeBanner" hidden aria-live="polite"></section>
       <main class="content" id="content"></main>
     </div>
   </div>
-  <button class="exit-preview-btn" id="exitPreviewBtn" type="button" hidden title="Quay về Tổng Hành Dinh — Commander"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg> Exit Preview -&gt; Commander</button>
+  <button class="exit-preview-btn" id="exitPreviewBtn" type="button" hidden title="Quay về Tổng Hành Dinh — Commander"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg> Exit Preview -&gt; Back to Commander</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="henry-i18n.js"></script>
   <script src="03-CONG-CU-GIANG-DAY/data-vocab.js"></script>
@@ -805,17 +824,20 @@
       if (modal) modal.addEventListener("click", ev => { if (ev.target === modal) closeCommanderPin(); });
     });
     function buildBespokeUrl(state) {
-      const url = new URL(window.location.href);
+      // Clean share URL from origin + pathname only (current query/hash dropped),
+      // so Admin's own URL params never leak into the client link:
+      // ?mode=...&name=...&units=...&exp=...&tier=...&mods=...
+      const url = new URL(window.location.pathname, window.location.origin);
       url.searchParams.set("mode", state.mode);
-      if (state.name) url.searchParams.set("name", state.name); else url.searchParams.delete("name");
-      url.searchParams.set("mods", sanitizeBespokeMods(state.mods).join(","));
-      if (state.note) url.searchParams.set("note", state.note); else url.searchParams.delete("note");
+      if (state.name) url.searchParams.set("name", state.name);
       url.searchParams.set("units", sanitizeBespokeUnits(state.units));
       const exp = sanitizeBespokeExp(state.exp);
-      if (exp) url.searchParams.set("exp", exp); else url.searchParams.delete("exp");
+      if (exp) url.searchParams.set("exp", exp);
       url.searchParams.set("tier", sanitizeBespokeTier(state.tier));
+      url.searchParams.set("mods", sanitizeBespokeMods(state.mods).join(","));
+      if (state.note) url.searchParams.set("note", state.note);
       const code = String(state.code || "").trim();
-      if (code) url.searchParams.set("code", code); else url.searchParams.delete("code");
+      if (code) url.searchParams.set("code", code);
       return url.toString();
     }
     function persistBespoke(state) {
@@ -1731,6 +1753,13 @@
         let ok = false;
         try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
         ta.remove();
+        if (!ok) {
+          // Clipboard blocked: select the visible generated link so Admin can press Ctrl+C.
+          ["bespokeGeneratedLinkInput", "bespokeGeneratedLinkPanelInput", "bespokeShareLink"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el && el.value === url) { try { el.focus(); el.select(); } catch (err) {} }
+          });
+        }
         return ok;
       }
     }
@@ -1756,18 +1785,33 @@
       if (input) {
         input.value = url;
         input.classList.add("is-ready");
-        input.focus();
-        input.select();
       }
       const preview = document.getElementById("bespokePreview");
       if (preview) preview.value = url;
+      // Highlighted turquoise/aquamarine result box directly under the Topbar
+      // (always visible in Commander) + matching box inside the Customize panel.
+      const topBox = document.getElementById("bespokeGeneratedLink");
+      const topInput = document.getElementById("bespokeGeneratedLinkInput");
+      if (topInput) topInput.value = url;
+      if (topBox) topBox.hidden = false;
+      const panelBox = document.getElementById("bespokeGeneratedLinkPanel");
+      const panelInput = document.getElementById("bespokeGeneratedLinkPanelInput");
+      if (panelInput) panelInput.value = url;
+      if (panelBox) panelBox.hidden = false;
       const panel = document.getElementById("bespokePanel");
       if (panel) panel.hidden = false;
       const panelBtn = document.getElementById("bespokeModulesBtn");
       if (panelBtn) panelBtn.setAttribute("aria-expanded", "true");
+      // Keep the visible link selected so Admin sees it at a glance (copy fallback = Ctrl+C).
+      if (topInput) { try { topInput.focus({ preventScroll: true }); topInput.select(); } catch (e) { try { topInput.focus(); topInput.select(); } catch (err) {} } }
+      else if (input) { input.focus(); input.select(); }
       return input;
     }
     async function generateShareLink() {
+      // Commander-safe: ONLY (1) build the full share URL, (2) copy it to the clipboard,
+      // (3) show the turquoise result box under the Topbar (+ in Customize).
+      // It must NEVER switch Admin into the student view: no clean-view / clean-client-view,
+      // no hiding Sidebar/Topbar, no persistBespoke(), no history rewrite, no re-render.
       const state = readBespokePanelState();
       const url = buildBespokeUrl(state);
       showGeneratedShareLink(url);
@@ -1775,14 +1819,16 @@
       const isEnglish = document.documentElement.lang === "en";
       showToast(copied
         ? (isEnglish ? "Share link generated & copied — you stay in Commander." : "Đã tạo & sao chép link chia sẻ — Admin vẫn ở Tổng Hành Dinh (Commander).")
-        : (isEnglish ? "Link generated below — copy manually (clipboard blocked)." : "Đã tạo link ở khung bên dưới — nhân bản thủ công (trình duyệt chặn clipboard)."));
+        : (isEnglish ? "Link generated — clipboard blocked, press Ctrl+C." : "Đã tạo link — trình duyệt chặn clipboard, hãy bấm Ctrl+C."));
       return copied;
     }
     async function copyShareLink() { return generateShareLink(); }
     async function enterBespokePreview() {
+      // Preview-only entry point: reached EXCLUSIVELY from the "Preview Student View"
+      // buttons. Generate & Copy Link / Apply must never call this function.
       const state = readBespokePanelState();
       if (state.mode === "commander") {
-        showToast(document.documentElement.lang === "en" ? "Choose a student/partner profile first, then Preview View." : "Hãy chọn gói Học viên/Đối tác trước, rồi bấm Xem thử.");
+        showToast(document.documentElement.lang === "en" ? "Choose a student/partner profile first, then Preview Student View." : "Hãy chọn gói Học viên/Đối tác trước, rồi bấm Preview Student View.");
         return;
       }
       try { sessionStorage.setItem(COMMANDER_ADMIN_KEY, "1"); } catch (e) {}
@@ -1790,7 +1836,6 @@
       persistBespoke(state);
       let url = buildBespokeUrl(state);
       try { window.history.replaceState(null, "", url); } catch (e) {}
-      showGeneratedShareLink(url);
       syncBespokeBanner();
       applyBespokeSidebar();
       syncBespokeToOpenModule(true);
@@ -1799,7 +1844,7 @@
       else if (activeView === "resources") renderResources();
       else if (activeView && activeView !== "home" && activeView !== "resources") openModule(activeView);
       const isEnglish = document.documentElement.lang === "en";
-      showToast(isEnglish ? "Previewing client view — press Exit Preview -> Commander to return." : "Đang xem thử giao diện khách — bấm Exit Preview -> Commander để quay về Tổng Hành Dinh.");
+      showToast(isEnglish ? "Previewing student view — press Exit Preview -> Back to Commander to return." : "Đang xem thử giao diện học viên — bấm Exit Preview -> Back to Commander để quay về Tổng Hành Dinh.");
     }
     function renderExpiryGate() {
       const state = readBespokeState();
@@ -1831,7 +1876,9 @@
         }
       });
     }
-    async function applyBespoke() { return enterBespokePreview(); }
+    // "Generate & Copy Link" (formerly Apply): build URL + auto-copy + show result box.
+    // NEVER enters the student view — Admin always stays in Commander Mode.
+    async function applyBespoke() { return generateShareLink(); }
     function renderInvestorCard() {
       const state = readBespokeState();
       if (state.mode !== "investor") return "";
@@ -3185,15 +3232,20 @@
     if (bespokePreviewTopBtn) bespokePreviewTopBtn.addEventListener("click", () => { enterBespokePreview(); });
     const bespokePreviewPanelBtn = document.getElementById("bespokePreviewPanelBtn");
     if (bespokePreviewPanelBtn) bespokePreviewPanelBtn.addEventListener("click", () => { enterBespokePreview(); });
-    const bespokeCopyGeneratedBtn = document.getElementById("bespokeCopyGenerated");
-    if (bespokeCopyGeneratedBtn) bespokeCopyGeneratedBtn.addEventListener("click", async () => {
-      const input = document.getElementById("bespokeShareLink");
+    async function copyGeneratedBespokeLink(inputId) {
+      const input = document.getElementById(inputId);
       const url = bespokeGeneratedUrl || (input ? input.value.trim() : "");
-      if (!url) { showToast(document.documentElement.lang === "en" ? "Press Generate & Copy Share Link first." : "Hãy bấm Generate & Copy Share Link trước."); return; }
+      if (!url) { showToast(document.documentElement.lang === "en" ? "Press Generate & Copy Link first." : "Hãy bấm Generate & Copy Link trước."); return; }
       const copied = await copyBespokeLink(url);
       if (input) { input.focus(); input.select(); }
-      showToast(copied ? "Copied Share Link!" : (document.documentElement.lang === "en" ? "Copy failed — link is selected, press Ctrl+C." : "Chưa sao chép được — link đã được chọn, hãy bấm Ctrl+C."));
-    });
+      showToast(copied ? "Copied Link!" : (document.documentElement.lang === "en" ? "Copy failed — link is selected, press Ctrl+C." : "Chưa sao chép được — link đã được chọn, hãy bấm Ctrl+C."));
+    }
+    const bespokeCopyGeneratedBtn = document.getElementById("bespokeCopyGenerated");
+    if (bespokeCopyGeneratedBtn) bespokeCopyGeneratedBtn.addEventListener("click", () => { copyGeneratedBespokeLink("bespokeShareLink"); });
+    const bespokeCopyGeneratedLinkBtn = document.getElementById("bespokeCopyGeneratedLink");
+    if (bespokeCopyGeneratedLinkBtn) bespokeCopyGeneratedLinkBtn.addEventListener("click", () => { copyGeneratedBespokeLink("bespokeGeneratedLinkInput"); });
+    const bespokeCopyGeneratedPanelLinkBtn = document.getElementById("bespokeCopyGeneratedPanelLink");
+    if (bespokeCopyGeneratedPanelLinkBtn) bespokeCopyGeneratedPanelLinkBtn.addEventListener("click", () => { copyGeneratedBespokeLink("bespokeGeneratedLinkPanelInput"); });
     const exitPreviewBtn = document.getElementById("exitPreviewBtn");
     if (exitPreviewBtn) exitPreviewBtn.addEventListener("click", exitBespokePreview);
     const bespokeApplyBtn = document.getElementById("bespokeApply");
