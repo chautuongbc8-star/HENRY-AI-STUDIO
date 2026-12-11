@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4f46e5">
+<title>HENRY EDUTECH | Live Class — Smart Google Meet Relay &amp; Recording Hub</title>
+<style>
+:root{color-scheme:light;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172033;background:#f4f7fb;--brand:#4f46e5;--brand-dark:#312e81;--line:#e2e8f0;--muted:#748096;--gold:#f59e0b;--red:#dc2626;--green:#16a34a}
+*{box-sizing:border-box}
+html[lang="vi"] .lang-en,html[lang="en"] .lang-vi{display:none!important}
+body{margin:0;min-height:100vh;background:#f4f7fb;color:#0f172a}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+.topbar{background:linear-gradient(90deg,#312e81 0%,#4338ca 50%,#4f46e5 100%);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{display:grid;width:48px;height:48px;place-items:center;border-radius:13px;background:#ffffff22;border:1px solid #ffffff33;font-weight:900;font-size:22px;flex:0 0 auto}
+.brand h1{margin:0;font-size:18px;letter-spacing:.01em}
+.brand p{margin:3px 0 0;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c7d2fe}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.henry-language-toggle{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 13px;border:1px solid #ffffff55;border-radius:8px;color:#fff;background:#ffffff1f;font-size:12px;font-weight:800}
+.henry-language-toggle:hover{background:#ffffff33}
+.henry-language-toggle .sharp-icon{display:inline-block;vertical-align:-3px}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:26px 28px 56px}
+.hero{margin-bottom:18px}
+.eyebrow{margin:0 0 6px;color:var(--brand);font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.hero h2{margin:0;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;color:#111827}
+.hero p{max-width:760px;margin:9px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{min-width:0;padding:19px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 3px 12px #17203306}
+.span-12{grid-column:span 12}.span-7{grid-column:span 7}.span-5{grid-column:span 5}
+.card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(90deg,#312e81,#4338ca,#4f46e5);color:#fff}
+.card-title h3{margin:0;font-size:14px}
+.card-title p{margin:4px 0 0;font-size:11px;line-height:1.5;color:#e0e7ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:8px 14px;border:1px solid #e2e5ed;border-radius:8px;color:#354158;background:#fff;font-size:11px;font-weight:750;text-decoration:none}
+.btn:hover{border-color:#c7d2fe;color:var(--brand)}
+.btn-primary{border-color:var(--brand);color:#fff;background:var(--brand)}
+.btn-primary:hover{background:#4338ca;color:#fff}
+.btn-gold{border-color:var(--gold);color:#fff;background:var(--gold)}
+.btn-gold:hover{background:#d97706;color:#fff;border-color:#d97706}
+.btn-danger{border-color:var(--red);color:#fff;background:var(--red)}
+.btn-danger:hover{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.btn-sm{min-height:31px;padding:6px 10px;font-size:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actions .btn{flex:0 0 auto}
+.timer-card{text-align:center}
+.timer-label{font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--brand)}
+.timer-display{margin:6px 0 2px;font-size:clamp(52px,9vw,84px);font-weight:900;letter-spacing:-.04em;line-height:1;color:#111827;font-variant-numeric:tabular-nums}
+.timer-sub{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.timer-bar{height:10px;margin:16px 0 6px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.timer-bar-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#4338ca,#4f46e5);transition:width .4s linear}
+.alert10{display:none;margin-top:14px;padding:14px;border:1px solid #f59e0b;border-radius:11px;background:#fff7e6;color:#92400e;text-align:center;box-shadow:0 6px 20px #f59e0b2e}
+.alert10.show{display:block;animation:pulseAlert 1.2s ease-in-out infinite}
+.alert10 strong{display:block;font-size:15px}
+.alert10 p{margin:6px 0 12px;font-size:11px;line-height:1.6}
+@keyframes pulseAlert{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+.join-live{display:none;width:100%;min-height:58px;margin-top:14px;border-radius:12px;font-size:15px;letter-spacing:.04em}
+.join-live.show{display:inline-flex}
+.session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.session-card{padding:15px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe}
+.session-card.active{border-color:var(--red);background:#fff7f7;box-shadow:0 4px 16px #dc26261c}
+.session-card.completed{opacity:.72}
+.session-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.session-head strong{font-size:14px;color:#111827}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:9px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--line);background:#f1f5f9;color:#64748b}
+.status-pill::before{width:7px;height:7px;border-radius:50%;background:#94a3b8;content:""}
+.status-pill.live{border-color:#fecaca;background:#fef2f2;color:#b91c1c}
+.status-pill.live::before{background:#ef4444;box-shadow:0 0 0 3px #fee2e2}
+.status-pill.done{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}
+.status-pill.done::before{background:#22c55e}
+.field-label{display:block;margin:11px 0 5px;color:#39445a;font-size:10px;font-weight:750}
+.text-field{width:100%;min-height:38px;padding:9px 11px;border:1px solid #dfe3eb;border-radius:8px;color:#243047;background:#fff;font-size:12px}
+.text-field:focus{outline:3px solid #818cf822;border-color:#818cf8}
+.session-card .actions{margin-top:11px}
+.hint{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.helper{color:#81899a;font-size:10px;line-height:1.6}
+.status-msg{min-height:18px;margin:11px 0 0;font-size:11px;line-height:1.55;color:#526078}
+.status-msg.error{color:#be123c}
+.breakout-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pod{padding:13px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe;text-align:left}
+.pod.main{border-color:#c7d2fe;background:#eef2ff}
+.pod strong{display:block;font-size:12px;color:#111827}
+.pod code{display:block;margin-top:6px;font-size:9px;color:#81899a;overflow-wrap:anywhere;font-family:Consolas,monospace}
+.pod .btn{margin-top:10px;width:100%}
+.duration-row{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 12px}
+.duration-btn{padding:8px 13px;border:1px solid #c7d2fe;border-radius:999px;color:var(--brand);background:#fff;font-size:11px;font-weight:800}
+.duration-btn.active{border-color:var(--brand);background:var(--brand);color:#fff}
+.breakout-timer{font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:-.03em;color:#111827;font-variant-numeric:tabular-nums}
+.rec-status{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#f8fafc;font-size:10px;font-weight:800;color:#475569}
+.rec-status.on{border-color:#fecaca;background:#fef2f2;color:#b91c1c}
+.rec-status.on::before{width:8px;height:8px;border-radius:50%;background:#ef4444;content:"";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+video.preview{width:100%;max-height:320px;margin-top:12px;border:1px solid var(--line);border-radius:11px;background:#0f172a}
+.toast{position:fixed;right:22px;bottom:20px;z-index:20;padding:11px 15px;border-radius:9px;color:#fff;background:#182135;box-shadow:0 8px 24px #0002;font-size:11px;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;max-width:min(420px,calc(100vw - 44px))}
+.toast.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+@media(max-width:900px){.span-7,.span-5{grid-column:span 12}.breakout-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{padding:20px 14px 44px}.topbar{padding:12px 14px}.session-grid,.breakout-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">H</div>
+    <div><h1>HENRY EDUTECH</h1><p>Studio Workspace · Live Class</p></div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="henry-language-toggle" data-language-toggle><svg class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg> VI | EN</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span class="lang-vi">Trạm điều phối chuyển tiếp Google Meet</span><span class="lang-en">Smart Google Meet Relay Hub</span></p>
+    <h2><span class="lang-vi">Live Class — Chuyển tiếp thông minh 4 tài khoản Google Meet</span><span class="lang-en">Live Class — Smart 4-Account Google Meet Relay</span></h2>
+    <p><span class="lang-vi">Lưu sẵn 4 đường link Meet cố định, đếm ngược 50 phút mỗi phiên, cảnh báo ở mốc 10 phút cuối và chuyển phiên trong 1 chạm. Dữ liệu được lưu vĩnh viễn trên thiết bị này bằng localStorage.</span><span class="lang-en">Save 4 fixed Meet links, count down 50 minutes per session, get alerted at the final 10-minute mark, and relay in one click. Data is stored permanently on this device via localStorage.</span></p>
+  </section>
+  <div class="grid">
+    <section class="card span-7 timer-card" aria-labelledby="relayTitle">
+      <div class="card-title" style="text-align:left"><div><h3 id="relayTitle"><span class="lang-vi">Bộ đếm ngược phiên đang phát (50 phút)</span><span class="lang-en">Live Session Countdown (50 minutes)</span></h3><p><span class="lang-vi">Mốc 10 phút cuối sẽ bật cảnh báo vàng cam, chuông nhắc và mở sẵn tab phiên kế tiếp ở chế độ chờ.</span><span class="lang-en">At the 10-minute mark, a gold-orange alert, chime, and pre-opened next-session tab will appear.</span></p></div></div>
+      <p class="timer-label"><span class="lang-vi">Phiên hiện tại</span><span class="lang-en">Current session</span>: <span id="currentSessionLabel">Session 1</span></p>
+      <p class="timer-display" id="timerDisplay" aria-live="off">50:00</p>
+      <p class="timer-sub" id="timerSub"><span class="lang-vi">Chưa bắt đầu — hãy chọn một Session và bấm Start.</span><span class="lang-en">Not started — pick a session and press Start.</span></p>
+      <div class="timer-bar" aria-hidden="true"><div class="timer-bar-fill" id="timerBarFill"></div></div>
+      <div class="actions" style="justify-content:center;margin-top:6px">
+        <button type="button" class="btn btn-primary" id="startTimerBtn"><span class="lang-vi">Bắt đầu phiên (Start)</span><span class="lang-en">Start Session</span></button>
+        <button type="button" class="btn" id="pauseTimerBtn" disabled><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span></button>
+        <button type="button" class="btn" id="resetTimerBtn"><span class="lang-vi">Đặt lại 50:00</span><span class="lang-en">Reset 50:00</span></button>
+      </div>
+      <div class="alert10" id="alert10" role="alert">
+        <strong><span class="lang-en">10 Minutes Left — Pre-open Session Next Tab!</span><span class="lang-vi">Còn 10 phút — Hãy mở sẵn tab phiên kế tiếp!</span></strong>
+        <p><span class="lang-vi">Phiên hiện tại sắp hết giờ. Tab Google Meet của phiên kế tiếp đã được mở sẵn ở chế độ chờ — khi đến lúc, chỉ cần bấm chuyển tiếp 1 chạm.</span><span class="lang-en">The current session is almost over. The next session's Google Meet tab is pre-opened on standby — when time comes, just press the 1-click relay.</span></p>
+        <button type="button" class="btn btn-gold" id="preOpenNextBtn"><span class="lang-vi">Mở sẵn tab phiên kế tiếp</span><span class="lang-en">Pre-open Next Session Tab</span></button>
+      </div>
+      <button type="button" class="btn btn-primary join-live" id="joinLiveBtn"><span class="lang-vi">VÀO PHÒNG ĐANG PHÁT — JOIN ACTIVE LIVE SESSION</span><span class="lang-en">JOIN ACTIVE LIVE SESSION</span></button>
+      <div class="actions" style="justify-content:center;margin-top:14px">
+        <button type="button" class="btn btn-gold" id="relayBtn" disabled><span class="lang-vi">Switch to Next Session (1-Click Relay)</span><span class="lang-en">Switch to Next Session (1-Click Relay)</span></button>
+      </div>
+      <p class="helper" id="relayHint"><span class="lang-vi">Chuyển tiếp sẽ kết thúc phiên hiện tại (Completed) và kích hoạt phiên kế tiếp (LIVE NOW) với đồng hồ 50:00 mới.</span><span class="lang-en">Relay completes the current session and activates the next one (LIVE NOW) with a fresh 50:00 clock.</span></p>
+    </section>
+    <section class="card span-5" aria-labelledby="recordTitle">
+      <div class="card-title"><div><h3 id="recordTitle"><span class="lang-vi">Ghi hình buổi học miễn phí (Screen + Audio)</span><span class="lang-en">Free Class Recorder (Screen + Audio)</span></h3><p><span class="lang-vi">Quay toàn bộ màn hình dạy học + âm thanh, lưu file .webm về máy khi dừng — miễn phí, không giới hạn thời gian.</span><span class="lang-en">Record your full teaching screen + audio and download a .webm file on stop — free, no time limit.</span></p></div></div>
+      <p><span class="rec-status" id="recStatus"><span class="lang-vi">Đang chờ ghi hình</span><span class="lang-en">Ready to record</span></span></p>
+      <div class="actions">
+        <button type="button" class="btn btn-danger" id="recordBtn"><span class="lang-vi">Record Class (Screen + Audio)</span><span class="lang-en">Record Class (Screen + Audio)</span></button>
+        <button type="button" class="btn" id="stopRecordBtn" disabled><span class="lang-vi">Dừng &amp; Tải .webm</span><span class="lang-en">Stop &amp; Download .webm</span></button>
+      </div>
+      <video class="preview" id="recPreview" autoplay muted playsinline hidden></video>
+      <p class="helper"><span class="lang-vi">Mẹo: Hãy mở Henry-Live-Class.html trong một tab riêng khi ghi hình để thao tác ghi không bị gián đoạn. Trình duyệt sẽ hỏi bạn chọn màn hình/tab cần quay và quyền âm thanh.</span><span class="lang-en">Tip: Open Henry-Live-Class.html in its own tab while recording so controls stay uninterrupted. The browser will ask you to pick the screen/tab and audio permission.</span></p>
+      <p class="status-msg" id="recMsg" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card span-12" aria-labelledby="sessionsTitle">
+      <div class="card-title"><div><h3 id="sessionsTitle"><span class="lang-vi">4 kênh / 4 tài khoản Google Meet cố định</span><span class="lang-en">4 Fixed Google Meet Channels / Accounts</span></h3><p><span class="lang-vi">Dán và lưu link Meet cho từng Session. Trạng thái: Standby / Sẵn sàng · LIVE NOW / Đang phát · Completed / Đã xong.</span><span class="lang-en">Paste and save a Meet link per session. Status: Standby · LIVE NOW · Completed.</span></p></div>
+      <div class="actions">
+        <button type="button" class="btn" id="exportJsonBtn"><span class="lang-vi">Xuất JSON</span><span class="lang-en">Export JSON</span></button>
+        <button type="button" class="btn" id="importJsonBtn"><span class="lang-vi">Nhập JSON</span><span class="lang-en">Import JSON</span></button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div></div>
+      <div class="session-grid" id="sessionGrid"></div>
+      <p class="status-msg" id="sessionMsg" role="status" aria-live="polite"></p>
+      <p class="helper"><span class="lang-vi">Lưu ý: Google Meet miễn phí giới hạn mỗi phòng họp nhóm tối đa 60 phút. Việc chuyển tiếp giữa 4 tài khoản/kênh là cách nối tiếp buổi học dài — hãy kết thúc lịch sự phòng cũ trước khi cả lớp chuyển sang phòng mới.</span><span class="lang-en">Note: Google Meet free group meetings last up to 60 minutes per room. Relaying across 4 accounts/channels extends a long lesson — politely end the old room before the class moves to the new one.</span></p>
+    </section>
+    <section class="card span-12" aria-labelledby="breakoutTitle">
+      <div class="card-title"><div><h3 id="breakoutTitle"><span class="lang-vi">Chia phòng nhóm — Breakout Pods</span><span class="lang-en">Breakout Rooms — Breakout Pods</span></h3><p><span class="lang-vi">Phân bổ 4 link Meet thành Main Room + Group Room 1, 2, 3 với đồng hồ thảo luận nhóm.</span><span class="lang-en">Assign the 4 Meet links as Main Room + Group Room 1, 2, 3 with a group-discussion countdown.</span></p></div></div>
+      <p class="field-label" style="margin-top:0"><span class="lang-vi">Thời lượng thảo luận nhóm</span><span class="lang-en">Group discussion duration</span></p>
+      <div class="duration-row" id="durationRow">
+        <button type="button" class="duration-btn" data-minutes="5">5 <span class="lang-vi">phút</span><span class="lang-en">min</span></button>
+        <button type="button" class="duration-btn active" data-minutes="10">10 <span class="lang-vi">phút</span><span class="lang-en">min</span></button>
+        <button type="button" class="duration-btn" data-minutes="15">15 <span class="lang-vi">phút</span><span class="lang-en">min</span></button>
+      </div>
+      <p class="breakout-timer" id="breakoutTimer">10:00</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="startBreakoutBtn"><span class="lang-vi">Bắt đầu thảo luận nhóm</span><span class="lang-en">Start Group Discussion</span></button>
+        <button type="button" class="btn" id="pauseBreakoutBtn" disabled><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span></button>
+        <button type="button" class="btn btn-gold" id="recallBtn" disabled><span class="lang-vi">Thu hồi cả lớp về phòng chính</span><span class="lang-en">Bring Class Back to Main Room</span></button>
+      </div>
+      <div class="breakout-grid" id="breakoutGrid" style="margin-top:14px"></div>
+      <p class="status-msg" id="breakoutMsg" role="status" aria-live="polite"></p>
+      <p class="helper"><span class="lang-vi">Cách dùng: bấm “Mở phòng nhóm” trên từng Group Room để học viên vào đúng phòng qua link Meet đã lưu. Khi hết giờ hoặc bấm thu hồi, hãy thông báo cả lớp quay về Main Room.</span><span class="lang-en">How to use: press “Open group room” on each Group Room so learners join the right room via the saved Meet link. When time is up or you press recall, tell the class to return to the Main Room.</span></p>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../henry-i18n.js"></script>
+<script>
+(function () {
+  'use strict';
+  var STORAGE_KEY = 'henry_live_class_sessions_v1';
+  var SESSION_SECONDS = 50 * 60;
+  var ALERT_SECONDS = 10 * 60;
+
+  function t(vi, en) { return document.documentElement.lang === 'en' ? en : vi; }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('visible'); }, 3400);
+  }
+  function setMsg(id, msg, isError) {
+    var el = $(id); if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('error', Boolean(isError));
+  }
+
+  function defaultSessions() {
+    var arr = [];
+    for (var i = 1; i <= 4; i++) arr.push({ id: i, label: 'Session ' + i, account: '', url: '', status: i === 1 ? 'standby' : 'standby' });
+    return arr;
+  }
+  function normalizeSessions(raw) {
+    var base = defaultSessions();
+    if (!Array.isArray(raw)) return base;
+    base.forEach(function (s, idx) {
+      var item = raw[idx];
+      if (!item || typeof item !== 'object') return;
+      if (typeof item.url === 'string') s.url = item.url.trim();
+      if (typeof item.account === 'string') s.account = item.account.trim();
+      if (typeof item.label === 'string' && item.label.trim()) s.label = item.label.trim();
+      if (['standby', 'live', 'completed'].indexOf(item.status) >= 0) s.status = item.status;
+    });
+    var liveSeen = false;
+    base.forEach(function (s) {
+      if (s.status === 'live') { if (liveSeen) s.status = 'standby'; liveSeen = true; }
+    });
+    return base;
+  }
+  function loadSessions() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return normalizeSessions(raw ? JSON.parse(raw) : null);
+    } catch (e) { return defaultSessions(); }
+  }
+  function saveSessions() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions)); return true; }
+    catch (e) { setMsg('sessionMsg', t('Không lưu được vào localStorage. Hãy kiểm tra bộ nhớ trình duyệt.', 'Could not save to localStorage. Check browser storage.'), true); return false; }
+  }
+  var sessions = loadSessions();
+
+  function isHttpUrl(v) {
+    try { var u = new URL(v); return u.protocol === 'http:' || u.protocol === 'https:'; } catch (e) { return false; }
+  }
+  function isMeetUrl(v) {
+    try { var u = new URL(v); return u.hostname === 'meet.google.com'; } catch (e) { return false; }
+  }
+  function activeIndex() {
+    for (var i = 0; i < sessions.length; i++) if (sessions[i].status === 'live') return i;
+    return -1;
+  }
+  function nextIndex(fromIdx) {
+    for (var i = fromIdx + 1; i < sessions.length; i++) if (sessions[i].status !== 'completed') return i;
+    return -1;
+  }
+  function statusMeta(status) {
+    if (status === 'live') return { cls: 'live', vi: 'LIVE NOW / Đang phát', en: 'LIVE NOW' };
+    if (status === 'completed') return { cls: 'done', vi: 'Completed / Đã xong', en: 'Completed' };
+    return { cls: '', vi: 'Standby / Sẵn sàng', en: 'Standby' };
+  }
+  var timer = { remaining: SESSION_SECONDS, running: false, endAt: 0, interval: null, alerted: false, finished: false };
+
+  function renderTimerState() {
+    $('timerDisplay').textContent = fmt(timer.remaining);
+    var pct = SESSION_SECONDS > 0 ? Math.max(0, Math.min(100, (timer.remaining / SESSION_SECONDS) * 100)) : 0;
+    $('timerBarFill').style.width = pct + '%';
+    $('timerBarFill').style.background = timer.remaining <= ALERT_SECONDS ? 'linear-gradient(90deg,#d97706,#f59e0b)' : 'linear-gradient(90deg,#4338ca,#4f46e5)';
+    var ai = activeIndex();
+    $('currentSessionLabel').textContent = ai >= 0 ? sessions[ai].label : t('Chưa chọn', 'Not selected');
+    $('pauseTimerBtn').disabled = !timer.running;
+    $('startTimerBtn').disabled = timer.running;
+    var hasNext = ai >= 0 && nextIndex(ai) >= 0;
+    $('relayBtn').disabled = !(ai >= 0 && hasNext);
+    $('joinLiveBtn').classList.toggle('show', ai >= 0 && Boolean(sessions[ai].url));
+    if (ai >= 0) {
+      var ni = nextIndex(ai);
+      $('relayHint').textContent = hasNext
+        ? t('Tiếp theo: ' + sessions[ni].label + ' — bấm để kết thúc ' + sessions[ai].label + ' và phát ngay phiên mới.', 'Next: ' + sessions[ni].label + ' — press to end ' + sessions[ai].label + ' and start the new session instantly.')
+        : t(sessions[ai].label + ' là phiên cuối cùng — không còn phiên kế tiếp để chuyển tiếp.', sessions[ai].label + ' is the final session — no next session to relay to.');
+    }
+  }
+
+  function chime() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = chime.ctx || (chime.ctx = new AC());
+      if (ctx.state === 'suspended') ctx.resume();
+      [0, 0.22, 0.44].forEach(function (off, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = i === 2 ? 1174.66 : 880;
+        var at = ctx.currentTime + off;
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.18, at + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.35);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(at); o.stop(at + 0.4);
+      });
+    } catch (e) { /* audio is best-effort */ }
+  }
+
+  function fireTenMinuteAlert() {
+    if (timer.alerted) return;
+    timer.alerted = true;
+    $('alert10').classList.add('show');
+    chime();
+    toast(t('Còn 10 phút! Hãy mở sẵn tab phiên kế tiếp.', '10 minutes left! Pre-open the next session tab.'));
+    var ai = activeIndex(), ni = ai >= 0 ? nextIndex(ai) : -1;
+    if (ni >= 0 && isHttpUrl(sessions[ni].url)) openMeetTab(sessions[ni].url);
+    document.title = '⏰ 10:00 — ' + (ai >= 0 ? sessions[ai].label : 'Live Class');
+  }
+
+  function tickTimer() {
+    timer.remaining = Math.max(0, Math.round((timer.endAt - Date.now()) / 1000));
+    if (timer.remaining <= ALERT_SECONDS && timer.remaining > 0 && timer.running) fireTenMinuteAlert();
+    renderTimerState();
+    if (timer.remaining <= 0) {
+      stopTimerClock();
+      timer.finished = true;
+      renderTimerState();
+      $('timerSub').textContent = t('Phiên đã hết 50 phút — hãy bấm Switch to Next Session để chuyển tiếp.', 'Session time is up — press Switch to Next Session to relay.');
+      chime();
+      toast(t('Hết giờ phiên hiện tại!', 'Current session time is up!'));
+    }
+  }
+  function stopTimerClock() {
+    timer.running = false;
+    if (timer.interval) { clearInterval(timer.interval); timer.interval = null; }
+  }
+  function startClock() {
+    stopTimerClock();
+    timer.running = true;
+    timer.endAt = Date.now() + timer.remaining * 1000;
+    timer.interval = setInterval(tickTimer, 250);
+    tickTimer();
+  }
+  function pauseClock() {
+    if (!timer.running) return;
+    timer.remaining = Math.max(0, Math.round((timer.endAt - Date.now()) / 1000));
+    stopTimerClock();
+    renderTimerState();
+  }
+  function resetClock() {
+    stopTimerClock();
+    timer.remaining = SESSION_SECONDS;
+    timer.alerted = false; timer.finished = false;
+    $('alert10').classList.remove('show');
+    document.title = 'HENRY EDUTECH | Live Class';
+    renderTimerState();
+  }
+
+  function openMeetTab(url) {
+    if (!isHttpUrl(url)) { toast(t('Chưa có link Google Meet hợp lệ cho phiên này.', 'No valid Google Meet link for this session yet.')); return false; }
+    var w = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!w) toast(t('Trình duyệt chặn mở tab mới — hãy cho phép pop-up cho trang này.', 'Popup blocked — please allow pop-ups for this page.'));
+    return Boolean(w);
+  }
+
+  function startSession(idx, opts) {
+    opts = opts || {};
+    sessions.forEach(function (s, i) {
+      if (i === idx) s.status = 'live';
+      else if (s.status === 'live') s.status = opts.completePrevious ? 'completed' : 'standby';
+    });
+    saveSessions();
+    resetClock();
+    renderSessions(); renderBreakout(); renderTimerState();
+    if (!opts.keepTimerStopped) {
+      startClock();
+      $('timerSub').textContent = t(sessions[idx].label + ' đang phát — đồng hồ 50:00 đã bắt đầu.', sessions[idx].label + ' is LIVE — the 50:00 clock has started.');
+    }
+    if (opts.openTab && sessions[idx].url) openMeetTab(sessions[idx].url);
+  }
+  function renderSessions() {
+    var grid = $('sessionGrid');
+    grid.innerHTML = sessions.map(function (s, idx) {
+      var meta = statusMeta(s.status);
+      var cardCls = s.status === 'live' ? 'session-card active' : (s.status === 'completed' ? 'session-card completed' : 'session-card');
+      return '<article class="' + cardCls + '">' +
+        '<div class="session-head"><strong>' + esc(s.label) + '</strong>' +
+        '<span class="status-pill ' + meta.cls + '">' + esc(t(meta.vi, meta.en)) + '</span></div>' +
+        '<label class="field-label" for="acct-' + idx + '">' + esc(t('Tài khoản / Tên kênh Google', 'Google account / Channel name')) + '</label>' +
+        '<input class="text-field" id="acct-' + idx + '" type="text" autocomplete="off" placeholder="' + esc(t('Ví dụ: Tài khoản 1 — Lớp 8A1', 'e.g. Account 1 — Grade 8A1')) + '" value="' + esc(s.account) + '">' +
+        '<label class="field-label" for="url-' + idx + '">Google Meet URL</label>' +
+        '<input class="text-field" id="url-' + idx + '" type="url" autocomplete="off" placeholder="https://meet.google.com/xxx-yyyy-zzz" value="' + esc(s.url) + '">' +
+        '<div class="actions">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-act="save" data-idx="' + idx + '">' + esc(t('Lưu link', 'Save link')) + '</button>' +
+        '<button type="button" class="btn btn-sm" data-act="open" data-idx="' + idx + '"' + (s.url ? '' : ' disabled') + '>' + esc(t('Mở phòng Meet', 'Open Meet Room')) + '</button>' +
+        '<button type="button" class="btn btn-sm" data-act="copy" data-idx="' + idx + '"' + (s.url ? '' : ' disabled') + '>' + esc(t('Sao chép link', 'Copy link')) + '</button>' +
+        '<button type="button" class="btn btn-gold btn-sm" data-act="start" data-idx="' + idx + '"' + (s.status === 'live' ? ' disabled' : '') + '>' + esc(t('Phát trực tiếp (LIVE)', 'Go LIVE')) + '</button>' +
+        '<button type="button" class="btn btn-sm" data-act="complete" data-idx="' + idx + '"' + (s.status === 'completed' ? ' disabled' : '') + '>' + esc(t('Đánh dấu đã xong', 'Mark completed')) + '</button>' +
+        '</div>' +
+        (s.url ? '<p class="hint">' + esc(s.url) + '</p>' : '<p class="hint">' + esc(t('Chưa lưu link Meet cho phiên này.', 'No Meet link saved for this session yet.')) + '</p>') +
+        '</article>';
+    }).join('');
+    grid.querySelectorAll('[data-act]').forEach(function (btn) {
+      btn.addEventListener('click', function () { onSessionAction(btn.dataset.act, Number(btn.dataset.idx)); });
+    });
+  }
+  function readFormInto(idx) {
+    var acct = $('acct-' + idx), url = $('url-' + idx);
+    if (acct) sessions[idx].account = acct.value.trim();
+    if (url) sessions[idx].url = url.value.trim();
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* noop */ }
+    ta.remove();
+  }
+  function onSessionAction(act, idx) {
+    readFormInto(idx);
+    var s = sessions[idx];
+    if (act === 'save') {
+      if (s.url && !isHttpUrl(s.url)) { setMsg('sessionMsg', t('Link không hợp lệ — hãy dán URL bắt đầu bằng https://', 'Invalid link — paste a URL starting with https://'), true); return; }
+      saveSessions(); renderSessions(); renderBreakout(); renderTimerState();
+      if (s.url && isHttpUrl(s.url) && !isMeetUrl(s.url)) {
+        setMsg('sessionMsg', t('Đã lưu ' + s.label + ', nhưng link này không thuộc meet.google.com — hãy kiểm tra lại.', 'Saved ' + s.label + ', but this link is not on meet.google.com — please double-check.'), true);
+      } else {
+        setMsg('sessionMsg', t('Đã lưu ' + s.label + ' vào localStorage.', 'Saved ' + s.label + ' to localStorage.'));
+      }
+      toast(t('Đã lưu ' + s.label + '.', 'Saved ' + s.label + '.'));
+      return;
+    }
+    if (act === 'open') { saveSessions(); openMeetTab(s.url); return; }
+    if (act === 'copy') {
+      var done = function () { toast(t('Đã sao chép link ' + s.label + '.', 'Copied the ' + s.label + ' link.')); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s.url).then(done, function () { fallbackCopy(s.url); done(); });
+      else { fallbackCopy(s.url); done(); }
+      return;
+    }
+    if (act === 'start') {
+      if (s.url && !isHttpUrl(s.url)) { setMsg('sessionMsg', t('Link của ' + s.label + ' chưa hợp lệ — hãy lưu link https:// trước khi phát.', 'The ' + s.label + ' link is invalid — save an https:// link before going live.'), true); return; }
+      startSession(idx, { openTab: true });
+      setMsg('sessionMsg', t(s.label + ' đang LIVE NOW.', s.label + ' is LIVE NOW.'));
+      return;
+    }
+    if (act === 'complete') {
+      var wasLive = s.status === 'live';
+      s.status = 'completed';
+      if (wasLive) { stopTimerClock(); resetClock(); }
+      saveSessions(); renderSessions(); renderBreakout(); renderTimerState();
+      setMsg('sessionMsg', t(s.label + ' đã chuyển sang Completed / Đã xong.', s.label + ' is now Completed.'));
+      return;
+    }
+  }
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+  function exportJson() {
+    sessions.forEach(function (s, i) { readFormInto(i); });
+    saveSessions();
+    var payload = { schemaVersion: 1, exportedAt: new Date().toISOString(), app: 'henry-live-class', sessions: sessions };
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }), 'henry-live-class-sessions.json');
+    setMsg('sessionMsg', t('Đã xuất henry-live-class-sessions.json.', 'Exported henry-live-class-sessions.json.'));
+  }
+  async function importJson(file) {
+    try {
+      var parsed = JSON.parse(await file.text());
+      var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.sessions) ? parsed.sessions : null);
+      if (!arr) throw new Error('bad-format');
+      sessions = normalizeSessions(arr);
+      saveSessions();
+      stopTimerClock(); resetClock();
+      renderSessions(); renderBreakout(); renderTimerState();
+      setMsg('sessionMsg', t('Đã nhập ' + sessions.length + ' phiên từ JSON và lưu vào localStorage.', 'Imported ' + sessions.length + ' sessions from JSON and saved to localStorage.'));
+      toast(t('Nhập JSON thành công.', 'JSON imported successfully.'));
+    } catch (e) {
+      setMsg('sessionMsg', t('Tệp JSON không hợp lệ; dữ liệu hiện tại được giữ nguyên.', 'Invalid JSON file; current data is unchanged.'), true);
+    }
+  }
+  var breakout = { minutes: 10, remaining: 10 * 60, running: false, endAt: 0, interval: null };
+
+  function renderBreakout() {
+    var names = [
+      t('Main Room — Phòng chính', 'Main Room'),
+      t('Group Room 1 — Nhóm 1', 'Group Room 1'),
+      t('Group Room 2 — Nhóm 2', 'Group Room 2'),
+      t('Group Room 3 — Nhóm 3', 'Group Room 3')
+    ];
+    $('breakoutGrid').innerHTML = sessions.map(function (s, idx) {
+      var isMain = idx === 0;
+      var btnLabel = isMain ? t('Mở phòng chính', 'Open Main Room') : t('Mở phòng nhóm', 'Open Group Room');
+      return '<article class="pod' + (isMain ? ' main' : '') + '">' +
+        '<strong>' + esc(names[idx]) + '</strong>' +
+        '<span class="helper">' + esc(s.label + (s.account ? ' · ' + s.account : '')) + '</span>' +
+        '<code>' + esc(s.url || t('Chưa lưu link — hãy lưu ở mục 4 Session phía trên.', 'No link saved — save one in the 4 Sessions section above.')) + '</code>' +
+        '<button type="button" class="btn btn-sm' + (isMain ? ' btn-primary' : '') + '" data-pod="' + idx + '"' + (s.url ? '' : ' disabled') + '>' + esc(btnLabel) + '</button>' +
+        '</article>';
+    }).join('');
+    $('breakoutGrid').querySelectorAll('[data-pod]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var s = sessions[Number(btn.dataset.pod)];
+        if (s) openMeetTab(s.url);
+      });
+    });
+    $('breakoutTimer').textContent = fmt(breakout.remaining);
+  }
+  function breakoutTick() {
+    breakout.remaining = Math.max(0, Math.round((breakout.endAt - Date.now()) / 1000));
+    $('breakoutTimer').textContent = fmt(breakout.remaining);
+    if (breakout.remaining <= 0) {
+      stopBreakoutClock();
+      $('pauseBreakoutBtn').disabled = true;
+      chime();
+      setMsg('breakoutMsg', t('Hết giờ thảo luận nhóm! Hãy thu hồi cả lớp về phòng chính.', 'Group discussion time is up! Bring the class back to the Main Room.'));
+      toast(t('Hết giờ thảo luận nhóm!', 'Group discussion time is up!'));
+    }
+  }
+  function stopBreakoutClock() {
+    breakout.running = false;
+    if (breakout.interval) { clearInterval(breakout.interval); breakout.interval = null; }
+  }
+  function setBreakoutMinutes(min) {
+    breakout.minutes = min;
+    breakout.remaining = min * 60;
+    stopBreakoutClock();
+    document.querySelectorAll('.duration-btn').forEach(function (b) {
+      var on = Number(b.dataset.minutes) === min;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    $('breakoutTimer').textContent = fmt(breakout.remaining);
+    $('pauseBreakoutBtn').disabled = true;
+    $('recallBtn').disabled = true;
+  }
+  var recorder = { mediaRecorder: null, stream: null, chunks: [], startedAt: 0, clock: null };
+
+  function pickMimeType() {
+    var candidates = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    for (var i = 0; i < candidates.length; i++) {
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported(candidates[i])) return candidates[i];
+    }
+    return '';
+  }
+  function setRecUi(on) {
+    $('recordBtn').disabled = on;
+    $('stopRecordBtn').disabled = !on;
+    $('recStatus').classList.toggle('on', on);
+    $('recStatus').innerHTML = '';
+    var span = document.createElement('span');
+    span.className = on ? (document.documentElement.lang === 'en' ? 'lang-en' : 'lang-vi') : (document.documentElement.lang === 'en' ? 'lang-en' : 'lang-vi');
+    span.textContent = on ? t('Đang ghi hình…', 'Recording…') : t('Đang chờ ghi hình', 'Ready to record');
+    $('recStatus').appendChild(span);
+  }
+  function recElapsedText() {
+    var sec = recorder.startedAt ? Math.floor((Date.now() - recorder.startedAt) / 1000) : 0;
+    return fmt(sec);
+  }
+  function cleanupRecorder() {
+    if (recorder.clock) { clearInterval(recorder.clock); recorder.clock = null; }
+    if (recorder.stream) recorder.stream.getTracks().forEach(function (tr) { tr.stop(); });
+    recorder.stream = null;
+    var preview = $('recPreview');
+    preview.pause();
+    preview.srcObject = null;
+    preview.hidden = true;
+    recorder.chunks = [];
+    setRecUi(false);
+  }
+
+  async function startRecording() {
+    if (recorder.mediaRecorder && recorder.mediaRecorder.state === 'recording') return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+      setMsg('recMsg', t('Trình duyệt này không hỗ trợ ghi màn hình (getDisplayMedia). Hãy dùng Chrome/Edge mới nhất.', 'This browser does not support screen recording (getDisplayMedia). Please use a recent Chrome/Edge.'), true);
+      return;
+    }
+    try {
+      var stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'monitor' }, audio: true });
+      recorder.stream = stream;
+      var preview = $('recPreview');
+      preview.srcObject = stream; preview.hidden = false;
+      try { await preview.play(); } catch (e) { /* preview is best-effort */ }
+      var mime = pickMimeType();
+      recorder.mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000, audioBitsPerSecond: 192000 }) : new MediaRecorder(stream);
+      recorder.chunks = [];
+      recorder.mediaRecorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) recorder.chunks.push(ev.data); };
+      recorder.mediaRecorder.onstop = function () {
+        var type = recorder.mediaRecorder && recorder.mediaRecorder.mimeType ? recorder.mediaRecorder.mimeType : 'video/webm';
+        var blob = new Blob(recorder.chunks, { type: type });
+        var stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+        downloadBlob(blob, 'henry-live-class-' + stamp + '.webm');
+        setMsg('recMsg', t('Đã tải file ghi hình .webm về máy. Dung lượng: ' + (blob.size / 1024 / 1024).toFixed(1) + ' MB.', 'Recording .webm downloaded. Size: ' + (blob.size / 1024 / 1024).toFixed(1) + ' MB.'));
+        cleanupRecorder();
+      };
+      stream.getVideoTracks().forEach(function (tr) {
+        tr.addEventListener('ended', function () { if (recorder.mediaRecorder && recorder.mediaRecorder.state === 'recording') recorder.mediaRecorder.stop(); });
+      });
+      recorder.mediaRecorder.start(1000);
+      recorder.startedAt = Date.now();
+      setRecUi(true);
+      setMsg('recMsg', t('Đang ghi hình 00:00 — hãy chọn đúng màn hình/tab dạy học. Bấm Dừng để tải file .webm.', 'Recording 00:00 — make sure the right teaching screen/tab is shared. Press Stop to download the .webm.'));
+      recorder.clock = setInterval(function () {
+        setMsg('recMsg', t('Đang ghi hình ' + recElapsedText() + ' — bấm Dừng & Tải .webm khi kết thúc.', 'Recording ' + recElapsedText() + ' — press Stop & Download .webm when done.'));
+      }, 1000);
+    } catch (e) {
+      cleanupRecorder();
+      setMsg('recMsg', t('Không bắt đầu được ghi hình. Hãy cấp quyền chia sẻ màn hình và thử lại.', 'Could not start recording. Please grant screen-sharing permission and try again.'), true);
+    }
+  }
+  function stopRecording() {
+    if (recorder.mediaRecorder && recorder.mediaRecorder.state === 'recording') recorder.mediaRecorder.stop();
+    else cleanupRecorder();
+  }
+  function bindEvents() {
+    $('startTimerBtn').addEventListener('click', function () {
+      var ai = activeIndex();
+      if (ai < 0) {
+        var first = sessions.findIndex(function (s) { return s.status !== 'completed'; });
+        if (first < 0) { toast(t('Cả 4 phiên đều đã Completed. Hãy đặt lại trạng thái bằng cách nhập JSON mới hoặc tải lại trang.', 'All 4 sessions are Completed. Import fresh JSON or reload the page.')); return; }
+        startSession(first, { openTab: false });
+      } else {
+        if (timer.remaining <= 0) resetClock();
+        startClock();
+        $('timerSub').textContent = t(sessions[ai].label + ' đang phát — đồng hồ tiếp tục.', sessions[ai].label + ' is LIVE — clock resumed.');
+      }
+      renderTimerState();
+    });
+    $('pauseTimerBtn').addEventListener('click', function () { pauseClock(); renderTimerState(); });
+    $('resetTimerBtn').addEventListener('click', function () {
+      resetClock();
+      $('timerSub').textContent = t('Đồng hồ đã đặt lại 50:00 cho phiên hiện tại.', 'Clock reset to 50:00 for the current session.');
+    });
+    $('joinLiveBtn').addEventListener('click', function () {
+      var ai = activeIndex();
+      if (ai >= 0) openMeetTab(sessions[ai].url);
+    });
+    $('preOpenNextBtn').addEventListener('click', function () {
+      var ai = activeIndex(), ni = ai >= 0 ? nextIndex(ai) : -1;
+      if (ni >= 0) openMeetTab(sessions[ni].url);
+      else toast(t('Không còn phiên kế tiếp.', 'No next session available.'));
+    });
+    $('relayBtn').addEventListener('click', function () {
+      var ai = activeIndex(), ni = ai >= 0 ? nextIndex(ai) : -1;
+      if (ai < 0 || ni < 0) return;
+      startSession(ni, { completePrevious: true, openTab: true });
+      $('timerSub').textContent = t('Đã chuyển tiếp sang ' + sessions[ni].label + ' — cả lớp hãy vào phòng mới (JOIN ACTIVE LIVE SESSION).', 'Relayed to ' + sessions[ni].label + ' — the class should join the new room (JOIN ACTIVE LIVE SESSION).');
+      setMsg('sessionMsg', t(sessions[ai].label + ' → Completed · ' + sessions[ni].label + ' → LIVE NOW.', sessions[ai].label + ' → Completed · ' + sessions[ni].label + ' → LIVE NOW.'));
+      toast(t('Đã chuyển tiếp sang ' + sessions[ni].label + '.', 'Relayed to ' + sessions[ni].label + '.'));
+      renderTimerState();
+    });
+    $('exportJsonBtn').addEventListener('click', exportJson);
+    $('importJsonBtn').addEventListener('click', function () { $('importFile').click(); });
+    $('importFile').addEventListener('change', function () {
+      var f = $('importFile').files && $('importFile').files[0];
+      $('importFile').value = '';
+      if (f) importJson(f);
+    });
+    document.querySelectorAll('.duration-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setBreakoutMinutes(Number(btn.dataset.minutes));
+        setMsg('breakoutMsg', t('Đã chọn ' + breakout.minutes + ' phút thảo luận nhóm.', breakout.minutes + '-minute group discussion selected.'));
+      });
+    });
+    $('startBreakoutBtn').addEventListener('click', function () {
+      stopBreakoutClock();
+      if (breakout.remaining <= 0) breakout.remaining = breakout.minutes * 60;
+      breakout.running = true;
+      breakout.endAt = Date.now() + breakout.remaining * 1000;
+      breakout.interval = setInterval(breakoutTick, 250);
+      $('pauseBreakoutBtn').disabled = false;
+      $('recallBtn').disabled = false;
+      setMsg('breakoutMsg', t('Thảo luận nhóm bắt đầu — ' + fmt(breakout.remaining) + ' còn lại. Hãy mở các Group Room cho học viên.', 'Group discussion started — ' + fmt(breakout.remaining) + ' remaining. Open the Group Rooms for learners.'));
+      breakoutTick();
+    });
+    $('pauseBreakoutBtn').addEventListener('click', function () {
+      breakout.remaining = Math.max(0, Math.round((breakout.endAt - Date.now()) / 1000));
+      stopBreakoutClock();
+      $('pauseBreakoutBtn').disabled = true;
+      $('breakoutTimer').textContent = fmt(breakout.remaining);
+      setMsg('breakoutMsg', t('Đã tạm dừng đồng hồ thảo luận nhóm.', 'Group discussion clock paused.'));
+    });
+    $('recallBtn').addEventListener('click', function () {
+      stopBreakoutClock();
+      $('pauseBreakoutBtn').disabled = true;
+      $('recallBtn').disabled = true;
+      setMsg('breakoutMsg', t('Đã thu hồi cả lớp — hãy mời học viên quay về Main Room.', 'Class recalled — invite learners back to the Main Room.'));
+      toast(t('Thu hồi cả lớp về phòng chính!', 'Class recalled to the Main Room!'));
+      renderBreakout();
+    });
+    $('recordBtn').addEventListener('click', startRecording);
+    $('stopRecordBtn').addEventListener('click', stopRecording);
+  }
+
+  function init() {
+    renderSessions();
+    renderBreakout();
+    renderTimerState();
+    setBreakoutMinutes(10);
+    bindEvents();
+    var ai = activeIndex();
+    if (ai >= 0) {
+      $('timerSub').textContent = t(sessions[ai].label + ' đang LIVE NOW — bấm Start để bắt đầu đồng hồ 50:00.', sessions[ai].label + ' is LIVE NOW — press Start to begin the 50:00 clock.');
+    }
+  }
+  var __lcLastLang = document.documentElement.lang === 'en' ? 'en' : 'vi';
+  function refreshDynamicLanguage() {
+    var cur = document.documentElement.lang === 'en' ? 'en' : 'vi';
+    if (cur === __lcLastLang) return;
+    __lcLastLang = cur;
+    sessions.forEach(readFormInto);
+    renderSessions(); renderBreakout(); renderTimerState();
+  }
+  try {
+    new MutationObserver(refreshDynamicLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  } catch (e) { /* noop */ }
+  window.addEventListener('storage', function (e) { if (e.key === 'henry_ui_lang') setTimeout(refreshDynamicLanguage, 0); });
+
+  init();
+})();
+</script>
+</body>
+</html>

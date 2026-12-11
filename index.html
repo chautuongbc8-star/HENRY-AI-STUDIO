@@ -480,7 +480,7 @@
       { file: "Henry-Exam-Generator.html", name: "Tạo đề kiểm tra", detail: "Tạo đề, mã đề và đáp án", icon: "file-check" },
       { file: "Henry-Kahoot-Arena.html", name: "Edutainment Arena", detail: "Kahoot học tập 1 chạm · Timer & điểm tốc độ", icon: "trophy" },
       { file: "steam-english-lab", name: "STEAM English Lab", detail: "Math, Science, Technology & Art in English", icon: "palette", comingSoon: true },
-      { file: "Henry-Live-Classroom.html", name: "Live Class", detail: "Vào lớp 1 chạm · Video, chat & học liệu", icon: "video", comingSoon: true }
+      { file: "Henry-Live-Class.html", name: "Live Class", detail: "Smart Google Meet Relay · Breakout & Recorder", icon: "video" }
     ];
     const folders = [
       { name: "Từ vựng", path: "00-TAI-NGUYEN-GOC/tu-vung/", icon: "cards", note: "Tài liệu và dữ liệu từ vựng" },
@@ -1468,9 +1468,8 @@
       if (!target) return;
       target.innerHTML = availableModules.filter(module => !module.comingSoon).map(module => {
         const icon = `<span class="module-icon">${iconSvg(module.icon)}</span>`;
-        if (module.file.toLowerCase() === "henry-live-classroom.html") {
-          const href = `${moduleDirectory}${encodeURIComponent(module.file)}`;
-          return `<article class="module-card live-class-card">${icon}<span class="live-class-card-content"><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small><a class="button button-primary live-class-quick-open" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${iconSvg("video")} Mở phòng học</a></span></article>`;
+        if (module.file.toLowerCase() === "henry-live-class.html") {
+          return `<article class="module-card live-class-card">${icon}<span class="live-class-card-content"><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small><button type="button" class="button button-primary live-class-quick-open" data-open-module="${escapeHtml(module.file)}">${iconSvg("video")} <span class="lang-vi">Mở phòng học</span><span class="lang-en">Open Live Class</span></button></span></article>`;
         }
         return `<button class="module-card" data-open-module="${escapeHtml(module.file)}">${icon}<span><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small></span></button>`;
       }).join("");
@@ -2597,7 +2596,7 @@
           if (response.ok) {
             const manifest = await response.json();
             if (Array.isArray(manifest)) manifest.forEach(entry => {
-              if (entry && typeof entry.file === "string" && /\.html?$/i.test(entry.file) && !entry.file.includes("/") && !entry.file.includes("\\")) {
+              if (entry && typeof entry.file === "string" && /\.html?$/i.test(entry.file) && entry.file.toLowerCase() !== "henry-live-classroom.html" && !entry.file.includes("/") && !entry.file.includes("\\")) {
                 const file = entry.file;
                 found.set(file.toLowerCase(), { file, name: entry.name || file.replace(/\.html?$/i, ""), detail: entry.detail || "Module giảng dạy", icon: entry.icon || "grid" });
               }
@@ -2614,7 +2613,7 @@
             documentListing.querySelectorAll("a[href]").forEach(anchor => {
               let file = "";
               try { file = decodeURIComponent(new URL(anchor.getAttribute("href"), window.location.href).pathname.split("/").pop()); } catch (error) { return; }
-              if (/\.html?$/i.test(file) && !found.has(file.toLowerCase())) {
+              if (/\.html?$/i.test(file) && file.toLowerCase() !== "henry-live-classroom.html" && !found.has(file.toLowerCase())) {
                 found.set(file.toLowerCase(), { file, name: file.replace(/\.html?$/i, "").replace(/[-_]/g, " "), detail: "Module giảng dạy", icon: "grid" });
               }
             });
