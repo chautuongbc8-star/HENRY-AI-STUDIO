@@ -93,6 +93,42 @@
   .paste-count{font-size:12px;font-weight:800;color:#3730a3;background:#e0e7ff;padding:4px 11px;border-radius:999px}
   .pill.pasted-deck{border-style:dashed;border-color:#818cf8;color:#3730a3;background:#eef2ff}
   .pill.pasted-deck.active{background:#4f46e5;color:#fff;border-color:#4f46e5}
+  .top-actions{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+  .vipa-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .slow-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;cursor:pointer}
+  .slow-btn:hover{background:#e0e7ff}
+  .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .mark-btn{flex:1 1 110px;border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:800;background:#fff;cursor:pointer;white-space:nowrap}
+  .mark-btn.mastered{color:#065f46;border-color:#a7f3d0;background:#ecfdf5}
+  .mark-btn.review{color:#92400e;border-color:#fcd34d;background:#fffbeb}
+  .mark-btn.is-active{box-shadow:0 0 0 2px #4f46e5 inset}
+  .rec-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer}
+  .rec-btn:hover{background:#e0e7ff}
+  .rec-btn.recording{background:#e11d48;border-color:#e11d48;color:#fff;animation:henryPulse 1s ease-in-out infinite}
+  @keyframes henryPulse{0%,100%{opacity:1}50%{opacity:.65}}
+  .edit-btn{border:1px solid #4f46e5;background:#4f46e5;color:#fff;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer}
+  .coach-panel{margin-top:12px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;padding:10px 12px}
+  .coach-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .coach-score{font-size:13px;font-weight:900;color:#3730a3}
+  .coach-mode{font-size:11px;font-weight:800;color:#4338ca;background:#e0e7ff;border-radius:999px;padding:2px 9px}
+  .coach-diff{margin-top:8px;font-size:15px;line-height:1.6;color:#1e293b;overflow-wrap:anywhere}
+  .diff-ok{color:#047857;font-weight:800;background:#d1fae5;border-radius:4px;padding:0 3px}
+  .diff-bad{color:#be123c;font-weight:800;text-decoration:underline wavy #e11d48 2px;text-underline-offset:3px;background:#ffe4e6;border-radius:4px;padding:0 3px}
+  .coach-tip{font-size:12px;color:#3730a3;margin-top:7px;line-height:1.5;background:#fff;border:1px solid #e0e7ff;border-radius:9px;padding:8px 10px}
+  .coach-heard{font-size:12px;color:#475569;margin-top:6px}
+  .coach-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+  .coach-btn{border:1px solid #4f46e5;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:800;background:#4f46e5;color:#fff;cursor:pointer}
+  .coach-btn.secondary{background:#fff;color:#3730a3}
+  .coach-btn:disabled{opacity:.45;cursor:not-allowed}
+  .vcard.hide-mode:not(.open) .concealable{filter:blur(7px);opacity:.3;pointer-events:none;user-select:none}
+  .add-card-tile{border:2px dashed #818cf8;background:#eef2ff;color:#3730a3;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:17px;border-radius:1rem;cursor:pointer;width:100%}
+  .add-card-tile:hover{background:#e0e7ff}
+  .admin-modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+  .admin-modal{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:18px;box-shadow:0 18px 50px rgba(15,23,42,.3);max-height:90vh;overflow:auto}
+  .admin-modal h3{margin:0 0 12px;color:#1e1b4b;font-size:17px}
+  .admin-modal label{display:block;font-size:12px;font-weight:800;color:#3730a3;margin:10px 0 4px}
+  .admin-modal input,.admin-modal textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:13px;color:#0f172a;background:#fff}
+  .admin-modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 </style>
 </head>
 <body>
@@ -167,6 +203,13 @@
       <a id="playKahootBtn" class="btn btn-light" href="Henry-Kahoot-Arena.html" target="_blank" rel="noopener noreferrer" title="Mở Edutainment Arena (Kahoot) — chơi với bộ từ hiện tại"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg> Chơi Kahoot Arena</a>
       <button type="button" id="shuffleBtn" class="btn btn-light"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="m2 4 3 3M2 20l3-3"/><path d="M22 4h-5a4 4 0 0 0-3.2 1.6L5 14"/><path d="m22 20h-5a4 4 0 0 1-3.2-1.6L9 14"/><path d="M16 4h6v6M16 20h6v-6"/></svg> Trộn thẻ</button>
       <button type="button" id="resetBtn" class="btn btn-light"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg> Đặt lại</button>
+      <button type="button" id="hideMeaningBtn" class="btn btn-light" aria-pressed="false" title="Che nghĩa & ví dụ để tự kiểm tra — bấm vào thẻ để mở">Hide Meaning</button>
+      <button type="button" id="filterAllBtn" class="btn btn-light on">All Words</button>
+      <button type="button" id="filterReviewBtn" class="btn btn-light">Needs Review</button>
+      <button type="button" id="addCardBtn" class="btn btn-paste-vocab hidden">+ Add Card</button>
+      <button type="button" id="changePinBtn" class="btn btn-light hidden">Đổi PIN</button>
+      <button type="button" id="exportAdminBtn" class="btn btn-light hidden" title="Xuất file .js cập nhật từ dữ liệu hiện tại">Export .js</button>
+      <button type="button" id="adminLockBtn" class="btn btn-light" title="Admin Edit Mode — PIN mặc định 8888"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="adminLockLabel">Admin Edit</span></button>
     </div>
   </div>
   <section id="cardGrid" class="grid3" aria-live="polite" aria-label="Thẻ từ vựng"></section>
@@ -176,6 +219,28 @@
   </div>
   <footer style="text-align:center;font-size:12px;color:#94a3b8;margin-top:22px">HENRY EDUTECH · Studio Workspace · Henry Flashcard Studio</footer>
 </main>
+<div id="adminModal" class="admin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+  <div class="admin-modal">
+    <h3 id="adminModalTitle">Edit Card / Sửa thẻ</h3>
+    <label for="adminWord">Từ vựng (Word)</label>
+    <input id="adminWord" type="text" autocomplete="off" placeholder="e.g. adventure" />
+    <label for="adminIpa">Phiên âm IPA</label>
+    <input id="adminIpa" type="text" autocomplete="off" placeholder="e.g. /ədˈventʃər/" />
+    <label for="adminMeaning">Nghĩa tiếng Việt (Meaning)</label>
+    <input id="adminMeaning" type="text" autocomplete="off" placeholder="Nghĩa tiếng Việt" />
+    <label for="adminExample">Câu ví dụ (Example)</label>
+    <textarea id="adminExample" rows="3" placeholder="Example sentence"></textarea>
+    <label for="adminPos">Từ loại (POS) — tùy chọn</label>
+    <input id="adminPos" type="text" autocomplete="off" placeholder="e.g. noun" />
+    <label for="adminCollocation">Collocation — tùy chọn</label>
+    <input id="adminCollocation" type="text" autocomplete="off" placeholder="Collocation" />
+    <div class="admin-modal-actions">
+      <button type="button" id="saveAdminCardBtn" class="btn btn-paste-vocab">Lưu (Save)</button>
+      <button type="button" id="cancelAdminCardBtn" class="btn btn-light">Hủy (Cancel)</button>
+      <button type="button" id="deleteAdminCardBtn" class="btn btn-danger hidden">Xóa thẻ (Delete)</button>
+    </div>
+  </div>
+</div>
 <script src="data-vocab.js"></script>
 <script src="../00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
 <script src="../henry-i18n.js"></script>
@@ -191,6 +256,11 @@
   var PASTED_DECKS_KEY = 'henry_flashcard_pasted_decks';
   var PASTED_LATEST_KEY = 'henry_flashcard_pasted_deck_latest';
   var API_KEY = 'elevenlabs_api_key', VOICE_KEY = 'elevenlabs_voice_id';
+  var GAPS_KEY = 'henry_flashcard_gaps';
+  var ADMIN_PIN_KEY = 'henry_flashcard_admin_pin';
+  var ADMIN_DATA_KEY = 'henry_flashcard_admin_data';
+  var SVG_MIC = '<svg class="sharp-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>';
+  var SVG_SLOW = '<svg class="sharp-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
   var $ = function (id) { return document.getElementById(id); };
   var SVG_SPEAKER = '<svg class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>';
   var SVG_EXAMPLE = '<svg class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>';
@@ -213,6 +283,9 @@
     return (g >= 6 && g <= 12) ? g : 8;
   }
   var state = { grade: 8, unitKey: '', accent: 'en-US', rate: 1 };
+  var app = { hideMeaning: false, filter: 'all', adminUnlocked: false, editingId: null };
+  var recordings = {}; // wordKey|mode -> {url, blob}
+  var activeRec = null;
   var displayOrder = []; // danh sách từ đang hiển thị (có thể đã trộn), mỗi phần tử là chính word object gốc
   var marks = {};
   function wordKey(unitKey, w) { return unitKey + '|' + w.id; }
@@ -242,6 +315,64 @@
       });
       localStorage.setItem(MISTAKE_KEY, JSON.stringify(h));
     } catch (e) { console.error('Không lưu được lịch sử ôn:', e); }
+  }
+  function saveGaps() {
+    try {
+      var gaps = [];
+      Object.keys(marks).forEach(function (k) {
+        var pos = k.lastIndexOf('|'), uk = k.slice(0, pos), wid = k.slice(pos + 1);
+        var unit = UNITS.find(function (u) { return u.key === uk; });
+        var w = unit && unit.words.find(function (x) { return x.id === wid; });
+        if (!w) return;
+        gaps.push({ wordKey: k, unitKey: uk, id: wid, word: w.word, meaning: w.meaning || '', status: marks[k], needsReview: marks[k] === 'review', known: marks[k] === 'known' });
+      });
+      localStorage.setItem(GAPS_KEY, JSON.stringify(gaps));
+    } catch (e) {}
+  }
+  function loadGaps() {
+    try {
+      var gaps = JSON.parse(localStorage.getItem(GAPS_KEY) || '[]');
+      if (Array.isArray(gaps)) gaps.forEach(function (g) {
+        if (g && g.wordKey && (g.status === 'review' || g.status === 'known')) marks[g.wordKey] = g.status;
+        else if (g && g.wordKey && g.needsReview) marks[g.wordKey] = 'review';
+        else if (g && g.wordKey && g.known) marks[g.wordKey] = 'known';
+      });
+    } catch (e) {}
+  }
+  function setMark(w, status) {
+    var k = wordKey(state.unitKey, w);
+    if (marks[k] === status) delete marks[k]; else marks[k] = status;
+    saveGaps(); saveHistory(); renderGrid();
+    setStatus(marks[k] === 'review' ? 'Đã đánh dấu cần ôn: ' + w.word : marks[k] === 'known' ? 'Đã thuộc: ' + w.word : 'Đã bỏ đánh dấu: ' + w.word, '');
+  }
+  function persistAdminData() {
+    try {
+      var data = UNITS.map(function (u) {
+        return { key: u.key, title: u.title, badge: u.badge, grade: u.grade, words: u.words.map(function (w) { return { id: w.id, word: w.word, ipa: w.ipa, meaning: w.meaning, example: w.example, pos: w.pos, collocation: w.collocation }; }) };
+      });
+      localStorage.setItem(ADMIN_DATA_KEY, JSON.stringify(data));
+    } catch (e) { setStatus('Không lưu được dữ liệu Admin', 'error'); }
+  }
+  function applyAdminData() {
+    try {
+      var data = JSON.parse(localStorage.getItem(ADMIN_DATA_KEY) || '[]');
+      if (!Array.isArray(data)) return;
+      data.forEach(function (saved) {
+        if (!saved || !saved.key || !Array.isArray(saved.words)) return;
+        var u = UNITS.find(function (x) { return x.key === saved.key; });
+        if (!u) return;
+        u.words = saved.words.map(function (w, i) { return { id: w.id != null ? String(w.id) : String(i + 1), word: String(w.word || ''), ipa: String(w.ipa || ''), meaning: String(w.meaning || ''), example: String(w.example || ''), pos: String(w.pos || ''), collocation: String(w.collocation || '') }; });
+      });
+    } catch (e) {}
+  }
+  function exportAdminJs() {
+    var payload = { units: UNITS.map(function (u) { return { key: u.key, title: u.title, badge: u.badge, grade: u.grade, words: u.words }; }) };
+    var blob = new Blob(['window.FLASHCARD_DATA = ' + JSON.stringify(payload, null, 2) + ';\n'], { type: 'text/javascript' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'data-flashcard-admin.js';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    setStatus('Đã xuất data-flashcard-admin.js — hãy thay/nạp file này thay cho dữ liệu gốc khi cần cập nhật chung.', '');
   }
   function currentUnit() { return UNITS.find(function (u) { return u.key === state.unitKey; }); }
   function isPastedUnit(u) { return !!(u && String(u.key).indexOf('pasted-') === 0); }
@@ -361,11 +492,11 @@
   var audioEl = null;
   function setStatus(text, cls) { var s = $('ttsStatus'); if (!s) return; s.className = 'status' + (cls ? ' ' + cls : ''); s.textContent = text; }
   function cleanKey(v) { return String(v || '').trim().replace(/[^\x20-\x7E]/g, ''); }
-  function speakWeb(text) {
+  function speakWeb(text, rateOverride) {
     if (!('speechSynthesis' in window)) { setStatus('Trình duyệt không hỗ trợ đọc', 'error'); return; }
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = state.accent; u.rate = state.rate;
+    u.lang = state.accent; u.rate = rateOverride || state.rate;
     var vs = window.speechSynthesis.getVoices().filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(state.accent.toLowerCase()) === 0; });
     if (vs[0]) u.voice = vs[0];
     window.speechSynthesis.speak(u);
@@ -395,6 +526,181 @@
     speakWeb(text);
   }
 
+  function speakSlow(text) {
+    var t = String(text || '').trim(); if (!t) return;
+    if (audioEl) { audioEl.pause(); audioEl = null; }
+    speakWeb(t, 0.65); setStatus('0.65x chậm · ' + t.slice(0, 40), '');
+  }
+  function normToken(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9'-]/g, '').replace(/^-+|-+$/g, ''); }
+  function tokensOf(text) { return String(text || '').toLowerCase().split(/[^a-z0-9'-]+/).map(normToken).filter(Boolean); }
+  function scorePronunciation(target, heard) {
+    var exp = tokensOf(target), got = tokensOf(heard);
+    if (!exp.length) return { score: 0, exp: exp, got: got, matched: {}, matchedGot: {}, missed: [] };
+    var n = exp.length, m = got.length, dp = [], i, j;
+    for (i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) dp[i][j] = exp[i] === got[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    var matched = {}, matchedGot = {}, a = 0, b = 0;
+    while (a < n && b < m) {
+      if (exp[a] === got[b]) { matched[a] = true; matchedGot[b] = true; a++; b++; }
+      else if (dp[a + 1][b] >= dp[a][b + 1]) a++; else b++;
+    }
+    var missed = exp.filter(function (_, idx) { return !matched[idx]; });
+    return { score: Math.round(Object.keys(matched).length / n * 100), exp: exp, got: got, matched: matched, matchedGot: matchedGot, missed: missed };
+  }
+  function coachTip(w, mode, target, heard, res) {
+    var tips = [];
+    if (!String(heard || '').trim()) return 'Chưa nghe rõ được giọng nói. Hãy để micro gần miệng, nói rõ từng từ rồi ghi âm lại (Chrome/Edge chấm điểm tốt nhất). Bản ghi vẫn nghe lại được ở Play My Voice.';
+    if (res.score >= 90) tips.push('Rất tốt! Giữ nguyên khẩu hình và trọng âm này, nghe Play Native rồi đọc lại một lượt để đối chiếu.');
+    if (res.missed.length) {
+      var ending = res.missed.filter(function (t) { return /(s|es|ed|t|k|d|p)$/.test(t); });
+      if (ending.length) tips.push('Chú ý âm cuối (ending sounds) ở từ: ' + ending.join(', ') + ' — bật rõ âm cuối -s / -ed / -t / -k, đừng nuốt âm cuối.');
+      else tips.push('Các từ chưa khớp: ' + res.missed.join(', ') + '. Đọc chậm từng từ, tách rõ từng âm rồi ghép lại.');
+      if (mode === 'sentence') tips.push('Câu ví dụ: tách rõ từng từ trong câu, nghỉ ngắn giữa các cụm, nói rõ âm cuối mỗi từ rồi đọc liền mạch.');
+    }
+    if (mode === 'word' && w.ipa && (/ˈ|ˌ/.test(w.ipa) || w.word.length >= 7)) tips.push('Kiểm tra trọng âm từ: dấu trọng âm trong IPA ' + w.ipa + ' — nhấn mạnh đúng âm tiết đó và nghe lại ở 0.65x cạnh phiên âm.');
+    if (res.got.length > res.exp.length + 2) tips.push('Bạn đọc thừa từ so với mẫu — bám sát đúng từ/câu mẫu.');
+    if (!tips.length) tips.push('Đọc lại chậm rãi, tách rõ từng từ và bật rõ âm cuối.');
+    return tips.join(' ');
+  }
+  function renderCoach(card, w, mode, target, heard, audioUrl, srSupported) {
+    var panel = card.querySelector('[data-coach="' + mode + '"]'); if (!panel) return;
+    var res = scorePronunciation(target, heard);
+    var diff = res.exp.length ? res.exp.map(function (tok, idx) { return res.matched[idx] ? '<span class="diff-ok">' + escHtml(tok) + '</span>' : '<span class="diff-bad">' + escHtml(tok) + '</span>'; }).join(' ') : escHtml(target);
+    panel.classList.remove('hidden');
+    panel.innerHTML = '<div class="coach-head"><span class="coach-score">' + escHtml(srSupported === false ? 'Nghe lại giọng (chưa chấm được)' : 'Độ chính xác: ' + res.score + '%') + '</span><span class="coach-mode">' + (mode === 'word' ? 'WORD · Từ vựng' : 'SENTENCE · Câu ví dụ') + ' · ' + escHtml(state.accent) + '</span></div>'
+      + '<div class="coach-diff">' + diff + '</div>'
+      + '<div class="coach-heard">' + (heard ? 'Máy nghe được: “' + escHtml(heard) + '”' : 'Chưa nhận dạng được lời nói — vẫn nghe lại bản ghi âm bên dưới.') + '</div>'
+      + '<div class="coach-tip"><b>Pronunciation Coach:</b> ' + escHtml(coachTip(w, mode, target, heard, res)) + '</div>'
+      + '<div class="coach-actions"><button type="button" class="coach-btn" data-coach-play="native">▶ Play Native (Giọng mẫu)</button><button type="button" class="coach-btn secondary" data-coach-play="mine"' + (audioUrl ? '' : ' disabled') + '>▶ Play My Voice (Nghe lại giọng mình)</button></div>';
+    var nb = panel.querySelector('[data-coach-play="native"]'), mb = panel.querySelector('[data-coach-play="mine"]');
+    if (nb) nb.addEventListener('click', function (e) { e.stopPropagation(); speakText(target); });
+    if (mb) mb.addEventListener('click', function (e) { e.stopPropagation(); if (audioUrl) { try { new Audio(audioUrl).play(); } catch (err) {} } });
+  }
+  function stopActiveRecording() { if (activeRec) { try { activeRec.stopFn(true); } catch (e) {} } }
+  async function startRecording(card, w, mode, btn) {
+    var target = mode === 'word' ? w.word : (w.example || '');
+    if (!target) { setStatus(mode === 'word' ? 'Từ vựng đang trống' : 'Câu ví dụ đang trống nên không ghi âm được', 'error'); return; }
+    if (activeRec) { stopActiveRecording(); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') { setStatus('Trình duyệt không hỗ trợ ghi âm (cần Chrome/Edge + HTTPS/localhost)', 'error'); return; }
+    card.classList.add('open');
+    var panel = card.querySelector('[data-coach="' + mode + '"]');
+    if (panel) { panel.classList.remove('hidden'); panel.innerHTML = '<div class="coach-score">Đang ghi âm… hãy đọc: “' + escHtml(target) + '”</div><div class="coach-tip">Bấm lại nút Record / Stop để dừng và chấm điểm.</div>'; }
+    var stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { setStatus('Không truy cập được micro. Hãy cho phép quyền micro rồi thử lại.', 'error'); if (panel) panel.innerHTML = '<div class="coach-tip">Không truy cập được micro. Hãy cấp quyền micro cho trình duyệt rồi thử lại.</div>'; return; }
+    var chunks = [], heard = '', srOk = false, rec = null, recog = null, finished = false, timer = null;
+    try { rec = new MediaRecorder(stream); } catch (e) { stream.getTracks().forEach(function (t) { t.stop(); }); setStatus('Không khởi tạo được MediaRecorder', 'error'); return; }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      try { recog = new SR(); recog.lang = state.accent; recog.interimResults = false; recog.maxAlternatives = 1;
+        recog.onresult = function (ev) { try { heard = ev.results[0][0].transcript || ''; } catch (e) {} };
+        recog.start(); srOk = true;
+      } catch (e) { recog = null; }
+    }
+    var origText = btn.innerHTML;
+    btn.classList.add('recording'); btn.innerHTML = '⏹ Stop';
+    function finish(cancelled) {
+      if (finished) return; finished = true; clearTimeout(timer);
+      try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {}
+      try { if (recog) recog.stop(); } catch (e) {}
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      btn.classList.remove('recording'); btn.innerHTML = origText; activeRec = null;
+      if (cancelled) { if (panel) panel.classList.add('hidden'); return; }
+      var blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+      var url = URL.createObjectURL(blob);
+      var key = wordKey(state.unitKey, w) + '|' + mode;
+      if (recordings[key] && recordings[key].url) try { URL.revokeObjectURL(recordings[key].url); } catch (e) {}
+      recordings[key] = { url: url, blob: blob };
+      setTimeout(function () { renderCoach(card, w, mode, target, heard, url, srOk); }, 400);
+      setStatus('Đã ghi âm · ' + target.slice(0, 35), '');
+    }
+    activeRec = { stopFn: function (c) { finish(!!c); } };
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    // MediaRecorder chỉ phát ondataavailable/onstop sau khi stop(); đợi stop xong mới dựng blob:
+    rec.onstop = function () {
+      if (finished) return; finished = true; clearTimeout(timer);
+      try { if (recog) recog.stop(); } catch (e) {}
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      btn.classList.remove('recording'); btn.innerHTML = origText; activeRec = null;
+      var blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+      var url = URL.createObjectURL(blob);
+      var key = wordKey(state.unitKey, w) + '|' + mode;
+      if (recordings[key] && recordings[key].url) try { URL.revokeObjectURL(recordings[key].url); } catch (e) {}
+      recordings[key] = { url: url, blob: blob };
+      setTimeout(function () { renderCoach(card, w, mode, target, heard, url, srOk); }, 350);
+      setStatus('Đã ghi âm · ' + target.slice(0, 35), '');
+    };
+    function requestStop() { try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} }
+    btn.onclick = function (e) { e.stopPropagation(); requestStop(); };
+    timer = setTimeout(requestStop, mode === 'word' ? 8000 : 15000);
+    try { rec.start(); } catch (e) { requestStop(); }
+  }
+  function adminPin() { try { return localStorage.getItem(ADMIN_PIN_KEY) || '8888'; } catch (e) { return '8888'; } }
+  function refreshAdminUi() {
+    var btn = $('adminLockBtn'), label = $('adminLockLabel'), add = $('addCardBtn'), pin = $('changePinBtn'), exp = $('exportAdminBtn');
+    if (label) label.textContent = app.adminUnlocked ? 'Admin: ON (Khóa)' : 'Admin Edit';
+    if (btn) btn.classList.toggle('on', app.adminUnlocked);
+    [add, pin, exp].forEach(function (el) { if (el) el.classList.toggle('hidden', !app.adminUnlocked); });
+  }
+  function toggleAdmin() {
+    if (app.adminUnlocked) { app.adminUnlocked = false; refreshAdminUi(); renderGrid(); setStatus('Đã khóa Admin Edit', ''); return; }
+    var pin = prompt('Nhập mã PIN Admin (mặc định 8888):', '');
+    if (pin === null) return;
+    if (String(pin).trim() === adminPin()) { app.adminUnlocked = true; refreshAdminUi(); renderGrid(); setStatus('Admin Edit đã mở — có thể + Add Card / Edit từng thẻ', ''); }
+    else setStatus('Sai mã PIN Admin', 'error');
+  }
+  function changeAdminPin() {
+    if (!app.adminUnlocked) return;
+    var pin = prompt('Nhập PIN Admin mới (mặc định 8888):', '');
+    if (pin === null || !String(pin).trim()) return;
+    if (String(pin).trim().length < 4) { setStatus('PIN mới cần ít nhất 4 ký tự', 'error'); return; }
+    try { localStorage.setItem(ADMIN_PIN_KEY, String(pin).trim()); setStatus('Đã đổi PIN Admin thành công', ''); }
+    catch (e) { setStatus('Không lưu được PIN mới', 'error'); }
+  }
+  function openAdminModal(wordObj) {
+    if (!app.adminUnlocked) return;
+    app.editingId = wordObj ? wordObj.id : null;
+    $('adminModalTitle').textContent = wordObj ? 'Edit / Sửa thẻ: ' + wordObj.word : '+ Add Card / Thêm thẻ mới';
+    $('adminWord').value = wordObj ? wordObj.word : '';
+    $('adminIpa').value = wordObj ? wordObj.ipa : '';
+    $('adminMeaning').value = wordObj ? wordObj.meaning : '';
+    $('adminExample').value = wordObj ? wordObj.example : '';
+    $('adminPos').value = wordObj ? (wordObj.pos || '') : '';
+    $('adminCollocation').value = wordObj ? (wordObj.collocation || '') : '';
+    $('deleteAdminCardBtn').classList.toggle('hidden', !wordObj);
+    $('adminModal').classList.remove('hidden');
+    setTimeout(function () { var el = $('adminWord'); if (el) el.focus(); }, 30);
+  }
+  function closeAdminModal() { $('adminModal').classList.add('hidden'); app.editingId = null; }
+  function saveAdminCard() {
+    if (!app.adminUnlocked) return;
+    var u = currentUnit(); if (!u) { setStatus('Chưa có Unit để lưu thẻ', 'error'); return; }
+    var data = { word: $('adminWord').value.trim(), ipa: $('adminIpa').value.trim(), meaning: $('adminMeaning').value.trim(), example: $('adminExample').value.trim(), pos: $('adminPos').value.trim(), collocation: $('adminCollocation').value.trim() };
+    if (!data.word || !data.meaning) { setStatus('Cần nhập Từ vựng và Nghĩa tiếng Việt', 'error'); return; }
+    if (app.editingId) {
+      var w = u.words.find(function (x) { return x.id === app.editingId; });
+      if (!w) { setStatus('Không tìm thấy thẻ để sửa', 'error'); return; }
+      Object.assign(w, data);
+    } else {
+      var maxId = u.words.reduce(function (mx, x) { var n = parseInt(x.id, 10); return isNaN(n) ? mx : Math.max(mx, n); }, 0);
+      u.words.push(Object.assign({ id: String(maxId + 1) }, data));
+    }
+    persistAdminData();
+    if (isPastedUnit(u)) savePastedUnits();
+    displayOrder = u.words.slice();
+    closeAdminModal(); renderPills(); renderGrid();
+    setStatus('Đã lưu thẻ vào localStorage — dùng Export .js để cập nhật file dữ liệu', '');
+  }
+  function deleteAdminCard() {
+    if (!app.adminUnlocked || !app.editingId) return;
+    var u = currentUnit(); if (!u) return;
+    if (!confirm('Xóa thẻ này khỏi Unit hiện tại?')) return;
+    u.words = u.words.filter(function (x) { return x.id !== app.editingId; });
+    var k = wordKey(u.key, { id: app.editingId }); delete marks[k]; saveGaps();
+    persistAdminData(); if (isPastedUnit(u)) savePastedUnits();
+    displayOrder = u.words.slice();
+    closeAdminModal(); renderPills(); renderGrid(); setStatus('Đã xóa thẻ', '');
+  }
   function shuffleArray(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
@@ -438,30 +744,63 @@
     $('unitBadge').textContent = u.badge;
     $('unitTitleText').textContent = u.title;
     $('totalWords').textContent = 'Tổng số từ: ' + u.words.length;
+    var fb = $('filterReviewBtn'); if (fb) fb.textContent = 'Needs Review (' + Object.keys(marks).filter(function (k) { return marks[k] === 'review'; }).length + ')';
     if (!displayOrder.length) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa có thẻ nào trong Unit này.'; return; }
-    displayOrder.forEach(function (w, i) {
+    var visibleWords = app.filter === 'review' ? displayOrder.filter(function (w) { return marks[wordKey(state.unitKey, w)] === 'review'; }) : displayOrder.slice();
+    if (app.filter === 'review' && !visibleWords.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">Chưa có từ nào được đánh dấu ⚑ Review trong Unit này. Bấm “⚑ Review” ở chân thẻ để đưa từ vào đây.</div>';
+      if (app.adminUnlocked) { var t0 = document.createElement('button'); t0.type = 'button'; t0.className = 'add-card-tile'; t0.innerHTML = '<span style="font-size:34px;line-height:1">+</span><span>+ Add Card</span>'; t0.addEventListener('click', function () { openAdminModal(null); }); grid.appendChild(t0); }
+      return;
+    }
+    if (app.adminUnlocked) {
+      var addTile = document.createElement('button');
+      addTile.type = 'button'; addTile.className = 'add-card-tile';
+      addTile.innerHTML = '<span style="font-size:34px;line-height:1">+</span><span>+ Add Card</span><span style="font-size:12px;font-weight:700">Thêm thẻ mới vào Unit này (Admin)</span>';
+      addTile.addEventListener('click', function () { openAdminModal(null); });
+      grid.appendChild(addTile);
+    }
+    visibleWords.forEach(function (w, vi) {
+      var i = displayOrder.indexOf(w);
       var card = document.createElement('article');
-      card.className = 'vcard'; card.tabIndex = 0;
+      card.className = 'vcard' + (app.hideMeaning ? ' hide-mode' : ''); card.tabIndex = 0;
       card.setAttribute('aria-label', 'Thẻ ' + w.word + '. Nhấn để xem câu ví dụ.');
       var m = marks[wordKey(state.unitKey, w)];
       var inner = '';
-      inner += '<div class="vcard-top"><span class="num-badge">#' + (i + 1) + '</span>'
-        + '<button type="button" class="speaker" data-speak="word" title="Nghe phát âm từ: ' + escAttr(w.word) + '" aria-label="Nghe phát âm ' + escAttr(w.word) + '">' + SVG_SPEAKER + '</button></div>';
+      inner += '<div class="vcard-top"><span class="num-badge">#' + (i + 1) + '</span><span class="top-actions">'
+        + '<button type="button" class="rec-btn" data-record="word" title="Record — Ghi âm đọc Từ vựng để chấm phát âm" aria-label="Ghi âm từ vựng ' + escAttr(w.word) + '">' + SVG_MIC + '<span>Record</span></button>'
+        + (app.adminUnlocked ? '<button type="button" class="edit-btn" data-edit-card title="Edit / Sửa thẻ này (Admin)">Edit / Sửa</button>' : '')
+        + '<button type="button" class="speaker" data-speak="word" title="Play Native — Nghe phát âm mẫu: ' + escAttr(w.word) + '" aria-label="Nghe phát âm ' + escAttr(w.word) + '">' + SVG_SPEAKER + '</button></span></div>';
       if (m) inner += '<span class="badge-mark ' + m + '">' + (m === 'known' ? '<svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Đã nhớ' : '<svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Cần ôn lại') + '</span>';
       inner += '<div class="vword">' + escHtml(w.word) + '</div>';
-      if (w.ipa) inner += '<div class="vipa">' + escHtml(w.ipa) + '</div>';
+      if (w.ipa) inner += '<div class="vipa-row"><span class="vipa">' + escHtml(w.ipa) + '</span><button type="button" class="slow-btn" data-speak-slow="word" title="Nghe chậm 0.65x — rõ âm đuôi" aria-label="Nghe chậm 0.65x từ ' + escAttr(w.word) + '">' + SVG_SLOW + '<span>0.65x</span></button></div>';
       if (w.pos) inner += '<div class="vpos">' + escHtml(w.pos) + '</div>';
-      inner += '<div class="vmeaning-lbl">NGHĨA TIẾNG VIỆT</div>';
+      inner += '<div class="concealable"><div class="vmeaning-lbl">NGHĨA TIẾNG VIỆT</div>';
       inner += '<div class="vmeaning">' + escHtml(w.meaning) + (w.pos ? ' <span style="color:#2563eb;font-weight:700">(' + escHtml(w.pos) + ')</span>' : '') + '</div>';
       if (w.collocation) inner += '<div style="font-size:13px;color:#475569;margin-top:6px"><b>Collocation:</b> ' + escHtml(w.collocation) + '</div>';
       inner += '<div class="vexpand"><div class="vexample-row">'
-        + '<button type="button" class="speaker small" data-speak="example" title="Nghe câu ví dụ" aria-label="Nghe câu ví dụ">' + SVG_EXAMPLE + '</button>'
-        + '<span class="vexample">' + escHtml(w.example ? '"' + w.example + '"' : '') + '</span></div></div>';
+        + '<button type="button" class="speaker small" data-speak="example" title="Play Native — Nghe câu ví dụ mẫu" aria-label="Nghe câu ví dụ">' + SVG_EXAMPLE + '</button>'
+        + '<span class="vexample">' + escHtml(w.example ? '"' + w.example + '"' : '') + '</span></div></div></div>';
+      inner += '<div class="coach-panel hidden" data-coach="word" aria-live="polite"></div>';
+      inner += '<div class="coach-panel hidden" data-coach="sentence" aria-live="polite"></div>';
+      inner += '<div class="card-actions">'
+        + '<button type="button" class="rec-btn" data-record="sentence" title="Record câu ví dụ — Ghi âm đọc cả câu ví dụ" aria-label="Ghi âm câu ví dụ">' + SVG_MIC + '<span>Record câu ví dụ</span></button>'
+        + '<button type="button" class="mark-btn mastered' + (m === 'known' ? ' is-active' : '') + '" data-mark="known" aria-pressed="' + (m === 'known' ? 'true' : 'false') + '">✓ Mastered</button>'
+        + '<button type="button" class="mark-btn review' + (m === 'review' ? ' is-active' : '') + '" data-mark="review" aria-pressed="' + (m === 'review' ? 'true' : 'false') + '">⚑ Review</button></div>';
       card.innerHTML = inner;
       var speakWordBtn = card.querySelector('[data-speak="word"]');
       var speakExBtn = card.querySelector('[data-speak="example"]');
+      var slowBtn = card.querySelector('[data-speak-slow="word"]');
       if (speakWordBtn) speakWordBtn.addEventListener('click', function (e) { e.stopPropagation(); speakText(w.word); });
       if (speakExBtn) speakExBtn.addEventListener('click', function (e) { e.stopPropagation(); speakText(w.example); });
+      if (slowBtn) slowBtn.addEventListener('click', function (e) { e.stopPropagation(); speakSlow(w.word); });
+      card.querySelectorAll('[data-record]').forEach(function (rb) {
+        rb.addEventListener('click', function (e) { e.stopPropagation(); startRecording(card, w, rb.getAttribute('data-record') === 'sentence' ? 'sentence' : 'word', rb); });
+      });
+      card.querySelectorAll('[data-mark]').forEach(function (mb2) {
+        mb2.addEventListener('click', function (e) { e.stopPropagation(); setMark(w, mb2.getAttribute('data-mark') === 'review' ? 'review' : 'known'); });
+      });
+      var editBtn = card.querySelector('[data-edit-card]');
+      if (editBtn) editBtn.addEventListener('click', function (e) { e.stopPropagation(); openAdminModal(w); });
       card.addEventListener('click', function () { card.classList.toggle('open'); });
       grid.appendChild(card);
     });
@@ -507,7 +846,9 @@
   }
   function init() {
     loadMarks();
+    loadGaps();
     loadPastedUnits();
+    applyAdminData();
     syncTtsFromStorage();
 
     fillGrades();
@@ -528,6 +869,29 @@
     });
     $('shuffleBtn').addEventListener('click', function () { if (displayOrder.length) { shuffleArray(displayOrder); renderGrid(); } });
     $('resetBtn').addEventListener('click', function () { var u = currentUnit(); if (u) { displayOrder = u.words.slice(); renderGrid(); } });
+    var hideBtn = $('hideMeaningBtn');
+    if (hideBtn) hideBtn.addEventListener('click', function () {
+      app.hideMeaning = !app.hideMeaning;
+      hideBtn.classList.toggle('on', app.hideMeaning);
+      hideBtn.setAttribute('aria-pressed', app.hideMeaning ? 'true' : 'false');
+      hideBtn.textContent = app.hideMeaning ? 'Show Meaning' : 'Hide Meaning';
+      renderGrid();
+      setStatus(app.hideMeaning ? 'Hide Meaning: che nghĩa & ví dụ — bấm vào thẻ để mở từng thẻ' : 'Show Meaning: đã hiện nghĩa & ví dụ', '');
+    });
+    var fAll = $('filterAllBtn'), fRev = $('filterReviewBtn');
+    function refreshFilterBtns() { if (fAll) fAll.classList.toggle('on', app.filter === 'all'); if (fRev) fRev.classList.toggle('on', app.filter === 'review'); }
+    if (fAll) fAll.addEventListener('click', function () { app.filter = 'all'; refreshFilterBtns(); renderGrid(); });
+    if (fRev) fRev.addEventListener('click', function () { app.filter = 'review'; refreshFilterBtns(); renderGrid(); });
+    refreshFilterBtns(); refreshAdminUi();
+    var admBtn = $('adminLockBtn'); if (admBtn) admBtn.addEventListener('click', toggleAdmin);
+    var addBtn = $('addCardBtn'); if (addBtn) addBtn.addEventListener('click', function () { openAdminModal(null); });
+    var pinBtn = $('changePinBtn'); if (pinBtn) pinBtn.addEventListener('click', changeAdminPin);
+    var expBtn = $('exportAdminBtn'); if (expBtn) expBtn.addEventListener('click', exportAdminJs);
+    var saveAdm = $('saveAdminCardBtn'); if (saveAdm) saveAdm.addEventListener('click', saveAdminCard);
+    var cancelAdm = $('cancelAdminCardBtn'); if (cancelAdm) cancelAdm.addEventListener('click', closeAdminModal);
+    var delAdm = $('deleteAdminCardBtn'); if (delAdm) delAdm.addEventListener('click', deleteAdminCard);
+    var admModal = $('adminModal');
+    if (admModal) admModal.addEventListener('click', function (e) { if (e.target === admModal) closeAdminModal(); });
     $('rateSelect') && $('rateSelect').addEventListener('change', function (e) { setRate(parseFloat(e.target.value) || 1); });
     $('elevenApikeyInput') && $('elevenApikeyInput').addEventListener('input', function (e) {
       var v = cleanKey(e.target.value);
