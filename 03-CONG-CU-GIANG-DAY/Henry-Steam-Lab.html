@@ -109,7 +109,19 @@ audio.pitch-audio{width:100%;margin-top:12px}
 .cert-body{margin:8px auto 0;max-width:640px;font-size:12px;line-height:1.7;color:#475569}
 .cert-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:16px;font-size:10px;color:#64748b}
 .cert-meta b{color:#312e81}.cert-sign{margin-top:18px;font-size:11px;color:#475569}
-@media(max-width:900px){.sim-shell{grid-template-columns:1fr}.span-7,.span-5{grid-column:span 12}}
+.live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.live-box{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfe}
+.live-box h4{margin:0 0 8px;font-size:12px;color:var(--brand-dark)}
+.live-frame{width:100%;height:420px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hook-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}
+.launch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px}
+.launch-card{display:block;padding:13px;border:1px solid #c7d2fe;border-radius:12px;background:#eef2ff;color:#243047;text-decoration:none}
+.launch-card:hover{border-color:var(--brand);background:#fff}
+.launch-card b{display:block;font-size:12px;color:var(--brand-dark)}
+.launch-card span{display:block;margin-top:4px;font-size:10px;line-height:1.55;color:#64748b}
+.demo-steps{margin:0;padding-left:18px;display:grid;gap:9px;font-size:11px;line-height:1.65;color:#334155}
+.demo-steps .en-line{font-weight:700;color:#1e2a44}
+@media(max-width:900px){.sim-shell{grid-template-columns:1fr}.span-7,.span-5{grid-column:span 12}.live-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.wrap{padding:20px 14px 44px}.topbar{padding:12px 14px}.vocab-grid,.home-room{grid-template-columns:1fr}.certificate{padding:22px 16px}}
 </style>
 </head>
@@ -134,6 +146,52 @@ audio.pitch-audio{width:100%;margin-top:12px}
       <div class="card-title"><div><h3 id="projectTitle"><span class="lang-vi">6 Dự Án Mũi Nhọn — Chọn bằng nút viên thuốc</span><span class="lang-en">6 Flagship Projects — Pick with the pill buttons</span></h3><p><span class="lang-vi">Dự án số 1: Smart Home &amp; IoT Automation — điều khiển điện thông minh, cảm biến &amp; camera AI.</span><span class="lang-en">Project No. 1: Smart Home &amp; IoT Automation — smart power control, sensors &amp; AI cameras.</span></p></div></div>
       <div class="proj-pills" id="projPills" role="tablist" aria-label="STEAM projects"></div>
       <div class="proj-meta" id="projMeta"></div>
+    </section>
+    <section class="card span-12" id="liveBridgeSection" aria-labelledby="liveBridgeTitle" hidden>
+      <div class="card-title"><div><h3 id="liveBridgeTitle"><span class="lang-vi">Live Smart Home &amp; Camera Command Bridge — Kết Nối Hệ Thống Thực Tế Cho Demo &amp; Giảng Dạy</span><span class="lang-en">Live Smart Home &amp; Camera Command Bridge — Real Device Connection for Demos &amp; Teaching</span></h3><p><span class="lang-vi">Nhúng dashboard/camera thật, kích hoạt thiết bị thật bằng webhook và mở nhanh các cổng Smart Home — mọi URL chỉ lưu cục bộ trên máy này (localStorage), không gửi lên máy chủ nào.</span><span class="lang-en">Embed a real dashboard/camera, trigger real devices by webhook, and open smart-home portals in one click — every URL stays only on this computer (localStorage), never sent to a server.</span></p></div></div>
+      <ol class="demo-steps">
+        <li><span class="en-line">“Good morning, everyone. Today we will connect words to the real world — watch the light change as I speak.”</span><span class="lang-vi">Câu mở đầu cho buổi demo trực tiếp với khách hàng/nhà đầu tư.</span><span class="lang-en">Opening line for a live demo with clients/investors.</span></li>
+        <li><span class="en-line">“First, let me show you our live camera and home dashboard, running right here at HEADQUARTERS.”</span><span class="lang-vi">Admin bấm “Load Live Embed” bên dưới, rồi chỉ vào camera/dashboard thật đang chạy.</span><span class="lang-en">Admin presses “Load Live Embed” below, then points at the real camera/dashboard.</span></li>
+        <li><span class="en-line">“Now, listen: ‘Turn on the demo light!’ — and the real light turns on instantly.”</span><span class="lang-vi">Học viên đọc đúng câu lệnh tiếng Anh (hoặc Admin bấm nút) để bắn webhook điều khiển thiết bị thật.</span><span class="lang-en">A student reads the exact English command (or Admin clicks) to fire the webhook at a real device.</span></li>
+        <li><span class="en-line">“Thank you. From simulator to a real smart home — that is the Henry STEAM English promise.”</span><span class="lang-vi">Câu chốt với nhà đầu tư: từ mô phỏng tới ngôi nhà thông minh thật.</span><span class="lang-en">Closing line for investors: from simulator to a real smart home.</span></li>
+      </ol>
+      <div class="live-grid" style="margin-top:14px">
+        <div class="live-box">
+          <h4><span class="lang-vi">Cổng Nhúng Bảng Điều Khiển / Camera Web Trực Tiếp (Live Dashboard / Camera Embed)</span><span class="lang-en">Live Dashboard / Camera Embed</span></h4>
+          <label class="field-label" for="liveEmbedUrl"><span class="lang-vi">URL Home Assistant / Tuya Web / Node-RED / Camera Web</span><span class="lang-en">Home Assistant / Tuya Web / Node-RED / Web Camera URL</span></label>
+          <input class="text-field" id="liveEmbedUrl" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.1.10:8123 hoặc https://...">
+          <div class="actions" style="margin-top:10px">
+            <button type="button" class="btn btn-primary" id="liveEmbedBtn"><span class="lang-vi">Load Live Embed</span><span class="lang-en">Load Live Embed</span></button>
+            <button type="button" class="btn" id="liveEmbedClearBtn"><span class="lang-vi">Xóa URL đã lưu</span><span class="lang-en">Clear Saved URL</span></button>
+            <a class="btn" id="liveEmbedOpenLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span class="lang-vi">Mở toàn màn hình ↗</span><span class="lang-en">Open Full Screen ↗</span></a>
+          </div>
+          <p class="status-msg" id="liveEmbedMsg" role="status" aria-live="polite"></p>
+          <iframe class="live-frame" id="liveEmbedFrame" hidden sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer" title="Live Smart Home Dashboard / Camera"></iframe>
+          <p class="helper"><span class="lang-vi">Lưu ý sư phạm: một số cổng (Tuya/Google Home/EZVIZ...) chặn nhúng iframe — khi khung trắng, hãy mở bằng nút “Mở toàn màn hình” hoặc thẻ Launcher bên dưới (tab mới), hoặc bật tùy chọn nhúng trên Home Assistant/Node-RED. URL được lưu riêng trên thiết bị này, không chia sẻ lên đám mây.</span><span class="lang-en">Teaching note: some portals (Tuya/Google Home/EZVIZ...) block iframe embedding — if the frame stays blank, use “Open Full Screen” or the Launcher cards below (new tab), or enable embedding on Home Assistant/Node-RED. The URL is stored only on this device, never shared to the cloud.</span></p>
+        </div>
+        <div class="live-box">
+          <h4><span class="lang-vi">Bộ Kích Hoạt Lệnh Thật Qua Webhook (Real Device Webhook Triggers)</span><span class="lang-en">Real Device Webhook Triggers</span></h4>
+          <div id="liveHooks"></div>
+          <p class="status-msg" id="liveHookMsg" role="status" aria-live="polite"></p>
+          <div class="actions" style="margin-top:10px">
+            <button type="button" class="btn btn-primary" id="liveVoiceBtn"><span class="lang-vi">🎙 Nói lệnh tiếng Anh để bật thiết bị thật</span><span class="lang-en">🎙 Speak an English command to fire a real device</span></button>
+            <button type="button" class="btn" id="liveVoiceStopBtn" disabled><span class="lang-vi">Dừng nghe</span><span class="lang-en">Stop Listening</span></button>
+          </div>
+          <p class="helper"><span class="lang-vi">Cách dùng: dán URL webhook thật của từng lệnh (Home Assistant, Node-RED, Tuya Scene, IFTTT...). Khi học viên đọc đúng câu lệnh tiếng Anh hoặc Admin bấm nút, hệ thống gửi tín hiệu tới thiết bị thật ngay lập tức và ghi vào Console Trạm 3. Hãy đọc chính xác các câu: “Turn on the demo light”, “All power off”, “Arm AI security”, “Welcome guest scene”.</span><span class="lang-en">How to use: paste the real webhook URL for each command (Home Assistant, Node-RED, Tuya Scene, IFTTT...). When a student reads the exact English command or Admin clicks, the signal fires to the real device instantly and logs to the Station 3 console. Read exactly: “Turn on the demo light”, “All power off”, “Arm AI security”, “Welcome guest scene”.</span></p>
+        </div>
+      </div>
+      <div class="live-box" style="margin-top:14px">
+        <h4><span class="lang-vi">Trạm Mở Nhanh Các Nền Tảng Smart Home &amp; Camera (1-Click App &amp; Portal Launcher)</span><span class="lang-en">1-Click App &amp; Portal Launcher</span></h4>
+        <div class="launch-grid">
+          <a class="launch-card" href="https://smartlife.tuya.com/" target="_blank" rel="noopener noreferrer"><b>🏠 Tuya / Smart Life Web</b><span class="lang-vi">Điều khiển đèn, công tắc, ổ cắm Tuya thật trên trình duyệt.</span><span class="lang-en">Control real Tuya lights, switches and plugs in the browser.</span></a>
+          <a class="launch-card" href="https://home.google.com/" target="_blank" rel="noopener noreferrer"><b>🏡 Google Home Web</b><span class="lang-vi">Hệ sinh thái Google Home: thiết bị, camera Nest và thói quen.</span><span class="lang-en">Google Home ecosystem: devices, Nest cameras and routines.</span></a>
+          <a class="launch-card" id="haLaunchCard" href="#" target="_blank" rel="noopener noreferrer"><b>🏠 Home Assistant (LAN)</b><span class="lang-vi">Mở dashboard nhà thật trên mạng nội bộ — dán URL ở ô Embed phía trên, thẻ này sẽ dùng chính URL đó.</span><span class="lang-en">Open your real home dashboard on the local network — paste the URL in the Embed box above and this card will use it.</span></a>
+          <a class="launch-card" href="https://uscloud.ezvizlife.com/" target="_blank" rel="noopener noreferrer"><b>📹 EZVIZ Cloud</b><span class="lang-vi">Xem camera EZVIZ trực tuyến và điều hướng PTZ.</span><span class="lang-en">Watch EZVIZ cameras online and steer PTZ.</span></a>
+          <a class="launch-card" href="https://cloud.imoulife.com/" target="_blank" rel="noopener noreferrer"><b>📷 Imou Cloud</b><span class="lang-vi">Cloud camera Imou cho buổi demo an ninh trực tiếp.</span><span class="lang-en">Imou cloud cameras for a live security demo.</span></a>
+        </div>
+        <p class="helper"><span class="lang-vi">Kịch bản thuyết trình (Demo Script): 1) Mở thẻ Tuya/Home Assistant, bật một bóng đèn thật. 2) Trở lại tab này, học viên đọc lệnh “Turn on the demo light!”. 3) Chuyển qua thẻ EZVIZ/Imou để khách thấy camera thật. 4) Kết bằng câu chốt tiếng Anh trước nhà đầu tư.</span><span class="lang-en">Demo Script: 1) Open a Tuya/Home Assistant card and switch a real bulb. 2) Back on this tab, a student reads “Turn on the demo light!”. 3) Jump to an EZVIZ/Imou card so guests see the real camera. 4) Close with the English line for investors.</span></p>
+      </div>
+      </div>
     </section>
     <section class="card span-12" aria-labelledby="station1Title">
       <div class="card-title"><div><h3 id="station1Title"><span class="lang-vi">Trạm 1 · Real-World Mission — Nhiệm vụ thực tế</span><span class="lang-en">Station 1 · Real-World Mission</span></h3><p><span class="lang-vi">Bối cảnh bài toán thực tế và mục tiêu giải pháp bằng tiếng Anh chuẩn quốc tế.</span><span class="lang-en">A real-world problem context and a solution goal in standard international English.</span></p></div></div>
@@ -523,7 +581,7 @@ function selectProject(idx){
   currentIdx=idx;var p=current();
   deviceState={};activeScenario='welcome';
   p.devices.forEach(function(d){deviceState[d.id]=Boolean(p.scenarios[0].apply[d.id]);});
-  renderPills();renderMeta();renderMission();renderVocab();renderDevices();renderScenarios();renderSlider();renderPitch();
+  renderPills();renderMeta();renderMission();renderVocab();renderDevices();renderScenarios();renderSlider();renderPitch();renderLiveBridge();
   var box=$('consoleLog');if(box)box.innerHTML='';
   consoleLog('ok',t('Dự án đã chọn: ','Project selected: ')+p.title.en+' — '+p.title.sub[document.documentElement.lang==='en'?'en':'vi']);
   applyScenario('welcome');
@@ -532,7 +590,113 @@ function selectProject(idx){
   var cw=$('certWrap');if(cw){cw.classList.remove('show');cw.innerHTML='';}
   var pb=$('printCertBtn');if(pb)pb.disabled=true;
 }
-function rerenderAll(){renderPills();renderMeta();renderMission();renderVocab();renderDevices();renderScenarios();renderSlider();renderPitch();}
+function rerenderAll(){renderPills();renderMeta();renderMission();renderVocab();renderDevices();renderScenarios();renderSlider();renderPitch();renderLiveBridge();}
+/* ===== Live Smart Home & Camera Command Bridge (chi luu localStorage tren may nay) ===== */
+var LIVE_KEY='henry_steam_live_bridge_v1';
+var LIVE_HOOKS=[
+ {id:'light',vi:'Turn On Demo Light',en:'Turn On Demo Light',cmd:'Turn on the demo light',icon:'💡'},
+ {id:'off',vi:'All Power Off',en:'All Power Off',cmd:'All power off',icon:'⏻'},
+ {id:'arm',vi:'Arm AI Security',en:'Arm AI Security',cmd:'Arm AI security',icon:'🛡️'},
+ {id:'welcome',vi:'Welcome Guest Scene',en:'Welcome Guest Scene',cmd:'Welcome guest scene',icon:'👋'}];
+function liveLoad(){try{var raw=localStorage.getItem(LIVE_KEY);var o=raw?JSON.parse(raw):null;return (o&&typeof o==='object')?o:{embed:'',hooks:{}};}catch(e){return{embed:'',hooks:{}};}}
+function liveSave(s){try{localStorage.setItem(LIVE_KEY,JSON.stringify(s));}catch(e){}}
+function liveNormUrl(u){
+  u=String(u||'').trim();if(!u)return null;
+  if(!/^https?:\/\//i.test(u))u='http://'+u;
+  try{var x=new URL(u);if(!/^https?:$/.test(x.protocol))return null;return x.href;}catch(e){return null;}
+}
+function liveFire(id){
+  var s=liveLoad(),url=liveNormUrl(s.hooks[id]||'');
+  var def=null;for(var i=0;i<LIVE_HOOKS.length;i++)if(LIVE_HOOKS[i].id===id)def=LIVE_HOOKS[i];
+  if(!def)return;
+  if(!url){
+    setMsg('liveHookMsg',t('Chua gan URL webhook cho lenh “'+def.cmd+'”. Hay dan link that roi bam Fire.','No webhook URL set for “'+def.cmd+'” yet. Paste a real link, then press Fire.'),true);
+    consoleLog('warnx','Real device webhook SKIPPED ('+def.en+'): no URL configured.');
+    return;
+  }
+  consoleLog('ok','Real device webhook -> '+def.en+' ('+def.cmd+')');
+  fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'}}).then(function(){
+    setMsg('liveHookMsg',t('Da gui lenh that: '+def.en+'. Hay kiem tra thiet bi va camera.','Real command sent: '+def.en+'. Please check the device and camera.'));
+    consoleLog('ok','Sent (no-cors): '+def.en);
+  }).catch(function(){
+    return fetch(url,{method:'GET',mode:'no-cors',keepalive:true});
+  }).then(function(){
+    setMsg('liveHookMsg',t('Da gui lenh that: '+def.en+'. Hay kiem tra thiet bi va camera.','Real command sent: '+def.en+'. Please check the device and camera.'));
+  }).catch(function(){
+    setMsg('liveHookMsg',t('Gui webhook that bai (mang/CORS). Hay kiem tra URL va mang noi bo.','Webhook failed (network/CORS). Check the URL and your local network.'),true);
+    consoleLog('alert','Webhook FAILED ('+def.en+'). Check URL/network.');
+  });
+}
+function liveMatchHook(spoken){
+  var t2=String(spoken||'').toLowerCase();
+  for(var i=0;i<LIVE_HOOKS.length;i++){
+    var c=LIVE_HOOKS[i].cmd.toLowerCase();
+    if(t2.indexOf(c)>-1)return LIVE_HOOKS[i].id;
+    var words=c.match(/[a-z]+/g)||[];
+    var hit=0;words.forEach(function(w){if(t2.indexOf(w)>-1)hit++;});
+    if(words.length>=3&&hit>=words.length-1)return LIVE_HOOKS[i].id;
+  }
+  return null;
+}
+var liveRec=null;
+function liveStopVoice(silent){
+  if(liveRec){try{liveRec.onresult=null;liveRec.onerror=null;liveRec.onend=null;liveRec.stop();}catch(e){}}
+  liveRec=null;
+  var b=$('liveVoiceBtn'),s=$('liveVoiceStopBtn');
+  if(b)b.disabled=false;if(s)s.disabled=true;
+  if(!silent)setMsg('liveHookMsg',t('Đã dừng nghe lệnh thoại.','Voice listening stopped.'));
+}
+function liveStartVoice(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){setMsg('liveHookMsg',t('Trình duyệt này chưa hỗ trợ nhận diện tiếng nói. Hãy dùng Chrome/Edge mới nhất trên HTTPS hoặc localhost, hoặc bấm nút Fire thủ công.','This browser does not support speech recognition. Use a recent Chrome/Edge on HTTPS or localhost, or press Fire manually.'),true);return;}
+  liveStopVoice(true);
+  var rec=new SR();liveRec=rec;
+  rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=1;
+  rec.onresult=function(ev){
+    var txt='';
+    try{txt=ev.results[0][0].transcript;}catch(e){}
+    var id=liveMatchHook(txt);
+    if(id){setMsg('liveHookMsg',t('Nghe thấy: “'+txt+'” — đã gửi lệnh thật.','Heard: “'+txt+'” — real command sent.'));liveFire(id);}
+    else setMsg('liveHookMsg',t('Nghe thấy: “'+txt+'”. Hãy đọc đúng một trong 4 câu lệnh.','Heard: “'+txt+'”. Please read one of the 4 commands exactly.'),true);
+  };
+  rec.onerror=function(ev){
+    var m=(ev&&ev.error)||'error';
+    if(m!=='aborted')setMsg('liveHookMsg',t('Lỗi nhận diện tiếng nói ('+m+'). Hãy cấp quyền micro và thử lại.','Speech recognition error ('+m+'). Allow microphone access and retry.'),true);
+  };
+  rec.onend=function(){if(liveRec===rec)liveStopVoice(true);};
+  try{rec.start();}catch(e){setMsg('liveHookMsg',t('Không bắt đầu được nhận diện tiếng nói.','Could not start speech recognition.'),true);return;}
+  var b=$('liveVoiceBtn'),s=$('liveVoiceStopBtn');
+  if(b)b.disabled=true;if(s)s.disabled=false;
+  setMsg('liveHookMsg',t('Đang nghe... Hãy đọc: “Turn on the demo light” / “All power off” / “Arm AI security” / “Welcome guest scene”.','Listening... Say: “Turn on the demo light” / “All power off” / “Arm AI security” / “Welcome guest scene”.'));
+}
+function renderLiveBridge(){
+  var host=$('liveHooks'),sec=$('liveBridgeSection');
+  if(!sec)return;
+  sec.hidden=current().id!=='smart-home';
+  if(!host)return;
+  var s=liveLoad();
+  var embed=$('liveEmbedUrl');if(embed&&document.activeElement!==embed)embed.value=s.embed||'';
+  var frame=$('liveEmbedFrame'),openLink=$('liveEmbedOpenLink'),ha=$('haLaunchCard');
+  var eu=liveNormUrl(s.embed||'');
+  if(frame){frame.hidden=!eu;if(eu&&frame.dataset.url!==eu){frame.dataset.url=eu;frame.src=eu;}}
+  if(openLink){openLink.hidden=!eu;if(eu)openLink.href=eu;}
+  if(ha)ha.href=eu||'http://192.168.1.10:8123';
+  host.innerHTML=LIVE_HOOKS.map(function(h){
+    var vi='💡 Đèn demo';if(h.id==='off')vi='⏻ Tắt mọi nguồn';if(h.id==='arm')vi='🛡️ Bật an ninh AI';if(h.id==='welcome')vi='👋 Chào khách';
+    return '<div class="hook-row"><div><label class="field-label" for="hook-'+h.id+'" style="margin-top:0"><span class="lang-vi">'+esc(vi)+' — '+esc(h.vi)+'</span><span class="lang-en">'+esc(h.icon+' '+h.en)+'</span></label>'
+      +'<input class="text-field" id="hook-'+h.id+'" type="url" inputmode="url" autocomplete="off" data-hook="'+h.id+'" value="'+esc(s.hooks[h.id]||'')+'" placeholder="https://.../webhook/'+h.id+'"></div>'
+      +'<div class="actions"><button type="button" class="btn btn-primary btn-sm" data-fire="'+h.id+'">Fire</button>'
+      +'<button type="button" class="btn btn-sm" data-speakcmd="'+esc(h.cmd)+'">🔊</button></div></div>';
+  }).join('');
+  host.querySelectorAll('[data-hook]').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var st=liveLoad();st.hooks[inp.dataset.hook]=inp.value.trim();liveSave(st);
+      setMsg('liveHookMsg',t('Đã lưu URL webhook trên máy này.','Webhook URL saved on this device.'));
+    });
+  });
+  host.querySelectorAll('[data-fire]').forEach(function(b){b.addEventListener('click',function(){liveFire(b.dataset.fire);});});
+  host.querySelectorAll('[data-speakcmd]').forEach(function(b){b.addEventListener('click',function(){speak(b.dataset.speakcmd);});});
+}
 var recorder={mr:null,stream:null,chunks:[],startedAt:0,clock:null,url:''};
 function pickMime(){
   var c=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
@@ -628,6 +792,29 @@ function bindEvents(){
   var gc=$('genCertBtn');if(gc)gc.addEventListener('click',function(){generateCert();});
   var pc=$('printCertBtn');if(pc)pc.addEventListener('click',function(){window.print();});
   var sn=$('studentName');if(sn)sn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();generateCert();}});
+  var eb=$('liveEmbedBtn');
+  if(eb)eb.addEventListener('click',function(){
+    var inp=$('liveEmbedUrl'),raw=inp?inp.value.trim():'';
+    var u=liveNormUrl(raw);
+    if(!u){setMsg('liveEmbedMsg',t('Hãy nhập một URL hợp lệ (http/https) của Home Assistant, Tuya, Node-RED hoặc camera web.','Please enter a valid http/https URL for Home Assistant, Tuya, Node-RED or a web camera.'),true);if(inp)inp.focus();return;}
+    var st=liveLoad();st.embed=raw;liveSave(st);
+    var fr=$('liveEmbedFrame');if(fr){fr.dataset.url=u;fr.src=u;fr.hidden=false;}
+    var ol=$('liveEmbedOpenLink');if(ol){ol.href=u;ol.hidden=false;}
+    var ha=$('haLaunchCard');if(ha)ha.href=u;
+    setMsg('liveEmbedMsg',t('Đã lưu trên máy này và đang tải trực tiếp: '+u,'Saved on this device and loading live: '+u));
+    consoleLog('ok','Live embed loaded: '+u);
+  });
+  var cb=$('liveEmbedClearBtn');
+  if(cb)cb.addEventListener('click',function(){
+    var st=liveLoad();st.embed='';liveSave(st);
+    var inp=$('liveEmbedUrl');if(inp)inp.value='';
+    var fr=$('liveEmbedFrame');if(fr){fr.removeAttribute('src');delete fr.dataset.url;fr.hidden=true;}
+    var ol=$('liveEmbedOpenLink');if(ol){ol.hidden=true;ol.href='#';}
+    var ha=$('haLaunchCard');if(ha)ha.href='http://192.168.1.10:8123';
+    setMsg('liveEmbedMsg',t('Đã xóa URL dashboard/camera đã lưu trên máy này.','Saved dashboard/camera URL cleared on this device.'));
+  });
+  var vb=$('liveVoiceBtn');if(vb)vb.addEventListener('click',function(){liveStartVoice();});
+  var sb=$('liveVoiceStopBtn');if(sb)sb.addEventListener('click',function(){liveStopVoice(false);});
 }
 function init(){
   bindEvents();
