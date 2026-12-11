@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4f46e5">
+<title>HENRY EDUTECH | STEAM English Lab — Global STEAM &amp; Smart Home Innovation Lab</title>
+<style>
+:root{color-scheme:light;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172033;background:#f4f7fb;--brand:#4f46e5;--brand-dark:#312e81;--indigo:#4338ca;--line:#e2e8f0;--muted:#748096;--gold:#f59e0b;--orange:#f97316;--green:#16a34a;--red:#dc2626}
+*{box-sizing:border-box}
+html[lang="vi"] .lang-en,html[lang="en"] .lang-vi{display:none!important}
+body{margin:0;min-height:100vh;background:#f4f7fb;color:#0f172a}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
+.topbar{background:linear-gradient(90deg,#312e81 0%,#4338ca 50%,#4f46e5 100%);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{display:grid;width:48px;height:48px;place-items:center;border-radius:13px;background:#ffffff22;border:1px solid #ffffff33;font-weight:900;font-size:20px;flex:0 0 auto}
+.brand h1{margin:0;font-size:18px}.brand p{margin:3px 0 0;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c7d2fe}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.henry-language-toggle{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 13px;border:1px solid #ffffff55;border-radius:8px;color:#fff;background:#ffffff1f;font-size:12px;font-weight:800}
+.henry-language-toggle:hover{background:#ffffff33}.henry-language-toggle .sharp-icon{display:inline-block;vertical-align:-3px}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:26px 28px 56px}
+.hero{margin-bottom:16px}.eyebrow{margin:0 0 6px;color:var(--brand);font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.hero h2{margin:0;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;color:#111827}
+.hero p{max-width:820px;margin:9px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{min-width:0;padding:19px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 3px 12px #17203306}
+.span-12{grid-column:span 12}.span-7{grid-column:span 7}.span-5{grid-column:span 5}
+.card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(90deg,#312e81,#4338ca,#4f46e5);color:#fff}
+.card-title h3{margin:0;font-size:14px}.card-title p{margin:4px 0 0;font-size:11px;line-height:1.5;color:#e0e7ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:8px 14px;border:1px solid #e2e5ed;border-radius:8px;color:#354158;background:#fff;font-size:11px;font-weight:750;text-decoration:none}
+.btn:hover{border-color:#c7d2fe;color:var(--brand)}
+.btn-primary{border-color:var(--brand);color:#fff;background:var(--brand)}.btn-primary:hover{background:var(--indigo);color:#fff}
+.btn-gold{border-color:var(--gold);color:#fff;background:var(--gold)}.btn-gold:hover{background:#d97706;color:#fff}
+.btn-danger{border-color:var(--red);color:#fff;background:var(--red)}.btn-danger:hover{background:#b91c1c;color:#fff}
+.btn-sm{min-height:31px;padding:6px 10px;font-size:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.field-label{display:block;margin:11px 0 5px;color:#39445a;font-size:10px;font-weight:750}
+.text-field{width:100%;min-height:38px;padding:9px 11px;border:1px solid #dfe3eb;border-radius:8px;color:#243047;background:#fff;font-size:12px}
+.text-field:focus{outline:3px solid #818cf822;border-color:#818cf8}
+textarea.text-field{min-height:80px;resize:vertical;line-height:1.6}
+.hint,.helper{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.status-msg{min-height:18px;margin:11px 0 0;font-size:11px;line-height:1.55;color:#526078}.status-msg.error{color:#be123c}
+.toast{position:fixed;right:22px;bottom:20px;z-index:20;padding:11px 15px;border-radius:9px;color:#fff;background:#182135;box-shadow:0 8px 24px #0002;font-size:11px;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;max-width:min(420px,calc(100vw - 44px))}
+.toast.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.proj-pills{display:flex;flex-wrap:wrap;gap:8px}
+.proj-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #c7d2fe;border-radius:999px;color:var(--brand-dark);background:#fff;font-size:11px;font-weight:800;transition:.15s}
+.proj-pill:hover{border-color:var(--brand);background:#eef2ff}
+.proj-pill.active{border-color:var(--brand);color:#fff;background:linear-gradient(90deg,#4338ca,#4f46e5);box-shadow:0 4px 14px #4f46e54d}
+.proj-pill .num{display:grid;width:20px;height:20px;place-items:center;border-radius:999px;color:#fff;background:var(--orange);font-size:10px;font-weight:900}
+.proj-pill.active .num{background:#fff;color:var(--brand)}
+.proj-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:9px;font-weight:800;border:1px solid var(--line);background:#f8fafc;color:#475569}
+.tag.steam-s{color:#065f46;background:#ecfdf5;border-color:#a7f3d0}.tag.steam-t{color:#075985;background:#f0f9ff;border-color:#bae6fd}
+.tag.steam-e{color:#5b21b6;background:#f5f3ff;border-color:#ddd6fe}.tag.steam-a{color:#9d174d;background:#fdf2f8;border-color:#fbcfe8}
+.tag.steam-m{color:#92400e;background:#fffbeb;border-color:#fde68a}
+.mission-text{margin:0;font-size:13px;line-height:1.75;color:#243047}.mission-text+.mission-text{margin-top:10px}
+.goal-list{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.goal-list li{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border:1px solid #e0e7ff;border-radius:10px;background:#f8f9ff;font-size:11px;line-height:1.6;color:#334155}
+.goal-list li b{color:var(--brand)}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.vocab-card{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe}
+.vocab-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.vocab-word{font-size:15px;font-weight:900;color:#111827}.vocab-ipa{font-size:11px;color:var(--brand);font-weight:750}
+.vocab-pos{padding:2px 8px;border-radius:999px;color:#fff;background:var(--brand);font-size:9px;font-weight:850;flex:0 0 auto}
+.speak-btn{display:inline-flex;align-items:center;gap:6px;width:fit-content;min-height:30px;padding:5px 11px;border:1px solid #c7d2fe;border-radius:999px;color:var(--brand);background:#eef2ff;font-size:10px;font-weight:800}
+.speak-btn:hover{background:var(--brand);color:#fff}
+.vocab-def{margin:0;font-size:11px;line-height:1.6;color:#3f4c63}.vocab-ex{margin:0;font-size:11px;line-height:1.6;color:#64748b;font-style:italic}
+.sim-shell{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.home-visual{position:relative;overflow:hidden;border:1px solid #bfdbfe;border-radius:14px;background:linear-gradient(180deg,#dbeafe 0%,#eff6ff 55%,#ffffff 100%);padding:16px}
+.home-scene{position:absolute;inset:0;opacity:.3;pointer-events:none}
+.home-room{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dev-card{padding:13px;border:2px solid #e2e8f0;border-radius:13px;background:#ffffffd9;text-align:left;transition:.2s;width:100%}
+.dev-card:hover{border-color:#93c5fd}
+.dev-card.on{border-color:var(--green);background:#f0fdf4;box-shadow:0 4px 16px #16a34a26}
+.dev-card.warn{border-color:var(--red);background:#fef2f2}
+.dev-card .dev-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dev-ico{font-size:22px;line-height:1}.dev-name{display:block;margin-top:8px;font-size:12px;font-weight:850;color:#111827}
+.dev-state{display:block;margin-top:2px;font-size:10px;font-weight:750;color:#64748b}.dev-card.on .dev-state{color:var(--green)}
+.toggle-dot{width:30px;height:17px;border-radius:999px;background:#cbd5e1;position:relative;flex:0 0 auto;transition:.2s}
+.toggle-dot::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0003}
+.dev-card.on .toggle-dot{background:var(--green)}.dev-card.on .toggle-dot::after{left:15px}
+.scenario-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.scenario-btn{padding:9px 14px;border:1px solid #c7d2fe;border-radius:999px;color:var(--brand-dark);background:#fff;font-size:11px;font-weight:800}
+.scenario-btn:hover{background:#eef2ff}.scenario-btn.active{border-color:var(--brand);color:#fff;background:var(--brand)}
+.slider-row{margin-top:12px}input[type=range]{width:100%;accent-color:var(--brand)}.slider-val{font-size:11px;font-weight:850;color:var(--brand)}
+.console-box{border:1px solid #312e81;border-radius:13px;background:#17143d;color:#e0e7ff;padding:15px;display:flex;flex-direction:column;min-height:280px}
+.console-box h4{margin:0 0 9px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#a5b4fc}
+.console-log{flex:1;display:grid;gap:7px;align-content:start;font-size:11px;line-height:1.55;overflow-y:auto;max-height:290px}
+.log-line{padding:8px 10px;border-radius:8px;background:#ffffff12;border-left:3px solid #818cf8}
+.log-line.ok{border-left-color:#22c55e}.log-line.warnx{border-left-color:#f59e0b}.log-line.alert{border-left-color:#ef4444}
+.meter-row{display:flex;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid #ffffff26;font-size:11px}
+.meter-row b{color:#fff;font-variant-numeric:tabular-nums}
+.pitch-steps{display:grid;gap:9px;margin:0;padding:0;list-style:none;counter-reset:pitch}
+.pitch-steps li{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid #e2e8f0;border-radius:11px;background:#fbfcfe;font-size:11px;line-height:1.65;color:#334155}
+.pitch-steps li::before{counter-increment:pitch;content:counter(pitch);display:grid;width:22px;height:22px;place-items:center;border-radius:50%;background:var(--brand);color:#fff;font-size:10px;font-weight:900;flex:0 0 auto;margin-top:1px}
+.pitch-steps .en-line{display:block;font-weight:700;color:#1e2a44}
+.rec-status{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#f8fafc;font-size:10px;font-weight:800;color:#475569}
+.rec-status.on{border-color:#fecaca;background:#fef2f2;color:#b91c1c}
+.rec-status.on::before{width:8px;height:8px;border-radius:50%;background:#ef4444;content:"";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+audio.pitch-audio{width:100%;margin-top:12px}
+.cert-wrap{display:none;margin-top:14px}.cert-wrap.show{display:block}
+.certificate{border:3px solid var(--brand);outline:1px solid #c7d2fe;outline-offset:6px;border-radius:6px;background:linear-gradient(160deg,#ffffff 60%,#eef2ff);padding:30px 34px;text-align:center;color:#243047}
+.cert-logo{display:flex;justify-content:center;margin-bottom:8px}
+.cert-eyebrow{margin:0;color:var(--brand);font-size:10px;font-weight:850;letter-spacing:.22em;text-transform:uppercase}
+.cert-title{margin:8px 0 0;font-size:26px;font-weight:900;color:var(--brand-dark);font-family:Georgia,"Times New Roman",serif}
+.cert-sub{margin:4px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#64748b}
+.cert-name{margin:16px 0 2px;font-size:clamp(22px,4vw,32px);font-weight:900;color:#111827;font-family:Georgia,"Times New Roman",serif}
+.cert-body{margin:8px auto 0;max-width:640px;font-size:12px;line-height:1.7;color:#475569}
+.cert-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:16px;font-size:10px;color:#64748b}
+.cert-meta b{color:#312e81}.cert-sign{margin-top:18px;font-size:11px;color:#475569}
+@media(max-width:900px){.sim-shell{grid-template-columns:1fr}.span-7,.span-5{grid-column:span 12}}
+@media(max-width:620px){.wrap{padding:20px 14px 44px}.topbar{padding:12px 14px}.vocab-grid,.home-room{grid-template-columns:1fr}.certificate{padding:22px 16px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">S</div>
+    <div><h1>HENRY EDUTECH</h1><p>Studio Workspace · STEAM English Lab</p></div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="henry-language-toggle" data-language-toggle><svg class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg> VI | EN</button>
+  </div>
+</header>
+<main class="wrap" id="labRoot">
+  <section class="hero">
+    <p class="eyebrow"><span class="lang-vi">Phòng thí nghiệm quốc tế · Global STEAM &amp; Smart Home Innovation Lab</span><span class="lang-en">International Lab · Global STEAM &amp; Smart Home Innovation Lab</span></p>
+    <h2><span class="lang-vi">STEAM English Lab — Học tiếng Anh qua 6 dự án công nghệ toàn cầu</span><span class="lang-en">STEAM English Lab — Learn English through 6 global technology projects</span></h2>
+    <p><span class="lang-vi">Mỗi dự án gồm 4 trạm thực chiến khép kín: nhiệm vụ thực tế, từ vựng kỹ thuật kèm IPA, phòng mô phỏng tương tác và bài thuyết trình 3 phút kèm chứng nhận chính thức. Chọn một dự án để bắt đầu.</span><span class="lang-en">Each project closes the loop with 4 hands-on stations: a real-world mission, technical vocabulary with IPA, an interactive simulator lab, and a 3-minute pitch with an official certificate. Pick a project to begin.</span></p>
+  </section>
+  <div class="grid">
+    <section class="card span-12" aria-labelledby="projectTitle">
+      <div class="card-title"><div><h3 id="projectTitle"><span class="lang-vi">6 Dự Án Mũi Nhọn — Chọn bằng nút viên thuốc</span><span class="lang-en">6 Flagship Projects — Pick with the pill buttons</span></h3><p><span class="lang-vi">Dự án số 1: Smart Home &amp; IoT Automation — điều khiển điện thông minh, cảm biến &amp; camera AI.</span><span class="lang-en">Project No. 1: Smart Home &amp; IoT Automation — smart power control, sensors &amp; AI cameras.</span></p></div></div>
+      <div class="proj-pills" id="projPills" role="tablist" aria-label="STEAM projects"></div>
+      <div class="proj-meta" id="projMeta"></div>
+    </section>
+    <section class="card span-12" aria-labelledby="station1Title">
+      <div class="card-title"><div><h3 id="station1Title"><span class="lang-vi">Trạm 1 · Real-World Mission — Nhiệm vụ thực tế</span><span class="lang-en">Station 1 · Real-World Mission</span></h3><p><span class="lang-vi">Bối cảnh bài toán thực tế và mục tiêu giải pháp bằng tiếng Anh chuẩn quốc tế.</span><span class="lang-en">A real-world problem context and a solution goal in standard international English.</span></p></div></div>
+      <div id="missionBox"></div>
+    </section>
+    <section class="card span-12" aria-labelledby="station2Title">
+      <div class="card-title"><div><h3 id="station2Title"><span class="lang-vi">Trạm 2 · Technical Vocabulary &amp; IPA — Thuật ngữ chuyên ngành</span><span class="lang-en">Station 2 · Technical Vocabulary &amp; IPA</span></h3><p><span class="lang-vi">Phiên âm IPA, nghĩa dễ hiểu, ví dụ thực tế — bấm nút loa để nghe phát âm chuẩn.</span><span class="lang-en">IPA transcription, a plain-English gloss, real examples — press the speaker to hear standard pronunciation.</span></p></div></div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+    <section class="card span-12" aria-labelledby="station3Title">
+      <div class="card-title"><div><h3 id="station3Title"><span class="lang-vi">Trạm 3 · Interactive Smart Home &amp; STEAM Simulator — Phòng mô phỏng tương tác</span><span class="lang-en">Station 3 · Interactive Smart Home &amp; STEAM Simulator</span></h3><p><span class="lang-vi">Bấm bật/tắt công tắc điện thông minh, kích hoạt cảm biến camera AI, chọn kịch bản tự động hóa hoặc kéo thanh trượt kỹ thuật để xem hệ thống phản hồi bằng câu lệnh tiếng Anh thực tế.</span><span class="lang-en">Toggle smart switches, trigger the AI camera sensor, run an automation scenario, or drag the technical slider to watch the system reply in real English commands.</span></p></div></div>
+      <div class="sim-shell">
+        <div>
+          <div class="home-visual">
+            <svg class="home-scene" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M60 340V170L300 60l240 110v170" fill="none" stroke="#60a5fa" stroke-width="6"/><path d="M270 340v-90h60v90" fill="none" stroke="#60a5fa" stroke-width="6"/><circle cx="140" cy="230" r="26" fill="none" stroke="#60a5fa" stroke-width="5"/><circle cx="460" cy="230" r="26" fill="none" stroke="#60a5fa" stroke-width="5"/></svg>
+            <div class="home-room" id="deviceGrid"></div>
+          </div>
+          <div class="scenario-row" id="scenarioRow" role="group" aria-label="Automation scenarios"></div>
+          <div class="slider-row">
+            <label class="field-label" for="simSlider" style="margin-top:0"><span id="sliderLabel">Slider</span> <span class="slider-val" id="sliderVal"></span></label>
+            <input type="range" id="simSlider" min="16" max="32" step="1" value="24">
+          </div>
+        </div>
+        <div class="console-box" aria-live="polite">
+          <h4><span class="lang-vi">Bảng điều khiển hệ thống · System Voice Console (EN)</span><span class="lang-en">System Voice Console (EN)</span></h4>
+          <div class="console-log" id="consoleLog"></div>
+          <div class="meter-row"><span><span class="lang-vi">Điện năng ước tính</span><span class="lang-en">Est. power draw</span>: <b id="powerVal">0 W</b></span><span><span class="lang-vi">Chỉ số tiện nghi / an toàn</span><span class="lang-en">Comfort / Safety index</span>: <b id="scoreVal">—</b></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="card span-12" aria-labelledby="station4Title">
+      <div class="card-title"><div><h3 id="station4Title"><span class="lang-vi">Trạm 4 · Global Pitch &amp; Official Certificate</span><span class="lang-en">Station 4 · Global Pitch &amp; Official Certificate</span></h3><p><span class="lang-vi">Khung sườn thuyết trình tiếng Anh 3 phút, ghi âm luyện nói và xuất chứng nhận chính thức gắn tên học viên.</span><span class="lang-en">A 3-minute English pitch scaffold, a voice recorder for practice, and an official certificate with the learner's name.</span></p></div></div>
+      <div class="grid">
+        <div class="span-7">
+          <ol class="pitch-steps" id="pitchSteps"></ol>
+          <p class="helper"><span class="lang-vi">Mẹo: đọc to từng câu theo nút loa ở Trạm 2, bấm Record Pitch để ghi âm thử, nghe lại và chỉnh nhịp trước khi thuyết trình trước lớp.</span><span class="lang-en">Tip: read each line aloud using the speaker buttons at Station 2, press Record Pitch to rehearse, then listen back and fix your rhythm before presenting to the class.</span></p>
+        </div>
+        <div class="span-5">
+          <p><span class="rec-status" id="recStatus"><span class="lang-vi">Sẵn sàng ghi âm</span><span class="lang-en">Ready to record</span></span></p>
+          <div class="actions" style="margin-top:10px">
+            <button type="button" class="btn btn-danger" id="recordPitchBtn"><span class="lang-vi">Record Pitch — Ghi âm thuyết trình</span><span class="lang-en">Record Pitch</span></button>
+            <button type="button" class="btn" id="stopPitchBtn" disabled><span class="lang-vi">Stop &amp; Play — Dừng &amp; nghe lại</span><span class="lang-en">Stop &amp; Play</span></button>
+          </div>
+          <audio class="pitch-audio" id="pitchAudio" controls hidden></audio>
+          <p class="status-msg" id="recMsg" role="status" aria-live="polite"></p>
+          <label class="field-label" for="studentName"><span class="lang-vi">Tên học viên trên chứng nhận</span><span class="lang-en">Student name on the certificate</span></label>
+          <input class="text-field" id="studentName" type="text" maxlength="60" autocomplete="off" placeholder="Nguyen Van An / Jane Smith">
+          <label class="field-label" for="studentClass"><span class="lang-vi">Lớp / Nhóm (không bắt buộc)</span><span class="lang-en">Class / Team (optional)</span></label>
+          <input class="text-field" id="studentClass" type="text" maxlength="40" autocomplete="off" placeholder="STEAM Lab · Grade 8A1">
+          <div class="actions" style="margin-top:12px">
+            <button type="button" class="btn btn-primary" id="genCertBtn"><span class="lang-vi">Generate Official STEAM Certificate</span><span class="lang-en">Generate Official STEAM Certificate</span></button>
+            <button type="button" class="btn" id="printCertBtn" disabled><span class="lang-vi">In / Lưu PDF chứng nhận</span><span class="lang-en">Print / Save PDF</span></button>
+          </div>
+          <p class="helper"><span class="lang-vi">Chứng nhận trang trọng gắn Logo Cam Rực EDU TECH, tên dự án, ngày cấp và mã xác thực — chỉ in được sau khi đã xuất chứng nhận ở trên.</span><span class="lang-en">A formal certificate with the vivid-orange EDU TECH logo, project name, issue date and verification code — printable only after generation above.</span></p>
+        </div>
+      </div>
+      <div class="cert-wrap" id="certWrap"></div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../henry-i18n.js"></script>
+<script>
+(function(){
+'use strict';
+function t(vi,en){return document.documentElement.lang==='en'?en:vi;}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var toastTimer=null;
+function toast(msg){var el=$('toast');if(!el)return;el.textContent=msg;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('visible');},3400);}
+function setMsg(id,msg,isErr){var el=$(id);if(!el)return;el.textContent=msg||'';el.classList.toggle('error',Boolean(isErr));}
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)){toast(t('Trình duyệt này không hỗ trợ đọc phát âm.','This browser does not support text-to-speech.'));return;}
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.92;u.pitch=1;
+    var vs=window.speechSynthesis.getVoices().filter(function(v){return /^en[-_]/i.test(v.lang);});
+    if(vs.length)u.voice=vs[0];
+    window.speechSynthesis.speak(u);
+  }catch(e){toast(t('Không phát được âm thanh. Hãy thử lại.','Could not play audio. Please try again.'));}
+}
+var EDU_TECH_LOGO='<svg width="132" height="132" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="#f97316"/><g stroke="#000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000"><circle cx="122" cy="26" r="3"/><circle cx="141" cy="22" r="3"/><circle cx="147" cy="22" r="3"/><circle cx="166" cy="26" r="3"/><circle cx="122" cy="104" r="3"/><circle cx="141" cy="108" r="3"/><circle cx="147" cy="108" r="3"/><circle cx="166" cy="104" r="3"/><circle cx="104" cy="44" r="3"/><circle cx="108" cy="61" r="3"/><circle cx="108" cy="67" r="3"/><circle cx="104" cy="84" r="3"/><circle cx="186" cy="44" r="3"/><circle cx="190" cy="61" r="3"/><circle cx="190" cy="67" r="3"/><circle cx="186" cy="84" r="3"/><circle cx="144" cy="64" r="24"/></g><g fill="#f97316"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="#f97316"/><g fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>';
+var PROJECTS=[
+{id:'smart-home',icon:'🏠',steam:['S','T','E','M'],level:{vi:'B1–B2 · STEM nền tảng',en:'B1–B2 · Core STEM'},
+ title:{en:'Smart Home & IoT Automation',vi:'Nhà Thông Minh & Tự Động Hóa IoT',sub:{vi:'Điều khiển điện thông minh, cảm biến & camera AI',en:'Smart power control, sensors & AI cameras'}},
+ mission:{vi:'Một gia đình Việt sống trong căn hộ chung cư thường quên tắt đèn, quạt và điều hòa khi ra khỏi nhà, khiến hóa đơn điện tăng cao mỗi tháng; đồng thời cha mẹ lo lắng khi con nhỏ ở nhà một mình. Nhiệm vụ của bạn: thiết kế một hệ thống nhà thông minh dùng cảm biến chuyển động, công tắc thông minh và camera AI để tự động bật/tắt thiết bị, khóa cửa an toàn và gửi cảnh báo về điện thoại.',en:'A Vietnamese family in an apartment often forgets to switch off lights, fans and air conditioners before leaving home, so the monthly power bill keeps rising; at the same time, parents worry when their child stays home alone. Your mission: design a smart-home system with motion sensors, smart switches and an AI camera that turns devices on and off automatically, locks up safely and sends alerts to a phone.'},
+ goals:['Turn lights, fan and AC on or off with one voice command — no walking to the wall switch.','Detect motion with a sensor and switch on the hallway light within two seconds.','Arm the AI camera when everyone leaves, and lock the front door automatically.','Cut standby power waste by at least 20% compared with manual switching.'],
+ vocab:[
+  {w:'smart switch',ipa:'/smɑːrt swɪtʃ/',pos:'noun phrase',def:{vi:'Công tắc thông minh bật/tắt điện từ xa bằng điện thoại hoặc giọng nói.',en:'A smart switch that turns power on/off from a phone or by voice.'},ex:'Please turn off the smart switch before you go to bed.'},
+  {w:'motion sensor',ipa:'/ˈmoʊʃn ˈsɛnsər/',pos:'noun phrase',def:{vi:'Cảm biến chuyển động tự phát hiện người đi lại trong phòng.',en:'A motion sensor that detects movement in a room automatically.'},ex:'The motion sensor turns on the hallway light at night.'},
+  {w:'automation',ipa:'/ˌɔːtəˈmeɪʃn/',pos:'noun',def:{vi:'Tự động hóa: hệ thống tự làm việc theo kịch bản đã đặt.',en:'Automation: a system that follows preset rules by itself.'},ex:'Home automation saves energy when nobody is at home.'},
+  {w:'standby power',ipa:'/ˈstændbaɪ ˈpaʊər/',pos:'noun phrase',def:{vi:'Điện chờ hao phí khi thiết bị cắm điện nhưng đã tắt.',en:'Standby power wasted by plugged-in devices that are off.'},ex:'Smart plugs cut standby power in the living room.'},
+  {w:'surveillance camera',ipa:'/sərˈveɪləns ˈkæmrə/',pos:'noun phrase',def:{vi:'Camera giám sát an ninh, thường có AI nhận diện người.',en:'A security camera, often with AI person detection.'},ex:'The surveillance camera sends an alert to my phone.'},
+  {w:'voice command',ipa:'/vɔɪs kəˈmænd/',pos:'noun phrase',def:{vi:'Lệnh bằng giọng nói để điều khiển thiết bị.',en:'A voice command: an instruction spoken to a device.'},ex:'Try the voice command: “Good night, house.”'},
+  {w:'energy efficiency',ipa:'/ˈɛnərdʒi ɪˈfɪʃənsi/',pos:'noun phrase',def:{vi:'Hiệu quả năng lượng: dùng ít điện mà vẫn đủ tiện nghi.',en:'Energy efficiency: staying comfortable while using less power.'},ex:'LED lights improve energy efficiency at home.'},
+  {w:'remote control',ipa:'/rɪˈmoʊt kənˈtroʊl/',pos:'noun phrase',def:{vi:'Điều khiển từ xa thiết bị ở khoảng cách xa.',en:'Remote control: operating a device from a distance.'},ex:'I use remote control to lock the door from the office.'}],
+ slider:{label:{vi:'Nhiệt độ phòng (°C)',en:'Room temperature (°C)'},min:16,max:32,step:1,val:24,unit:'°C',
+  msg:function(v){if(v<=18)return{cls:'warnx',en:'It is too cold. I would raise the temperature a little.'};if(v>=29)return{cls:'warnx',en:'It is quite warm. The AC will cool the room faster.'};return{cls:'ok',en:'Temperature set to '+v+' degrees. Perfect — comfortable and energy-saving.'};}},
+ devices:[
+  {id:'hall-light',icon:'💡',name:{vi:'Đèn sảnh',en:'Hallway Light'},watts:9,onCmd:'Hallway light switched on.',offCmd:'Hallway light switched off.'},
+  {id:'living-ac',icon:'❄️',name:{vi:'Điều hòa phòng khách',en:'Living-Room AC'},watts:1200,onCmd:'Living-room air conditioner is cooling now.',offCmd:'Living-room air conditioner switched off. Standby power saved.'},
+  {id:'ceiling-fan',icon:'🌀',name:{vi:'Quạt trần',en:'Ceiling Fan'},watts:75,onCmd:'Ceiling fan spinning at comfortable speed.',offCmd:'Ceiling fan stopped.'},
+  {id:'ai-camera',icon:'📷',name:{vi:'Camera AI an ninh',en:'AI Security Camera'},watts:8,onCmd:'AI camera armed. Motion tracking is ON — I will alert you instantly.',offCmd:'AI camera paused. Privacy mode is on.',warn:{when:'security',text:'Intruder alert! Motion detected at the front door. Recording video and notifying the owner now.'}},
+  {id:'front-door',icon:'🔒',name:{vi:'Khóa cửa thông minh',en:'Smart Front Door'},watts:5,onCmd:'Front door locked. The house is secure.',offCmd:'Front door unlocked. Welcome home!'}],
+ scenarios:[
+  {id:'welcome',label:{vi:'Welcome Home',en:'Welcome Home'},apply:{'hall-light':true,'living-ac':true,'ceiling-fan':true,'ai-camera':false,'front-door':false},log:{cls:'ok',en:'Welcome Home! Lights on, AC cooling, fan spinning — and the door is unlocked for you.',vi:'Chào mừng về nhà! Đèn bật, điều hòa làm mát, quạt quay — cửa đã mở cho bạn.'}},
+  {id:'security',label:{vi:'Security Armed',en:'Security Armed'},apply:{'hall-light':false,'living-ac':false,'ceiling-fan':false,'ai-camera':true,'front-door':true},log:{cls:'alert',en:'Security Armed! Everything is off, the AI camera is watching, and the front door is locked.',vi:'Chế độ an ninh đã kích hoạt! Mọi thiết bị tắt, camera AI canh gác, cửa đã khóa.'}},
+  {id:'eco',label:{vi:'Eco Mode',en:'Eco Mode'},apply:{'hall-light':true,'living-ac':false,'ceiling-fan':true,'ai-camera':false,'front-door':true},log:{cls:'ok',en:'Eco Mode on. The fan replaces the AC, so we save energy and stay comfortable.',vi:'Chế độ tiết kiệm điện bật. Quạt thay điều hòa, vừa mát vừa tiết kiệm.'}}],
+ pitch:[
+  {en:'Hello, judges. I am [Your Name], and today I present our Smart Home & IoT Automation project.',vi:'Chào ban giám khảo. Em là [Tên của bạn], hôm nay em trình bày dự án Nhà Thông Minh & IoT.'},
+  {en:'The problem: families waste electricity on forgotten lights and standby power, and worry about home safety.',vi:'Vấn đề: gia đình lãng phí điện vì quên tắt đèn/điện chờ, và lo lắng về an toàn khi vắng nhà.'},
+  {en:'Our solution uses motion sensors, smart switches and an AI camera to automate lights, cooling and security.',vi:'Giải pháp: cảm biến chuyển động, công tắc thông minh và camera AI để tự động hóa đèn, làm mát và an ninh.'},
+  {en:'In the simulator, “Welcome Home” unlocks the door and cools the room, while “Security Armed” locks up and watches with AI.',vi:'Trong mô phỏng, “Welcome Home” mở cửa và làm mát phòng, còn “Security Armed” khóa nhà và giám sát bằng AI.'},
+  {en:'Our results: about 20% less wasted power, faster response, and alerts sent straight to the phone.',vi:'Kết quả: giảm khoảng 20% điện lãng phí, phản hồi nhanh hơn, cảnh báo gửi thẳng về điện thoại.'},
+  {en:'Thank you for listening. Our smart home makes daily life safer, greener and more comfortable.',vi:'Cảm ơn thầy cô và các bạn đã lắng nghe. Ngôi nhà thông minh giúp cuộc sống an toàn, xanh và tiện nghi hơn.'}]},
+{id:'ai-vision',icon:'👁️',steam:['T','E','M'],level:{vi:'B2 · Công nghệ thị giác',en:'B2 · Vision technology'},
+ title:{en:'AI Camera & Vision Tech',vi:'Camera AI & Công Nghệ Thị Giác Máy Tính',sub:{vi:'Thị giác máy tính & an ninh thông minh',en:'Computer vision & smart security'}},
+ mission:{vi:'Một trường học có nhiều cửa ra vào và sân bãi rộng; bảo vệ khó quan sát hết mọi khu vực nên dễ bỏ sót người lạ. Nhiệm vụ của bạn: lắp camera AI biết nhận diện khuôn mặt học viên, phát hiện vật thể lạ và cảnh báo ngay khi có xâm nhập, giúp nhà trường an toàn hơn mà không cần thêm nhân lực.',en:'A school has many gates and a large yard, so guards cannot watch every area and strangers can slip in unnoticed. Your mission: install AI cameras that recognize student faces, spot unknown objects and alert staff instantly when someone intrudes — keeping the school safer without extra guards.'},
+ goals:['Recognize familiar faces and greet students by name at the school gate.','Detect an unknown person near the gate and send an alert within seconds.','Track a moving object across the yard without losing it.','Keep recordings private and secure with strict access control.'],
+ vocab:[
+  {w:'computer vision',ipa:'/kəmˈpjuːtər ˈvɪʒn/',pos:'noun phrase',def:{vi:'Thị giác máy tính: máy “nhìn” và hiểu hình ảnh như con người.',en:'Computer vision: machines that “see” and understand images like humans.'},ex:'Computer vision helps the camera recognize faces.'},
+  {w:'face recognition',ipa:'/feɪs ˌrɛkəɡˈnɪʃn/',pos:'noun phrase',def:{vi:'Nhận diện khuôn mặt để mở khóa hoặc điểm danh.',en:'Face recognition for unlocking devices or taking attendance.'},ex:'Face recognition opens the classroom door in two seconds.'},
+  {w:'object detection',ipa:'/ˈɑːbdʒɪkt dɪˈtɛkʃn/',pos:'noun phrase',def:{vi:'Phát hiện vật thể trong ảnh/video như người, xe, đồ vật.',en:'Object detection: finding people, vehicles or items in video.'},ex:'Object detection flags an unknown bag near the gate.'},
+  {w:'motion tracking',ipa:'/ˈmoʊʃn ˈtrækɪŋ/',pos:'noun phrase',def:{vi:'Theo dõi chuyển động của người/vật qua nhiều khung hình.',en:'Motion tracking: following a person or object across frames.'},ex:'Motion tracking follows the ball across the yard.'},
+  {w:'surveillance',ipa:'/sərˈveɪləns/',pos:'noun',def:{vi:'Giám sát an ninh bằng camera ở nơi công cộng.',en:'Surveillance: monitoring a public place with cameras.'},ex:'Surveillance footage helped the guards find the lost bag.'},
+  {w:'privacy',ipa:'/ˈpraɪvəsi/',pos:'noun',def:{vi:'Quyền riêng tư: thông tin cá nhân phải được bảo vệ.',en:'Privacy: personal information must stay protected.'},ex:'We respect student privacy and encrypt every recording.'},
+  {w:'alert system',ipa:'/əˈlɜːrt ˈsɪstəm/',pos:'noun phrase',def:{vi:'Hệ thống cảnh báo tự gửi thông báo khi có sự cố.',en:'An alert system that notifies staff automatically.'},ex:'The alert system messages the guard’s phone instantly.'},
+  {w:'intrusion',ipa:'/ɪnˈtruːʒn/',pos:'noun',def:{vi:'Xâm nhập trái phép vào khu vực cấm/đóng kín.',en:'Intrusion: entering a closed or restricted area illegally.'},ex:'The sensor detected an intrusion after school hours.'}],
+ slider:{label:{vi:'Độ nhạy phát hiện chuyển động',en:'Motion-detection sensitivity'},min:10,max:100,step:5,val:60,unit:'%',
+  msg:function(v){if(v>=85)return{cls:'warnx',en:'High sensitivity: the camera may alert too often — even for leaves or shadows.'};if(v<=30)return{cls:'warnx',en:'Low sensitivity: small movements might be missed. Please raise it a little.'};return{cls:'ok',en:'Sensitivity set to '+v+'%. Balanced detection — reliable alerts, few false alarms.'};}},
+ devices:[
+  {id:'gate-camera',icon:'📹',name:{vi:'Camera cổng trường',en:'School-Gate Camera'},watts:10,onCmd:'Gate camera is scanning faces. Student recognition is active.',offCmd:'Gate camera paused. The gate is now unmonitored.'},
+  {id:'yard-camera',icon:'🌳',name:{vi:'Camera sân trường',en:'Yard Camera'},watts:10,onCmd:'Yard camera tracking movement across the playground.',offCmd:'Yard camera switched off.'},
+  {id:'lab-camera',icon:'🔬',name:{vi:'Camera phòng thí nghiệm',en:'Lab Camera'},watts:8,onCmd:'Lab camera monitoring equipment and restricted zones.',offCmd:'Lab camera paused.',warn:{when:'security',text:'Warning: an unauthorized person entered the lab zone. Face log saved and guards notified.'}},
+  {id:'alert-siren',icon:'🚨',name:{vi:'Còi báo động',en:'Alert Siren'},watts:15,onCmd:'Alert siren ready. It will sound on intrusion.',offCmd:'Alert siren muted.',warn:{when:'security',text:'Intrusion confirmed at the gate! Siren sounding — please check the camera feed now.'}},
+  {id:'gate-lock',icon:'🚪',name:{vi:'Cổng điện tử',en:'Electronic Gate'},watts:12,onCmd:'Electronic gate locked. Only registered faces can enter.',offCmd:'Electronic gate unlocked for students and staff.'}],
+ scenarios:[
+  {id:'welcome',label:{vi:'Welcome Home',en:'Welcome Home'},apply:{'gate-camera':true,'yard-camera':true,'lab-camera':false,'alert-siren':false,'gate-lock':false},log:{cls:'ok',en:'Welcome Home! Cameras are greeting students by name and the gate is open.',vi:'Chào mừng đến trường! Camera nhận diện học viên theo tên và cổng đang mở.'}},
+  {id:'security',label:{vi:'Security Armed',en:'Security Armed'},apply:{'gate-camera':true,'yard-camera':true,'lab-camera':true,'alert-siren':true,'gate-lock':true},log:{cls:'alert',en:'Security Armed! All cameras watch, the siren is ready, and the gate is locked.',vi:'Chế độ an ninh đã kích hoạt! Mọi camera canh gác, còi sẵn sàng, cổng đã khóa.'}},
+  {id:'eco',label:{vi:'Eco Mode',en:'Eco Mode'},apply:{'gate-camera':true,'yard-camera':false,'lab-camera':false,'alert-siren':false,'gate-lock':true},log:{cls:'ok',en:'Eco Mode on. Only the gate camera stays active to save power.',vi:'Chế độ tiết kiệm bật. Chỉ camera cổng hoạt động để tiết kiệm điện.'}}],
+ pitch:[
+  {en:'Hello, judges. I am [Your Name], and today I present our AI Camera & Vision Tech project.',vi:'Chào ban giám khảo. Em là [Tên của bạn], hôm nay em trình bày dự án Camera AI & Thị Giác Máy Tính.'},
+  {en:'The problem: guards cannot watch every gate and yard, so strangers may enter unnoticed.',vi:'Vấn đề: bảo vệ không thể quan sát mọi cổng và sân, người lạ có thể lẻn vào mà không ai hay.'},
+  {en:'Our solution combines face recognition, object detection and motion tracking in smart cameras.',vi:'Giải pháp kết hợp nhận diện khuôn mặt, phát hiện vật thể và theo dõi chuyển động trong camera thông minh.'},
+  {en:'In the simulator, “Security Armed” locks the gate, sounds the siren on intrusion and saves the face log.',vi:'Trong mô phỏng, “Security Armed” khóa cổng, hú còi khi xâm nhập và lưu nhật ký khuôn mặt.'},
+  {en:'Our results: instant alerts, fewer false alarms, and recordings protected for student privacy.',vi:'Kết quả: cảnh báo tức thì, ít báo động giả, và dữ liệu được bảo vệ vì quyền riêng tư của học viên.'},
+  {en:'Thank you for listening. AI vision brings a safer, smarter school for everyone.',vi:'Cảm ơn thầy cô và các bạn đã lắng nghe. Thị giác AI mang đến ngôi trường an toàn và thông minh hơn cho mọi người.'}]},
+{id:'marine',icon:'🌊',steam:['S','E','T','M'],level:{vi:'B1–B2 · Khoa học môi trường',en:'B1–B2 · Environmental science'},
+ title:{en:'Marine & Ocean Clean Tech',vi:'Công Nghệ Làm Sạch Đại Dương',sub:{vi:'Bảo vệ hệ sinh thái biển',en:'Protecting marine ecosystems'}},
+ mission:{vi:'Bãi biển miền Trung Việt Nam phải đón rác nhựa trôi dạt sau mỗi mùa mưa bão; ngư dân vớt được nhiều túi nilon và chai nhựa, rùa biển và san hô bị đe dọa. Nhiệm vụ của bạn: thiết kế đội thuyền/robot thu gom rác nhựa dùng năng lượng mặt trời, cảm biến phát hiện rác và lưới lọc an toàn cho sinh vật biển.',en:'Central Vietnamese beaches receive drifting plastic after every storm season; fishers haul up many plastic bags and bottles, while sea turtles and coral are threatened. Your mission: design a fleet of solar-powered cleanup boats/robots with trash-detection sensors and nets that collect plastic safely for marine life.'},
+ goals:['Detect floating plastic patches with sensors before the boats arrive.','Collect bottles and bags without harming turtles or small fish.','Run all day on solar power with zero fuel emissions.','Sort collected plastic for recycling right on board.'],
+ vocab:[
+  {w:'marine ecosystem',ipa:'/məˈriːn ˈiːkoʊsɪstəm/',pos:'noun phrase',def:{vi:'Hệ sinh thái biển gồm san hô, cá, rùa và tảo biển.',en:'A marine ecosystem of coral, fish, turtles and seaweed.'},ex:'Plastic waste damages the marine ecosystem near the shore.'},
+  {w:'plastic pollution',ipa:'/ˈplæstɪk pəˈluːʃn/',pos:'noun phrase',def:{vi:'Ô nhiễm nhựa từ túi nilon, chai lọ trôi trên biển.',en:'Plastic pollution from bags and bottles drifting at sea.'},ex:'Plastic pollution threatens sea turtles along our coast.'},
+  {w:'cleanup robot',ipa:'/ˈkliːnʌp ˈroʊbɑːt/',pos:'noun phrase',def:{vi:'Robot thu gom rác tự hành trên mặt nước.',en:'A cleanup robot that collects trash on the water surface.'},ex:'The cleanup robot gathers bottles near the fishing port.'},
+  {w:'solar-powered',ipa:'/ˈsoʊlɚ ˈpaʊərd/',pos:'adjective',def:{vi:'Chạy bằng năng lượng mặt trời, không tốn nhiên liệu.',en:'Solar-powered: running on sunlight with no fuel cost.'},ex:'Our solar-powered boats clean the bay all day.'},
+  {w:'drift',ipa:'/drɪft/',pos:'verb',def:{vi:'Trôi dạt theo sóng và dòng hải lưu trên biển.',en:'Drift: to float carried by waves and currents.'},ex:'Bottles drift toward the beach after the storm.'},
+  {w:'biodiversity',ipa:'/ˌbaɪoʊdaɪˈvɜːrsəti/',pos:'noun',def:{vi:'Đa dạng sinh học: nhiều loài sinh vật cùng sinh sống.',en:'Biodiversity: many species living together in one area.'},ex:'Clean water protects coastal biodiversity.'},
+  {w:'recycling',ipa:'/ˌriːˈsaɪklɪŋ/',pos:'noun',def:{vi:'Tái chế rác nhựa thành sản phẩm mới hữu ích.',en:'Recycling: turning plastic waste into new useful products.'},ex:'Recycling turns old bottles into new school chairs.'},
+  {w:'shoreline',ipa:'/ˈʃɔːrlaɪn/',pos:'noun',def:{vi:'Đường bờ biển, nơi sóng gặp đất liền.',en:'The shoreline where waves meet the land.'},ex:'Volunteers cleaned the shoreline at sunrise.'}],
+ slider:{label:{vi:'Tốc độ thu gom rác',en:'Trash-collection speed'},min:1,max:10,step:1,val:5,unit:' knots',
+  msg:function(v){if(v>=8)return{cls:'warnx',en:'Too fast! The nets may scoop up small fish. Slow down near the reef.'};if(v<=2)return{cls:'warnx',en:'Very slow. The boats collect little trash at this speed.'};return{cls:'ok',en:'Speed set to '+v+' knots. Safe for marine life and efficient enough.'};}},
+ devices:[
+  {id:'lead-boat',icon:'⛵',name:{vi:'Thuyền thu gom dẫn đầu',en:'Lead Cleanup Boat'},watts:220,onCmd:'Lead boat is sailing. Solar panels are charging the battery bank.',offCmd:'Lead boat anchored. Solar charging continues on deck.'},
+  {id:'trash-sensor',icon:'📡',name:{vi:'Cảm biến phát hiện rác',en:'Trash-Detection Sensor'},watts:18,onCmd:'Trash sensor scanning the surface. Plastic patches mapped.',offCmd:'Trash sensor paused. The fleet sails blind.',warn:{when:'welcome',text:'Plastic patch detected ahead! The fleet is steering toward the bottles and bags now.'}},
+  {id:'collect-net',icon:'🥅',name:{vi:'Lưới lọc rác an toàn',en:'Wildlife-Safe Net'},watts:140,onCmd:'Collection net lowered. It scoops bottles but lets small fish escape.',offCmd:'Collection net raised. No more trash is collected.'},
+  {id:'sort-arm',icon:'🦾',name:{vi:'Cánh tay phân loại',en:'Sorting Arm'},watts:90,onCmd:'Sorting arm active — plastic sorted for recycling on board.',offCmd:'Sorting arm parked. Mixed trash stays unsorted.'},
+  {id:'shore-station',icon:'🏖️',name:{vi:'Trạm bờ biển',en:'Shoreline Station'},watts:60,onCmd:'Shoreline station ready to receive full trash loads.',offCmd:'Shoreline station closed for the day.'}],
+ scenarios:[
+  {id:'welcome',label:{vi:'Welcome Home',en:'Welcome Home'},apply:{'lead-boat':true,'trash-sensor':true,'collect-net':true,'sort-arm':true,'shore-station':false},log:{cls:'ok',en:'Welcome Home, fleet! Boats sailing, sensors scanning, nets collecting plastic safely.',vi:'Chào mừng đội tàu! Thuyền ra khơi, cảm biến quét rác, lưới thu gom an toàn cho sinh vật biển.'}},
+  {id:'security',label:{vi:'Security Armed',en:'Security Armed'},apply:{'lead-boat':false,'trash-sensor':true,'collect-net':false,'sort-arm':false,'shore-station':true},log:{cls:'alert',en:'Storm security! Boats anchored, sensors watching the weather, station on standby.',vi:'An toàn bão! Thuyền neo đậu, cảm biến theo dõi thời tiết, trạm bờ chờ sẵn.'}},
+  {id:'eco',label:{vi:'Eco Mode',en:'Eco Mode'},apply:{'lead-boat':true,'trash-sensor':false,'collect-net':true,'sort-arm':false,'shore-station':true},log:{cls:'ok',en:'Eco Mode on. Solar boats collect with the net only — maximum sunlight savings.',vi:'Chế độ tiết kiệm bật. Thuyền mặt trời chỉ dùng lưới thu gom — tối đa tiết kiệm năng lượng.'}}],
+ pitch:[
+  {en:'Hello, judges. I am [Your Name], and today I present our Marine & Ocean Clean Tech project.',vi:'Chào ban giám khảo. Em là [Tên của bạn], hôm nay em trình bày dự án Công Nghệ Làm Sạch Đại Dương.'},
+  {en:'The problem: plastic drifts to our beaches after storms and threatens turtles, coral and fishers’ nets.',vi:'Vấn đề: nhựa trôi dạt vào bờ sau bão, đe dọa rùa biển, san hô và lưới của ngư dân.'},
+  {en:'Our solution is a fleet of solar-powered cleanup robots with trash sensors and wildlife-safe nets.',vi:'Giải pháp là đội robot thu gom chạy bằng năng lượng mặt trời với cảm biến rác và lưới an toàn cho sinh vật.'},
+  {en:'In the simulator, “Welcome Home” launches the fleet, and sensors steer boats away from coral gardens.',vi:'Trong mô phỏng, “Welcome Home” cho đội tàu ra khơi, còn cảm biến lái thuyền tránh các vườn san hô.'},
+  {en:'Our results: cleaner shorelines, protected biodiversity, and plastic sorted for recycling every day.',vi:'Kết quả: bờ biển sạch hơn, đa dạng sinh học được bảo vệ, và nhựa được phân loại để tái chế mỗi ngày.'},
+  {en:'Thank you for listening. With solar technology, our oceans can breathe again.',vi:'Cảm ơn thầy cô và các bạn đã lắng nghe. Với công nghệ năng lượng mặt trời, đại dương có thể thở lại.'}]},
+{id:'solar',icon:'☀️',steam:['S','E','T','M'],level:{vi:'B1–B2 · Năng lượng sạch',en:'B1–B2 · Clean energy'},
+ title:{en:'Solar & Green Engineering',vi:'Kỹ Thuật Năng Lượng Xanh Mặt Trời',sub:{vi:'Năng lượng sạch cho ngôi nhà tương lai',en:'Clean energy for the future home'}},
+ mission:{vi:'Một ngôi nhà ở miền Trung chịu nắng nóng quanh năm nhưng tiền điện vẫn cao vì dùng điều hòa cả ngày; mất điện mùa nắng cũng thường xuyên xảy ra. Nhiệm vụ của bạn: thiết kế mái nhà xanh với tấm pin mặt trời, pin lưu trữ và hệ thống theo dõi điện thông minh để nhà tự sản xuất điện sạch, giảm hóa đơn và vẫn có điện khi mất điện lưới.',en:'A house in Central Vietnam endures year-round heat yet still pays high power bills for all-day air conditioning, and blackouts in hot season are frequent. Your mission: design a green roof with solar panels, battery storage and a smart power monitor so the house generates its own clean electricity, cuts the bill and keeps power during grid outages.'},
+ goals:['Generate electricity from rooftop solar panels even on cloudy days.','Store extra solar power in batteries for evening use.','Track production and consumption live on a smart dashboard.','Export surplus clean power to the grid and earn credits.'],
+ vocab:[
+  {w:'solar panel',ipa:'/ˈsoʊlɚ ˈpænəl/',pos:'noun phrase',def:{vi:'Tấm pin mặt trời biến ánh nắng thành điện.',en:'A solar panel that turns sunlight into electricity.'},ex:'Solar panels cover half of our school roof.'},
+  {w:'renewable energy',ipa:'/rɪˈnuːəbəl ˈɛnərdʒi/',pos:'noun phrase',def:{vi:'Năng lượng tái tạo từ mặt trời, gió, nước không cạn kiệt.',en:'Renewable energy from sun, wind and water that never runs out.'},ex:'Renewable energy keeps our town lights on cleanly.'},
+  {w:'battery storage',ipa:'/ˈbætəri ˈstɔːrɪdʒ/',pos:'noun phrase',def:{vi:'Pin lưu trữ điện mặt trời để dùng buổi tối.',en:'Battery storage that keeps solar power for the evening.'},ex:'Battery storage powers the fans during a blackout.'},
+  {w:'carbon footprint',ipa:'/ˈkɑːrbən ˈfʊtprɪnt/',pos:'noun phrase',def:{vi:'Dấu chân carbon là lượng khí thải nhà kính ta tạo ra.',en:'A carbon footprint: the greenhouse gas emissions we cause.'},ex:'Solar roofs shrink our carbon footprint every day.'},
+  {w:'grid',ipa:'/ɡrɪd/',pos:'noun',def:{vi:'Lưới điện quốc gia phân phối điện đến mọi nhà.',en:'The grid: the national network that delivers electricity.'},ex:'The house sends extra power to the grid at noon.'},
+  {w:'blackout',ipa:'/ˈblækaʊt/',pos:'noun',def:{vi:'Mất điện trên diện rộng trong một khu vực.',en:'A blackout: a power outage across a wide area.'},ex:'During a blackout, the battery keeps lights on.'},
+  {w:'green roof',ipa:'/ɡriːn ruːf/',pos:'noun phrase',def:{vi:'Mái nhà xanh có cây và pin mặt trời trên mái.',en:'A green roof with plants and solar panels on top.'},ex:'A green roof keeps the house cooler in summer.'},
+  {w:'save energy',ipa:'/seɪv ˈɛnərdʒi/',pos:'verb phrase',def:{vi:'Tiết kiệm điện bằng cách dùng thiết bị hiệu quả.',en:'Save energy by using efficient devices wisely.'},ex:'Smart meters help families save energy monthly.'}],
+ slider:{label:{vi:'Mức bức xạ mặt trời',en:'Solar radiation level'},min:100,max:1000,step:50,val:600,unit:' W/m²',
+  msg:function(v){if(v<=250)return{cls:'warnx',en:'Weak sunlight. Panels produce little power — batteries will cover the house.'};if(v>=850)return{cls:'warnx',en:'Very strong sun! Panels are near peak output. Surplus power flows to the grid.'};return{cls:'ok',en:'Sunlight at '+v+' W/m². Panels produce steady clean power for the house.'};}},
+ devices:[
+  {id:'roof-panels',icon:'🌞',name:{vi:'Tấm pin mái nhà',en:'Rooftop Solar Panels'},watts:800,onCmd:'Rooftop panels generating clean electricity now.',offCmd:'Rooftop panels folded away. Solar generation stopped.'},
+  {id:'battery-bank',icon:'🔋',name:{vi:'Pin lưu trữ',en:'Battery Bank'},watts:450,onCmd:'Battery bank charging. Extra power is stored for tonight.',offCmd:'Battery bank idle. Stored power is held in reserve.',warn:{when:'security',text:'Blackout detected on the grid! The battery bank is now powering the whole house safely.'}},
+  {id:'smart-meter',icon:'📊',name:{vi:'Đồng hồ điện thông minh',en:'Smart Power Meter'},watts:6,onCmd:'Smart meter tracking production and use in real time.',offCmd:'Smart meter sleeping. Power data is paused.'},
+  {id:'grid-export',icon:'🔌',name:{vi:'Xuất điện lên lưới',en:'Grid Export'},watts:300,onCmd:'Surplus clean power exported to the grid. Credits earned!',offCmd:'Grid export closed. All power stays in the house.'},
+  {id:'eco-ac',icon:'🌿',name:{vi:'Điều hòa tiết kiệm',en:'Eco Air Conditioner'},watts:900,onCmd:'Eco AC cooling gently with solar power.',offCmd:'Eco AC off. The green roof keeps rooms cooler naturally.'}],
+ scenarios:[
+  {id:'welcome',label:{vi:'Welcome Home',en:'Welcome Home'},apply:{'roof-panels':true,'battery-bank':true,'smart-meter':true,'grid-export':true,'eco-ac':true},log:{cls:'ok',en:'Welcome Home! Solar panels power the house and export extra clean energy to the grid.',vi:'Chào mừng về nhà! Pin mặt trời cấp điện cho nhà và xuất điện sạch dư lên lưới.'}},
+  {id:'security',label:{vi:'Security Armed',en:'Security Armed'},apply:{'roof-panels':false,'battery-bank':true,'smart-meter':true,'grid-export':false,'eco-ac':false},log:{cls:'alert',en:'Blackout protection armed! Panels rest while batteries guard the house from outages.',vi:'Bảo vệ mất điện đã kích hoạt! Tấm pin nghỉ, pin lưu trữ canh gác nhà khi mất điện lưới.'}},
+  {id:'eco',label:{vi:'Eco Mode',en:'Eco Mode'},apply:{'roof-panels':true,'battery-bank':true,'smart-meter':true,'grid-export':false,'eco-ac':false},log:{cls:'ok',en:'Eco Mode on. Panels charge the batteries; the house runs cool and carbon-light.',vi:'Chế độ tiết kiệm bật. Tấm pin sạc pin lưu trữ; nhà mát tự nhiên và giảm phát thải.'}}],
+ pitch:[
+  {en:'Hello, judges. I am [Your Name], and today I present our Solar & Green Engineering project.',vi:'Chào ban giám khảo. Em là [Tên của bạn], hôm nay em trình bày dự án Kỹ Thuật Năng Lượng Xanh.'},
+  {en:'The problem: sunny homes still pay high bills and suffer blackouts in the hot season.',vi:'Vấn đề: nhà đầy nắng vẫn trả hóa đơn điện cao và chịu cảnh mất điện trong mùa nóng.'},
+  {en:'Our solution combines rooftop solar panels, battery storage and a smart meter on a green roof.',vi:'Giải pháp kết hợp tấm pin mái nhà, pin lưu trữ và đồng hồ thông minh trên mái nhà xanh.'},
+  {en:'In the simulator, “Welcome Home” exports surplus power to the grid, while batteries guard blackouts.',vi:'Trong mô phỏng, “Welcome Home” xuất điện dư lên lưới, còn pin lưu trữ bảo vệ nhà khi mất điện.'},
+  {en:'Our results: lower bills, clean renewable energy, and a smaller carbon footprint for the family.',vi:'Kết quả: hóa đơn thấp hơn, năng lượng tái tạo sạch, và dấu chân carbon của gia đình nhỏ lại.'},
+  {en:'Thank you for listening. Green engineering today builds a cooler future home tomorrow.',vi:'Cảm ơn thầy cô và các bạn đã lắng nghe. Kỹ thuật xanh hôm nay xây ngôi nhà tương lai mát hơn ngày mai.'}]},
+{id:'smart-space',icon:'🎨',steam:['A','S','T','E'],level:{vi:'B1–B2 · Thiết kế & văn hóa',en:'B1–B2 · Design & culture'},
+ title:{en:'Smart Space & Cultural Design',vi:'Thiết Kế Không Gian Thông Minh & Văn Hóa',sub:{vi:'Thiết kế & quảng bá văn hóa ra thế giới',en:'Designing & promoting culture to the world'}},
+ mission:{vi:'Di sản phố cổ Hội An thu hút khách quốc tế nhưng nhiều nhà cổ thiếu ánh sáng, biển chỉ dẫn khó hiểu, khiến du khách bỏ lỡ câu chuyện văn hóa đằng sau mỗi ngôi nhà. Nhiệm vụ của bạn: thiết kế không gian thông minh với ánh sáng nghệ thuật, màn hình thuyết minh đa ngôn ngữ và tour thực tế ảo để quảng bá văn hóa Việt Nam ra thế giới.',en:'Hoi An’s old town attracts international visitors, but many heritage houses lack lighting and clear signage, so tourists miss the cultural stories behind each home. Your mission: design a smart space with artistic lighting, multilingual storytelling screens and virtual-reality tours that promote Vietnamese culture to the world.'},
+ goals:['Light heritage rooms warmly so visitors can see every architectural detail.','Present cultural stories in English and Vietnamese on touch screens.','Guide visitors with AR markers that reveal hidden history spots.','Run virtual tours so global audiences explore Hoi An from home.'],
+ vocab:[
+  {w:'heritage',ipa:'/ˈhɛrɪtɪdʒ/',pos:'noun',def:{vi:'Di sản văn hóa được gìn giữ qua nhiều thế hệ.',en:'Heritage: cultural treasures preserved for generations.'},ex:'Hội An heritage houses tell stories of old merchants.'},
+  {w:'architecture',ipa:'/ˈɑːrkɪtɛktʃər/',pos:'noun',def:{vi:'Kiến trúc là nghệ thuật thiết kế và xây dựng công trình.',en:'Architecture: the art of designing and building structures.'},ex:'The architecture mixes Vietnamese and Japanese styles.'},
+  {w:'augmented reality',ipa:'/ɔːɡˈmɛntɪd riˈæləti/',pos:'noun phrase',def:{vi:'Thực tế tăng cường chồng thông tin ảo lên thế giới thật.',en:'Augmented reality overlays digital information on the real world.'},ex:'Augmented reality reveals stories at each heritage house.'},
+  {w:'interactive display',ipa:'/ˌɪntərˈæktɪv dɪˈspleɪ/',pos:'noun phrase',def:{vi:'Màn hình tương tác cho khách chạm chọn nội dung.',en:'An interactive display visitors touch to explore content.'},ex:'The interactive display teaches folk songs in English.'},
+  {w:'signage',ipa:'/ˈsaɪnɪdʒ/',pos:'noun',def:{vi:'Bảng chỉ dẫn giúp khách tìm đường và hiểu nơi đến.',en:'Signage that helps visitors find their way and understand places.'},ex:'Clear signage guides tourists through the old town.'},
+  {w:'virtual tour',ipa:'/ˈvɜːrtʃuəl tʊr/',pos:'noun phrase',def:{vi:'Tour tham quan ảo xem di tích từ xa qua màn hình.',en:'A virtual tour exploring heritage sites remotely on screen.'},ex:'A virtual tour brings Hội An to students worldwide.'},
+  {w:'cultural promotion',ipa:'/ˈkʌltʃərəl prəˈmoʊʃn/',pos:'noun phrase',def:{vi:'Quảng bá văn hóa giới thiệu bản sắc đến thế giới.',en:'Cultural promotion introducing traditions to the world.'},ex:'Cultural promotion shares lantern craft with global visitors.'},
+  {w:'ambience',ipa:'/ˈæmbiəns/',pos:'noun',def:{vi:'Không khí/bầu không khí dễ chịu của không gian.',en:'Ambience: the pleasant mood and feel of a space.'},ex:'Warm lighting creates a calm ambience at night.'}],
+ slider:{label:{vi:'Độ sáng nghệ thuật',en:'Artistic lighting level'},min:0,max:100,step:5,val:55,unit:'%',
+  msg:function(v){if(v>=85)return{cls:'warnx',en:'Very bright! Glare may bother visitors and fade old paintings.'};if(v<=20)return{cls:'warnx',en:'Too dark. Visitors cannot see the cultural details clearly.'};return{cls:'ok',en:'Lighting set to '+v+'%. Warm ambience — every detail visible and comfortable.'};}},
+ devices:[
+  {id:'art-lights',icon:'🏮',name:{vi:'Đèn nghệ thuật di sản',en:'Heritage Art Lights'},watts:120,onCmd:'Heritage art lights on. Warm ambience fills the old town street.',offCmd:'Art lights dimmed. The street rests in natural shade.'},
+  {id:'story-screen',icon:'🖥️',name:{vi:'Màn hình thuyết minh',en:'Storytelling Screen'},watts:85,onCmd:'Storytelling screen playing English and Vietnamese cultural tales.',offCmd:'Storytelling screen paused. Static signs remain.'},
+  {id:'ar-guide',icon:'📱',name:{vi:'Hướng dẫn AR',en:'AR Guide Markers'},watts:40,onCmd:'AR markers active. Point your phone to reveal hidden stories.',offCmd:'AR markers off. Visitors rely on paper maps again.'},
+  {id:'vr-tour',icon:'🥽',name:{vi:'Tour thực tế ảo',en:'Virtual Tour Booth'},watts:150,onCmd:'Virtual tour booth open. Global visitors explore Hội An live.',offCmd:'Virtual tour booth closed. Streaming resumes tomorrow.'},
+  {id:'audio-guide',icon:'🎧',name:{vi:'Thuyết minh âm thanh',en:'Audio Guide'},watts:25,onCmd:'Audio guide narrating in English. Headphones ready at the gate.',offCmd:'Audio guide muted. A quiet zone is now in effect.'}],
+ scenarios:[
+  {id:'welcome',label:{vi:'Welcome Home',en:'Welcome Home'},apply:{'art-lights':true,'story-screen':true,'ar-guide':true,'vr-tour':true,'audio-guide':true},log:{cls:'ok',en:'Welcome Home! Lights, screens, AR guides and virtual tours welcome global visitors.',vi:'Chào mừng bạn! Đèn, màn hình, hướng dẫn AR và tour ảo đón khách quốc tế.'}},
+  {id:'security',label:{vi:'Security Armed',en:'Security Armed'},apply:{'art-lights':true,'story-screen':false,'ar-guide':false,'vr-tour':false,'audio-guide':false},log:{cls:'alert',en:'Night security on. Heritage lights stay bright to guard the old town.',vi:'An ninh ban đêm bật. Đèn di sản sáng để bảo vệ phố cổ.'}},
+  {id:'eco',label:{vi:'Eco Mode',en:'Eco Mode'},apply:{'art-lights':false,'story-screen':true,'ar-guide':true,'vr-tour':false,'audio-guide':true},log:{cls:'ok',en:'Eco Mode on. Screens and AR tell the stories while lights rest by daylight.',vi:'Chế độ tiết kiệm bật. Màn hình và AR kể chuyện, đèn nghỉ vào ban ngày.'}}],
+ pitch:[
+  {en:'Hello, judges. I am [Your Name], and today I present our Smart Space & Cultural Design project.',vi:'Chào ban giám khảo. Em là [Tên của bạn], hôm nay em trình bày dự án Không Gian Thông Minh & Văn Hóa.'},
+  {en:'The problem: heritage streets are dim and poorly signed, so visitors miss the cultural stories.',vi:'Vấn đề: phố di sản thiếu sáng và biển chỉ dẫn kém, du khách bỏ lỡ những câu chuyện văn hóa.'},
+  {en:'Our solution lights heritage artfully and tells stories with screens, AR markers and virtual tours.',vi:'Giải pháp chiếu sáng nghệ thuật cho di sản và kể chuyện bằng màn hình, điểm AR và tour ảo.'},
+  {en:'In the simulator, “Welcome Home” opens every experience, while night lights guard the old town.',vi:'Trong mô phỏng, “Welcome Home” mở mọi trải nghiệm, còn đèn đêm bảo vệ phố cổ.'},
+  {en:'Our results: visitors stay longer, understand more, and share Vietnamese culture with the world.',vi:'Kết quả: khách lưu lại lâu hơn, hiểu sâu hơn, và chia sẻ văn hóa Việt Nam với thế giới.'},
+  {en:'Thank you for listening. Smart design keeps heritage alive for the next generation.',vi:'Cảm ơn thầy cô và các bạn đã lắng nghe. Thiết kế thông minh giữ di sản sống cho thế hệ sau.'}]},
+{id:'energy-data',icon:'🔢',steam:['M','S','T','E'],level:{vi:'B2 · Toán dữ liệu',en:'B2 · Math & data'},
+ title:{en:'Smart Energy Math & Data',vi:'Toán Năng Lượng Thông Minh & Dữ Liệu',sub:{vi:'Tính toán tiết kiệm điện & dữ liệu thông minh',en:'Electricity-saving math & smart data'}},
+ mission:{vi:'Một trường học tiêu thụ điện rất lớn vào giờ trưa vì mọi lớp cùng bật điều hòa, nhưng ban quản lý chỉ biết tổng tiền điện cuối tháng mà không rõ lớp nào dùng bao nhiêu. Nhiệm vụ của bạn: dùng đồng hồ đo thông minh và biểu đồ dữ liệu để tính mức tiêu thụ từng phòng, dự báo chi phí và đề xuất lịch tiết kiệm điện bằng toán học.',en:'A school uses huge amounts of electricity at noon because every classroom runs air conditioning, yet managers only see the monthly total bill without knowing each room’s share. Your mission: use smart meters and data charts to calculate consumption per room, forecast costs and propose an energy-saving schedule with mathematics.'},
+ goals:['Measure electricity per room in kilowatt-hours with smart meters.','Draw bar charts that compare usage class by class.','Forecast next month’s bill with simple multiplication and trends.','Cut peak-hour usage by shifting AC schedules intelligently.'],
+ vocab:[
+  {w:'data',ipa:'/ˈdeɪtə/',pos:'noun',def:{vi:'Dữ liệu là số liệu thu thập được để phân tích.',en:'Data: numbers collected for analysis and decisions.'},ex:'Data from every room fills one big chart.'},
+  {w:'kilowatt-hour',ipa:'/ˈkɪləwɑːt ˈaʊər/',pos:'noun',def:{vi:'Ki-lô-oát-giờ là đơn vị đo điện năng tiêu thụ.',en:'A kilowatt-hour is the unit used to bill electricity.'},ex:'The AC uses three kilowatt-hours every hour.'},
+  {w:'consumption',ipa:'/kənˈsʌmpʃn/',pos:'noun',def:{vi:'Mức tiêu thụ điện của một phòng hoặc thiết bị.',en:'Consumption: how much electricity a room or device uses.'},ex:'Room 8A has the highest consumption at noon.'},
+  {w:'chart',ipa:'/tʃɑːrt/',pos:'noun',def:{vi:'Biểu đồ trình bày số liệu bằng cột hoặc đường.',en:'A chart presenting numbers with bars or lines.'},ex:'The chart shows usage rising before lunch.'},
+  {w:'forecast',ipa:'/ˈfɔːrkæst/',pos:'verb',def:{vi:'Dự báo mức dùng điện hoặc chi phí trong tương lai.',en:'Forecast: predict future usage or costs from data.'},ex:'We forecast the bill before the month ends.'},
+  {w:'average',ipa:'/ˈævərɪdʒ/',pos:'noun',def:{vi:'Giá trị trung bình cộng của nhiều số liệu.',en:'The average: the mean value of many numbers.'},ex:'The average classroom uses 40 kilowatt-hours daily.'},
+  {w:'peak hour',ipa:'/piːk ˈaʊər/',pos:'noun phrase',def:{vi:'Giờ cao điểm khi mọi người cùng dùng nhiều điện.',en:'Peak hour: when everyone uses electricity heavily.'},ex:'Peak hour pricing makes noon power expensive.'},
+  {w:'budget',ipa:'/ˈbʌdʒɪt/',pos:'noun',def:{vi:'Ngân sách số tiền dự kiến chi cho điện mỗi tháng.',en:'A budget: the planned money for monthly electricity.'},ex:'The school set a budget for the summer term.'}],
+ slider:{label:{vi:'Giá điện dự báo (VNĐ/kWh)',en:'Forecast price (VND/kWh)'},min:1000,max:4000,step:50,val:2200,unit:' VND',
+  msg:function(v){if(v>=3400)return{cls:'warnx',en:'Price is very high! We must cut peak-hour consumption immediately.'};if(v<=1400)return{cls:'warnx',en:'Price is low. Still, good habits keep the budget safe all year.'};return{cls:'ok',en:'Forecast price '+v+' VND per kilowatt-hour. The saving plan stays on budget.'};}},
+ devices:[
+  {id:'room-meters',icon:'🧮',name:{vi:'Đồng hồ đo từng phòng',en:'Per-Room Smart Meters'},watts:30,onCmd:'Per-room meters recording consumption every minute.',offCmd:'Per-room meters paused. Room data is freezing.'},
+  {id:'data-chart',icon:'📈',name:{vi:'Biểu đồ dữ liệu trực tiếp',en:'Live Data Chart'},watts:55,onCmd:'Live chart drawing. Usage peaks are highlighted in red.',offCmd:'Live chart hidden. The team only sees the monthly total.'},
+  {id:'forecast-ai',icon:'🔮',name:{vi:'AI dự báo chi phí',en:'Cost Forecast AI'},watts:70,onCmd:'Forecast AI predicting next month’s bill from current trends.',offCmd:'Forecast AI asleep. No budget warning is coming.'},
+  {id:'peak-shaver',icon:'✂️',name:{vi:'Cắt đỉnh giờ cao điểm',en:'Peak-Hour Shaver'},watts:110,onCmd:'Peak shaver shifting AC schedules away from noon peak.',offCmd:'Peak shaver off. Every AC runs together at noon again.',warn:{when:'welcome',text:'Peak danger measured! The shaver moves two AC units to cooler hours and saves the budget.'}},
+  {id:'budget-alert',icon:'💰',name:{vi:'Cảnh báo ngân sách',en:'Budget Alert'},watts:20,onCmd:'Budget alert watching. It warns before the limit is crossed.',offCmd:'Budget alert muted. Overspending will surprise everyone.',warn:{when:'security',text:'Budget alarm! Consumption passed the monthly limit. Please cut peak-hour usage now.'}}],
+ scenarios:[
+  {id:'welcome',label:{vi:'Welcome Home',en:'Welcome Home'},apply:{'room-meters':true,'data-chart':true,'forecast-ai':true,'peak-shaver':true,'budget-alert':true},log:{cls:'ok',en:'Welcome Home! Meters measure, charts reveal peaks, and the budget stays safe.',vi:'Chào mừng nhà trường! Đồng hồ đo, biểu đồ chỉ cao điểm, ngân sách luôn an toàn.'}},
+  {id:'security',label:{vi:'Security Armed',en:'Security Armed'},apply:{'room-meters':true,'data-chart':false,'forecast-ai':false,'peak-shaver':false,'budget-alert':true},log:{cls:'alert',en:'Budget security armed! Meters and alerts guard the monthly electricity limit.',vi:'Bảo vệ ngân sách đã kích hoạt! Đồng hồ và cảnh báo canh giữ hạn mức điện tháng.'}},
+  {id:'eco',label:{vi:'Eco Mode',en:'Eco Mode'},apply:{'room-meters':true,'data-chart':true,'forecast-ai':true,'peak-shaver':true,'budget-alert':false},log:{cls:'ok',en:'Eco Mode on. Data-driven scheduling cuts peak consumption by about 25%.',vi:'Chế độ tiết kiệm bật. Lịch trình theo dữ liệu cắt 25% điện giờ cao điểm.'}}],
+ pitch:[
+  {en:'Hello, judges. I am [Your Name], and today I present our Smart Energy Math & Data project.',vi:'Chào ban giám khảo. Em là [Tên của bạn], hôm nay em trình bày dự án Toán Năng Lượng & Dữ Liệu.'},
+  {en:'The problem: the school only sees one monthly bill and cannot tell which rooms waste power.',vi:'Vấn đề: nhà trường chỉ thấy một hóa đơn tháng và không biết phòng nào lãng phí điện.'},
+  {en:'Our solution measures consumption per room, charts the data, and forecasts the next bill with math.',vi:'Giải pháp đo mức tiêu thụ từng phòng, vẽ biểu đồ dữ liệu và dự báo hóa đơn kỳ tới bằng toán học.'},
+  {en:'In the simulator, “Eco Mode” shifts AC schedules away from peak hour and saves about 25%.',vi:'Trong mô phỏng, “Eco Mode” dịch lịch điều hòa khỏi giờ cao điểm và tiết kiệm khoảng 25%.'},
+  {en:'Our results: clear budgets, fewer surprises, and students who understand numbers behind the bill.',vi:'Kết quả: ngân sách rõ ràng, ít bất ngờ, và học viên hiểu những con số sau hóa đơn điện.'},
+  {en:'Thank you for listening. When math meets data, energy saving becomes a habit.',vi:'Cảm ơn thầy cô và các bạn đã lắng nghe. Khi toán gặp dữ liệu, tiết kiệm điện thành thói quen.'}]}
+];
+var currentIdx=0,deviceState={},activeScenario='welcome';
+function current(){return PROJECTS[currentIdx];}
+function devById(id){var p=current();for(var i=0;i<p.devices.length;i++)if(p.devices[i].id===id)return p.devices[i];return null;}
+function consoleLog(cls,text){
+  var box=$('consoleLog');if(!box)return;
+  var line=document.createElement('div');line.className='log-line '+(cls||'');
+  line.textContent=text;box.prepend(line);
+  while(box.children.length>24)box.lastElementChild.remove();
+}
+function updateMeters(){
+  var p=current(),total=0,on=0;
+  p.devices.forEach(function(d){if(deviceState[d.id]){total+=d.watts;on++;}});
+  var pv=$('powerVal'),sv=$('scoreVal');
+  if(pv)pv.textContent=total.toLocaleString('en-US')+' W';
+  if(sv)sv.textContent=on+' / '+p.devices.length+' ON';
+}
+function renderDevices(){
+  var p=current(),grid=$('deviceGrid');if(!grid)return;
+  var lang=document.documentElement.lang==='en'?'en':'vi';
+  grid.innerHTML=p.devices.map(function(d){
+    var on=!!deviceState[d.id];
+    var st=on?t('Đang BẬT — '+d.watts+' W','ON — '+d.watts+' W'):t('Đang TẮT','OFF');
+    return '<button type="button" class="dev-card'+(on?' on':'')+'" data-dev="'+esc(d.id)+'" aria-pressed="'+on+'">'
+      +'<span class="dev-top"><span class="dev-ico" aria-hidden="true">'+d.icon+'</span><span class="toggle-dot" aria-hidden="true"></span></span>'
+      +'<span class="dev-name">'+esc(d.name[lang])+'</span><span class="dev-state">'+esc(st)+'</span></button>';
+  }).join('');
+  grid.querySelectorAll('[data-dev]').forEach(function(btn){btn.addEventListener('click',function(){toggleDevice(btn.dataset.dev);});});
+  updateMeters();
+}
+function toggleDevice(id){
+  var d=devById(id);if(!d)return;
+  deviceState[id]=!deviceState[id];
+  var wasScenario=activeScenario;activeScenario='';
+  document.querySelectorAll('.scenario-btn').forEach(function(b){b.classList.toggle('active',b.dataset.scenario==='');});
+  renderDevices();
+  consoleLog(deviceState[id]?'ok':'',deviceState[id]?d.onCmd:d.offCmd);
+  if(deviceState[id]&&d.warn&&d.warn.when===wasScenario)consoleLog('alert',d.warn.text);
+}
+function applyScenario(id){
+  var p=current(),sc=null;
+  for(var i=0;i<p.scenarios.length;i++)if(p.scenarios[i].id===id)sc=p.scenarios[i];
+  if(!sc)return;
+  activeScenario=id;deviceState={};
+  p.devices.forEach(function(d){deviceState[d.id]=Boolean(sc.apply[d.id]);});
+  document.querySelectorAll('.scenario-btn').forEach(function(b){b.classList.toggle('active',b.dataset.scenario===id);});
+  renderDevices();
+  consoleLog(sc.log.cls,sc.log[document.documentElement.lang==='en'?'en':'vi']);
+  p.devices.forEach(function(d){if(deviceState[d.id]&&d.warn&&d.warn.when===id)consoleLog('alert',d.warn.text);});
+  consoleLog('ok','System ready. Try toggling a device or dragging the slider.');
+}
+function renderScenarios(){
+  var p=current(),row=$('scenarioRow');if(!row)return;
+  var lang=document.documentElement.lang==='en'?'en':'vi';
+  row.innerHTML=p.scenarios.map(function(s){
+    return '<button type="button" class="scenario-btn'+(s.id===activeScenario?' active':'')+'" data-scenario="'+esc(s.id)+'">'+esc(s.label[lang])+'</button>';
+  }).join('');
+  row.querySelectorAll('[data-scenario]').forEach(function(b){b.addEventListener('click',function(){applyScenario(b.dataset.scenario);});});
+}
+function renderSlider(){
+  var p=current(),s=p.slider,sl=$('simSlider');if(!sl)return;
+  sl.min=s.min;sl.max=s.max;sl.step=s.step;sl.value=s.val;
+  $('sliderLabel').textContent=s.label[document.documentElement.lang==='en'?'en':'vi'];
+  $('sliderVal').textContent=s.val+s.unit;
+}
+function renderPills(){
+  var host=$('projPills');if(!host)return;
+  var lang=document.documentElement.lang==='en'?'en':'vi';
+  host.innerHTML=PROJECTS.map(function(p,i){
+    return '<button type="button" role="tab" class="proj-pill'+(i===currentIdx?' active':'')+'" data-proj="'+i+'" aria-selected="'+(i===currentIdx)+'"><span class="num">'+(i+1)+'</span>'+p.icon+' '+esc(p.title[lang])+'</button>';
+  }).join('');
+  host.querySelectorAll('[data-proj]').forEach(function(b){b.addEventListener('click',function(){selectProject(Number(b.dataset.proj));});});
+}
+function renderMeta(){
+  var p=current(),host=$('projMeta');if(!host)return;
+  var lang=document.documentElement.lang==='en'?'en':'vi';
+  var steamNames={S:'Science',T:'Technology',E:'Engineering',A:'Arts',M:'Math'};
+  var tags=p.steam.map(function(k){return '<span class="tag steam-'+k.toLowerCase()+'">'+k+' · '+steamNames[k]+'</span>';}).join('');
+  host.innerHTML='<span class="tag">'+esc(p.title.sub[lang])+'</span><span class="tag">'+esc(p.level[lang])+'</span>'+tags;
+}
+function renderMission(){
+  var p=current(),host=$('missionBox');if(!host)return;
+  var lang=document.documentElement.lang==='en'?'en':'vi';
+  host.innerHTML='<p class="mission-text">'+esc(p.mission[lang])+'</p>'
+    +'<ul class="goal-list">'+p.goals.map(function(g,i){return '<li><b>0'+(i+1)+'</b><span>'+esc(g)+'</span></li>';}).join('')+'</ul>';
+}
+function renderVocab(){
+  var p=current(),host=$('vocabGrid');if(!host)return;
+  var lang=document.documentElement.lang==='en'?'en':'vi';
+  host.innerHTML=p.vocab.map(function(v){
+    return '<article class="vocab-card"><div class="vocab-head"><div><div class="vocab-word">'+esc(v.w)+'</div><div class="vocab-ipa">'+esc(v.ipa)+'</div></div><span class="vocab-pos">'+esc(v.pos)+'</span></div>'
+      +'<button type="button" class="speak-btn" data-speak="'+esc(v.w)+'" aria-label="'+esc(t('Nghe '+v.w,'Listen to '+v.w))+'">🔊 '+esc(t('Nghe phát âm','Listen'))+'</button>'
+      +'<p class="vocab-def">'+esc(v.def[lang])+'</p><p class="vocab-ex">“'+esc(v.ex)+'”</p></article>';
+  }).join('');
+  host.querySelectorAll('[data-speak]').forEach(function(b){b.addEventListener('click',function(){speak(b.dataset.speak);});});
+}
+function renderPitch(){
+  var p=current(),host=$('pitchSteps');if(!host)return;
+  var lang=document.documentElement.lang==='en'?'en':'vi';
+  host.innerHTML=p.pitch.map(function(s){
+    var main=lang==='en'?s.en:s.en, sub=lang==='en'?s.vi:s.vi;
+    return '<li><span><span class="en-line">'+esc(s.en)+'</span><span>'+esc(lang==='en'?s.vi:s.vi)+'</span></span></li>';
+  }).join('');
+}
+function resetRecorderUI(){
+  var a=$('pitchAudio');if(a){a.hidden=true;a.removeAttribute('src');}
+  var rb=$('recordPitchBtn'),sb=$('stopPitchBtn');
+  if(rb)rb.disabled=false;if(sb)sb.disabled=true;
+  var st=$('recStatus');if(st){st.classList.remove('on');st.innerHTML='<span class="'+(document.documentElement.lang==='en'?'lang-en':'lang-vi')+'">'+esc(t('Sẵn sàng ghi âm','Ready to record'))+'</span>';}
+}
+function selectProject(idx){
+  currentIdx=idx;var p=current();
+  deviceState={};activeScenario='welcome';
+  p.devices.forEach(function(d){deviceState[d.id]=Boolean(p.scenarios[0].apply[d.id]);});
+  renderPills();renderMeta();renderMission();renderVocab();renderDevices();renderScenarios();renderSlider();renderPitch();
+  var box=$('consoleLog');if(box)box.innerHTML='';
+  consoleLog('ok',t('Dự án đã chọn: ','Project selected: ')+p.title.en+' — '+p.title.sub[document.documentElement.lang==='en'?'en':'vi']);
+  applyScenario('welcome');
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  resetRecorderUI();setMsg('recMsg','');
+  var cw=$('certWrap');if(cw){cw.classList.remove('show');cw.innerHTML='';}
+  var pb=$('printCertBtn');if(pb)pb.disabled=true;
+}
+function rerenderAll(){renderPills();renderMeta();renderMission();renderVocab();renderDevices();renderScenarios();renderSlider();renderPitch();}
+var recorder={mr:null,stream:null,chunks:[],startedAt:0,clock:null,url:''};
+function pickMime(){
+  var c=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
+  for(var i=0;i<c.length;i++)if(window.MediaRecorder&&MediaRecorder.isTypeSupported(c[i]))return c[i];
+  return '';
+}
+function recElapsed(){var s=recorder.startedAt?Math.floor((Date.now()-recorder.startedAt)/1000):0;var m=Math.floor(s/60);s=s%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+function setRecUI(on){
+  var rb=$('recordPitchBtn'),sb=$('stopPitchBtn'),st=$('recStatus');
+  if(rb)rb.disabled=on;if(sb)sb.disabled=!on;
+  if(st){st.classList.toggle('on',on);st.innerHTML='<span class="'+(on?(document.documentElement.lang==='en'?'lang-en':'lang-vi'):(document.documentElement.lang==='en'?'lang-en':'lang-vi'))+'">'+esc(on?t('Đang ghi âm…','Recording…'):t('Sẵn sàng ghi âm','Ready to record'))+'</span>';}
+}
+function cleanupRec(){
+  if(recorder.clock){clearInterval(recorder.clock);recorder.clock=null;}
+  if(recorder.stream)recorder.stream.getTracks().forEach(function(tr){tr.stop();});
+  recorder.stream=null;recorder.mr=null;recorder.chunks=[];setRecUI(false);
+}
+async function startPitch(){
+  if(recorder.mr&&recorder.mr.state==='recording')return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+    setMsg('recMsg',t('Trình duyệt này không hỗ trợ ghi âm (getUserMedia/MediaRecorder). Hãy dùng Chrome/Edge mới nhất trên HTTPS hoặc localhost.','This browser does not support voice recording (getUserMedia/MediaRecorder). Please use a recent Chrome/Edge on HTTPS or localhost.'),true);return;
+  }
+  try{
+    var stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recorder.stream=stream;
+    var mime=pickMime();
+    recorder.mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+    recorder.chunks=[];
+    recorder.mr.ondataavailable=function(ev){if(ev.data&&ev.data.size)recorder.chunks.push(ev.data);};
+    recorder.mr.onstop=function(){
+      var type=recorder.mr&&recorder.mr.mimeType?recorder.mr.mimeType:mime||'audio/webm';
+      var blob=new Blob(recorder.chunks,{type:type});
+      if(recorder.url)URL.revokeObjectURL(recorder.url);
+      recorder.url=URL.createObjectURL(blob);
+      var au=$('pitchAudio');au.src=recorder.url;au.hidden=false;
+      setMsg('recMsg',t('Đã ghi xong bản thuyết trình ('+recElapsed()+'). Bấm Play để nghe lại và luyện nhịp.','Pitch recording finished ('+recElapsed()+'). Press Play to listen back and practise your rhythm.'));
+      cleanupRec();
+    };
+    recorder.mr.start(500);recorder.startedAt=Date.now();setRecUI(true);
+    setMsg('recMsg',t('Đang ghi âm 00:00 — hãy đọc to bài Elevator Pitch. Bấm Stop & Play khi xong.','Recording 00:00 — read your Elevator Pitch aloud. Press Stop & Play when done.'));
+    recorder.clock=setInterval(function(){setMsg('recMsg',t('Đang ghi âm '+recElapsed()+' — bấm Stop & Play để nghe lại.','Recording '+recElapsed()+' — press Stop & Play to listen back.'));},1000);
+  }catch(e){
+    cleanupRec();
+    setMsg('recMsg',t('Không bắt đầu được ghi âm. Hãy cấp quyền microphone cho trang này và thử lại.','Could not start recording. Please allow microphone access for this page and try again.'),true);
+  }
+}
+function stopPitch(){
+  if(recorder.mr&&recorder.mr.state==='recording')recorder.mr.stop();
+  else cleanupRec();
+}
+function certCode(){
+  var s=Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*900+100);
+  return 'STEAM-'+s;
+}
+function fmtDate(d){
+  var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear();
+}
+function generateCert(){
+  var name=($('studentName').value||'').trim();
+  if(!name){setMsg('recMsg',t('Vui lòng nhập tên học viên trên chứng nhận.','Please enter the student name for the certificate.'),true);$('studentName').focus();return;}
+  var p=current(),lang=document.documentElement.lang==='en'?'en':'vi';
+  var cls=($('studentClass').value||'').trim();
+  var code=certCode(),today=fmtDate(new Date());
+  var html='<section class="certificate" aria-label="Official STEAM Certificate">'
+    +'<div class="cert-logo">'+EDU_TECH_LOGO+'</div>'
+    +'<p class="cert-eyebrow">HENRY EDUTECH · STEAM English Lab</p>'
+    +'<h3 class="cert-title">Official STEAM Certificate</h3>'
+    +'<p class="cert-sub">'+esc(t('Global STEAM & Smart Home Innovation Lab','Global STEAM & Smart Home Innovation Lab'))+'</p>'
+    +'<p class="cert-body">'+esc(t('Chứng nhận này được trao cho','This certificate is proudly presented to'))+'</p>'
+    +'<p class="cert-name">'+esc(name)+'</p>'
+    +'<p class="cert-body">'+esc(t('đã hoàn thành xuất sắc dự án','for successfully completing the project'))
+    +' <b>'+esc(p.title.en)+'</b> — '+esc(p.title.sub[lang])
+    +'<br>'+esc(t('bao gồm Real-World Mission, Technical Vocabulary & IPA, Interactive Simulator và Global Pitch.','including the Real-World Mission, Technical Vocabulary & IPA, Interactive Simulator and Global Pitch.'))+'</p>'
+    +'<div class="cert-meta"><span>'+esc(t('Ngày cấp','Issued'))+': <b>'+today+'</b></span>'
+    +(cls?'<span>'+esc(t('Lớp / Nhóm','Class / Team'))+': <b>'+esc(cls)+'</b></span>':'')
+    +'<span>'+esc(t('Mã xác thực','Verification code'))+': <b>'+code+'</b></span></div>'
+    +'<p class="cert-sign">— HENRY EDUTECH · BEST CHOICE - BEST SUCCESS —</p></section>';
+  var wrap=$('certWrap');wrap.innerHTML=html;wrap.classList.add('show');
+  $('printCertBtn').disabled=false;
+  setMsg('recMsg',t('Đã xuất chứng nhận chính thức cho '+name+'. Hãy bấm In / Lưu PDF để lưu lại.','Official certificate generated for '+name+'. Press Print / Save PDF to keep it.'));
+  toast(t('Đã xuất STEAM Certificate!','STEAM Certificate generated!'));
+}
+function bindEvents(){
+  var sl=$('simSlider');
+  if(sl)sl.addEventListener('input',function(){
+    var p=current(),v=Number(sl.value);
+    $('sliderVal').textContent=v+p.slider.unit;
+    var m=p.slider.msg(v);consoleLog(m.cls,m.en);
+  });
+  var rp=$('recordPitchBtn');if(rp)rp.addEventListener('click',function(){startPitch();});
+  var sp=$('stopPitchBtn');if(sp)sp.addEventListener('click',function(){stopPitch();});
+  var gc=$('genCertBtn');if(gc)gc.addEventListener('click',function(){generateCert();});
+  var pc=$('printCertBtn');if(pc)pc.addEventListener('click',function(){window.print();});
+  var sn=$('studentName');if(sn)sn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();generateCert();}});
+}
+function init(){
+  bindEvents();
+  selectProject(0);
+  if(window.speechSynthesis&&window.speechSynthesis.getVoices)window.speechSynthesis.getVoices();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+var langObserver=new MutationObserver(function(){
+  if(init._lang===document.documentElement.lang)return;
+  init._lang=document.documentElement.lang;rerenderAll();
+});
+langObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+</body>
+</html>
