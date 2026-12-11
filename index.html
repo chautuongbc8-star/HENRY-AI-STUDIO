@@ -81,6 +81,27 @@
     .krashen-core-rule span { display: block; color: #2f3650; font-size: 10px; font-weight: 800; line-height: 1.45; }
     .krashen-core-rule small { display: block; margin-top: 4px; color: #778096; font-size: 9px; line-height: 1.4; }
     .krashen-core-footer { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #e2e5fa; color: #434a67; font-size: 10px; line-height: 1.6; }
+    .member-stories-card { border: 1px solid #c7d2fe; background: #f4f7fb; box-shadow: 0 6px 20px #4f46e510; }
+    .member-stories-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .member-stories-head h2 { margin: 0; color: #24245f; font-size: 16px; line-height: 1.4; }
+    .member-stories-head p { max-width: 780px; margin: 7px 0 0; color: #5d6680; font-size: 11px; line-height: 1.6; }
+    .member-stories-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .member-story-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 14px; }
+    .member-story-filter { padding: 6px 10px; border: 1px solid #c7d2fe; border-radius: 999px; color: #4f46e5; background: #fff; font-size: 10px; font-weight: 750; cursor: pointer; }
+    .member-story-filter.active { border-color: #4f46e5; color: #fff; background: #4f46e5; }
+    .member-story-search { max-width: 260px; margin-left: auto; }
+    .member-stories-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+    .member-story-item { display: flex; flex-direction: column; gap: 8px; padding: 13px; border: 1px solid #e2e8f0; border-radius: 11px; background: #fff; }
+    .member-story-item h3 { margin: 0; font-size: 12px; line-height: 1.5; color: #24245f; }
+    .member-story-item p { margin: 0; flex: 1; color: #4b5568; font-size: 11px; line-height: 1.6; white-space: pre-wrap; }
+    .member-story-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .member-story-badge { padding: 3px 8px; border-radius: 999px; color: #fff; background: #4f46e5; font-size: 9px; font-weight: 800; }
+    .member-story-author { padding: 3px 8px; border-radius: 999px; color: #4338ca; background: #eef2ff; font-size: 9px; font-weight: 750; }
+    .member-story-form { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 10px; margin-top: 14px; padding: 13px; border: 1px solid #c7d2fe; border-radius: 11px; background: #fff; }
+    .member-story-form[hidden] { display: none; }
+    .ms-field-author, .ms-field-topic { grid-column: span 3; } .ms-field-role { grid-column: span 2; }
+    .ms-field-title, .ms-field-body { grid-column: span 12; } .ms-field-submit { grid-column: span 12; display: flex; gap: 7px; flex-wrap: wrap; }
+    .member-story-form textarea { min-height: 96px; resize: vertical; font-family: inherit; line-height: 1.6; }
     .ingest-standard-banner { display: grid; grid-template-columns: minmax(0,1fr) 220px; align-items: end; gap: 14px; margin: 13px 0 15px; padding: 12px 13px; border: 1px solid #c7d2fe; border-radius: 10px; background: #f7f7ff; }
     .ingest-standard-banner strong { display: block; color: #363b82; font-size: 11px; line-height: 1.5; }
     .ingest-standard-banner p { margin: 5px 0 0; color: #657187; font-size: 10px; line-height: 1.6; }
@@ -223,6 +244,8 @@
       .module-grid { grid-template-columns: 1fr; }
       .krashen-core-rules { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .krashen-core-header { flex-direction: column; }
+      .member-stories-grid { grid-template-columns: 1fr; }
+      .ms-field-author, .ms-field-topic, .ms-field-role, .member-story-search { grid-column: span 12; max-width: none; margin-left: 0; }
       .ingest-standard-banner { grid-template-columns: 1fr; }
       .blueprint-grid { grid-template-columns: 1fr; }
       .master-control-search, .master-control-filter, .smart-field-title, .smart-field-url, .smart-field-category, .smart-field-notes, .smart-field-tags, .smart-field-submit { grid-column: span 12; }
@@ -323,6 +346,7 @@
       "henry_flashcard_mistake_history",
       "henry_dictation_mistake_history",
       "henry_smart_link_hub",
+      "henry_member_stories",
       "henry-canva-url"
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
@@ -1045,6 +1069,74 @@
         </section>`;
     }
 
+    const memberStoryStorageKey = "henry_member_stories";
+    const memberStoryTopics = [
+      { value: "Pronunciation", vi: "Phát âm", en: "Pronunciation" },
+      { value: "Vocabulary", vi: "Từ vựng", en: "Vocabulary" },
+      { value: "Speaking Mindset", vi: "Tâm lý khi nói", en: "Speaking Mindset" },
+      { value: "Listening", vi: "Nghe hiểu", en: "Listening" },
+      { value: "Grammar", vi: "Ngữ pháp", en: "Grammar" },
+      { value: "Other", vi: "Khác", en: "Other" }
+    ];
+    const memberStoryRoles = ["Teacher", "Member"];
+    const defaultMemberStories = [
+      {
+        id: "member-story-lin-pronunciation", author: "Linh Nguyen", role: "Member", topic: "Pronunciation",
+        title: { vi: "Nghe theo cụm từ, phản xạ tự bật", en: "Listen in chunks, react on reflex" },
+        body: {
+          vi: "Mình bỏ cách nghe từng từ rời và chuyển sang bắt trọn cụm như “would you like to…”. Mỗi tối nghe lại 5 cụm ngắn, nhẩm theo nhịp rồi dùng ngay vào câu của mình — sau vài tuần, phản xạ nghe cụm bật lên rõ rệt ở lớp.",
+          en: "I stopped listening word by word and started capturing whole chunks like “would you like to…”. Every evening I replay five short chunks, shadow them in rhythm, then use them right away — after a few weeks, chunk-level listening reflexes improved noticeably in class."
+        },
+        createdAt: "2026-11-20T08:00:00.000Z", sample: true
+      },
+      {
+        id: "member-story-minh-vocabulary", author: "Minh Tran", role: "Teacher", topic: "Vocabulary",
+        title: { vi: "Nhớ từ qua bối cảnh đời thực", en: "Remember words through real-life context" },
+        body: {
+          vi: "Thay vì học thuộc danh sách từ rời, mình gắn mỗi từ với một cảnh đời thực: “run out of milk” khi đi siêu thị, “keep an eye on” khi trông em. Gặp lại cảnh đó là từ tự hiện ra, kèm cả cách dùng tự nhiên.",
+          en: "Instead of memorizing lists, I tie each word to a real-life scene: “run out of milk” at the supermarket, “keep an eye on” when watching my little brother. Seeing the scene again brings the word — and its natural usage — back automatically."
+        },
+        createdAt: "2026-11-27T08:00:00.000Z", sample: true
+      },
+      {
+        id: "member-story-huong-speaking", author: "Huong Pham", role: "Member", topic: "Speaking Mindset",
+        title: { vi: "Vượt ngại nói bằng câu ngắn mỗi ngày", en: "Beat speaking anxiety with short daily sentences" },
+        body: {
+          vi: "Trước đây mình sợ nói sai nên im lặng. Thầy Henry gợi ý: mỗi ngày nói 3 câu ngắn về ngày hôm đó, sai cũng được, miễn là mở miệng. Lỗi được sửa nhẹ nhàng ngay trong lúc nói nên mình bớt sợ — nói sai ít dần vì đã quen miệng.",
+          en: "I used to stay silent for fear of mistakes. Teacher Henry suggested: say three short sentences about your day every day — mistakes are fine, just open your mouth. Corrections come gently in the moment, so the fear fades; errors shrink as speaking becomes a habit."
+        },
+        createdAt: "2026-12-04T08:00:00.000Z", sample: true
+      }
+    ];
+
+    function isValidMemberStory(item) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+      const text = value => typeof value === "string" && Boolean(value.trim());
+      return text(item.id) && text(item.author) && memberStoryRoles.includes(item.role) &&
+        memberStoryTopics.some(topic => topic.value === item.topic) && text(item.createdAt) &&
+        item.title && text(item.title.vi) && text(item.title.en) &&
+        item.body && text(item.body.vi) && text(item.body.en);
+    }
+
+    function readMemberStories() {
+      let saved = null;
+      try { saved = localStorage.getItem(memberStoryStorageKey); }
+      catch (error) { console.error("Could not read Member Stories:", error); return { stories: [], readFailed: true }; }
+      if (saved === null) return { stories: defaultMemberStories.slice(), readFailed: false };
+      try {
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed) || parsed.some(item => !isValidMemberStory(item))) throw new TypeError("Saved Member Stories data has an invalid format.");
+        return { stories: parsed, readFailed: false };
+      } catch (error) {
+        console.error("Could not read Member Stories:", error);
+        return { stories: [], readFailed: true };
+      }
+    }
+
+    function saveMemberStories(stories) {
+      localStorage.setItem(memberStoryStorageKey, JSON.stringify(stories));
+    }
+
     function renderHome() {
       setActive("home");
       setBreadcrumb("home");
@@ -1056,6 +1148,39 @@
           </div>
           <div class="grid">
             ${renderCoreStandardCard()}
+            <section class="card span-12 member-stories-card" aria-labelledby="memberStoriesTitle">
+              <div class="member-stories-head">
+                <div>
+                  <p class="eyebrow">${localizedText("Chia sẻ từ cộng đồng HENRY EDUTECH", "Shared by the HENRY EDUTECH community")}</p>
+                  <h2 class="icon-heading" id="memberStoriesTitle">${iconSvg("users")} ${localizedText("Tips & Tricks — Câu Chuyện Thành Viên", "Member Stories & Learning Tips")}</h2>
+                  <p>${localizedText("Câu chuyện học tiếng Anh hiệu quả và mẹo thực chiến của giảng viên & thành viên — lọc nhanh theo chủ đề để tra cứu, hoặc chia sẻ bí quyết của bạn ngay tại đây.", "Effective English-learning stories and practical tips from teachers & members — filter by topic for quick reference, or share your own tip right here.")}</p>
+                </div>
+                <div class="member-stories-actions">
+                  <button class="button button-primary" id="toggleMemberStoryForm" type="button" aria-expanded="false" aria-controls="memberStoryForm">${iconSvg("plus")} <span class="lang-vi">+ Chia sẻ câu chuyện / mẹo</span><span class="lang-en">+ Share Story / Tip</span></button>
+                  <button class="button" id="exportMemberStories" type="button">${iconSvg("save")} <span class="lang-vi">Xuất JSON</span><span class="lang-en">Export JSON</span></button>
+                  <button class="button" id="importMemberStories" type="button"><span class="lang-vi">Nhập JSON</span><span class="lang-en">Import JSON</span></button>
+                  <input id="memberStoryImportFile" type="file" accept=".json,application/json" hidden>
+                </div>
+              </div>
+              <div class="member-story-filters" role="group" aria-label="Lọc câu chuyện theo chủ đề">
+                <button class="member-story-filter active" type="button" data-member-story-filter="" aria-pressed="true"><span class="lang-vi">Tất cả</span><span class="lang-en">All</span></button>
+                ${memberStoryTopics.slice(0, 3).map(topic => `<button class="member-story-filter" type="button" data-member-story-filter="${escapeHtml(topic.value)}" aria-pressed="false">${localizedText(topic.vi, topic.en)}</button>`).join("")}
+                <input class="text-field member-story-search" id="memberStorySearch" type="search" placeholder="Tìm theo từ khóa..." autocomplete="off" aria-label="Tìm câu chuyện theo từ khóa">
+              </div>
+              <form class="member-story-form" id="memberStoryForm" hidden novalidate>
+                <label class="ms-field-author"><span class="field-label">${localizedText("Tên tác giả", "Author name")}</span><input class="text-field" name="author" type="text" maxlength="80" required></label>
+                <label class="ms-field-role"><span class="field-label">${localizedText("Vai trò", "Role")}</span><select class="text-field" name="role"><option value="Member">Member</option><option value="Teacher">Teacher</option></select></label>
+                <label class="ms-field-topic"><span class="field-label">${localizedText("Chủ đề", "Topic")}</span><select class="text-field" name="topic">${memberStoryTopics.map(topic => `<option value="${escapeHtml(topic.value)}">${localizedText(topic.vi, topic.en)}</option>`).join("")}</select></label>
+                <label class="ms-field-title"><span class="field-label">${localizedText("Tiêu đề (VI) — bắt buộc · Title (EN) — optional", "Title (EN) — required · Tiêu đề (VI) — tùy chọn")}</span><input class="text-field" name="title" type="text" maxlength="160" required placeholder="Ví dụ: Nhớ từ qua bối cảnh đời thực"></label>
+                <label class="ms-field-body"><span class="field-label">${localizedText("Câu chuyện / mẹo của bạn (VI) — bắt buộc · bản EN được tạo tự động nếu để trống", "Your story / tip (EN) — required · the VI version is auto-generated if left blank")}</span><textarea class="text-field" name="body" maxlength="2000" required placeholder="Chia sẻ điều đã giúp bạn học hiệu quả hơn..."></textarea></label>
+                <label class="ms-field-title"><span class="field-label">${localizedText("Tiêu đề bản dịch (không bắt buộc)", "Translated title (optional)")}</span><input class="text-field" name="titleAlt" type="text" maxlength="160"></label>
+                <label class="ms-field-body"><span class="field-label">${localizedText("Bản dịch câu chuyện (không bắt buộc)", "Translated story (optional)")}</span><textarea class="text-field" name="bodyAlt" maxlength="2000"></textarea></label>
+                <div class="ms-field-submit"><button class="button button-primary" type="submit">${iconSvg("check")} <span class="lang-vi">Đăng lên Overview</span><span class="lang-en">Publish to Overview</span></button><button class="button" id="cancelMemberStoryForm" type="button"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button></div>
+                <p class="ingest-status" id="memberStoryStatus" role="status" aria-live="polite" style="grid-column:span 12;margin:0"></p>
+              </form>
+              <div class="member-stories-grid" id="memberStoryList"></div>
+              <p class="resource-empty" id="memberStoryEmpty" hidden></p>
+            </section>
             <section class="card span-12" aria-labelledby="directInputTitle">
               <div class="card-title"><div><h2 class="icon-heading" id="directInputTitle">${iconSvg("inbox")} Trạm Nạp Nguyên Liệu Thô · Chuẩn hóa &amp; Phân tầng</h2><p>Nhận nhiều kiểu văn bản thô, lọc nhiễu, tách Appendix và xem trước dữ liệu theo schema chuẩn trước khi đồng bộ.</p></div></div>
               <div class="ingest-tabs" role="tablist" aria-label="Loại dữ liệu cần nạp">
@@ -1148,8 +1273,127 @@
       target.querySelectorAll("[data-open-module]").forEach(button => button.addEventListener("click", () => openModule(button.dataset.openModule)));
     }
 
+    function bindMemberStories() {
+      const list = document.getElementById("memberStoryList");
+      const emptyState = document.getElementById("memberStoryEmpty");
+      const form = document.getElementById("memberStoryForm");
+      const status = document.getElementById("memberStoryStatus");
+      const searchInput = document.getElementById("memberStorySearch");
+      const toggleButton = document.getElementById("toggleMemberStoryForm");
+      if (!list || !form || !status) return;
+      const loaded = readMemberStories();
+      let stories = loaded.stories;
+      let readFailed = loaded.readFailed;
+      let activeFilter = "";
+      const setStatus = (message, isError) => { status.textContent = message; status.classList.toggle("error", Boolean(isError)); };
+      const topicLabel = value => memberStoryTopics.find(topic => topic.value === value) || { value, vi: value, en: value };
+      const renderStories = () => {
+        const query = normalizeTextKey(searchInput ? searchInput.value : "");
+        const visible = stories.filter(item =>
+          (!activeFilter || item.topic === activeFilter) &&
+          (!query || normalizeTextKey([item.author, item.role, item.topic, item.title.vi, item.title.en, item.body.vi, item.body.en].join(" ")).includes(query)));
+        list.innerHTML = visible.map(item => `
+          <article class="member-story-item">
+            <div class="member-story-meta"><span class="member-story-badge">${localizedText(topicLabel(item.topic).vi, topicLabel(item.topic).en)}</span><span class="member-story-author">${escapeHtml(item.author)} · ${escapeHtml(item.role)}</span>${item.sample ? `<span class="member-story-author">${localizedText("Mẫu", "Sample")}</span>` : ""}</div>
+            <h3>${localizedText(item.title.vi, item.title.en)}</h3>
+            <p>${localizedText(item.body.vi, item.body.en)}</p>
+          </article>`).join("");
+        emptyState.hidden = visible.length > 0;
+        emptyState.textContent = readFailed
+          ? "Không thể hiển thị câu chuyện vì dữ liệu đã lưu không đọc được."
+          : stories.length ? "Không có câu chuyện khớp với bộ lọc hiện tại." : "Chưa có câu chuyện nào. Hãy là người đầu tiên chia sẻ!";
+      };
+      const setFormVisible = visible => {
+        form.hidden = !visible;
+        toggleButton.setAttribute("aria-expanded", String(visible));
+        if (visible) form.elements.namedItem("author").focus();
+      };
+      toggleButton.addEventListener("click", () => setFormVisible(form.hidden));
+      document.getElementById("cancelMemberStoryForm").addEventListener("click", () => { form.reset(); setFormVisible(false); setStatus("", false); });
+      content.querySelectorAll("[data-member-story-filter]").forEach(button => button.addEventListener("click", () => {
+        activeFilter = button.dataset.memberStoryFilter;
+        content.querySelectorAll("[data-member-story-filter]").forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        renderStories();
+      }));
+      if (searchInput) searchInput.addEventListener("input", renderStories);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (readFailed) { setStatus("Không thể lưu khi dữ liệu hiện tại chưa đọc được; hãy xuất/sao lưu hoặc nhập lại trước.", true); return; }
+        const author = form.elements.namedItem("author").value.trim();
+        const role = form.elements.namedItem("role").value;
+        const topic = form.elements.namedItem("topic").value;
+        const title = form.elements.namedItem("title").value.trim();
+        const body = form.elements.namedItem("body").value.trim();
+        const titleAlt = form.elements.namedItem("titleAlt").value.trim();
+        const bodyAlt = form.elements.namedItem("bodyAlt").value.trim();
+        if (!author || !title || !body || !memberStoryRoles.includes(role) || !memberStoryTopics.some(item => item.value === topic)) {
+          setStatus("Vui lòng nhập tác giả, tiêu đề và nội dung, đồng thời chọn vai trò/chủ đề hợp lệ.", true); return;
+        }
+        const isEnglish = document.documentElement.lang === "en";
+        const story = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`, author, role, topic,
+          title: isEnglish ? { vi: titleAlt || title, en: title } : { vi: title, en: titleAlt || title },
+          body: isEnglish ? { vi: bodyAlt || body, en: body } : { vi: body, en: bodyAlt || body },
+          createdAt: new Date().toISOString()
+        };
+        const nextStories = [story, ...stories];
+        try {
+          saveMemberStories(nextStories);
+          stories = nextStories; readFailed = false;
+          form.reset(); setFormVisible(false);
+          activeFilter = ""; searchInput.value = "";
+          content.querySelectorAll("[data-member-story-filter]").forEach(item => {
+            const selected = item.dataset.memberStoryFilter === "";
+            item.classList.toggle("active", selected); item.setAttribute("aria-pressed", String(selected));
+          });
+          renderStories();
+          setStatus("Đã đăng câu chuyện lên Overview và lưu trên thiết bị này.", false);
+          showToast("Đã đăng câu chuyện thành công.");
+        } catch (error) {
+          console.error("Could not save Member Story:", error);
+          setStatus("Không thể lưu câu chuyện trong localStorage.", true);
+        }
+      });
+      document.getElementById("exportMemberStories").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ schemaVersion: 1, exportedAt: new Date().toISOString(), stories }, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url; link.download = "member-stories.json";
+        document.body.append(link); link.click(); link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus("Đã xuất member-stories.json.", false);
+      });
+      const importFile = document.getElementById("memberStoryImportFile");
+      document.getElementById("importMemberStories").addEventListener("click", () => importFile.click());
+      importFile.addEventListener("change", async () => {
+        const file = importFile.files && importFile.files[0];
+        importFile.value = "";
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          const incoming = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.stories) ? parsed.stories : null;
+          if (!incoming || incoming.some(item => !isValidMemberStory(item))) throw new TypeError("Invalid Member Stories JSON.");
+          saveMemberStories(incoming);
+          stories = incoming; readFailed = false;
+          renderStories();
+          setStatus("Đã nhập " + incoming.length + " câu chuyện từ JSON.", false);
+          showToast("Đã nhập câu chuyện từ JSON.");
+        } catch (error) {
+          console.error("Could not import Member Stories:", error);
+          setStatus("Tệp JSON không hợp lệ; dữ liệu hiện tại được giữ nguyên.", true);
+        }
+      });
+      if (readFailed) setStatus("Không thể đọc câu chuyện đã lưu; dữ liệu có thể bị lỗi hoặc trình duyệt chặn localStorage.", true);
+      renderStories();
+    }
+
     function bindHomeActions() {
       bindDirectInput();
+      bindMemberStories();
       document.getElementById("refreshModules").addEventListener("click", async () => {
         if (window.location.protocol === "file:") {
           const picker = document.getElementById("moduleFolderPicker");
