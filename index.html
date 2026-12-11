@@ -361,6 +361,23 @@
     .bespoke-panel-actions .top-status { align-items:center; }
     body.clean-view .bespoke-wrap, body.clean-view #publishBundle, body.clean-view #bespokeApply, body.clean-view .top-status { display:none !important; }
     body.clean-view .topbar-tools { margin-left:auto; }
+    body.clean-client-view .commander-return, body.clean-client-view #commanderReturnBtn { display:none !important; }
+    body.clean-client-view .bespoke-banner, body.clean-client-view #bespokeGeneratedLink, body.clean-client-view .side-footer { display:none !important; }
+    .order-ready-card { max-width:720px; margin:28px auto 0; padding:30px 26px 26px; border:1px solid #c7d2fe; border-top:6px solid #4f46e5; border-radius:20px; background:linear-gradient(160deg,#ffffff,#eef2ff); box-shadow:0 18px 44px #312e8122; text-align:center; animation:enter .25s ease both; }
+    .order-ready-status { display:inline-block; padding:7px 14px; border-radius:999px; color:#065f46; background:#d1fae5; border:1px solid #6ee7b7; font-size:11px; font-weight:900; letter-spacing:.06em; }
+    .order-ready-title { margin:16px 0 6px; color:#312e81; font-size:clamp(22px,4vw,32px); letter-spacing:.08em; }
+    .order-ready-for { margin:0; color:#374151; font-size:15px; }
+    .order-ready-for strong { color:#4f46e5; }
+    .order-ready-meta { margin:8px 0 0; color:#6b7280; font-size:11px; font-weight:750; line-height:1.6; }
+    .order-ready-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:20px 0 16px; }
+    .order-ready-chip { min-height:44px; padding:10px 16px; border:1px solid #a5b4fc; border-radius:999px; color:#312e81; background:#fff; font-size:12px; font-weight:850; cursor:pointer; }
+    .order-ready-chip:hover, .order-ready-chip:focus-visible { border-color:#4f46e5; color:#fff; background:#4f46e5; }
+    .order-ready-chip.is-disabled { cursor:default; }
+    .order-ready-launch { width:100%; min-height:58px; padding:16px 20px; border:0; border-radius:999px; color:#fff; background:linear-gradient(90deg,#f97316,#7c3aed); font-size:16px; font-weight:900; box-shadow:0 12px 28px #7c3aed40; cursor:pointer; }
+    .order-ready-launch:hover { filter:brightness(1.08); }
+    .order-ready-launch:disabled { opacity:.5; cursor:not-allowed; }
+    .order-ready-first { margin:12px 0 0; color:#6b7280; font-size:11px; font-weight:700; }
+    @media (max-width:620px) { .order-ready-card { margin-top:14px; padding:22px 16px; } .order-ready-chip { flex:1 1 42%; } .order-ready-launch { font-size:15px; } }
     .bespoke-panel select, .bespoke-panel input[type="date"] { width:100%; margin:3px 0 8px; box-sizing:border-box; min-height:32px; padding:6px 8px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#fff; font-size:10px; font-weight:700; }
     .bespoke-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .gate-card { max-width:640px; margin:40px auto; padding:28px; border:1px solid #c7d2fe; border-top:5px solid #4f46e5; border-radius:14px; background:#fff; text-align:center; box-shadow:0 10px 30px #4f46e515; }
@@ -814,6 +831,16 @@
     document.addEventListener("DOMContentLoaded", () => {
       const b = document.getElementById("commanderReturnBtn");
       if (b) b.addEventListener("click", requestCommanderReturn);
+      const brandEl = document.querySelector(".brand");
+      if (brandEl) {
+        let logoTaps = 0, logoLastTap = 0;
+        brandEl.addEventListener("click", () => {
+          const now = Date.now();
+          logoTaps = now - logoLastTap < 900 ? logoTaps + 1 : 1;
+          logoLastTap = now;
+          if (logoTaps >= 3) { logoTaps = 0; requestCommanderReturn(); }
+        });
+      }
       const ok = document.getElementById("commanderPinSubmit");
       if (ok) ok.addEventListener("click", submitCommanderPin);
       const cancel = document.getElementById("commanderPinCancel");
@@ -1704,6 +1731,7 @@
       const state = readBespokeState();
       document.body.dataset.bespokeMode = state.mode;
       document.body.classList.toggle("clean-view", state.mode !== "commander");
+      document.body.classList.toggle("clean-client-view", state.mode !== "commander");
       const select = document.getElementById("bespokeMode");
       const input = document.getElementById("bespokeClientName");
       const panelName = document.getElementById("bespokePanelName");
@@ -1899,8 +1927,39 @@
       </section>`;
     }
 
+    function bespokeOrderEntries(state) {
+      const shortLabels = { flashcard: "Flashcard", dictation: "Dictation", student: "Student", exam: "Exam Generator", arena: "Arena", steam: "STEAM Lab", live: "Live Class" };
+      const unitSuffix = { all: "", "u1-2": " • Unit 1–2", "u1-4": " • Unit 1–4" }[sanitizeBespokeUnits(state.units)] || "";
+      return bespokeAllMods.filter(key => bespokeModFiles[key] && state.mods.includes(key)).map(key => {
+        const file = bespokeModFiles[key];
+        const mod = availableModules.find(m => m.file.toLowerCase() === file.toLowerCase()) || {};
+        const suffix = (key === "flashcard" || key === "dictation") ? unitSuffix : "";
+        return { key, file, name: mod.name || file, badge: (shortLabels[key] || bespokeModLabels[key] || key) + suffix };
+      });
+    }
+    function renderBespokeOrderReadyCard() {
+      const state = readBespokeState();
+      setActive("home");
+      setBreadcrumb("home");
+      const who = state.name || bespokePersonaLabels[state.mode] || state.mode;
+      const entries = bespokeOrderEntries(state);
+      const first = entries[0] || null;
+      const metaLabel = document.documentElement.lang === "en" ? "Expiry" : "Hết hạn";
+      const meta = [bespokePersonaLabels[state.mode] || state.mode, bespokeTierLabel(state.tier), bespokeUnitsLabel(state.units), state.exp ? `${metaLabel}: ${state.exp}` : ""].filter(Boolean).join(" • ");
+      content.innerHTML = `<section class="view"><div class="order-ready-card">
+        <span class="order-ready-status">${localizedText("● ORDER READY / GÓI HỌC TẬP & CÔNG CỤ ĐÃ SẴN SÀNG", "● ORDER READY / YOUR LEARNING & TOOL PACKAGE IS READY")}</span>
+        <h1 class="order-ready-title">${localizedText("THẺ KÍCH HOẠT GÓI ORDER ĐỘC BẢN", "BESPOKE ORDER READY CARD")}</h1>
+        <p class="order-ready-for">${localizedText("Chuẩn bị độc bản dành riêng cho:", "Prepared Exclusively for:")} <strong>${escapeHtml(who)}</strong></p>
+        <p class="order-ready-meta">${escapeHtml(meta)}${state.note ? `<br>${escapeHtml(state.note)}` : ""}</p>
+        <div class="order-ready-chips">${entries.map(e => `<button type="button" class="order-ready-chip" data-order-module="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}">${escapeHtml(e.badge)}</button>`).join("")}</div>
+        <button type="button" class="order-ready-launch" id="orderReadyLaunch" ${first ? `data-order-module="${escapeHtml(first.file)}"` : "disabled"}>${localizedText("🚀 Kích Hoạt & Chiến Luôn / Launch Now", "🚀 Launch Now — Activate & Go")}</button>
+        <p class="order-ready-first">${first ? `${localizedText("Mở thẳng module đầu tiên:", "Opens your first module:")} ${escapeHtml(first.name)}` : localizedText("Gói này chưa được cấp module nào — vui lòng liên hệ Admin.", "No module is licensed in this package yet — please contact Admin.")}</p>
+      </div></section>`;
+      content.querySelectorAll("[data-order-module]").forEach(btn => btn.addEventListener("click", () => openModule(btn.dataset.orderModule)));
+    }
     function renderHome() {
       if (isBespokeExpired()) { renderExpiryGate(); return; }
+      if (document.body.classList.contains("clean-client-view") || readBespokeState().mode !== "commander") { renderBespokeOrderReadyCard(); return; }
       setActive("home");
       setBreadcrumb("home");
       content.innerHTML = `
