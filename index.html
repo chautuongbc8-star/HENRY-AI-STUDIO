@@ -333,6 +333,19 @@
     @media (max-width: 620px) { .bespoke-mod-grid { grid-template-columns: 1fr; } .bespoke-panel { right: -8px; } }
     .bespoke-share { height:36px; min-height:36px; padding:0 14px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:11px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
     .bespoke-share:hover { background:#0f766e; }
+    .bespoke-generate { height:36px; min-height:36px; padding:0 14px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:11px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
+    .bespoke-generate:hover { background:#0f766e; }
+    .bespoke-preview-btn { height:36px; min-height:36px; padding:0 12px; border:1px solid #4f46e5; border-radius:999px; color:#4f46e5; background:#eef2ff; font-size:10px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
+    .bespoke-preview-btn:hover { background:#e0e7ff; }
+    .bespoke-share-box { display:flex; gap:6px; margin:3px 0 10px; }
+    .bespoke-share-input { flex:1; min-width:0; padding:8px 10px; border:1px solid #0d9488; border-radius:8px; color:#0f766e; background:#f0fdfa; font-size:10px; font-weight:700; }
+    .bespoke-share-input:focus { outline:2px solid #5eead4; }
+    .bespoke-share-input.is-ready { border-width:2px; box-shadow:0 0 0 3px #99f6e433; }
+    .bespoke-copy-mini { flex:0 0 auto; padding:0 14px; border:1px solid #0d9488; border-radius:8px; color:#fff; background:#0d9488; font-size:10px; font-weight:850; cursor:pointer; }
+    .bespoke-copy-mini:hover { background:#0f766e; }
+    .exit-preview-btn { position:fixed; top:70px; right:14px; z-index:300; display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 16px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:11px; font-weight:850; box-shadow:0 10px 24px rgba(13,148,136,.35); cursor:pointer; }
+    .exit-preview-btn[hidden] { display:none; }
+    .exit-preview-btn:hover { background:#0f766e; }
     .sidebar-toggle { display:none; align-items:center; gap:6px; min-height:32px; padding:6px 12px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#ffffff; font-size:11px; font-weight:850; cursor:pointer; }
     .bespoke-panel-actions { position: sticky; bottom: 0; flex: 0 0 auto; flex-shrink: 0; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:0; padding:10px 16px; background:#fff; border-top:1px solid #e2e8f0; z-index:1; }
     .bespoke-panel-actions .publish-bundle-button { height:36px; min-height:36px; padding:0 14px; border-radius:999px; white-space:nowrap; line-height:1.2; }
@@ -363,7 +376,8 @@
       .bespoke-controls { flex-wrap:nowrap; gap:6px; width:auto; }
       .bespoke-select { flex:1 1 120px; min-width:0; max-width:170px; min-height:36px; height:36px; }
       .bespoke-controls .bespoke-name { display:none; }
-      .bespoke-share { flex:0 0 auto; min-height:36px; height:36px; font-size:11px; }
+      .bespoke-share { flex:0 0 auto; min-height:36px; height:36px; font-size:10px; padding:0 10px; }
+      .bespoke-preview-btn { flex:0 0 auto; min-height:36px; height:36px; font-size:10px; padding:0 10px; }
       .bespoke-apply, .bespoke-modules-btn { flex:0 0 auto; min-height:36px; height:36px; }
       .bespoke-panel { position:absolute; top:calc(100% + 10px); right:0; width:min(440px,92vw); margin-top:0; box-shadow:0 18px 40px #312e8126; }
       .bespoke-banner { margin:10px 12px 0; font-size:11px; }
@@ -508,12 +522,13 @@
             </select>
             <input class="bespoke-name sr-only-topbar-name" id="bespokeClientName" type="text" maxlength="120" autocomplete="off" placeholder="Tên đối tượng / Client name" aria-hidden="true" tabindex="-1">
             <button class="bespoke-modules-btn" id="bespokeModulesBtn" type="button" aria-expanded="false" aria-controls="bespokePanel"><span class="lang-vi">Customize</span><span class="lang-en">Customize</span></button>
-            <button class="bespoke-share" id="bespokeCopyShare" type="button">Copy Share Link</button>
+            <button class="bespoke-share" id="bespokeCopyShare" type="button" title="Tạo link cho khách & sao chép — Admin vẫn ở Commander"><span class="lang-vi">Tạo &amp; Sao chép Link Chia Sẻ</span><span class="lang-en">Generate &amp; Copy Share Link</span></button>
+            <button class="bespoke-preview-btn" id="bespokePreviewBtn" type="button" title="Xem thử giao diện học viên/đối tác"><span class="lang-vi">Xem thử</span><span class="lang-en">Preview View</span></button>
           </form>
           <section class="bespoke-panel" id="bespokePanel" hidden aria-label="Customize Modules">
             <div class="bespoke-panel-head">
               <h3><span class="lang-vi">Customize Modules — Tinh chỉnh theo đối tượng</span><span class="lang-en">Customize Modules</span></h3>
-              <p class="helper"><span class="lang-vi">Gói hồ sơ tự động tick sẵn; Admin tích thêm/bỏ bớt theo đánh giá thực tế, rồi bấm Apply &amp; Copy Bespoke Link.</span><span class="lang-en">Persona presets pre-tick modules; adjust freely, then Apply &amp; Copy Bespoke Link.</span></p>
+              <p class="helper"><span class="lang-vi">Gói hồ sơ tự động tick sẵn; Admin tích thêm/bỏ bớt theo đánh giá thực tế, rồi bấm Generate &amp; Copy Share Link để lấy link gửi khách (Admin vẫn ở Commander), hoặc Preview View để xem thử giao diện học viên.</span><span class="lang-en">Persona presets pre-tick modules; adjust freely, then Generate &amp; Copy Share Link to get the client link (Admin stays in Commander), or Preview View to preview the learner interface.</span></p>
             </div>
             <div class="bespoke-panel-body">
               <div class="bespoke-mod-grid" id="bespokeModGrid"></div>
@@ -534,9 +549,16 @@
                 <input class="bespoke-name" id="bespokeCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••"></div>
               </div>
               <input class="bespoke-preview" id="bespokePreview" type="text" readonly aria-label="Bespoke URL preview">
+              <label class="flabel" for="bespokeShareLink"><span class="lang-vi">Đường link chia sẻ cho khách (bấm Generate để tạo)</span><span class="lang-en">Share link for client (press Generate to create)</span></label>
+              <div class="bespoke-share-box">
+                <input class="bespoke-share-input" id="bespokeShareLink" type="text" readonly placeholder="Chưa tạo link — bấm Generate & Copy Share Link" aria-label="Share link for client">
+                <button class="bespoke-copy-mini" id="bespokeCopyGenerated" type="button"><span class="lang-vi">Sao chép</span><span class="lang-en">Copy</span></button>
+              </div>
             </div>
             <div class="bespoke-panel-actions">
-              <button class="bespoke-apply" id="bespokeApply" type="button"><span class="lang-vi">Apply</span><span class="lang-en">Apply</span></button>
+              <button class="bespoke-generate" id="bespokeGenerate" type="button" title="Tạo link gửi khách & tự động sao chép — Admin vẫn ở Commander"><span class="lang-vi">Tạo &amp; Sao chép Link Chia Sẻ</span><span class="lang-en">Generate &amp; Copy Share Link</span></button>
+              <button class="bespoke-preview-btn" id="bespokePreviewPanelBtn" type="button" title="Xem thử giao diện học viên/đối tác — bấm Exit Preview để quay về Commander"><span class="lang-vi">Xem thử</span><span class="lang-en">Preview View</span></button>
+              <button class="bespoke-apply" id="bespokeApply" type="button" hidden aria-hidden="true"><span class="lang-vi">Apply</span><span class="lang-en">Apply</span></button>
               <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> <span class="lang-vi">Xuất Gói Đồng Bộ</span><span class="lang-en">Export Publish Bundle</span></button>
               <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
             </div>
@@ -549,6 +571,7 @@
       <main class="content" id="content"></main>
     </div>
   </div>
+  <button class="exit-preview-btn" id="exitPreviewBtn" type="button" hidden title="Quay về Tổng Hành Dinh — Commander"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg> Exit Preview -&gt; Commander</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="henry-i18n.js"></script>
   <script src="03-CONG-CU-GIANG-DAY/data-vocab.js"></script>
@@ -626,6 +649,8 @@
       investor: bespokeAllMods.slice()
     };
     const bespokePersonaLabels = { commander: "Commander (Full System)", a0a1: "Student A0–A1 (Foundation)", a2b1: "Student A2–B1 (Exam & Core)", b2c1: "Student B2–C1 (Practical Mastery)", school: "School / B2B Partner", investor: "Investor Executive Showcase" };
+    let bespokePreviewActive = false;
+    let bespokeGeneratedUrl = "";
     function sanitizeBespokeMods(raw) {
       const list = Array.isArray(raw) ? raw : String(raw || "").split(",").map(v => v.trim()).filter(Boolean);
       const valid = list.filter(v => bespokeAllMods.includes(v));
@@ -691,6 +716,16 @@
       if (i) i.value = "";
       const e = document.getElementById("commanderPinError");
       if (e) e.textContent = "";
+    }
+    function syncExitPreviewButton() {
+      const btn = document.getElementById("exitPreviewBtn");
+      if (!btn) return;
+      btn.hidden = !(bespokePreviewActive && isCommanderAdmin());
+    }
+    function exitBespokePreview() {
+      bespokePreviewActive = false;
+      restoreCommanderMode();
+      syncExitPreviewButton();
     }
     function restoreCommanderMode() {
       try { sessionStorage.setItem(COMMANDER_ADMIN_KEY, "1"); } catch (e) {}
@@ -1677,7 +1712,7 @@
       refreshOpenModuleDrip();
       const frame = document.getElementById("moduleFrame");
       if (!frame || !frame.contentWindow) return;
-      const state = readBespokeState();
+      const state = bespokePreviewActive ? readBespokePanelState() : readBespokeState();
       if (state.mode === "commander" || !state.name) return;
       try {
         const doc = frame.contentWindow.document;
@@ -1715,13 +1750,56 @@
       const code = (((document.getElementById("bespokeCode") || {}).value || "").trim());
       return { mode, name, note, mods, units, exp, tier, code };
     }
-    async function copyShareLink() {
+    function showGeneratedShareLink(url) {
+      bespokeGeneratedUrl = url;
+      const input = document.getElementById("bespokeShareLink");
+      if (input) {
+        input.value = url;
+        input.classList.add("is-ready");
+        input.focus();
+        input.select();
+      }
+      const preview = document.getElementById("bespokePreview");
+      if (preview) preview.value = url;
+      const panel = document.getElementById("bespokePanel");
+      if (panel) panel.hidden = false;
+      const panelBtn = document.getElementById("bespokeModulesBtn");
+      if (panelBtn) panelBtn.setAttribute("aria-expanded", "true");
+      return input;
+    }
+    async function generateShareLink() {
       const state = readBespokePanelState();
       const url = buildBespokeUrl(state);
-      const ok = await copyBespokeLink(url);
+      showGeneratedShareLink(url);
+      const copied = await copyBespokeLink(url);
       const isEnglish = document.documentElement.lang === "en";
-      showToast(ok ? "Copied Bespoke Link!" : (isEnglish ? "Copy failed — open Modules / Options to copy the preview link." : "Chưa sao chép được — mở Modules / Tùy chọn để lấy link xem trước."));
-      return ok;
+      showToast(copied
+        ? (isEnglish ? "Share link generated & copied — you stay in Commander." : "Đã tạo & sao chép link chia sẻ — Admin vẫn ở Tổng Hành Dinh (Commander).")
+        : (isEnglish ? "Link generated below — copy manually (clipboard blocked)." : "Đã tạo link ở khung bên dưới — nhân bản thủ công (trình duyệt chặn clipboard)."));
+      return copied;
+    }
+    async function copyShareLink() { return generateShareLink(); }
+    async function enterBespokePreview() {
+      const state = readBespokePanelState();
+      if (state.mode === "commander") {
+        showToast(document.documentElement.lang === "en" ? "Choose a student/partner profile first, then Preview View." : "Hãy chọn gói Học viên/Đối tác trước, rồi bấm Xem thử.");
+        return;
+      }
+      try { sessionStorage.setItem(COMMANDER_ADMIN_KEY, "1"); } catch (e) {}
+      bespokePreviewActive = true;
+      persistBespoke(state);
+      let url = buildBespokeUrl(state);
+      try { window.history.replaceState(null, "", url); } catch (e) {}
+      showGeneratedShareLink(url);
+      syncBespokeBanner();
+      applyBespokeSidebar();
+      syncBespokeToOpenModule(true);
+      syncExitPreviewButton();
+      if (activeView === "home") renderHome();
+      else if (activeView === "resources") renderResources();
+      else if (activeView && activeView !== "home" && activeView !== "resources") openModule(activeView);
+      const isEnglish = document.documentElement.lang === "en";
+      showToast(isEnglish ? "Previewing client view — press Exit Preview -> Commander to return." : "Đang xem thử giao diện khách — bấm Exit Preview -> Commander để quay về Tổng Hành Dinh.");
     }
     function renderExpiryGate() {
       const state = readBespokeState();
@@ -1753,25 +1831,7 @@
         }
       });
     }
-    async function applyBespoke() {
-      const state = readBespokePanelState();
-      const { mode, name } = state;
-      persistBespoke(state);
-      let url = "";
-      try { url = buildBespokeUrl(state); window.history.replaceState(null, "", url); } catch (e) { url = buildBespokeUrl(state); }
-      syncBespokeBanner();
-      applyBespokeSidebar();
-      syncBespokeToOpenModule(true);
-      if (activeView === "home") renderHome();
-      else if (activeView === "resources") renderResources();
-      const copied = await copyBespokeLink(url);
-      const isEnglish = document.documentElement.lang === "en";
-      showToast(mode === "commander"
-        ? (isEnglish ? "Commander (Full System) restored. Bespoke link copied." : "Đã về Commander (Full System). Đã sao chép link độc bản.")
-        : copied
-          ? (isEnglish ? `Bespoke link copied for: ${name || bespokePersonaLabels[mode]}` : `Đã sao chép link độc bản cho: ${name || bespokePersonaLabels[mode]}`)
-          : (isEnglish ? "Bespoke applied — copy the link in Modules / Options." : "Đã áp dụng độc bản — hãy sao chép link trong Modules / Tùy chọn."));
-    }
+    async function applyBespoke() { return enterBespokePreview(); }
     function renderInvestorCard() {
       const state = readBespokeState();
       if (state.mode !== "investor") return "";
@@ -3023,10 +3083,14 @@
       const name = String(file || "").toLowerCase();
       if (!/(flashcard|dictation)/.test(name)) return "";
       const state = readBespokeState();
-      if (state.mode === "commander") return "&units=all&mode=commander";
-      const units = sanitizeBespokeUnits(state.units);
-      const locked = units === "u1-2" ? "2" : units === "u1-4" ? "4" : "all";
-      return `&units=${locked}&mode=${encodeURIComponent(state.mode || "student")}`;
+      const params = new URLSearchParams();
+      params.set("mode", state.mode || "commander");
+      params.set("units", sanitizeBespokeUnits(state.units));
+      if (state.name) params.set("name", state.name);
+      params.set("tier", sanitizeBespokeTier(state.tier));
+      const exp = sanitizeBespokeExp(state.exp);
+      if (exp) params.set("exp", exp);
+      return "&" + params.toString();
     }
     function refreshOpenModuleDrip() {
       const frame = document.getElementById("moduleFrame");
@@ -3036,7 +3100,8 @@
         const file = decodeURIComponent(cur.pathname.split("/").pop() || "");
         if (!/(flashcard|dictation)/i.test(file)) return;
         const want = new URLSearchParams(bespokeDripParams(file).replace(/^&/, ""));
-        if (cur.searchParams.get("units") === (want.get("units") || "") && cur.searchParams.get("mode") === (want.get("mode") || "")) return;
+        const sameParam = (key) => (cur.searchParams.get(key) || "") === (want.get(key) || "");
+        if (sameParam("mode") && sameParam("units") && sameParam("name") && sameParam("tier") && sameParam("exp")) return;
         frame.src = `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${bespokeDripParams(file)}`;
       } catch (e) { /* ignore */ }
     }
@@ -3114,6 +3179,23 @@
     initBespokeFromUrl();
     const bespokeShareBtn = document.getElementById("bespokeCopyShare");
     if (bespokeShareBtn) bespokeShareBtn.addEventListener("click", () => { copyShareLink(); });
+    const bespokeGenerateBtn = document.getElementById("bespokeGenerate");
+    if (bespokeGenerateBtn) bespokeGenerateBtn.addEventListener("click", () => { generateShareLink(); });
+    const bespokePreviewTopBtn = document.getElementById("bespokePreviewBtn");
+    if (bespokePreviewTopBtn) bespokePreviewTopBtn.addEventListener("click", () => { enterBespokePreview(); });
+    const bespokePreviewPanelBtn = document.getElementById("bespokePreviewPanelBtn");
+    if (bespokePreviewPanelBtn) bespokePreviewPanelBtn.addEventListener("click", () => { enterBespokePreview(); });
+    const bespokeCopyGeneratedBtn = document.getElementById("bespokeCopyGenerated");
+    if (bespokeCopyGeneratedBtn) bespokeCopyGeneratedBtn.addEventListener("click", async () => {
+      const input = document.getElementById("bespokeShareLink");
+      const url = bespokeGeneratedUrl || (input ? input.value.trim() : "");
+      if (!url) { showToast(document.documentElement.lang === "en" ? "Press Generate & Copy Share Link first." : "Hãy bấm Generate & Copy Share Link trước."); return; }
+      const copied = await copyBespokeLink(url);
+      if (input) { input.focus(); input.select(); }
+      showToast(copied ? "Copied Share Link!" : (document.documentElement.lang === "en" ? "Copy failed — link is selected, press Ctrl+C." : "Chưa sao chép được — link đã được chọn, hãy bấm Ctrl+C."));
+    });
+    const exitPreviewBtn = document.getElementById("exitPreviewBtn");
+    if (exitPreviewBtn) exitPreviewBtn.addEventListener("click", exitBespokePreview);
     const bespokeApplyBtn = document.getElementById("bespokeApply");
     if (bespokeApplyBtn) bespokeApplyBtn.addEventListener("click", () => { applyBespoke(); });
     const sidebarToggle = document.getElementById("sidebarToggle");
@@ -3132,7 +3214,7 @@
       }
     });
     const bespokeForm = document.getElementById("bespokeForm");
-    if (bespokeForm) bespokeForm.addEventListener("submit", event => { event.preventDefault(); applyBespoke(); });
+    if (bespokeForm) bespokeForm.addEventListener("submit", event => { event.preventDefault(); generateShareLink(); });
     const bespokeModeSelect = document.getElementById("bespokeMode");
     if (bespokeModeSelect) bespokeModeSelect.addEventListener("change", () => {
       if (bespokeModeSelect.value === "commander") { restoreCommanderMode(); return; }
@@ -3177,6 +3259,7 @@
     });
     if (bespokeModeSelect) bespokeModeSelect.addEventListener("change", syncBespokePreview);
     syncBespokeBanner();
+    syncExitPreviewButton();
 
     mainNav.querySelector('[data-view="home"]').addEventListener("click", renderHome);
     mainNav.querySelector('[data-view="resources"]').addEventListener("click", renderResources);
