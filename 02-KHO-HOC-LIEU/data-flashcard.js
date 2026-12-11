@@ -1,4 +1,5 @@
 window.FLASHCARD_DATA = {
+  "DATA_VERSION": "2026.12.11.v2",
   "units": [
     {
       "key": "1",
