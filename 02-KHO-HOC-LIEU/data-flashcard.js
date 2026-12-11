@@ -1091,6 +1091,531 @@ window.FLASHCARD_DATA = {
           "example": "Some factories release toxic chemicals into rivers."
         }
       ]
+    },
+    {
+      "key": "8",
+      "title": "Unit 8: Shopping",
+      "badge": "Unit 8",
+      "words": [
+        {
+          "id": 1,
+          "word": "access",
+          "ipa": "/ˈækses/",
+          "meaning": "(n) — nguồn để tiếp cận, lối vào",
+          "example": "This shop provides easy access to fresh local products."
+        },
+        {
+          "id": 2,
+          "word": "addicted",
+          "ipa": "/əˈdɪktɪd/",
+          "meaning": "(adj) — say mê, nghiện",
+          "example": "Some teenagers are addicted to online shopping."
+        },
+        {
+          "id": 3,
+          "word": "advertisement",
+          "ipa": "/ədˈvɜːtɪsmənt/",
+          "meaning": "(n) — quảng cáo",
+          "example": "I saw an advertisement for a new shopping centre."
+        },
+        {
+          "id": 4,
+          "word": "bargain",
+          "ipa": "/ˈbɑːɡən/",
+          "meaning": "(v) — mặc cả",
+          "example": "You can bargain at some open-air markets."
+        },
+        {
+          "id": 5,
+          "word": "complaint",
+          "ipa": "/kəmˈpleɪnt/",
+          "meaning": "(n) — lời phàn nàn, khiếu nại",
+          "example": "The customer made a complaint about the poor service."
+        },
+        {
+          "id": 6,
+          "word": "convenience store",
+          "ipa": "/kənˈviːniəns stɔː(r)/",
+          "meaning": "(n) — cửa hàng tiện ích",
+          "example": "I often buy snacks at the convenience store near my house."
+        },
+        {
+          "id": 7,
+          "word": "customer",
+          "ipa": "/ˈkʌstəmə(r)/",
+          "meaning": "(n) — khách hàng",
+          "example": "The customer asked the shop assistant about the price."
+        },
+        {
+          "id": 8,
+          "word": "discount",
+          "ipa": "/ˈdɪskaʊnt/",
+          "meaning": "(n) — giảm giá, hàng hạ giá",
+          "example": "This shop offers a 20% discount on some items."
+        },
+        {
+          "id": 9,
+          "word": "display",
+          "ipa": "/dɪˈspleɪ/",
+          "meaning": "(v, n) — trưng bày, bày biện",
+          "example": "The shop displays its best products near the entrance."
+        },
+        {
+          "id": 10,
+          "word": "dollar store",
+          "ipa": "/ˈdɒlə stɔː(r)/",
+          "meaning": "(n) — cửa hàng đồng giá (một đô la)",
+          "example": "My sister bought some useful things at a dollar store."
+        },
+        {
+          "id": 11,
+          "word": "fair",
+          "ipa": "/feə(r)/",
+          "meaning": "(n) — hội chợ",
+          "example": "We bought some handmade products at the local fair."
+        },
+        {
+          "id": 12,
+          "word": "farmers' market",
+          "ipa": "/ˈfɑːməz ˈmɑːkɪt/",
+          "meaning": "(n) — chợ nông sản",
+          "example": "My family buys fresh vegetables at the farmers' market every Sunday."
+        },
+        {
+          "id": 13,
+          "word": "goods",
+          "ipa": "/ɡʊdz/",
+          "meaning": "(n) — hàng hóa",
+          "example": "The shop sells a wide range of goods."
+        },
+        {
+          "id": 14,
+          "word": "home-grown",
+          "ipa": "/ˌhəʊm ˈɡrəʊn/",
+          "meaning": "(adj) — tự trồng",
+          "example": "My grandparents often give us home-grown vegetables."
+        },
+        {
+          "id": 15,
+          "word": "home-made",
+          "ipa": "/ˌhəʊm ˈmeɪd/",
+          "meaning": "(adj) — tự làm",
+          "example": "We prefer home-made food because it is fresh and healthy."
+        },
+        {
+          "id": 16,
+          "word": "item",
+          "ipa": "/ˈaɪtəm/",
+          "meaning": "(n) — một món hàng",
+          "example": "I only need one more item from the shopping list."
+        },
+        {
+          "id": 17,
+          "word": "on sale",
+          "ipa": "/ɒn seɪl/",
+          "meaning": "đang được bán hạ giá",
+          "example": "These shoes are on sale this week."
+        },
+        {
+          "id": 18,
+          "word": "open-air market",
+          "ipa": "/ˌəʊpən ˈeə(r) ˈmɑːkɪt/",
+          "meaning": "(n) — chợ họp ngoài trời",
+          "example": "We usually buy fresh fruit at the open-air market."
+        },
+        {
+          "id": 19,
+          "word": "price tag",
+          "ipa": "/ˈpraɪs tæɡ/",
+          "meaning": "(n) — nhãn ghi giá một mặt hàng",
+          "example": "I checked the price tag before buying the jacket."
+        },
+        {
+          "id": 20,
+          "word": "schedule",
+          "ipa": "/ˈʃedjuːl/",
+          "meaning": "(n) — lịch trình, thời gian biểu",
+          "example": "I checked the bus schedule before going shopping."
+        },
+        {
+          "id": 21,
+          "word": "shopaholic",
+          "ipa": "/ˌʃɒpəˈhɒlɪk/",
+          "meaning": "(n) — người nghiện mua sắm",
+          "example": "My sister is a shopaholic and loves visiting shopping centres."
+        },
+        {
+          "id": 22,
+          "word": "shopping",
+          "ipa": "/ˈʃɒpɪŋ/",
+          "meaning": "(n) — việc mua sắm",
+          "example": "I usually go shopping with my mother at the weekend."
+        },
+        {
+          "id": 23,
+          "word": "shopping centre",
+          "ipa": "/ˈʃɒpɪŋ ˈsentə(r)/",
+          "meaning": "(n) — trung tâm mua sắm",
+          "example": "There is a large shopping centre near my school."
+        },
+        {
+          "id": 24,
+          "word": "shopping list",
+          "ipa": "/ˈʃɒpɪŋ lɪst/",
+          "meaning": "(n) — danh sách những thứ cần mua",
+          "example": "I always make a shopping list before I go to the supermarket."
+        },
+        {
+          "id": 25,
+          "word": "speciality shop",
+          "ipa": "/ˌspeʃiˈæləti ʃɒp/",
+          "meaning": "(n) — cửa hàng bán đồ chuyên dụng",
+          "example": "You can find traditional products in a speciality shop."
+        }
+      ]
+    },
+    {
+      "key": "9",
+      "title": "Unit 9: Natural Disasters",
+      "badge": "Unit 9",
+      "words": [
+        {
+          "id": 1,
+          "word": "authority",
+          "ipa": "/ɔːˈθɒrəti/",
+          "meaning": "(n) — chính quyền",
+          "example": "The local authorities warned the villagers about the storm."
+        },
+        {
+          "id": 2,
+          "word": "damage",
+          "ipa": "/ˈdæmɪdʒ/",
+          "meaning": "(n, v) — thiệt hại, gây tổn hại",
+          "example": "The earthquake caused serious damage to many buildings."
+        },
+        {
+          "id": 3,
+          "word": "destroy",
+          "ipa": "/dɪˈstrɔɪ/",
+          "meaning": "(v) — phá hủy",
+          "example": "The strong winds can destroy houses and trees."
+        },
+        {
+          "id": 4,
+          "word": "disaster",
+          "ipa": "/dɪˈzɑːstə(r)/",
+          "meaning": "(n) — thảm họa",
+          "example": "We should learn what to do during a natural disaster."
+        },
+        {
+          "id": 5,
+          "word": "earthquake",
+          "ipa": "/ˈɜːθkweɪk/",
+          "meaning": "(n) — trận động đất",
+          "example": "The earthquake shook the whole town."
+        },
+        {
+          "id": 6,
+          "word": "emergency kit",
+          "ipa": "/ɪˈmɜːdʒənsi kɪt/",
+          "meaning": "(n) — bộ dụng cụ dùng trong trường hợp khẩn cấp",
+          "example": "Every family should prepare an emergency kit."
+        },
+        {
+          "id": 7,
+          "word": "erupt",
+          "ipa": "/ɪˈrʌpt/",
+          "meaning": "(v) — phun trào (núi lửa)",
+          "example": "The volcano could erupt at any time."
+        },
+        {
+          "id": 8,
+          "word": "evacuate",
+          "ipa": "/ɪˈvækjueɪt/",
+          "meaning": "(v) — di tản, sơ tán",
+          "example": "The authorities told people to evacuate the area."
+        },
+        {
+          "id": 9,
+          "word": "flood",
+          "ipa": "/flʌd/",
+          "meaning": "(n, v) — lũ lụt, gây lũ",
+          "example": "The heavy rain caused a flood in the village."
+        },
+        {
+          "id": 10,
+          "word": "funnel",
+          "ipa": "/ˈfʌnl/",
+          "meaning": "(n) — cái phễu",
+          "example": "The tornado looked like a huge funnel in the sky."
+        },
+        {
+          "id": 11,
+          "word": "landslide",
+          "ipa": "/ˈlændslaɪd/",
+          "meaning": "(n) — sạt lở đất",
+          "example": "The heavy rain caused a landslide on the mountain road."
+        },
+        {
+          "id": 12,
+          "word": "liquid",
+          "ipa": "/ˈlɪkwɪd/",
+          "meaning": "(n) — chất lỏng",
+          "example": "Water is a common liquid found in nature."
+        },
+        {
+          "id": 13,
+          "word": "predict",
+          "ipa": "/prɪˈdɪkt/",
+          "meaning": "(v) — dự đoán",
+          "example": "Scientists cannot always predict when an earthquake will happen."
+        },
+        {
+          "id": 14,
+          "word": "property",
+          "ipa": "/ˈprɒpəti/",
+          "meaning": "(n) — của cải, nhà cửa",
+          "example": "The storm damaged many people's property."
+        },
+        {
+          "id": 15,
+          "word": "rage",
+          "ipa": "/reɪdʒ/",
+          "meaning": "(v) — diễn ra ác liệt, kéo đến dữ dội",
+          "example": "The storm continued to rage throughout the night."
+        },
+        {
+          "id": 16,
+          "word": "rescue worker",
+          "ipa": "/ˈreskjuː ˈwɜːkə(r)/",
+          "meaning": "(n) — nhân viên cứu hộ",
+          "example": "A rescue worker helped the family leave the damaged building."
+        },
+        {
+          "id": 17,
+          "word": "shake",
+          "ipa": "/ʃeɪk/",
+          "meaning": "(v) — rung lắc, làm lung lay",
+          "example": "The earthquake made the windows shake."
+        },
+        {
+          "id": 18,
+          "word": "storm",
+          "ipa": "/stɔːm/",
+          "meaning": "(n) — bão",
+          "example": "A powerful storm hit the coastal area last night."
+        },
+        {
+          "id": 19,
+          "word": "suddenly",
+          "ipa": "/ˈsʌdənli/",
+          "meaning": "(adv) — đột nhiên",
+          "example": "The wind suddenly became much stronger."
+        },
+        {
+          "id": 20,
+          "word": "tornado",
+          "ipa": "/tɔːˈneɪdəʊ/",
+          "meaning": "(n) — lốc xoáy",
+          "example": "The tornado destroyed several houses."
+        },
+        {
+          "id": 21,
+          "word": "tremble",
+          "ipa": "/ˈtrembl/",
+          "meaning": "(v) — rung lắc",
+          "example": "The ground began to tremble during the earthquake."
+        },
+        {
+          "id": 22,
+          "word": "tsunami",
+          "ipa": "/tsuːˈnɑːmi/",
+          "meaning": "(n) — trận sóng thần",
+          "example": "The tsunami caused enormous damage to the coastal villages."
+        },
+        {
+          "id": 23,
+          "word": "victim",
+          "ipa": "/ˈvɪktɪm/",
+          "meaning": "(n) — nạn nhân",
+          "example": "Rescue workers helped the victims after the disaster."
+        },
+        {
+          "id": 24,
+          "word": "volcanic",
+          "ipa": "/vɒlˈkænɪk/",
+          "meaning": "(adj) — thuộc / gây ra bởi núi lửa",
+          "example": "The island has many volcanic rocks."
+        },
+        {
+          "id": 25,
+          "word": "warn",
+          "ipa": "/wɔːn/",
+          "meaning": "(v) — cảnh báo",
+          "example": "The weather service warned people about the approaching storm."
+        }
+      ]
+    },
+    {
+      "key": "10",
+      "title": "Unit 10: Communication in the Future",
+      "badge": "Unit 10",
+      "words": [
+        {
+          "id": 1,
+          "word": "account",
+          "ipa": "/əˈkaʊnt/",
+          "meaning": "(n) — tài khoản (ngân hàng, mạng xã hội...)",
+          "example": "I use my social media account to keep in touch with my friends."
+        },
+        {
+          "id": 2,
+          "word": "advanced",
+          "ipa": "/ədˈvɑːnst/",
+          "meaning": "(adj) — tiên tiến",
+          "example": "In the future, people may use more advanced communication technology."
+        },
+        {
+          "id": 3,
+          "word": "carrier pigeon",
+          "ipa": "/ˈkæriə ˈpɪdʒɪn/",
+          "meaning": "(n) — bồ câu đưa thư",
+          "example": "In the past, people sometimes used a carrier pigeon to send messages."
+        },
+        {
+          "id": 4,
+          "word": "charge",
+          "ipa": "/tʃɑːdʒ/",
+          "meaning": "(v) — nạp, sạc (pin)",
+          "example": "I need to charge my smartphone before the video conference."
+        },
+        {
+          "id": 5,
+          "word": "emoji",
+          "ipa": "/ɪˈməʊdʒi/",
+          "meaning": "(n) — biểu tượng cảm xúc",
+          "example": "She added a smiling emoji to her message."
+        },
+        {
+          "id": 6,
+          "word": "holography",
+          "ipa": "/hɒˈlɒɡrəfi/",
+          "meaning": "(n) — hình thức giao tiếp bằng ảnh không gian ba chiều",
+          "example": "Holography may make communication more realistic in the future."
+        },
+        {
+          "id": 7,
+          "word": "instantly",
+          "ipa": "/ˈɪnstəntli/",
+          "meaning": "(adv) — ngay lập tức",
+          "example": "With modern technology, we can send messages instantly."
+        },
+        {
+          "id": 8,
+          "word": "internet connection",
+          "ipa": "/ˈɪntənet kəˈnekʃn/",
+          "meaning": "(n) — kết nối mạng",
+          "example": "A good internet connection is necessary for online meetings."
+        },
+        {
+          "id": 9,
+          "word": "language barrier",
+          "ipa": "/ˈlæŋɡwɪdʒ ˈbæriə(r)/",
+          "meaning": "(n) — rào cản ngôn ngữ",
+          "example": "Translation machines may help people overcome the language barrier."
+        },
+        {
+          "id": 10,
+          "word": "live",
+          "ipa": "/laɪv/",
+          "meaning": "(adj) — phát sóng, truyền hình trực tiếp",
+          "example": "We watched a live broadcast of the event."
+        },
+        {
+          "id": 11,
+          "word": "smartphone",
+          "ipa": "/ˈsmɑːtfəʊn/",
+          "meaning": "(n) — điện thoại thông minh",
+          "example": "Almost every student in my class has a smartphone."
+        },
+        {
+          "id": 12,
+          "word": "social network",
+          "ipa": "/ˌsəʊʃl ˈnetwɜːk/",
+          "meaning": "(n) — mạng xã hội",
+          "example": "Many teenagers use a social network to communicate with friends."
+        },
+        {
+          "id": 13,
+          "word": "tablet",
+          "ipa": "/ˈtæblət/",
+          "meaning": "(n) — máy tính bảng",
+          "example": "My brother uses a tablet to join online classes."
+        },
+        {
+          "id": 14,
+          "word": "telepathy",
+          "ipa": "/təˈlepəθi/",
+          "meaning": "(n) — hình thức giao tiếp bằng ý nghĩ, thần giao cách cảm",
+          "example": "Some people imagine that telepathy could be a way of communicating in the future."
+        },
+        {
+          "id": 15,
+          "word": "text",
+          "ipa": "/tekst/",
+          "meaning": "(v, n) — nhắn tin, văn bản nhắn",
+          "example": "I usually text my friends when I cannot call them."
+        },
+        {
+          "id": 16,
+          "word": "thought",
+          "ipa": "/θɔːt/",
+          "meaning": "(n) — ý nghĩ",
+          "example": "She shared her thought about communication in the future."
+        },
+        {
+          "id": 17,
+          "word": "translation machine",
+          "ipa": "/trænzˈleɪʃn məˈʃiːn/",
+          "meaning": "(n) — máy dịch thuật",
+          "example": "A translation machine can help people communicate across languages."
+        },
+        {
+          "id": 18,
+          "word": "transmit",
+          "ipa": "/trænzˈmɪt/",
+          "meaning": "(v) — truyền, chuyển giao",
+          "example": "The device can transmit information very quickly."
+        },
+        {
+          "id": 19,
+          "word": "video conference",
+          "ipa": "/ˈvɪdiəʊ ˈkɒnfərəns/",
+          "meaning": "(n) — cuộc họp trực tuyến",
+          "example": "We had a video conference with students from another school."
+        },
+        {
+          "id": 20,
+          "word": "voice message",
+          "ipa": "/vɔɪs ˈmesɪdʒ/",
+          "meaning": "(n) — tin nhắn thoại",
+          "example": "I sent my teacher a voice message because I was too busy to call."
+        },
+        {
+          "id": 21,
+          "word": "webcam",
+          "ipa": "/ˈwebkæm/",
+          "meaning": "(n) — máy thu hình truyền trực tuyến",
+          "example": "The webcam allows us to see each other during the online meeting."
+        },
+        {
+          "id": 22,
+          "word": "zoom (in/out)",
+          "ipa": "/zuːm/",
+          "meaning": "(v) — phóng to / thu nhỏ",
+          "example": "You can zoom in to see the picture more clearly."
+        }
+      ]
     }
   ]
 };
