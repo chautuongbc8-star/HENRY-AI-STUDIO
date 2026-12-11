@@ -308,6 +308,40 @@
     .nav-button.bespoke-hidden { display: none !important; }
     .nav-button.bespoke-highlighted { color: #4f46e5; background: #eef2ff; box-shadow: inset 3px 0 0 #4f46e5; font-weight: 800; }
     @media (max-width: 620px) { .bespoke-mod-grid { grid-template-columns: 1fr; } .bespoke-panel { right: -8px; } }
+    .bespoke-share { min-height:32px; padding:6px 12px; border:1px solid #0d9488; border-radius:8px; color:#fff; background:#0d9488; font-size:10px; font-weight:850; white-space:nowrap; cursor:pointer; }
+    .bespoke-share:hover { background:#0f766e; }
+    body.clean-view .bespoke-wrap, body.clean-view #publishBundle, body.clean-view .top-status { display:none !important; }
+    body.clean-view .topbar-tools { margin-left:auto; }
+    .bespoke-panel select, .bespoke-panel input[type="date"] { width:100%; margin:3px 0 8px; box-sizing:border-box; min-height:32px; padding:6px 8px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#fff; font-size:10px; font-weight:700; }
+    .bespoke-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .gate-card { max-width:640px; margin:40px auto; padding:28px; border:1px solid #c7d2fe; border-top:5px solid #4f46e5; border-radius:14px; background:#fff; text-align:center; box-shadow:0 10px 30px #4f46e515; }
+    .gate-card h2 { margin:6px 0 10px; color:#312e81; font-size:20px; }
+    .gate-card p { color:#5d6680; font-size:12px; line-height:1.7; }
+    .gate-tiers { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0; text-align:left; }
+    .gate-tier { padding:12px; border:1px solid #e1e4ff; border-radius:10px; background:#f8f9ff; }
+    .gate-tier b { display:block; color:#4f46e5; font-size:12px; margin-bottom:5px; }
+    .gate-tier span { color:#5d6680; font-size:10px; line-height:1.5; }
+    .gate-form { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+    .gate-form input { flex:1 1 220px; max-width:320px; }
+    .gate-msg { min-height:18px; margin-top:10px; font-size:11px; color:#be123c; }
+    .bespoke-meta { display:inline-flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; }
+    .bespoke-meta span { padding:3px 9px; border-radius:999px; background:#4f46e5; color:#fff; font-size:9px; font-weight:800; }
+    @media (max-width: 768px) {
+      .topbar { flex-wrap:wrap; gap:8px; padding:10px 12px; min-height:0; }
+      .breadcrumb { flex:1 1 100%; font-size:11px; }
+      .topbar-tools { flex-wrap:wrap; gap:7px; width:100%; justify-content:flex-start; }
+      .bespoke-controls { flex-wrap:wrap; gap:6px; }
+      .bespoke-select { max-width:46vw; } .bespoke-name { width:34vw; flex:1 1 120px; }
+      .bespoke-share, .bespoke-apply, .bespoke-modules-btn { flex:1 1 auto; }
+      .bespoke-panel { position:static; width:100%; margin-top:10px; box-shadow:none; }
+      .bespoke-banner { margin:10px 12px 0; font-size:11px; }
+      .content { padding:18px 12px 36px; }
+      .sidebar { width:100%; height:auto; position:sticky; }
+      .app { display:block; }
+      .gate-tiers { grid-template-columns:1fr; }
+      .bespoke-grid2 { grid-template-columns:1fr; }
+      .publish-bundle-button { white-space:normal; }
+    }
     .investor-card { border: 1px solid #c7d2fe; background: linear-gradient(125deg,#eef2ff,#ffffff 70%); }
     .investor-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
     .investor-metric { padding: 11px; border: 1px solid #e1e4ff; border-radius: 9px; background: #ffffffc9; text-align: center; }
@@ -411,7 +445,8 @@
             </select>
             <input class="bespoke-name" id="bespokeClientName" type="text" maxlength="120" autocomplete="off" placeholder="Tên đối tượng / Client name">
             <button class="bespoke-modules-btn" id="bespokeModulesBtn" type="button" aria-expanded="false" aria-controls="bespokePanel"><span class="lang-vi">Modules / Tùy chọn</span><span class="lang-en">Modules</span></button>
-            <button class="bespoke-apply" id="bespokeApply" type="submit"><span class="lang-vi">Apply &amp; Copy Bespoke Link</span><span class="lang-en">Apply &amp; Copy Link</span></button>
+            <button class="bespoke-apply" id="bespokeApply" type="submit"><span class="lang-vi">Apply</span><span class="lang-en">Apply</span></button>
+            <button class="bespoke-share" id="bespokeCopyShare" type="button">Copy Share Link</button>
           </form>
           <section class="bespoke-panel" id="bespokePanel" hidden aria-label="Customize Modules">
             <h3><span class="lang-vi">Customize Modules — Tinh chỉnh theo đối tượng</span><span class="lang-en">Customize Modules</span></h3>
@@ -421,6 +456,18 @@
             <input class="bespoke-name" id="bespokePanelName" type="text" maxlength="120" autocomplete="off" placeholder="Nguyễn Văn A / Trường XYZ">
             <label class="flabel" for="bespokeNote"><span class="lang-vi">Mục tiêu / Ghi chú đánh giá</span><span class="lang-en">Goal / Assessment note</span></label>
             <input class="bespoke-name bespoke-note" id="bespokeNote" type="text" maxlength="240" autocomplete="off" placeholder="VD: Mất gốc → nền tảng A1 trong 3 tháng">
+            <div class="bespoke-grid2">
+              <div><label class="flabel" for="bespokeUnits"><span class="lang-vi">Giới hạn Unit mở sẵn</span><span class="lang-en">Unit Access Limit</span></label>
+              <select id="bespokeUnits"><option value="all">All Units</option><option value="u1-2">Unit 1–2 Only</option><option value="u1-4">Unit 1–4 Only</option></select></div>
+              <div><label class="flabel" for="bespokeTier"><span class="lang-vi">Hạng gói thương mại</span><span class="lang-en">Commercial Tier</span></label>
+              <select id="bespokeTier"><option value="basic">Basic Free Trial</option><option value="standard">Standard</option><option value="pro">Commercial Pro</option></select></div>
+            </div>
+            <div class="bespoke-grid2">
+              <div><label class="flabel" for="bespokeExp"><span class="lang-vi">Ngày hết hạn truy cập (Expiry)</span><span class="lang-en">Expiry Date</span></label>
+              <input type="date" id="bespokeExp"></div>
+              <div><label class="flabel" for="bespokeCode"><span class="lang-vi">Mã gia hạn / mở khóa</span><span class="lang-en">Activation / Unlock Code</span></label>
+              <input class="bespoke-name" id="bespokeCode" type="text" maxlength="40" autocomplete="off" value="HENRY2026"></div>
+            </div>
             <input class="bespoke-preview" id="bespokePreview" type="text" readonly aria-label="Bespoke URL preview">
           </section>
           </div>
@@ -488,7 +535,15 @@
       "henry-canva-url"
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
-    const bespokeKeys = { mode: "henry_bespoke_mode", name: "henry_bespoke_client_name", mods: "henry_bespoke_mods", note: "henry_bespoke_note" };
+    const bespokeKeys = { mode: "henry_bespoke_mode", name: "henry_bespoke_client_name", mods: "henry_bespoke_mods", note: "henry_bespoke_note", units: "henry_bespoke_units", exp: "henry_bespoke_exp", tier: "henry_bespoke_tier", code: "henry_bespoke_code" };
+    const bespokeUnitOptions = ["all", "u1-2", "u1-4"];
+    const bespokeTierOptions = ["basic", "standard", "pro"];
+    const bespokeUnlockCodes = ["HENRY2026", "8888"];
+    function sanitizeBespokeUnits(v) { return bespokeUnitOptions.includes(v) ? v : "all"; }
+    function sanitizeBespokeTier(v) { return bespokeTierOptions.includes(v) ? v : "basic"; }
+    function sanitizeBespokeExp(v) { const s = String(v || "").trim(); return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + "T23:59:59").getTime()) ? s : ""; }
+    function bespokeUnitsLabel(v) { return { all: "All Units", "u1-2": "Unit 1–2 Only", "u1-4": "Unit 1–4 Only" }[sanitizeBespokeUnits(v)]; }
+    function bespokeTierLabel(v) { return { basic: "Basic Free Trial", standard: "Standard", pro: "Commercial Pro" }[sanitizeBespokeTier(v)]; }
     const bespokeModes = ["commander", "a0a1", "a2b1", "b2c1", "school", "investor"];
     const bespokeAllMods = ["home", "resources", "flashcard", "dictation", "student", "exam", "arena", "steam", "live"];
     const bespokeModFiles = { flashcard: "Henry-Flashcard-App.html", dictation: "Henry-Dictation-App.html", student: "Henry-Student-Tracker.html", exam: "Henry-Exam-Generator.html", arena: "Henry-Kahoot-Arena.html", steam: "Henry-Steam-Lab.html", live: "Henry-Live-Class.html" };
@@ -508,18 +563,33 @@
       return valid.length ? bespokeAllMods.filter(v => valid.includes(v)) : bespokeAllMods.slice();
     }
     function readBespokeState() {
-      let mode = "commander", name = "", note = "", mods = null;
+      let mode = "commander", name = "", note = "", mods = null, units = "all", exp = "", tier = "basic", code = "";
       try {
         mode = localStorage.getItem(bespokeKeys.mode) || "commander";
         name = (localStorage.getItem(bespokeKeys.name) || "").trim();
         note = (localStorage.getItem(bespokeKeys.note) || "").trim();
+        units = sanitizeBespokeUnits(localStorage.getItem(bespokeKeys.units) || "all");
+        exp = sanitizeBespokeExp(localStorage.getItem(bespokeKeys.exp) || "");
+        tier = sanitizeBespokeTier(localStorage.getItem(bespokeKeys.tier) || "basic");
+        code = (localStorage.getItem(bespokeKeys.code) || "").trim();
         const rawMods = localStorage.getItem(bespokeKeys.mods);
         if (rawMods) mods = sanitizeBespokeMods(rawMods);
       } catch (error) { console.warn("Không đọc được Bespoke state:", error); }
       if (mode === "vip") mode = "a2b1";
       if (!bespokeModes.includes(mode)) mode = "commander";
       if (!mods) mods = (bespokePresets[mode] || bespokeAllMods).slice();
-      return { mode, name, note, mods };
+      return { mode, name, note, mods, units, exp, tier, code };
+    }
+    function isBespokeExpired(state) {
+      const s = state || readBespokeState();
+      if (!s.exp || s.mode === "commander") return false;
+      try { if (sessionStorage.getItem("henry_bespoke_unlocked") === "1") return false; } catch (e) {}
+      return new Date(s.exp + "T23:59:59").getTime() < Date.now();
+    }
+    function expectedUnlockCodes(state) {
+      const s = state || readBespokeState();
+      const custom = (s.code || "").trim();
+      return custom ? [custom, ...bespokeUnlockCodes] : bespokeUnlockCodes.slice();
     }
     function isBespokeExternal() {
       const state = readBespokeState();
@@ -549,6 +619,12 @@
       if (state.name) url.searchParams.set("name", state.name); else url.searchParams.delete("name");
       url.searchParams.set("mods", sanitizeBespokeMods(state.mods).join(","));
       if (state.note) url.searchParams.set("note", state.note); else url.searchParams.delete("note");
+      url.searchParams.set("units", sanitizeBespokeUnits(state.units));
+      const exp = sanitizeBespokeExp(state.exp);
+      if (exp) url.searchParams.set("exp", exp); else url.searchParams.delete("exp");
+      url.searchParams.set("tier", sanitizeBespokeTier(state.tier));
+      const code = String(state.code || "").trim();
+      if (code) url.searchParams.set("code", code); else url.searchParams.delete("code");
       return url.toString();
     }
     function persistBespoke(state) {
@@ -557,17 +633,30 @@
         if (state.name) localStorage.setItem(bespokeKeys.name, state.name); else localStorage.removeItem(bespokeKeys.name);
         localStorage.setItem(bespokeKeys.mods, sanitizeBespokeMods(state.mods).join(","));
         if (state.note) localStorage.setItem(bespokeKeys.note, state.note); else localStorage.removeItem(bespokeKeys.note);
+        localStorage.setItem(bespokeKeys.units, sanitizeBespokeUnits(state.units));
+        const exp = sanitizeBespokeExp(state.exp);
+        if (exp) localStorage.setItem(bespokeKeys.exp, exp); else localStorage.removeItem(bespokeKeys.exp);
+        localStorage.setItem(bespokeKeys.tier, sanitizeBespokeTier(state.tier));
+        const code = String(state.code || "").trim();
+        if (code) localStorage.setItem(bespokeKeys.code, code); else localStorage.removeItem(bespokeKeys.code);
       } catch (error) { console.warn("Không lưu được Bespoke state:", error); }
     }
     function initBespokeFromUrl() {
       try {
         const p = new URLSearchParams(window.location.search);
-        if (!p.has("mode") && !p.has("name") && !p.has("mods")) return;
+        if (!p.has("mode") && !p.has("name") && !p.has("mods") && !p.has("units") && !p.has("exp") && !p.has("tier") && !p.has("code")) return;
         let mode = p.get("mode") || "commander";
         if (mode === "vip") mode = "a2b1";
         if (!bespokeModes.includes(mode)) mode = "commander";
         const mods = p.has("mods") ? sanitizeBespokeMods(p.get("mods")) : (bespokePresets[mode] || bespokeAllMods).slice();
-        persistBespoke({ mode, name: (p.get("name") || "").trim(), note: (p.get("note") || "").trim(), mods });
+        const prev = readBespokeState();
+        persistBespoke({
+          mode, name: (p.get("name") || "").trim(), note: (p.get("note") || "").trim(), mods,
+          units: p.has("units") ? sanitizeBespokeUnits(p.get("units")) : prev.units,
+          exp: p.has("exp") ? sanitizeBespokeExp(p.get("exp")) : prev.exp,
+          tier: p.has("tier") ? sanitizeBespokeTier(p.get("tier")) : prev.tier,
+          code: p.has("code") ? (p.get("code") || "").trim().slice(0, 40) : prev.code
+        });
       } catch (error) { console.warn("Không đọc được Bespoke URL:", error); }
     }
     const defaultModules = [
@@ -1378,7 +1467,11 @@
       const note = ((document.getElementById("bespokeNote") || {}).value || "").trim();
       const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
       const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods);
-      preview.value = buildBespokeUrl({ mode, name, note, mods });
+      const units = ((document.getElementById("bespokeUnits") || {}).value || "all");
+      const exp = ((document.getElementById("bespokeExp") || {}).value || "");
+      const tier = ((document.getElementById("bespokeTier") || {}).value || "basic");
+      const code = (((document.getElementById("bespokeCode") || {}).value || "").trim());
+      preview.value = buildBespokeUrl({ mode, name, note, mods, units, exp, tier, code });
     }
     function bespokeBannerText(state) {
       const label = bespokePersonaLabels[state.mode] || state.mode;
@@ -1390,20 +1483,30 @@
       const metrics = state.mode === "investor"
         ? (isEn ? ` • 9 modules • AI automation • Smart Home / STEAM scale showcase` : ` • Trọn 9 module • Tự động hóa AI • Quy mô Smart Home / STEAM thực tế`)
         : "";
-      return head + note + metrics;
+      const meta = `<span class="bespoke-meta"><span>${escapeHtml(bespokeUnitsLabel(state.units))}</span><span>${escapeHtml(bespokeTierLabel(state.tier))}</span>${state.exp ? `<span>${isEn ? "Expiry" : "Hết hạn"}: ${escapeHtml(state.exp)}</span>` : ""}</span>`;
+      return head + note + metrics + "<br>" + meta;
     }
     function syncBespokeBanner() {
       const banner = document.getElementById("bespokeBanner");
       const state = readBespokeState();
       document.body.dataset.bespokeMode = state.mode;
+      document.body.classList.toggle("clean-view", state.mode !== "commander");
       const select = document.getElementById("bespokeMode");
       const input = document.getElementById("bespokeClientName");
       const panelName = document.getElementById("bespokePanelName");
       const noteInput = document.getElementById("bespokeNote");
+      const unitsEl = document.getElementById("bespokeUnits");
+      const expEl = document.getElementById("bespokeExp");
+      const tierEl = document.getElementById("bespokeTier");
+      const codeEl = document.getElementById("bespokeCode");
       if (select) select.value = state.mode;
       if (input && document.activeElement !== input) input.value = state.name;
       if (panelName && document.activeElement !== panelName) panelName.value = state.name;
       if (noteInput && document.activeElement !== noteInput) noteInput.value = state.note || "";
+      if (unitsEl && document.activeElement !== unitsEl) unitsEl.value = state.units;
+      if (expEl && document.activeElement !== expEl) expEl.value = state.exp || "";
+      if (tierEl && document.activeElement !== tierEl) tierEl.value = state.tier;
+      if (codeEl && document.activeElement !== codeEl) codeEl.value = state.code || "HENRY2026";
       if (input) input.placeholder = document.documentElement.lang === "en"
         ? "Client name (Student / School / Fund)"
         : "Tên đối tượng (Học viên / Trường / Quỹ đầu tư)";
@@ -1439,7 +1542,7 @@
         return ok;
       }
     }
-    async function applyBespoke() {
+    function readBespokePanelState() {
       const select = document.getElementById("bespokeMode");
       const topName = document.getElementById("bespokeClientName");
       const panelName = document.getElementById("bespokePanelName");
@@ -1449,7 +1552,55 @@
       const note = noteInput ? noteInput.value.trim() : "";
       const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
       const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods).slice();
-      const state = { mode, name, note, mods };
+      const units = ((document.getElementById("bespokeUnits") || {}).value || "all");
+      const exp = ((document.getElementById("bespokeExp") || {}).value || "");
+      const tier = ((document.getElementById("bespokeTier") || {}).value || "basic");
+      const code = (((document.getElementById("bespokeCode") || {}).value || "").trim());
+      return { mode, name, note, mods, units, exp, tier, code };
+    }
+    async function copyShareLink() {
+      const state = readBespokePanelState();
+      let url = buildBespokeUrl(state);
+      try { window.history.replaceState(null, "", url); } catch (e) {}
+      persistBespoke(state);
+      const ok = await copyBespokeLink(url);
+      showToast(ok ? "Copied Bespoke Link!" : "Bespoke applied — copy link in Modules / Options.");
+      syncBespokeBanner();
+      return ok;
+    }
+    function renderExpiryGate() {
+      const state = readBespokeState();
+      content.innerHTML = `<section class="view"><div class="gate-card">
+        <p class="eyebrow">${localizedText("Truy cập đã hết hạn", "Access Expired")}</p>
+        <h2>${localizedText("Liên kết truy cập đã hết thời hạn sử dụng", "This access link has expired")}</h2>
+        <p>${localizedText(`Gói ${bespokeTierLabel(state.tier)}${state.name ? " dành riêng cho " + state.name : ""} có thời hạn đến ${state.exp || "—"}. Vui lòng liên hệ Admin để gia hạn, hoặc nhập mã mở khóa bên dưới.`, `The ${bespokeTierLabel(state.tier)} plan${state.name ? " prepared for " + state.name : ""} expired on ${state.exp || "—"}. Please contact Admin to renew, or enter your unlock code below.`)}</p>
+        <div class="gate-tiers">
+          <div class="gate-tier"><b>Basic Free Trial</b><span>${localizedText("Dùng thử giới hạn, không gia hạn tự động.", "Limited trial, no auto-renewal.")}</span></div>
+          <div class="gate-tier"><b>Standard</b><span>${localizedText("Truy cập học tập đầy đủ theo kỳ đã đăng ký.", "Full learning access for the enrolled term.")}</span></div>
+          <div class="gate-tier"><b>Commercial Pro</b><span>${localizedText("Gói thương mại ưu tiên, hỗ trợ mở rộng & đồng bộ.", "Premium commercial tier with extended support & sync.")}</span></div>
+        </div>
+        <form class="gate-form" id="gateUnlockForm">
+          <input class="text-field" id="gateUnlockCode" type="text" maxlength="40" autocomplete="off" placeholder="HENRY2026 / 8888" aria-label="Activation Code">
+          <button class="button button-primary" type="submit">${localizedText("Mở khóa / Unlock", "Unlock")}</button>
+        </form>
+        <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
+      </div></section>`;
+      document.getElementById("gateUnlockForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const entered = (document.getElementById("gateUnlockCode").value || "").trim();
+        const msg = document.getElementById("gateMsg");
+        if (expectedUnlockCodes(state).includes(entered)) {
+          try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); } catch (e) {}
+          showToast(localizedText("Đã mở khóa truy cập.", "Access unlocked."));
+          if (activeView === "resources") renderResources(); else renderHome();
+        } else {
+          msg.textContent = localizedText("Mã mở khóa chưa đúng. Vui lòng kiểm tra lại hoặc liên hệ Admin.", "Invalid unlock code. Please check again or contact Admin.");
+        }
+      });
+    }
+    async function applyBespoke() {
+      const state = readBespokePanelState();
+      const { mode, name } = state;
       persistBespoke(state);
       let url = "";
       try { url = buildBespokeUrl(state); window.history.replaceState(null, "", url); } catch (e) { url = buildBespokeUrl(state); }
@@ -1487,6 +1638,7 @@
     }
 
     function renderHome() {
+      if (isBespokeExpired()) { renderExpiryGate(); return; }
       setActive("home");
       setBreadcrumb("home");
       content.innerHTML = `
@@ -1994,6 +2146,7 @@
     });
 
     function renderResources() {
+      if (isBespokeExpired()) { renderExpiryGate(); return; }
       setActive("resources");
       setBreadcrumb("resources");
       const reference = window.HENRY_MASTER_REFERENCE;
@@ -2705,6 +2858,7 @@
     }
 
     function openModule(file) {
+      if (isBespokeExpired()) { renderExpiryGate(); return; }
       const module = availableModules.find(item => item.file === file);
       setActive(file);
       setBreadcrumb(file);
@@ -2774,6 +2928,8 @@
     }
 
     initBespokeFromUrl();
+    const bespokeShareBtn = document.getElementById("bespokeCopyShare");
+    if (bespokeShareBtn) bespokeShareBtn.addEventListener("click", () => { copyShareLink(); });
     const bespokeForm = document.getElementById("bespokeForm");
     if (bespokeForm) bespokeForm.addEventListener("submit", event => { event.preventDefault(); applyBespoke(); });
     const bespokeModeSelect = document.getElementById("bespokeMode");
@@ -2801,6 +2957,14 @@
     });
     const bespokeGridEl = document.getElementById("bespokeModGrid");
     if (bespokeGridEl) bespokeGridEl.addEventListener("change", syncBespokePreview);
+    ["bespokeUnits", "bespokeTier"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", syncBespokePreview);
+    });
+    ["bespokeExp", "bespokeCode"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", syncBespokePreview);
+    });
     ["bespokePanelName", "bespokeNote", "bespokeClientName"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("input", () => {
