@@ -135,6 +135,34 @@
   .admin-modal label{display:block;font-size:12px;font-weight:800;color:#3730a3;margin:10px 0 4px}
   .admin-modal input,.admin-modal textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:13px;color:#0f172a;background:#fff}
   .admin-modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .student-action-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;padding:14px 16px;border:2px solid #f59e0b;border-radius:16px;background:linear-gradient(90deg,#fffbeb,#fdf4ff);box-shadow:0 8px 24px rgba(245,158,11,.18)}
+  .sab-label{font-size:12px;font-weight:900;letter-spacing:.04em;color:#92400e;text-transform:uppercase}
+  .sab-progress{font-size:12px;font-weight:800;color:#3730a3;background:#e0e7ff;border-radius:999px;padding:5px 11px}
+  .sab-spacer{flex:1 1 auto}
+  .sab-saved{font-size:13px;font-weight:900;color:#047857}
+  .btn-save-progress{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid #7dd3fc;border-radius:999px;padding:0 18px;font-size:13px;font-weight:800;background:#bae6fd;color:#075985;cursor:pointer;white-space:nowrap;transition:transform .12s,filter .12s}
+  .btn-save-progress:hover{filter:brightness(1.05)} .btn-save-progress:active{transform:scale(.97)}
+  .btn-submit-teacher{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:999px;padding:0 20px;font-size:14px;font-weight:900;background:linear-gradient(90deg,#f97316,#9333ea);color:#fff;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(249,115,22,.35);transition:transform .12s,filter .12s}
+  .btn-submit-teacher:hover{filter:brightness(1.08)} .btn-submit-teacher:active{transform:scale(.97)}
+  .feedback-modal{max-width:640px}
+  .feedback-modal h4{margin:16px 0 6px;color:#3730a3;font-size:13px}
+  .feedback-stats{font-size:12px;font-weight:800;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:9px 12px;line-height:1.6;white-space:pre-line}
+  .feedback-text{margin:0;font-size:14px;line-height:1.65;color:#1e293b}
+  .feedback-inspire{margin-top:16px;font-size:14px;line-height:1.65;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px}
+  #feedbackReportText{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font:inherit;font-size:13px;line-height:1.55;resize:vertical}
+  .btn-copy-report{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px solid #4f46e5;border-radius:999px;padding:0 18px;font-size:13px;font-weight:800;background:#4f46e5;color:#fff;cursor:pointer;white-space:nowrap;margin-top:10px}
+  .btn-copy-report:hover{filter:brightness(1.08)}
+  .copy-msg{font-size:12px;font-weight:800;color:#047857;margin-left:8px}
+  .teacher-signoff{margin-top:18px;border:2px dashed #c4b5fd;background:#faf5ff;border-radius:12px;padding:14px}
+  .teacher-signoff h4{margin-top:0}
+  .teacher-signoff label{display:block;font-size:12px;font-weight:800;color:#5b21b6;margin:10px 0 4px}
+  .teacher-signoff input[type=password],.teacher-signoff textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:13px;color:#0f172a;background:#fff}
+  .teacher-signoff input[type=password]:focus-visible,.teacher-signoff textarea:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .btn-approve-unlock{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:0;border-radius:999px;padding:0 18px;font-size:13px;font-weight:900;background:linear-gradient(90deg,#059669,#16a34a);color:#fff;cursor:pointer;white-space:nowrap;margin-top:12px}
+  .btn-approve-unlock:hover{filter:brightness(1.08)}
+  .signoff-msg{font-size:13px;font-weight:800;margin-top:8px}
+  .signoff-msg.ok{color:#047857} .signoff-msg.err{color:#be123c}
+  @media(max-width:640px){.btn-save-progress,.btn-submit-teacher{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -218,6 +246,14 @@
       <button type="button" id="adminLockBtn" class="btn btn-light" title="Admin Edit Mode"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="adminLockLabel">Admin Edit</span></button>
     </div>
   </div>
+  <section class="student-action-bar" aria-label="Student Action Bar — Làm Bài, Lưu Bài, Nộp Bài">
+    <span class="sab-label">📚 Làm Bài · Lưu Bài · Nộp Bài</span>
+    <span class="sab-progress" id="studentProgressSummary" role="status">✓ Mastered: 0 · ⚑ Needs Review: 0</span>
+    <span class="sab-spacer"></span>
+    <button type="button" id="saveProgressBtn" class="btn-save-progress" title="Lưu tiến độ thuộc bài & điểm ghi âm">💾 Save Progress</button>
+    <span id="saveProgressMsg" class="sab-saved" role="status" aria-live="polite"></span>
+    <button type="button" id="submitTeacherBtn" class="btn-submit-teacher" title="Nộp bài — mở Bảng Đánh Giá & Nhận Xét của Trợ Giảng AI">🚀 Submit &amp; Send to Teacher</button>
+  </section>
   <section id="cardGrid" class="grid3" aria-live="polite" aria-label="Thẻ từ vựng"></section>
   <div id="emptyState" class="empty-state hidden" style="margin-top:18px">
     <div style="font-size:34px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M4 4h16l2 11v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4z"/><path d="M2 15h6l2 3h4l2-3h6"/></svg></div>
@@ -225,6 +261,36 @@
   </div>
   <footer style="text-align:center;font-size:12px;color:#94a3b8;margin-top:22px">HENRY EDUTECH · Studio Workspace · Henry Flashcard Studio</footer>
 </main>
+<div id="feedbackModal" class="admin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+  <div class="admin-modal feedback-modal">
+    <h3 id="feedbackModalTitle">💛 Trợ Giảng AI Nhận Xét Thấu Cảm</h3>
+    <p id="feedbackUnitLine" style="margin:0 0 10px;font-size:13px;font-weight:800;color:#3730a3"></p>
+    <div class="feedback-stats" id="feedbackStats"></div>
+    <h4>🌿 Ghi nhận tiến bộ thực tế của em</h4>
+    <p class="feedback-text" id="feedbackProgressText"></p>
+    <h4>🎯 Điểm cần chú ý cải thiện</h4>
+    <p class="feedback-text" id="feedbackImproveText"></p>
+    <div class="feedback-inspire" id="feedbackInspireText"></div>
+    <h4>📋 Phiếu nhận xét để gửi Thầy (Zalo / Messenger)</h4>
+    <textarea id="feedbackReportText" rows="11" readonly aria-label="Phiếu nhận xét để gửi Thầy"></textarea>
+    <div>
+      <button type="button" id="copyReportBtn" class="btn-copy-report">📋 Copy Report to Send Teacher</button>
+      <span id="copyReportMsg" class="copy-msg" role="status" aria-live="polite"></span>
+    </div>
+    <div class="teacher-signoff">
+      <h4>✍️ Teacher Final Sign-Off</h4>
+      <label for="teacherPinInput">Mã PIN của Thầy</label>
+      <input id="teacherPinInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Mã PIN của Thầy" />
+      <label for="teacherMessageInput">Lời nhắn của Thầy</label>
+      <textarea id="teacherMessageInput" rows="3" placeholder="Gửi em một lời nhắn khích lệ..."></textarea>
+      <p class="signoff-msg" id="teacherSignoffMsg" role="alert"></p>
+      <button type="button" id="approveUnlockBtn" class="btn-approve-unlock">✓ Approve &amp; Unlock Next Unit</button>
+    </div>
+    <div class="admin-modal-actions">
+      <button type="button" id="closeFeedbackBtn" class="btn btn-light">Đóng</button>
+    </div>
+  </div>
+</div>
 <div id="unitLockModal" class="admin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unitLockTitle">
   <div class="admin-modal">
     <h3 id="unitLockTitle">Unit này đang khóa</h3>
@@ -424,6 +490,18 @@
   var activeRec = null;
   var displayOrder = []; // danh sách từ đang hiển thị (có thể đã trộn), mỗi phần tử là chính word object gốc
   var marks = {};
+  var pronScores = {};
+  var PRON_SCORES_KEY = 'henry_flashcard_pronunciation_scores';
+  function loadPronScores() { try { var p = JSON.parse(localStorage.getItem(PRON_SCORES_KEY) || '{}'); if (p && typeof p === 'object' && !Array.isArray(p)) pronScores = p; } catch (e) {} }
+  function savePronScores() { try { localStorage.setItem(PRON_SCORES_KEY, JSON.stringify(pronScores)); } catch (e) {} }
+  function recordPronScore(w, mode, score) {
+    var k = wordKey(state.unitKey, w) + '|' + mode;
+    var prev = pronScores[k];
+    if (!prev || typeof prev.score !== 'number' || score > prev.score) pronScores[k] = { score: score, word: w.word, unitKey: state.unitKey, mode: mode, at: new Date().toISOString() };
+    savePronScores();
+    updateStudentProgressSummary();
+  }
+  function pronScoreFor(unitKey, w) { var p = pronScores[wordKey(unitKey, w) + '|word']; return (p && typeof p.score === 'number') ? p : null; }
   function wordKey(unitKey, w) { return unitKey + '|' + w.id; }
   function loadMarks() {
     marks = {};
@@ -768,6 +846,7 @@
   function renderCoach(card, w, mode, target, heard, audioUrl, srSupported) {
     var panel = card.querySelector('[data-coach="' + mode + '"]'); if (!panel) return;
     var res = scorePronunciation(target, heard);
+    if (srSupported !== false && String(heard || '').trim()) recordPronScore(w, mode, res.score);
     var diff = res.exp.length ? res.exp.map(function (tok, idx) { return res.matched[idx] ? '<span class="diff-ok">' + escHtml(tok) + '</span>' : '<span class="diff-bad">' + escHtml(tok) + '</span>'; }).join(' ') : escHtml(target);
     panel.classList.remove('hidden');
     panel.innerHTML = '<div class="coach-head"><span class="coach-score">' + escHtml(srSupported === false ? 'Nghe lại giọng (chưa chấm được)' : 'Độ chính xác: ' + res.score + '%') + '</span><span class="coach-mode">' + (mode === 'word' ? 'WORD · Từ vựng' : 'SENTENCE · Câu ví dụ') + ' · ' + escHtml(state.accent) + '</span></div>'
@@ -904,6 +983,33 @@
     displayOrder = u.words.slice();
     closeAdminModal(); renderPills(); renderGrid(); setStatus('Đã xóa thẻ', '');
   }
+  function marksCountInUnit(u) {
+    var mastered = 0, review = 0;
+    if (!u) return { mastered: mastered, review: review };
+    u.words.forEach(function (w) {
+      var m = marks[wordKey(u.key, w)];
+      if (m === 'known') mastered++; else if (m === 'review') review++;
+    });
+    return { mastered: mastered, review: review };
+  }
+  function updateStudentProgressSummary() {
+    var el = $('studentProgressSummary'); if (!el) return;
+    var u = currentUnit();
+    if (!u) { el.textContent = '✓ Mastered: 0 · ⚑ Needs Review: 0'; return; }
+    var c = marksCountInUnit(u), rec = 0;
+    u.words.forEach(function (w) { if (pronScoreFor(u.key, w)) rec++; });
+    el.textContent = '✓ Mastered: ' + c.mastered + ' · ⚑ Needs Review: ' + c.review + ' · 🎙️ Đã ghi âm: ' + rec + '/' + u.words.length;
+  }
+  function saveStudentProgress() {
+    saveGaps(); saveHistory(); savePronScores();
+    var msg = $('saveProgressMsg');
+    if (msg) {
+      msg.textContent = '✓ Saved!';
+      setTimeout(function () { if (msg.textContent === '✓ Saved!') msg.textContent = ''; }, 3000);
+    }
+    updateStudentProgressSummary();
+    setStatus('Saved! Đã lưu tiến độ thuộc bài & điểm ghi âm.', '');
+  }
   function shuffleArray(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
@@ -961,6 +1067,7 @@
     $('unitTitleText').textContent = u.title;
     $('totalWords').textContent = 'Tổng số từ: ' + u.words.length;
     var fb = $('filterReviewBtn'); if (fb) fb.textContent = 'Needs Review (' + Object.keys(marks).filter(function (k) { return marks[k] === 'review'; }).length + ')';
+    updateStudentProgressSummary();
     if (!displayOrder.length) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa có thẻ nào trong Unit này.'; return; }
     var visibleWords = app.filter === 'review' ? displayOrder.filter(function (w) { return marks[wordKey(state.unitKey, w)] === 'review'; }) : displayOrder.slice();
     if (app.filter === 'review' && !visibleWords.length) {
@@ -1025,8 +1132,112 @@
       grid.appendChild(card);
     });
   }
+  function wordsText(list) { return list.map(function (w) { return w.word; }).join(', '); }
+  function buildEmpatheticFeedback() {
+    var u = currentUnit(); if (!u) return null;
+    var masteredWords = [], reviewWords = [], unmarkedWords = [], pronGood = [], pronLow = [], pronCount = 0, pronSum = 0;
+    u.words.forEach(function (w) {
+      var m = marks[wordKey(u.key, w)];
+      if (m === 'known') masteredWords.push(w);
+      else if (m === 'review') reviewWords.push(w);
+      else unmarkedWords.push(w);
+      var p = pronScoreFor(u.key, w);
+      if (p) {
+        pronCount++; pronSum += p.score;
+        if (p.score >= 80) pronGood.push(w.word + ' (' + p.score + '%)');
+        else pronLow.push(w.word + ' (' + p.score + '%)');
+      }
+    });
+    var avg = pronCount ? Math.round(pronSum / pronCount) : null;
+    var progress = 'Em đã hoàn thành tốt phần luyện tập';
+    if (masteredWords.length) progress += ' và đã thuộc vững các từ: ' + wordsText(masteredWords) + '.';
+    else progress += '. Bước đầu làm quen với các thẻ từ là một khởi đầu rất đáng quý — cứ bình tĩnh đi từng bước nhé.';
+    if (pronGood.length) progress += ' Em cũng phát âm rất chuẩn ở các từ ' + pronGood.join(', ') + ' — khẩu hình và trọng âm đã rõ ràng lắm rồi!';
+    if (avg !== null) progress += ' Điểm phát âm trung bình của em hiện là ' + avg + '% trên ' + pronCount + ' lượt ghi âm.';
+    progress += ' Mỗi bước tiến nhỏ hôm nay đều là nền tảng vững chắc cho chặng đường sắp tới!';
+    var improveParts = [];
+    if (reviewWords.length) improveParts.push('Các từ em đã đánh dấu cần ôn lại (' + wordsText(reviewWords) + ') — hãy nghe chậm 0.65x rồi đọc to từng từ, chú ý bật rõ âm đuôi và nhấn đúng trọng âm theo phiên âm IPA.');
+    if (pronLow.length) improveParts.push('Một số từ phát âm còn cần rèn thêm: ' + pronLow.join(', ') + ' — hãy tách rõ từng âm, nhất là âm đuôi -s/-ed và âm tiết được nhấn.');
+    if (!reviewWords.length && !pronLow.length) improveParts.push('Hiện chưa có từ nào cần rèn thêm rõ rệt — tuyệt vời! Em chỉ cần ôn nhẹ lại các từ Mastered mỗi ngày vài phút để nhớ thật lâu.');
+    if (unmarkedWords.length && (reviewWords.length || pronLow.length)) improveParts.push('Ngoài ra còn ' + unmarkedWords.length + ' từ em chưa đánh dấu — hãy thử thuộc dần rồi tự đánh dấu Mastered khi đã chắc chắn nhé.');
+    var improve = improveParts.join(' ');
+    var inspire = 'Thầy tin em làm được! Học tiếng Anh không cần giỏi ngay trong một ngày — chỉ cần tiến bộ một chút mỗi ngày, kiên trì là sẽ tới đích. Hôm nay em đã dám mở miệng đọc to và ghi âm lại, đó là dũng khí rất đáng khen. Cứ giữ nhịp học vui vẻ như vậy, Thầy luôn đồng hành cùng em ở mỗi Unit tiếp theo nhé!';
+    var stats = '✓ Từ đã thuộc (Mastered): ' + masteredWords.length + '/' + u.words.length + '\n⚑ Cần ôn lại (Needs Review): ' + reviewWords.length + '\n🎙️ Lượt ghi âm phát âm: ' + pronCount + (avg !== null ? ' · Điểm trung bình: ' + avg + '%' : ' · Chưa ghi âm — hãy bấm Record trên thẻ để luyện nói nhé');
+    var report = '📚 BÁO CÁO LUYỆN TẬP FLASHCARD — ' + (u.badge || ('Unit ' + u.key)) + ': ' + u.title + '\n' + stats + '\n\n🌿 Nhận xét của Trợ Giảng AI:\n' + progress + '\n\n🎯 Cần rèn thêm:\n' + improve + '\n\n💪 ' + inspire + '\n\n— Học viên gửi Thầy qua Zalo/Messenger —';
+    return { unit: u, masteredWords: masteredWords, reviewWords: reviewWords, stats: stats, progress: progress, improve: improve, inspire: inspire, report: report, avg: avg, pronCount: pronCount };
+  }
   function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function escAttr(s) { return escHtml(s).replace(/"/g, '&quot;'); }
+  function openFeedbackModal() {
+    saveGaps(); saveHistory(); savePronScores();
+    var fb = buildEmpatheticFeedback();
+    if (!fb) { setStatus('Chưa có Unit nào để nộp bài', 'error'); return; }
+    $('feedbackUnitLine').textContent = (fb.unit.badge || ('Unit ' + fb.unit.key)) + ' · ' + fb.unit.title;
+    $('feedbackStats').textContent = fb.stats;
+    $('feedbackProgressText').textContent = fb.progress;
+    $('feedbackImproveText').textContent = fb.improve;
+    $('feedbackInspireText').textContent = '💪 ' + fb.inspire;
+    $('feedbackReportText').value = fb.report;
+    var cm = $('copyReportMsg'); if (cm) cm.textContent = '';
+    var sm = $('teacherSignoffMsg'); if (sm) { sm.textContent = ''; sm.className = 'signoff-msg'; }
+    var pinEl = $('teacherPinInput'); if (pinEl) pinEl.value = '';
+    var msgEl = $('teacherMessageInput'); if (msgEl) msgEl.value = '';
+    $('feedbackModal').classList.remove('hidden');
+    setTimeout(function () { var b = $('copyReportBtn'); if (b) b.focus(); }, 30);
+  }
+  function closeFeedbackModal() {
+    var modal = $('feedbackModal'); if (modal) modal.classList.add('hidden');
+    var pinEl = $('teacherPinInput'); if (pinEl) pinEl.value = '';
+    var btn = $('submitTeacherBtn'); if (btn) btn.focus();
+  }
+  function copyFeedbackReport() {
+    var ta = $('feedbackReportText'); if (!ta) return;
+    var text = ta.value;
+    function done(ok) {
+      var m = $('copyReportMsg');
+      if (m) m.textContent = ok ? '✓ Đã copy! Dán vào Zalo/Messenger gửi Thầy nhé.' : 'Hãy chọn toàn bộ nội dung trong ô trên rồi bấm Ctrl+C.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () {
+        ta.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        done(ok);
+      });
+    } else {
+      ta.select();
+      var ok2 = false; try { ok2 = document.execCommand('copy'); } catch (e) {}
+      done(ok2);
+    }
+  }
+  function approveUnlockNext() {
+    var pinEl = $('teacherPinInput'), msgEl = $('teacherSignoffMsg');
+    var pin = pinEl ? pinEl.value.trim() : '';
+    var teacherMsg = '';
+    var tmEl = $('teacherMessageInput'); if (tmEl) teacherMsg = tmEl.value.trim();
+    function show(ok, text) { if (msgEl) { msgEl.textContent = text; msgEl.className = 'signoff-msg ' + (ok ? 'ok' : 'err'); } }
+    var validPin = !!pin && (pin === adminPin() || UNIT_UNLOCK_CODES.indexOf(pin) !== -1);
+    if (!validPin) { show(false, 'Mã PIN chưa đúng. Vui lòng nhập lại Mã PIN của Thầy.'); if (pinEl) pinEl.focus(); return; }
+    var u = currentUnit(), n = parseInt(u ? u.key : '', 10);
+    if (isNaN(n)) { show(false, 'Chưa xác định được Unit hiện tại.'); return; }
+    var rep = $('feedbackReportText');
+    if (n >= 12) {
+      if (rep) rep.value += '\n\n✍️ Teacher Final Sign-Off — Học viên đã hoàn thành Unit 12 (Unit cuối cùng).' + (teacherMsg ? '\nLời nhắn của Thầy: “' + teacherMsg + '”' : '');
+      show(true, '✓ Học viên đã hoàn thành Unit 12 — Unit cuối cùng của chương trình!' + (teacherMsg ? ' Lời nhắn của Thầy: “' + teacherMsg + '”' : ''));
+      if (pinEl) pinEl.value = '';
+      setStatus('Teacher Sign-Off: hoàn thành Unit 12', '');
+      return;
+    }
+    var next = n + 1;
+    var list = readUnlockedUnits();
+    if (list.indexOf(next) === -1) list.push(next);
+    saveUnlockedUnits(list);
+    maxAllowedUnit = computeMaxAllowedUnit();
+    if (rep) rep.value += '\n\n✍️ Teacher Final Sign-Off — Unit ' + next + ' đã được mở khóa.' + (teacherMsg ? '\nLời nhắn của Thầy: “' + teacherMsg + '”' : '');
+    show(true, '✓ Đã mở khóa Unit ' + next + ' cho học viên!' + (teacherMsg ? ' Lời nhắn của Thầy: “' + teacherMsg + '”' : ''));
+    if (pinEl) pinEl.value = '';
+    renderPills();
+    setStatus('Đã mở khóa Unit ' + next + ' — học viên có thể bấm vào pill Unit ' + next + ' để học tiếp.', '');
+  }
   function selectUnit(key) {
     var unitNumber = parseInt(key, 10);
     if (!isNaN(unitNumber) && isUnitLocked(unitNumber)) {
@@ -1072,6 +1283,7 @@
   function init() {
     loadMarks();
     loadGaps();
+    loadPronScores();
     loadPastedUnits();
     applyAdminData();
     logGradeWordCounts(8);
@@ -1128,6 +1340,16 @@
     if (unlockBtn) unlockBtn.addEventListener('click', tryUnlockUnit);
     if (lockCloseBtn) lockCloseBtn.addEventListener('click', closeUnitLockDialog);
     if (unlockInput) unlockInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlockUnit(); });
+    var saveBtn = $('saveProgressBtn'); if (saveBtn) saveBtn.addEventListener('click', saveStudentProgress);
+    var submitBtn = $('submitTeacherBtn'); if (submitBtn) submitBtn.addEventListener('click', openFeedbackModal);
+    var closeFbBtn = $('closeFeedbackBtn'); if (closeFbBtn) closeFbBtn.addEventListener('click', closeFeedbackModal);
+    var copyBtn = $('copyReportBtn'); if (copyBtn) copyBtn.addEventListener('click', copyFeedbackReport);
+    var approveBtn = $('approveUnlockBtn'); if (approveBtn) approveBtn.addEventListener('click', approveUnlockNext);
+    var fbModal = $('feedbackModal');
+    if (fbModal) fbModal.addEventListener('click', function (e) { if (e.target === fbModal) closeFeedbackModal(); });
+    var teacherPinEl = $('teacherPinInput');
+    if (teacherPinEl) teacherPinEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); approveUnlockNext(); } });
+    updateStudentProgressSummary();
     $('rateSelect') && $('rateSelect').addEventListener('change', function (e) { setRate(parseFloat(e.target.value) || 1); });
     $('elevenApikeyInput') && $('elevenApikeyInput').addEventListener('input', function (e) {
       var v = cleanKey(e.target.value);
