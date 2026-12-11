@@ -55,11 +55,11 @@
     .side-footer { margin-top: auto; padding: 13px 10px 0; border-top: 1px solid #ffffff24; color: #cbd5e1; font-size: 10px; line-height: 1.6; }
     .side-footer strong { color: #f1f5f9; }
     .workspace { min-width: 0; background: #f4f7fb !important; color: #0f172a; }
-    .topbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 61px; padding: 0 28px; border-bottom: 1px solid #e2e8f0; background: linear-gradient(90deg, #312e81 0%, #4338ca 50%, #4f46e5 100%) !important; color: #ffffff; backdrop-filter: blur(12px); }
-    .breadcrumb { color: #687386; font-size: 12px; }
+    .topbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 56px; min-height: 56px; flex-wrap: nowrap; gap: 16px; padding: 0 20px; border-bottom: 1px solid #e2e8f0; background: linear-gradient(90deg, #312e81 0%, #4338ca 50%, #4f46e5 100%) !important; color: #ffffff; backdrop-filter: blur(12px); }
+    .breadcrumb { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #687386; font-size: 12px; line-height: 1.2; }
     .breadcrumb strong { display: inline-flex; align-items: center; gap: 6px; color: #202b3d; font-weight: 750; }
-    .topbar-tools { display: flex; align-items: center; gap: 14px; }
-    .top-status { display: flex; align-items: center; gap: 8px; color: #607087; font-size: 11px; }
+    .topbar-tools { display: flex; flex: 0 1 auto; align-items: center; flex-wrap: nowrap; gap: 8px; min-width: 0; }
+    .top-status { display: flex; align-items: center; gap: 8px; color: #607087; font-size: 11px; line-height: 1.2; white-space: nowrap; }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 3px #fef3c7; }
     .content { width: min(1240px,100%); margin: 0 auto; padding: 32px 32px 56px; }
     .view { animation: enter .23s ease both; }
@@ -244,8 +244,9 @@
       .nav-list { display: flex; overflow-x: auto; gap: 5px; padding-bottom: 2px; }
       .nav-button { flex: 0 0 auto; width: auto; padding: 8px 9px; font-size: 10px; }
       .nav-icon { width: 19px; }
-      .topbar { min-height: 45px; flex-wrap: wrap; gap: 7px; padding: 8px 14px; }
-      .topbar-tools { flex-wrap: wrap; justify-content: flex-end; }
+      .topbar { height: 56px; min-height: 56px; flex-wrap: nowrap; gap: 8px; padding: 0 12px; }
+      .breadcrumb { flex: 1 1 auto; font-size: 11px; }
+      .topbar-tools { flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
       .top-status { font-size: 9px; }
       .publish-bundle-button { max-width: 170px; overflow: visible; text-overflow: clip; white-space: normal; }
       .content { padding: 22px 14px 35px; }
@@ -284,16 +285,20 @@
     .nav-button.active { background: #4f46e5; color: #ffffff; }
     .brand-caption { text-align: center; display: block; width: 100%; color: #fbbf24; }
     /* Bespoke Branding & Showcase Switcher (Phase 3) — #f4f7fb + #4f46e5 */
-    .bespoke-controls { display: flex; align-items: center; gap: 7px; }
-    .bespoke-select, .bespoke-name { min-height: 32px; padding: 6px 8px; border: 1px solid #c7d2fe; border-radius: 8px; color: #312e81; background: #ffffff; font-size: 10px; font-weight: 700; }
-    .bespoke-name { width: 168px; }
-    .bespoke-apply { min-height: 32px; padding: 6px 10px; border: 1px solid #fbbf24; border-radius: 8px; color: #312e81; background: #fbbf24; font-size: 10px; font-weight: 850; }
+    .topbar .henry-language-toggle { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-height: 36px; padding: 0 12px; border-radius: 999px; white-space: nowrap; line-height: 1.2; flex: 0 0 auto; }
+    .bespoke-controls { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; min-width: 0; }
+    .bespoke-controls .bespoke-select, .bespoke-controls .bespoke-name { min-height: 36px; height: 36px; padding: 0 10px; border: 1px solid #c7d2fe; border-radius: 999px; color: #312e81; background: #ffffff; font-size: 10px; font-weight: 700; line-height: 1.2; }
+    .bespoke-controls .bespoke-select { flex: 1 1 190px; min-width: 0; max-width: 230px; }
+    .bespoke-controls .bespoke-name { width: 168px; }
+    .bespoke-controls .bespoke-name.sr-only-topbar-name { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .bespoke-name { min-height: 32px; padding: 6px 8px; border: 1px solid #c7d2fe; border-radius: 8px; color: #312e81; background: #ffffff; font-size: 10px; font-weight: 700; }
+    .bespoke-apply { height: 36px; min-height: 36px; padding: 0 14px; border: 1px solid #fbbf24; border-radius: 999px; color: #312e81; background: #fbbf24; font-size: 10px; font-weight: 850; line-height: 1.2; white-space: nowrap; }
     .bespoke-apply:hover { background: #f59e0b; }
     .bespoke-banner { margin: 14px 32px 0; padding: 11px 16px; border: 1px solid #c7d2fe; border-left: 5px solid #4f46e5; border-radius: 10px; color: #312e81; background: #eef2ff; font-size: 12px; text-align: center; box-shadow: 0 4px 14px #4f46e512; }
     .bespoke-banner[hidden] { display: none; }
     .bespoke-banner b { color: #4f46e5; }
-    .bespoke-wrap { position: relative; }
-    .bespoke-modules-btn { min-height: 32px; padding: 6px 10px; border: 1px solid #c7d2fe; border-radius: 8px; color: #4f46e5; background: #eef2ff; font-size: 10px; font-weight: 850; cursor: pointer; white-space: nowrap; }
+    .bespoke-wrap { position: relative; flex: 0 1 auto; min-width: 0; }
+    .bespoke-modules-btn { height: 36px; min-height: 36px; padding: 0 12px; border: 1px solid #c7d2fe; border-radius: 999px; color: #4f46e5; background: #eef2ff; font-size: 10px; font-weight: 850; cursor: pointer; white-space: nowrap; line-height: 1.2; }
     .bespoke-modules-btn:hover { background: #e0e7ff; }
     .bespoke-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 120; width: min(440px, 92vw); padding: 14px; border: 1px solid #c7d2fe; border-radius: 12px; background: #f4f7fb; box-shadow: 0 18px 40px #312e8126; }
     .bespoke-panel[hidden] { display: none; }
@@ -308,10 +313,13 @@
     .nav-button.bespoke-hidden { display: none !important; }
     .nav-button.bespoke-highlighted { color: #4f46e5; background: #eef2ff; box-shadow: inset 3px 0 0 #4f46e5; font-weight: 800; }
     @media (max-width: 620px) { .bespoke-mod-grid { grid-template-columns: 1fr; } .bespoke-panel { right: -8px; } }
-    .bespoke-share { min-height:32px; padding:6px 14px; border:1px solid #0d9488; border-radius:8px; color:#fff; background:#0d9488; font-size:11px; font-weight:850; white-space:nowrap; cursor:pointer; }
+    .bespoke-share { height:36px; min-height:36px; padding:0 14px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:11px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
     .bespoke-share:hover { background:#0f766e; }
     .sidebar-toggle { display:none; align-items:center; gap:6px; min-height:32px; padding:6px 12px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#ffffff; font-size:11px; font-weight:850; cursor:pointer; }
-    body.clean-view .bespoke-wrap, body.clean-view #publishBundle, body.clean-view .top-status { display:none !important; }
+    .bespoke-panel-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:4px; }
+    .bespoke-panel-actions .publish-bundle-button { height:36px; min-height:36px; padding:0 14px; border-radius:999px; white-space:nowrap; line-height:1.2; }
+    .bespoke-panel-actions .top-status { align-items:center; }
+    body.clean-view .bespoke-wrap, body.clean-view #publishBundle, body.clean-view #bespokeApply, body.clean-view .top-status { display:none !important; }
     body.clean-view .topbar-tools { margin-left:auto; }
     .bespoke-panel select, .bespoke-panel input[type="date"] { width:100%; margin:3px 0 8px; box-sizing:border-box; min-height:32px; padding:6px 8px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#fff; font-size:10px; font-weight:700; }
     .bespoke-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -328,18 +336,18 @@
     .bespoke-meta { display:inline-flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; }
     .bespoke-meta span { padding:3px 9px; border-radius:999px; background:#4f46e5; color:#fff; font-size:9px; font-weight:800; }
     @media (max-width: 768px) {
-      .sidebar-toggle { display:inline-flex; flex:0 0 auto; min-height:36px; }
-      .topbar { flex-wrap:wrap; gap:8px; padding:10px 12px; min-height:0; }
-      .breadcrumb { flex:1 1 100%; font-size:11px; }
-      .topbar-tools { flex-wrap:wrap; gap:7px; width:100%; justify-content:flex-start; }
+      .sidebar-toggle { display:inline-flex; flex:0 0 auto; min-height:36px; height:36px; }
+      .topbar { flex-wrap:nowrap; gap:8px; padding:0 12px; height:56px; min-height:56px; }
+      .breadcrumb { flex:1 1 auto; min-width:0; font-size:11px; }
+      .topbar-tools { flex-wrap:nowrap; gap:6px; width:auto; justify-content:flex-end; margin-left:auto; }
       .topbar-tools .henry-language-toggle, .publish-bundle-button { min-height:36px; }
-      .bespoke-wrap { flex:1 1 100%; }
-      .bespoke-controls { flex-wrap:wrap; gap:6px; width:100%; }
-      .bespoke-select { flex:1 1 100%; max-width:none; min-height:36px; }
-      .bespoke-name { flex:1 1 100%; width:auto; min-height:36px; }
-      .bespoke-share { flex:1 1 150px; min-height:36px; font-size:11px; }
-      .bespoke-apply, .bespoke-modules-btn { flex:1 1 auto; min-height:36px; }
-      .bespoke-panel { position:static; width:100%; margin-top:10px; box-shadow:none; }
+      .bespoke-wrap { flex:0 1 auto; min-width:0; }
+      .bespoke-controls { flex-wrap:nowrap; gap:6px; width:auto; }
+      .bespoke-select { flex:1 1 120px; min-width:0; max-width:170px; min-height:36px; height:36px; }
+      .bespoke-controls .bespoke-name { display:none; }
+      .bespoke-share { flex:0 0 auto; min-height:36px; height:36px; font-size:11px; }
+      .bespoke-apply, .bespoke-modules-btn { flex:0 0 auto; min-height:36px; height:36px; }
+      .bespoke-panel { position:absolute; top:calc(100% + 10px); right:0; width:min(440px,92vw); margin-top:0; box-shadow:0 18px 40px #312e8126; }
       .bespoke-banner { margin:10px 12px 0; font-size:11px; }
       .content { width:100%; padding:16px 12px 36px; }
       .module-shell { height:calc(100vh - 170px); min-height:420px; }
@@ -461,9 +469,8 @@
               <option value="school">School / B2B Partner</option>
               <option value="investor">Investor Executive Showcase</option>
             </select>
-            <input class="bespoke-name" id="bespokeClientName" type="text" maxlength="120" autocomplete="off" placeholder="Tên đối tượng / Client name">
-            <button class="bespoke-modules-btn" id="bespokeModulesBtn" type="button" aria-expanded="false" aria-controls="bespokePanel"><span class="lang-vi">Modules / Tùy chọn</span><span class="lang-en">Modules</span></button>
-            <button class="bespoke-apply" id="bespokeApply" type="submit"><span class="lang-vi">Apply</span><span class="lang-en">Apply</span></button>
+            <input class="bespoke-name sr-only-topbar-name" id="bespokeClientName" type="text" maxlength="120" autocomplete="off" placeholder="Tên đối tượng / Client name" aria-hidden="true" tabindex="-1">
+            <button class="bespoke-modules-btn" id="bespokeModulesBtn" type="button" aria-expanded="false" aria-controls="bespokePanel"><span class="lang-vi">Customize</span><span class="lang-en">Customize</span></button>
             <button class="bespoke-share" id="bespokeCopyShare" type="button">Copy Share Link</button>
           </form>
           <section class="bespoke-panel" id="bespokePanel" hidden aria-label="Customize Modules">
@@ -487,11 +494,14 @@
               <input class="bespoke-name" id="bespokeCode" type="text" maxlength="40" autocomplete="off" value="HENRY2026"></div>
             </div>
             <input class="bespoke-preview" id="bespokePreview" type="text" readonly aria-label="Bespoke URL preview">
+            <div class="bespoke-panel-actions">
+              <button class="bespoke-apply" id="bespokeApply" type="button"><span class="lang-vi">Apply</span><span class="lang-en">Apply</span></button>
+              <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> <span class="lang-vi">Xuất Gói Đồng Bộ</span><span class="lang-en">Export Publish Bundle</span></button>
+              <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
+            </div>
           </section>
           </div>
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
-          <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> <span class="lang-vi">Xuất Gói Đồng Bộ</span><span class="lang-en">Export Publish Bundle</span></button>
-          <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
         </div>
       </header>
       <section class="bespoke-banner" id="bespokeBanner" hidden aria-live="polite"></section>
@@ -2952,6 +2962,8 @@
     initBespokeFromUrl();
     const bespokeShareBtn = document.getElementById("bespokeCopyShare");
     if (bespokeShareBtn) bespokeShareBtn.addEventListener("click", () => { copyShareLink(); });
+    const bespokeApplyBtn = document.getElementById("bespokeApply");
+    if (bespokeApplyBtn) bespokeApplyBtn.addEventListener("click", () => { applyBespoke(); });
     const sidebarToggle = document.getElementById("sidebarToggle");
     if (sidebarToggle) sidebarToggle.addEventListener("click", () => {
       const collapsed = document.body.classList.toggle("sidebar-collapsed");
