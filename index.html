@@ -292,6 +292,22 @@
     .bespoke-banner { margin: 14px 32px 0; padding: 11px 16px; border: 1px solid #c7d2fe; border-left: 5px solid #4f46e5; border-radius: 10px; color: #312e81; background: #eef2ff; font-size: 12px; text-align: center; box-shadow: 0 4px 14px #4f46e512; }
     .bespoke-banner[hidden] { display: none; }
     .bespoke-banner b { color: #4f46e5; }
+    .bespoke-wrap { position: relative; }
+    .bespoke-modules-btn { min-height: 32px; padding: 6px 10px; border: 1px solid #c7d2fe; border-radius: 8px; color: #4f46e5; background: #eef2ff; font-size: 10px; font-weight: 850; cursor: pointer; white-space: nowrap; }
+    .bespoke-modules-btn:hover { background: #e0e7ff; }
+    .bespoke-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 120; width: min(440px, 92vw); padding: 14px; border: 1px solid #c7d2fe; border-radius: 12px; background: #f4f7fb; box-shadow: 0 18px 40px #312e8126; }
+    .bespoke-panel[hidden] { display: none; }
+    .bespoke-panel h3 { margin: 0 0 4px; color: #312e81; font-size: 12px; }
+    .bespoke-panel .helper { margin: 0 0 10px; font-size: 10px; }
+    .bespoke-mod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 10px; }
+    .bespoke-mod { display: flex; align-items: center; gap: 7px; padding: 7px 8px; border: 1px solid #e1e4ff; border-radius: 8px; background: #fff; color: #312e81; font-size: 10px; font-weight: 750; cursor: pointer; }
+    .bespoke-mod input { accent-color: #4f46e5; }
+    .bespoke-panel .bespoke-name, .bespoke-panel .bespoke-note { width: 100%; margin: 3px 0 8px; box-sizing: border-box; }
+    .bespoke-panel label.flabel { color: #312e81; font-size: 10px; font-weight: 800; }
+    .bespoke-preview { width: 100%; box-sizing: border-box; padding: 7px 8px; border: 1px dashed #a5b4fc; border-radius: 8px; color: #4338ca; background: #eef2ff; font-size: 9px; }
+    .nav-button.bespoke-hidden { display: none !important; }
+    .nav-button.bespoke-highlighted { color: #4f46e5; background: #eef2ff; box-shadow: inset 3px 0 0 #4f46e5; font-weight: 800; }
+    @media (max-width: 620px) { .bespoke-mod-grid { grid-template-columns: 1fr; } .bespoke-panel { right: -8px; } }
     .investor-card { border: 1px solid #c7d2fe; background: linear-gradient(125deg,#eef2ff,#ffffff 70%); }
     .investor-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
     .investor-metric { padding: 11px; border: 1px solid #e1e4ff; border-radius: 9px; background: #ffffffc9; text-align: center; }
@@ -383,16 +399,31 @@
       <header class="topbar">
         <div class="breadcrumb">HENRY EDUTECH <span aria-hidden="true"> / </span><strong id="breadcrumbName">Tổng quan</strong></div>
         <div class="topbar-tools">
+          <div class="bespoke-wrap">
           <form class="bespoke-controls" id="bespokeForm">
-            <select class="bespoke-select" id="bespokeMode" aria-label="Role Mode / Chế độ vai trò">
-              <option value="commander">Commander (Internal)</option>
-              <option value="vip">VIP Student (1-1)</option>
+            <select class="bespoke-select" id="bespokeMode" aria-label="Adaptive Persona / Gói hồ sơ chiến lược">
+              <option value="commander">Commander (Full System)</option>
+              <option value="a0a1">Student A0–A1 (Foundation)</option>
+              <option value="a2b1">Student A2–B1 (Exam &amp; Core)</option>
+              <option value="b2c1">Student B2–C1 (Practical Mastery)</option>
               <option value="school">School / B2B Partner</option>
-              <option value="investor">Investor Showcase</option>
+              <option value="investor">Investor Executive Showcase</option>
             </select>
             <input class="bespoke-name" id="bespokeClientName" type="text" maxlength="120" autocomplete="off" placeholder="Tên đối tượng / Client name">
-            <button class="bespoke-apply" id="bespokeApply" type="submit"><span class="lang-vi">Apply / Áp dụng</span><span class="lang-en">Apply</span></button>
+            <button class="bespoke-modules-btn" id="bespokeModulesBtn" type="button" aria-expanded="false" aria-controls="bespokePanel"><span class="lang-vi">Modules / Tùy chọn</span><span class="lang-en">Modules</span></button>
+            <button class="bespoke-apply" id="bespokeApply" type="submit"><span class="lang-vi">Apply &amp; Copy Bespoke Link</span><span class="lang-en">Apply &amp; Copy Link</span></button>
           </form>
+          <section class="bespoke-panel" id="bespokePanel" hidden aria-label="Customize Modules">
+            <h3><span class="lang-vi">Customize Modules — Tinh chỉnh theo đối tượng</span><span class="lang-en">Customize Modules</span></h3>
+            <p class="helper"><span class="lang-vi">Gói hồ sơ tự động tick sẵn; Admin tích thêm/bỏ bớt theo đánh giá thực tế, rồi bấm Apply &amp; Copy Bespoke Link.</span><span class="lang-en">Persona presets pre-tick modules; adjust freely, then Apply &amp; Copy Bespoke Link.</span></p>
+            <div class="bespoke-mod-grid" id="bespokeModGrid"></div>
+            <label class="flabel" for="bespokePanelName"><span class="lang-vi">Tên đối tượng</span><span class="lang-en">Client name</span></label>
+            <input class="bespoke-name" id="bespokePanelName" type="text" maxlength="120" autocomplete="off" placeholder="Nguyễn Văn A / Trường XYZ">
+            <label class="flabel" for="bespokeNote"><span class="lang-vi">Mục tiêu / Ghi chú đánh giá</span><span class="lang-en">Goal / Assessment note</span></label>
+            <input class="bespoke-name bespoke-note" id="bespokeNote" type="text" maxlength="240" autocomplete="off" placeholder="VD: Mất gốc → nền tảng A1 trong 3 tháng">
+            <input class="bespoke-preview" id="bespokePreview" type="text" readonly aria-label="Bespoke URL preview">
+          </section>
+          </div>
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
           <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> <span class="lang-vi">Xuất Gói Đồng Bộ</span><span class="lang-en">Export Publish Bundle</span></button>
           <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
@@ -457,20 +488,87 @@
       "henry-canva-url"
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
-    const bespokeKeys = { mode: "henry_bespoke_mode", name: "henry_bespoke_client_name" };
-    const bespokeModes = ["commander", "vip", "school", "investor"];
+    const bespokeKeys = { mode: "henry_bespoke_mode", name: "henry_bespoke_client_name", mods: "henry_bespoke_mods", note: "henry_bespoke_note" };
+    const bespokeModes = ["commander", "a0a1", "a2b1", "b2c1", "school", "investor"];
+    const bespokeAllMods = ["home", "resources", "flashcard", "dictation", "student", "exam", "arena", "steam", "live"];
+    const bespokeModFiles = { flashcard: "Henry-Flashcard-App.html", dictation: "Henry-Dictation-App.html", student: "Henry-Student-Tracker.html", exam: "Henry-Exam-Generator.html", arena: "Henry-Kahoot-Arena.html", steam: "Henry-Steam-Lab.html", live: "Henry-Live-Class.html" };
+    const bespokeModLabels = { home: "Overview", resources: "Digital Resource Vault", flashcard: "Flashcard", dictation: "Dictation", student: "Student & Personalization", exam: "Exam Generator", arena: "Edutainment Arena", steam: "STEAM English Lab", live: "Live Class" };
+    const bespokePresets = {
+      commander: bespokeAllMods.slice(),
+      a0a1: ["home", "flashcard", "dictation", "arena", "live"],
+      a2b1: ["home", "flashcard", "dictation", "exam", "arena", "live"],
+      b2c1: ["home", "steam", "dictation", "arena", "student", "live"],
+      school: ["home", "resources", "exam", "arena", "steam", "live"],
+      investor: bespokeAllMods.slice()
+    };
+    const bespokePersonaLabels = { commander: "Commander (Full System)", a0a1: "Student A0–A1 (Foundation)", a2b1: "Student A2–B1 (Exam & Core)", b2c1: "Student B2–C1 (Practical Mastery)", school: "School / B2B Partner", investor: "Investor Executive Showcase" };
+    function sanitizeBespokeMods(raw) {
+      const list = Array.isArray(raw) ? raw : String(raw || "").split(",").map(v => v.trim()).filter(Boolean);
+      const valid = list.filter(v => bespokeAllMods.includes(v));
+      return valid.length ? bespokeAllMods.filter(v => valid.includes(v)) : bespokeAllMods.slice();
+    }
     function readBespokeState() {
-      let mode = "commander", name = "";
+      let mode = "commander", name = "", note = "", mods = null;
       try {
         mode = localStorage.getItem(bespokeKeys.mode) || "commander";
         name = (localStorage.getItem(bespokeKeys.name) || "").trim();
+        note = (localStorage.getItem(bespokeKeys.note) || "").trim();
+        const rawMods = localStorage.getItem(bespokeKeys.mods);
+        if (rawMods) mods = sanitizeBespokeMods(rawMods);
       } catch (error) { console.warn("Không đọc được Bespoke state:", error); }
+      if (mode === "vip") mode = "a2b1";
       if (!bespokeModes.includes(mode)) mode = "commander";
-      return { mode, name };
+      if (!mods) mods = (bespokePresets[mode] || bespokeAllMods).slice();
+      return { mode, name, note, mods };
     }
     function isBespokeExternal() {
       const state = readBespokeState();
       return state.mode !== "commander" && Boolean(state.name);
+    }
+    function bespokeKeyForNav(button) {
+      if (!button) return "";
+      if (button.dataset.view) return button.dataset.view;
+      const file = (button.dataset.module || "").toLowerCase();
+      return Object.keys(bespokeModFiles).find(k => bespokeModFiles[k].toLowerCase() === file) || "";
+    }
+    function applyBespokeSidebar() {
+      const state = readBespokeState();
+      const external = state.mode !== "commander";
+      document.querySelectorAll(".nav-button").forEach(button => {
+        const key = bespokeKeyForNav(button);
+        const chosen = !external || !key || state.mods.includes(key);
+        button.classList.toggle("bespoke-hidden", external && key && !state.mods.includes(key));
+        button.classList.toggle("bespoke-highlighted", external && key && state.mods.includes(key));
+        if (external && key && !state.mods.includes(key)) button.setAttribute("aria-hidden", "true"); else button.removeAttribute("aria-hidden");
+        void chosen;
+      });
+    }
+    function buildBespokeUrl(state) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("mode", state.mode);
+      if (state.name) url.searchParams.set("name", state.name); else url.searchParams.delete("name");
+      url.searchParams.set("mods", sanitizeBespokeMods(state.mods).join(","));
+      if (state.note) url.searchParams.set("note", state.note); else url.searchParams.delete("note");
+      return url.toString();
+    }
+    function persistBespoke(state) {
+      try {
+        localStorage.setItem(bespokeKeys.mode, state.mode);
+        if (state.name) localStorage.setItem(bespokeKeys.name, state.name); else localStorage.removeItem(bespokeKeys.name);
+        localStorage.setItem(bespokeKeys.mods, sanitizeBespokeMods(state.mods).join(","));
+        if (state.note) localStorage.setItem(bespokeKeys.note, state.note); else localStorage.removeItem(bespokeKeys.note);
+      } catch (error) { console.warn("Không lưu được Bespoke state:", error); }
+    }
+    function initBespokeFromUrl() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        if (!p.has("mode") && !p.has("name") && !p.has("mods")) return;
+        let mode = p.get("mode") || "commander";
+        if (mode === "vip") mode = "a2b1";
+        if (!bespokeModes.includes(mode)) mode = "commander";
+        const mods = p.has("mods") ? sanitizeBespokeMods(p.get("mods")) : (bespokePresets[mode] || bespokeAllMods).slice();
+        persistBespoke({ mode, name: (p.get("name") || "").trim(), note: (p.get("note") || "").trim(), mods });
+      } catch (error) { console.warn("Không đọc được Bespoke URL:", error); }
     }
     const defaultModules = [
       { file: "Henry-Flashcard-App.html", name: "Henry Flashcard", detail: "Ôn từ vựng theo Unit", icon: "cards" },
@@ -549,6 +647,7 @@
         `<button class="nav-button"${module.comingSoon ? " disabled aria-disabled=\"true\"" : ""} data-module="${escapeHtml(module.file)}"><span class="nav-icon">${iconSvg(module.icon)}</span><span class="nav-meta"><span class="nav-name">${escapeHtml(module.name)}</span>${module.comingSoon ? `<small class="nav-coming-soon">${localizedText("Sắp ra mắt", "Coming Soon")}</small>` : ""}</span></button>`
       ).join("");
       moduleNav.querySelectorAll("[data-module]:not(:disabled)").forEach(button => button.addEventListener("click", () => openModule(button.dataset.module)));
+      applyBespokeSidebar();
       setActive(activeView);
     }
 
@@ -1260,16 +1359,38 @@
       localStorage.setItem(memberStoryStorageKey, JSON.stringify(stories));
     }
 
+    function renderBespokeCheckboxes(mods) {
+      const grid = document.getElementById("bespokeModGrid");
+      if (!grid) return;
+      const chosen = sanitizeBespokeMods(mods);
+      grid.innerHTML = bespokeAllMods.map(key =>
+        `<label class="bespoke-mod"><input type="checkbox" value="${key}" ${chosen.includes(key) ? "checked" : ""}> ${escapeHtml(bespokeModLabels[key])}</label>`).join("");
+    }
+    function readBespokePanelMods() {
+      const boxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]:checked");
+      return sanitizeBespokeMods(Array.from(boxes).map(b => b.value));
+    }
+    function syncBespokePreview() {
+      const preview = document.getElementById("bespokePreview");
+      if (!preview) return;
+      const mode = (document.getElementById("bespokeMode") || {}).value || "commander";
+      const name = ((document.getElementById("bespokePanelName") || document.getElementById("bespokeClientName") || {}).value || "").trim();
+      const note = ((document.getElementById("bespokeNote") || {}).value || "").trim();
+      const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
+      const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods);
+      preview.value = buildBespokeUrl({ mode, name, note, mods });
+    }
     function bespokeBannerText(state) {
-      if (state.mode === "vip") return document.documentElement.lang === "en"
-        ? `Prepared Exclusively for: <b>${escapeHtml(state.name)}</b> • Bespoke Edition`
-        : `Biên soạn độc bản dành riêng cho: <b>${escapeHtml(state.name)}</b> • Bespoke Edition`;
-      if (state.mode === "school") return document.documentElement.lang === "en"
-        ? `Prepared Exclusively for: <b>${escapeHtml(state.name)}</b> • School / B2B Partner Edition`
-        : `Biên soạn độc bản dành riêng cho trường/đối tác: <b>${escapeHtml(state.name)}</b> • School / B2B Partner Edition`;
-      return document.documentElement.lang === "en"
-        ? `Investor Showcase • Prepared Exclusively for: <b>${escapeHtml(state.name)}</b> • Bespoke Edition`
-        : `Trình diễn nhà đầu tư • Biên soạn độc bản dành riêng cho: <b>${escapeHtml(state.name)}</b> • Bespoke Edition`;
+      const label = bespokePersonaLabels[state.mode] || state.mode;
+      const who = state.name || label;
+      const isEn = document.documentElement.lang === "en";
+      const head = isEn ? `Tailored Exclusively for: <b>${escapeHtml(who)}</b> • ${escapeHtml(label)}`
+        : `Thiết kế độc bản dành riêng cho: <b>${escapeHtml(who)}</b> • ${escapeHtml(label)}`;
+      const note = state.note ? ` — ${escapeHtml(state.note)}` : "";
+      const metrics = state.mode === "investor"
+        ? (isEn ? ` • 9 modules • AI automation • Smart Home / STEAM scale showcase` : ` • Trọn 9 module • Tự động hóa AI • Quy mô Smart Home / STEAM thực tế`)
+        : "";
+      return head + note + metrics;
     }
     function syncBespokeBanner() {
       const banner = document.getElementById("bespokeBanner");
@@ -1277,13 +1398,20 @@
       document.body.dataset.bespokeMode = state.mode;
       const select = document.getElementById("bespokeMode");
       const input = document.getElementById("bespokeClientName");
+      const panelName = document.getElementById("bespokePanelName");
+      const noteInput = document.getElementById("bespokeNote");
       if (select) select.value = state.mode;
       if (input && document.activeElement !== input) input.value = state.name;
+      if (panelName && document.activeElement !== panelName) panelName.value = state.name;
+      if (noteInput && document.activeElement !== noteInput) noteInput.value = state.note || "";
       if (input) input.placeholder = document.documentElement.lang === "en"
         ? "Client name (Student / School / Fund)"
         : "Tên đối tượng (Học viên / Trường / Quỹ đầu tư)";
+      renderBespokeCheckboxes(state.mods);
+      syncBespokePreview();
+      applyBespokeSidebar();
       if (!banner) return;
-      banner.hidden = !(state.mode !== "commander" && state.name);
+      banner.hidden = state.mode === "commander";
       if (!banner.hidden) banner.innerHTML = bespokeBannerText(state);
     }
     function syncBespokeToOpenModule(force) {
@@ -1299,29 +1427,48 @@
         if (studentInput && (force || !studentInput.value)) studentInput.value = state.name;
       } catch (error) { /* cross-origin guard */ }
     }
-    function applyBespoke() {
+    async function copyBespokeLink(url) {
+      try { await navigator.clipboard.writeText(url); return true; }
+      catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.append(ta); ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        ta.remove();
+        return ok;
+      }
+    }
+    async function applyBespoke() {
       const select = document.getElementById("bespokeMode");
-      const input = document.getElementById("bespokeClientName");
+      const topName = document.getElementById("bespokeClientName");
+      const panelName = document.getElementById("bespokePanelName");
+      const noteInput = document.getElementById("bespokeNote");
       const mode = select ? select.value : "commander";
-      const name = input ? input.value.trim() : "";
-      try {
-        localStorage.setItem(bespokeKeys.mode, mode);
-        if (name) localStorage.setItem(bespokeKeys.name, name); else localStorage.removeItem(bespokeKeys.name);
-      } catch (error) { console.warn("Không lưu được Bespoke state:", error); }
+      const name = ((panelName && panelName.value.trim()) || (topName ? topName.value.trim() : ""));
+      const note = noteInput ? noteInput.value.trim() : "";
+      const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
+      const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods).slice();
+      const state = { mode, name, note, mods };
+      persistBespoke(state);
+      let url = "";
+      try { url = buildBespokeUrl(state); window.history.replaceState(null, "", url); } catch (e) { url = buildBespokeUrl(state); }
       syncBespokeBanner();
+      applyBespokeSidebar();
       syncBespokeToOpenModule(true);
       if (activeView === "home") renderHome();
       else if (activeView === "resources") renderResources();
+      const copied = await copyBespokeLink(url);
       const isEnglish = document.documentElement.lang === "en";
       showToast(mode === "commander"
-        ? (isEnglish ? "Commander (Internal) mode enabled." : "Đã về chế độ Commander (Internal).")
-        : name
-          ? (isEnglish ? `Bespoke applied for: ${name}` : `Đã áp dụng đóng dấu độc bản cho: ${name}`)
-          : (isEnglish ? "Select a mode and enter a client name." : "Hãy nhập tên đối tượng để kích hoạt đóng dấu."));
+        ? (isEnglish ? "Commander (Full System) restored. Bespoke link copied." : "Đã về Commander (Full System). Đã sao chép link độc bản.")
+        : copied
+          ? (isEnglish ? `Bespoke link copied for: ${name || bespokePersonaLabels[mode]}` : `Đã sao chép link độc bản cho: ${name || bespokePersonaLabels[mode]}`)
+          : (isEnglish ? "Bespoke applied — copy the link in Modules / Options." : "Đã áp dụng độc bản — hãy sao chép link trong Modules / Tùy chọn."));
     }
     function renderInvestorCard() {
       const state = readBespokeState();
-      if (state.mode !== "investor" || !state.name) return "";
+      if (state.mode !== "investor") return "";
       const count = (key) => { try { const v = JSON.parse(localStorage.getItem(key) || "null"); return Array.isArray(v) ? v.length : v && Array.isArray(v.units) ? v.units.length : 0; } catch (e) { return 0; } };
       const activeModules = availableModules.filter(m => !m.comingSoon).length;
       const m1 = count(sharedDataKeys.vocabulary), m2 = count(sharedDataKeys.dictation), m3 = count(sharedDataKeys.exams);
@@ -2612,6 +2759,7 @@
             documentListing.querySelectorAll("a[href]").forEach(anchor => {
               let file = "";
               try { file = decodeURIComponent(new URL(anchor.getAttribute("href"), window.location.href).pathname.split("/").pop()); } catch (error) { return; }
+
               if (/\.html?$/i.test(file) && file.toLowerCase() !== "henry-live-classroom.html" && !found.has(file.toLowerCase())) {
                 found.set(file.toLowerCase(), { file, name: file.replace(/\.html?$/i, "").replace(/[-_]/g, " "), detail: "Module giảng dạy", icon: "grid" });
               }
@@ -2625,10 +2773,43 @@
       updateNavigation();
     }
 
+    initBespokeFromUrl();
     const bespokeForm = document.getElementById("bespokeForm");
     if (bespokeForm) bespokeForm.addEventListener("submit", event => { event.preventDefault(); applyBespoke(); });
     const bespokeModeSelect = document.getElementById("bespokeMode");
-    if (bespokeModeSelect) bespokeModeSelect.addEventListener("change", () => applyBespoke());
+    if (bespokeModeSelect) bespokeModeSelect.addEventListener("change", () => {
+      renderBespokeCheckboxes(bespokePresets[bespokeModeSelect.value] || bespokeAllMods);
+      syncBespokePreview();
+    });
+    const bespokeModulesBtn = document.getElementById("bespokeModulesBtn");
+    const bespokePanel = document.getElementById("bespokePanel");
+    if (bespokeModulesBtn && bespokePanel) bespokeModulesBtn.addEventListener("click", () => {
+      const opening = bespokePanel.hidden;
+      bespokePanel.hidden = !opening;
+      bespokeModulesBtn.setAttribute("aria-expanded", String(opening));
+      if (opening) {
+        const st = readBespokeState();
+        renderBespokeCheckboxes(st.mods);
+        syncBespokePreview();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (bespokePanel && !bespokePanel.hidden && !event.target.closest(".bespoke-wrap")) {
+        bespokePanel.hidden = true;
+        if (bespokeModulesBtn) bespokeModulesBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    const bespokeGridEl = document.getElementById("bespokeModGrid");
+    if (bespokeGridEl) bespokeGridEl.addEventListener("change", syncBespokePreview);
+    ["bespokePanelName", "bespokeNote", "bespokeClientName"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", () => {
+        const other = id === "bespokePanelName" ? document.getElementById("bespokeClientName") : document.getElementById("bespokePanelName");
+        if (other && document.activeElement === el) other.value = el.value;
+        syncBespokePreview();
+      });
+    });
+    if (bespokeModeSelect) bespokeModeSelect.addEventListener("change", syncBespokePreview);
     syncBespokeBanner();
 
     mainNav.querySelector('[data-view="home"]').addEventListener("click", renderHome);
