@@ -53,6 +53,9 @@
   .pill:hover{background:#eff6ff}.pill:active{transform:scale(.96)}
   .pill.active{background:#4f46e5;color:#ffffff;border-color:#4f46e5}
   .pill:disabled{opacity:.4;cursor:not-allowed}
+  .pill[data-locked="true"]{opacity:.55;background:#f1f5f9;border-style:dashed;color:#64748b;cursor:not-allowed}
+  .pill[data-locked="true"]:hover{background:#f1f5f9}
+  .drip-msg{min-height:20px;font-size:13px;font-weight:700;color:#be123c;margin-top:10px}
   .unit-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:22px 0 16px}
   .unit-badge{display:inline-flex;align-items:center;justify-content:center;height:36px;min-height:36px;background:#4f46e5;color:#ffffff;font-size:12px;font-weight:800;padding:0 12px;border-radius:999px;letter-spacing:.03em;line-height:1.2;white-space:nowrap}
   .unit-title{margin:0;font-size:clamp(20px,3.5vw,28px);font-weight:900;color:#1e1b4b;line-height:1.25}
@@ -222,6 +225,19 @@
   </div>
   <footer style="text-align:center;font-size:12px;color:#94a3b8;margin-top:22px">HENRY EDUTECH · Studio Workspace · Henry Flashcard Studio</footer>
 </main>
+<div id="unitLockModal" class="admin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unitLockTitle">
+  <div class="admin-modal">
+    <h3 id="unitLockTitle">Unit này đang khóa</h3>
+    <p id="unitLockText">Unit này đang khóa. Hãy hoàn thành Unit trước đó và bấm 'Submit & Send to Teacher' để Thầy duyệt mở khóa, hoặc nhập Mã Mở Khóa từ Giảng viên.</p>
+    <label for="unitUnlockCode">Mã Mở Khóa (8888 hoặc HENRY2026)</label>
+    <input id="unitUnlockCode" type="text" autocomplete="off" placeholder="8888 hoặc HENRY2026" />
+    <p class="drip-msg" id="unitLockMsg" role="alert"></p>
+    <div class="admin-modal-actions">
+      <button type="button" id="unitUnlockBtn" class="btn btn-paste-vocab">Mở khóa Unit này</button>
+      <button type="button" id="unitLockCloseBtn" class="btn btn-light">Đóng</button>
+    </div>
+  </div>
+</div>
 <div id="adminModal" class="admin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
   <div class="admin-modal">
     <h3 id="adminModalTitle">Edit Card / Sửa thẻ</h3>
@@ -261,6 +277,83 @@
   var GAPS_KEY = 'henry_flashcard_gaps';
   var ADMIN_PIN_KEY = 'henry_flashcard_admin_pin';
   var ADMIN_DATA_KEY = 'henry_flashcard_admin_data';
+  var UNLOCKED_UNITS_KEY = 'henry_unlocked_units';
+  var UNIT_UNLOCK_CODES = ['8888', 'HENRY2026'];
+  var pendingLockedUnit = null;
+  function parseMaxUnit(raw) {
+    var s = String(raw == null ? '' : raw).trim().toLowerCase();
+    if (!s || s === 'all') return 12;
+    if (s === 'u1-2') return 2;
+    if (s === 'u1-4') return 4;
+    var n = parseInt(s.replace(/^u/, ''), 10);
+    return isNaN(n) ? 12 : Math.max(1, Math.min(12, n));
+  }
+  function readUnlockedUnits() {
+    try {
+      var v = JSON.parse(localStorage.getItem(UNLOCKED_UNITS_KEY) || '[]');
+      return Array.isArray(v) ? v.map(function (x) { return parseInt(x, 10); }).filter(function (n) { return n >= 1 && n <= 12; }) : [];
+    } catch (e) { return []; }
+  }
+  function saveUnlockedUnits(list) {
+    try { localStorage.setItem(UNLOCKED_UNITS_KEY, JSON.stringify(Array.from(new Set(list)).sort(function (a, b) { return a - b; }))); } catch (e) {}
+  }
+  function computeMaxAllowedUnit() {
+    var own = new URLSearchParams(window.location.search || '');
+    var mode = String(own.get('mode') || '').toLowerCase();
+    var parentParams = null;
+    try { if (window.parent && window.parent.location) parentParams = new URLSearchParams(window.parent.location.search || ''); } catch (e) {}
+    var bespokeUnits = '', bespokeMode = '';
+    try {
+      bespokeUnits = localStorage.getItem('henry_bespoke_units') || '';
+      bespokeMode = localStorage.getItem('henry_bespoke_mode') || '';
+      if (parentParams && !bespokeUnits && parentParams.has('units')) bespokeUnits = parentParams.get('units');
+      if (parentParams && !bespokeMode && parentParams.has('mode')) bespokeMode = parentParams.get('mode');
+    } catch (e) {}
+    if (mode === 'commander' || bespokeMode === 'commander') return 12;
+    var cap = 12, hasCap = false;
+    if (own.has('units') && own.get('units') !== 'all') { cap = parseMaxUnit(own.get('units')); hasCap = true; }
+    else if (parentParams && parentParams.has('units') && parentParams.get('units') !== 'all') { cap = parseMaxUnit(parentParams.get('units')); hasCap = true; }
+    else if (bespokeUnits && bespokeUnits !== 'all') { cap = parseMaxUnit(bespokeUnits); hasCap = true; }
+    var unlocked = readUnlockedUnits();
+    if (!hasCap) return 12;
+    if (unlocked.length) cap = Math.max(cap, Math.max.apply(null, unlocked));
+    return cap;
+  }
+  var maxAllowedUnit = computeMaxAllowedUnit();
+  function isUnitLocked(unitNumber) {
+    var n = parseInt(unitNumber, 10);
+    return !isNaN(n) && n > maxAllowedUnit;
+  }
+  function showUnitLockedDialog(unitNumber) {
+    pendingLockedUnit = unitNumber;
+    var modal = $('unitLockModal'), msg = $('unitLockMsg'), input = $('unitUnlockCode');
+    if (!modal) return;
+    if (msg) msg.textContent = '';
+    if (input) input.value = '';
+    modal.classList.remove('hidden');
+    if (input) input.focus();
+  }
+  function closeUnitLockDialog() {
+    var modal = $('unitLockModal');
+    if (modal) modal.classList.add('hidden');
+    pendingLockedUnit = null;
+  }
+  function tryUnlockUnit() {
+    var input = $('unitUnlockCode'), msg = $('unitLockMsg');
+    var code = input ? input.value.trim() : '';
+    if (UNIT_UNLOCK_CODES.indexOf(code) === -1) {
+      if (msg) msg.textContent = 'Mã mở khóa chưa đúng. Vui lòng nhập 8888 hoặc HENRY2026.';
+      return;
+    }
+    var list = readUnlockedUnits();
+    if (pendingLockedUnit && list.indexOf(pendingLockedUnit) === -1) list.push(pendingLockedUnit);
+    saveUnlockedUnits(list);
+    maxAllowedUnit = computeMaxAllowedUnit();
+    var target = pendingLockedUnit;
+    closeUnitLockDialog();
+    renderPills();
+    if (target) selectUnit(String(target));
+  }
   // ====== DATA_VERSION: chống cache localStorage cũ đè dữ liệu mới từ data-flashcard.js ======
   var DATA_VERSION = '2026.12.11.v2';
   var DATA_VERSION_KEY = 'henry_flashcard_data_version';
@@ -815,12 +908,22 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pill' + (state.unitKey === key ? ' active' : '');
       b.textContent = 'Unit ' + n;
+      var locked = isUnitLocked(n);
       b.disabled = !u;
       b.dataset.unitKey = key;
       b.dataset.wordCount = u ? String(u.words.length) : '0';
+      if (locked) {
+        b.dataset.locked = 'true';
+        b.classList.add('locked');
+        b.setAttribute('aria-disabled', 'true');
+        b.setAttribute('aria-label', 'Unit ' + n + ' đang khóa');
+        b.removeAttribute('disabled');
+        b.textContent = '🔒 Unit ' + n;
+      }
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', state.unitKey === key ? 'true' : 'false');
-      if (u) b.title = u.title + ' · ' + u.words.length + ' thẻ';
+      if (locked) b.title = 'Unit này đang khóa. Hãy hoàn thành Unit trước đó và bấm \'Submit & Send to Teacher\' để Thầy duyệt mở khóa, hoặc nhập Mã Mở Khóa từ Giảng viên.';
+      else if (u) b.title = u.title + ' · ' + u.words.length + ' thẻ';
       (function (k) { b.addEventListener('click', function () { selectUnit(k); }); })(key);
       box.appendChild(b);
     }
@@ -842,6 +945,7 @@
     grid.innerHTML = '';
     $('emptyState').classList.add('hidden');
     if (!u) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa nạp được dữ liệu gốc.'; $('totalWords').textContent = 'Tổng số từ: 0'; return; }
+    if (isUnitLocked(u.key)) { selectUnit('1'); return; }
     $('unitBadge').textContent = u.badge;
     $('unitTitleText').textContent = u.title;
     $('totalWords').textContent = 'Tổng số từ: ' + u.words.length;
@@ -913,6 +1017,11 @@
   function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function escAttr(s) { return escHtml(s).replace(/"/g, '&quot;'); }
   function selectUnit(key) {
+    var unitNumber = parseInt(key, 10);
+    if (!isNaN(unitNumber) && isUnitLocked(unitNumber)) {
+      showUnitLockedDialog(unitNumber);
+      return;
+    }
     state.unitKey = key;
     var u = currentUnit();
     displayOrder = u ? u.words.slice() : [];
@@ -957,8 +1066,11 @@
     logGradeWordCounts(8);
     syncTtsFromStorage();
 
+    maxAllowedUnit = computeMaxAllowedUnit();
     fillGrades();
-    var first = unitsForGrade(state.grade)[0];
+    var gradeUnits = unitsForGrade(state.grade);
+    var first = gradeUnits.filter(function (u) { return !isUnitLocked(u.key); })[0] || gradeUnits[0];
+    if (!first || isUnitLocked(first.key)) first = gradeUnits.filter(function (u) { return String(u.key) === '1'; })[0] || first;
     state.unitKey = first ? first.key : '';
     displayOrder = first ? first.words.slice() : [];
     renderPills(); renderGrid(); setRate(1);
@@ -998,6 +1110,12 @@
     var delAdm = $('deleteAdminCardBtn'); if (delAdm) delAdm.addEventListener('click', deleteAdminCard);
     var admModal = $('adminModal');
     if (admModal) admModal.addEventListener('click', function (e) { if (e.target === admModal) closeAdminModal(); });
+    var lockModal = $('unitLockModal');
+    if (lockModal) lockModal.addEventListener('click', function (e) { if (e.target === lockModal) closeUnitLockDialog(); });
+    var unlockBtn = $('unitUnlockBtn'), lockCloseBtn = $('unitLockCloseBtn'), unlockInput = $('unitUnlockCode');
+    if (unlockBtn) unlockBtn.addEventListener('click', tryUnlockUnit);
+    if (lockCloseBtn) lockCloseBtn.addEventListener('click', closeUnitLockDialog);
+    if (unlockInput) unlockInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlockUnit(); });
     $('rateSelect') && $('rateSelect').addEventListener('change', function (e) { setRate(parseFloat(e.target.value) || 1); });
     $('elevenApikeyInput') && $('elevenApikeyInput').addEventListener('input', function (e) {
       var v = cleanKey(e.target.value);

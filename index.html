@@ -1674,6 +1674,7 @@
       if (!banner.hidden) banner.innerHTML = bespokeBannerText(state);
     }
     function syncBespokeToOpenModule(force) {
+      refreshOpenModuleDrip();
       const frame = document.getElementById("moduleFrame");
       if (!frame || !frame.contentWindow) return;
       const state = readBespokeState();
@@ -3018,12 +3019,34 @@
       }));
     }
 
+    function bespokeDripParams(file) {
+      const name = String(file || "").toLowerCase();
+      if (!/(flashcard|dictation)/.test(name)) return "";
+      const state = readBespokeState();
+      if (state.mode === "commander") return "&units=all&mode=commander";
+      const units = sanitizeBespokeUnits(state.units);
+      const locked = units === "u1-2" ? "2" : units === "u1-4" ? "4" : "all";
+      return `&units=${locked}&mode=${encodeURIComponent(state.mode || "student")}`;
+    }
+    function refreshOpenModuleDrip() {
+      const frame = document.getElementById("moduleFrame");
+      if (!frame) return;
+      try {
+        const cur = new URL(frame.getAttribute("src") || frame.src, window.location.href);
+        const file = decodeURIComponent(cur.pathname.split("/").pop() || "");
+        if (!/(flashcard|dictation)/i.test(file)) return;
+        const want = new URLSearchParams(bespokeDripParams(file).replace(/^&/, ""));
+        if (cur.searchParams.get("units") === (want.get("units") || "") && cur.searchParams.get("mode") === (want.get("mode") || "")) return;
+        frame.src = `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${bespokeDripParams(file)}`;
+      } catch (e) { /* ignore */ }
+    }
+
     function openModule(file) {
       if (isBespokeExpired()) { renderExpiryGate(); return; }
       const module = availableModules.find(item => item.file === file);
       setActive(file);
       setBreadcrumb(file);
-      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}`;
+      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${bespokeDripParams(file)}`;
       content.innerHTML = `
         <section class="view">
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
