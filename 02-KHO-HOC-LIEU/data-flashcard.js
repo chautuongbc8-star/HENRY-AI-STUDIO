@@ -636,6 +636,461 @@ window.FLASHCARD_DATA = {
           "example": "They live in a wooden house."
         }
       ]
+    },
+    {
+      "key": "5",
+      "title": "Unit 5: Festivals in Viet Nam",
+      "badge": "Unit 5",
+      "words": [
+        {
+          "id": 1,
+          "word": "acrobatics",
+          "ipa": "/ˌækrəˈbætɪks/",
+          "meaning": "(n) — xiếc, các động tác nhào lộn",
+          "example": "The children were excited to watch the acrobatics at the festival."
+        },
+        {
+          "id": 2,
+          "word": "admire",
+          "ipa": "/ədˈmaɪə/",
+          "meaning": "(v) — khâm phục, ngưỡng mộ",
+          "example": "I really admire the performers at the festival."
+        },
+        {
+          "id": 3,
+          "word": "bad spirit",
+          "ipa": "/ˌbæd ˈspɪrɪt/",
+          "meaning": "(n) — điều xấu, tà ma",
+          "example": "People believe that loud noises can chase away bad spirits."
+        },
+        {
+          "id": 4,
+          "word": "bamboo pole",
+          "ipa": "/bæmˈbuː pəʊl/",
+          "meaning": "(n) — cây nêu",
+          "example": "The villagers put up a bamboo pole before the festival."
+        },
+        {
+          "id": 5,
+          "word": "carp",
+          "ipa": "/kɑːp/",
+          "meaning": "(n) — con cá chép",
+          "example": "People often buy a carp for the traditional festival."
+        },
+        {
+          "id": 6,
+          "word": "coastal",
+          "ipa": "/ˈkəʊstəl/",
+          "meaning": "(adj) — thuộc vùng ven biển, duyên hải",
+          "example": "Many coastal communities have their own traditional festivals."
+        },
+        {
+          "id": 7,
+          "word": "ceremony",
+          "ipa": "/ˈserəməni/",
+          "meaning": "(n) — nghi thức, nghi lễ",
+          "example": "The opening ceremony begins at nine o'clock."
+        },
+        {
+          "id": 8,
+          "word": "chase away",
+          "ipa": "/tʃeɪs əˈweɪ/",
+          "meaning": "(v) — xua đuổi",
+          "example": "People make loud noises to chase away bad spirits."
+        },
+        {
+          "id": 9,
+          "word": "contestant",
+          "ipa": "/kənˈtestənt/",
+          "meaning": "(n) — thí sinh, người thi đấu",
+          "example": "Each contestant must finish the game as quickly as possible."
+        },
+        {
+          "id": 10,
+          "word": "decorative",
+          "ipa": "/ˈdekərətɪv/",
+          "meaning": "(adj) — có tính trang trí / để trang trí",
+          "example": "They use decorative lights to make the festival area beautiful."
+        },
+        {
+          "id": 11,
+          "word": "family bonding",
+          "ipa": "/ˈfæməli ˈbɒndɪŋ/",
+          "meaning": "(n) — sự gắn kết tình cảm gia đình",
+          "example": "Festivals are a good time for family bonding."
+        },
+        {
+          "id": 12,
+          "word": "family reunion",
+          "ipa": "/ˈfæməli ˌriːˈjuːnjən/",
+          "meaning": "(n) — cuộc sum họp gia đình",
+          "example": "The festival is an important time for a family reunion."
+        },
+        {
+          "id": 13,
+          "word": "festival goer",
+          "ipa": "/ˈfestɪvəl ˌɡəʊə/",
+          "meaning": "(n) — người đi xem lễ hội",
+          "example": "Every festival goer enjoyed the traditional performances."
+        },
+        {
+          "id": 14,
+          "word": "lantern",
+          "ipa": "/ˈlæntən/",
+          "meaning": "(n) — đèn lồng",
+          "example": "The streets are decorated with colourful lanterns."
+        },
+        {
+          "id": 15,
+          "word": "longevity",
+          "ipa": "/lɒnˈdʒevəti/",
+          "meaning": "(n) — sự sống lâu, tuổi thọ",
+          "example": "The festival is held to wish people health and longevity."
+        },
+        {
+          "id": 16,
+          "word": "martial arts",
+          "ipa": "/ˈmɑːʃəl ɑːts/",
+          "meaning": "(n) — võ thuật",
+          "example": "We watched a traditional martial arts performance."
+        },
+        {
+          "id": 17,
+          "word": "monk",
+          "ipa": "/mʌŋk/",
+          "meaning": "(n) — nhà sư",
+          "example": "The monk took part in the traditional ceremony."
+        },
+        {
+          "id": 18,
+          "word": "offering",
+          "ipa": "/ˈɒfərɪŋ/",
+          "meaning": "(n) — đồ lễ, đồ thờ cúng",
+          "example": "People prepare an offering for the ceremony."
+        },
+        {
+          "id": 19,
+          "word": "ornamental tree",
+          "ipa": "/ˌɔːnəˈmentl triː/",
+          "meaning": "(n) — cây cảnh",
+          "example": "My family bought an ornamental tree for the festival."
+        },
+        {
+          "id": 20,
+          "word": "raw",
+          "ipa": "/rɔː/",
+          "meaning": "(adj) — còn sống, nguyên liệu, chưa chế biến",
+          "example": "Some people enjoy eating raw vegetables with their meals."
+        },
+        {
+          "id": 21,
+          "word": "table manners",
+          "ipa": "/ˈteɪbl ˌmænəz/",
+          "meaning": "(n) — phép tắc ăn uống",
+          "example": "Children should learn good table manners from an early age."
+        },
+        {
+          "id": 22,
+          "word": "worship",
+          "ipa": "/ˈwɜːʃɪp/",
+          "meaning": "(v) — thờ cúng, tôn sùng",
+          "example": "Many people worship their ancestors during traditional festivals."
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Unit 6: Lifestyles",
+      "badge": "Unit 6",
+      "words": [
+        {
+          "id": 1,
+          "word": "dogsled",
+          "ipa": "/ˈdɒɡsled/",
+          "meaning": "(n) — xe trượt tuyết do chó kéo",
+          "example": "They travelled across the snow on a dogsled."
+        },
+        {
+          "id": 2,
+          "word": "experience",
+          "ipa": "/ɪkˈspɪəriəns/",
+          "meaning": "(n, v) — kinh nghiệm, trải nghiệm / trải qua",
+          "example": "I had an amazing experience when I visited the countryside."
+        },
+        {
+          "id": 3,
+          "word": "greeting",
+          "ipa": "/ˈɡriːtɪŋ/",
+          "meaning": "(n) — chào, chào hỏi",
+          "example": "A smile is a friendly greeting."
+        },
+        {
+          "id": 4,
+          "word": "habit",
+          "ipa": "/ˈhæbɪt/",
+          "meaning": "(n) — thói quen",
+          "example": "Reading before bed is a good habit."
+        },
+        {
+          "id": 5,
+          "word": "in the habit of",
+          "ipa": "/ɪn ðə ˈhæbɪt əv/",
+          "meaning": "(idiom) — có thói quen làm gì",
+          "example": "I am in the habit of getting up early."
+        },
+        {
+          "id": 6,
+          "word": "hurry",
+          "ipa": "/ˈhʌri/",
+          "meaning": "(v) — vội vã",
+          "example": "There is no need to hurry."
+        },
+        {
+          "id": 7,
+          "word": "in a hurry",
+          "ipa": "/ɪn ə ˈhʌri/",
+          "meaning": "(idiom) — đang vội",
+          "example": "I can't talk now because I'm in a hurry."
+        },
+        {
+          "id": 8,
+          "word": "impact",
+          "ipa": "/ˈɪmpækt/",
+          "meaning": "(n) — sự ảnh hưởng",
+          "example": "Technology has a big impact on our daily lives."
+        },
+        {
+          "id": 9,
+          "word": "independent",
+          "ipa": "/ˌɪndɪˈpendənt/",
+          "meaning": "(adj) — độc lập",
+          "example": "Living away from home can help teenagers become more independent."
+        },
+        {
+          "id": 10,
+          "word": "interact",
+          "ipa": "/ˌɪntərˈækt/",
+          "meaning": "(v) — tương tác",
+          "example": "Students can interact with people from different cultures online."
+        },
+        {
+          "id": 11,
+          "word": "interaction",
+          "ipa": "/ˌɪntərˈækʃn/",
+          "meaning": "(n) — sự tương tác",
+          "example": "Face-to-face interaction is important for young people."
+        },
+        {
+          "id": 12,
+          "word": "lifestyle",
+          "ipa": "/ˈlaɪfstaɪl/",
+          "meaning": "(n) — lối sống",
+          "example": "Technology has changed our lifestyle."
+        },
+        {
+          "id": 13,
+          "word": "make crafts",
+          "ipa": "/meɪk krɑːfts/",
+          "meaning": "(v) — làm hàng thủ công",
+          "example": "My grandmother likes to make crafts in her free time."
+        },
+        {
+          "id": 14,
+          "word": "maintain",
+          "ipa": "/meɪnˈteɪn/",
+          "meaning": "(v) — duy trì, giữ gìn",
+          "example": "We should maintain our traditional way of life."
+        },
+        {
+          "id": 15,
+          "word": "musher",
+          "ipa": "/ˈmʌʃə/",
+          "meaning": "(n) — người điều khiển xe trượt tuyết chó kéo",
+          "example": "The musher guided the dogs through the snow."
+        },
+        {
+          "id": 16,
+          "word": "online",
+          "ipa": "/ˌɒnˈlaɪn/",
+          "meaning": "(adj, adv) — trực tuyến",
+          "example": "Many students study online at home."
+        },
+        {
+          "id": 17,
+          "word": "offline",
+          "ipa": "/ˌɒfˈlaɪn/",
+          "meaning": "(adj, adv) — trực tiếp",
+          "example": "Sometimes I prefer to study offline with my classmates."
+        },
+        {
+          "id": 18,
+          "word": "online learning",
+          "ipa": "/ˌɒnlaɪn ˈlɜːnɪŋ/",
+          "meaning": "(n) — việc học trực tuyến",
+          "example": "Online learning gives students more flexibility."
+        },
+        {
+          "id": 19,
+          "word": "serve",
+          "ipa": "/sɜːv/",
+          "meaning": "(v) — phục vụ",
+          "example": "This restaurant serves traditional Vietnamese food."
+        },
+        {
+          "id": 20,
+          "word": "staple (food)",
+          "ipa": "/ˈsteɪpəl fuːd/",
+          "meaning": "(n) — lương thực, thực phẩm thiết yếu",
+          "example": "Rice is a staple food in Viet Nam."
+        },
+        {
+          "id": 21,
+          "word": "street food",
+          "ipa": "/ˈstriːt fuːd/",
+          "meaning": "(n) — thức ăn đường phố",
+          "example": "Vietnamese street food is popular with both locals and tourists."
+        },
+        {
+          "id": 22,
+          "word": "tribal",
+          "ipa": "/ˈtraɪbəl/",
+          "meaning": "(adj) — thuộc bộ lạc",
+          "example": "The museum displays traditional tribal costumes."
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Unit 7: Environmental Protection",
+      "badge": "Unit 7",
+      "words": [
+        {
+          "id": 1,
+          "word": "carbon dioxide",
+          "ipa": "/ˌkɑːbən daɪˈɒksaɪd/",
+          "meaning": "(n) — khí các-bô-nic",
+          "example": "Burning fossil fuels releases carbon dioxide into the atmosphere."
+        },
+        {
+          "id": 2,
+          "word": "carbon footprint",
+          "ipa": "/ˌkɑːbən ˈfʊtprɪnt/",
+          "meaning": "(n) — dấu chân các-bon",
+          "example": "We should reduce our carbon footprint by using public transport."
+        },
+        {
+          "id": 3,
+          "word": "coral",
+          "ipa": "/ˈkɒrəl/",
+          "meaning": "(n) — san hô",
+          "example": "Many colourful fish live among the coral reefs."
+        },
+        {
+          "id": 4,
+          "word": "dugong",
+          "ipa": "/ˈdjuːɡɒŋ/",
+          "meaning": "(n) — cá cúi, bò biển",
+          "example": "The dugong is an endangered marine animal."
+        },
+        {
+          "id": 5,
+          "word": "ecosystem",
+          "ipa": "/ˈiːkəʊsɪstəm/",
+          "meaning": "(n) — hệ sinh thái",
+          "example": "Every animal and plant plays an important role in an ecosystem."
+        },
+        {
+          "id": 6,
+          "word": "endangered species",
+          "ipa": "/ɪnˈdeɪndʒəd ˈspiːʃiːz/",
+          "meaning": "(n) — các loài có nguy cơ bị tuyệt chủng",
+          "example": "We must protect endangered species from extinction."
+        },
+        {
+          "id": 7,
+          "word": "extinction",
+          "ipa": "/ɪkˈstɪŋkʃn/",
+          "meaning": "(n) — sự tuyệt chủng",
+          "example": "Human activities can cause the extinction of many species."
+        },
+        {
+          "id": 8,
+          "word": "habitat",
+          "ipa": "/ˈhæbɪtæt/",
+          "meaning": "(n) — môi trường sống",
+          "example": "Deforestation destroys the natural habitat of many animals."
+        },
+        {
+          "id": 9,
+          "word": "oxygen",
+          "ipa": "/ˈɒksɪdʒən/",
+          "meaning": "(n) — khí ô-xy",
+          "example": "Trees produce oxygen and help keep the air clean."
+        },
+        {
+          "id": 10,
+          "word": "participate",
+          "ipa": "/pɑːˈtɪsɪpeɪt/",
+          "meaning": "(v) — tham gia",
+          "example": "Students can participate in activities to protect the environment."
+        },
+        {
+          "id": 11,
+          "word": "product",
+          "ipa": "/ˈprɒdʌkt/",
+          "meaning": "(n) — sản phẩm",
+          "example": "We should choose environmentally friendly products whenever possible."
+        },
+        {
+          "id": 12,
+          "word": "protect",
+          "ipa": "/prəˈtekt/",
+          "meaning": "(v) — bảo vệ",
+          "example": "Everyone should help protect the environment."
+        },
+        {
+          "id": 13,
+          "word": "release",
+          "ipa": "/rɪˈliːs/",
+          "meaning": "(v) — thải ra, làm thoát ra",
+          "example": "Factories can release harmful gases into the air."
+        },
+        {
+          "id": 14,
+          "word": "resident",
+          "ipa": "/ˈrezɪdənt/",
+          "meaning": "(n) — người dân, dân cư",
+          "example": "Local residents joined the clean-up campaign."
+        },
+        {
+          "id": 15,
+          "word": "single-use",
+          "ipa": "/ˌsɪŋɡl ˈjuːs/",
+          "meaning": "(adj) — để sử dụng một lần",
+          "example": "We should avoid single-use plastic bags."
+        },
+        {
+          "id": 16,
+          "word": "species",
+          "ipa": "/ˈspiːʃiːz/",
+          "meaning": "(n) — loài động vật, thực vật",
+          "example": "Many species are losing their natural habitats."
+        },
+        {
+          "id": 17,
+          "word": "substance",
+          "ipa": "/ˈsʌbstəns/",
+          "meaning": "(n) — chất",
+          "example": "Some toxic substances can seriously harm the environment."
+        },
+        {
+          "id": 18,
+          "word": "toxic",
+          "ipa": "/ˈtɒksɪk/",
+          "meaning": "(adj) — độc hại",
+          "example": "Some factories release toxic chemicals into rivers."
+        }
+      ]
     }
   ]
 };
