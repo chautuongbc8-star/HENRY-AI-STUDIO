@@ -215,7 +215,7 @@
       <button type="button" id="addCardBtn" class="btn btn-paste-vocab hidden">+ Add Card</button>
       <button type="button" id="changePinBtn" class="btn btn-light hidden">Đổi PIN</button>
       <button type="button" id="exportAdminBtn" class="btn btn-light hidden" title="Xuất file .js cập nhật từ dữ liệu hiện tại">Export .js</button>
-      <button type="button" id="adminLockBtn" class="btn btn-light" title="Admin Edit Mode — PIN mặc định 8888"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="adminLockLabel">Admin Edit</span></button>
+      <button type="button" id="adminLockBtn" class="btn btn-light" title="Admin Edit Mode"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="adminLockLabel">Admin Edit</span></button>
     </div>
   </div>
   <section id="cardGrid" class="grid3" aria-live="polite" aria-label="Thẻ từ vựng"></section>
@@ -228,9 +228,9 @@
 <div id="unitLockModal" class="admin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unitLockTitle">
   <div class="admin-modal">
     <h3 id="unitLockTitle">Unit này đang khóa</h3>
-    <p id="unitLockText">Unit này đang khóa. Hãy hoàn thành Unit trước đó và bấm 'Submit & Send to Teacher' để Thầy duyệt mở khóa, hoặc nhập Mã Mở Khóa từ Giảng viên.</p>
-    <label for="unitUnlockCode">Mã Mở Khóa (8888 hoặc HENRY2026)</label>
-    <input id="unitUnlockCode" type="text" autocomplete="off" placeholder="8888 hoặc HENRY2026" />
+    <p id="unitLockText">Unit này đang khóa. Hãy hoàn thành Unit trước đó và bấm 'Nộp bài cho Giảng viên' để được duyệt mở khóa, hoặc nhập Mã Mở Khóa từ Giảng viên.</p>
+    <label for="unitUnlockCode" id="unitUnlockLabel">Mã Mở Khóa (Do Giảng viên cấp)</label>
+    <input id="unitUnlockCode" type="password" autocomplete="off" placeholder="••••••••" />
     <p class="drip-msg" id="unitLockMsg" role="alert"></p>
     <div class="admin-modal-actions">
       <button type="button" id="unitUnlockBtn" class="btn btn-paste-vocab">Mở khóa Unit này</button>
@@ -279,6 +279,16 @@
   var ADMIN_DATA_KEY = 'henry_flashcard_admin_data';
   var UNLOCKED_UNITS_KEY = 'henry_unlocked_units';
   var UNIT_UNLOCK_CODES = ['8888', 'HENRY2026'];
+  var UNIT_LOCKED_MSG_EN = "This unit is locked. Complete the previous unit and click 'Submit & Send to Teacher' for approval, or enter the Unlock Code provided by your teacher.";
+  var UNIT_LOCKED_MSG_VI = "Unit này đang khóa. Hãy hoàn thành Unit trước đó và bấm 'Nộp bài cho Giảng viên' để được duyệt mở khóa, hoặc nhập Mã Mở Khóa từ Giảng viên.";
+  function isUiEnglish() { return document.documentElement.lang === 'en' || (window.HenryI18n && window.HenryI18n.getLanguage() === 'en'); }
+  function refreshUnitLockLanguage() {
+    var en = isUiEnglish();
+    var textEl = $('unitLockText'), labelEl = $('unitUnlockLabel'), inputEl = $('unitUnlockCode');
+    if (textEl) textEl.textContent = en ? UNIT_LOCKED_MSG_EN : UNIT_LOCKED_MSG_VI;
+    if (labelEl) labelEl.textContent = en ? 'Unlock Code (Provided by Teacher)' : 'Mã Mở Khóa (Do Giảng viên cấp)';
+    if (inputEl) inputEl.type = 'password';
+  }
   var pendingLockedUnit = null;
   function parseMaxUnit(raw) {
     var s = String(raw == null ? '' : raw).trim().toLowerCase();
@@ -329,6 +339,7 @@
     var modal = $('unitLockModal'), msg = $('unitLockMsg'), input = $('unitUnlockCode');
     if (!modal) return;
     if (msg) msg.textContent = '';
+    refreshUnitLockLanguage();
     if (input) input.value = '';
     modal.classList.remove('hidden');
     if (input) input.focus();
@@ -342,7 +353,7 @@
     var input = $('unitUnlockCode'), msg = $('unitLockMsg');
     var code = input ? input.value.trim() : '';
     if (UNIT_UNLOCK_CODES.indexOf(code) === -1) {
-      if (msg) msg.textContent = 'Mã mở khóa chưa đúng. Vui lòng nhập 8888 hoặc HENRY2026.';
+      if (msg) msg.textContent = isUiEnglish() ? 'Incorrect unlock code. Please enter the Unlock Code provided by your teacher.' : 'Mã mở khóa chưa đúng. Vui lòng nhập Mã Mở Khóa do Giảng viên cấp.';
       return;
     }
     var list = readUnlockedUnits();
@@ -836,14 +847,14 @@
   }
   function toggleAdmin() {
     if (app.adminUnlocked) { app.adminUnlocked = false; refreshAdminUi(); renderGrid(); setStatus('Đã khóa Admin Edit', ''); return; }
-    var pin = prompt('Nhập mã PIN Admin (mặc định 8888):', '');
+    var pin = prompt('Nhập mã PIN Admin:', '');
     if (pin === null) return;
     if (String(pin).trim() === adminPin()) { app.adminUnlocked = true; refreshAdminUi(); renderGrid(); setStatus('Admin Edit đã mở — có thể + Add Card / Edit từng thẻ', ''); }
     else setStatus('Sai mã PIN Admin', 'error');
   }
   function changeAdminPin() {
     if (!app.adminUnlocked) return;
-    var pin = prompt('Nhập PIN Admin mới (mặc định 8888):', '');
+    var pin = prompt('Nhập PIN Admin mới:', '');
     if (pin === null || !String(pin).trim()) return;
     if (String(pin).trim().length < 4) { setStatus('PIN mới cần ít nhất 4 ký tự', 'error'); return; }
     try { localStorage.setItem(ADMIN_PIN_KEY, String(pin).trim()); setStatus('Đã đổi PIN Admin thành công', ''); }
@@ -922,7 +933,7 @@
       }
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', state.unitKey === key ? 'true' : 'false');
-      if (locked) b.title = 'Unit này đang khóa. Hãy hoàn thành Unit trước đó và bấm \'Submit & Send to Teacher\' để Thầy duyệt mở khóa, hoặc nhập Mã Mở Khóa từ Giảng viên.';
+      if (locked) b.title = isUiEnglish() ? UNIT_LOCKED_MSG_EN : UNIT_LOCKED_MSG_VI;
       else if (u) b.title = u.title + ' · ' + u.words.length + ' thẻ';
       (function (k) { b.addEventListener('click', function () { selectUnit(k); }); })(key);
       box.appendChild(b);
@@ -1100,7 +1111,8 @@
     function refreshFilterBtns() { if (fAll) fAll.classList.toggle('on', app.filter === 'all'); if (fRev) fRev.classList.toggle('on', app.filter === 'review'); }
     if (fAll) fAll.addEventListener('click', function () { app.filter = 'all'; refreshFilterBtns(); renderGrid(); });
     if (fRev) fRev.addEventListener('click', function () { app.filter = 'review'; refreshFilterBtns(); renderGrid(); });
-    refreshFilterBtns(); refreshAdminUi();
+    refreshFilterBtns(); refreshAdminUi(); refreshUnitLockLanguage();
+    document.querySelectorAll('[data-language-toggle]').forEach(function (btn) { btn.addEventListener('click', function () { setTimeout(function () { refreshUnitLockLanguage(); renderPills(); }, 0); }); });
     var admBtn = $('adminLockBtn'); if (admBtn) admBtn.addEventListener('click', toggleAdmin);
     var addBtn = $('addCardBtn'); if (addBtn) addBtn.addEventListener('click', function () { openAdminModal(null); });
     var pinBtn = $('changePinBtn'); if (pinBtn) pinBtn.addEventListener('click', changeAdminPin);
@@ -1132,7 +1144,7 @@
     });
     window.addEventListener('storage', function (e) {
       if (e.key === API_KEY || e.key === VOICE_KEY) syncTtsFromStorage();
-      if (e.key === 'henry_ui_lang') { renderPills(); renderGrid(); }
+      if (e.key === 'henry_ui_lang') { refreshUnitLockLanguage(); renderPills(); renderGrid(); }
     });
     $('cardGrid').addEventListener('keydown', function (e) {
       var card = e.target.closest ? e.target.closest('.vcard') : null;

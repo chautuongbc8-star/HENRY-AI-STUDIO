@@ -482,7 +482,7 @@
         <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;color:#4f46e5"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg>
         <h3 id="commanderPinTitle">Commander Return</h3>
         <p><span class="lang-vi">Nhập mã PIN Admin để khôi phục toàn hệ thống.</span><span class="lang-en">Enter the Admin PIN to restore the full workspace.</span></p>
-        <input class="commander-pin-input" id="commanderPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Admin PIN">
+        <input class="commander-pin-input" id="commanderPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••••" aria-label="Admin PIN">
         <div class="commander-pin-error" id="commanderPinError" role="alert"></div>
         <div class="commander-pin-actions">
           <button class="button" id="commanderPinCancel" type="button"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button>
@@ -530,8 +530,8 @@
               <div class="bespoke-grid2">
                 <div><label class="flabel" for="bespokeExp"><span class="lang-vi">Ngày hết hạn truy cập (Expiry)</span><span class="lang-en">Expiry Date</span></label>
                 <input type="date" id="bespokeExp"></div>
-                <div><label class="flabel" for="bespokeCode"><span class="lang-vi">Mã gia hạn / mở khóa</span><span class="lang-en">Activation / Unlock Code</span></label>
-                <input class="bespoke-name" id="bespokeCode" type="text" maxlength="40" autocomplete="off" value="HENRY2026"></div>
+                <div><label class="flabel" for="bespokeCode"><span class="lang-vi">Mã Mở Khóa (Do Giảng viên cấp)</span><span class="lang-en">Unlock Code (Provided by Teacher)</span></label>
+                <input class="bespoke-name" id="bespokeCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••"></div>
               </div>
               <input class="bespoke-preview" id="bespokePreview" type="text" readonly aria-label="Bespoke URL preview">
             </div>
@@ -1662,7 +1662,7 @@
       if (unitsEl && document.activeElement !== unitsEl) unitsEl.value = state.units;
       if (expEl && document.activeElement !== expEl) expEl.value = state.exp || "";
       if (tierEl && document.activeElement !== tierEl) tierEl.value = state.tier;
-      if (codeEl && document.activeElement !== codeEl) codeEl.value = state.code || "HENRY2026";
+      if (codeEl && document.activeElement !== codeEl) { codeEl.value = state.code || ""; codeEl.type = "password"; }
       if (input) input.placeholder = document.documentElement.lang === "en"
         ? "Client name (Student / School / Fund)"
         : "Tên đối tượng (Học viên / Trường / Quỹ đầu tư)";
@@ -1735,7 +1735,7 @@
           <div class="gate-tier"><b>Commercial Pro</b><span>${localizedText("Gói thương mại ưu tiên, hỗ trợ mở rộng & đồng bộ.", "Premium commercial tier with extended support & sync.")}</span></div>
         </div>
         <form class="gate-form" id="gateUnlockForm">
-          <input class="text-field" id="gateUnlockCode" type="text" maxlength="40" autocomplete="off" placeholder="HENRY2026 / 8888" aria-label="Activation Code">
+          <input class="text-field" id="gateUnlockCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••" aria-label="Activation Code">
           <button class="button button-primary" type="submit">${localizedText("Mở khóa / Unlock", "Unlock")}</button>
         </form>
         <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
