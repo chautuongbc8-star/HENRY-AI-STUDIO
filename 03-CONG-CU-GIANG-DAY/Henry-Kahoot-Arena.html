@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -92,47 +92,47 @@
     <div class="title-group">
       <h1>HENRY EDUTECH</h1>
       <p>Studio Workspace</p>
-      <p><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg> Edutainment Arena · Kahoot 1 chạm • Tính điểm theo tốc độ</p>
+      <p><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg><span data-kh="sub"> Edutainment Arena · Kahoot 1 chạm • Tính điểm theo tốc độ</span></p>
     </div>
     <div class="tts-bar" aria-label="Cài đặt giao diện">
       <button type="button" class="henry-language-toggle" data-language-toggle><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg> VI | EN</button>
-      <span id="arenaStatus" class="status" role="status" aria-live="polite">Sẵn sàng</span>
+      <span id="arenaStatus" class="status" role="status" aria-live="polite" data-kh="ready">Sẵn sàng</span>
     </div>
   </div>
 </header>
 <main>
   <section class="card" aria-labelledby="setupTitle">
     <div class="row-between">
-      <strong id="setupTitle" style="color:#312e81;font-size:16px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Thiết lập sàn đấu Kahoot</strong>
+      <strong id="setupTitle" style="color:#312e81;font-size:16px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-kh="setup"> Thiết lập sàn đấu Kahoot</span></strong>
       <div class="toolbar">
         <span id="quizSourceChip" class="quiz-source-chip hidden"></span>
-        <button id="resetArenaBtn" class="btn btn-light" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg> Chơi lại từ đầu</button>
+        <button id="resetArenaBtn" class="btn btn-light" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg><span data-kh="resetTop"> Chơi lại từ đầu</span></button>
       </div>
     </div>
     <div class="setup-grid" style="margin-top:8px">
       <div>
-        <label class="field-label" for="quizTitleInput">Tên trận đấu / Unit</label>
+        <label class="field-label" for="quizTitleInput"><span data-kh="matchName">Tên trận đấu / Unit</span></label>
         <input id="quizTitleInput" type="text" class="text-field" placeholder="Ví dụ: Unit 1: Leisure Time — Kahoot Arena" />
-        <label class="field-label" for="quizRawInput">Nội dung câu hỏi trắc nghiệm</label>
+        <label class="field-label" for="quizRawInput"><span data-kh="quizContent">Nội dung câu hỏi trắc nghiệm</span></label>
         <textarea id="quizRawInput" rows="7" placeholder="What is the Vietnamese meaning of &quot;custom&quot;? | phong tục | tập quán | thói quen | nghi lễ | A | Câu hỏi 4 lựa chọn, đáp án đúng ở cột thứ 6."></textarea>
-        <p class="form-help">Định dạng 1 dòng/câu: <b>Câu hỏi | A | B | C | D | Đáp án (A–D hoặc nội dung) | Giải thích</b>. Cũng hiểu các dòng A./B./C./D. nhiều dòng kèm “Đáp án: …”.</p>
+        <p class="form-help" data-kh-html="formatHelp">Định dạng 1 dòng/câu: <b>Câu hỏi | A | B | C | D | Đáp án (A–D hoặc nội dung) | Giải thích</b>. Cũng hiểu các dòng A./B./C./D. nhiều dòng kèm “Đáp án: …”.</p>
         <div class="action-bar">
-          <button id="buildQuizBtn" class="btn btn-primary" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg> + Paste Quiz Content (1-Click Build)</button>
-          <button id="buildFromFlashcardBtn" class="btn btn-success" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 8h6M8 12h6M20 7v12a2 2 0 0 1-2 2H8"/></svg> Lấy tự động từ bộ từ vựng Flashcard hiện tại</button>
+          <button id="buildQuizBtn" class="btn btn-primary" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg><span data-kh="pasteBuild"> + Paste Quiz Content (1-Click Build)</span></button>
+          <button id="buildFromFlashcardBtn" class="btn btn-success" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 8h6M8 12h6M20 7v12a2 2 0 0 1-2 2H8"/></svg><span data-kh="loadFlash"> Lấy tự động từ bộ từ vựng Flashcard hiện tại</span></button>
         </div>
         <p id="quizParseStatus" class="form-help" role="status" aria-live="polite" style="font-weight:700;color:#3730a3"></p>
       </div>
       <div>
-        <label class="field-label" for="playerNameInput">Người chơi tham gia trận (1 chạm)</label>
+        <label class="field-label" for="playerNameInput"><span data-kh="players">Người chơi tham gia trận (1 chạm)</span></label>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input id="playerNameInput" type="text" class="text-field" style="flex:1;min-width:160px" placeholder="Ví dụ: Minh Anh" maxlength="30" />
-          <button id="addPlayerBtn" class="btn btn-primary" type="button">+ Thêm người chơi</button>
+          <button id="addPlayerBtn" class="btn btn-primary" type="button"><span data-kh="addPlayer">+ Thêm người chơi</span></button>
         </div>
-        <p class="form-help">Mỗi thiết bị chơi 1 người. Thêm nhiều tên để cùng 1 máy thay phiên trả lời — điểm được tính riêng cho từng người.</p>
+        <p class="form-help" data-kh="playerHelp">Mỗi thiết bị chơi 1 người. Thêm nhiều tên để cùng 1 máy thay phiên trả lời — điểm được tính riêng cho từng người.</p>
         <div id="playerChips" class="player-chips" aria-live="polite"></div>
-        <p id="playerEmptyText" class="player-empty" style="margin-top:10px">Chưa có người chơi. Hãy thêm tên để bắt đầu trận đấu.</p>
+        <p id="playerEmptyText" class="player-empty" style="margin-top:10px" data-kh="noPlayers">Chưa có người chơi. Hãy thêm tên để bắt đầu trận đấu.</p>
         <div class="action-bar">
-          <button id="startArenaBtn" class="btn btn-success" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg> Bắt đầu sàn đấu</button>
+          <button id="startArenaBtn" class="btn btn-success" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span data-kh="start"> Bắt đầu sàn đấu</span></button>
         </div>
       </div>
     </div>
@@ -140,41 +140,41 @@
   <section id="arenaSection" class="card hidden" aria-labelledby="arenaTitle">
     <div class="row-between" style="padding-bottom:12px;border-bottom:1px solid #e2e8f0">
       <div>
-        <h2 id="arenaTitle" style="margin:0;color:#1e1b4b;font-size:18px">Sàn đấu Kahoot</h2>
+        <h2 id="arenaTitle" style="margin:0;color:#1e1b4b;font-size:18px"><span data-kh="arenaTitle">Sàn đấu Kahoot</span></h2>
         <p id="arenaProgress" style="margin:4px 0 0;color:#64748b;font-size:12px;font-weight:700">Câu 1 / 1</p>
       </div>
       <div class="toolbar">
         <span id="turnChip" class="score-chip"></span>
-        <button id="skipQuestionBtn" class="btn btn-light" type="button">Bỏ qua câu này</button>
-        <button id="endMatchBtn" class="btn btn-danger" type="button">Kết thúc trận</button>
+        <button id="skipQuestionBtn" class="btn btn-light" type="button"><span data-kh="skipQ">Bỏ qua câu này</span></button>
+        <button id="endMatchBtn" class="btn btn-danger" type="button"><span data-kh="endMatch">Kết thúc trận</span></button>
       </div>
     </div>
     <div class="arena-head" style="margin-top:16px">
       <div id="timerNum" class="timer-num" aria-label="Thời gian còn lại">15</div>
       <div class="timer-track" role="progressbar" aria-label="Thanh thời gian" aria-valuemin="0" aria-valuemax="15" aria-valuenow="15" id="timerTrack"><div id="timerFill" class="timer-fill"></div></div>
-      <span id="questionTimerChip" class="score-chip">15 giây / câu</span>
+      <span id="questionTimerChip" class="score-chip"><span data-kh="secQ">15 giây / câu</span></span>
     </div>
-    <h3 id="questionText" class="question-text">Câu hỏi sẽ hiện ở đây</h3>
+    <h3 id="questionText" class="question-text"><span data-kh="qPlaceholder">Câu hỏi sẽ hiện ở đây</span></h3>
     <p id="questionMeta" class="question-meta"></p>
     <div id="answersGrid" class="answers" role="group" aria-label="Đáp án"></div>
     <div id="feedbackBox" class="feedback-box hidden" role="status" aria-live="polite"></div>
     <div class="score-line" id="liveScoreLine"></div>
     <div class="action-bar">
-      <button id="nextQuestionBtn" class="btn btn-primary hidden" type="button">Câu tiếp theo →</button>
-      <button id="retryQuestionBtn" class="btn btn-warning hidden" type="button">Làm lại câu này (0 điểm câu này)</button>
+      <button id="nextQuestionBtn" class="btn btn-primary hidden" type="button"><span data-kh="nextQ">Câu tiếp theo →</span></button>
+      <button id="retryQuestionBtn" class="btn btn-warning hidden" type="button"><span data-kh="retryQ">Làm lại câu này (0 điểm câu này)</span></button>
     </div>
   </section>
 
   <section id="podiumSection" class="card hidden" aria-labelledby="podiumTitle">
     <div class="row-between">
-      <strong id="podiumTitle" style="color:#312e81;font-size:16px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg> Bảng Vinh Danh (Podium Top 3)</strong>
-      <button id="playAgainBtn" class="btn btn-primary" type="button">Chơi lại trận này</button>
+      <strong id="podiumTitle" style="color:#312e81;font-size:16px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg> <span data-kh="podium">Bảng Vinh Danh (Podium Top 3)</span></strong>
+      <button id="playAgainBtn" class="btn btn-primary" type="button"><span data-kh="playAgain">Chơi lại trận này</span></button>
     </div>
     <div id="podiumGrid" class="podium"></div>
     <div id="rankTableWrap"></div>
   </section>
 </main>
-<footer>HENRY EDUTECH · Edutainment Arena • Dữ liệu trận đấu lưu trên thiết bị này</footer>
+<footer><span data-kh="footer">HENRY EDUTECH · Edutainment Arena • Dữ liệu trận đấu lưu trên thiết bị này</span></footer>
 <script src="data-vocab.js"></script>
 <script src="../00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
 <script src="../henry-i18n.js"></script>
@@ -186,6 +186,137 @@
     if (__langFromUrl && window.HenryI18n) window.HenryI18n.setLanguage(__langFromUrl.toLowerCase());
   }
   var QUESTION_SECONDS = 15;
+  var KH = {
+    sub:{vi:' Edutainment Arena · Kahoot 1 chạm • Tính điểm theo tốc độ',en:' Edutainment Arena · 1-Touch Kahoot • Speed scoring'},
+    setup:{vi:' Thiết lập sàn đấu Kahoot',en:' Setup Kahoot Arena'},
+    resetTop:{vi:' Chơi lại từ đầu',en:' Restart from scratch'},
+    matchName:{vi:'Tên trận đấu / Unit',en:'Match / Unit Name'},
+    quizContent:{vi:'Nội dung câu hỏi trắc nghiệm',en:'Quiz Questions Content'},
+    formatHelp:{vi:'Định dạng 1 dòng/câu: <b>Câu hỏi | A | B | C | D | Đáp án (A–D hoặc nội dung) | Giải thích</b>. Cũng hiểu các dòng A./B./C./D. nhiều dòng kèm “Đáp án: …”.',en:'One question per line: <b>Question | A | B | C | D | Answer (A–D or text) | Explanation</b>. Multi-line A./B./C./D. with “Answer: …” also works.'},
+    pasteBuild:{vi:' + Paste Quiz Content (1-Click Build)',en:' + Paste Quiz Content (1-Click Build)'},
+    loadFlash:{vi:' Lấy tự động từ bộ từ vựng Flashcard hiện tại',en:' Reload from Flashcard'},
+    players:{vi:'Người chơi tham gia trận (1 chạm)',en:'Arena Players (1-Touch)'},
+    addPlayer:{vi:'+ Thêm người chơi',en:'+ Add Player'},
+    playerHelp:{vi:'Mỗi thiết bị chơi 1 người. Thêm nhiều tên để cùng 1 máy thay phiên trả lời — điểm được tính riêng cho từng người.',en:'One player per device. Add multiple names to take turns on one device — scores are tracked separately.'},
+    noPlayers:{vi:'Chưa có người chơi. Hãy thêm tên để bắt đầu trận đấu.',en:'No players yet. Add a name to start the match.'},
+    start:{vi:' Bắt đầu sàn đấu',en:' Start Arena'},
+    arenaTitle:{vi:'Sàn đấu Kahoot',en:'Kahoot Arena'},
+    skipQ:{vi:'Bỏ qua câu này',en:'Skip this question'},
+    endMatch:{vi:'Kết thúc trận',en:'End match'},
+    secQ:{vi:'15 giây / câu',en:'15 seconds / question'},
+    qPlaceholder:{vi:'Câu hỏi sẽ hiện ở đây',en:'Your question will appear here'},
+    nextQ:{vi:'Câu tiếp theo →',en:'Next question →'},
+    retryQ:{vi:'Làm lại câu này (0 điểm câu này)',en:'Retry this question (0 points)'},
+    podium:{vi:'Bảng Vinh Danh (Podium Top 3)',en:'Leaderboard (Top 3 Podium)'},
+    playAgain:{vi:'Chơi lại trận này',en:'Play this match again'},
+    footer:{vi:'HENRY EDUTECH · Edutainment Arena • Dữ liệu trận đấu lưu trên thiết bị này',en:'HENRY EDUTECH · Edutainment Arena • Match data is saved on this device'},
+    ready:{vi:'Sẵn sàng',en:'Ready'},
+    titlePh:{vi:'Ví dụ: Unit 1: Leisure Time — Kahoot Arena',en:'e.g. Unit 1: Leisure Time — Kahoot Arena'},
+    quizPh:{vi:'What is the Vietnamese meaning of "custom"? | phong tục | tập quán | thói quen | nghi lễ | A | Câu hỏi 4 lựa chọn, đáp án đúng ở cột thứ 6.',en:'What is the Vietnamese meaning of "custom"? | custom | habit | tradition | ritual | A | 4-choice question, correct answer in column 6.'},
+    playerPh:{vi:'Ví dụ: Minh Anh',en:'e.g. Alex Morgan'},
+    uiAria:{vi:'Cài đặt giao diện',en:'Interface settings'},
+    timeLeft:{vi:'Thời gian còn lại',en:'Time remaining'},
+    timeBar:{vi:'Thanh thời gian',en:'Time bar'},
+    answersAria:{vi:'Đáp án',en:'Answers'},
+    delPlayer:{vi:'Xóa người chơi ',en:'Remove player '},
+    delShort:{vi:'Xóa ',en:'Remove '},
+    inMatchDel:{vi:'Đang giữa trận — hãy kết thúc trận trước khi xóa người chơi',en:'Match in progress — end the match before removing a player'},
+    deleted:{vi:'Đã xóa ',en:'Removed '},
+    enterName:{vi:'Hãy nhập tên người chơi',en:'Enter a player name'},
+    playersLbl:{vi:'Người chơi: ',en:'Players: '},
+    questionsWord:{vi:' câu',en:' questions'},
+    noQuizFound:{vi:'Chưa nhận diện được câu trắc nghiệm nào — hãy dùng định dạng: Câu hỏi | A | B | C | D | Đáp án | Giải thích',en:'No multiple-choice questions detected — use: Question | A | B | C | D | Answer | Explanation'},
+    noQuizStatus:{vi:'Chưa nhận diện được câu hỏi nào từ nội dung đã dán',en:'No questions recognized from the pasted content'},
+    pasteMade:{vi:'Đã tạo ngay ',en:'Created '},
+    pasteMade2:{vi:' câu hỏi trong 1 giây — bấm “Bắt đầu sàn đấu” để chơi liền.',en:' questions in 1 second — press “Start Arena” to play now.'},
+    noFlashRead:{vi:'Chưa đọc được bộ từ vựng Flashcard — hãy dán nội dung quiz thủ công hoặc tạo bộ từ trong Flashcard trước.',en:'No Flashcard vocabulary deck found — paste quiz content manually or create a deck in Flashcard first.'},
+    noFlashStatus:{vi:'Chưa có bộ từ vựng Flashcard để lấy tự động',en:'No Flashcard vocabulary available to load'},
+    notEnough:{vi:'Bộ “',en:'Deck “'},
+    notEnough2:{vi:'” chưa đủ từ hợp lệ để sinh câu hỏi (cần từ + nghĩa, tối thiểu 4 từ).',en:'” does not have enough valid words to generate questions (word + meaning required, minimum 4 words).'},
+    noGenStatus:{vi:'Chưa sinh được câu hỏi từ bộ từ hiện tại',en:'Could not generate questions from the current deck'},
+    flashLoaded:{vi:'Đã lấy tự động ',en:'Auto-loaded '},
+    flashLoaded2:{vi:' câu hỏi từ bộ Flashcard “',en:' questions from Flashcard deck “'},
+    flashLoaded3:{vi:'” — bấm “Bắt đầu sàn đấu” để chơi liền.',en:'” — press “Start Arena” to play now.'},
+    liveScore:{vi:' điểm',en:' pts'},
+    streak:{vi:' · chuỗi ',en:' · streak '},
+    turn:{vi:'Lượt: ',en:'Turn: '},
+    correctFb:{vi:'Đúng rồi!',en:'Correct!'},
+    forPlayer:{vi:' cho ',en:' for '},
+    retryNote:{vi:' (làm lại — 0 điểm câu này)',en:' (retry — 0 points for this question)'},
+    timeout:{vi:'Hết giờ!',en:'Time up!'},
+    notCorrect:{vi:'Chưa đúng.',en:'Not quite.'},
+    correctAns:{vi:' Đáp án đúng: ',en:' Correct answer: '},
+    timedOutTxt:{vi:'(hết giờ)',en:'(time out)'},
+    viewBoard:{vi:'Xem Bảng Vinh Danh →',en:'View Leaderboard →'},
+    qOf:{vi:'Câu ',en:'Question '},
+    chooseWord:{vi:'Chọn từ tiếng Anh đúng nghĩa',en:'Choose the English word with this meaning'},
+    chooseMeaning:{vi:'Chọn nghĩa tiếng Việt đúng',en:'Choose the correct Vietnamese meaning'},
+    chooseAnsFast:{vi:'Chọn đáp án đúng — trả lời càng nhanh, điểm càng cao',en:'Choose the correct answer — faster answers score more'},
+    ansLbl:{vi:'Đáp án ',en:'Answer '},
+    qTimerStatus:{vi:' — 15 giây, trả lời nhanh để tối đa điểm.',en:' — 15 seconds, answer fast for maximum points.'},
+    retryStatus:{vi:'Làm lại câu: ',en:'Retry question: '},
+    retryStatus2:{vi:' — trả lời đúng lần này được 0 điểm câu này.',en:' — a correct retry scores 0 points.'},
+    noPlayersMatch:{vi:'Chưa có người chơi nào trong trận này.',en:'No players in this match yet.'},
+    noneYet:{vi:'Chưa có',en:'None yet'},
+    ptsCorrect:{vi:' điểm · đúng ',en:' pts · correct '},
+    colRank:{vi:'Hạng',en:'Rank'},
+    colPlayer:{vi:'Người chơi',en:'Player'},
+    colScore:{vi:'Điểm',en:'Score'},
+    colResult:{vi:'Kết quả',en:'Result'},
+    ptsWord:{vi:' điểm',en:' pts'},
+    correctOf:{vi:'Đúng ',en:'Correct '},
+    answered:{vi:' · Đã trả lời ',en:' · Answered '},
+    champ:{vi:'Kết thúc trận — Quán quân: ',en:'Match over — Champion: '},
+    champ2:{vi:' điểm)',en:' pts)'},
+    champ3:{vi:'Kết thúc trận đấu',en:'Match finished'},
+    pasteFirst:{vi:'Hãy dán nội dung quiz hoặc bấm “Lấy tự động từ bộ từ vựng Flashcard hiện tại” trước khi bắt đầu.',en:'Paste quiz content or press “Reload from Flashcard” before starting.'},
+    noQuestionsStart:{vi:'Chưa có câu hỏi nào để bắt đầu trận đấu',en:'No questions yet to start the match'},
+    addOnePlayer:{vi:'Hãy thêm ít nhất 1 người chơi trước khi bắt đầu',en:'Add at least 1 player before starting'},
+    restored:{vi:'Đã khôi phục trận quiz trước: ',en:'Restored the previous quiz: '},
+    restored2:{vi:' câu',en:' questions'},
+    restored3:{vi:' — bấm “Bắt đầu sàn đấu” để chơi tiếp.',en:' — press “Start Arena” to continue.'},
+    noMatchNow:{vi:'Chưa có trận đấu đang diễn ra',en:'No match in progress'},
+    confirmEnd:{vi:'Kết thúc trận đấu và xem Bảng Vinh Danh?',en:'End the match and view the Leaderboard?'},
+    flashUpdated:{vi:'Bộ từ vựng Flashcard đã cập nhật — bấm “Lấy tự động từ bộ từ vựng Flashcard hiện tại” để nạp lại trận.',en:'Flashcard vocabulary updated — press “Reload from Flashcard” to reload the match.'},
+    wq1:{vi:'Từ vựng nào có nghĩa là “',en:'Which English word means “'},
+    wq2:{vi:'”?',en:'”?'},
+    mq1:{vi:'Nghĩa tiếng Việt của từ “',en:'What is the Vietnamese meaning of “'},
+    mq2:{vi:' là gì?',en:'?'},
+    examplePre:{vi:'Ví dụ: ',en:'Example: '}
+  };
+  function khLang(){ try{ var u=(new URLSearchParams(window.location.search).get('lang')||'').toLowerCase(); if(u==='en'||u==='vi') return u; }catch(e){} try{ var s=localStorage.getItem('henry_ui_lang'); if(s==='en'||s==='vi') return s; }catch(e){} if(window.HenryI18n&&window.HenryI18n.getLanguage) return window.HenryI18n.getLanguage()==='en'?'en':'vi'; return (document.documentElement.lang||'vi').toLowerCase()==='en'?'en':'vi'; }
+  function t(k){ var e=KH[k]; return e?(e[khLang()]||e.vi||''):k; }
+  function applyKhStatic(){
+    var L=khLang();
+    document.querySelectorAll('[data-kh]').forEach(function(el){ var e=KH[el.getAttribute('data-kh')]; if(e) el.textContent=e[L]||e.vi; });
+    document.querySelectorAll('[data-kh-html]').forEach(function(el){ var e=KH[el.getAttribute('data-kh-html')]; if(e) el.innerHTML=e[L]||e.vi; });
+    var qt=$('quizTitleInput'); if(qt) qt.setAttribute('placeholder',t('titlePh'));
+    var qr=$('quizRawInput'); if(qr) qr.setAttribute('placeholder',t('quizPh'));
+    var pn=$('playerNameInput'); if(pn) pn.setAttribute('placeholder',t('playerPh'));
+    var bar=document.querySelector('.tts-bar'); if(bar) bar.setAttribute('aria-label',t('uiAria'));
+    var tn=$('timerNum'); if(tn) tn.setAttribute('aria-label',t('timeLeft'));
+    var tt=$('timerTrack'); if(tt) tt.setAttribute('aria-label',t('timeBar'));
+    var ag=$('answersGrid'); if(ag) ag.setAttribute('aria-label',t('answersAria'));
+    document.documentElement.lang=L;
+    try{
+      if(lastStatusFn){ var __s=$('arenaStatus'); if(__s){ __s.textContent=lastStatusFn(); __s.classList.toggle('error',lastStatusErr);} }
+      if(lastQuizFn){ var __q=$('quizParseStatus'); if(__q) __q.textContent=lastQuizFn(); }
+      if(lastFbFn){ var __f=$('feedbackBox'); if(__f){ __f.innerHTML=lastFbFn(); __f.className='feedback-box '+lastFbKind; __f.classList.remove('hidden'); } }
+      renderPlayerChips(); renderQuizSourceChip(); renderLiveScores(); renderTurnChip();
+      if(typeof renderPodium==='function' && $('podiumSection') && !$('podiumSection').classList.contains('hidden')) renderPodium();
+      if(match && quiz && quiz.questions && quiz.questions.length){
+        var __qq=quiz.questions[match.order[match.idx]];
+        var __pr=$('arenaProgress'); if(__pr) __pr.textContent=t('qOf')+(match.idx+1)+' / '+match.order.length+' · '+(quiz.title||'Kahoot Arena');
+        var __qm=$('questionMeta'); if(__qm&&__qq) __qm.textContent=__qq.kind==='word'?t('chooseWord'):(__qq.kind==='meaning'?t('chooseMeaning'):t('chooseAnsFast'));
+        var __nb=$('nextQuestionBtn'); if(__nb&&!__nb.classList.contains('hidden')) __nb.textContent=(match.idx+1>=match.order.length)?t('viewBoard'):t('nextQ');
+      }
+    }catch(e){}
+  }
+  window.__khApplyLang=applyKhStatic;
+  var __khLastLang=khLang();
+  try{ new MutationObserver(function(){ var L=khLang(); if(L===__khLastLang) return; __khLastLang=L; applyKhStatic(); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); }catch(e){}
+  window.addEventListener('storage',function(e){ if(e.key==='henry_ui_lang') setTimeout(function(){ __khLastLang=khLang(); applyKhStatic(); },0); });
+  if(window.HenryI18n&&window.HenryI18n.setLanguage&&!window.HenryI18n.__khWrapped){ var __khOrigSet=window.HenryI18n.setLanguage; window.HenryI18n.setLanguage=function(l){ var r=__khOrigSet.call(window.HenryI18n,l); __khLastLang=khLang(); applyKhStatic(); return r; }; window.HenryI18n.__khWrapped=true; }
   var SHARED_VOCAB_KEY = 'henry_studio_flashcard_data';
   var PASTED_DECKS_KEY = 'henry_flashcard_pasted_decks';
   var PASTED_LATEST_KEY = 'henry_flashcard_pasted_deck_latest';
@@ -195,8 +326,11 @@
   var $ = function (id) { return document.getElementById(id); };
   function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function escAttr(s) { return escHtml(s).replace(/"/g, '&quot;'); }
+  var lastStatusFn=null, lastStatusErr=false, lastQuizFn=null, lastFbFn=null, lastFbKind='';
   function setStatus(text, isError) {
     var s = $('arenaStatus'); if (!s) return;
+    var fn = (typeof text==='function')?text:null;
+    if(fn){ lastStatusFn=fn; lastStatusErr=!!isError; text=fn(); } else { lastStatusFn=null; }
     s.classList.toggle('error', !!isError);
     s.textContent = text;
   }
@@ -338,16 +472,16 @@
         var d2 = pickDistractors(wordList, w.word, 3);
         if (d2.length === 3) {
           var cs2 = shuffleArray([w.word].concat(d2));
-          q = { question: 'Từ vựng nào có nghĩa là “' + w.meaning + '”?', choices: cs2,
-            answerIndex: cs2.indexOf(w.word), explanation: 'Ví dụ: ' + w.example, kind: 'word' };
+          q = { question: t('wq1') + w.meaning + t('wq2'), choices: cs2,
+            answerIndex: cs2.indexOf(w.word), explanation: t('examplePre') + w.example, kind: 'word' };
         }
       }
       if (!q) {
         var d1 = pickDistractors(meanings, w.meaning, 3);
         if (d1.length < 3) return;
         var cs1 = shuffleArray([w.meaning].concat(d1));
-        q = { question: 'Nghĩa tiếng Việt của từ “' + w.word + '”' + (w.ipa ? ' (' + w.ipa + ')' : '') + ' là gì?',
-          choices: cs1, answerIndex: cs1.indexOf(w.meaning), explanation: (w.example ? 'Ví dụ: ' + w.example : ''), kind: 'meaning' };
+        q = { question: t('mq1') + w.word + '”' + (w.ipa ? ' (' + w.ipa + ')' : '') + t('mq2'),
+          choices: cs1, answerIndex: cs1.indexOf(w.meaning), explanation: (w.example ? t('examplePre') + w.example : ''), kind: 'meaning' };
       }
       questions.push(q);
     });
@@ -377,11 +511,11 @@
       chip.className = 'player-chip';
       chip.textContent = p.name;
       var rm = document.createElement('button');
-      rm.type = 'button'; rm.textContent = '×'; rm.title = 'Xóa ' + p.name;
-      rm.setAttribute('aria-label', 'Xóa người chơi ' + p.name);
+      rm.type = 'button'; rm.textContent = '×'; rm.title = t('delShort') + p.name;
+      rm.setAttribute('aria-label', t('delPlayer') + p.name);
       rm.addEventListener('click', function () {
-        if (match && match.inProgress) { setStatus('Đang giữa trận — hãy kết thúc trận trước khi xóa người chơi', true); return; }
-        players.splice(i, 1); savePlayers(); renderPlayerChips(); setStatus('Đã xóa ' + p.name, false);
+        if (match && match.inProgress) { setStatus(function(){return t('inMatchDel');}, true); return; }
+        players.splice(i, 1); savePlayers(); renderPlayerChips(); var __delName=p.name; setStatus(function(){return t('deleted')+__delName;}, false);
       });
       chip.appendChild(rm);
       box.appendChild(chip);
@@ -392,24 +526,24 @@
   function addPlayerFromInput() {
     var input = $('playerNameInput');
     var name = input ? input.value.trim().replace(/\s+/g, ' ').slice(0, 30) : '';
-    if (!name) { setStatus('Hãy nhập tên người chơi', true); if (input) input.focus(); return; }
+    if (!name) { setStatus(function(){return t('enterName');}, true); if (input) input.focus(); return; }
     var exists = players.some(function (p) { return p.name.toLocaleLowerCase('vi') === name.toLocaleLowerCase('vi'); });
     if (!exists) players.push({ name: name, total: 0, correct: 0, answered: 0, streak: 0 });
     savePlayers(); renderPlayerChips();
     if (input) { input.value = ''; input.focus(); }
-    setStatus('Người chơi: ' + players.map(function (p) { return p.name; }).join(', '), false);
+    setStatus(function(){return t('playersLbl') + players.map(function (p) { return p.name; }).join(', ');}, false);
   }
   function currentPlayer() {
     if (!players.length) return null;
     var turn = match && typeof match.turn === 'number' ? match.turn : 0;
     return players[turn % players.length];
   }
-  function setQuizStatus(text) { var el = $('quizParseStatus'); if (el) el.textContent = text; }
+  function setQuizStatus(text) { var el = $('quizParseStatus'); if (!el) return; if(typeof text==='function'){ lastQuizFn=text; text=text(); } else lastQuizFn=null; el.textContent = text; }
   function renderQuizSourceChip() {
     var chip = $('quizSourceChip'); if (!chip) return;
     if (!quiz || !quiz.questions.length) { chip.classList.add('hidden'); chip.textContent = ''; return; }
     chip.classList.remove('hidden');
-    chip.textContent = (quiz.title || 'Kahoot Quiz') + ' · ' + quiz.questions.length + ' câu' + (quiz.sourceLabel ? ' · ' + quiz.sourceLabel : '');
+    chip.textContent = (quiz.title || 'Kahoot Quiz') + ' · ' + quiz.questions.length + t('questionsWord') + (quiz.sourceLabel ? ' · ' + quiz.sourceLabel : '');
   }
   function persistQuiz() { try { if (quiz) localStorage.setItem(QUIZ_KEY, JSON.stringify(quiz)); } catch (e) { console.error('Không lưu được quiz:', e); } }
   function loadPersistedQuiz() {
@@ -429,20 +563,20 @@
     quiz = newQuiz;
     persistQuiz();
     renderQuizSourceChip();
-    setQuizStatus(statusText || '');
-    setStatus(statusText || 'Đã sẵn sàng', false);
+    if(typeof statusText==='function') setQuizStatus(statusText); else setQuizStatus(statusText || '');
+    if(typeof statusText==='function') setStatus(statusText, false); else setStatus(statusText || t('ready'), false);
   }
   function buildQuizFromPaste() {
     var raw = $('quizRawInput') ? $('quizRawInput').value : '';
     var title = $('quizTitleInput') && $('quizTitleInput').value.trim() ? $('quizTitleInput').value.trim() : 'Kahoot Quiz — Paste Content';
     var questions = parsePastedQuiz(raw);
     if (!questions.length) {
-      setQuizStatus('Chưa nhận diện được câu trắc nghiệm nào — hãy dùng định dạng: Câu hỏi | A | B | C | D | Đáp án | Giải thích');
-      setStatus('Chưa nhận diện được câu hỏi nào từ nội dung đã dán', true);
+      setQuizStatus(function(){return t('noQuizFound');});
+      setStatus(function(){return t('noQuizStatus');}, true);
       return;
     }
     setQuiz({ title: title, questions: questions, sourceLabel: 'Paste Quiz Content' },
-      'Đã tạo ngay ' + questions.length + ' câu hỏi trong 1 giây — bấm “Bắt đầu sàn đấu” để chơi liền.');
+      function(){return t('pasteMade') + questions.length + t('pasteMade2');});
   }
   function buildQuizFromFlashcard() {
     var wantPasted = new URLSearchParams(window.location.search).get('deck') === 'pasted';
@@ -458,19 +592,19 @@
       for (var j = 0; j < units.length; j++) { if (String(units[j].key) === '1') { unit = units[j]; break; } }
     }
     if (!unit) {
-      setQuizStatus('Chưa đọc được bộ từ vựng Flashcard — hãy dán nội dung quiz thủ công hoặc tạo bộ từ trong Flashcard trước.');
-      setStatus('Chưa có bộ từ vựng Flashcard để lấy tự động', true);
+      setQuizStatus(function(){return t('noFlashRead');});
+      setStatus(function(){return t('noFlashStatus');}, true);
       return;
     }
     var questions = buildQuestionsFromVocabulary(unit);
     if (!questions.length) {
-      setQuizStatus('Bộ “' + unit.title + '” chưa đủ từ hợp lệ để sinh câu hỏi (cần từ + nghĩa, tối thiểu 4 từ).');
-      setStatus('Chưa sinh được câu hỏi từ bộ từ hiện tại', true);
+      setQuizStatus(function(){return t('notEnough') + unit.title + t('notEnough2');});
+      setStatus(function(){return t('noGenStatus');}, true);
       return;
     }
     if ($('quizTitleInput') && !$('quizTitleInput').value.trim()) $('quizTitleInput').value = unit.title + ' — Kahoot Arena';
     setQuiz({ title: unit.title + ' — Kahoot Arena', questions: questions, sourceLabel: 'Flashcard: ' + unit.title },
-      'Đã lấy tự động ' + questions.length + ' câu hỏi từ bộ Flashcard “' + unit.title + '” — bấm “Bắt đầu sàn đấu” để chơi liền.');
+      function(){return t('flashLoaded') + questions.length + t('flashLoaded2') + unit.title + t('flashLoaded3');});
   }
   function clearQuestionTimer() {
     if (match && match.timerId) { window.clearInterval(match.timerId); match.timerId = null; }
@@ -492,18 +626,19 @@
     players.forEach(function (p) {
       var chip = document.createElement('span');
       chip.className = 'score-chip';
-      chip.textContent = p.name + ': ' + p.total + ' điểm' + (p.streak >= 2 ? ' · chuỗi ' + p.streak : '');
+      chip.textContent = p.name + ': ' + p.total + t('liveScore') + (p.streak >= 2 ? t('streak') + p.streak : '');
       line.appendChild(chip);
     });
   }
   function renderTurnChip() {
     var chip = $('turnChip'), player = currentPlayer();
     if (!chip) return;
-    chip.textContent = player ? ('Lượt: ' + player.name) : '';
+    chip.textContent = player ? (t('turn') + player.name) : '';
     chip.classList.toggle('hidden', !player);
   }
   function showFeedback(html, kind) {
     var box = $('feedbackBox'); if (!box) return;
+    if(typeof html==='function'){ lastFbFn=html; lastFbKind=kind||''; html=html(); } else lastFbFn=null;
     box.innerHTML = html;
     box.className = 'feedback-box ' + (kind || '');
     box.classList.remove('hidden');
@@ -546,19 +681,19 @@
       var remainingMs = match.deadline ? Math.max(0, match.deadline - Date.now()) : 0;
       var points = match.attempts > 0 ? 0 : Math.round(1000 * (0.5 + 0.5 * (remainingMs / (QUESTION_SECONDS * 1000))));
       if (player) { player.total += points; player.correct += 1; player.answered += 1; player.streak += 1; }
-      showFeedback('<strong>Đúng rồi!</strong> +' + points + ' điểm' + (player ? ' cho ' + escHtml(player.name) : '') + (match.attempts > 0 ? ' (làm lại — 0 điểm câu này)' : '') + explanation, 'correct');
+      showFeedback(function(){return '<strong>'+t('correctFb')+'</strong> +' + points + t('liveScore') + (player ? t('forPlayer') + escHtml(player.name) : '') + (match.attempts > 0 ? t('retryNote') : '') + explanation;}, 'correct');
     } else {
       if (player) { player.answered += 1; player.streak = 0; }
       var pickedText = pickedIndex >= 0 && q.choices[pickedIndex] ? q.choices[pickedIndex] : '';
-      saveKahootMistake(q, timedOut ? '(hết giờ)' : pickedText);
-      showFeedback('<strong>' + (timedOut ? 'Hết giờ!' : 'Chưa đúng.') + '</strong> Đáp án đúng: <b>' + escHtml(q.choices[q.answerIndex]) + '</b>' + explanation, 'wrong');
+      saveKahootMistake(q, timedOut ? t('timedOutTxt') : pickedText);
+      showFeedback(function(){return '<strong>' + (timedOut ? t('timeout') : t('notCorrect')) + '</strong>' + t('correctAns') + '<b>' + escHtml(q.choices[q.answerIndex]) + '</b>' + explanation;}, 'wrong');
     }
     match.turn = (match.turn + 1) % Math.max(1, players.length);
     renderLiveScores();
     var nextBtn = $('nextQuestionBtn'), retryBtn = $('retryQuestionBtn');
     if (nextBtn) {
       nextBtn.classList.remove('hidden');
-      nextBtn.textContent = match.idx + 1 >= match.order.length ? 'Xem Bảng Vinh Danh →' : 'Câu tiếp theo →';
+      nextBtn.textContent = match.idx + 1 >= match.order.length ? t('viewBoard') : t('nextQ');
     }
     if (retryBtn) retryBtn.classList.toggle('hidden', correct);
     renderTurnChip();
@@ -587,17 +722,17 @@
     match.locked = false; match.attempts = 0;
     var q = quiz.questions[match.order[match.idx]];
     prepareQuestionChoices(q);
-    $('arenaProgress').textContent = 'Câu ' + (match.idx + 1) + ' / ' + match.order.length + ' · ' + (quiz.title || 'Kahoot Arena');
-    $('arenaTitle').textContent = quiz.title || 'Sàn đấu Kahoot';
+    $('arenaProgress').textContent = t('qOf') + (match.idx + 1) + ' / ' + match.order.length + ' · ' + (quiz.title || 'Kahoot Arena');
+    $('arenaTitle').textContent = quiz.title || t('arenaTitle');
     $('questionText').textContent = q.question;
-    $('questionMeta').textContent = q.kind === 'word' ? 'Chọn từ tiếng Anh đúng nghĩa' : (q.kind === 'meaning' ? 'Chọn nghĩa tiếng Việt đúng' : 'Chọn đáp án đúng — trả lời càng nhanh, điểm càng cao');
+    $('questionMeta').textContent = q.kind === 'word' ? t('chooseWord') : (q.kind === 'meaning' ? t('chooseMeaning') : t('chooseAnsFast'));
     var grid = $('answersGrid');
     grid.innerHTML = '';
     match.currentChoices.forEach(function (text, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'answer-btn ans-' + (i % 4);
-      btn.setAttribute('aria-label', 'Đáp án ' + 'ABCD'[i] + ': ' + text);
+      btn.setAttribute('aria-label', t('ansLbl') + 'ABCD'[i] + ': ' + text);
       var label = document.createElement('span');
       label.textContent = text;
       btn.innerHTML = '<span class="shape">' + SHAPES[i % 4] + '</span>';
@@ -612,7 +747,7 @@
     renderTurnChip();
     updateTimerUI(QUESTION_SECONDS * 1000);
     startQuestionTimer();
-    setStatus('Câu ' + (match.idx + 1) + ' — 15 giây, trả lời nhanh để tối đa điểm.', false);
+    setStatus(function(){return khLang()==='en' ? ('Question ' + (match.idx + 1) + t('qTimerStatus')) : (t('qOf') + (match.idx + 1) + t('qTimerStatus'));}, false);
   }
   function answerCurrent(pickedIndex) {
     if (!match || match.locked) return;
@@ -632,7 +767,7 @@
     $('nextQuestionBtn').classList.add('hidden');
     $('retryQuestionBtn').classList.add('hidden');
     startQuestionTimer();
-    setStatus('Làm lại câu: ' + q.question + ' — trả lời đúng lần này được 0 điểm câu này.', false);
+    setStatus(function(){return t('retryStatus') + q.question + t('retryStatus2');}, false);
   }
   function skipCurrentQuestion() {
     if (!match || !quiz || match.locked) return;
@@ -650,18 +785,18 @@
     var sorted = sortedPlayers();
     var grid = $('podiumGrid');
     grid.innerHTML = '';
-    if (!sorted.length) { $('rankTableWrap').innerHTML = '<p class="form-help">Chưa có người chơi nào trong trận này.</p>'; return; }
+    if (!sorted.length) { $('rankTableWrap').innerHTML = '<p class="form-help">'+t('noPlayersMatch')+'</p>'; return; }
     var podiumOrder = [sorted[1], sorted[0], sorted[2]];
     var places = [2, 1, 3];
     podiumOrder.forEach(function (p, i) {
       var col = document.createElement('div');
       col.className = 'podium-col podium-' + places[i];
       if (!p) {
-        col.innerHTML = '<div class="podium-name">—</div><div class="podium-points">Chưa có</div><div class="podium-bar">' + places[i] + '</div>';
+        col.innerHTML = '<div class="podium-name">—</div><div class="podium-points">'+t('noneYet')+'</div><div class="podium-bar">' + places[i] + '</div>';
       } else {
         col.innerHTML = '';
         var name = document.createElement('div'); name.className = 'podium-name'; name.textContent = p.name;
-        var pts = document.createElement('div'); pts.className = 'podium-points'; pts.textContent = p.total + ' điểm · đúng ' + p.correct + '/' + p.answered;
+        var pts = document.createElement('div'); pts.className = 'podium-points'; pts.textContent = p.total + t('ptsCorrect') + p.correct + '/' + p.answered;
         var bar = document.createElement('div'); bar.className = 'podium-bar'; bar.textContent = String(places[i]);
         col.appendChild(name); col.appendChild(pts); col.appendChild(bar);
       }
@@ -669,9 +804,9 @@
     });
     var wrap = $('rankTableWrap');
     var rows = sorted.map(function (p, i) {
-      return '<tr><td>#' + (i + 1) + '</td><td>' + escHtml(p.name) + '</td><td>' + p.total + ' điểm</td><td>Đúng ' + p.correct + ' · Đã trả lời ' + p.answered + '</td></tr>';
+      return '<tr><td>#' + (i + 1) + '</td><td>' + escHtml(p.name) + '</td><td>' + p.total + t('ptsWord') + '</td><td>' + t('correctOf') + p.correct + t('answered') + p.answered + '</td></tr>';
     }).join('');
-    wrap.innerHTML = '<table class="rank-table"><thead><tr><th>Hạng</th><th>Người chơi</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    wrap.innerHTML = '<table class="rank-table"><thead><tr><th>'+t('colRank')+'</th><th>'+t('colPlayer')+'</th><th>'+t('colScore')+'</th><th>'+t('colResult')+'</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
   function finishMatch() {
     if (match) clearQuestionTimer();
@@ -680,7 +815,7 @@
     $('podiumSection').classList.remove('hidden');
     renderPodium();
     var winner = sortedPlayers()[0];
-    setStatus(winner ? ('Kết thúc trận — Quán quân: ' + winner.name + ' (' + winner.total + ' điểm)') : 'Kết thúc trận đấu', false);
+    setStatus(function(){return winner ? (t('champ') + winner.name + ' (' + winner.total + t('champ2')) : t('champ3');}, false);
     var podium = $('podiumSection');
     if (podium && podium.scrollIntoView) podium.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -694,12 +829,12 @@
   }
   function startMatch() {
     if (!quiz || !quiz.questions.length) {
-      setQuizStatus('Hãy dán nội dung quiz hoặc bấm “Lấy tự động từ bộ từ vựng Flashcard hiện tại” trước khi bắt đầu.');
-      setStatus('Chưa có câu hỏi nào để bắt đầu trận đấu', true);
+      setQuizStatus(function(){return t('pasteFirst');});
+      setStatus(function(){return t('noQuestionsStart');}, true);
       return;
     }
     if (!players.length) {
-      setStatus('Hãy thêm ít nhất 1 người chơi trước khi bắt đầu', true);
+      setStatus(function(){return t('addOnePlayer');}, true);
       var input = $('playerNameInput'); if (input) input.focus();
       return;
     }
@@ -723,15 +858,16 @@
     resetScores();
     renderLiveScores();
     setQuizStatus('');
-    setStatus('Sẵn sàng', false);
+    setStatus(function(){return t('ready');}, false);
   }
   function init() {
+    applyKhStatic();
     loadPlayers();
     renderPlayerChips();
     var restored = loadPersistedQuiz();
     renderQuizSourceChip();
     if (restored) {
-      setQuizStatus('Đã khôi phục trận quiz trước: ' + quiz.questions.length + ' câu' + (quiz.sourceLabel ? ' · ' + quiz.sourceLabel : '') + ' — bấm “Bắt đầu sàn đấu” để chơi tiếp.');
+      setQuizStatus(function(){return t('restored') + quiz.questions.length + t('restored2') + (quiz.sourceLabel ? ' · ' + quiz.sourceLabel : '') + t('restored3');});
     }
     $('buildQuizBtn').addEventListener('click', buildQuizFromPaste);
     $('buildFromFlashcardBtn').addEventListener('click', buildQuizFromFlashcard);
@@ -744,8 +880,8 @@
     $('retryQuestionBtn').addEventListener('click', retryCurrentQuestion);
     $('skipQuestionBtn').addEventListener('click', skipCurrentQuestion);
     $('endMatchBtn').addEventListener('click', function () {
-      if (!match || !match.inProgress) { setStatus('Chưa có trận đấu đang diễn ra', true); return; }
-      if (window.confirm('Kết thúc trận đấu và xem Bảng Vinh Danh?')) finishMatch();
+      if (!match || !match.inProgress) { setStatus(function(){return t('noMatchNow');}, true); return; }
+      if (window.confirm(t('confirmEnd'))) finishMatch();
     });
     $('answersGrid').addEventListener('keydown', function (e) {
       var keys = { 1: 0, 2: 1, 3: 2, 4: 3 };
@@ -758,7 +894,7 @@
     window.addEventListener('storage', function (e) {
       if (e.key === QUIZ_KEY) { loadPersistedQuiz(); renderQuizSourceChip(); }
       if (e.key === PASTED_DECKS_KEY || e.key === PASTED_LATEST_KEY || e.key === SHARED_VOCAB_KEY) {
-        setStatus('Bộ từ vựng Flashcard đã cập nhật — bấm “Lấy tự động từ bộ từ vựng Flashcard hiện tại” để nạp lại trận.', false);
+        setStatus(function(){return t('flashUpdated');}, false);
       }
     });
     var deckParam = new URLSearchParams(window.location.search).get('deck');
