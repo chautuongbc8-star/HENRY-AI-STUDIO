@@ -553,6 +553,25 @@
     'tiếp thu': 'acquisition',
     'mục tiêu kép': 'dual goals',
     'phòng ban': 'departments'
+    ,
+    'Khối ': 'Grade ',
+    ' (chưa có dữ liệu)': ' (no data yet)',
+    'Chưa có thẻ nào.': 'No cards yet.',
+    'Chưa có thẻ nào trong Unit này.': 'There are no cards in this Unit yet.',
+    'Chưa nạp được dữ liệu gốc.': 'Original data has not been loaded.',
+    '⚑ Cần ôn lại': '⚑ Needs review',
+    'Thẻ từ vựng': 'Vocabulary cards',
+    'Nghe phát âm từ: ': 'Listen to the pronunciation of: ',
+    'Nghe phát âm ': 'Listen to the pronunciation of ',
+    'Nhấn để xem câu ví dụ.': 'Click to see the example sentence.',
+    ' thẻ': ' cards',
+    '⏹ Dừng đọc': '⏹ Stop',
+    '◀ Đoạn trước': '◀ Previous paragraph',
+    'Đoạn tiếp ▶': 'Next paragraph ▶',
+    'Ôn từ vựng thông minh': 'Smart vocabulary review',
+    'Phát âm chuẩn': 'Standard pronunciation',
+    'Chọn Khối lớp': 'Choose grade',
+    'Chọn unit học tập': 'Choose a study unit'
   };
   const replacementEntries = Object.entries(translations).sort((a, b) => b[0].length - a[0].length);
   const originalText = new WeakMap();
@@ -631,6 +650,10 @@
   }
 
   function readLanguage() {
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get('lang');
+      if (fromUrl) return fromUrl.toLowerCase() === 'en' ? 'en' : 'vi';
+    } catch (error) { /* fall back to stored language */ }
     try { return localStorage.getItem(storageKey) === 'en' ? 'en' : 'vi'; }
     catch (error) {
       console.error('Unable to read interface language preference:', error);

@@ -1030,7 +1030,7 @@
       content.innerHTML = `
         <section class="view">
           <div class="hero">
-            <div><p class="eyebrow">Studio Workspace</p><h1>HENRY EDUTECH</h1><p class="hero-copy">Mở công cụ, quản lý học liệu và trình chiếu Canva trong cùng một không gian làm việc.</p></div>
+            <div><p class="eyebrow">Studio Workspace</p><h1>HENRY EDUTECH</h1><p class="hero-copy"><span class="lang-vi">Mở công cụ, quản lý học liệu và trình chiếu Canva trong cùng một không gian làm việc.</span><span class="lang-en">Launch tools, manage learning resources, and present Canva designs in one workspace.</span></p></div>
             <span class="pill">${localizedText("Workspace sẵn sàng", "Workspace ready")}</span>
           </div>
           <div class="grid">
@@ -1680,14 +1680,26 @@
       const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}`;
       content.innerHTML = `
         <section class="view">
-          <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule">Tải lại module</button></div>
+          <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
           <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${bustSrc()}" allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div>
         </section>`;
       document.getElementById("reloadModule").addEventListener("click", () => {
         const frame = document.getElementById("moduleFrame");
         frame.src = bustSrc();
       });
+      syncOpenModuleLanguage();
     }
+
+    function syncOpenModuleLanguage() {
+      const frame = document.getElementById("moduleFrame");
+      if (!frame || !frame.contentWindow || !frame.contentWindow.HenryI18n) return;
+      const lang = (window.HenryI18n && window.HenryI18n.getLanguage()) || "vi";
+      try { frame.contentWindow.HenryI18n.setLanguage(lang); } catch (error) { /* cross-origin guard */ }
+    }
+
+    document.querySelectorAll("[data-language-toggle]").forEach(button => {
+      button.addEventListener("click", () => window.setTimeout(syncOpenModuleLanguage, 0));
+    });
 
     async function discoverModules() {
       const found = new Map(defaultModules.map(module => [module.file.toLowerCase(), module]));
