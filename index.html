@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
@@ -274,6 +274,36 @@
     .ingest-tab.active { border-color: #4f46e5 !important; color: #ffffff !important; background: #4f46e5 !important; }
     .nav-button.active { background: #4f46e5; color: #ffffff; }
     .brand-caption { text-align: center; display: block; width: 100%; color: #fbbf24; }
+    /* Digital Resource Vault (Phase 2B) — #f4f7fb + #4f46e5 */
+    .vault-card { border: 1px solid #c7d2fe; background: #f4f7fb; box-shadow: 0 6px 20px #4f46e510; }
+    .vault-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .vault-backup-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .vault-form { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+    .vault-field-file { grid-column: span 6; }
+    .vault-field-url { grid-column: span 6; }
+    .vault-field-title { grid-column: span 6; }
+    .vault-field-grade { grid-column: span 2; }
+    .vault-field-audience { grid-column: span 3; }
+    .vault-field-category { grid-column: span 3; }
+    .vault-field-note { grid-column: span 10; }
+    .vault-field-submit { display: flex; grid-column: span 2; align-items: flex-end; gap: 7px; }
+    .vault-submit { flex: 1; }
+    .vault-type-hint { grid-column: span 12; margin: 0; min-height: 16px; }
+    .vault-tools { display: grid; grid-template-columns: minmax(0,1fr) 170px 230px 190px; gap: 10px; margin: 14px 0 8px; }
+    .vault-count { margin: 0 0 8px; }
+    .vault-badges { display: inline-flex; flex-wrap: wrap; gap: 5px; margin-left: 8px; vertical-align: middle; }
+    .vault-badge { padding: 3px 8px; border-radius: 999px; font-size: 9px; font-weight: 750; line-height: 1.5; }
+    .vault-badge-grade { color: #4f46e5; background: #eef2ff; border: 1px solid #c7d2fe; }
+    .vault-badge-audience { color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; }
+    .vault-badge-category { color: #92400e; background: #fffbeb; border: 1px solid #fde68a; }
+    .vault-preview-img { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto; }
+    .vault-preview-text { margin: 0; padding: 16px; max-height: 65vh; overflow: auto; white-space: pre-wrap; font-size: 12px; line-height: 1.6; color: #243047; background: #fff; }
+    .vault-preview-frame audio { width: calc(100% - 32px); margin: 24px 16px; }
+    .vault-preview-frame .embed-frame { height: 100%; min-height: 65vh; }
+    @media (max-width: 620px) {
+      .vault-field-file, .vault-field-url, .vault-field-title, .vault-field-grade, .vault-field-audience, .vault-field-category, .vault-field-note, .vault-field-submit { grid-column: span 12; }
+      .vault-tools { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -289,7 +319,7 @@
       <div class="nav-label">Không gian làm việc</div>
       <nav class="nav-list" id="mainNav" aria-label="Điều hướng chính">
         <button class="nav-button active" data-view="home"><span class="nav-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M9 21V12h6v9"/></svg></span><span class="nav-name">Tổng quan</span></button>
-        <button class="nav-button" data-view="resources"><span class="nav-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span class="nav-name">Tài nguyên gốc</span></button>
+        <button class="nav-button" data-view="resources"><span class="nav-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span class="nav-name">Digital Resource Vault</span></button>
       </nav>
       <div class="nav-label">Công cụ giảng dạy</div>
       <nav class="nav-list" id="moduleNav" aria-label="Các module"></nav>
@@ -327,6 +357,19 @@
         </div>
       </div>
       <div class="presentation-frame" id="canvaPresentationFrame"></div>
+    </div>
+  </dialog>
+  <dialog class="presentation-overlay" id="vaultPreviewDialog" aria-labelledby="vaultPreviewTitle">
+    <div class="presentation-panel" id="vaultPreviewPanel">
+      <div class="presentation-toolbar">
+        <strong id="vaultPreviewTitle"></strong>
+        <div class="presentation-toolbar-actions">
+          <a class="button" id="vaultPreviewOpenTab" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg> <span class="lang-vi">Mở tab mới</span><span class="lang-en">Open in tab</span></a>
+          <button class="button" id="vaultPreviewDownload" type="button" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> <span class="lang-vi">Tải xuống</span><span class="lang-en">Download</span></button>
+          <button class="button" id="vaultPreviewClose" type="button"><span class="lang-vi">Đóng</span><span class="lang-en">Close</span></button>
+        </div>
+      </div>
+      <div class="presentation-frame vault-preview-frame" id="vaultPreviewFrame"></div>
     </div>
   </dialog>
   <script>
@@ -407,7 +450,8 @@
       plus: '<path d="M12 5v14M5 12h14"/>',
       presentation: '<path d="M2 3h20"/><path d="M12 17v4M8 21h8"/><rect x="4" y="3" width="16" height="14" rx="2"/>',
       trophy: '<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/>',
-      grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>'
+      grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+      note: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>'
     };
 
     function iconSvg(name) {
@@ -1032,7 +1076,7 @@
 
     function titleFor(key) {
       if (key === "home") return "Tổng quan";
-      if (key === "resources") return "Tài nguyên gốc";
+      if (key === "resources") return "Digital Resource Vault";
       const module = availableModules.find(item => item.file === key);
       return module ? module.name : "Module";
     }
@@ -1249,7 +1293,7 @@
               <div class="embed-wrap" id="canvaEmbed" style="margin-top:13px"><div class="embed-empty">Dán liên kết Canva để xem bài trình chiếu tại đây.</div></div>
             </section>
             <section class="card span-4">
-              <div class="card-title"><div><h2>Tài nguyên gốc</h2><p>Cấu trúc học liệu đã chuẩn hóa.</p></div><button class="text-link" id="openResources">Xem tất cả</button></div>
+              <div class="card-title"><div><h2>Digital Resource Vault</h2><p>Cấu trúc học liệu đã chuẩn hóa.</p></div><button class="text-link" id="openResources">Xem tất cả</button></div>
               <div class="resource-list">${folders.slice(0,3).map(folder => `<div class="resource-row"><span class="resource-symbol">${iconSvg(folder.icon)}</span><div class="resource-meta"><strong>${escapeHtml(folder.name)}</strong><code>${escapeHtml(folder.path)}</code></div></div>`).join("")}</div>
             </section>
           </div>
@@ -1673,7 +1717,7 @@
       const blueprintUnavailable = !sections.length;
       content.innerHTML = `
         <section class="view">
-          <div class="hero"><div><p class="eyebrow">Thư viện học liệu</p><h1>Quản lý tài nguyên gốc</h1><p class="hero-copy">Các thư mục nguồn để tập hợp nội dung từ Triway và học liệu nội bộ. Chọn “Sao chép đường dẫn” để dùng trong File Explorer.</p></div><span class="pill">4 thư mục chuẩn hóa</span></div>
+          <div class="hero"><div><p class="eyebrow">Thư viện học liệu</p><h1>Digital Resource Vault</h1><p class="hero-copy">Các thư mục nguồn để tập hợp nội dung từ Triway và học liệu nội bộ. Chọn “Sao chép đường dẫn” để dùng trong File Explorer.</p></div><span class="pill">4 thư mục chuẩn hóa</span></div>
           <div class="grid">
             ${renderCoreStandardCard()}
             <section class="card span-12">
@@ -1691,28 +1735,79 @@
               <div class="master-sources"><strong class="helper">Nguồn tham khảo:</strong>${sourceLinks}</div>
               <p class="helper">A0 là nhãn chẩn đoán nội bộ/tiền-A1, không phải bậc CEFR chính thức. Các giai đoạn IELTS là lộ trình nội bộ, không quy đổi cứng sang CEFR hoặc band score. Khung rủi ro không thay thế tư vấn pháp lý.</p>`}
             </section>
-            <section class="card span-12">
-              <div class="card-title"><div><h2 class="icon-heading">${iconSvg("palette")} Trạm Gọi Tài Liệu Canva Tức Thì</h2><p>Thêm, sửa, xóa, phân loại, tìm nhanh và trình chiếu học liệu Canva ngay trong HENRY EDUTECH; các liên kết khác vẫn được hỗ trợ.</p></div></div>
-              <form class="smart-link-form" id="smartLinkForm" novalidate>
-                <label class="smart-field-title"><span class="field-label">Tên tài liệu</span><input class="text-field" name="title" type="text" maxlength="120" required placeholder="Ví dụ: Audio luyện nghe Unit 3"></label>
-                <label class="smart-field-url"><span class="field-label">Đường dẫn (URL)</span><input class="text-field" name="url" type="url" required placeholder="https://..."></label>
-                <label class="smart-field-category"><span class="field-label">Phân loại</span><select class="text-field" name="category"><option value="drive">Google Drive</option><option value="canva">Canva</option><option value="audio">Audio</option><option value="video">Video</option><option value="other">Khác</option></select></label>
-                <label class="smart-field-notes"><span class="field-label">Ghi chú chuyên môn</span><input class="text-field" name="note" type="text" maxlength="500" placeholder="Mục tiêu, cấp độ, cách dùng trong buổi học..."></label>
-                <fieldset class="smart-field-tags" style="min-width:0;margin:0;padding:0;border:0">
-                  <legend class="field-label">Thẻ phân loại nhanh (có thể chọn nhiều)</legend>
-                  <div class="smart-tag-options" aria-label="Thẻ phân loại nhanh">
-                    <label class="smart-tag-option"><input name="tags" type="checkbox" value="A0-A2">#A0-A2</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="B1-B2">#B1-B2</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="IELTS">#IELTS</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="THCS-THPT">#THCS-THPT</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="Grammar">#Grammar</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="Speaking">#Speaking</label><label class="smart-tag-option"><input name="tags" type="checkbox" value="Game">#Game</label>
-                  </div>
-                </fieldset>
-                <div class="smart-field-submit"><button class="button button-primary" id="smartLinkSubmit" type="submit">${iconSvg("plus")} Thêm liên kết</button><button class="button" id="cancelSmartLinkEdit" type="button" hidden>Hủy sửa</button></div>
-              </form>
-              <p class="ingest-status" id="smartLinkStatus" role="status" aria-live="polite"></p>
-              <div class="smart-link-tools">
-                <input class="text-field" id="smartLinkSearch" type="search" placeholder="Lọc liên kết đã lưu..." autocomplete="off" aria-label="Lọc liên kết đã lưu">
-                <select class="text-field" id="smartLinkTagFilter" aria-label="Lọc theo thẻ"><option value="">Tất cả thẻ</option><option value="A0-A2">#A0-A2</option><option value="B1-B2">#B1-B2</option><option value="IELTS">#IELTS</option><option value="THCS-THPT">#THCS-THPT</option><option value="Grammar">#Grammar</option><option value="Speaking">#Speaking</option><option value="Game">#Game</option></select>
-                <select class="text-field" id="smartLinkCategoryFilter" aria-label="Lọc theo phân loại"><option value="">Tất cả loại</option><option value="drive">Google Drive</option><option value="canva">Canva</option><option value="audio">Audio</option><option value="video">Video</option><option value="other">Khác</option></select>
+            <section class="card span-12 vault-card">
+              <div class="vault-head">
+                <div>
+                  <p class="eyebrow">${localizedText("Kho học liệu số trực tiếp", "Direct digital resource vault")}</p>
+                  <h2 class="icon-heading" id="vaultTitleHeading">${iconSvg("inbox")} ${localizedText("Digital Resource Vault — Kho Lưu Trữ Học Liệu Số Trực Tiếp", "Digital Resource Vault — Direct Learning Resource Storage")}</h2>
+                  <p>${localizedText("Nạp tệp từ máy (PDF, DOCX, TXT, Image, Audio) vào IndexedDB dung lượng lớn — không cần mở ổ đĩa D thủ công; hoặc dán nhanh link Canva / Google Drive / ghi chú. Mỗi tài liệu bắt buộc gắn 3 thẻ: Khối lớp, Đối tượng mục tiêu, Loại học liệu.", "Upload files from your device (PDF, DOCX, TXT, Image, Audio) into large-capacity IndexedDB — no manual D: folder browsing; or quickly paste Canva / Google Drive links or notes. Every resource must carry 3 tags: Grade, Audience, Category.")}</p>
+                </div>
+                <div class="vault-backup-actions">
+                  <button class="button" id="vaultBackup" type="button">${iconSvg("save")} <span class="lang-vi">Backup / Sao lưu Vault (JSON)</span><span class="lang-en">Backup Vault (JSON)</span></button>
+                  <button class="button" id="vaultRestore" type="button">${iconSvg("external")} <span class="lang-vi">Restore Vault (JSON)</span><span class="lang-en">Restore Vault (JSON)</span></button>
+                  <input id="vaultRestoreFile" type="file" accept=".json,application/json" hidden>
+                </div>
               </div>
-              <div class="resource-list" id="smartLinkList"></div>
+              <form class="vault-form" id="vaultForm" novalidate>
+                <label class="vault-field-file">
+                  <span class="field-label">${localizedText("1 · Tệp từ máy (PDF · DOCX · TXT · Image · Audio)", "1 · Device file (PDF · DOCX · TXT · Image · Audio)")}</span>
+                  <input class="text-field" id="vaultFileInput" type="file" accept=".pdf,.doc,.docx,.txt,image/*,audio/*">
+                </label>
+                <label class="vault-field-url">
+                  <span class="field-label">${localizedText("Hoặc dán link Canva / Google Drive / ghi chú", "Or paste a Canva / Google Drive link or note")}</span>
+                  <input class="text-field" id="vaultUrl" type="url" placeholder="https://www.canva.com/... · https://drive.google.com/...">
+                </label>
+                <label class="vault-field-title">
+                  <span class="field-label">${localizedText("Tên tài liệu (*)", "Resource title (*)")}</span>
+                  <input class="text-field" id="vaultTitle" type="text" maxlength="120" required placeholder="Ví dụ: Đề thi học kỳ 1 — Lớp 9">
+                </label>
+                <label class="vault-field-grade">
+                  <span class="field-label">${localizedText("Khối lớp (Grade) (*)", "Grade (*)")}</span>
+                  <select class="text-field" id="vaultGrade">
+                    <option value="All Grades">${localizedText("All Grades — Tất cả khối", "All Grades")}</option>
+                    <option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+                    <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+                  </select>
+                </label>
+                <label class="vault-field-audience">
+                  <span class="field-label">${localizedText("Đối tượng mục tiêu (Audience) (*)", "Audience (*)")}</span>
+                  <select class="text-field" id="vaultAudience">
+                    <option value="All Audiences">${localizedText("All Audiences — Tất cả đối tượng", "All Audiences")}</option>
+                    <option>1-1 VIP Students</option>
+                    <option>Group &amp; Exam Prep Classes</option>
+                    <option>School &amp; B2B Partners</option>
+                    <option>Investors &amp; Governance</option>
+                    <option>Talent Scouting</option>
+                  </select>
+                </label>
+                <label class="vault-field-category">
+                  <span class="field-label">${localizedText("Loại học liệu (Category) (*)", "Category (*)")}</span>
+                  <select class="text-field" id="vaultCategory">
+                    <option>Exams &amp; Syllabi</option>
+                    <option>Vocab &amp; Audio</option>
+                    <option>Canva Slides</option>
+                    <option>Student Records</option>
+                    <option>Legal &amp; IP</option>
+                  </select>
+                </label>
+                <label class="vault-field-note">
+                  <span class="field-label">${localizedText("Ghi chú chuyên môn (tối đa 500 ký tự)", "Professional note (max 500 chars)")}</span>
+                  <input class="text-field" id="vaultNote" type="text" maxlength="500" placeholder="Mục tiêu, cấp độ, cách dùng trong buổi học...">
+                </label>
+                <div class="vault-field-submit">
+                  <button class="button button-primary vault-submit" id="vaultSubmit" type="submit">${iconSvg("plus")} <span class="lang-vi">Nạp vào Vault</span><span class="lang-en">Add to Vault</span></button>
+                </div>
+                <p class="helper vault-type-hint" id="vaultTypeHint" role="status" aria-live="polite"></p>
+              </form>
+              <p class="ingest-status" id="vaultStatus" role="status" aria-live="log"></p>
+              <div class="vault-tools">
+                <input class="text-field vault-search" id="vaultSearch" type="search" placeholder="Tìm theo tên tài liệu / từ khóa..." autocomplete="off" aria-label="Tìm kiếm trong Vault">
+                <select class="text-field" id="vaultGradeFilter" aria-label="Lọc theo Khối lớp"><option value="">Tất cả Khối lớp</option><option>All Grades</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select>
+                <select class="text-field" id="vaultAudienceFilter" aria-label="Lọc theo Đối tượng"><option value="">Tất cả Đối tượng</option><option>All Audiences</option><option>1-1 VIP Students</option><option>Group &amp; Exam Prep Classes</option><option>School &amp; B2B Partners</option><option>Investors &amp; Governance</option><option>Talent Scouting</option></select>
+                <select class="text-field" id="vaultCategoryFilter" aria-label="Lọc theo Loại học liệu"><option value="">Tất cả Loại học liệu</option><option>Exams &amp; Syllabi</option><option>Vocab &amp; Audio</option><option>Canva Slides</option><option>Student Records</option><option>Legal &amp; IP</option></select>
+              </div>
+              <p class="helper vault-count" id="vaultCount" aria-live="polite"></p>
+              <div class="resource-list" id="vaultList"></div>
             </section>
             ${folders.map(folder => `
             <section class="card span-6">
@@ -1764,172 +1859,538 @@
         }));
       }
 
-      const smartLinkStorageKey = "henry_smart_link_hub";
-      const allowedLinkCategories = ["drive", "canva", "audio", "video", "other"];
-      const allowedCanvaTags = ["A0-A2", "B1-B2", "IELTS", "THCS-THPT", "Grammar", "Speaking", "Game"];
-      const categoryLabels = { drive: "Google Drive", canva: "Canva", audio: "Audio", video: "Video", other: "Khác" };
-      const smartLinkList = document.getElementById("smartLinkList");
-      const smartLinkStatus = document.getElementById("smartLinkStatus");
-      const smartLinkSearch = document.getElementById("smartLinkSearch");
-      const smartLinkTagFilter = document.getElementById("smartLinkTagFilter");
-      const smartLinkCategoryFilter = document.getElementById("smartLinkCategoryFilter");
-      const smartLinkForm = document.getElementById("smartLinkForm");
-      const smartLinkSubmit = document.getElementById("smartLinkSubmit");
-      const cancelSmartLinkEdit = document.getElementById("cancelSmartLinkEdit");
-      let smartLinks = [];
-      let smartLinksReadFailed = false;
-      let editingSmartLinkId = "";
+      /* ============ DIGITAL RESOURCE VAULT (Phase 2B) ============ */
+      const vaultGrades = ["All Grades", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"];
+      const vaultAudiences = ["All Audiences", "1-1 VIP Students", "Group & Exam Prep Classes", "School & B2B Partners", "Investors & Governance", "Talent Scouting"];
+      const vaultCategories = ["Exams & Syllabi", "Vocab & Audio", "Canva Slides", "Student Records", "Legal & IP"];
+      const vaultBadgeCss = { grade: ".vault-badge-grade { color: #4f46e5; background: #eef2ff; border: 1px solid #c7d2fe; }",
+        audience: ".vault-badge-audience { color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; }",
+        category: ".vault-badge-category { color: #92400e; background: #fffbeb; border: 1px solid #fde68a; }" };
 
-      function setSmartLinkStatus(message, isError) {
-        smartLinkStatus.textContent = message;
-        smartLinkStatus.classList.toggle("error", Boolean(isError));
+      let vaultEntries = [];
+      let vaultDbReady = null;
+      let vaultActiveObjectUrl = "";
+
+      function vaultFormatSize(bytes) {
+        const n = Number(bytes) || 0;
+        if (n < 1024) return `${n} B`;
+        if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+        return `${(n / (1024 * 1024)).toFixed(1)} MB`;
       }
 
-      function isValidSmartLink(item) {
-        if (!item || typeof item.id !== "string" || typeof item.title !== "string" || !item.title.trim() ||
-          typeof item.url !== "string" || !isHttpUrl(item.url) || !allowedLinkCategories.includes(item.category) ||
-          typeof item.note !== "string" || typeof item.createdAt !== "string" ||
-          (item.tags !== undefined && (!Array.isArray(item.tags) || item.tags.some(tag => !allowedCanvaTags.includes(tag))))) return false;
-        const parsedUrl = new URL(item.url);
-        return !parsedUrl.username && !parsedUrl.password;
-      }
-
-      function readSmartLinks() {
-        try {
-          const saved = localStorage.getItem(smartLinkStorageKey);
-          if (saved === null) return [];
-          const parsed = JSON.parse(saved);
-          if (!Array.isArray(parsed) || parsed.some(item => !isValidSmartLink(item))) {
-            throw new TypeError("Saved Smart Link Hub data has an invalid format.");
-          }
-          return parsed;
-        } catch (error) {
-          smartLinksReadFailed = true;
-          console.error("Could not read Smart Link Hub data:", error);
-          return [];
-        }
-      }
-
-      function renderSmartLinks() {
-        const query = normalizeTextKey(smartLinkSearch.value);
-        const category = smartLinkCategoryFilter.value;
-        const tag = smartLinkTagFilter.value;
-        const filteredLinks = smartLinks.filter(item => {
-          const tags = Array.isArray(item.tags) ? item.tags : [];
-          const searchable = normalizeTextKey([item.title, item.url, item.note, categoryLabels[item.category], ...tags].join(" "));
-          return (!query || searchable.includes(query)) && (!category || item.category === category) && (!tag || tags.includes(tag));
+      function vaultOpenDb() {
+        if (vaultDbReady) return vaultDbReady;
+        vaultDbReady = new Promise((resolve, reject) => {
+          if (!window.indexedDB) { reject(new Error("indexedDB-unavailable")); return; }
+          const request = window.indexedDB.open("henry-resource-vault", 1);
+          request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains("resources")) db.createObjectStore("resources", { keyPath: "id" });
+          };
+          request.onerror = () => reject(request.error);
+          request.onsuccess = () => resolve(request.result);
         });
-        smartLinkList.innerHTML = filteredLinks.length ? filteredLinks.map(item => `
+        return vaultDbReady;
+      }
+
+      function vaultDbTx(mode, action) {
+        return vaultOpenDb().then(db => new Promise((resolve, reject) => {
+          const tx = db.transaction("resources", mode);
+          const done = [];
+          const request = action(tx.objectStore("resources"), done);
+          tx.oncomplete = () => resolve(done.length ? done[0] : undefined);
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error("transaction-aborted"));
+          if (request) request.onerror = () => reject(request.error);
+        }));
+      }
+
+      const vaultGetAll = () => vaultDbTx("readonly", store => store.getAll());
+      const vaultPut = item => vaultDbTx("readwrite", (store, done) => { done.push(item); return store.put(item); });
+      const vaultDelete = id => vaultDbTx("readwrite", store => store.delete(id));
+      const vaultClear = () => vaultDbTx("readwrite", store => store.clear());
+
+      function vaultDetectLinkType(url) {
+        if (isCanvaUrl(url)) return "canva";
+        try {
+          const u = new URL(url);
+          if (u.hostname === "drive.google.com" || u.hostname.endsWith(".google.com")) return "drive";
+        } catch (e) { /* fall through */ }
+        return "link";
+      }
+
+      function vaultIsValidEntry(item) {
+        if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+        if (typeof item.id !== "string" || !item.id || typeof item.title !== "string" || !item.title.trim()) return false;
+        if (typeof item.grade !== "string" || !vaultGrades.includes(item.grade)) return false;
+        if (typeof item.audience !== "string" || !vaultAudiences.includes(item.audience)) return false;
+        if (typeof item.category !== "string" || !vaultCategories.includes(item.category)) return false;
+        if (typeof item.note !== "string" || typeof item.createdAt !== "string") return false;
+        if (item.kind === "link") {
+          return typeof item.url === "string" && isHttpUrl(item.url) && (item.linkType === "canva" || item.linkType === "drive" || item.linkType === "link");
+        }
+        if (item.kind === "file") {
+          return item.blob instanceof Blob && typeof item.fileName === "string" && Boolean(item.fileName);
+        }
+        if (item.kind === "note") {
+          return Boolean(item.note.trim()) && item.note.length <= 500;
+        }
+        return false;
+      }
+
+      function vaultSanitizeDescendants(root) {
+        if (!root) return;
+        root.querySelectorAll("script, iframe, object, embed, form, base, link, meta").forEach(n => n.remove());
+        root.querySelectorAll("*").forEach(n => {
+          [...n.attributes].forEach(attr => {
+            const name = attr.name.toLowerCase();
+            if (name.startsWith("on")) n.removeAttribute(attr.name);
+            if ((name === "href" || name === "src" || name === "xlink:href" || name === "action") && /^\s*javascript:/i.test(attr.value)) n.removeAttribute(attr.name);
+          });
+        });
+      }
+
+      const vaultList = document.getElementById("vaultList");
+      const vaultStatusEl = document.getElementById("vaultStatus");
+      const vaultSearch = document.getElementById("vaultSearch");
+      const vaultGradeFilter = document.getElementById("vaultGradeFilter");
+      const vaultAudienceFilter = document.getElementById("vaultAudienceFilter");
+      const vaultCategoryFilter = document.getElementById("vaultCategoryFilter");
+
+      function setVaultStatus(message, isError) {
+        vaultStatusEl.textContent = message;
+        vaultStatusEl.classList.toggle("error", Boolean(isError));
+      }
+
+      function vaultVisibleEntries() {
+        const query = normalizeTextKey(vaultSearch ? vaultSearch.value : "");
+        const grade = vaultGradeFilter ? vaultGradeFilter.value : "";
+        const audience = vaultAudienceFilter ? vaultAudienceFilter.value : "";
+        const category = vaultCategoryFilter ? vaultCategoryFilter.value : "";
+        return vaultEntries.filter(item => {
+          if (grade && item.grade !== grade) return false;
+          if (audience && item.audience !== audience) return false;
+          if (category && item.category !== category) return false;
+          if (!query) return true;
+          const searchable = normalizeTextKey([item.title, item.fileName || "", item.url || "", item.note, item.grade, item.audience, item.category].join(" "));
+          return searchable.includes(query);
+        });
+      }
+
+      function vaultFind(id) { return vaultEntries.find(item => item.id === id) || null; }
+
+      function vaultIconFor(item) {
+        if (item.kind === "note") return "note";
+        if (item.kind === "file") {
+          const name = (item.fileName || "").toLowerCase();
+          const mime = item.blob && item.blob.type ? item.blob.type : "";
+          if (mime.startsWith("audio/") || /\.(mp3|wav|m4a|ogg)$/i.test(name)) return "audio";
+          if (mime.startsWith("image/") || /\.(png|jpe?g|gif|webp|svg)$/i.test(name)) return "image";
+          return "file-check";
+        }
+        return item.linkType === "canva" ? "palette" : "external";
+      }
+
+      function vaultKindLabel(item) {
+        if (item.kind === "note") return localizedText("Ghi chú", "Note");
+        if (item.kind === "file") return localizedText("Tệp trên thiết bị", "Device file");
+        if (item.linkType === "canva") return localizedText("Liên kết Canva", "Canva link");
+        if (item.linkType === "drive") return localizedText("Google Drive", "Google Drive");
+        return localizedText("Liên kết web", "Web link");
+      }
+
+      function vaultMetaLine(item) {
+        if (item.kind === "note") return vaultKindLabel(item);
+        if (item.kind === "file") return `${vaultKindLabel(item)} · ${escapeHtml(item.fileName)} · ${vaultFormatSize(item.blob ? item.blob.size : 0)}`;
+        return `${vaultKindLabel(item)} · ${escapeHtml(item.url || "")}`;
+      }
+
+      function vaultRender() {
+        const visible = vaultVisibleEntries();
+        if (!visible.length) {
+          vaultList.innerHTML = `<p class="resource-empty">${vaultEntries.length ? `<span class="lang-vi">Không có tài liệu khớp với bộ lọc hiện tại.</span><span class="lang-en">No resources match the current filters.</span>` : `<span class="lang-vi">Kho trống. Hãy nạp tệp đầu tiên hoặc dán liên kết Canva / Google Drive ở phía trên.</span><span class="lang-en">Vault is empty. Upload your first file or paste a Canva / Google Drive link above.</span>`}</p>`;
+          return;
+        }
+        vaultList.innerHTML = visible.map(item => `
           <div class="resource-row smart-link-item">
-            <span class="resource-symbol">${iconSvg(item.category === "audio" ? "audio" : item.category === "video" ? "video" : item.category === "canva" ? "palette" : "external")}</span>
-            <span class="resource-meta"><strong>${escapeHtml(item.title)} <span class="blueprint-tag">${escapeHtml(categoryLabels[item.category])}</span></strong>
-              <code>${escapeHtml(item.url)}</code>${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
-              ${Array.isArray(item.tags) && item.tags.length ? `<span class="smart-link-tags">${item.tags.map(tagName => `<span class="blueprint-tag">#${escapeHtml(tagName)}</span>`).join("")}</span>` : ""}
+            <span class="resource-symbol">${iconSvg(vaultIconFor(item))}</span>
+            <span class="resource-meta"><strong>${escapeHtml(item.title)}</strong>
+              <span class="vault-badges"><span class="vault-badge vault-badge-grade">${escapeHtml(item.grade)}</span><span class="vault-badge vault-badge-audience">${escapeHtml(item.audience)}</span><span class="vault-badge vault-badge-category">${escapeHtml(item.category)}</span></span><br>
+              <code>${vaultMetaLine(item)}</code>
+              ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
             </span>
             <span class="smart-link-actions">
-              ${item.category === "canva" ? `<button class="button button-primary" type="button" data-present-smart-link="${escapeHtml(item.id)}">${iconSvg("presentation")} Trình chiếu ngay</button>` : ""}
-              <a class="smart-link-open" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${iconSvg("external")} ${item.category === "canva" ? "Mở tab Canva" : "Mở liên kết"}</a>
-              <button class="copy-button" type="button" data-edit-smart-link="${escapeHtml(item.id)}">Sửa</button>
-              <button class="copy-button" type="button" data-delete-smart-link="${escapeHtml(item.id)}" title="Xóa liên kết">Xóa</button></span>
-          </div>`).join("") : `<p class="resource-empty">${smartLinksReadFailed ? "Không thể hiển thị liên kết vì dữ liệu đã lưu không đọc được." : smartLinks.length ? "Không có liên kết khớp với bộ lọc." : "Chưa có liên kết nào. Thêm liên kết đầu tiên ở phía trên."}</p>`;
-        smartLinkList.querySelectorAll("[data-present-smart-link]").forEach(button => button.addEventListener("click", () => {
-          const item = smartLinks.find(link => link.id === button.dataset.presentSmartLink);
-          if (item) openCanvaPresentation(item);
-        }));
-        smartLinkList.querySelectorAll("[data-edit-smart-link]").forEach(button => button.addEventListener("click", () => {
-          const item = smartLinks.find(link => link.id === button.dataset.editSmartLink);
-          if (!item) return;
-          editingSmartLinkId = item.id;
-          smartLinkForm.elements.namedItem("title").value = item.title;
-          smartLinkForm.elements.namedItem("url").value = item.url;
-          smartLinkForm.elements.namedItem("category").value = item.category;
-          smartLinkForm.elements.namedItem("note").value = item.note;
-          const selectedTags = Array.isArray(item.tags) ? item.tags : [];
-          smartLinkForm.querySelectorAll('input[name="tags"]').forEach(input => {
-            input.checked = selectedTags.includes(input.value);
-          });
-          smartLinkSubmit.innerHTML = `${iconSvg("save")} Cập nhật liên kết`;
-          cancelSmartLinkEdit.hidden = false;
-          smartLinkForm.elements.namedItem("title").focus();
-        }));
-        smartLinkList.querySelectorAll("[data-delete-smart-link]").forEach(button => button.addEventListener("click", () => {
-          const nextLinks = smartLinks.filter(item => item.id !== button.dataset.deleteSmartLink);
-          try {
-            localStorage.setItem(smartLinkStorageKey, JSON.stringify(nextLinks));
-            smartLinks = nextLinks;
-            if (editingSmartLinkId === button.dataset.deleteSmartLink) resetSmartLinkForm();
-            setSmartLinkStatus("Đã xóa liên kết đã lưu.", false);
-            renderSmartLinks();
-          } catch (error) {
-            console.error("Could not delete Smart Link Hub entry:", error);
-            setSmartLinkStatus("Không thể cập nhật kho liên kết trong localStorage.", true);
-          }
-        }));
+              <button class="button button-primary" type="button" data-vault-preview="${escapeHtml(item.id)}">${iconSvg("eye")} <span class="lang-vi">Preview / Xem trực tiếp</span><span class="lang-en">Preview</span></button>
+              ${item.kind === "file"
+                ? `<button class="button" type="button" data-vault-download="${escapeHtml(item.id)}">${iconSvg("save")} <span class="lang-vi">Download / Tải xuống</span><span class="lang-en">Download</span></button>`
+                : item.kind === "link"
+                  ? `<a class="button" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${iconSvg("external")} <span class="lang-vi">Download / Tải xuống</span><span class="lang-en">Download</span></a>`
+                  : ""}
+              <button class="copy-button" type="button" data-vault-delete="${escapeHtml(item.id)}"><span class="lang-vi">Delete / Xóa</span><span class="lang-en">Delete</span></button>
+            </span>
+          </div>`).join("");
+        vaultList.querySelectorAll("[data-vault-preview]").forEach(button => button.addEventListener("click", () => vaultPreview(button.dataset.vaultPreview)));
+        vaultList.querySelectorAll("[data-vault-download]").forEach(button => button.addEventListener("click", () => vaultDownload(button.dataset.vaultDownload)));
+        vaultList.querySelectorAll("[data-vault-delete]").forEach(button => button.addEventListener("click", () => vaultDeleteEntry(button.dataset.vaultDelete)));
       }
 
-      function resetSmartLinkForm() {
-        editingSmartLinkId = "";
-        smartLinkForm.reset();
-        smartLinkForm.querySelectorAll('input[name="tags"]').forEach(input => { input.checked = false; });
-        smartLinkSubmit.innerHTML = `${iconSvg("plus")} Thêm liên kết`;
-        cancelSmartLinkEdit.hidden = true;
+      function vaultReleaseObjectUrl() {
+        if (vaultActiveObjectUrl) { URL.revokeObjectURL(vaultActiveObjectUrl); vaultActiveObjectUrl = ""; }
       }
 
-      smartLinks = readSmartLinks();
-      if (smartLinksReadFailed) setSmartLinkStatus("Không thể đọc kho liên kết; dữ liệu lưu có thể bị lỗi hoặc trình duyệt chặn localStorage.", true);
-      renderSmartLinks();
-      smartLinkSearch.addEventListener("input", renderSmartLinks);
-      smartLinkTagFilter.addEventListener("change", renderSmartLinks);
-      smartLinkCategoryFilter.addEventListener("change", renderSmartLinks);
-      cancelSmartLinkEdit.addEventListener("click", resetSmartLinkForm);
-      smartLinkForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const form = event.currentTarget;
-        if (smartLinksReadFailed) {
-          setSmartLinkStatus("Không thể lưu khi dữ liệu kho liên kết hiện tại chưa đọc được; hãy sao lưu hoặc sửa dữ liệu trước.", true);
-          return;
-        }
-        const title = form.elements.namedItem("title").value.trim();
-        const rawUrl = form.elements.namedItem("url").value.trim();
-        const category = form.elements.namedItem("category").value;
-        const note = form.elements.namedItem("note").value.trim();
-        const tags = Array.from(form.querySelectorAll('input[name="tags"]:checked'), input => input.value);
-        if (!title) { setSmartLinkStatus("Vui lòng nhập tên tài liệu.", true); return; }
-        if (!isHttpUrl(rawUrl)) { setSmartLinkStatus("URL không hợp lệ. Chỉ chấp nhận liên kết HTTP hoặc HTTPS.", true); return; }
-        if (!allowedLinkCategories.includes(category)) { setSmartLinkStatus("Hãy chọn một phân loại hợp lệ.", true); return; }
-        const parsedUrl = new URL(rawUrl);
-        if (parsedUrl.username || parsedUrl.password) { setSmartLinkStatus("URL không được chứa thông tin đăng nhập.", true); return; }
-        if (tags.some(tag => !allowedCanvaTags.includes(tag))) { setSmartLinkStatus("Thẻ phân loại không hợp lệ.", true); return; }
-        if (category === "canva" && (!isCanvaUrl(rawUrl) || parsedUrl.protocol !== "https:")) {
-          setSmartLinkStatus("Canva cần đường dẫn HTTPS hợp lệ từ canva.com.", true);
-          return;
-        }
-        const existing = editingSmartLinkId ? smartLinks.find(item => item.id === editingSmartLinkId) : null;
-        const updatedLink = {
-          id: existing ? existing.id : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
-          title,
-          url: parsedUrl.href,
-          category,
-          note,
-          tags,
-          createdAt: existing ? existing.createdAt : new Date().toISOString(),
-          ...(existing ? { updatedAt: new Date().toISOString() } : {})
-        };
-        const nextLinks = existing
-          ? smartLinks.map(item => item.id === existing.id ? updatedLink : item)
-          : [updatedLink, ...smartLinks];
+      function vaultObjectUrl(item) {
+        vaultReleaseObjectUrl();
+        vaultActiveObjectUrl = URL.createObjectURL(item.blob);
+        return vaultActiveObjectUrl;
+      }
+
+      function vaultDownload(id) {
+        const item = vaultFind(id);
+        if (!item || item.kind !== "file" || !item.blob) return;
+        const url = URL.createObjectURL(item.blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = item.fileName || item.title;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      async function vaultDeleteEntry(id) {
+        const item = vaultFind(id);
+        if (!item) return;
+        if (!window.confirm(localeVi() ? `Xóa “${item.title}” khỏi Vault?` : `Delete "${item.title}" from the Vault?`)) return;
         try {
-          localStorage.setItem(smartLinkStorageKey, JSON.stringify(nextLinks));
-          smartLinks = nextLinks;
-          smartLinksReadFailed = false;
-          resetSmartLinkForm();
-          setSmartLinkStatus(existing ? "Đã cập nhật liên kết." : "Đã lưu liên kết trên thiết bị này.", false);
-          renderSmartLinks();
+          await vaultDelete(id);
+          vaultEntries = vaultEntries.filter(e => e.id !== id);
+          vaultRender();
+          vaultUpdateCount();
+          setVaultStatus(localeVi() ? "Đã xóa tài liệu khỏi Vault." : "Deleted the resource from the Vault.", false);
+          showToast(localeVi() ? "Đã xóa tài liệu." : "Resource deleted.");
         } catch (error) {
-          console.error("Could not save Smart Link Hub entry:", error);
-          setSmartLinkStatus("Không thể lưu kho liên kết trong localStorage.", true);
+          console.error("Could not delete vault entry:", error);
+          setVaultStatus(localeVi() ? "Không thể xóa tài liệu trong IndexedDB." : "Could not delete the resource in IndexedDB.", true);
         }
+      }
+
+      function localeVi() { return document.documentElement.lang !== "en"; }
+
+      async function vaultPreview(id) {
+        const item = vaultFind(id);
+        if (!item) return;
+        const dialog = document.getElementById("vaultPreviewDialog");
+        const titleEl = document.getElementById("vaultPreviewTitle");
+        const host = document.getElementById("vaultPreviewFrame");
+        const openTab = document.getElementById("vaultPreviewOpenTab");
+        const downloadBtn = document.getElementById("vaultPreviewDownload");
+        titleEl.textContent = item.title;
+        host.replaceChildren();
+        vaultReleaseObjectUrl();
+        openTab.hidden = true;
+        downloadBtn.hidden = true;
+        downloadBtn.onclick = null;
+
+        const fail = () => {
+          host.innerHTML = `<div class="embed-empty"><span class="lang-vi">Không xem trước được loại tệp này. Hãy dùng nút Tải xuống.</span><span class="lang-en">This file type cannot be previewed. Please use Download.</span></div>`;
+        };
+
+        if (item.kind === "link") {
+          if (item.linkType === "canva" && isCanvaUrl(item.url)) {
+            host.appendChild(createCanvaFrame(item.url, item.title));
+          } else {
+            openTab.hidden = false;
+            openTab.href = item.url;
+            fail();
+            if (dialog.showModal) dialog.showModal();
+            return;
+          }
+        } else if (item.kind === "note") {
+          const pre = document.createElement("pre");
+          pre.className = "vault-preview-text";
+          pre.textContent = item.note || "";
+          host.appendChild(pre);
+        } else {
+          const blob = item.blob;
+          if (blob) {
+            downloadBtn.hidden = false;
+            downloadBtn.onclick = () => vaultDownload(item.id);
+          }
+          if (!blob) { fail(); }
+          else if (blob.type === "application/pdf" || /\.pdf$/i.test(item.fileName || "")) {
+            const frame = document.createElement("iframe");
+            frame.className = "embed-frame";
+            frame.title = item.title;
+            frame.src = vaultObjectUrl(item);
+            host.appendChild(frame);
+            downloadBtn.hidden = false;
+            downloadBtn.onclick = () => vaultDownload(item.id);
+          } else if (blob.type.startsWith("image/")) {
+            const img = document.createElement("img");
+            img.className = "vault-preview-img";
+            img.alt = item.title;
+            img.src = vaultObjectUrl(item);
+            host.appendChild(img);
+          } else if (blob.type.startsWith("audio/")) {
+            const audio = document.createElement("audio");
+            audio.controls = true;
+            audio.src = vaultObjectUrl(item);
+            host.appendChild(audio);
+          } else if (blob.type === "text/plain" || /\.txt$/i.test(item.fileName || "")) {
+            const pre = document.createElement("pre");
+            pre.className = "vault-preview-text";
+            try { pre.textContent = await blob.text(); } catch (e) { pre.textContent = ""; }
+            host.appendChild(pre);
+          } else { fail(); }
+        }
+        if (dialog.showModal) dialog.showModal();
+        else if (!dialog.open) dialog.setAttribute("open", "");
+      }
+
+      const vaultForm = document.getElementById("vaultForm");
+      const vaultFileInput = document.getElementById("vaultFileInput");
+      const vaultFileInfo = document.getElementById("vaultFileInfo");
+      const vaultTitleInput = document.getElementById("vaultTitle");
+      const vaultUrlInput = document.getElementById("vaultUrl");
+      const vaultGradeSelect = document.getElementById("vaultGrade");
+      const vaultAudienceSelect = document.getElementById("vaultAudience");
+      const vaultCategorySelect = document.getElementById("vaultCategory");
+      const vaultNoteInput = document.getElementById("vaultNote");
+      const vaultTypeHint = document.getElementById("vaultTypeHint");
+
+      function vaultRefreshTypeHint() {
+        const hasFile = Boolean(vaultFileInput.files && vaultFileInput.files.length);
+        const hasUrl = Boolean(vaultUrlInput.value.trim());
+        vaultTypeHint.textContent = "";
+        if (hasFile && hasUrl) {
+          vaultTypeHint.textContent = localeVi()
+            ? "Đã chọn tệp và dán liên kết — hệ thống ưu tiên tệp trên thiết bị."
+            : "Both a file and a link are set — the device file takes priority.";
+        } else if (hasFile) {
+          const f = vaultFileInput.files[0];
+          vaultTypeHint.textContent = `${f.name} · ${vaultFormatSize(f.size)}`;
+          if (!vaultTitleInput.value.trim()) vaultTitleInput.value = f.name.replace(/\.[^.]+$/, "");
+        } else if (hasUrl) {
+          const url = vaultUrlInput.value.trim();
+          const t = vaultDetectLinkType(url);
+          vaultTypeHint.textContent = t === "canva"
+            ? (localeVi() ? "Đã nhận diện: liên kết Canva — xem trước trình chiếu trong Vault." : "Detected: Canva link — inline presentation preview.")
+            : t === "drive"
+              ? (localeVi() ? "Đã nhận diện: Google Drive — mở tab mới khi xem." : "Detected: Google Drive — opens in a new tab.")
+              : (localeVi() ? "Đã nhận diện: liên kết web — mở tab mới khi xem." : "Detected: web link — opens in a new tab.");
+        }
+      }
+
+      async function vaultHandleSubmit(event) {
+        event.preventDefault();
+        const title = vaultTitleInput.value.trim() || (vaultFileInput.files && vaultFileInput.files[0] ? vaultFileInput.files[0].name.replace(/\.[^.]+$/, "") : "");
+        if (!title) { setVaultStatus(localeVi() ? "Vui lòng nhập Tên tài liệu." : "Please enter a resource title.", true); return; }
+        if (!vaultGrades.includes(vaultGradeSelect.value)) { setVaultStatus(localeVi() ? "Hãy chọn Khối lớp hợp lệ." : "Please choose a valid Grade.", true); return; }
+        if (!vaultAudiences.includes(vaultAudienceSelect.value)) { setVaultStatus(localeVi() ? "Hãy chọn Đối tượng hợp lệ." : "Please choose a valid Audience.", true); return; }
+        if (!vaultCategories.includes(vaultCategorySelect.value)) { setVaultStatus(localeVi() ? "Hãy chọn Loại học liệu hợp lệ." : "Please choose a valid Category.", true); return; }
+        const note = vaultNoteInput.value.trim();
+        if (note.length > 500) { setVaultStatus(localeVi() ? "Ghi chú tối đa 500 ký tự." : "Notes are limited to 500 characters.", true); return; }
+
+        const file = vaultFileInput.files && vaultFileInput.files[0] ? vaultFileInput.files[0] : null;
+        const rawUrl = vaultUrlInput.value.trim();
+        let item = null;
+        if (file) {
+          item = {
+            id: `file-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`, kind: "file",
+            title, grade: vaultGradeSelect.value, audience: vaultAudienceSelect.value, category: vaultCategorySelect.value,
+            note, fileName: file.name, mimeType: file.type || "", blob: file, createdAt: new Date().toISOString()
+          };
+        } else if (rawUrl) {
+          if (!isHttpUrl(rawUrl)) { setVaultStatus(localeVi() ? "Liên kết không hợp lệ. Chỉ chấp nhận HTTP/HTTPS." : "Invalid link. Only HTTP/HTTPS is accepted.", true); return; }
+          let parsed;
+          try { parsed = new URL(rawUrl); } catch (e) { setVaultStatus(localeVi() ? "Liên kết không hợp lệ." : "Invalid link.", true); return; }
+          if (parsed.username || parsed.password) { setVaultStatus(localeVi() ? "Liên kết không được chứa thông tin đăng nhập." : "Links must not contain credentials.", true); return; }
+          item = {
+            id: `link-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`, kind: "link", linkType: vaultDetectLinkType(parsed.href),
+            title, url: parsed.href, grade: vaultGradeSelect.value, audience: vaultAudienceSelect.value, category: vaultCategorySelect.value,
+            note, createdAt: new Date().toISOString()
+          };
+        } else if (note) {
+          item = {
+            id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`, kind: "note",
+            title, grade: vaultGradeSelect.value, audience: vaultAudienceSelect.value, category: vaultCategorySelect.value,
+            note, createdAt: new Date().toISOString()
+          };
+        } else {
+          setVaultStatus(localeVi() ? "Hãy chọn tệp trên máy, dán liên kết Canva / Google Drive, hoặc nhập ghi chú chuyên môn." : "Choose a device file, paste a Canva / Google Drive link, or enter a professional note.", true);
+          return;
+        }
+        if (!vaultIsValidEntry(item)) { setVaultStatus(localeVi() ? "Tài liệu không hợp lệ — kiểm tra lại phân loại." : "Invalid resource — please check the classification.", true); return; }
+        try {
+          await vaultPut(item);
+          vaultEntries = [item, ...vaultEntries.filter(e => e.id !== item.id)];
+          vaultRender();
+          vaultUpdateCount();
+          vaultForm.reset();
+          vaultRefreshTypeHint();
+          setVaultStatus(localeVi() ? `Đã nạp “${title}” vào Vault.` : `Loaded "${title}" into the Vault.`, false);
+          showToast(localeVi() ? "Đã nạp vào Vault." : "Loaded into Vault.");
+        } catch (error) {
+          console.error("Could not save vault entry:", error);
+          setVaultStatus(localeVi() ? "Không lưu được vào IndexedDB (có thể hết dung lượng)." : "Could not save to IndexedDB (storage may be full).", true);
+        }
+      }
+
+      vaultForm.addEventListener("submit", vaultHandleSubmit);
+      vaultFileInput.addEventListener("change", vaultRefreshTypeHint);
+      vaultUrlInput.addEventListener("input", vaultRefreshTypeHint);
+
+      const vaultBackupBtn = document.getElementById("vaultBackup");
+      const vaultRestoreBtn = document.getElementById("vaultRestore");
+      const vaultRestoreFile = document.getElementById("vaultRestoreFile");
+      const vaultCountEl = document.getElementById("vaultCount");
+
+      function vaultUpdateCount() {
+        if (!vaultCountEl) return;
+        const total = vaultEntries.length;
+        const shown = vaultVisibleEntries().length;
+        vaultCountEl.textContent = localeVi() ? `Hiển thị ${shown}/${total} tài liệu` : `Showing ${shown}/${total} resources`;
+      }
+
+      function vaultBlobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      function vaultDataUrlToBlob(dataUrl) {
+        const parts = String(dataUrl).split(",");
+        const mime = (parts[0].match(/:(.*?);/) || [])[1] || "application/octet-stream";
+        const binary = atob(parts.slice(1).join(","));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new Blob([bytes], { type: mime });
+      }
+
+      async function vaultExportBackup() {
+        try {
+          const items = [];
+          for (const item of vaultEntries) {
+            if (item.kind === "file") {
+              items.push({
+                id: item.id, kind: "file", title: item.title, grade: item.grade, audience: item.audience,
+                category: item.category, note: item.note, fileName: item.fileName, mimeType: item.mimeType || "",
+                dataUrl: item.blob ? await vaultBlobToDataUrl(item.blob) : "", createdAt: item.createdAt
+              });
+            } else if (item.kind === "note") {
+              items.push({
+                id: item.id, kind: "note", title: item.title, grade: item.grade, audience: item.audience,
+                category: item.category, note: item.note, createdAt: item.createdAt
+              });
+            } else {
+              items.push({
+                id: item.id, kind: "link", linkType: item.linkType, title: item.title, url: item.url,
+                grade: item.grade, audience: item.audience, category: item.category, note: item.note, createdAt: item.createdAt
+              });
+            }
+          }
+          const payload = { app: "henry-resource-vault", schemaVersion: 1, exportedAt: new Date().toISOString(), items };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "henry-resource-vault-backup.json";
+          document.body.append(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          setVaultStatus(localeVi() ? `Đã xuất Backup Vault (JSON) — ${items.length} tài liệu.` : `Exported Vault backup (JSON) — ${items.length} resources.`, false);
+        } catch (error) {
+          console.error("Could not export vault backup:", error);
+          setVaultStatus(localeVi() ? "Không xuất được Backup Vault." : "Could not export the Vault backup.", true);
+        }
+      }
+
+      async function vaultImportBackup(file) {
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const rawItems = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+          if (!rawItems) throw new TypeError("Invalid backup format.");
+          const items = rawItems.map(raw => {
+            if (!raw || typeof raw !== "object") throw new TypeError("Invalid item.");
+            if (raw.kind === "file") {
+              const blob = raw.dataUrl ? vaultDataUrlToBlob(raw.dataUrl) : new Blob([], { type: raw.mimeType || "" });
+              return {
+                id: typeof raw.id === "string" && raw.id ? raw.id : `file-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+                kind: "file", title: String(raw.title || "").trim(), grade: raw.grade, audience: raw.audience,
+                category: raw.category, note: String(raw.note || "").slice(0, 500), fileName: String(raw.fileName || raw.title || "file"),
+                mimeType: raw.mimeType || blob.type, blob, createdAt: typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString()
+              };
+            }
+            if (raw.kind === "note") {
+              return {
+                id: typeof raw.id === "string" && raw.id ? raw.id : `note-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+                kind: "note", title: String(raw.title || "").trim(), grade: raw.grade, audience: raw.audience,
+                category: raw.category, note: String(raw.note || "").slice(0, 500),
+                createdAt: typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString()
+              };
+            }
+            return {
+              id: typeof raw.id === "string" && raw.id ? raw.id : `link-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+              kind: "link", linkType: raw.linkType, title: String(raw.title || "").trim(), url: String(raw.url || "").trim(),
+              grade: raw.grade, audience: raw.audience, category: raw.category, note: String(raw.note || "").slice(0, 500),
+              createdAt: typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString()
+            };
+          });
+          if (items.some(item => !vaultIsValidEntry(item))) throw new TypeError("Backup contains an invalid item.");
+          if (!window.confirm(localeVi() ? `Restore sẽ ghi đè toàn bộ Vault hiện tại bằng ${items.length} tài liệu. Tiếp tục?` : `Restore will replace the current Vault with ${items.length} resources. Continue?`)) return;
+          await vaultClear();
+          for (const item of items) await vaultPut(item);
+          vaultEntries = items;
+          vaultRender();
+          vaultUpdateCount();
+          setVaultStatus(localeVi() ? `Đã Restore Vault — ${items.length} tài liệu.` : `Vault restored — ${items.length} resources.`, false);
+          showToast(localeVi() ? "Đã khôi phục Vault." : "Vault restored.");
+        } catch (error) {
+          console.error("Could not restore vault backup:", error);
+          setVaultStatus(localeVi() ? "Tệp backup không hợp lệ; Vault hiện tại được giữ nguyên." : "Invalid backup file; the current Vault is unchanged.", true);
+        }
+      }
+
+      vaultBackupBtn.addEventListener("click", vaultExportBackup);
+      vaultRestoreBtn.addEventListener("click", () => vaultRestoreFile.click());
+      vaultRestoreFile.addEventListener("change", async () => {
+        const file = vaultRestoreFile.files && vaultRestoreFile.files[0];
+        vaultRestoreFile.value = "";
+        if (file) await vaultImportBackup(file);
       });
+
+      if (vaultSearch) vaultSearch.addEventListener("input", () => { vaultRender(); vaultUpdateCount(); });
+      [vaultGradeFilter, vaultAudienceFilter, vaultCategoryFilter].forEach(el => {
+        if (el) el.addEventListener("change", () => { vaultRender(); vaultUpdateCount(); });
+      });
+
+      const vaultPreviewClose = document.getElementById("vaultPreviewClose");
+      const vaultPreviewDialogEl = document.getElementById("vaultPreviewDialog");
+      vaultPreviewClose.addEventListener("click", () => vaultPreviewDialogEl.close());
+      vaultPreviewDialogEl.addEventListener("click", event => { if (event.target === event.currentTarget) event.currentTarget.close(); });
+      vaultPreviewDialogEl.addEventListener("close", () => {
+        document.getElementById("vaultPreviewFrame").replaceChildren();
+        vaultReleaseObjectUrl();
+      });
+
+      (async function vaultInit() {
+        try {
+          const stored = await vaultGetAll();
+          vaultEntries = (Array.isArray(stored) ? stored : []).filter(vaultIsValidEntry);
+          vaultRender();
+          vaultUpdateCount();
+        } catch (error) {
+          console.error("Could not load vault:", error);
+          vaultEntries = [];
+          vaultRender();
+          setVaultStatus(localeVi() ? "Không đọc được IndexedDB của Vault trên trình duyệt này." : "Could not read the Vault IndexedDB in this browser.", true);
+        }
+      })();
 
       content.querySelectorAll("[data-copy-path]").forEach(button => button.addEventListener("click", async () => {
         const absolute = `D:\\HENRY-AI-STUDIO\\${button.dataset.copyPath.replaceAll("/", "\\")}`;
