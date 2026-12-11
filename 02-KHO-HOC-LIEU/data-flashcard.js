@@ -1616,6 +1616,314 @@ window.FLASHCARD_DATA = {
           "example": "You can zoom in to see the picture more clearly."
         }
       ]
+    },
+    {
+      "key": "11",
+      "title": "Unit 11: Science and Technology",
+      "badge": "Unit 11",
+      "words": [
+        {
+          "id": 1,
+          "word": "advanced technology",
+          "ipa": "/ədˌvɑːnst tekˈnɒlədʒi/",
+          "meaning": "(n) — công nghệ tiên tiến",
+          "example": "Advanced technology helps scientists explore space."
+        },
+        {
+          "id": 2,
+          "word": "alien",
+          "ipa": "/ˈeɪliən/",
+          "meaning": "(n) — người ngoài hành tinh",
+          "example": "Scientists are searching for signs of alien life in space."
+        },
+        {
+          "id": 3,
+          "word": "benefit",
+          "ipa": "/ˈbenɪfɪt/",
+          "meaning": "(n) — lợi ích",
+          "example": "One benefit of technology is faster communication."
+        },
+        {
+          "id": 4,
+          "word": "calculate",
+          "ipa": "/ˈkælkjʊleɪt/",
+          "meaning": "(v) — tính toán",
+          "example": "The computer can calculate the result in seconds."
+        },
+        {
+          "id": 5,
+          "word": "creative",
+          "ipa": "/kriˈeɪtɪv/",
+          "meaning": "(adj) — sáng tạo",
+          "example": "A good inventor needs to be creative."
+        },
+        {
+          "id": 6,
+          "word": "discover",
+          "ipa": "/dɪˈskʌvə(r)/",
+          "meaning": "(v) — khám phá, phát hiện",
+          "example": "Scientists discovered a new planet last year."
+        },
+        {
+          "id": 7,
+          "word": "disease",
+          "ipa": "/dɪˈziːz/",
+          "meaning": "(n) — bệnh tật",
+          "example": "Modern medicine helps doctors treat many diseases."
+        },
+        {
+          "id": 8,
+          "word": "equipment",
+          "ipa": "/ɪˈkwɪpmənt/",
+          "meaning": "(n) — thiết bị, dụng cụ",
+          "example": "The laboratory has modern equipment for experiments."
+        },
+        {
+          "id": 9,
+          "word": "invention",
+          "ipa": "/ɪnˈvenʃn/",
+          "meaning": "(n) — phát minh, sáng chế",
+          "example": "The telephone is one of the greatest inventions in history."
+        },
+        {
+          "id": 10,
+          "word": "inventor",
+          "ipa": "/ɪnˈventə(r)/",
+          "meaning": "(n) — nhà phát minh",
+          "example": "Thomas Edison was a famous inventor."
+        },
+        {
+          "id": 11,
+          "word": "laboratory",
+          "ipa": "/ləˈbɒrətri/",
+          "meaning": "(n) — phòng thí nghiệm",
+          "example": "Scientists work in a laboratory to do experiments."
+        },
+        {
+          "id": 12,
+          "word": "machine",
+          "ipa": "/məˈʃiːn/",
+          "meaning": "(n) — máy móc",
+          "example": "This machine can wash clothes automatically."
+        },
+        {
+          "id": 13,
+          "word": "medicine",
+          "ipa": "/ˈmedsn/",
+          "meaning": "(n) — y học, thuốc",
+          "example": "He wants to study medicine at university."
+        },
+        {
+          "id": 14,
+          "word": "progress",
+          "ipa": "/ˈprəʊɡres/",
+          "meaning": "(n) — tiến bộ",
+          "example": "Science and technology bring great progress to our lives."
+        },
+        {
+          "id": 15,
+          "word": "robot",
+          "ipa": "/ˈrəʊbɒt/",
+          "meaning": "(n) — rô-bốt",
+          "example": "Robots can help doctors do difficult operations."
+        },
+        {
+          "id": 16,
+          "word": "satellite",
+          "ipa": "/ˈsætəlaɪt/",
+          "meaning": "(n) — vệ tinh",
+          "example": "A satellite helps us predict the weather."
+        },
+        {
+          "id": 17,
+          "word": "science",
+          "ipa": "/ˈsaɪəns/",
+          "meaning": "(n) — khoa học",
+          "example": "Science helps people understand the natural world."
+        },
+        {
+          "id": 18,
+          "word": "scientific",
+          "ipa": "/ˌsaɪənˈtɪfɪk/",
+          "meaning": "(adj) — (thuộc) khoa học",
+          "example": "They did a scientific experiment at school."
+        },
+        {
+          "id": 19,
+          "word": "scientist",
+          "ipa": "/ˈsaɪəntɪst/",
+          "meaning": "(n) — nhà khoa học",
+          "example": "A scientist works hard to discover new things."
+        },
+        {
+          "id": 20,
+          "word": "smart device",
+          "ipa": "/smɑːt dɪˈvaɪs/",
+          "meaning": "(n) — thiết bị thông minh",
+          "example": "A smart device can connect to the internet."
+        },
+        {
+          "id": 21,
+          "word": "technology",
+          "ipa": "/tekˈnɒlədʒi/",
+          "meaning": "(n) — công nghệ",
+          "example": "Technology makes our daily life more convenient."
+        },
+        {
+          "id": 22,
+          "word": "telescope",
+          "ipa": "/ˈtelɪskəʊp/",
+          "meaning": "(n) — kính viễn vọng",
+          "example": "We can see the stars through a telescope."
+        }
+      ]
+    },
+    {
+      "key": "12",
+      "title": "Unit 12: English-speaking Countries",
+      "badge": "Unit 12",
+      "words": [
+        {
+          "id": 1,
+          "word": "abroad",
+          "ipa": "/əˈbrɔːd/",
+          "meaning": "(adv) — ở nước ngoài",
+          "example": "Many Vietnamese students study abroad."
+        },
+        {
+          "id": 2,
+          "word": "accent",
+          "ipa": "/ˈæksənt/",
+          "meaning": "(n) — giọng, cách phát âm theo vùng",
+          "example": "She speaks English with a British accent."
+        },
+        {
+          "id": 3,
+          "word": "ancestor",
+          "ipa": "/ˈænsestə(r)/",
+          "meaning": "(n) — tổ tiên",
+          "example": "We should respect our ancestors."
+        },
+        {
+          "id": 4,
+          "word": "attraction",
+          "ipa": "/əˈtrækʃn/",
+          "meaning": "(n) — điểm tham quan, sự thu hút",
+          "example": "The Great Wall is a famous tourist attraction."
+        },
+        {
+          "id": 5,
+          "word": "bilingual",
+          "ipa": "/baɪˈlɪŋɡwəl/",
+          "meaning": "(adj) — song ngữ",
+          "example": "Children in Canada learn in bilingual schools."
+        },
+        {
+          "id": 6,
+          "word": "capital",
+          "ipa": "/ˈkæpɪtl/",
+          "meaning": "(n) — thủ đô",
+          "example": "London is the capital of the United Kingdom."
+        },
+        {
+          "id": 7,
+          "word": "country",
+          "ipa": "/ˈkʌntri/",
+          "meaning": "(n) — quốc gia, đất nước",
+          "example": "English is an official language in many countries."
+        },
+        {
+          "id": 8,
+          "word": "culture",
+          "ipa": "/ˈkʌltʃə(r)/",
+          "meaning": "(n) — văn hoá",
+          "example": "Travelling helps us learn about other cultures."
+        },
+        {
+          "id": 9,
+          "word": "diversity",
+          "ipa": "/daɪˈvɜːsəti/",
+          "meaning": "(n) — sự đa dạng",
+          "example": "Australia is famous for its cultural diversity."
+        },
+        {
+          "id": 10,
+          "word": "English-speaking country",
+          "ipa": "/ˈɪŋɡlɪʃ ˈspiːkɪŋ ˈkʌntri/",
+          "meaning": "(n) — quốc gia nói tiếng Anh",
+          "example": "The USA is the largest English-speaking country in the world."
+        },
+        {
+          "id": 11,
+          "word": "famous",
+          "ipa": "/ˈfeɪməs/",
+          "meaning": "(adj) — nổi tiếng",
+          "example": "Sydney Opera House is famous all over the world."
+        },
+        {
+          "id": 12,
+          "word": "foreign",
+          "ipa": "/ˈfɒrɪn/",
+          "meaning": "(adj) — nước ngoài",
+          "example": "He speaks a foreign language fluently."
+        },
+        {
+          "id": 13,
+          "word": "independence",
+          "ipa": "/ˌɪndɪˈpendəns/",
+          "meaning": "(n) — độc lập",
+          "example": "Viet Nam gained independence in 1945."
+        },
+        {
+          "id": 14,
+          "word": "landmark",
+          "ipa": "/ˈlændmɑːk/",
+          "meaning": "(n) — địa danh nổi tiếng",
+          "example": "Big Ben is a well-known landmark in London."
+        },
+        {
+          "id": 15,
+          "word": "official language",
+          "ipa": "/əˈfɪʃl ˈlæŋɡwɪdʒ/",
+          "meaning": "(n) — ngôn ngữ chính thức",
+          "example": "English is the official language of New Zealand."
+        },
+        {
+          "id": 16,
+          "word": "population",
+          "ipa": "/ˌpɒpjʊˈleɪʃn/",
+          "meaning": "(n) — dân số",
+          "example": "Australia has a population of about 26 million people."
+        },
+        {
+          "id": 17,
+          "word": "region",
+          "ipa": "/ˈriːdʒn/",
+          "meaning": "(n) — vùng, khu vực",
+          "example": "English is spoken in many regions of the world."
+        },
+        {
+          "id": 18,
+          "word": "school",
+          "ipa": "/skuːl/",
+          "meaning": "(n) — trường học",
+          "example": "Students in England wear uniforms at school."
+        },
+        {
+          "id": 19,
+          "word": "symbol",
+          "ipa": "/ˈsɪmbl/",
+          "meaning": "(n) — biểu tượng",
+          "example": "The kangaroo is a symbol of Australia."
+        },
+        {
+          "id": 20,
+          "word": "tourist",
+          "ipa": "/ˈtʊərɪst/",
+          "meaning": "(n) — khách du lịch",
+          "example": "Tourists love visiting national parks in Canada."
+        }
+      ]
     }
   ]
 };
