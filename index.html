@@ -363,6 +363,17 @@
     body.clean-view .topbar-tools { margin-left:auto; }
     body.clean-client-view .commander-return, body.clean-client-view #commanderReturnBtn { display:none !important; }
     body.clean-client-view .bespoke-banner, body.clean-client-view #bespokeGeneratedLink, body.clean-client-view .side-footer { display:none !important; }
+    /* Strict Client Sandbox Lock — chi ap dung khi body.clean-client-view (link hoc vien ?mode=... != commander). Commander mode giu nguyen 100%: moi rule duoi deu dat truoc body.clean-client-view. */
+    body.clean-client-view .sidebar, body.clean-client-view #sidebarToggle, body.clean-client-view .sidebar-toggle, body.clean-client-view .topbar, body.clean-client-view .breadcrumb, body.clean-client-view .bespoke-wrap, body.clean-client-view .bespoke-controls, body.clean-client-view #publishBundle, body.clean-client-view #bespokeApply, body.clean-client-view .top-status, body.clean-client-view #exitPreviewBtn:not(.sandbox-admin-preview), body.clean-client-view .commander-pin-backdrop, body.clean-client-view .toast { display:none !important; }
+    body.clean-client-view .app { display:block !important; }
+    body.clean-client-view .workspace { width:100% !important; min-width:0; }
+    body.clean-client-view .content { width:100% !important; max-width:none !important; margin:0 !important; padding:14px 14px 28px !important; }
+    body.clean-client-view .module-shell { height:calc(100vh - 28px) !important; min-height:0 !important; }
+    body.clean-client-view .module-toolbar { pointer-events:none !important; }
+    body.clean-client-view .content .view > *:not(.order-ready-card):not(.module-shell) { pointer-events:none !important; }
+    body.clean-client-view .order-ready-card, body.clean-client-view .order-ready-card *,
+    body.clean-client-view .module-shell, body.clean-client-view .module-shell * { pointer-events:auto !important; }
+    body.clean-client-view #exitPreviewBtn.sandbox-admin-preview { pointer-events:auto !important; }
     .order-ready-card { max-width:720px; margin:28px auto 0; padding:30px 26px 26px; border:1px solid #c7d2fe; border-top:6px solid #4f46e5; border-radius:20px; background:linear-gradient(160deg,#ffffff,#eef2ff); box-shadow:0 18px 44px #312e8122; text-align:center; animation:enter .25s ease both; }
     .order-ready-status { display:inline-block; padding:7px 14px; border-radius:999px; color:#065f46; background:#d1fae5; border:1px solid #6ee7b7; font-size:11px; font-weight:900; letter-spacing:.06em; }
     .order-ready-title { margin:16px 0 6px; color:#312e81; font-size:clamp(22px,4vw,32px); letter-spacing:.08em; }
@@ -756,7 +767,28 @@
     function syncExitPreviewButton() {
       const btn = document.getElementById("exitPreviewBtn");
       if (!btn) return;
-      btn.hidden = !(bespokePreviewActive && isCommanderAdmin());
+      const adminPreview = bespokePreviewActive && isCommanderAdmin();
+      btn.hidden = !adminPreview;
+      /* Sandbox: chi Admin dang Preview (session commander) moi thay Exit Preview; link hoc vien khong co session nay nen bi an boi CSS clean-client-view. */
+      btn.classList.toggle("sandbox-admin-preview", adminPreview);
+    }
+    function isClientSandboxActive() {
+      return document.body.classList.contains("clean-client-view") && !(bespokePreviewActive && isCommanderAdmin());
+    }
+    function enforceClientSandboxLock() {
+      if (!isClientSandboxActive()) {
+        /* Commander / Admin Preview: khoi phuc nut dieu huong goc, khong dung vao Commander. */
+        document.querySelectorAll(".nav-button").forEach(btn => { btn.disabled = false; btn.removeAttribute("aria-disabled"); });
+        const t0 = document.getElementById("sidebarToggle");
+        if (t0 && !bespokePreviewActive) { t0.disabled = false; t0.removeAttribute("aria-disabled"); }
+        return;
+      }
+      document.body.classList.add("sidebar-collapsed");
+      const toggle = document.getElementById("sidebarToggle");
+      if (toggle) { toggle.disabled = true; toggle.setAttribute("aria-disabled", "true"); toggle.setAttribute("aria-expanded", "false"); }
+      document.querySelectorAll(".nav-button").forEach(btn => { btn.disabled = true; btn.setAttribute("aria-disabled", "true"); });
+      const ret = document.getElementById("commanderReturnBtn");
+      if (ret) { ret.disabled = true; ret.setAttribute("aria-hidden", "true"); }
     }
     function exitBespokePreview() {
       bespokePreviewActive = false;
@@ -3187,7 +3219,17 @@
 
     function bespokeDripParams(file) {
       const name = String(file || "").toLowerCase();
-      if (!/(flashcard|dictation)/.test(name)) return "";
+      if (!/(flashcard|dictation)/.test(name)) {
+        /* Sandbox: module con khac van nhan mode=student_* de tu khoa quyen quan tri noi bo. */
+        if (isClientSandboxActive()) {
+          try {
+            const sb = readBespokeState();
+            const sm = String(sb.mode || "");
+            if (sm && sm !== "commander") return "?mode=" + encodeURIComponent(/student_/i.test(sm) ? sm : "student_" + sm);
+          } catch (e) {}
+        }
+        return "";
+      }
       const state = readBespokeState();
       const params = new URLSearchParams();
       params.set("mode", state.mode || "commander");
@@ -3213,6 +3255,11 @@
     }
 
     function openModule(file) {
+      if (isClientSandboxActive()) {
+        const sb = readBespokeState();
+        const allowed = (sb.mods || []).map(m => String(m).toLowerCase());
+        if (allowed.length && allowed.indexOf(String(file || "").toLowerCase()) === -1) { renderHome(); return; }
+      }
       if (isBespokeExpired()) { renderExpiryGate(); return; }
       const module = availableModules.find(item => item.file === file);
       setActive(file);
@@ -3369,6 +3416,12 @@
       });
     });
     if (bespokeModeSelect) bespokeModeSelect.addEventListener("change", syncBespokePreview);
+    enforceClientSandboxLock();
+    document.addEventListener("contextmenu", event => {
+      if (!isClientSandboxActive()) return;
+      if (event.target.closest(".module-shell, .order-ready-card, #exitPreviewBtn")) return;
+      event.preventDefault();
+    }, true);
     syncBespokeBanner();
     syncExitPreviewButton();
 

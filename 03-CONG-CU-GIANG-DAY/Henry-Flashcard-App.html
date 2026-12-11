@@ -163,6 +163,10 @@
   .signoff-msg{font-size:13px;font-weight:800;margin-top:8px}
   .signoff-msg.ok{color:#047857} .signoff-msg.err{color:#be123c}
   @media(max-width:640px){.btn-save-progress,.btn-submit-teacher{flex:1 1 100%}}
+  /* Strict Student Sandbox Lock — chi ap dung khi body.student-sandbox-lock (?mode=student_... / client, khong phai commander). Commander/Admin giu nguyen 100%. */
+  body.student-sandbox-lock #adminLockBtn, body.student-sandbox-lock #addCardBtn, body.student-sandbox-lock #exportAdminBtn, body.student-sandbox-lock #changePinBtn, body.student-sandbox-lock .edit-btn, body.student-sandbox-lock .add-card-tile, body.student-sandbox-lock #gradeSelect, body.student-sandbox-lock #togglePasteBtn, body.student-sandbox-lock #pastePanel, body.student-sandbox-lock #adminModal, body.student-sandbox-lock #unitLockModal .admin-modal-actions #unitUnlockBtn { display:none !important; }
+  body.student-sandbox-lock .tts-bar label[for="elevenApikeyInput"], body.student-sandbox-lock #elevenApikeyInput, body.student-sandbox-lock #clearApiKeyBtn, body.student-sandbox-lock #elevenVoiceselect { display:none !important; }
+  body.student-sandbox-lock .teacher-signoff { display:none !important; }
 </style>
 </head>
 <body>
@@ -396,6 +400,28 @@
     return cap;
   }
   var maxAllowedUnit = computeMaxAllowedUnit();
+  /* Strict Student Sandbox Lock: ?mode=student_... (hoac client) / parent mode / localStorage bespoke mode khac commander -> khoa quyen quan tri. Commander giu nguyen 100%. */
+  function isStudentSandboxLocked() {
+    try {
+      var ownMode = String(new URLSearchParams(window.location.search || '').get('mode') || '').toLowerCase();
+      var parentMode = '';
+      try { if (window.parent && window.parent.location) parentMode = String(new URLSearchParams(window.parent.location.search || '').get('mode') || '').toLowerCase(); } catch (e) {}
+      var storedMode = String(localStorage.getItem('henry_bespoke_mode') || '').toLowerCase();
+      var modes = [ownMode, parentMode, storedMode];
+      for (var i = 0; i < modes.length; i++) { if (modes[i] === 'commander') return false; }
+      for (var j = 0; j < modes.length; j++) { var m = modes[j]; if (m && m !== 'commander') return true; }
+      return false;
+    } catch (e) { return false; }
+  }
+  var STUDENT_SANDBOX_LOCKED = isStudentSandboxLocked();
+  if (STUDENT_SANDBOX_LOCKED) {
+    document.addEventListener('DOMContentLoaded', function () {
+      document.body.classList.add('student-sandbox-lock');
+      ['adminLockBtn', 'addCardBtn', 'exportAdminBtn', 'changePinBtn', 'gradeSelect', 'togglePasteBtn', 'elevenApikeyInput', 'clearApiKeyBtn'].forEach(function (id) { var el = $(id); if (el) { el.hidden = true; el.disabled = true; el.setAttribute('aria-hidden', 'true'); } });
+      var paste = $('pastePanel'); if (paste) paste.classList.add('hidden');
+      var adm = $('adminModal'); if (adm) adm.classList.add('hidden');
+    });
+  }
   function isUnitLocked(unitNumber) {
     var n = parseInt(unitNumber, 10);
     return !isNaN(n) && n > maxAllowedUnit;
@@ -581,6 +607,7 @@
     } catch (e) {}
   }
   function exportAdminJs() {
+    if (STUDENT_SANDBOX_LOCKED) return;
     var payload = { DATA_VERSION: SOURCE_DATA_VERSION, units: UNITS.map(function (u) { return { key: u.key, title: u.title, badge: u.badge, grade: u.grade, words: u.words }; }) };
     var blob = new Blob(['window.FLASHCARD_DATA = ' + JSON.stringify(payload, null, 2) + ';\n'], { type: 'text/javascript' });
     var a = document.createElement('a');
@@ -919,12 +946,14 @@
   }
   function adminPin() { try { return localStorage.getItem(ADMIN_PIN_KEY) || '8888'; } catch (e) { return '8888'; } }
   function refreshAdminUi() {
+    if (STUDENT_SANDBOX_LOCKED) { app.adminUnlocked = false; }
     var btn = $('adminLockBtn'), label = $('adminLockLabel'), add = $('addCardBtn'), pin = $('changePinBtn'), exp = $('exportAdminBtn');
     if (label) label.textContent = app.adminUnlocked ? 'Admin: ON (Khóa)' : 'Admin Edit';
     if (btn) btn.classList.toggle('on', app.adminUnlocked);
     [add, pin, exp].forEach(function (el) { if (el) el.classList.toggle('hidden', !app.adminUnlocked); });
   }
   function toggleAdmin() {
+    if (STUDENT_SANDBOX_LOCKED) return;
     if (app.adminUnlocked) { app.adminUnlocked = false; refreshAdminUi(); renderGrid(); setStatus('Đã khóa Admin Edit', ''); return; }
     var pin = prompt('Nhập mã PIN Admin:', '');
     if (pin === null) return;
@@ -932,6 +961,7 @@
     else setStatus('Sai mã PIN Admin', 'error');
   }
   function changeAdminPin() {
+    if (STUDENT_SANDBOX_LOCKED) return;
     if (!app.adminUnlocked) return;
     var pin = prompt('Nhập PIN Admin mới:', '');
     if (pin === null || !String(pin).trim()) return;
@@ -940,6 +970,7 @@
     catch (e) { setStatus('Không lưu được PIN mới', 'error'); }
   }
   function openAdminModal(wordObj) {
+    if (STUDENT_SANDBOX_LOCKED) return;
     if (!app.adminUnlocked) return;
     app.editingId = wordObj ? wordObj.id : null;
     $('adminModalTitle').textContent = wordObj ? 'Edit / Sửa thẻ: ' + wordObj.word : '+ Add Card / Thêm thẻ mới';
@@ -955,6 +986,7 @@
   }
   function closeAdminModal() { $('adminModal').classList.add('hidden'); app.editingId = null; }
   function saveAdminCard() {
+    if (STUDENT_SANDBOX_LOCKED) return;
     if (!app.adminUnlocked) return;
     var u = currentUnit(); if (!u) { setStatus('Chưa có Unit để lưu thẻ', 'error'); return; }
     var data = { word: $('adminWord').value.trim(), ipa: $('adminIpa').value.trim(), meaning: $('adminMeaning').value.trim(), example: $('adminExample').value.trim(), pos: $('adminPos').value.trim(), collocation: $('adminCollocation').value.trim() };
@@ -974,6 +1006,7 @@
     setStatus('Đã lưu thẻ vào localStorage — dùng Export .js để cập nhật file dữ liệu', '');
   }
   function deleteAdminCard() {
+    if (STUDENT_SANDBOX_LOCKED) return;
     if (!app.adminUnlocked || !app.editingId) return;
     var u = currentUnit(); if (!u) return;
     if (!confirm('Xóa thẻ này khỏi Unit hiện tại?')) return;
