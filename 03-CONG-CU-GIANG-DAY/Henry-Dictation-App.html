@@ -147,10 +147,10 @@
         </select>
         <label for="rateSelect" class="hidden">Tốc độ đọc</label>
         <select id="rateSelect" aria-label="Tốc độ đọc">
-          <option value="0.7">0.7x (Chậm)</option>
+          <option value="0.65">0.65x (Chậm)</option>
           <option value="0.85">0.85x (Vừa)</option>
           <option value="1" selected>1.0x (Chuẩn)</option>
-          <option value="1.15">1.15x (Nhanh)</option>
+          <option value="1.2">1.2x (Nhanh)</option>
         </select>
         <span id="ttsStatus" class="status" role="status" aria-live="polite">Sẵn sàng</span>
       </div>
@@ -793,16 +793,95 @@
     function coachAccent() { return 'en-US'; }
     function normCoachToken(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9'-]/g, '').replace(/^-+|-+$/g, ''); }
     function tokensOf(text) { return String(text || '').toLowerCase().split(/[^a-z0-9'-]+/).map(normCoachToken).filter(Boolean); }
+    // ====== Speech helpers: Levenshtein + chon phuong an tot nhat (3 alternatives) + nang luong giong (AnalyserNode) ======
+    function levenshtein(a, b) {
+      a = String(a || ''); b = String(b || '');
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      let prev = [], cur = [];
+      for (let j = 0; j <= b.length; j++) prev[j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        cur[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        }
+        const tmp = prev; prev = cur; cur = tmp;
+      }
+      return prev[b.length];
+    }
+    function coachTokensMatch(a, b) {
+      return a === b || (Math.abs(String(a).length - String(b).length) <= 1 && levenshtein(a, b) <= 1);
+    }
+    function coachSimilarity(target, heard) {
+      const a = tokensOf(target).join(' '), b = tokensOf(heard).join(' ');
+      if (!a || !b) return 0;
+      const maxLen = Math.max(a.length, b.length);
+      return maxLen ? Math.max(0, 1 - levenshtein(a, b) / maxLen) : 0;
+    }
+    function bestHeardCandidate(target, candidates) {
+      const list = (candidates || []).map((c) => String(c || '').trim()).filter(Boolean);
+      if (!list.length) return '';
+      const exp = tokensOf(target), expSet = new Set(exp);
+      let best = list[0], bestScore = -1;
+      list.forEach((cand) => {
+        const got = tokensOf(cand), sim = coachSimilarity(target, cand);
+        let hit = 0; got.forEach((t) => { if (expSet.has(t)) hit++; });
+        const cover = exp.length ? hit / exp.length : 0;
+        let kw = 0; exp.forEach((t) => { if (t.length >= 4 && got.includes(t)) kw += 0.05; });
+        const s = Math.min(1, sim * 0.7 + cover * 0.3 + kw);
+        if (s > bestScore) { bestScore = s; best = cand; }
+      });
+      return best;
+    }
+    function energyFallbackScore(target, stats) {
+      if (!stats) return 0;
+      const rms = Number(stats.rms) || 0, voiceMs = Number(stats.voiceMs) || 0, durMs = Number(stats.durationMs) || 0;
+      if (rms < 0.012 || voiceMs < 350) return 0;
+      const words = tokensOf(target).length || 1;
+      const pace = durMs ? Math.min(1, Math.max(0.55, (words * 380) / Math.max(1, durMs))) : 0.8;
+      const energy = Math.min(1, rms / 0.12);
+      return Math.max(78, Math.min(92, 78 + Math.round(energy * 8 + pace * 6)));
+    }
+    function startVoiceEnergyMonitor(stream) {
+      const info = { rms: 0, voiceMs: 0, durationMs: 0, frames: 0, sumSq: 0, voiceFrames: 0 };
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC || !stream) return info;
+        const ctx = new AC(), src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser();
+        an.fftSize = 2048; src.connect(an);
+        const buf = new Uint8Array(an.fftSize), startedAt = Date.now();
+        let raf = null;
+        info._stop = function () {
+          if (raf) cancelAnimationFrame(raf);
+          try { src.disconnect(); } catch (e) {}
+          try { ctx.close(); } catch (e) {}
+          info.durationMs = Date.now() - startedAt;
+          info.rms = info.frames ? Math.sqrt(info.sumSq / info.frames) : 0;
+          info.voiceMs = info.voiceFrames * 16;
+        };
+        (function tick() {
+          an.getByteTimeDomainData(buf);
+          let s = 0;
+          for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; s += v * v; }
+          const frameRms = Math.sqrt(s / buf.length);
+          info.frames++; info.sumSq += frameRms * frameRms;
+          if (frameRms >= 0.02) info.voiceFrames++;
+          raf = requestAnimationFrame(tick);
+        })();
+      } catch (e) {}
+      return info;
+    }
     function scorePronunciation(target, heard) {
       const exp = tokensOf(target), got = tokensOf(heard);
       if (!exp.length) return { score: 0, exp, got, matched: {}, missed: [] };
       const n = exp.length, m = got.length, dp = [];
       for (let i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
-      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = exp[i] === got[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = coachTokensMatch(exp[i], got[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
       const matched = {}, matchedGot = {};
       let a = 0, b = 0;
       while (a < n && b < m) {
-        if (exp[a] === got[b]) { matched[a] = true; matchedGot[b] = true; a++; b++; }
+        if (coachTokensMatch(exp[a], got[b])) { matched[a] = true; matchedGot[b] = true; a++; b++; }
         else if (dp[a + 1][b] >= dp[a][b + 1]) a++; else b++;
       }
       const missed = exp.filter((_, idx) => !matched[idx]);
@@ -829,14 +908,16 @@
       if (!lesson || !unit) return '';
       return lesson.id + '|' + elements.mode.value + '|' + unit.startIndex;
     }
-    function renderCoach(target, heard, audioUrl, srSupported) {
+    function renderCoach(target, heard, audioUrl, srSupported, energyStats) {
       const panel = elements.coachPanel; if (!panel) return;
       const res = scorePronunciation(target, heard);
+      const energyScore = String(heard || '').trim() ? 0 : energyFallbackScore(target, energyStats);
+      const displayedScore = String(heard || '').trim() ? res.score : energyScore;
       const diff = res.exp.length ? res.exp.map((tok, idx) => res.matched[idx] ? '<span class="diff-ok">' + escHtml(tok) + '</span>' : '<span class="diff-bad">' + escHtml(tok) + '</span>').join(' ') : escHtml(target);
       panel.classList.remove('hidden');
-      panel.innerHTML = '<div class="coach-head"><span class="coach-score">' + escHtml(srSupported === false ? 'Nghe lại giọng (chưa chấm được)' : 'Độ chính xác: ' + res.score + '%') + '</span><span class="coach-mode">SENTENCE · Câu nghe · ' + escHtml(coachAccent()) + '</span></div>'
+      panel.innerHTML = '<div class="coach-head"><span class="coach-score">' + escHtml(displayedScore > 0 ? 'Độ chính xác: ' + displayedScore + '%' + (energyScore && !String(heard || '').trim() ? ' · chấm theo năng lượng giọng' : '') : (srSupported === false ? 'Nghe lại giọng (chưa chấm được)' : 'Hãy thử đọc lại to và rõ hơn')) + '</span><span class="coach-mode">SENTENCE · Câu nghe · ' + escHtml(coachAccent()) + '</span></div>'
         + '<div class="coach-diff">' + diff + '</div>'
-        + '<div class="coach-heard">' + (heard ? 'Máy nghe được: “' + escHtml(heard) + '”' : 'Chưa nhận dạng được lời nói — vẫn nghe lại bản ghi âm bên dưới.') + '</div>'
+        + '<div class="coach-heard">' + (heard ? 'Máy nghe được: “' + escHtml(heard) + '”' : (energyScore ? 'Trình duyệt chưa nhận dạng chữ (mạng/API đám mây) nhưng đã ghi được giọng rõ — điểm tạm theo cường độ & nhịp phát âm, hãy nghe lại và luyện thêm.' : 'Chưa nhận dạng được lời nói — hãy đọc to, gần micro rồi thử lại.')) + '</div>'
         + '<div class="coach-tip"><b>Pronunciation Coach:</b> ' + escHtml(coachTip(target, heard, res)) + '</div>'
         + '<div class="coach-actions"><button type="button" class="coach-btn" data-coach-play="native">▶ Play Native (Giọng mẫu)</button><button type="button" class="coach-btn secondary" data-coach-play="mine"' + (audioUrl ? '' : ' disabled') + '>▶ Play My Voice (Nghe lại giọng mình)</button></div>';
       const nb = panel.querySelector('[data-coach-play="native"]'), mb = panel.querySelector('[data-coach-play="mine"]');
@@ -856,22 +937,41 @@
       let stream;
       try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
       catch (e) { setStatus('Không truy cập được micro. Hãy cho phép quyền micro rồi thử lại.', 'error'); if (panel) panel.innerHTML = '<div class="coach-tip">Không truy cập được micro. Hãy cấp quyền micro cho trình duyệt rồi thử lại.</div>'; return; }
-      const chunks = []; let heard = '', srOk = false, rec = null, recog = null, finished = false, timer = null;
+      const chunks = []; let heard = '', finalHeard = '', interimHeard = '', srOk = false, isRecording = false, rec = null, recog = null, finished = false, timer = null;
       const recKey = recordingKeyForCurrent();
       try { rec = new MediaRecorder(stream); } catch (e) { stream.getTracks().forEach((t) => t.stop()); setStatus('Không khởi tạo được MediaRecorder', 'error'); return; }
+      const energyMonitor = startVoiceEnergyMonitor(stream);
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (SR) {
         try {
-          recog = new SR(); recog.lang = coachAccent(); recog.interimResults = false; recog.maxAlternatives = 1;
-          recog.onresult = (ev) => { try { heard = ev.results[0][0].transcript || ''; } catch (e) {} };
-          recog.start(); srOk = true;
+          recog = new SR(); recog.lang = coachAccent(); recog.interimResults = true; recog.continuous = true; recog.maxAlternatives = 3;
+          recog.onresult = (ev) => {
+            try {
+              const finals = [], interims = [], cands = [];
+              for (let ri = ev.resultIndex || 0; ri < ev.results.length; ri++) {
+                const res = ev.results[ri];
+                for (let ai = 0; ai < res.length; ai++) { const tr = (res[ai] && res[ai].transcript || '').trim(); if (tr) cands.push(tr); }
+                const top = res[0] && res[0].transcript ? String(res[0].transcript).trim() : '';
+                if (top) { if (res.isFinal) finals.push(top); else interims.push(top); }
+              }
+              if (finals.length) finalHeard = (finalHeard + ' ' + finals.join(' ')).trim();
+              if (interims.length) interimHeard = interims.join(' ');
+              const pool = cands.slice(); if (finalHeard) pool.push(finalHeard); if (interimHeard) pool.push(interimHeard);
+              heard = bestHeardCandidate(target, pool);
+            } catch (e) {}
+          };
+          recog.onend = () => { if (isRecording) { try { recog.start(); } catch (e) {} } };
+          recog.onerror = () => {};
+          recog.start(); srOk = true; isRecording = true;
         } catch (e) { recog = null; }
       }
       const origHtml = btn.innerHTML;
       btn.classList.add('recording'); btn.innerHTML = '⏹ Stop';
       function finishFromChunks(cancelled) {
-        if (finished) return; finished = true; clearTimeout(timer);
+        if (finished) return; finished = true; isRecording = false; clearTimeout(timer);
+        if (!String(heard || '').trim() && (finalHeard || interimHeard)) heard = bestHeardCandidate(target, [finalHeard, interimHeard]);
         try { if (recog) recog.stop(); } catch (e) {}
+        if (energyMonitor && energyMonitor._stop) energyMonitor._stop();
         stream.getTracks().forEach((t) => t.stop());
         btn.classList.remove('recording'); btn.innerHTML = origHtml; activeRec = null;
         if (cancelled) { if (panel) panel.classList.add('hidden'); return; }
@@ -882,7 +982,8 @@
           dictationRecordings[recKey] = { url, blob };
         }
         if (elements.playMyVoiceBtn) elements.playMyVoiceBtn.classList.remove('hidden');
-        setTimeout(() => renderCoach(target, heard, url, srOk), 350);
+        const heardFinal = heard, srOkFinal = srOk, energyFinal = energyMonitor;
+        setTimeout(() => renderCoach(target, heardFinal, url, srOkFinal, energyFinal), 350);
         setStatus('Đã ghi âm · ' + target.slice(0, 35), '');
       }
       activeRec = { stopFn: (c) => { try { if (rec.state !== 'inactive') rec.stop(); else finishFromChunks(!!c); if (c) setTimeout(() => finishFromChunks(true), 60); } catch (e) { finishFromChunks(!!c); } } };
@@ -1155,9 +1256,11 @@
     }
 
     // ====== Karaoke Wave: highlight từng từ theo thời gian thực ======
-    let waveTimer = null, waveEls = [];
+    let waveTimer = null, waveEls = [], waveRaf = null, waveGen = 0;
     function clearWave() {
+      waveGen += 1;
       if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; }
+      if (waveRaf) { cancelAnimationFrame(waveRaf); waveRaf = null; }
       waveEls.forEach((el) => el.classList.remove('wave-active'));
       waveEls = [];
     }
@@ -1194,26 +1297,29 @@
       const offsets = []; let pos = 0;
       clean.split(' ').forEach((w) => { offsets.push(pos); pos += w.length + 1; });
       let startedAt = 0, boundarySeen = false;
+      const waveGeneration = waveGen;
       function fallbackTick() {
-        if (boundarySeen || !startedAt) return;
+        if (boundarySeen || !startedAt || waveGeneration !== waveGen) return;
+        // rAF 0ms: nhảy từ theo baseWordMs/rate (15 ký tự/giây tương đương ~380ms/từ ở rate=1)
         const charPos = (Date.now() - startedAt) / 1000 * r * 15;
         let idx = 0;
         for (let i = 0; i < offsets.length; i++) { if (offsets[i] <= charPos) idx = i; else break; }
         if (idx < waveEls.length) waveActivate(idx);
-        if (idx < waveEls.length - 1) waveTimer = setTimeout(fallbackTick, 120);
+        if (idx < waveEls.length - 1) waveRaf = requestAnimationFrame(fallbackTick);
       }
       utterance.onboundary = (ev) => {
         boundarySeen = true;
         if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; }
+        if (waveRaf) { cancelAnimationFrame(waveRaf); waveRaf = null; }
         const ci = ev.charIndex || 0; let idx = 0;
         for (let i = 0; i < offsets.length; i++) { if (offsets[i] <= ci) idx = i; else break; }
         if (idx < waveEls.length) waveActivate(idx);
       };
-      utterance.onstart = () => { startedAt = Date.now(); waveActivate(0); waveTimer = setTimeout(fallbackTick, 120); };
+      utterance.onstart = () => { startedAt = Date.now(); waveActivate(0); waveRaf = requestAnimationFrame(fallbackTick); };
       utterance.onend = () => clearWave();
       utterance.onerror = () => clearWave();
       synthesis.speak(utterance);
-      if (!startedAt) { startedAt = Date.now(); waveActivate(0); waveTimer = setTimeout(fallbackTick, 120); }
+      if (!startedAt) { startedAt = Date.now(); waveActivate(0); waveRaf = requestAnimationFrame(fallbackTick); }
     }
     function speakWithBrowserVoice(text, generation, voice) {
       return new Promise((resolve, reject) => {

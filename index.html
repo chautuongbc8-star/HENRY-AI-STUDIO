@@ -2891,7 +2891,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       frame.className = "embed-frame";
       frame.title = "Bài trình chiếu Canva";
       frame.loading = "lazy";
-      frame.allow = "fullscreen; autoplay";
+      frame.allow = "microphone *; speech-recognition *; autoplay *; camera *";
       frame.src = toCanvaEmbedUrl(value);
       const target = document.getElementById("canvaEmbed");
       target.replaceChildren(frame);
@@ -2918,7 +2918,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       const frame = document.createElement("iframe");
       frame.className = "embed-frame";
       frame.title = title;
-      frame.allow = "fullscreen; autoplay";
+      frame.allow = "microphone *; speech-recognition *; autoplay *; camera *";
       frame.referrerPolicy = "strict-origin-when-cross-origin";
       frame.src = toCanvaEmbedUrl(value);
       return frame;
@@ -2929,7 +2929,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       if (!isHttpUrl(safe)) { showToast("Liên kết chưa hợp lệ."); return; }
       setActive("__external__");
       const frameTitle = title || safe;
-      content.innerHTML = `<section class="view client-workspace-view"><div class="module-shell" style="height:calc(100dvh - 24px)"><iframe class="module-frame" id="externalStudioFrame" title="${escapeHtml(frameTitle)}" src="${escapeHtml(safe)}" allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div></section>`;
+      content.innerHTML = `<section class="view client-workspace-view"><div class="module-shell" style="height:calc(100dvh - 24px)"><iframe class="module-frame" id="externalStudioFrame" title="${escapeHtml(frameTitle)}" src="${escapeHtml(safe)}" allow="microphone *; speech-recognition *; autoplay *; camera *"></iframe></div></section>`;
       window.scrollTo(0, 0);
     }
     function bindInStudioOpen(el, url, title) {
@@ -3492,6 +3492,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
             const frame = document.createElement("iframe");
             frame.className = "embed-frame";
             frame.title = item.title;
+            frame.allow = "microphone *; speech-recognition *; autoplay *; camera *";
             frame.src = item.url;
             host.appendChild(frame);
             openTab.hidden = false;
@@ -3513,6 +3514,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
             const frame = document.createElement("iframe");
             frame.className = "embed-frame";
             frame.title = item.title;
+            frame.allow = "microphone *; speech-recognition *; autoplay *; camera *";
             frame.src = vaultObjectUrl(item);
             host.appendChild(frame);
             downloadBtn.hidden = false;
@@ -3887,7 +3889,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${bustSrc()}" allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div>
+          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${bustSrc()}" allowfullscreen allow="microphone *; speech-recognition *; autoplay *; camera *"></iframe></div>
         </section>`;
       content.querySelectorAll("[data-client-open]").forEach(b => bindInstantTap(b, () => openModule(b.dataset.clientOpen)));
       document.getElementById("reloadModule").addEventListener("click", () => {
