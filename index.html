@@ -697,11 +697,13 @@ body.client-gated .content{padding-top:16px!important}
 #pearlDock .pd-btn{pointer-events:auto;flex:1 1 0;min-width:0;min-height:44px;padding:6px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;color:#475569;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ===== Smart Mobile Order Dock — pinned permanently after unlock (mobile) ===== */
 @media (max-width:768px){
-  body.client-unlocked #pearlDock.show{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;transform:none !important;width:100% !important;max-width:none !important;z-index:99999 !important;display:flex !important;pointer-events:auto !important;border-radius:0 !important;border-left:0 !important;border-right:0 !important;border-bottom:0 !important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px)) !important}
-  body.client-unlocked #pearlDock .pd-btn{font-size:12px !important;font-weight:600 !important;padding:10px 6px !important;flex:1 !important;text-align:center !important;white-space:nowrap !important;overflow:visible !important;text-overflow:clip !important}
-  body.client-unlocked .module-shell{padding-bottom:76px !important}
-  body.client-unlocked .content{padding-bottom:76px !important}
-  body.client-unlocked .app{padding-bottom:76px !important}
+  body:not(.client-unlocked):not(.unlocked) #pearlDock,body:not(.client-unlocked):not(.unlocked) #client-mobile-dock,body:not(.client-unlocked):not(.unlocked) .mobile-order-dock{display:none !important}
+  body.client-unlocked #pearlDock,body.client-unlocked #client-mobile-dock,body.client-unlocked .mobile-order-dock,body.unlocked #pearlDock,body.unlocked #client-mobile-dock,body.unlocked .mobile-order-dock{display:flex !important;position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;transform:none !important;width:100% !important;max-width:none !important;z-index:99999 !important;pointer-events:auto !important;border-radius:0 !important;border-left:0 !important;border-right:0 !important;border-bottom:0 !important;border-top:1px solid #e2e8f0 !important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px)) !important}
+  body.client-unlocked #pearlDock .pd-btn,body.unlocked #client-mobile-dock .pd-btn,body.unlocked .mobile-order-dock .pd-btn{font-size:12px !important;font-weight:600 !important;padding:10px 6px !important;flex:1 !important;text-align:center !important;white-space:nowrap !important;overflow:visible !important;text-overflow:clip !important}
+  body.client-unlocked .module-frame,body.unlocked .module-frame{padding-bottom:78px !important}
+  body.client-unlocked .module-shell,body.unlocked .module-shell{padding-bottom:78px !important}
+  body.client-unlocked .content,body.unlocked .content{padding-bottom:78px !important}
+  body.client-unlocked .app,body.unlocked .app{padding-bottom:78px !important}
 }
 #pearlDock .pd-btn.active{background:#059669;border-color:#059669;color:#fff}
 body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#064e3b;border-color:#f59e0b;color:#f59e0b}
@@ -1024,6 +1026,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       <div class="commander-pin-hint" id="commanderLockHint" style="color:#d1fae5"></div>
     </div>
   </div>
+  <nav id="client-mobile-dock" class="mobile-order-dock" aria-label="Frosted Pearl Dock"></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog id="onboardingModal" class="recall-modal" hidden aria-label="Onboarding"><h3><span class="lang-vi">Chào mừng bạn đến với HENRY EDUTECH</span><span class="lang-en">Welcome to HENRY EDUTECH</span></h3><p><span class="lang-vi">Vui lòng điền thông tin để tiếp tục:</span><span class="lang-en">Please fill in the information to continue:</span></p><form id="onboardingForm" class="bespoke-form"><div class="ob-row"><label class="ob-label"><span class="lang-vi">Họ và tên</span><span class="lang-en">Full name</span></label><input class="ob-input" type="text" id="onboardingName" required aria-required="true" placeholder="Nhập họ và tên..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Vai trò</span><span class="lang-en">Role</span></label><select class="ob-select" id="onboardingRole"><option value="student"><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></option><option value="parent"><span class="lang-vi">Phụ huynh</span><span class="lang-en">Parent</span></option><option value="partner"><span class="lang-vi">Đối tác</span><span class="lang-en">Partner</span></option><option value="investor"><span class="lang-vi">Nhà đầu tư</span><span class="lang-en">Investor</span></option></select></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Zalo / Số điện thoại</span><span class="lang-en">Zalo / Phone</span></label><input class="ob-input" type="tel" id="onboardingContact" placeholder="Nhập Zalo ID hoặc số điện thoại..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Mã truy cập / Mã lớp</span><span class="lang-en">Access code / Class code</span></label><input class="ob-input" type="text" id="onboardingClassCode" placeholder="(Tùy chọn)"></div><div class="ob-actions"><button type="button" class="ob-cancel"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button><button type="submit" class="ob-apply"><span class="lang-vi">Tiếp tục</span><span class="lang-en">Continue</span></button></div></dialog>
   <script src="henry-i18n.js"></script>
@@ -4296,7 +4299,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
     }
 
     document.querySelectorAll("[data-language-toggle]").forEach(button => {
-      button.addEventListener("click", () => window.setTimeout(() => { syncOpenModuleLanguage(); syncBespokeBanner(); syncClientGlassbar(readBespokeState()); }, 0));
+      button.addEventListener("click", () => window.setTimeout(() => { syncOpenModuleLanguage(); syncBespokeBanner(); syncClientGlassbar(readBespokeState()); try { henrySyncClientGate(); henrySyncPearlDock(); } catch (e) {} }, 0));
     });
 
     async function discoverModules() {
@@ -4649,7 +4652,9 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
     function henrySyncClientGate() {
       const gated = henryClientGateNeeded();
       document.body.classList.toggle("client-gated", gated);
-      document.body.classList.toggle("client-unlocked", !gated && readBespokeState().mode !== "commander");
+      const unlockedClient = !gated && readBespokeState().mode !== "commander";
+      document.body.classList.toggle("client-unlocked", unlockedClient);
+      document.body.classList.toggle("unlocked", unlockedClient);
     }
     function henryDockEntries() {
       try {
@@ -4659,11 +4664,11 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       } catch (e) { return []; }
     }
     function henrySyncPearlDock() {
-      const dock = document.getElementById("pearlDock");
+      const dock = document.getElementById("client-mobile-dock") || document.getElementById("pearlDock");
       if (!dock) return;
       const gated = henryClientGateNeeded();
       const entries = henryDockEntries();
-      if (gated || !entries.length) { dock.classList.remove("show"); dock.innerHTML = ""; return; }
+      if (gated || !entries.length) { dock.innerHTML = ""; return; }
       const isEn = document.documentElement.lang === "en";
       const mobileShortLabels = { flashcard: "Flashcard", dictation: "Dictation", steam: "STEAM", live: "Live", arena: "Arena", exam: "Exam", resources: "Vault", student: "Students" };
       const isMobileDock = window.matchMedia("(max-width:768px)").matches;
@@ -4689,7 +4694,6 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
     renderHome();
     discoverModules().then(() => { if (activeView === "home") renderModuleCards(); });
   </script>
-  <nav id="pearlDock" aria-label="Frosted Pearl Dock"></nav>
   <button id="rootCommanderBtn" type="button"><span class="lang-vi">Admin Access</span><span class="lang-en">Admin Access</span></button>
   <div id="webviewEscape" role="dialog" aria-modal="true" aria-labelledby="wvTitle">
     <div class="wv-card">

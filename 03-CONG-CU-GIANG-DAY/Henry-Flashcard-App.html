@@ -876,17 +876,41 @@
     var vs=window.speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(state.accent.toLowerCase())===0;});
     if(vs[0]) u.voice=vs[0];
     var startedAt=0, boundarySeen=false;
-    // Fallback timer dự phòng theo ký tự/âm tiết × rate (chạy song song, onboundary ghi đè khi có)
+    // Trọng số thời gian từng từ theo số cụm nguyên âm (âm tiết) + nhịp nghỉ dấu ngắt câu
     var offsets=[],pos=0;
+    function waveSyllableWeight(word){
+      var core=String(word||'').toLowerCase().replace(/[^a-z'-]/g,'');
+      var groups=core.match(/[aeiouy]+/g);
+      var syll=groups?groups.length:1;
+      if(syll>1&&/[^aeiouy]e$/.test(core)) syll--;
+      syll=Math.max(1,syll);
+      if(/[,.?!;:]$/.test(word||'')) syll+= /[.!?]$/.test(word||'') ? 1 : 0.5;
+      return syll;
+    }
+    function waveRateFactor(rateVal){
+      var known={'0.65':1.65,'0.85':1.22,'1':1.0,'1.0':1.0,'1.2':0.80};
+      var key=String(rateVal||'');
+      if(Object.prototype.hasOwnProperty.call(known,key)) return known[key];
+      var rv=Number(rateVal);
+      return (rv>0 && isFinite(rv)) ? 1/rv : 1.0;
+    }
     clean.split(' ').forEach(function(w){ offsets.push(pos); pos+=w.length+1; });
+    var weights=clean.split(' ').map(waveSyllableWeight);
+    var totalWeight=weights.reduce(function(a,b){return a+b;},0)||1;
+    var cumWeights=[],cum=0;
+    weights.forEach(function(w){ cumWeights.push(cum); cum+=w; });
+    var rateFactor=waveRateFactor(r);
+    var BASE_WORD_MS=380;
+    var estimatedTotalMs=totalWeight*BASE_WORD_MS*rateFactor;
+    void estimatedTotalMs;
     var gen=waveGen;
     function fallbackTick(){
       if(boundarySeen||!startedAt||gen!==waveGen) return;
-      // rAF 0ms: nhảy từ theo baseWordMs/rate (15 ký tự/giây tương đương ~380ms/từ ở rate=1)
-      var elapsed=(Date.now()-startedAt)/1000*r;
-      var charPos=elapsed*15;
+      // rAF: vị trí theo trọng số âm tiết × hệ số tốc độ thực tế — từ ngắn (to/a/in) chạy nhanh, từ dài/dấu câu nghỉ thêm
+      var elapsedMs=Date.now()-startedAt;
+      var weightPos=(elapsedMs/(BASE_WORD_MS*rateFactor));
       var idx=0;
-      for(var i=0;i<offsets.length;i++){ if(offsets[i]<=charPos) idx=i; else break; }
+      for(var i=0;i<cumWeights.length;i++){ if(cumWeights[i]<=weightPos) idx=i; else break; }
       if(idx<waveEls.length) waveActivate(idx);
       if(idx<waveEls.length-1) waveRaf=requestAnimationFrame(fallbackTick);
     }
@@ -899,11 +923,11 @@
       // Một số trình duyệt báo boundary theo từng âm tiết trong từ — giữ nguyên idx vừa tính
       if(idx<waveEls.length) waveActivate(idx);
     };
-    u.onstart=function(){ startedAt=Date.now(); waveActivate(0); waveRaf=requestAnimationFrame(fallbackTick); };
+    // CHỈ khởi động đồng hồ chạy chữ tại onstart (đúng lúc loa bắt đầu phát tiếng), dừng tại onend
+    u.onstart=function(){ startedAt=Date.now(); waveActivate(0); if(waveRaf) cancelAnimationFrame(waveRaf); waveRaf=requestAnimationFrame(fallbackTick); };
     u.onend=function(){ clearWave(); };
     u.onerror=function(){ clearWave(); };
     window.speechSynthesis.speak(u);
-    if(!startedAt){ startedAt=Date.now(); waveActivate(0); waveRaf=requestAnimationFrame(fallbackTick); }
   }
   async function speakText(raw) {
     var text = String(raw || '').trim().replace(/\s+/g, ' ');

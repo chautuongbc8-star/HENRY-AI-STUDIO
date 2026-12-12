@@ -1295,15 +1295,39 @@
       const voice = orderedSpeechVoices(synthesis.getVoices())[0];
       if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
       const offsets = []; let pos = 0;
+      // Trọng số thời gian từng từ theo số cụm nguyên âm (âm tiết) + nhịp nghỉ dấu ngắt câu
+      function waveSyllableWeight(word) {
+        const core = String(word || '').toLowerCase().replace(/[^a-z'-]/g, '');
+        const groups = core.match(/[aeiouy]+/g);
+        let syll = groups ? groups.length : 1;
+        if (syll > 1 && /[^aeiouy]e$/.test(core)) syll--;
+        syll = Math.max(1, syll);
+        if (/[,.?!;:]$/.test(word || '')) syll += /[.!?]$/.test(word || '') ? 1 : 0.5;
+        return syll;
+      }
+      function waveRateFactor(rateVal) {
+        const known = { '0.65': 1.65, '0.85': 1.22, '1': 1.0, '1.0': 1.0, '1.2': 0.80 };
+        const key = String(rateVal || '');
+        if (Object.prototype.hasOwnProperty.call(known, key)) return known[key];
+        const rv = Number(rateVal);
+        return (rv > 0 && isFinite(rv)) ? 1 / rv : 1.0;
+      }
       clean.split(' ').forEach((w) => { offsets.push(pos); pos += w.length + 1; });
+      const weights = clean.split(' ').map(waveSyllableWeight);
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      const cumWeights = []; let cum = 0;
+      weights.forEach((w) => { cumWeights.push(cum); cum += w; });
+      const rateFactor = waveRateFactor(r);
+      const BASE_WORD_MS = 380;
+      void (totalWeight * BASE_WORD_MS * rateFactor);
       let startedAt = 0, boundarySeen = false;
       const waveGeneration = waveGen;
       function fallbackTick() {
         if (boundarySeen || !startedAt || waveGeneration !== waveGen) return;
-        // rAF 0ms: nhảy từ theo baseWordMs/rate (15 ký tự/giây tương đương ~380ms/từ ở rate=1)
-        const charPos = (Date.now() - startedAt) / 1000 * r * 15;
+        // rAF: vị trí theo trọng số âm tiết × hệ số tốc độ thực tế — từ ngắn (to/a/in) chạy nhanh, từ dài/dấu câu nghỉ thêm
+        const weightPos = (Date.now() - startedAt) / (BASE_WORD_MS * rateFactor);
         let idx = 0;
-        for (let i = 0; i < offsets.length; i++) { if (offsets[i] <= charPos) idx = i; else break; }
+        for (let i = 0; i < cumWeights.length; i++) { if (cumWeights[i] <= weightPos) idx = i; else break; }
         if (idx < waveEls.length) waveActivate(idx);
         if (idx < waveEls.length - 1) waveRaf = requestAnimationFrame(fallbackTick);
       }
@@ -1315,11 +1339,11 @@
         for (let i = 0; i < offsets.length; i++) { if (offsets[i] <= ci) idx = i; else break; }
         if (idx < waveEls.length) waveActivate(idx);
       };
-      utterance.onstart = () => { startedAt = Date.now(); waveActivate(0); waveRaf = requestAnimationFrame(fallbackTick); };
+      // CHỈ khởi động đồng hồ chạy chữ tại onstart (đúng lúc loa bắt đầu phát tiếng), dừng tại onend
+      utterance.onstart = () => { startedAt = Date.now(); waveActivate(0); if (waveRaf) cancelAnimationFrame(waveRaf); waveRaf = requestAnimationFrame(fallbackTick); };
       utterance.onend = () => clearWave();
       utterance.onerror = () => clearWave();
       synthesis.speak(utterance);
-      if (!startedAt) { startedAt = Date.now(); waveActivate(0); waveRaf = requestAnimationFrame(fallbackTick); }
     }
     function speakWithBrowserVoice(text, generation, voice) {
       return new Promise((resolve, reject) => {
