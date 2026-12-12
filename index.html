@@ -358,6 +358,9 @@
     .sidebar-toggle { display:none; align-items:center; gap:6px; min-height:32px; padding:6px 12px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#ffffff; font-size:11px; font-weight:850; cursor:pointer; }
     .bespoke-panel-actions { position: sticky; bottom: 0; flex: 0 0 auto; flex-shrink: 0; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:0; padding:10px 16px; background:#fff; border-top:1px solid #e2e8f0; z-index:1; }
     .bespoke-panel-actions .bespoke-generate, .bespoke-panel-actions .bespoke-preview-btn { height:42px; min-height:42px; flex:1 1 0; }
+    .bespoke-share-row { flex:1 1 100%; }
+    .bespoke-share-row .flabel { display:block; margin:0 0 4px; }
+    .bespoke-share-row .bespoke-share-box { margin:0 0 2px; }
     .bespoke-custom-units { margin:2px 0 8px; padding:8px; border:1px solid #e1e4ff; border-radius:8px; background:#fff; }
     .bespoke-custom-units[hidden] { display:none; }
     .bespoke-custom-units .bespoke-unit-chips { display:flex; flex-wrap:wrap; gap:6px; }
@@ -681,19 +684,15 @@ html.mode-desktop .sidebar{width:260px}
                 <div class="pwd-wrap"><input class="bespoke-name has-eye" id="bespokeCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••"><button type="button" class="pwd-eye" data-pwd-eye="bespokeCode" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eye-on-line" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="eye-on-line" cx="12" cy="12" r="3"/><path class="eye-off-line" d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path class="eye-off-line" d="M6.61 6.61A13.15 13.15 0 0 0 2 12s3.6 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line class="eye-off-line" x1="2" y1="2" x2="22" y2="22"/><path class="eye-off-line" d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></div>
                 <p class="helper"><span class="lang-vi">Tùy chọn — để trống để mở 1 chạm, hoặc đặt mã riêng cho từng học viên. Mã được đóng gói vào link chia sẻ.</span><span class="lang-en">Optional — leave empty for one-tap unlock, or set a private code per learner. The code is packed into the share link.</span></p></div>
               </div>
-              <input class="bespoke-preview" id="bespokePreview" type="text" readonly aria-label="Bespoke URL preview">
-              <label class="flabel" for="bespokeShareLink"><span class="lang-vi">Đường link chia sẻ cho khách (bấm Generate &amp; Copy Link để tạo)</span><span class="lang-en">Share link for client (press Generate &amp; Copy Link to create)</span></label>
-              <div class="bespoke-share-box">
-                <input class="bespoke-share-input" id="bespokeShareLink" type="text" readonly placeholder="Chưa tạo link — bấm Generate & Copy Link" aria-label="Share link for client">
-                <button class="bespoke-copy-mini" id="bespokeCopyGenerated" type="button"><span class="lang-vi">Copy Link</span><span class="lang-en">Copy Link</span></button>
-              </div>
-              <div class="bespoke-generated-link" id="bespokeGeneratedLinkPanel" hidden>
-                <span class="lbl"><span class="lang-vi">Link chia sẻ vừa tạo:</span><span class="lang-en">Generated share link:</span></span>
-                <input id="bespokeGeneratedLinkPanelInput" type="text" readonly aria-label="Generated share link">
-                <button class="copy-btn" id="bespokeCopyGeneratedPanelLink" type="button"><span class="lang-vi">Copy Link</span><span class="lang-en">Copy Link</span></button>
-              </div>
             </div>
             <div class="bespoke-panel-actions">
+              <div class="bespoke-share-row">
+                <label class="flabel" for="bespokeShareLink"><span class="lang-vi">Link chia sẻ cho khách:</span><span class="lang-en">Share link for client:</span></label>
+                <div class="bespoke-share-box">
+                  <input class="bespoke-share-input" id="bespokeShareLink" type="text" readonly placeholder="Chưa tạo link — bấm Generate & Copy Link" aria-label="Share link for client">
+                  <button class="bespoke-copy-mini" id="bespokeCopyGenerated" type="button"><span class="lang-vi">Copy Link</span><span class="lang-en">Copy Link</span></button>
+                </div>
+              </div>
               <button class="bespoke-generate" id="bespokeGenerate" type="button" title="Tạo link gửi khách & tự động sao chép — Admin vẫn ở Commander"><span class="lang-vi">Generate &amp; Copy Link</span><span class="lang-en">Generate &amp; Copy Link</span></button>
               <button class="bespoke-preview-btn" id="bespokePreviewPanelBtn" type="button" title="Xem thử giao diện học viên/đối tác — bấm Exit Preview để quay về Commander"><span class="lang-vi">Preview Student View</span><span class="lang-en">Preview Student View</span></button>
               <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> <span class="lang-vi">Xuất Gói Đồng Bộ</span><span class="lang-en">Export Publish Bundle</span></button>
@@ -704,11 +703,6 @@ html.mode-desktop .sidebar{width:260px}
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
         </div>
       </header>
-      <section class="bespoke-generated-link" id="bespokeGeneratedLink" hidden aria-live="polite">
-        <span class="lbl"><span class="lang-vi">Link chia sẻ vừa tạo (Admin vẫn ở Commander):</span><span class="lang-en">Generated share link (Admin stays in Commander):</span></span>
-        <input id="bespokeGeneratedLinkInput" type="text" readonly aria-label="Generated share link">
-        <button class="copy-btn" id="bespokeCopyGeneratedLink" type="button"><span class="lang-vi">Copy Link</span><span class="lang-en">Copy Link</span></button>
-      </section>
       <section class="bespoke-banner" id="bespokeBanner" hidden aria-live="polite"></section>
       <main class="content" id="content"></main>
     </div>
@@ -1868,9 +1862,10 @@ html.mode-desktop .sidebar{width:260px}
       return sanitizeBespokeMods(Array.from(boxes).map(b => b.value));
     }
     function readBespokeCustomUnits() { const quick = document.getElementById("bespokeUnitsQuick"); const unitsEl = document.getElementById("bespokeUnits"); if (unitsEl && unitsEl.value !== "custom") return ""; if (quick && quick.value.trim()) return sanitizeBespokeCustomUnits(quick.value); const active = Array.from(document.querySelectorAll("#bespokeUnitChips .bespoke-unit-chip.active")).map(b => b.dataset.unit); return sanitizeBespokeCustomUnits(active.join(",")); }
-    function syncBespokeCustomUnitsUI(customUnits) { const box = document.getElementById("bespokeCustomUnits"); const unitsEl = document.getElementById("bespokeUnits"); const quick = document.getElementById("bespokeUnitsQuick"); if (!box || !unitsEl) return; const isCustom = unitsEl.value === "custom"; box.hidden = !isCustom; const chips = document.getElementById("bespokeUnitChips"); if (chips && !chips.children.length) { for (let n = 1; n <= 12; n++) { const b = document.createElement("button"); b.type = "button"; b.className = "bespoke-unit-chip"; b.dataset.unit = String(n); b.textContent = "U" + n; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => { b.classList.toggle("active"); b.setAttribute("aria-pressed", String(b.classList.contains("active"))); const q = document.getElementById("bespokeUnitsQuick"); if (q) q.value = sanitizeBespokeCustomUnits(Array.from(document.querySelectorAll("#bespokeUnitChips .bespoke-unit-chip.active")).map(x => x.dataset.unit).join(",")); syncBespokePreview(); }); chips.appendChild(b); } } const list = parseBespokeUnitList(customUnits); chips && chips.querySelectorAll(".bespoke-unit-chip").forEach(b => { const on = list.includes(Number(b.dataset.unit)); b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); }); if (quick && customUnits && document.activeElement !== quick) quick.value = sanitizeBespokeCustomUnits(customUnits); }
+    function syncBespokeCustomUnitsUI(customUnits) { const box = document.getElementById("bespokeCustomUnits"); const unitsEl = document.getElementById("bespokeUnits"); const quick = document.getElementById("bespokeUnitsQuick"); if (!box || !unitsEl) return; const isCustom = unitsEl.value === "custom"; box.hidden = !isCustom; const chips = document.getElementById("bespokeUnitChips"); if (chips && !chips.children.length) { for (let n = 1; n <= 12; n++) { const b = document.createElement("button"); b.type = "button"; b.className = "bespoke-unit-chip"; b.dataset.unit = String(n); b.textContent = "U" + n; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => { b.classList.toggle("active"); b.setAttribute("aria-pressed", String(b.classList.contains("active"))); const q = document.getElementById("bespokeUnitsQuick"); if (q) q.value = sanitizeBespokeCustomUnits(Array.from(document.querySelectorAll("#bespokeUnitChips .bespoke-unit-chip.active")).map(x => x.dataset.unit).join(",")); window.__bespokeSyncCopy = true; syncBespokePreview(); window.__bespokeSyncCopy = false; }); chips.appendChild(b); } } const list = parseBespokeUnitList(customUnits); chips && chips.querySelectorAll(".bespoke-unit-chip").forEach(b => { const on = list.includes(Number(b.dataset.unit)); b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); }); if (quick && customUnits && document.activeElement !== quick) quick.value = sanitizeBespokeCustomUnits(customUnits); }
+    let bespokeShareCopyPending = false;
     function syncBespokePreview() {
-      const preview = document.getElementById("bespokePreview");
+      const preview = document.getElementById("bespokeShareLink");
       if (!preview) return;
       const mode = (document.getElementById("bespokeMode") || {}).value || "commander";
       const name = ((document.getElementById("bespokePanelName") || document.getElementById("bespokeClientName") || {}).value || "").trim();
@@ -1883,7 +1878,20 @@ html.mode-desktop .sidebar{width:260px}
       const exp = ((document.getElementById("bespokeExp") || {}).value || "");
       const tier = ((document.getElementById("bespokeTier") || {}).value || "basic");
       const code = (((document.getElementById("bespokeCode") || {}).value || "").trim());
-      preview.value = buildBespokeUrl({ mode, name, note, mods, units, customUnits, exp, tier, code });
+      const url = buildBespokeUrl({ mode, name, note, mods, units, customUnits, exp, tier, code });
+      preview.value = url;
+      bespokeGeneratedUrl = url;
+      preview.classList.add("is-ready");
+      // Auto-copy (kèm thông báo Copied!) chỉ khi Admin thực sự đổi tùy chọn trong panel
+      // (cờ __bespokeSyncCopy được đặt ở các listener input/change) — tránh copy lúc init/mở panel.
+      if (window.__bespokeSyncCopy && !bespokeShareCopyPending) {
+        bespokeShareCopyPending = true;
+        Promise.resolve()
+          .then(() => copyBespokeLink(url))
+          .then((copied) => { if (copied) showToast("Copied!"); })
+          .catch(() => {})
+          .finally(() => { bespokeShareCopyPending = false; });
+      }
     }
     function bespokeBannerText(state) {
       const label = bespokePersonaLabels[state.mode] || state.mode;
@@ -1955,11 +1963,9 @@ html.mode-desktop .sidebar{width:260px}
         try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
         ta.remove();
         if (!ok) {
-          // Clipboard blocked: select the visible generated link so Admin can press Ctrl+C.
-          ["bespokeGeneratedLinkInput", "bespokeGeneratedLinkPanelInput", "bespokeShareLink"].forEach(id => {
-            const el = document.getElementById(id);
-            if (el && el.value === url) { try { el.focus(); el.select(); } catch (err) {} }
-          });
+          // Clipboard blocked: select the visible share link so Admin can press Ctrl+C.
+          const el = document.getElementById("bespokeShareLink");
+          if (el && el.value === url) { try { el.focus(); el.select(); } catch (err) {} }
         }
         return ok;
       }
@@ -1988,25 +1994,13 @@ html.mode-desktop .sidebar{width:260px}
         input.value = url;
         input.classList.add("is-ready");
       }
-      const preview = document.getElementById("bespokePreview");
-      if (preview) preview.value = url;
-      // Highlighted turquoise/aquamarine result box directly under the Topbar
-      // (always visible in Commander) + matching box inside the Customize panel.
-      const topBox = document.getElementById("bespokeGeneratedLink");
-      const topInput = document.getElementById("bespokeGeneratedLinkInput");
-      if (topInput) topInput.value = url;
-      if (topBox) topBox.hidden = false;
-      const panelBox = document.getElementById("bespokeGeneratedLinkPanel");
-      const panelInput = document.getElementById("bespokeGeneratedLinkPanelInput");
-      if (panelInput) panelInput.value = url;
-      if (panelBox) panelBox.hidden = false;
+      // Single clean share-link field lives inside the Customize panel (above the footer buttons).
       const panel = document.getElementById("bespokePanel");
       if (panel) panel.hidden = false;
       const panelBtn = document.getElementById("bespokeModulesBtn");
       if (panelBtn) panelBtn.setAttribute("aria-expanded", "true");
       // Keep the visible link selected so Admin sees it at a glance (copy fallback = Ctrl+C).
-      if (topInput) { try { topInput.focus({ preventScroll: true }); topInput.select(); } catch (e) { try { topInput.focus(); topInput.select(); } catch (err) {} } }
-      else if (input) { input.focus(); input.select(); }
+      if (input) { try { input.focus({ preventScroll: true }); input.select(); } catch (e) { try { input.focus(); input.select(); } catch (err) {} } }
       return input;
     }
     async function generateShareLink() {
@@ -2020,7 +2014,7 @@ html.mode-desktop .sidebar{width:260px}
       const copied = await copyBespokeLink(url);
       const isEnglish = document.documentElement.lang === "en";
       showToast(copied
-        ? (isEnglish ? "Share link generated & copied — you stay in Commander." : "Đã tạo & sao chép link chia sẻ — Admin vẫn ở Tổng Hành Dinh (Commander).")
+        ? "Copied!"
         : (isEnglish ? "Link generated — clipboard blocked, press Ctrl+C." : "Đã tạo link — trình duyệt chặn clipboard, hãy bấm Ctrl+C."));
       return copied;
     }
@@ -3570,10 +3564,6 @@ html.mode-desktop .sidebar{width:260px}
     }
     const bespokeCopyGeneratedBtn = document.getElementById("bespokeCopyGenerated");
     if (bespokeCopyGeneratedBtn) bespokeCopyGeneratedBtn.addEventListener("click", () => { copyGeneratedBespokeLink("bespokeShareLink"); });
-    const bespokeCopyGeneratedLinkBtn = document.getElementById("bespokeCopyGeneratedLink");
-    if (bespokeCopyGeneratedLinkBtn) bespokeCopyGeneratedLinkBtn.addEventListener("click", () => { copyGeneratedBespokeLink("bespokeGeneratedLinkInput"); });
-    const bespokeCopyGeneratedPanelLinkBtn = document.getElementById("bespokeCopyGeneratedPanelLink");
-    if (bespokeCopyGeneratedPanelLinkBtn) bespokeCopyGeneratedPanelLinkBtn.addEventListener("click", () => { copyGeneratedBespokeLink("bespokeGeneratedLinkPanelInput"); });
     const exitPreviewBtn = document.getElementById("exitPreviewBtn");
     if (exitPreviewBtn) exitPreviewBtn.addEventListener("click", exitBespokePreview);
     const bespokeApplyBtn = document.getElementById("bespokeApply");
@@ -3619,27 +3609,29 @@ html.mode-desktop .sidebar{width:260px}
         if (bespokeModulesBtn) bespokeModulesBtn.setAttribute("aria-expanded", "false");
       }
     });
+    // Wrapper: đặt cờ trước sync để syncBespokePreview auto-copy + báo "Copied!" khi Admin đổi tùy chọn.
+    const syncBespokePreviewOnUserEdit = (event) => { window.__bespokeSyncCopy = true; syncBespokePreview(event); window.__bespokeSyncCopy = false; };
     const bespokeGridEl = document.getElementById("bespokeModGrid");
-    if (bespokeGridEl) bespokeGridEl.addEventListener("change", syncBespokePreview);
+    if (bespokeGridEl) bespokeGridEl.addEventListener("change", syncBespokePreviewOnUserEdit);
     ["bespokeUnits", "bespokeTier"].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener("change", syncBespokePreview);
+      if (el) el.addEventListener("change", syncBespokePreviewOnUserEdit);
     });
     const bespokeUnitsQuickEl = document.getElementById("bespokeUnitsQuick");
-    if (bespokeUnitsQuickEl) bespokeUnitsQuickEl.addEventListener("input", () => { syncBespokeCustomUnitsUI(bespokeUnitsQuickEl.value); syncBespokePreview(); });
+    if (bespokeUnitsQuickEl) bespokeUnitsQuickEl.addEventListener("input", () => { window.__bespokeSyncCopy = true; syncBespokeCustomUnitsUI(bespokeUnitsQuickEl.value); syncBespokePreview(); window.__bespokeSyncCopy = false; });
     ["bespokeExp", "bespokeCode"].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener("input", syncBespokePreview);
+      if (el) el.addEventListener("input", syncBespokePreviewOnUserEdit);
     });
     ["bespokePanelName", "bespokeNote", "bespokeClientName"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("input", () => {
         const other = id === "bespokePanelName" ? document.getElementById("bespokeClientName") : document.getElementById("bespokePanelName");
         if (other && document.activeElement === el) other.value = el.value;
-        syncBespokePreview();
+        window.__bespokeSyncCopy = true; syncBespokePreview(); window.__bespokeSyncCopy = false;
       });
     });
-    if (bespokeModeSelect) bespokeModeSelect.addEventListener("change", syncBespokePreview);
+    if (bespokeModeSelect) bespokeModeSelect.addEventListener("change", syncBespokePreviewOnUserEdit);
     bindPasswordEyeToggles(document);
     enforceClientSandboxLock();
     document.addEventListener("contextmenu", event => {
