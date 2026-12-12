@@ -127,6 +127,22 @@
   .coach-btn.secondary{background:#fff;color:#3730a3}
   .coach-btn:disabled{opacity:.45;cursor:not-allowed}
   .vcard.hide-mode:not(.open) .concealable{filter:blur(7px);opacity:.3;pointer-events:none;user-select:none}
+  .micro-tabs{display:flex;height:36px;min-height:36px;border:1px solid #c7d2fe;border-radius:10px;background:#eef2ff;padding:3px;gap:3px;margin-bottom:12px}
+  .micro-tab{flex:1;border:0;border-radius:8px;background:transparent;color:#475569;font-size:11px;font-weight:800;line-height:1.1;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .micro-tab.active{background:#4f46e5;color:#fff;box-shadow:0 2px 8px rgba(79,70,229,.35)}
+  .micro-tab:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .micro-panel.hidden{display:none!important}
+  .pron-ipa{font-size:28px;font-weight:900;color:#3730a3;line-height:1.25;overflow-wrap:anywhere}
+  .pron-syll{margin-top:6px;font-size:14px;font-weight:700;color:#334155;overflow-wrap:anywhere}
+  .pron-syll .syll-on{color:#4f46e5;background:#e0e7ff;border-radius:6px;padding:1px 6px}
+  .pron-tip{margin-top:10px;font-size:13px;line-height:1.55;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px}
+  .pron-tip b{color:#b45309}
+  .pron-rec{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .gram-row{margin-top:8px;font-size:13px;line-height:1.55;color:#334155;overflow-wrap:anywhere}
+  .gram-row:first-child{margin-top:0}
+  .gram-lbl{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:2px}
+  .gram-pattern{font-weight:800;color:#1e1b4b;background:#eef2ff;border:1px solid #c7d2fe;border-radius:9px;padding:7px 10px}
+  .gram-tip{color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:9px;padding:7px 10px}
   .add-card-tile{border:2px dashed #818cf8;background:#eef2ff;color:#3730a3;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:17px;border-radius:1rem;cursor:pointer;width:100%}
   .add-card-tile:hover{background:#e0e7ff}
   .admin-modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
@@ -323,6 +339,10 @@
     <input id="adminPos" type="text" autocomplete="off" placeholder="e.g. noun" />
     <label for="adminCollocation">Collocation — tùy chọn</label>
     <input id="adminCollocation" type="text" autocomplete="off" placeholder="Collocation" />
+    <label for="adminPronTip">Pronunciation Tip — khẩu hình (để trống = tự sinh)</label>
+    <textarea id="adminPronTip" rows="2" placeholder="Mouth &amp; Tongue Tip — để trống để hệ thống tự sinh theo IPA"></textarea>
+    <label for="adminGrammar">Grammar Note — cấu trúc (để trống = tự sinh)</label>
+    <textarea id="adminGrammar" rows="2" placeholder="Pattern / Example / Quick Tip — để trống để hệ thống tự sinh theo từ loại"></textarea>
     <div class="admin-modal-actions">
       <button type="button" id="saveAdminCardBtn" class="btn btn-paste-vocab">Lưu (Save)</button>
       <button type="button" id="cancelAdminCardBtn" class="btn btn-light">Hủy (Cancel)</button>
@@ -330,7 +350,7 @@
     </div>
   </div>
 </div>
-<script src="../02-KHO-HOC-LIEU/data-flashcard.js?v=20261211v2"></script>
+<script src="data-flashcard.js?v=20261211v3"></script>
 <script src="../henry-i18n.js"></script>
 <script>
 (function () {
@@ -512,7 +532,7 @@
     if (target) selectUnit(String(target));
   }
   // ====== DATA_VERSION: chống cache localStorage cũ đè dữ liệu mới từ data-flashcard.js ======
-  var DATA_VERSION = '2026.12.11.v2';
+  var DATA_VERSION = '2026.12.11.v3';
   var DATA_VERSION_KEY = 'henry_flashcard_data_version';
   var SOURCE_DATA_VERSION = (window.FLASHCARD_DATA && window.FLASHCARD_DATA.DATA_VERSION) || DATA_VERSION;
   function compareDataVersion(a, b) {
@@ -556,7 +576,8 @@
         words: u.words.map(function (w, i) {
           return { id: (w.id != null ? String(w.id) : String(i + 1)), word: String(w.word || ''),
             ipa: String(w.ipa || ''), meaning: String(w.meaning || ''), example: String(w.example || ''),
-            pos: String(w.pos || w.type || ''), collocation: String(w.collocation || w.collocations || '') };
+            pos: String(w.pos || w.type || ''), collocation: String(w.collocation || w.collocations || ''),
+            pronunciationTip: String(w.pronunciationTip || ''), grammarNote: String(w.grammarNote || '') };
         }) };
     });
   function unitGrade(u) {
@@ -642,7 +663,7 @@
   function persistAdminData() {
     try {
       var data = UNITS.map(function (u) {
-        return { key: u.key, title: u.title, badge: u.badge, grade: u.grade, words: u.words.map(function (w) { return { id: w.id, word: w.word, ipa: w.ipa, meaning: w.meaning, example: w.example, pos: w.pos, collocation: w.collocation }; }) };
+        return { key: u.key, title: u.title, badge: u.badge, grade: u.grade, words: u.words.map(function (w) { return { id: w.id, word: w.word, ipa: w.ipa, meaning: w.meaning, example: w.example, pos: w.pos, collocation: w.collocation, pronunciationTip: w.pronunciationTip || '', grammarNote: w.grammarNote || '' }; }) };
       });
       localStorage.setItem(ADMIN_DATA_KEY, JSON.stringify(data));
       localStorage.setItem(DATA_VERSION_KEY, SOURCE_DATA_VERSION);
@@ -656,7 +677,7 @@
         if (!saved || !saved.key || !Array.isArray(saved.words)) return;
         var u = UNITS.find(function (x) { return x.key === saved.key; });
         if (!u) return;
-        u.words = saved.words.map(function (w, i) { return { id: w.id != null ? String(w.id) : String(i + 1), word: String(w.word || ''), ipa: String(w.ipa || ''), meaning: String(w.meaning || ''), example: String(w.example || ''), pos: String(w.pos || ''), collocation: String(w.collocation || '') }; });
+        u.words = saved.words.map(function (w, i) { return { id: w.id != null ? String(w.id) : String(i + 1), word: String(w.word || ''), ipa: String(w.ipa || ''), meaning: String(w.meaning || ''), example: String(w.example || ''), pos: String(w.pos || ''), collocation: String(w.collocation || ''), pronunciationTip: String(w.pronunciationTip || ''), grammarNote: String(w.grammarNote || '') }; });
       });
     } catch (e) {}
   }
@@ -719,7 +740,7 @@
       var dedupeKey = (word + '|' + meaning).toLocaleLowerCase('vi');
       if (seen[dedupeKey]) return;
       seen[dedupeKey] = true;
-      words.push({ id: String(words.length + 1), word: word, ipa: ipa, meaning: meaning, example: example, pos: '', collocation: '' });
+      words.push({ id: String(words.length + 1), word: word, ipa: ipa, meaning: meaning, example: example, pos: '', collocation: '', pronunciationTip: '', grammarNote: '' });
     });
     return words;
   }
@@ -735,7 +756,7 @@
         words: u.words.map(function (w, i) {
           return { id: w.id != null ? String(w.id) : String(i + 1), word: String(w.word || ''),
             ipa: String(w.ipa || ''), meaning: String(w.meaning || ''), example: String(w.example || ''),
-            pos: String(w.pos || ''), collocation: String(w.collocation || '') };
+            pos: String(w.pos || ''), collocation: String(w.collocation || ''), pronunciationTip: String(w.pronunciationTip || ''), grammarNote: String(w.grammarNote || '') };
         })
       });
     });
@@ -744,7 +765,7 @@
     try {
       var decks = UNITS.filter(isPastedUnit).map(function (u) {
         return { key: u.key, title: u.title, badge: u.badge, grade: u.grade,
-          words: u.words.map(function (w) { return { id: w.id, word: w.word, ipa: w.ipa, meaning: w.meaning, example: w.example, pos: w.pos, collocation: w.collocation }; }) };
+          words: u.words.map(function (w) { return { id: w.id, word: w.word, ipa: w.ipa, meaning: w.meaning, example: w.example, pos: w.pos, collocation: w.collocation, pronunciationTip: w.pronunciationTip || '', grammarNote: w.grammarNote || '' }; }) };
       });
       localStorage.setItem(PASTED_DECKS_KEY, JSON.stringify(decks));
       if (decks.length) localStorage.setItem(PASTED_LATEST_KEY, JSON.stringify(decks[decks.length - 1]));
@@ -909,6 +930,68 @@
     var missed = exp.filter(function (_, idx) { return !matched[idx]; });
     return { score: Math.round(Object.keys(matched).length / n * 100), exp: exp, got: got, matched: matched, matchedGot: matchedGot, missed: missed };
   }
+  function autoPronTip(w) {
+    if (w.pronunciationTip && String(w.pronunciationTip).trim()) return String(w.pronunciationTip);
+    var ipa = String(w.ipa || '');
+    var parts = [];
+    if (/tʃ/.test(ipa)) parts.push('Âm /tʃ/: đầu lưỡi chạm vòm trên rồi bật hơi ra.');
+    if (/dʒ/.test(ipa)) parts.push('Âm /dʒ/: như /tʃ/ nhưng rung cổ họng.');
+    if (/ʃ/.test(ipa)) parts.push('Âm /ʃ/: môi hơi tròn, đẩy hơi qua khe hẹp.');
+    if (/ʒ/.test(ipa)) parts.push('Âm /ʒ/: như /ʃ/ nhưng rung cổ họng.');
+    if (/θ/.test(ipa)) parts.push('Âm /θ/: đầu lưỡi chạm nhẹ răng trên, thổi hơi ra.');
+    if (/ð/.test(ipa)) parts.push('Âm /ð/: đầu lưỡi chạm nhẹ răng trên và rung cổ họng.');
+    if (/ŋ/.test(ipa)) parts.push('Âm /ŋ/: đầu lưỡi nâng chạm vòm mềm, phát âm qua mũi.');
+    if (/r/.test(ipa)) parts.push('Âm /r/: đầu lưỡi hơi cong lên, không chạm vòm.');
+    if (/v/.test(ipa)) parts.push('Âm /v/: răng trên cắn nhẹ môi dưới và rung cổ họng.');
+    if (/f/.test(ipa)) parts.push('Âm /f/: răng trên cắn nhẹ môi dưới, thổi hơi ra.');
+    if (!parts.length) parts.push('Mở miệng tự nhiên, đọc nguyên âm rõ và nối âm liền mạch.');
+    parts.push(/ˈ/.test(ipa) ? 'Nhấn trọng âm ˈ ở âm tiết ngay sau dấu, đọc to và rõ hơn.' : 'Đọc đều, tách âm cuối rõ ràng.');
+    parts.push('Nghe mẫu 1× chuẩn, 1× chậm 0.65x rồi ghi âm đối chiếu.');
+    return parts.join(' ');
+  }
+  function autoGrammar(w, unit) {
+    if (w.grammarNote && String(w.grammarNote).trim()) return String(w.grammarNote);
+    var pos = String(w.pos || '').toLowerCase();
+    var word = String(w.word || 'this word');
+    if (pos.indexOf('adj') !== -1) return 'be + ' + word + ' = được mô tả là...; ' + word + ' + N = tính từ đứng trước danh từ. Ví dụ: "' + (w.example || '') + '" — lưu ý: tính từ không thêm -s, đặt trước danh từ.';
+    if (pos.indexOf('adv') !== -1) return 'V + ' + word + ' = bổ nghĩa cho động từ. Ví dụ: "' + (w.example || '') + '" — lưu ý: trạng từ thường đứng sau động từ.';
+    if (pos.indexOf('v') !== -1 && pos.indexOf('n') === -1) return 'S + ' + word + ' (hiện tại đơn) = chủ ngữ thực hiện hành động. Ví dụ: "' + (w.example || '') + '" — lưu ý: ngôi thứ 3 số ít thêm -s/-es cho động từ.';
+    if (pos.indexOf('n') !== -1 && pos.indexOf('v') !== -1) return word + ' vừa là danh từ vừa là động từ. Ví dụ: "' + (w.example || '') + '" — lưu ý: chọn đúng từ loại theo vị trí trong câu.';
+    if (pos.indexOf('n') !== -1) return 'a/an + ' + word + '= một ' + word + '; số nhiều thêm -s. Ví dụ: "' + (w.example || '') + '" — lưu ý: không dùng “the” với danh từ trừu tượng/số nhiều chung.';
+    var uk = unit && unit.key ? String(unit.key) : '';
+    if (uk === '5' || uk === '9' || uk === '11') return 'Cấu trúc bị động/công nghệ: be + V3 cột. Ví dụ: "' + (w.example || '') + '" — lưu ý: luôn có be trước V3.';
+    return 'Học cả cụm cố định "' + word + '" theo ngữ cảnh Unit. Ví dụ: "' + (w.example || '') + '" — lưu ý: không dịch từng từ, học theo cụm hoàn chỉnh.';
+  }
+  function syllablesOf(ipa) {
+    var raw = String(ipa || '').replace(/\//g, '').trim();
+    if (!raw) return { parts: [], stressed: -1 };
+    var words = raw.split(/\s+/).filter(Boolean);
+    var out = [], stressed = -1, wIdx = 0;
+    words.forEach(function (wd) {
+      var main = wd.indexOf('ˈ'), minor = wd.indexOf('ˌ');
+      var at = main >= 0 ? main : minor;
+      if (main >= 0 && stressed < 0) stressed = wIdx;
+      var body = wd.replace(/[ˈˌ]/g, '').replace(/\(r\)/g, 'r');
+      var matched = body.match(/^(.*?)(?:t?ʃ|dʒ|tr|dr|[bcdfɡhklmnŋprsʃtʒvθðz]+)?$/);
+      var cons = 'bcdfghjklmnpqrstvwxzɡʃʒθðŋ';
+      var vow = 'iyɪeɛæɑɒɔʊuʌəɜːaɪaʊeɪɔɪəʊɑːɒːɔːɜːɪəʊə';
+      var chunks = [], cur = '', inV = false;
+      for (var k = 0; k < body.length; k++) {
+        var ch = body[k];
+        var isV = vow.indexOf(ch) !== -1;
+        if (isV && inV && cur.length > 1 && cons.indexOf(body[k - 1]) === -1) { chunks.push(cur); cur = ch; }
+        else cur += ch;
+        inV = isV;
+      }
+      if (cur) chunks.push(cur);
+      if (!chunks.length) chunks = [body];
+      chunks.forEach(function (c, ci) {
+        out.push({ text: c, stressed: main >= 0 && ci === 0 });
+      });
+      wIdx++;
+    });
+    return { parts: out, stressed: stressed };
+  }
   function coachTip(w, mode, target, heard, res) {
     var tips = [];
     if (!String(heard || '').trim()) return 'Chưa nghe rõ được giọng nói. Hãy để micro gần miệng, nói rõ từng từ rồi ghi âm lại (Chrome/Edge chấm điểm tốt nhất). Bản ghi vẫn nghe lại được ở Play My Voice.';
@@ -1034,6 +1117,9 @@
     $('adminExample').value = wordObj ? wordObj.example : '';
     $('adminPos').value = wordObj ? (wordObj.pos || '') : '';
     $('adminCollocation').value = wordObj ? (wordObj.collocation || '') : '';
+    var pEl = $('adminPronTip'), gEl = $('adminGrammar');
+    if (pEl) pEl.value = wordObj ? (wordObj.pronunciationTip || '') : '';
+    if (gEl) gEl.value = wordObj ? (wordObj.grammarNote || '') : '';
     $('deleteAdminCardBtn').classList.toggle('hidden', !wordObj);
     $('adminModal').classList.remove('hidden');
     setTimeout(function () { var el = $('adminWord'); if (el) el.focus(); }, 30);
@@ -1043,7 +1129,9 @@
     if (STUDENT_SANDBOX_LOCKED) return;
     if (!app.adminUnlocked) return;
     var u = currentUnit(); if (!u) { setStatus('Chưa có Unit để lưu thẻ', 'error'); return; }
-    var data = { word: $('adminWord').value.trim(), ipa: $('adminIpa').value.trim(), meaning: $('adminMeaning').value.trim(), example: $('adminExample').value.trim(), pos: $('adminPos').value.trim(), collocation: $('adminCollocation').value.trim() };
+    var data = { word: $('adminWord').value.trim(), ipa: $('adminIpa').value.trim(), meaning: $('adminMeaning').value.trim(), example: $('adminExample').value.trim(), pos: $('adminPos').value.trim(), collocation: $('adminCollocation').value.trim(), pronunciationTip: $('adminPronTip') ? $('adminPronTip').value.trim() : '', grammarNote: $('adminGrammar') ? $('adminGrammar').value.trim() : '' };
+    if (!data.pronunciationTip) data.pronunciationTip = autoPronTip(Object.assign({}, data));
+    if (!data.grammarNote) data.grammarNote = autoGrammar(Object.assign({}, data), u);
     if (!data.word || !data.meaning) { setStatus('Cần nhập Từ vựng và Nghĩa tiếng Việt', 'error'); return; }
     if (app.editingId) {
       var w = u.words.find(function (x) { return x.id === app.editingId; });
@@ -1185,6 +1273,11 @@
       card.setAttribute('aria-label', 'Thẻ ' + w.word + '. Nhấn để xem câu ví dụ.');
       var m = marks[wordKey(state.unitKey, w)];
       var inner = '';
+      inner += '<div class="micro-tabs" role="tablist" aria-label="Ba ngăn học: Vocabulary, Pronunciation, Grammar">'
+        + '<button type="button" class="micro-tab active" role="tab" aria-selected="true" data-micro-tab="vocab">Vocabulary</button>'
+        + '<button type="button" class="micro-tab" role="tab" aria-selected="false" data-micro-tab="pron">Pronunciation</button>'
+        + '<button type="button" class="micro-tab" role="tab" aria-selected="false" data-micro-tab="gram">Grammar</button></div>';
+      inner += '<div class="micro-panel" data-micro-panel="vocab">';
       inner += '<div class="vcard-top"><span class="num-badge">#' + (i + 1) + '</span><span class="top-actions">'
         + '<button type="button" class="rec-btn" data-record="word" title="Record — Ghi âm đọc Từ vựng để chấm phát âm" aria-label="Ghi âm từ vựng ' + escAttr(w.word) + '">' + SVG_MIC + '<span>Record</span></button>'
         + (app.adminUnlocked ? '<button type="button" class="edit-btn" data-edit-card title="Edit / Sửa thẻ này (Admin)">Edit / Sửa</button>' : '')
@@ -1202,6 +1295,27 @@
         + '<span class="vexample">' + escHtml(w.example ? '"' + w.example + '"' : '') + '</span></div></div></div>';
       inner += '<div class="coach-panel hidden" data-coach="word" aria-live="polite"></div>';
       inner += '<div class="coach-panel hidden" data-coach="sentence" aria-live="polite"></div>';
+      inner += '</div>';
+      var syl = syllablesOf(w.ipa);
+      var sylHtml = syl.parts.length ? syl.parts.map(function (p) { return p.stressed ? '<span class="syll-on">' + escHtml(p.text) + '</span>' : escHtml(p.text); }).join(' · ') : escHtml(w.word);
+      inner += '<div class="micro-panel hidden" data-micro-panel="pron">'
+        + '<div class="vword" style="margin-top:0">' + escHtml(w.word) + '</div>'
+        + '<div class="pron-ipa">' + escHtml(w.ipa || '—') + '</div>'
+        + '<div class="pron-syll"><b>Syllable Stress:</b> ' + sylHtml + '</div>'
+        + '<div class="pron-tip"><span class="gram-lbl">Mouth &amp; Tongue Tip</span>' + escHtml(autoPronTip(w)) + '</div>'
+        + '<div class="pron-rec"><button type="button" class="rec-btn" data-record="word" title="Record Your Voice — Ghi âm đọc từ để đối chiếu phát âm">' + SVG_MIC + '<span>Record Your Voice</span></button>'
+        + '<button type="button" class="slow-btn" data-speak-slow="word" title="Nghe chậm 0.65x">' + SVG_SLOW + '<span>0.65x</span></button>'
+        + '<button type="button" class="speaker" data-speak="word" title="Play Native" aria-label="Nghe phát âm ' + escAttr(w.word) + '">' + SVG_SPEAKER + '</button></div>'
+        + '<div class="coach-panel hidden" data-coach="word" aria-live="polite"></div></div>';
+      var gNote = autoGrammar(w, u);
+      var gParts = gNote.split(/\s+(?=Ví dụ:|— lưu ý:)/);
+      var gRule = gParts[0] || gNote;
+      var gEx = (gNote.match(/Ví dụ:\s*"[^"]*"/) || ['Ví dụ: "' + (w.example || '') + '"'])[0];
+      var gTip = (gNote.match(/— lưu ý:.*$/) || ['— lưu ý: giữ đúng cấu trúc, không thêm “the” khi không cần.'])[0];
+      inner += '<div class="micro-panel hidden" data-micro-panel="gram">'
+        + '<div class="gram-row"><span class="gram-lbl">Cấu trúc / Pattern</span><div class="gram-pattern">' + escHtml(gRule) + '</div></div>'
+        + '<div class="gram-row"><span class="gram-lbl">Ví dụ chuẩn / Example</span>' + escHtml(gEx) + '</div>'
+        + '<div class="gram-row"><span class="gram-lbl">Mẹo tránh lỗi sai / Quick Tip</span><div class="gram-tip">' + escHtml(gTip) + '</div></div></div>';
       inner += '<div class="card-actions">'
         + '<button type="button" class="rec-btn" data-record="sentence" title="Record câu ví dụ — Ghi âm đọc cả câu ví dụ" aria-label="Ghi âm câu ví dụ">' + SVG_MIC + '<span>Record câu ví dụ</span></button>'
         + '<button type="button" class="mark-btn mastered' + (m === 'known' ? ' is-active' : '') + '" data-mark="known" aria-pressed="' + (m === 'known' ? 'true' : 'false') + '">✓ Mastered</button>'
@@ -1216,6 +1330,16 @@
       if (speakExBtn) speakExBtn.addEventListener('click', function (e) { e.stopPropagation(); speakSentenceWithWave(w.example, exEl, state.rate); });
       if (slowExBtn) slowExBtn.addEventListener('click', function (e) { e.stopPropagation(); speakSentenceWithWave(w.example, exEl, 0.65); });
       if (slowBtn) slowBtn.addEventListener('click', function (e) { e.stopPropagation(); speakSlow(w.word); });
+      card.querySelectorAll('[data-speak="word"]').forEach(function (b) { if (b !== speakWordBtn) b.addEventListener('click', function (e) { e.stopPropagation(); speakText(w.word); }); });
+      card.querySelectorAll('[data-speak-slow="word"]').forEach(function (b) { if (b !== slowBtn) b.addEventListener('click', function (e) { e.stopPropagation(); speakSlow(w.word); }); });
+      card.querySelectorAll('[data-micro-tab]').forEach(function (tb) {
+        tb.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var name = tb.getAttribute('data-micro-tab');
+          card.querySelectorAll('[data-micro-tab]').forEach(function (x) { var on = x === tb; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+          card.querySelectorAll('[data-micro-panel]').forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-micro-panel') !== name); });
+        });
+      });
       card.querySelectorAll('[data-record]').forEach(function (rb) {
         rb.addEventListener('click', function (e) { e.stopPropagation(); startRecording(card, w, rb.getAttribute('data-record') === 'sentence' ? 'sentence' : 'word', rb); });
       });
