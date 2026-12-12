@@ -382,21 +382,29 @@
     body.clean-client-view .order-ready-card, body.clean-client-view .order-ready-card *,
     body.clean-client-view .module-shell, body.clean-client-view .module-shell * { pointer-events:auto !important; }
     body.clean-client-view #exitPreviewBtn.sandbox-admin-preview { pointer-events:auto !important; }
-    .order-ready-card { max-width:720px; margin:28px auto 0; padding:30px 26px 26px; border:1px solid #c7d2fe; border-top:6px solid #4f46e5; border-radius:20px; background:linear-gradient(160deg,#ffffff,#eef2ff); box-shadow:0 18px 44px #312e8122; text-align:center; animation:enter .25s ease both; }
-    .order-ready-status { display:inline-block; padding:7px 14px; border-radius:999px; color:#065f46; background:#d1fae5; border:1px solid #6ee7b7; font-size:11px; font-weight:900; letter-spacing:.06em; }
-    .order-ready-title { margin:16px 0 6px; color:#312e81; font-size:clamp(22px,4vw,32px); letter-spacing:.08em; }
-    .order-ready-for { margin:0; color:#374151; font-size:15px; }
-    .order-ready-for strong { color:#4f46e5; }
-    .order-ready-meta { margin:8px 0 0; color:#6b7280; font-size:11px; font-weight:750; line-height:1.6; }
-    .order-ready-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:20px 0 16px; }
-    .order-ready-chip { min-height:44px; padding:10px 16px; border:1px solid #a5b4fc; border-radius:999px; color:#312e81; background:#fff; font-size:12px; font-weight:850; cursor:pointer; }
-    .order-ready-chip:hover, .order-ready-chip:focus-visible { border-color:#4f46e5; color:#fff; background:#4f46e5; }
-    .order-ready-chip.is-disabled { cursor:default; }
-    .order-ready-launch { width:100%; min-height:58px; padding:16px 20px; border:0; border-radius:999px; color:#fff; background:linear-gradient(90deg,#f97316,#7c3aed); font-size:16px; font-weight:900; box-shadow:0 12px 28px #7c3aed40; cursor:pointer; }
-    .order-ready-launch:hover { filter:brightness(1.08); }
+    .order-ready-card { max-width:560px; margin:32px auto 0; padding:36px 32px 32px; border:1px solid #e2e8f0; border-radius:20px; background:#ffffff; box-shadow:0 20px 40px rgba(15, 23, 42, 0.08); text-align:center; animation:enter .25s ease both; }
+    .order-brand { display:flex; flex-direction:column; align-items:center; gap:12px; margin-bottom:28px; }
+    .order-brand-logo { display:block; width:72px; height:72px; }
+    .order-brand-name { color:#0f172a; font-size:13px; font-weight:800; letter-spacing:.04em; }
+    .order-brand-name span { color:#94a3b8; font-weight:600; }
+    .order-ready-eyebrow { margin:0; color:#4f46e5; font-size:12px; font-weight:700; }
+    .order-ready-title { margin:8px 0 8px; color:#0f172a; font-size:clamp(24px,5vw,32px); font-weight:800; letter-spacing:-.01em; line-height:1.2; }
+    .order-ready-meta { margin:0; color:#64748b; font-size:13px; line-height:1.6; }
+    .order-ready-note { margin:6px 0 0; color:#94a3b8; font-size:12px; line-height:1.6; }
+    .order-ready-modules-label { margin:26px 0 10px; color:#64748b; font-size:12px; font-weight:700; }
+    .order-ready-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+    .order-ready-chip { display:inline-flex; align-items:center; min-height:36px; padding:8px 12px; border:1px solid #e2e8f0; border-radius:10px; background:#f8fafc; color:#334155; font-size:12px; font-weight:700; }
+    .order-ready-form { margin-top:28px; padding-top:24px; border-top:1px solid #e2e8f0; text-align:left; }
+    .order-field { margin-bottom:12px; }
+    .order-field label { display:block; margin-bottom:6px; color:#334155; font-size:12px; font-weight:700; }
+    .order-input { width:100%; box-sizing:border-box; min-height:48px; padding:12px 14px; border:1px solid #e2e8f0; border-radius:10px; background:#ffffff; color:#0f172a; font-size:16px; }
+    .order-input:focus { outline:3px solid rgba(79, 70, 229, .18); border-color:#4f46e5; }
+    .order-ready-launch { width:100%; min-height:52px; padding:14px 20px; border:0; border-radius:12px; color:#fff; background:#4f46e5; font-size:15px; font-weight:800; cursor:pointer; }
+    .order-ready-launch:hover { background:#4338ca; }
     .order-ready-launch:disabled { opacity:.5; cursor:not-allowed; }
-    .order-ready-first { margin:12px 0 0; color:#6b7280; font-size:11px; font-weight:700; }
-    @media (max-width:620px) { .order-ready-card { margin-top:14px; padding:22px 16px; } .order-ready-chip { flex:1 1 42%; } .order-ready-launch { font-size:15px; } }
+    .order-ready-hint { margin:10px 0 0; color:#94a3b8; font-size:11px; line-height:1.6; text-align:center; }
+    .order-ready-msg { min-height:18px; margin:10px 0 0; color:#be123c; font-size:12px; text-align:center; }
+    @media (max-width:620px) { .order-ready-card { margin-top:14px; padding:26px 18px 22px; } .order-brand-logo { width:60px; height:60px; } .order-ready-launch { font-size:15px; } }
     .bespoke-panel select, .bespoke-panel input[type="date"] { width:100%; margin:3px 0 8px; box-sizing:border-box; min-height:32px; padding:6px 8px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#fff; font-size:10px; font-weight:700; }
     .bespoke-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .gate-card { max-width:640px; margin:40px auto; padding:28px; border:1px solid #c7d2fe; border-top:5px solid #4f46e5; border-radius:14px; background:#fff; text-align:center; box-shadow:0 10px 30px #4f46e515; }
@@ -643,8 +651,9 @@ html.mode-desktop .sidebar{width:260px}
               <div class="bespoke-grid2">
                 <div><label class="flabel" for="bespokeExp"><span class="lang-vi">Ngày hết hạn truy cập (Expiry)</span><span class="lang-en">Expiry Date</span></label>
                 <input type="date" id="bespokeExp"></div>
-                <div><label class="flabel" for="bespokeCode"><span class="lang-vi">Mã Mở Khóa (Do Giảng viên cấp)</span><span class="lang-en">Unlock Code (Provided by Teacher)</span></label>
-                <input class="bespoke-name" id="bespokeCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••"></div>
+                <div><label class="flabel" for="bespokeCode"><span class="lang-vi">Mật khẩu / Mã mở khóa học phần</span><span class="lang-en">Workspace Password / Unlock Code</span></label>
+                <input class="bespoke-name" id="bespokeCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••">
+                <p class="helper"><span class="lang-vi">Tùy chọn — để trống để mở 1 chạm, hoặc đặt mã riêng cho từng học viên. Mã được đóng gói vào link chia sẻ.</span><span class="lang-en">Optional — leave empty for one-tap unlock, or set a private code per learner. The code is packed into the share link.</span></p></div>
               </div>
               <input class="bespoke-preview" id="bespokePreview" type="text" readonly aria-label="Bespoke URL preview">
               <label class="flabel" for="bespokeShareLink"><span class="lang-vi">Đường link chia sẻ cho khách (bấm Generate &amp; Copy Link để tạo)</span><span class="lang-en">Share link for client (press Generate &amp; Copy Link to create)</span></label>
@@ -1994,7 +2003,7 @@ html.mode-desktop .sidebar{width:260px}
         </div>
         <form class="gate-form" id="gateUnlockForm">
           <input class="text-field" id="gateUnlockCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••" aria-label="Activation Code">
-          <button class="button button-primary" type="submit">${localizedText("Mở khóa / Unlock", "Unlock")}</button>
+          <button class="button button-primary" type="submit">${localizedText("Mở khóa", "Unlock")}</button>
         </form>
         <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
       </div></section>`;
@@ -2048,21 +2057,61 @@ html.mode-desktop .sidebar{width:260px}
       const state = readBespokeState();
       setActive("home");
       setBreadcrumb("home");
-      const who = state.name || bespokePersonaLabels[state.mode] || state.mode;
+      const isEn = document.documentElement.lang === "en";
+      const persona = String(bespokePersonaLabels[state.mode] || state.mode).replace(/\s*\(.*\)\s*$/, "").trim();
+      const who = state.name || persona;
       const entries = bespokeOrderEntries(state);
       const first = entries[0] || null;
-      const metaLabel = document.documentElement.lang === "en" ? "Expiry" : "Hết hạn";
-      const meta = [bespokePersonaLabels[state.mode] || state.mode, bespokeTierLabel(state.tier), bespokeUnitsLabel(state.units, state.customUnits), state.exp ? `${metaLabel}: ${state.exp}` : ""].filter(Boolean).join(" • ");
+      const tierShort = { basic: "Basic", standard: "Standard", pro: "Commercial Pro" }[sanitizeBespokeTier(state.tier)];
+      const meta = [persona, tierShort, bespokeUnitsLabel(state.units, state.customUnits)].filter(Boolean).join(" · ");
+      const hasCode = Boolean((state.code || "").trim());
+      const chipsHtml = entries.length
+        ? entries.map(e => `<span class="order-ready-chip" title="${escapeHtml(e.name)}">${escapeHtml(e.badge)}</span>`).join("")
+        : `<p class="order-ready-meta">${isEn ? "No module is licensed in this package yet. Please contact Admin." : "Gói này chưa được cấp học phần nào. Vui lòng liên hệ Admin."}</p>`;
       content.innerHTML = `<section class="view"><div class="order-ready-card">
-        <span class="order-ready-status">${localizedText("● ORDER READY / GÓI HỌC TẬP & CÔNG CỤ ĐÃ SẴN SÀNG", "● ORDER READY / YOUR LEARNING & TOOL PACKAGE IS READY")}</span>
-        <h1 class="order-ready-title">${localizedText("THẺ KÍCH HOẠT GÓI ORDER ĐỘC BẢN", "BESPOKE ORDER READY CARD")}</h1>
-        <p class="order-ready-for">${localizedText("Chuẩn bị độc bản dành riêng cho:", "Prepared Exclusively for:")} <strong>${escapeHtml(who)}</strong></p>
-        <p class="order-ready-meta">${escapeHtml(meta)}${state.note ? `<br>${escapeHtml(state.note)}` : ""}</p>
-        <div class="order-ready-chips">${entries.map(e => `<button type="button" class="order-ready-chip" data-order-module="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}">${escapeHtml(e.badge)}</button>`).join("")}</div>
-        <button type="button" class="order-ready-launch" id="orderReadyLaunch" ${first ? `data-order-module="${escapeHtml(first.file)}"` : "disabled"}>${localizedText("🚀 Kích Hoạt & Chiến Luôn / Launch Now", "🚀 Launch Now — Activate & Go")}</button>
-        <p class="order-ready-first">${first ? `${localizedText("Mở thẳng module đầu tiên:", "Opens your first module:")} ${escapeHtml(first.name)}` : localizedText("Gói này chưa được cấp module nào — vui lòng liên hệ Admin.", "No module is licensed in this package yet — please contact Admin.")}</p>
+        <div class="order-brand">
+          <svg class="order-brand-logo" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="#f97316"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="#f97316"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="#f97316"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
+          <div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>
+        </div>
+        <p class="order-ready-eyebrow">${isEn ? "Personalized Workspace" : "Học phần cá nhân hóa"}</p>
+        <h1 class="order-ready-title">${isEn ? "Hello, " : "Xin chào, "}${escapeHtml(who)}</h1>
+        <p class="order-ready-meta">${escapeHtml(meta)}</p>
+        ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}
+        <p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
+        <div class="order-ready-chips">${chipsHtml}</div>
+        <form class="order-ready-form" id="orderUnlockForm" novalidate>
+          <div class="order-field">
+            <label for="orderUnlockName">${isEn ? "Full name" : "Họ tên"}</label>
+            <input class="order-input" id="orderUnlockName" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(state.name || "")}" placeholder="${isEn ? "Your full name" : "Họ và tên của bạn"}">
+          </div>
+          <div class="order-field">
+            <label for="orderUnlockCode">${isEn ? "Password / Activation code" : "Mật khẩu / Mã kích hoạt học phần"}</label>
+            <input class="order-input" id="orderUnlockCode" type="password" maxlength="40" autocomplete="off" value="${escapeHtml(state.code || "")}" placeholder="••••••••">
+          </div>
+          <button type="submit" class="order-ready-launch" id="orderReadyLaunch" ${first ? "" : "disabled"}>${isEn ? "Unlock Workspace" : "Mở Khóa Học Phần"}</button>
+          <p class="order-ready-hint">${isEn ? "Enter the code provided by your teacher to open this workspace." : "Nhập mã do giảng viên cấp để mở học phần của bạn."}</p>
+          <p class="order-ready-msg" id="orderUnlockMsg" role="status" aria-live="polite"></p>
+        </form>
       </div></section>`;
-      content.querySelectorAll("[data-order-module]").forEach(btn => btn.addEventListener("click", () => openModule(btn.dataset.orderModule)));
+      const form = document.getElementById("orderUnlockForm");
+      if (form) form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!first) return;
+        const entered = (document.getElementById("orderUnlockCode").value || "").trim();
+        const enteredName = (document.getElementById("orderUnlockName").value || "").trim();
+        const msg = document.getElementById("orderUnlockMsg");
+        const codeOk = !hasCode || expectedUnlockCodes(state).includes(entered);
+        if (!codeOk) {
+          msg.textContent = isEn ? "Incorrect unlock code. Please check again or contact Admin." : "Mã mở khóa chưa đúng. Vui lòng kiểm tra lại hoặc liên hệ Admin.";
+          const codeInput = document.getElementById("orderUnlockCode");
+          codeInput.focus(); codeInput.select();
+          return;
+        }
+        try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); } catch (e) {}
+        if (enteredName && enteredName !== state.name) persistBespoke({ ...state, name: enteredName });
+        showToast(isEn ? "Workspace unlocked." : "Đã mở khóa học phần.");
+        openModule(first.file);
+      });
     }
     function renderHome() {
       if (isBespokeExpired()) { renderExpiryGate(); return; }
