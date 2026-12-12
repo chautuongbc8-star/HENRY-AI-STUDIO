@@ -365,8 +365,23 @@
     if (!s || s === 'all') return 12;
     if (s === 'u1-2') return 2;
     if (s === 'u1-4') return 4;
+    var range = s.match(/^u?1-(\d{1,2})$/);
+    if (range) return Math.max(1, Math.min(12, parseInt(range[1], 10) || 12));
     var n = parseInt(s.replace(/^u/, ''), 10);
     return isNaN(n) ? 12 : Math.max(1, Math.min(12, n));
+  }
+  function parseCustomUnitList(raw) {
+    var s = String(raw == null ? '' : raw).trim().toLowerCase();
+    if (!s || s === 'all' || s.indexOf('-') !== -1) return null;
+    var parts = s.split(',').map(function (p) { return p.trim().replace(/^u/, ''); }).filter(Boolean);
+    if (parts.length < 2) return null;
+    var list = [];
+    for (var i = 0; i < parts.length; i++) {
+      var n = parseInt(parts[i], 10);
+      if (isNaN(n) || String(n) !== parts[i]) return null;
+      if (n >= 1 && n <= 12 && list.indexOf(n) === -1) list.push(n);
+    }
+    return list.length ? list.sort(function (a, b) { return a - b; }) : null;
   }
   function readUnlockedUnits() {
     try {
@@ -390,16 +405,44 @@
       if (parentParams && !bespokeMode && parentParams.has('mode')) bespokeMode = parentParams.get('mode');
     } catch (e) {}
     if (mode === 'commander' || bespokeMode === 'commander') return 12;
-    var cap = 12, hasCap = false;
-    if (own.has('units') && own.get('units') !== 'all') { cap = parseMaxUnit(own.get('units')); hasCap = true; }
-    else if (parentParams && parentParams.has('units') && parentParams.get('units') !== 'all') { cap = parseMaxUnit(parentParams.get('units')); hasCap = true; }
-    else if (bespokeUnits && bespokeUnits !== 'all') { cap = parseMaxUnit(bespokeUnits); hasCap = true; }
+    var cap = 12, hasCap = false, rawUnits = '';
+    if (own.has('units') && own.get('units') !== 'all') { rawUnits = own.get('units'); }
+    else if (parentParams && parentParams.has('units') && parentParams.get('units') !== 'all') { rawUnits = parentParams.get('units'); }
+    else if (bespokeUnits && bespokeUnits !== 'all') { rawUnits = bespokeUnits; }
+    if (rawUnits) { cap = parseMaxUnit(rawUnits); hasCap = true; }
     var unlocked = readUnlockedUnits();
     if (!hasCap) return 12;
     if (unlocked.length) cap = Math.max(cap, Math.max.apply(null, unlocked));
     return cap;
   }
   var maxAllowedUnit = computeMaxAllowedUnit();
+  function computeAllowedUnitList() {
+    var own = new URLSearchParams(window.location.search || '');
+    var mode = String(own.get('mode') || '').toLowerCase();
+    var parentParams = null;
+    try { if (window.parent && window.parent.location) parentParams = new URLSearchParams(window.parent.location.search || ''); } catch (e) {}
+    var bespokeUnits = '', bespokeMode = '', bespokeCustom = '';
+    try {
+      bespokeUnits = localStorage.getItem('henry_bespoke_units') || '';
+      bespokeMode = localStorage.getItem('henry_bespoke_mode') || '';
+      bespokeCustom = localStorage.getItem('henry_bespoke_custom_units') || '';
+      if (parentParams && !bespokeUnits && parentParams.has('units')) bespokeUnits = parentParams.get('units');
+      if (parentParams && !bespokeMode && parentParams.has('mode')) bespokeMode = parentParams.get('mode');
+      if (parentParams && !bespokeCustom && parentParams.has('units')) bespokeCustom = parentParams.get('units');
+    } catch (e) {}
+    if (mode === 'commander' || bespokeMode === 'commander') return null;
+    var rawUnits = '';
+    if (own.has('units') && own.get('units') !== 'all') rawUnits = own.get('units');
+    else if (parentParams && parentParams.has('units') && parentParams.get('units') !== 'all') rawUnits = parentParams.get('units');
+    else if (bespokeCustom) rawUnits = bespokeCustom;
+    else if (bespokeUnits && bespokeUnits !== 'all') rawUnits = bespokeUnits;
+    var list = parseCustomUnitList(rawUnits);
+    var unlocked = readUnlockedUnits();
+    if (!list) return null;
+    unlocked.forEach(function (n) { if (list.indexOf(n) === -1) list.push(n); });
+    return list.sort(function (a, b) { return a - b; });
+  }
+  var allowedUnitList = computeAllowedUnitList();
   /* Strict Student Sandbox Lock: ?mode=student_... (hoac client) / parent mode / localStorage bespoke mode khac commander -> khoa quyen quan tri. Commander giu nguyen 100%. */
   function isStudentSandboxLocked() {
     try {
@@ -422,9 +465,20 @@
       var adm = $('adminModal'); if (adm) adm.classList.add('hidden');
     });
   }
+  function refreshAllowedUnits() {
+    maxAllowedUnit = computeMaxAllowedUnit();
+    allowedUnitList = computeAllowedUnitList();
+  }
   function isUnitLocked(unitNumber) {
     var n = parseInt(unitNumber, 10);
-    return !isNaN(n) && n > maxAllowedUnit;
+    if (isNaN(n)) return false;
+    if (allowedUnitList && allowedUnitList.length) return allowedUnitList.indexOf(n) === -1;
+    return n > maxAllowedUnit;
+  }
+  function firstUnlockedUnitKey(grade) {
+    var list = unitsForGrade(grade);
+    var picked = list.filter(function (u) { return !isUnitLocked(u.key); })[0];
+    return picked ? picked.key : '';
   }
   function showUnitLockedDialog(unitNumber) {
     pendingLockedUnit = unitNumber;
@@ -451,7 +505,7 @@
     var list = readUnlockedUnits();
     if (pendingLockedUnit && list.indexOf(pendingLockedUnit) === -1) list.push(pendingLockedUnit);
     saveUnlockedUnits(list);
-    maxAllowedUnit = computeMaxAllowedUnit();
+    refreshAllowedUnits();
     var target = pendingLockedUnit;
     closeUnitLockDialog();
     renderPills();
@@ -1095,7 +1149,16 @@
     grid.innerHTML = '';
     $('emptyState').classList.add('hidden');
     if (!u) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa nạp được dữ liệu gốc.'; $('totalWords').textContent = 'Tổng số từ: 0'; return; }
-    if (isUnitLocked(u.key)) { selectUnit('1'); return; }
+    if (isUnitLocked(u.key)) {
+      var fallbackKey = firstUnlockedUnitKey(state.grade);
+      if (fallbackKey && fallbackKey !== u.key) { selectUnit(fallbackKey); return; }
+      state.unitKey = ''; displayOrder = [];
+      renderPills();
+      $('emptyState').classList.remove('hidden');
+      $('emptyText').textContent = 'Chưa có Unit nào được mở khóa ở Khối này.';
+      $('totalWords').textContent = 'Tổng số từ: 0';
+      return;
+    }
     $('unitBadge').textContent = u.badge;
     $('unitTitleText').textContent = u.title;
     $('totalWords').textContent = 'Tổng số từ: ' + u.words.length;
@@ -1264,7 +1327,7 @@
     var list = readUnlockedUnits();
     if (list.indexOf(next) === -1) list.push(next);
     saveUnlockedUnits(list);
-    maxAllowedUnit = computeMaxAllowedUnit();
+    refreshAllowedUnits();
     if (rep) rep.value += '\n\n✍️ Teacher Final Sign-Off — Unit ' + next + ' đã được mở khóa.' + (teacherMsg ? '\nLời nhắn của Thầy: “' + teacherMsg + '”' : '');
     show(true, '✓ Đã mở khóa Unit ' + next + ' cho học viên!' + (teacherMsg ? ' Lời nhắn của Thầy: “' + teacherMsg + '”' : ''));
     if (pinEl) pinEl.value = '';
@@ -1322,11 +1385,11 @@
     logGradeWordCounts(8);
     syncTtsFromStorage();
 
-    maxAllowedUnit = computeMaxAllowedUnit();
+    refreshAllowedUnits();
     fillGrades();
     var gradeUnits = unitsForGrade(state.grade);
-    var first = gradeUnits.filter(function (u) { return !isUnitLocked(u.key); })[0] || gradeUnits[0];
-    if (!first || isUnitLocked(first.key)) first = gradeUnits.filter(function (u) { return String(u.key) === '1'; })[0] || first;
+    var firstKey = firstUnlockedUnitKey(state.grade);
+    var first = firstKey ? gradeUnits.filter(function (u) { return String(u.key) === String(firstKey); })[0] : (gradeUnits[0] || null);
     state.unitKey = first ? first.key : '';
     displayOrder = first ? first.words.slice() : [];
     renderPills(); renderGrid(); setRate(1);
@@ -1338,8 +1401,7 @@
 
     $('gradeSelect').addEventListener('change', function (e) {
       state.grade = Number(e.target.value) || 8;
-      var f = unitsForGrade(state.grade)[0];
-      selectUnit(f ? f.key : '');
+      selectUnit(firstUnlockedUnitKey(state.grade));
     });
     $('shuffleBtn').addEventListener('click', function () { if (displayOrder.length) { shuffleArray(displayOrder); renderGrid(); } });
     $('resetBtn').addEventListener('click', function () { var u = currentUnit(); if (u) { displayOrder = u.words.slice(); renderGrid(); } });

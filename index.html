@@ -357,7 +357,15 @@
     .exit-preview-btn:hover { background:#ea580c; }
     .sidebar-toggle { display:none; align-items:center; gap:6px; min-height:32px; padding:6px 12px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#ffffff; font-size:11px; font-weight:850; cursor:pointer; }
     .bespoke-panel-actions { position: sticky; bottom: 0; flex: 0 0 auto; flex-shrink: 0; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:0; padding:10px 16px; background:#fff; border-top:1px solid #e2e8f0; z-index:1; }
-    .bespoke-panel-actions .publish-bundle-button { height:36px; min-height:36px; padding:0 14px; border-radius:999px; white-space:nowrap; line-height:1.2; }
+    .bespoke-panel-actions .bespoke-generate, .bespoke-panel-actions .bespoke-preview-btn { height:42px; min-height:42px; flex:1 1 0; }
+    .bespoke-custom-units { margin:2px 0 8px; padding:8px; border:1px solid #e1e4ff; border-radius:8px; background:#fff; }
+    .bespoke-custom-units[hidden] { display:none; }
+    .bespoke-custom-units .bespoke-unit-chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .bespoke-unit-chip { min-width:38px; height:28px; padding:0 8px; border:1px solid #c7d2fe; border-radius:999px; color:#312e81; background:#fff; font-size:10px; font-weight:800; cursor:pointer; line-height:1; }
+    .bespoke-unit-chip:hover { background:#eef2ff; }
+    .bespoke-unit-chip.active { border-color:#4f46e5; color:#fff; background:#4f46e5; }
+    .bespoke-custom-units .bespoke-unit-quick { width:100%; box-sizing:border-box; margin-top:8px; padding:6px 8px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#f4f7fb; font-size:10px; font-weight:700; }
+    .bespoke-panel-actions .publish-bundle-button { height:36px; min-height:36px; padding:0 14px; border-radius:999px; white-space:nowrap; line-height:1.2; flex-basis:100%; }
     .bespoke-panel-actions .top-status { align-items:center; }
     body.clean-view .bespoke-wrap, body.clean-view #publishBundle, body.clean-view #bespokeApply, body.clean-view .top-status { display:none !important; }
     body.clean-view .topbar-tools { margin-left:auto; }
@@ -624,9 +632,13 @@ html.mode-desktop .sidebar{width:260px}
               <input class="bespoke-name bespoke-note" id="bespokeNote" type="text" maxlength="240" autocomplete="off" placeholder="VD: Mất gốc → nền tảng A1 trong 3 tháng">
               <div class="bespoke-grid2">
                 <div><label class="flabel" for="bespokeUnits"><span class="lang-vi">Giới hạn Unit mở sẵn</span><span class="lang-en">Unit Access Limit</span></label>
-                <select id="bespokeUnits"><option value="all">All Units</option><option value="u1-2">Unit 1–2 Only</option><option value="u1-4">Unit 1–4 Only</option></select></div>
+                <select id="bespokeUnits"><option value="all">All Units</option><option value="u1">Unit 1 Only</option><option value="u1-2">Unit 1–2</option><option value="u1-3">Unit 1–3</option><option value="u1-4">Unit 1–4</option><option value="u1-6">Unit 1–6</option><option value="u1-8">Unit 1–8</option><option value="u1-10">Unit 1–10</option><option value="custom">Custom Units</option></select></div>
                 <div><label class="flabel" for="bespokeTier"><span class="lang-vi">Hạng gói thương mại</span><span class="lang-en">Commercial Tier</span></label>
                 <select id="bespokeTier"><option value="basic">Basic Free Trial</option><option value="standard">Standard</option><option value="pro">Commercial Pro</option></select></div>
+              <div class="bespoke-custom-units" id="bespokeCustomUnits" hidden>
+                <div class="bespoke-unit-chips" id="bespokeUnitChips"></div>
+                <input class="bespoke-unit-quick" id="bespokeUnitsQuick" type="text" autocomplete="off" placeholder="1,2,5" aria-label="Custom Units quick input">
+              </div>
               </div>
               <div class="bespoke-grid2">
                 <div><label class="flabel" for="bespokeExp"><span class="lang-vi">Ngày hết hạn truy cập (Expiry)</span><span class="lang-en">Expiry Date</span></label>
@@ -649,7 +661,6 @@ html.mode-desktop .sidebar{width:260px}
             <div class="bespoke-panel-actions">
               <button class="bespoke-generate" id="bespokeGenerate" type="button" title="Tạo link gửi khách & tự động sao chép — Admin vẫn ở Commander"><span class="lang-vi">Generate &amp; Copy Link</span><span class="lang-en">Generate &amp; Copy Link</span></button>
               <button class="bespoke-preview-btn" id="bespokePreviewPanelBtn" type="button" title="Xem thử giao diện học viên/đối tác — bấm Exit Preview để quay về Commander"><span class="lang-vi">Preview Student View</span><span class="lang-en">Preview Student View</span></button>
-              <button class="bespoke-apply" id="bespokeApply" type="button" title="Tạo link chia sẻ, tự động sao chép & hiển thị ngay bên dưới — Admin vẫn ở Commander, không chuyển sang giao diện học viên"><span class="lang-vi">Generate &amp; Copy Link</span><span class="lang-en">Generate &amp; Copy Link</span></button>
               <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> <span class="lang-vi">Xuất Gói Đồng Bộ</span><span class="lang-en">Export Publish Bundle</span></button>
               <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
             </div>
@@ -724,14 +735,18 @@ html.mode-desktop .sidebar{width:260px}
       "henry-canva-url"
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
-    const bespokeKeys = { mode: "henry_bespoke_mode", name: "henry_bespoke_client_name", mods: "henry_bespoke_mods", note: "henry_bespoke_note", units: "henry_bespoke_units", exp: "henry_bespoke_exp", tier: "henry_bespoke_tier", code: "henry_bespoke_code" };
-    const bespokeUnitOptions = ["all", "u1-2", "u1-4"];
+    const bespokeKeys = { mode: "henry_bespoke_mode", name: "henry_bespoke_client_name", mods: "henry_bespoke_mods", note: "henry_bespoke_note", units: "henry_bespoke_units", exp: "henry_bespoke_exp", tier: "henry_bespoke_tier", code: "henry_bespoke_code", customUnits: "henry_bespoke_custom_units" };
+    const bespokeUnitOptions = ["all", "u1", "u1-2", "u1-3", "u1-4", "u1-6", "u1-8", "u1-10", "custom"];
     const bespokeTierOptions = ["basic", "standard", "pro"];
     const bespokeUnlockCodes = ["HENRY2026", "8888"];
-    function sanitizeBespokeUnits(v) { return bespokeUnitOptions.includes(v) ? v : "all"; }
+    function parseBespokeUnitList(v) { return Array.from(new Set(String(v || "").split(",").map(x => parseInt(String(x).trim().replace(/^u/i, ""), 10)).filter(n => n >= 1 && n <= 12))).sort((a, b) => a - b); }
+    function sanitizeBespokeCustomUnits(v) { return parseBespokeUnitList(v).join(","); }
+    function sanitizeBespokeUnits(v) { const s = String(v || "").trim().toLowerCase(); if (bespokeUnitOptions.includes(s)) return s; if (/^\d/.test(s) || /^u\d/.test(s)) return s; return "all"; }
+    function bespokeUnitsValue(state) { const u = sanitizeBespokeUnits(state && state.units); if (u === "custom") { const c = sanitizeBespokeCustomUnits(state && state.customUnits); return c || "1"; } return u; }
     function sanitizeBespokeTier(v) { return bespokeTierOptions.includes(v) ? v : "basic"; }
     function sanitizeBespokeExp(v) { const s = String(v || "").trim(); return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + "T23:59:59").getTime()) ? s : ""; }
-    function bespokeUnitsLabel(v) { return { all: "All Units", "u1-2": "Unit 1–2 Only", "u1-4": "Unit 1–4 Only" }[sanitizeBespokeUnits(v)]; }
+    function bespokeUnitsLabel(v, customUnits) { const u = sanitizeBespokeUnits(v); const labels = { all: "All Units", u1: "Unit 1 Only", "u1-2": "Unit 1–2", "u1-3": "Unit 1–3", "u1-4": "Unit 1–4", "u1-6": "Unit 1–6", "u1-8": "Unit 1–8", "u1-10": "Unit 1–10", custom: "Custom Units" }; if (u === "custom") { const c = sanitizeBespokeCustomUnits(customUnits); return c ? "Custom Units: " + c.split(",").map(n => "U" + n).join(", ") : "Custom Units"; } if (/^\d/.test(u) || /^u\d/.test(u)) return "Custom Units: " + parseBespokeUnitList(u).map(n => "U" + n).join(", "); return labels[u] || "All Units"; }
+    function bespokeCustomUnitsFromState(state) { const u = sanitizeBespokeUnits(state && state.units); if (u === "custom") return parseBespokeUnitList(state && state.customUnits); if (/^\d/.test(u) || /^u\d/.test(u)) return parseBespokeUnitList(u); return []; }
     function bespokeTierLabel(v) { return { basic: "Basic Free Trial", standard: "Standard", pro: "Commercial Pro" }[sanitizeBespokeTier(v)]; }
     const bespokeModes = ["commander", "a0a1", "a2b1", "b2c1", "school", "investor"];
     const bespokeAllMods = ["home", "resources", "flashcard", "dictation", "student", "exam", "arena", "steam", "live"];
@@ -745,7 +760,7 @@ html.mode-desktop .sidebar{width:260px}
       school: ["home", "resources", "exam", "arena", "steam", "live"],
       investor: bespokeAllMods.slice()
     };
-    const bespokePersonaLabels = { commander: "Commander (Full System)", a0a1: "Student A0–A1 (Foundation)", a2b1: "Student A2–B1 (Exam & Core)", b2c1: "Student B2–C1 (Practical Mastery)", school: "School / B2B Partner", investor: "Investor Executive Showcase" };
+    const bespokePersonaLabels = { commander: "Commander", a0a1: "Student A0–A1", a2b1: "Student A2–B1", b2c1: "Student B2–C1", school: "School / B2B Partner", investor: "Investor Executive Showcase" };
     let bespokePreviewActive = false;
     let bespokeGeneratedUrl = "";
     function sanitizeBespokeMods(raw) {
@@ -754,12 +769,13 @@ html.mode-desktop .sidebar{width:260px}
       return valid.length ? bespokeAllMods.filter(v => valid.includes(v)) : bespokeAllMods.slice();
     }
     function readBespokeState() {
-      let mode = "commander", name = "", note = "", mods = null, units = "all", exp = "", tier = "basic", code = "";
+      let mode = "commander", name = "", note = "", mods = null, units = "all", customUnits = "", exp = "", tier = "basic", code = "";
       try {
         mode = localStorage.getItem(bespokeKeys.mode) || "commander";
         name = (localStorage.getItem(bespokeKeys.name) || "").trim();
         note = (localStorage.getItem(bespokeKeys.note) || "").trim();
         units = sanitizeBespokeUnits(localStorage.getItem(bespokeKeys.units) || "all");
+        customUnits = sanitizeBespokeCustomUnits(localStorage.getItem(bespokeKeys.customUnits) || "");
         exp = sanitizeBespokeExp(localStorage.getItem(bespokeKeys.exp) || "");
         tier = sanitizeBespokeTier(localStorage.getItem(bespokeKeys.tier) || "basic");
         code = (localStorage.getItem(bespokeKeys.code) || "").trim();
@@ -769,7 +785,7 @@ html.mode-desktop .sidebar{width:260px}
       if (mode === "vip") mode = "a2b1";
       if (!bespokeModes.includes(mode)) mode = "commander";
       if (!mods) mods = (bespokePresets[mode] || bespokeAllMods).slice();
-      return { mode, name, note, mods, units, exp, tier, code };
+      return { mode, name, note, mods, units, customUnits, exp, tier, code };
     }
     function isBespokeExpired(state) {
       const s = state || readBespokeState();
@@ -883,7 +899,7 @@ html.mode-desktop .sidebar{width:260px}
       if (activeView === "home") renderHome();
       else if (activeView === "resources") renderResources();
       closeCommanderPin();
-      showToast(document.documentElement.lang === "en" ? "Commander mode restored." : "Đã khôi phục chế độ Commander (Full System).");
+      showToast(document.documentElement.lang === "en" ? "Commander" : "Đã khôi phục chế độ Commander");
     }
     function requestCommanderReturn() {
       if (document.body.classList.contains("clean-view") || readBespokeState().mode !== "commander") {
@@ -894,7 +910,7 @@ html.mode-desktop .sidebar{width:260px}
         if (i) { i.value = ""; setTimeout(() => i.focus(), 30); }
         return;
       }
-      showToast(document.documentElement.lang === "en" ? "Already in Commander mode." : "Đang ở chế độ Commander (Full System).");
+      showToast(document.documentElement.lang === "en" ? "Already in Commander" : "Đang ở chế độ Commander");
     }
     function submitCommanderPin() {
       const i = document.getElementById("commanderPinInput");
@@ -939,7 +955,7 @@ html.mode-desktop .sidebar{width:260px}
       const url = new URL(window.location.pathname, window.location.origin);
       url.searchParams.set("mode", state.mode);
       if (state.name) url.searchParams.set("name", state.name);
-      url.searchParams.set("units", sanitizeBespokeUnits(state.units));
+      url.searchParams.set("units", bespokeUnitsValue(state));
       const exp = sanitizeBespokeExp(state.exp);
       if (exp) url.searchParams.set("exp", exp);
       url.searchParams.set("tier", sanitizeBespokeTier(state.tier));
@@ -956,6 +972,8 @@ html.mode-desktop .sidebar{width:260px}
         localStorage.setItem(bespokeKeys.mods, sanitizeBespokeMods(state.mods).join(","));
         if (state.note) localStorage.setItem(bespokeKeys.note, state.note); else localStorage.removeItem(bespokeKeys.note);
         localStorage.setItem(bespokeKeys.units, sanitizeBespokeUnits(state.units));
+        const customUnits = sanitizeBespokeCustomUnits(state.customUnits);
+        if (customUnits) localStorage.setItem(bespokeKeys.customUnits, customUnits); else localStorage.removeItem(bespokeKeys.customUnits);
         const exp = sanitizeBespokeExp(state.exp);
         if (exp) localStorage.setItem(bespokeKeys.exp, exp); else localStorage.removeItem(bespokeKeys.exp);
         localStorage.setItem(bespokeKeys.tier, sanitizeBespokeTier(state.tier));
@@ -975,6 +993,7 @@ html.mode-desktop .sidebar{width:260px}
         persistBespoke({
           mode, name: (p.get("name") || "").trim(), note: (p.get("note") || "").trim(), mods,
           units: p.has("units") ? sanitizeBespokeUnits(p.get("units")) : prev.units,
+          customUnits: p.has("units") ? sanitizeBespokeCustomUnits(p.get("units")) : prev.customUnits,
           exp: p.has("exp") ? sanitizeBespokeExp(p.get("exp")) : prev.exp,
           tier: p.has("tier") ? sanitizeBespokeTier(p.get("tier")) : prev.tier,
           code: p.has("code") ? (p.get("code") || "").trim().slice(0, 40) : prev.code
@@ -1781,6 +1800,8 @@ html.mode-desktop .sidebar{width:260px}
       const boxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]:checked");
       return sanitizeBespokeMods(Array.from(boxes).map(b => b.value));
     }
+    function readBespokeCustomUnits() { const quick = document.getElementById("bespokeUnitsQuick"); const unitsEl = document.getElementById("bespokeUnits"); if (unitsEl && unitsEl.value !== "custom") return ""; if (quick && quick.value.trim()) return sanitizeBespokeCustomUnits(quick.value); const active = Array.from(document.querySelectorAll("#bespokeUnitChips .bespoke-unit-chip.active")).map(b => b.dataset.unit); return sanitizeBespokeCustomUnits(active.join(",")); }
+    function syncBespokeCustomUnitsUI(customUnits) { const box = document.getElementById("bespokeCustomUnits"); const unitsEl = document.getElementById("bespokeUnits"); const quick = document.getElementById("bespokeUnitsQuick"); if (!box || !unitsEl) return; const isCustom = unitsEl.value === "custom"; box.hidden = !isCustom; const chips = document.getElementById("bespokeUnitChips"); if (chips && !chips.children.length) { for (let n = 1; n <= 12; n++) { const b = document.createElement("button"); b.type = "button"; b.className = "bespoke-unit-chip"; b.dataset.unit = String(n); b.textContent = "U" + n; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => { b.classList.toggle("active"); b.setAttribute("aria-pressed", String(b.classList.contains("active"))); const q = document.getElementById("bespokeUnitsQuick"); if (q) q.value = sanitizeBespokeCustomUnits(Array.from(document.querySelectorAll("#bespokeUnitChips .bespoke-unit-chip.active")).map(x => x.dataset.unit).join(",")); syncBespokePreview(); }); chips.appendChild(b); } } const list = parseBespokeUnitList(customUnits); chips && chips.querySelectorAll(".bespoke-unit-chip").forEach(b => { const on = list.includes(Number(b.dataset.unit)); b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); }); if (quick && customUnits && document.activeElement !== quick) quick.value = sanitizeBespokeCustomUnits(customUnits); }
     function syncBespokePreview() {
       const preview = document.getElementById("bespokePreview");
       if (!preview) return;
@@ -1790,10 +1811,12 @@ html.mode-desktop .sidebar{width:260px}
       const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
       const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods);
       const units = ((document.getElementById("bespokeUnits") || {}).value || "all");
+      const customUnits = (units === "custom") ? readBespokeCustomUnits() : "";
+      syncBespokeCustomUnitsUI(customUnits);
       const exp = ((document.getElementById("bespokeExp") || {}).value || "");
       const tier = ((document.getElementById("bespokeTier") || {}).value || "basic");
       const code = (((document.getElementById("bespokeCode") || {}).value || "").trim());
-      preview.value = buildBespokeUrl({ mode, name, note, mods, units, exp, tier, code });
+      preview.value = buildBespokeUrl({ mode, name, note, mods, units, customUnits, exp, tier, code });
     }
     function bespokeBannerText(state) {
       const label = bespokePersonaLabels[state.mode] || state.mode;
@@ -1805,7 +1828,7 @@ html.mode-desktop .sidebar{width:260px}
       const metrics = state.mode === "investor"
         ? (isEn ? ` • 9 modules • AI automation • Smart Home / STEAM scale showcase` : ` • Trọn 9 module • Tự động hóa AI • Quy mô Smart Home / STEAM thực tế`)
         : "";
-      const meta = `<span class="bespoke-meta"><span>${escapeHtml(bespokeUnitsLabel(state.units))}</span><span>${escapeHtml(bespokeTierLabel(state.tier))}</span>${state.exp ? `<span>${isEn ? "Expiry" : "Hết hạn"}: ${escapeHtml(state.exp)}</span>` : ""}</span>`;
+      const meta = `<span class="bespoke-meta"><span>${escapeHtml(bespokeUnitsLabel(state.units, state.customUnits))}</span><span>${escapeHtml(bespokeTierLabel(state.tier))}</span>${state.exp ? `<span>${isEn ? "Expiry" : "Hết hạn"}: ${escapeHtml(state.exp)}</span>` : ""}</span>`;
       return head + note + metrics + "<br>" + meta;
     }
     function syncBespokeBanner() {
@@ -1826,7 +1849,8 @@ html.mode-desktop .sidebar{width:260px}
       if (input && document.activeElement !== input) input.value = state.name;
       if (panelName && document.activeElement !== panelName) panelName.value = state.name;
       if (noteInput && document.activeElement !== noteInput) noteInput.value = state.note || "";
-      if (unitsEl && document.activeElement !== unitsEl) unitsEl.value = state.units;
+      if (unitsEl && document.activeElement !== unitsEl) unitsEl.value = bespokeUnitOptions.includes(sanitizeBespokeUnits(state.units)) ? sanitizeBespokeUnits(state.units) : "custom";
+      syncBespokeCustomUnitsUI(state.customUnits);
       if (expEl && document.activeElement !== expEl) expEl.value = state.exp || "";
       if (tierEl && document.activeElement !== tierEl) tierEl.value = state.tier;
       if (codeEl && document.activeElement !== codeEl) { codeEl.value = state.code || ""; codeEl.type = "password"; }
@@ -1884,10 +1908,11 @@ html.mode-desktop .sidebar{width:260px}
       const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
       const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods).slice();
       const units = ((document.getElementById("bespokeUnits") || {}).value || "all");
+      const customUnits = (units === "custom") ? readBespokeCustomUnits() : "";
       const exp = ((document.getElementById("bespokeExp") || {}).value || "");
       const tier = ((document.getElementById("bespokeTier") || {}).value || "basic");
       const code = (((document.getElementById("bespokeCode") || {}).value || "").trim());
-      return { mode, name, note, mods, units, exp, tier, code };
+      return { mode, name, note, mods, units, customUnits, exp, tier, code };
     }
     function showGeneratedShareLink(url) {
       bespokeGeneratedUrl = url;
@@ -2011,7 +2036,7 @@ html.mode-desktop .sidebar{width:260px}
 
     function bespokeOrderEntries(state) {
       const shortLabels = { flashcard: "Flashcard", dictation: "Dictation", student: "Student", exam: "Exam Generator", arena: "Arena", steam: "STEAM Lab", live: "Live Class" };
-      const unitSuffix = { all: "", "u1-2": " • Unit 1–2", "u1-4": " • Unit 1–4" }[sanitizeBespokeUnits(state.units)] || "";
+      const unitSuffix = sanitizeBespokeUnits(state.units) === "all" ? "" : " • " + bespokeUnitsLabel(state.units, state.customUnits);
       return bespokeAllMods.filter(key => bespokeModFiles[key] && state.mods.includes(key)).map(key => {
         const file = bespokeModFiles[key];
         const mod = availableModules.find(m => m.file.toLowerCase() === file.toLowerCase()) || {};
@@ -2027,7 +2052,7 @@ html.mode-desktop .sidebar{width:260px}
       const entries = bespokeOrderEntries(state);
       const first = entries[0] || null;
       const metaLabel = document.documentElement.lang === "en" ? "Expiry" : "Hết hạn";
-      const meta = [bespokePersonaLabels[state.mode] || state.mode, bespokeTierLabel(state.tier), bespokeUnitsLabel(state.units), state.exp ? `${metaLabel}: ${state.exp}` : ""].filter(Boolean).join(" • ");
+      const meta = [bespokePersonaLabels[state.mode] || state.mode, bespokeTierLabel(state.tier), bespokeUnitsLabel(state.units, state.customUnits), state.exp ? `${metaLabel}: ${state.exp}` : ""].filter(Boolean).join(" • ");
       content.innerHTML = `<section class="view"><div class="order-ready-card">
         <span class="order-ready-status">${localizedText("● ORDER READY / GÓI HỌC TẬP & CÔNG CỤ ĐÃ SẴN SÀNG", "● ORDER READY / YOUR LEARNING & TOOL PACKAGE IS READY")}</span>
         <h1 class="order-ready-title">${localizedText("THẺ KÍCH HOẠT GÓI ORDER ĐỘC BẢN", "BESPOKE ORDER READY CARD")}</h1>
@@ -3283,7 +3308,7 @@ html.mode-desktop .sidebar{width:260px}
       const state = readBespokeState();
       const params = new URLSearchParams();
       params.set("mode", state.mode || "commander");
-      params.set("units", sanitizeBespokeUnits(state.units));
+      params.set("units", bespokeUnitsValue(state));
       if (state.name) params.set("name", state.name);
       params.set("tier", sanitizeBespokeTier(state.tier));
       const exp = sanitizeBespokeExp(state.exp);
@@ -3453,6 +3478,8 @@ html.mode-desktop .sidebar{width:260px}
       const el = document.getElementById(id);
       if (el) el.addEventListener("change", syncBespokePreview);
     });
+    const bespokeUnitsQuickEl = document.getElementById("bespokeUnitsQuick");
+    if (bespokeUnitsQuickEl) bespokeUnitsQuickEl.addEventListener("input", () => { syncBespokeCustomUnitsUI(bespokeUnitsQuickEl.value); syncBespokePreview(); });
     ["bespokeExp", "bespokeCode"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("input", syncBespokePreview);
