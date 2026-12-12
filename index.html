@@ -454,6 +454,41 @@
     .gate-msg { min-height:18px; margin-top:10px; font-size:11px; color:#be123c; }
     .bespoke-meta { display:inline-flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; }
     .bespoke-meta span { padding:3px 9px; border-radius:999px; background:#4f46e5; color:#fff; font-size:9px; font-weight:800; }
+    /* Dual audience themes — Individual (#f4f7fb/#4f46e5/#f59e0b) vs Enterprise Executive (#1e1b4b/#ffffff/#f59e0b). Commander giữ nguyên. */
+    .audience-group-badge { display:none; align-items:center; min-height:38px; padding:0 12px; border:1px solid #f59e0b; border-radius:999px; background:#f59e0b; color:#1e1b4b; font-size:11px; font-weight:850; white-space:nowrap; line-height:1.2; flex:0 0 auto; }
+    .audience-group-badge[hidden] { display:none !important; }
+    .audience-group-badge .aud-ind, .audience-group-badge .aud-ent { display:none; }
+    body[data-audience-group="individual"] .audience-group-badge, body[data-audience-group="enterprise"] .audience-group-badge { display:inline-flex; }
+    body[data-audience-group="individual"] .audience-group-badge .aud-ind { display:inline; }
+    body[data-audience-group="enterprise"] .audience-group-badge .aud-ent { display:inline; }
+    body[data-audience-group="enterprise"] .audience-group-badge { background:#1e1b4b; color:#f59e0b; border-color:#f59e0b; }
+    body[data-audience-group="individual"] { background:#f4f7fb !important; }
+    body[data-audience-group="individual"] .workspace, body[data-audience-group="individual"] .content { background:#f4f7fb !important; }
+    body[data-audience-group="individual"] .topbar { background:linear-gradient(90deg,#4f46e5 0%,#4338ca 55%,#312e81 100%) !important; }
+    body[data-audience-group="individual"] .sidebar { background:linear-gradient(180deg,#4f46e5 0%,#4338ca 100%) !important; }
+    body[data-audience-group="individual"] .button-primary, body[data-audience-group="individual"] .order-ready-launch, body[data-audience-group="individual"] .bespoke-generate, body[data-audience-group="individual"] .bespoke-share { background:#4f46e5 !important; border-color:#4f46e5 !important; color:#ffffff !important; }
+    body[data-audience-group="individual"] .order-ready-body { background:#f4f7fb; }
+    body[data-audience-group="individual"] .order-ready-eyebrow, body[data-audience-group="individual"] .eyebrow { color:#4f46e5; }
+    body[data-audience-group="individual"] .order-ready-badge, body[data-audience-group="individual"] .bespoke-meta span, body[data-audience-group="individual"] .status-dot { background:#f59e0b !important; border-color:#f59e0b !important; color:#1e1b4b !important; }
+    body[data-audience-group="individual"] .client-module-bar { background:linear-gradient(180deg,#4f46e5 0%,#4338ca 100%); }
+    body[data-audience-group="individual"] .order-module-row:hover:not(:disabled) { border-color:#4f46e5; background:#f4f7fb; }
+    body[data-audience-group="enterprise"] { background:#ffffff !important; }
+    body[data-audience-group="enterprise"] .workspace, body[data-audience-group="enterprise"] .content { background:#ffffff !important; }
+    body[data-audience-group="enterprise"] .topbar { background:#1e1b4b !important; border-bottom:2px solid #f59e0b; }
+    body[data-audience-group="enterprise"] .sidebar { background:#1e1b4b !important; }
+    body[data-audience-group="enterprise"] .card, body[data-audience-group="enterprise"] .module-card, body[data-audience-group="enterprise"] .blueprint-item, body[data-audience-group="enterprise"] .resource-row, body[data-audience-group="enterprise"] .module-shell, body[data-audience-group="enterprise"] .order-ready-card, body[data-audience-group="enterprise"] .gate-card { background:#ffffff !important; border:1px solid #1e1b4b !important; }
+    body[data-audience-group="enterprise"] .card-title { background:#1e1b4b !important; border-bottom:2px solid #f59e0b; }
+    body[data-audience-group="enterprise"] .nav-button.active, body[data-audience-group="enterprise"] .nav-button.bespoke-highlighted { background:#f59e0b !important; color:#1e1b4b !important; box-shadow:inset 3px 0 0 #1e1b4b; }
+    body[data-audience-group="enterprise"] .button-primary, body[data-audience-group="enterprise"] .order-ready-launch, body[data-audience-group="enterprise"] .bespoke-generate, body[data-audience-group="enterprise"] .bespoke-share, body[data-audience-group="enterprise"] .bespoke-apply { background:#f59e0b !important; border-color:#f59e0b !important; color:#1e1b4b !important; font-weight:850; }
+    body[data-audience-group="enterprise"] .bespoke-banner { background:#1e1b4b !important; border-color:#f59e0b !important; color:#ffffff !important; }
+    body[data-audience-group="enterprise"] .bespoke-banner b { color:#f59e0b !important; }
+    body[data-audience-group="enterprise"] .bespoke-meta span { background:#f59e0b !important; color:#1e1b4b !important; }
+    body[data-audience-group="enterprise"] .order-ready-eyebrow, body[data-audience-group="enterprise"] .eyebrow { color:#1e1b4b; }
+    body[data-audience-group="enterprise"] .client-module-bar { background:#1e1b4b; border:1px solid #f59e0b; }
+    body[data-audience-group="enterprise"] .investor-metric { background:#1e1b4b !important; border-color:#f59e0b !important; }
+    body[data-audience-group="enterprise"] .investor-metric b { color:#f59e0b !important; }
+    body[data-audience-group="enterprise"] .investor-metric span { color:#ffffff !important; }
+    @media (max-width:768px) { .audience-group-badge { display:none !important; } }
     @media (max-width: 768px) {
       .sidebar-toggle { display:inline-flex; flex:0 0 auto; min-height:36px; height:36px; }
       .topbar { flex-wrap:nowrap; gap:8px; padding:0 12px; height:56px; min-height:56px; }
@@ -708,6 +743,7 @@ html.mode-desktop .sidebar{width:260px}
             </div>
           </section>
           </div>
+          <span class="audience-group-badge" id="audienceGroupBadge" hidden role="status" aria-live="polite"><span class="aud-ind"><span class="lang-vi">Học phần Cá nhân hóa</span><span class="lang-en">Personal Learning</span></span><span class="aud-ent"><span class="lang-vi">Không gian Đối tác &amp; Trình diễn</span><span class="lang-en">Enterprise &amp; Partner Showcase</span></span></span>
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
         </div>
       </header>
@@ -798,6 +834,16 @@ html.mode-desktop .sidebar{width:260px}
       investor: bespokeAllMods.slice()
     };
     const bespokePersonaLabels = { commander: "Commander", a0a1: "Student A0–A1", a2b1: "Student A2–B1", b2c1: "Student B2–C1", school: "School Partner", investor: "Investor Showcase" };
+    const bespokeIndividualModes = ["a0a1", "a2b1", "b2c1"];
+    const bespokeEnterpriseModes = ["school", "investor"];
+    function bespokeAudienceGroup(mode) { if (bespokeIndividualModes.includes(mode)) return "individual"; if (bespokeEnterpriseModes.includes(mode)) return "enterprise"; return "commander"; }
+    function syncAudienceGroup(mode) {
+      const group = bespokeAudienceGroup(mode);
+      document.body.dataset.audienceGroup = group;
+      const badge = document.getElementById("audienceGroupBadge");
+      if (badge) badge.hidden = group === "commander";
+      return group;
+    }
     let bespokePreviewActive = false;
     let bespokeGeneratedUrl = "";
     function sanitizeBespokeMods(raw) {
@@ -945,6 +991,7 @@ html.mode-desktop .sidebar{width:260px}
       document.body.classList.remove("clean-view");
       document.body.classList.remove("clean-client-view");
       document.body.dataset.bespokeMode = "commander";
+      syncAudienceGroup("commander");
       const sel = document.getElementById("bespokeMode");
       if (sel) sel.value = "commander";
       document.querySelectorAll(".nav-button").forEach(button => {
@@ -1921,6 +1968,7 @@ html.mode-desktop .sidebar{width:260px}
       const banner = document.getElementById("bespokeBanner");
       const state = readBespokeState();
       document.body.dataset.bespokeMode = state.mode;
+      syncAudienceGroup(state.mode);
       document.body.classList.toggle("clean-view", state.mode !== "commander");
       document.body.classList.toggle("clean-client-view", state.mode !== "commander");
       const select = document.getElementById("bespokeMode");
@@ -2148,7 +2196,7 @@ html.mode-desktop .sidebar{width:260px}
           <div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>
         </div>
         <div class="order-ready-body">
-        <p class="order-ready-eyebrow">${isEn ? "Personalized Workspace" : "Học phần cá nhân hóa"}</p>
+        <p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>
         <h1 class="order-ready-title">${isEn ? "Hello, " : "Xin chào, "}${escapeHtml(who)}</h1>
         <p class="order-ready-badge">${escapeHtml(meta)}</p>
         ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}
@@ -3621,6 +3669,7 @@ html.mode-desktop .sidebar{width:260px}
     const bespokeModeSelect = document.getElementById("bespokeMode");
     if (bespokeModeSelect) bespokeModeSelect.addEventListener("change", () => {
       if (bespokeModeSelect.value === "commander") { restoreCommanderMode(); return; }
+      syncAudienceGroup(bespokeModeSelect.value);
       renderBespokeCheckboxes(bespokePresets[bespokeModeSelect.value] || bespokeAllMods);
       syncBespokePreview();
     });
