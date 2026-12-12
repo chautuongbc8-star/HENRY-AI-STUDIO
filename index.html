@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111827">
   <title>HENRY EDUTECH</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='20' fill='%23f97316'/><g stroke='%23000000' stroke-width='2.5' fill='none'><path d='M132 50V36l-8-8'/><path d='M141 48V26'/><path d='M147 48V26'/><path d='M156 50V36l8-8'/><path d='M132 78v16l-8 8'/><path d='M141 80v24'/><path d='M147 80v24'/><path d='M156 78v16l8 8'/><path d='M128 54H114l-8-8'/><path d='M124 61H112'/><path d='M124 67H112'/><path d='M128 74H114l-8 8'/><path d='M160 54h16l8-8'/><path d='M164 61h22'/><path d='M164 67h22'/><path d='M160 74h16l8 8'/></g><g fill='%23000000'><circle cx='122' cy='26' r='3.2'/><circle cx='141' cy='22' r='3.2'/><circle cx='147' cy='22' r='3.2'/><circle cx='166' cy='26' r='3.2'/><circle cx='122' cy='104' r='3.2'/><circle cx='141' cy='108' r='3.2'/><circle cx='147' cy='108' r='3.2'/><circle cx='166' cy='104' r='3.2'/><circle cx='104' cy='44' r='3.2'/><circle cx='108' cy='61' r='3.2'/><circle cx='108' cy='67' r='3.2'/><circle cx='104' cy='84' r='3.2'/><circle cx='186' cy='44' r='3.2'/><circle cx='190' cy='61' r='3.2'/><circle cx='190' cy='67' r='3.2'/><circle cx='186' cy='84' r='3.2'/><circle cx='144' cy='64' r='24'/></g><g fill='%23f97316'><path d='M144 52 163 62 144 72 125 62Z'/><path d='M133 67v8c0 4 22 4 22 0v-8l-11 5Z'/></g><path d='M163 62v9' stroke='%23f97316' stroke-width='2.5' stroke-linecap='round'/><circle cx='163' cy='74' r='2.6' fill='%23f97316'/><g fill='%23ffffff' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='38'><text x='24' y='84'>EDU</text><text x='24' y='134'>TECH</text></g><text x='100' y='176' text-anchor='middle' fill='%23ffffff' font-family='Arial,Helvetica,sans-serif' font-size='9.5' letter-spacing='1.6'>BEST CHOICE - BEST SUCCESS</text></svg>">
@@ -608,6 +608,38 @@ html.mode-desktop .sidebar{width:260px}
 .recall-ticket{padding:10px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#fff}
 .recall-ticket-meta{font-size:10px;color:#748096}
 .export-csv-btn{min-height:36px;padding:0 12px;border:1px solid #0d9488;border-radius:999px;color:#fff;background:#0d9488;font-size:10px;font-weight:850;cursor:pointer}
+html{-webkit-text-size-adjust:100%}
+body{touch-action:manipulation}
+button,a,.nav-button,.order-module-row,.order-ready-chip,.order-ready-launch{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.clean-client-view:not(.commander-mode) #recallFab,body.clean-client-view:not(.commander-mode) #recallModal,body.bespoke-preview #recallFab,body.bespoke-preview #recallModal{display:none!important}
+body.clean-client-view:not(.commander-mode) .workspace{background:linear-gradient(180deg,#1e1b4b 0%,#4f46e5 46%,#f4f7fb 130%)}
+body.clean-client-view:not(.commander-mode) .content{min-height:100dvh}
+body.clean-client-view:not(.commander-mode) .order-ready-card{background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(245,158,11,.65);box-shadow:0 24px 60px rgba(15,23,42,.35)}
+body.clean-client-view:not(.commander-mode) .order-ready-title{color:#1e1b4b}
+body.clean-client-view:not(.commander-mode) .order-module-row.feed-order{border-color:#c7d2fe;box-shadow:0 0 0 2px rgba(245,158,11,.18)}
+body.clean-client-view:not(.commander-mode) .order-module-row.feed-order:hover{border-color:#f59e0b;box-shadow:0 0 14px rgba(245,158,11,.45)}
+body.clean-client-view:not(.commander-mode) .client-module-bar{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(245,158,11,.7);box-shadow:0 8px 24px rgba(15,23,42,.25)}
+body.clean-client-view:not(.commander-mode) .client-module-bar .order-ready-chip{box-shadow:inset 0 0 0 1px rgba(79,70,229,.25)}
+@media (max-width:768px){
+body.clean-client-view .app{padding-bottom:calc(50px + env(safe-area-inset-bottom,0px))}
+body.clean-client-view .sidebar{display:flex!important;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9000;height:calc(50px + env(safe-area-inset-bottom,0px));min-height:50px;width:100%;padding:0 4px env(safe-area-inset-bottom,0px);flex-direction:row;align-items:stretch;overflow:hidden;background:linear-gradient(180deg,rgba(30,27,75,.96),rgba(49,46,129,.96));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.clean-client-view .sidebar .brand,body.clean-client-view .sidebar .nav-label,body.clean-client-view .sidebar .side-footer,body.clean-client-view .sidebar .commander-return{display:none!important}
+body.clean-client-view .sidebar .nav-list{display:flex!important;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;gap:4px;padding:4px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.clean-client-view .sidebar .nav-list::-webkit-scrollbar{display:none}
+body.clean-client-view .sidebar .nav-button{flex:0 0 auto;height:42px;min-height:42px;padding:4px 9px;border-radius:10px;flex-direction:column;justify-content:center;gap:1px;font-size:9px;line-height:1.1}
+body.clean-client-view .sidebar .nav-button .nav-icon{width:18px;height:18px}
+body.clean-client-view .sidebar .nav-button .nav-icon .line-icon{width:18px;height:18px}
+body.clean-client-view .sidebar .nav-button .nav-name,body.clean-client-view .sidebar .nav-button .nav-meta{display:block;max-width:64px}
+body.clean-client-view .sidebar .nav-button .nav-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.clean-client-view .sidebar .nav-coming-soon{display:none}
+body.clean-client-view .sidebar .nav-button.bespoke-highlighted{background:rgba(245,158,11,.92);color:#1e1b4b;box-shadow:0 0 12px rgba(245,158,11,.75)}
+body.clean-client-view .sidebar .nav-button.active{background:#f59e0b;color:#1e1b4b;box-shadow:0 0 12px rgba(245,158,11,.8)}
+body.clean-client-view .content{padding:8px 8px calc(58px + env(safe-area-inset-bottom,0px))!important}
+body.clean-client-view .module-shell{height:calc(100dvh - 66px - env(safe-area-inset-bottom,0px))!important;min-height:0!important}
+body.clean-client-view .client-module-bar{display:none!important}
+body.clean-client-view .module-toolbar{display:none!important}
+body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -767,7 +799,7 @@ html.mode-desktop .sidebar{width:260px}
         <strong id="canvaPresentationTitle"></strong>
         <div class="presentation-toolbar-actions">
           <button class="button" id="canvaPresentationFullscreen" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Toàn màn hình</button>
-          <a class="button" id="canvaPresentationOpenTab" href="#" target="_blank" rel="noopener noreferrer"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg> Mở tab Canva</a>
+          <button class="button" id="canvaPresentationOpenTab" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg> Mở trong Studio</button>
           <button class="button" id="canvaPresentationClose" type="button">Đóng</button>
         </div>
       </div>
@@ -779,7 +811,7 @@ html.mode-desktop .sidebar{width:260px}
       <div class="presentation-toolbar">
         <strong id="vaultPreviewTitle"></strong>
         <div class="presentation-toolbar-actions">
-          <a class="button" id="vaultPreviewOpenTab" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg> <span class="lang-vi">Mở tab mới</span><span class="lang-en">Open in tab</span></a>
+          <button class="button" id="vaultPreviewOpenTab" type="button" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg> <span class="lang-vi">Mở trong Studio</span><span class="lang-en">Open in Studio</span></button>
           <button class="button" id="vaultPreviewDownload" type="button" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> <span class="lang-vi">Tải xuống</span><span class="lang-en">Download</span></button>
           <button class="button" id="vaultPreviewClose" type="button"><span class="lang-vi">Đóng</span><span class="lang-en">Close</span></button>
         </div>
@@ -976,6 +1008,9 @@ html.mode-desktop .sidebar{width:260px}
     }
     function exitBespokePreview() {
       bespokePreviewActive = false;
+      document.body.classList.remove("bespoke-preview");
+      document.body.classList.add("commander-mode");
+      if (window.__henryRecallSync) try { window.__henryRecallSync(); } catch (e) {}
       restoreCommanderMode();
       syncExitPreviewButton();
     }
@@ -1191,11 +1226,21 @@ html.mode-desktop .sidebar{width:260px}
       document.getElementById("driveTopStatus").textContent = configured ? "Đã lưu liên kết Drive · chưa xác thực API" : "Google Drive chưa cấu hình";
     }
 
+    function shortNavLabel(name) {
+      const raw = String(name || "").trim();
+      const map = [
+        [/flashcard/i, "Flashcard"], [/dictation/i, "Dictation"], [/student|tracker|personal/i, "Student"],
+        [/exam/i, "Exam"], [/kahoot|arena/i, "Arena"], [/steam/i, "STEAM"], [/live/i, "Live"],
+        [/resource|vault/i, "Vault"], [/overview|home|tổng quan/i, "Overview"]
+      ];
+      for (const [re, label] of map) if (re.test(raw)) return label;
+      return raw.length > 10 ? raw.slice(0, 10) : raw;
+    }
     function updateNavigation() {
       moduleNav.innerHTML = availableModules.map(module =>
-        `<button class="nav-button"${module.comingSoon ? " disabled aria-disabled=\"true\"" : ""} data-module="${escapeHtml(module.file)}"><span class="nav-icon">${iconSvg(module.icon)}</span><span class="nav-meta"><span class="nav-name">${escapeHtml(module.name)}</span>${module.comingSoon ? `<small class="nav-coming-soon">${localizedText("Sắp ra mắt", "Coming Soon")}</small>` : ""}</span></button>`
+        `<button class="nav-button" title="${escapeHtml(module.name)}" aria-label="${escapeHtml(module.name)}"${module.comingSoon ? " disabled aria-disabled=\"true\"" : ""} data-module="${escapeHtml(module.file)}"><span class="nav-icon">${iconSvg(module.icon)}</span><span class="nav-meta"><span class="nav-name">${escapeHtml(shortNavLabel(module.name))}</span>${module.comingSoon ? `<small class="nav-coming-soon">${localizedText("Sắp ra mắt", "Coming Soon")}</small>` : ""}</span></button>`
       ).join("");
-      moduleNav.querySelectorAll("[data-module]:not(:disabled)").forEach(button => button.addEventListener("click", () => openModule(button.dataset.module)));
+      moduleNav.querySelectorAll("[data-module]:not(:disabled)").forEach(button => bindInstantTap(button, () => openModule(button.dataset.module)));
       applyBespokeSidebar();
       setActive(activeView);
     }
@@ -1831,7 +1876,7 @@ html.mode-desktop .sidebar{width:260px}
               <h2 class="icon-heading" id="krashenCoreTitle">${iconSvg("compass")} ${localizedText("KIM CHỈ NAM GỐC: 5 NGUYÊN LÝ STEPHEN KRASHEN", "CORE PEDAGOGICAL STANDARD: STEPHEN KRASHEN'S 5 HYPOTHESES")}</h2>
               <p>${localizedText("Chuẩn ưu tiên cao nhất cho biên soạn, kiểm duyệt, cá nhân hóa và xuất bản học liệu trong HENRY EDUTECH.", "The highest-priority standard for creating, reviewing, personalizing, and publishing learning materials across HENRY EDUTECH.")}</p>
             </div>
-            <a class="button button-primary" href="00-TAI-NGUYEN-GOC/KRASHEN-MANIFESTO.md" target="_blank" rel="noopener noreferrer">${localizedText("Đọc KRASHEN-MANIFESTO.md", "Read the Krashen Manifesto")}</a>
+            <a class="button button-primary" href="00-TAI-NGUYEN-GOC/KRASHEN-MANIFESTO.md" data-studio-doc="1">${localizedText("Đọc KRASHEN-MANIFESTO.md", "Read the Krashen Manifesto")}</a>
           </div>
           <div class="krashen-core-rules">${principles.map((principle, index) => `
             <div class="krashen-core-rule"><b>0${index + 1}</b><span>${escapeHtml(principle[0])}</span><small>${localizedText(principle[1], principle[2])}</small></div>
@@ -1971,6 +2016,8 @@ html.mode-desktop .sidebar{width:260px}
       syncAudienceGroup(state.mode);
       document.body.classList.toggle("clean-view", state.mode !== "commander");
       document.body.classList.toggle("clean-client-view", state.mode !== "commander");
+      document.body.classList.toggle("commander-mode", state.mode === "commander" && !bespokePreviewActive);
+      document.body.classList.toggle("bespoke-preview", bespokePreviewActive);
       const select = document.getElementById("bespokeMode");
       const input = document.getElementById("bespokeClientName");
       const panelName = document.getElementById("bespokePanelName");
@@ -2088,6 +2135,9 @@ html.mode-desktop .sidebar{width:260px}
       }
       try { sessionStorage.setItem(COMMANDER_ADMIN_KEY, "1"); } catch (e) {}
       bespokePreviewActive = true;
+      document.body.classList.add("bespoke-preview");
+      document.body.classList.remove("commander-mode");
+      if (window.__henryRecallSync) try { window.__henryRecallSync(); } catch (e) {}
       persistBespoke(state);
       let url = buildBespokeUrl(state);
       try { window.history.replaceState(null, "", url); } catch (e) {}
@@ -2188,8 +2238,9 @@ html.mode-desktop .sidebar{width:260px}
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>`;
       };
       const chipsHtml = entries.length
-        ? entries.map(e => `<button type="button" class="order-module-row" data-order-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}" ${needsPassword ? "disabled" : ""}><span class="order-module-icon">${iconForMod(e)}</span><span class="order-module-name">${escapeHtml(e.badge)}</span><span class="order-module-arrow" aria-hidden="true">→</span></button>`).join("")
+        ? entries.map(e => `<button type="button" class="order-module-row feed-order" data-order-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}" ${needsPassword ? "disabled" : ""}><span class="order-module-icon">${iconForMod(e)}</span><span class="order-module-name">${escapeHtml(e.badge)}</span><span class="order-module-arrow" aria-hidden="true">→</span></button>`).join("")
         : `<p class="order-ready-meta">${isEn ? "No module is licensed in this package yet. Please contact Admin." : "Gói này chưa được cấp học phần nào. Vui lòng liên hệ Admin."}</p>`;
+      const lockedChipsHtml = needsPassword ? "" : chipsHtml;
       content.innerHTML = `<section class="view"><div class="order-ready-card">
         <div class="order-brand">
           <svg class="order-brand-logo" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="#f97316"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="#f97316"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="#f97316"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
@@ -2200,8 +2251,8 @@ html.mode-desktop .sidebar{width:260px}
         <h1 class="order-ready-title">${isEn ? "Hello, " : "Xin chào, "}${escapeHtml(who)}</h1>
         <p class="order-ready-badge">${escapeHtml(meta)}</p>
         ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}
-        <p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
-        <div class="order-ready-chips">${chipsHtml}</div>
+        ${needsPassword ? "" : `<p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
+        <div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${needsPassword ? `<form class="order-ready-form" id="orderUnlockForm" novalidate>
           <div class="order-field">
             <label for="orderUnlockName">${isEn ? "Full name" : "Họ tên"}</label>
@@ -2231,15 +2282,14 @@ html.mode-desktop .sidebar{width:260px}
         openModule(target.file);
       };
       content.querySelectorAll("[data-order-open]").forEach(chip => {
-        let chipTouched = false;
-        chip.addEventListener("click", () => { if (chipTouched || needsPassword) return; launchDirect(chip.dataset.orderOpen); });
-        chip.addEventListener("touchend", (ev) => { chipTouched = true; window.setTimeout(() => { chipTouched = false; }, 700); try { ev.preventDefault(); } catch (e) {} if (!needsPassword) launchDirect(chip.dataset.orderOpen); }, { passive: false });
+        bindInstantTap(chip, () => { if (!needsPassword) launchDirect(chip.dataset.orderOpen); });
       });
       const directLaunchBtn = document.getElementById("orderReadyLaunch");
       if (directLaunchBtn && !needsPassword) {
-        let launchTouched = false;
-        directLaunchBtn.addEventListener("click", () => { if (launchTouched) return; launchDirect(""); });
-        directLaunchBtn.addEventListener("touchend", (ev) => { launchTouched = true; window.setTimeout(() => { launchTouched = false; }, 700); try { ev.preventDefault(); } catch (e) {} launchDirect(""); }, { passive: false });
+        bindInstantTap(directLaunchBtn, () => launchDirect(""));
+      }
+      if (!needsPassword && first) {
+        window.setTimeout(() => { try { launchDirect(first.file); } catch (e) {} }, 0);
       }
       if (form) form.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -2403,7 +2453,7 @@ html.mode-desktop .sidebar{width:260px}
         }
         return `<button class="module-card" data-open-module="${escapeHtml(module.file)}">${icon}<span><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small></span></button>`;
       }).join("");
-      target.querySelectorAll("[data-open-module]").forEach(button => button.addEventListener("click", () => openModule(button.dataset.openModule)));
+      target.querySelectorAll("[data-open-module]").forEach(button => bindInstantTap(button, () => openModule(button.dataset.openModule)));
     }
 
     function bindMemberStories() {
@@ -2580,7 +2630,7 @@ html.mode-desktop .sidebar{width:260px}
       document.getElementById("openDrive").addEventListener("click", () => {
         const value = document.getElementById("driveUrl").value.trim();
         if (!isHttpUrl(value)) { showToast("Hãy nhập và lưu một liên kết Drive hợp lệ trước."); return; }
-        window.open(value, "_blank", "noopener,noreferrer");
+        openExternalInStudio(value, "Google Drive");
       });
       document.getElementById("embedCanva").addEventListener("click", () => {
         const value = document.getElementById("canvaUrl").value.trim();
@@ -2657,13 +2707,43 @@ html.mode-desktop .sidebar{width:260px}
       return frame;
     }
 
+    function openExternalInStudio(url, title) {
+      const safe = String(url || "").trim();
+      if (!isHttpUrl(safe)) { showToast("Liên kết chưa hợp lệ."); return; }
+      setActive("__external__");
+      const frameTitle = title || safe;
+      content.innerHTML = `<section class="view client-workspace-view"><div class="module-shell" style="height:calc(100dvh - 24px)"><iframe class="module-frame" id="externalStudioFrame" title="${escapeHtml(frameTitle)}" src="${escapeHtml(safe)}" allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div></section>`;
+      window.scrollTo(0, 0);
+    }
+    function bindInStudioOpen(el, url, title) {
+      if (!el) return;
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+      bindInstantTap(el, (ev) => { try { ev.preventDefault(); } catch (e) {} openExternalInStudio(url, title); });
+    }
+    document.addEventListener("click", (event) => {
+      const docEl = event.target.closest && event.target.closest("a[data-studio-doc]");
+      if (docEl) {
+        event.preventDefault();
+        const href = docEl.getAttribute("href") || "";
+        const abs = /^https?:/i.test(href) ? href : new URL(href, window.location.href).href;
+        openExternalInStudio(abs, (docEl.textContent || href).trim().slice(0, 80) || "Tài liệu");
+        return;
+      }
+      const ext = event.target.closest && event.target.closest('a[target="_blank"], a[href^="http"]');
+      if (!ext || isClientSandboxActive()) return;
+      const href = ext.getAttribute("href") || "";
+      if (!/00-TAI-NGUYEN-GOC\/.*\.md($|\?)/i.test(href) && !/drive\.google\.com|canva\.com/i.test(href)) return;
+      event.preventDefault();
+      openExternalInStudio(ext.href || href, (ext.textContent || href).trim().slice(0, 80));
+    }, true);
     function openCanvaPresentation(link) {
       const dialog = document.getElementById("canvaPresentationDialog");
       const title = document.getElementById("canvaPresentationTitle");
       const frameHost = document.getElementById("canvaPresentationFrame");
       const openTab = document.getElementById("canvaPresentationOpenTab");
       title.textContent = link.title;
-      openTab.href = link.url;
+      openTab.onclick = () => { try { dialog.close(); } catch (e) {} openExternalInStudio(link.url, link.title); };
       frameHost.replaceChildren(createCanvaFrame(link.url, link.title));
       dialog.showModal();
     }
@@ -2788,7 +2868,7 @@ html.mode-desktop .sidebar{width:260px}
         `<button class="keyword-chip" type="button" data-master-keyword="${escapeHtml(keyword.query)}">${bilingual(keyword)}</button>`
       ).join("") : "";
       const sourceLinks = reference && Array.isArray(reference.sources) ? reference.sources.map(source =>
-        `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${bilingual(source.label)}</a>`
+        `<a href="${escapeHtml(source.url)}" data-studio-doc="1">${bilingual(source.label)}</a>`
       ).join("") : "";
       const renderBlueprintItem = section => `
         <article class="blueprint-item" data-blueprint-item="${escapeHtml(section.id)}">
@@ -2811,7 +2891,7 @@ html.mode-desktop .sidebar{width:260px}
           <div class="grid">
             ${renderCoreStandardCard()}
             <section class="card span-12">
-              <div class="card-title"><div><h2 class="icon-heading">${iconSvg("book-open")} Cẩm Nang Tham Chiếu Tổng Quát (Master Blueprint)</h2><p>Tra cứu các trụ cột học thuật, phân tầng năng lực, vận hành và phòng vệ rủi ro.</p></div><a class="text-link" href="00-TAI-NGUYEN-GOC/MASTER-BLUEPRINT.md" target="_blank" rel="noopener noreferrer">Mở cẩm nang</a></div>
+              <div class="card-title"><div><h2 class="icon-heading">${iconSvg("book-open")} Cẩm Nang Tham Chiếu Tổng Quát (Master Blueprint)</h2><p>Tra cứu các trụ cột học thuật, phân tầng năng lực, vận hành và phòng vệ rủi ro.</p></div><a class="text-link" href="00-TAI-NGUYEN-GOC/MASTER-BLUEPRINT.md" data-studio-doc="1">Mở cẩm nang</a></div>
               ${blueprintUnavailable ? '<p class="resource-empty">Không tải được dữ liệu Master Blueprint. Hãy kiểm tra tệp master-reference.js.</p>' : `
               <div class="master-controls">
                 <label class="master-control-search"><span class="field-label">Tìm kiếm thông minh</span><input class="text-field" id="masterSearch" type="search" placeholder="Tìm Krashen, i+1, CEFR, IELTS, bản quyền..." autocomplete="off"></label>
@@ -3114,11 +3194,12 @@ html.mode-desktop .sidebar{width:260px}
               ${item.kind === "file"
                 ? `<button class="button" type="button" data-vault-download="${escapeHtml(item.id)}">${iconSvg("save")} <span class="lang-vi">Download / Tải xuống</span><span class="lang-en">Download</span></button>`
                 : item.kind === "link"
-                  ? `<a class="button" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${iconSvg("external")} <span class="lang-vi">Download / Tải xuống</span><span class="lang-en">Download</span></a>`
+                  ? `<button class="button" type="button" data-vault-open-studio="${escapeHtml(item.id)}">${iconSvg("external")} <span class="lang-vi">Mở trong Studio</span><span class="lang-en">Open in Studio</span></button>`
                   : ""}
               <button class="copy-button" type="button" data-vault-delete="${escapeHtml(item.id)}"><span class="lang-vi">Delete / Xóa</span><span class="lang-en">Delete</span></button>
             </span>
           </div>`).join("");
+        vaultList.querySelectorAll("[data-vault-open-studio]").forEach(button => button.addEventListener("click", (ev) => { ev.preventDefault(); const it = vaultFind(button.dataset.vaultOpenStudio); if (it && it.url) openExternalInStudio(it.url, it.title); }));
         vaultList.querySelectorAll("[data-vault-preview]").forEach(button => button.addEventListener("click", () => vaultPreview(button.dataset.vaultPreview)));
         vaultList.querySelectorAll("[data-vault-download]").forEach(button => button.addEventListener("click", () => vaultDownload(button.dataset.vaultDownload)));
         vaultList.querySelectorAll("[data-vault-delete]").forEach(button => button.addEventListener("click", () => vaultDeleteEntry(button.dataset.vaultDelete)));
@@ -3188,12 +3269,16 @@ html.mode-desktop .sidebar{width:260px}
         if (item.kind === "link") {
           if (item.linkType === "canva" && isCanvaUrl(item.url)) {
             host.appendChild(createCanvaFrame(item.url, item.title));
-          } else {
             openTab.hidden = false;
-            openTab.href = item.url;
-            fail();
-            if (dialog.showModal) dialog.showModal();
-            return;
+            openTab.onclick = () => { try { dialog.close(); } catch (e) {} openExternalInStudio(item.url, item.title); };
+          } else {
+            const frame = document.createElement("iframe");
+            frame.className = "embed-frame";
+            frame.title = item.title;
+            frame.src = item.url;
+            host.appendChild(frame);
+            openTab.hidden = false;
+            openTab.onclick = () => { try { dialog.close(); } catch (e) {} openExternalInStudio(item.url, item.title); };
           }
         } else if (item.kind === "note") {
           const pre = document.createElement("pre");
@@ -3538,6 +3623,29 @@ html.mode-desktop .sidebar{width:260px}
       } catch (e) { /* ignore */ }
     }
 
+    function henryUnlockAudio() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC && !window.__henryAudioCtx) window.__henryAudioCtx = new AC();
+        if (window.__henryAudioCtx && window.__henryAudioCtx.state === "suspended") window.__henryAudioCtx.resume();
+      } catch (e) {}
+      try { if (window.speechSynthesis && window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) {}
+    }
+    function bindInstantTap(el, handler) {
+      if (!el || el.dataset && el.dataset.instantBound === "1") return;
+      if (el.dataset) el.dataset.instantBound = "1";
+      let firedAt = 0;
+      const fire = (ev) => {
+        const now = Date.now();
+        if (now - firedAt < 450) return;
+        firedAt = now;
+        henryUnlockAudio();
+        try { handler(ev); } catch (e) { console.warn("Instant tap error:", e); }
+      };
+      el.addEventListener("pointerup", (ev) => { if (ev.pointerType === "touch" || ev.pointerType === "pen") { try { el.click(); } catch (e) {} fire(ev); } }, { passive: true });
+      el.addEventListener("click", fire);
+    }
+    ["pointerdown", "touchstart"].forEach(type => document.addEventListener(type, henryUnlockAudio, { passive: true, once: false }));
     function openModule(file) {
       if (isClientSandboxActive()) {
         const sb = readBespokeState();
@@ -3557,16 +3665,12 @@ html.mode-desktop .sidebar{width:260px}
         return `<div class="client-module-bar" role="tablist" aria-label="Học phần được cấp">${entries2.map(e => `<button type="button" class="order-ready-chip${e.file.toLowerCase() === String(file).toLowerCase() ? " is-active" : ""}" data-client-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}">${escapeHtml(e.badge)}</button>`).join("")}</div>`;
       })() : "";
       content.innerHTML = `
-        <section class="view">
+        <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
           <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${bustSrc()}" allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div>
         </section>`;
-      content.querySelectorAll("[data-client-open]").forEach(b => {
-        let touched = false;
-        b.addEventListener("click", () => { if (touched) return; openModule(b.dataset.clientOpen); });
-        b.addEventListener("touchend", (ev) => { touched = true; window.setTimeout(() => { touched = false; }, 700); try { ev.preventDefault(); } catch (e) {} openModule(b.dataset.clientOpen); }, { passive: false });
-      });
+      content.querySelectorAll("[data-client-open]").forEach(b => bindInstantTap(b, () => openModule(b.dataset.clientOpen)));
       document.getElementById("reloadModule").addEventListener("click", () => {
         const frame = document.getElementById("moduleFrame");
         frame.src = bustSrc();
@@ -3724,8 +3828,8 @@ html.mode-desktop .sidebar{width:260px}
     syncBespokeBanner();
     syncExitPreviewButton();
 
-    mainNav.querySelector('[data-view="home"]').addEventListener("click", renderHome);
-    mainNav.querySelector('[data-view="resources"]').addEventListener("click", renderResources);
+    bindInstantTap(mainNav.querySelector('[data-view="home"]'), renderHome);
+    bindInstantTap(mainNav.querySelector('[data-view="resources"]'), renderResources);
     /* ===== 2-Way Recall Beacon + inbound progress sync (Commander <-> Client) ===== */
     (function initRecallBeaconAndProgressSync() {
       const TICKETS_KEY = "henry_recall_tickets";
@@ -3756,7 +3860,16 @@ html.mode-desktop .sidebar{width:260px}
             '<div id="recallCommanderBox"></div></div></div>');
       }
       function newTicketCount() { const seen = parseInt(localStorage.getItem(SEEN_KEY) || "0", 10) || 0; return Math.max(0, readTickets().length - seen); }
+      function syncRecallVisibility() {
+        const show = isCommanderHere();
+        const fab = document.getElementById("recallFab");
+        const modal = document.getElementById("recallModal");
+        if (fab) { fab.hidden = !show; fab.style.display = show ? "" : "none"; }
+        if (modal && !show) modal.classList.remove("open");
+        document.body.classList.toggle("commander-mode", show);
+      }
       function syncCommanderBadge() {
+        syncRecallVisibility();
         const fab = document.getElementById("recallFab");
         if (!fab) return;
         let badge = document.getElementById("recallFabBadge");
@@ -3794,7 +3907,9 @@ html.mode-desktop .sidebar{width:260px}
         box.querySelectorAll("[data-copy-fix]").forEach(btn => btn.addEventListener("click", () => { const t = readTickets()[parseInt(btn.getAttribute("data-copy-fix"), 10)]; if (t) copyFixPrompt(t); }));
       }
       function openRecallModal() {
+        if (!isCommanderHere()) { syncRecallVisibility(); return; }
         ensureBeaconDom();
+        syncRecallVisibility();
         const modal = document.getElementById("recallModal");
         const meta = document.getElementById("recallMeta");
         const state = readBespokeState();
@@ -3869,6 +3984,7 @@ html.mode-desktop .sidebar{width:260px}
       });
       bindBeacon();
       window.__henryRecallSync = syncCommanderBadge;
+      syncRecallVisibility();
     })();
     restoreCloudSyncBundle();
     updateDriveStatus();
