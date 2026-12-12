@@ -681,6 +681,109 @@ body.client-unlocked .app{padding-bottom:calc(74px + env(safe-area-inset-bottom,
 .wv-actions .button{min-height:46px}
 #rootCommanderBtn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9997;min-height:36px;padding:7px 12px;border:1px solid #4f46e5;border-radius:999px;background:#fff;color:#4f46e5;font-size:11px;font-weight:850;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.14)}
 body:not(.client-gated) #rootCommanderBtn{display:none!important}
+/* ===== Emerald Luxury Edition — Overview + Client Showcase (#059669/#10b981 trên #f4f7fb, Hero đêm #0f172a→#064e3b). Commander giữ nguyên; logo EDU TECH & VI | EN không đổi. ===== */
+:root{--emerald:#059669;--emerald-bright:#10b981;--emerald-deep:#064e3b;--pearl:#f4f7fb;--night:#0f172a}
+body,body .workspace,body .content{background:var(--pearl) !important}
+.hero-luxury{position:relative;overflow:hidden;margin:0 0 22px;padding:34px 36px 30px;border:1px solid rgba(16,185,129,0.35) !important;border-radius:20px;background:linear-gradient(135deg,#0f172a 0%,#064e3b 100%) !important;color:#ffffff;box-shadow:0 24px 48px rgba(15,23,42,0.16)}
+.hero-luxury::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 240px at 88% -20%,rgba(16,185,129,0.28),transparent 65%),radial-gradient(420px 200px at -10% 120%,rgba(16,185,129,0.14),transparent 60%)}
+.hero-luxury-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid rgba(16,185,129,0.5);border-radius:999px;background:rgba(16,185,129,0.14);color:#a7f3d0;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hero-luxury-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,0.22)}
+.hero-luxury h1{margin:14px 0 0;color:#ffffff !important;font-size:clamp(30px,4.2vw,44px);font-weight:900;letter-spacing:.01em;line-height:1.1}
+.hero-luxury-copy{max-width:720px;margin:12px 0 0;color:#cbd5e1;font-size:14px;line-height:1.7}
+.hero-luxury-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;position:relative;z-index:1}
+.hero-luxury-stat{padding:15px 17px;border:1px solid rgba(255,255,255,0.16);border-radius:14px;background:rgba(255,255,255,0.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-luxury-stat b{display:block;color:#6ee7b7;font-size:13px;font-weight:850;line-height:1.45}
+.hero-luxury-stat span{display:block;margin-top:5px;color:#cbd5e1;font-size:11px;line-height:1.55}
+.luxury-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.luxury-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px 18px 17px;border:1px solid #e2e8f0;border-radius:16px;background:#ffffff;color:#0f172a;text-align:left;box-shadow:0 12px 32px rgba(15,23,42,0.05);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.luxury-card:hover{transform:translateY(-3px);border-color:rgba(16,185,129,0.55);box-shadow:0 18px 38px rgba(5,150,105,0.13)}
+.luxury-card-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#ecfdf5;color:#059669}
+.luxury-card-icon .line-icon{width:22px;height:22px}
+.luxury-card strong{font-size:14px;font-weight:800;line-height:1.4}
+.luxury-card small{flex:1;color:#64748b;font-size:11.5px;line-height:1.6}
+.luxury-card-cta{color:#059669;font-size:12px;font-weight:800}
+.luxury-card.is-ordered{border:1px solid rgba(16,185,129,0.6);box-shadow:0 0 0 1px rgba(16,185,129,0.25),0 12px 32px rgba(5,150,105,0.12)}
+.luxury-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:4px 0 14px}
+.luxury-section-head h2{margin:0;color:#0f172a;font-size:19px;font-weight:850}
+.luxury-section-head p{margin:5px 0 0;color:#64748b;font-size:12px;line-height:1.6}
+.luxury-section-head .text-link{color:#059669}
+.luxury-krashen-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:11px 16px;border:1px solid rgba(16,185,129,0.3);border-radius:12px;background:#ffffff;color:#475569;font-size:11.5px;line-height:1.55;box-shadow:0 8px 22px rgba(15,23,42,0.04)}
+.luxury-krashen-strip .line-icon{flex:0 0 auto;width:16px;height:16px;color:#059669}
+.luxury-krashen-strip a{margin-left:auto;color:#059669;font-weight:800;text-decoration:none;white-space:nowrap}
+.luxury-krashen-strip a:hover{color:#047857}
+button.luxury-card{font:inherit;cursor:pointer}
+.drive-fold summary{cursor:pointer;color:#059669;font-weight:800;font-size:12px;padding:4px 0}
+.drive-fold summary:hover{color:#047857}
+.krashen-core-card{border:1px solid rgba(16,185,129,0.28) !important;background:#ffffff !important;box-shadow:0 12px 32px rgba(15,23,42,0.05) !important;border-radius:16px !important}
+.krashen-core-header h2{color:#0f172a !important}
+.krashen-core-rule{border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
+.krashen-core-rule b{color:#059669}
+.krashen-core-footer{border-top:1px solid #e2e8f0}
+.view .button-primary{border-color:#059669 !important;background:#059669 !important;color:#ffffff !important}
+.view .button-primary:hover{background:#047857 !important}
+.eyebrow{color:#059669 !important}
+.member-story-filter.active{border-color:#059669;background:#059669}
+.member-story-badge{background:#059669}
+.member-story-item:hover{border-color:rgba(16,185,129,0.5)}
+.drive-state{border:1px solid rgba(16,185,129,0.3);background:#ecfdf5}
+.drive-icon{color:#059669;background:#ffffff}
+.drive-state strong{color:#065f46}
+.drive-state p{color:#475569}
+.text-field:focus{outline:3px solid rgba(16,185,129,0.22);border-color:#10b981}
+.order-ready-launch{background:#059669 !important}
+.order-ready-launch:hover:not(:disabled){background:#047857 !important}
+.order-ready-eyebrow{color:#059669}
+.order-ready-badge{border-color:rgba(16,185,129,0.45);background:#ecfdf5;color:#065f46}
+.order-module-icon{background:#ecfdf5;color:#059669}
+.order-module-arrow{color:#059669}
+.pwd-eye{color:#059669}
+.pwd-eye:hover{color:#065f46;background:#ecfdf5}
+.order-input:focus{outline:3px solid rgba(5,150,105,0.22);border-color:#059669}
+body[data-audience-group="enterprise"] .button-primary,body[data-audience-group="enterprise"] .order-ready-launch,body[data-audience-group="enterprise"] .bespoke-generate,body[data-audience-group="enterprise"] .bespoke-share,body[data-audience-group="enterprise"] .bespoke-apply{background:#059669 !important;border-color:#059669 !important;color:#ffffff !important}
+body[data-audience-group="enterprise"] .topbar{border-bottom:2px solid #10b981}
+body[data-audience-group="enterprise"] .card-title{border-bottom:2px solid rgba(16,185,129,0.55)}
+body[data-audience-group="enterprise"] .nav-button.active,body[data-audience-group="enterprise"] .nav-button.bespoke-highlighted{background:#059669 !important;color:#ffffff !important;box-shadow:inset 3px 0 0 #064e3b}
+body[data-audience-group="enterprise"] .bespoke-banner{border-color:rgba(16,185,129,0.45) !important}
+body[data-audience-group="enterprise"] .bespoke-banner b{color:#059669 !important}
+body[data-audience-group="enterprise"] .bespoke-meta span{background:#059669 !important;color:#ffffff !important}
+body[data-audience-group="enterprise"] .client-module-bar{border:1px solid rgba(16,185,129,0.6)}
+body[data-audience-group="enterprise"] .investor-metric{border-color:rgba(16,185,129,0.4) !important}
+body[data-audience-group="enterprise"] .investor-metric b{color:#059669 !important}
+body[data-audience-group="enterprise"] .audience-group-badge{background:#064e3b;color:#a7f3d0;border-color:rgba(16,185,129,0.5)}
+body[data-audience-group="individual"] .order-ready-badge,body[data-audience-group="individual"] .bespoke-meta span,body[data-audience-group="individual"] .status-dot{background:#059669 !important;border-color:#059669 !important;color:#ffffff !important}
+body[data-audience-group="individual"] .button-primary,body[data-audience-group="individual"] .order-ready-launch,body[data-audience-group="individual"] .bespoke-generate,body[data-audience-group="individual"] .bespoke-share{background:#059669 !important;border-color:#059669 !important}
+body[data-audience-group="individual"] .eyebrow,body[data-audience-group="individual"] .order-ready-eyebrow{color:#059669}
+body.clean-client-view:not(.commander-mode) .order-ready-card{border:1px solid rgba(16,185,129,0.45) !important;box-shadow:0 24px 60px rgba(15,23,42,0.28)}
+body.clean-client-view:not(.commander-mode) .order-module-row.feed-order{border-color:rgba(16,185,129,0.55) !important;box-shadow:0 0 0 2px rgba(16,185,129,0.16),0 8px 20px rgba(5,150,105,0.10)}
+body.clean-client-view:not(.commander-mode) .order-module-row.feed-order:hover{border-color:#059669 !important;box-shadow:0 0 16px rgba(16,185,129,.45)}
+body.clean-client-view:not(.commander-mode) .client-module-bar{border:1px solid rgba(16,185,129,0.55) !important}
+body.clean-client-view:not(.commander-mode) .client-module-bar .order-ready-chip{box-shadow:inset 0 0 0 1px rgba(16,185,129,.3)}
+body.clean-client-view:not(.commander-mode) .client-glassbar-badge{border-color:#059669;background:#ecfdf5;color:#065f46}
+body.clean-client-view:not(.commander-mode) .sidebar .nav-button.bespoke-highlighted{border:1px solid #10b981;box-shadow:inset 0 0 0 1px rgba(16,185,129,.4),0 0 12px rgba(16,185,129,.35);background:linear-gradient(180deg,rgba(5,150,105,.32),rgba(16,185,129,.16))}
+body.clean-client-view .sidebar .nav-button.bespoke-highlighted{background:rgba(5,150,105,.92);color:#ffffff;box-shadow:0 0 12px rgba(16,185,129,.6)}
+body.clean-client-view .sidebar .nav-button.active{background:#059669;color:#ffffff;box-shadow:0 0 12px rgba(16,185,129,.65)}
+body.clean-client-view .sidebar .nav-button.bespoke-highlighted{border:1px solid #10b981;box-shadow:0 0 12px rgba(16,185,129,.55),inset 0 0 0 1px rgba(16,185,129,.4)}
+body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059669;border-color:#059669;color:#ffffff}
+body.clean-client-view #bespokeModulesBtn,body.clean-client-view #bespokeCopyShare,body.clean-client-view #bespokePreviewBtn,body.clean-client-view .bespoke-wrap,body.clean-client-view #recallFab,body.clean-client-view #recallModal,body.client-gated #recallFab,body.client-gated #recallModal{display:none !important}
+body[data-bespoke-mode="school"] #bespokeModulesBtn,body[data-bespoke-mode="school"] #bespokeCopyShare,body[data-bespoke-mode="school"] #bespokePreviewBtn,body[data-bespoke-mode="investor"] #bespokeModulesBtn,body[data-bespoke-mode="investor"] #bespokeCopyShare,body[data-bespoke-mode="investor"] #bespokePreviewBtn{display:none !important}
+body[data-bespoke-mode="school"] .bespoke-wrap,body[data-bespoke-mode="investor"] .bespoke-wrap{display:none !important}
+body.bespoke-preview #bespokeModulesBtn,body.bespoke-preview #bespokeCopyShare,body.bespoke-preview #bespokePreviewBtn,body.bespoke-preview #recallFab,body.bespoke-preview #recallModal{display:none !important}
+/* Emerald shell surfaces — client sidebar/order/dock + overview card titles (Commander & logo unchanged). */
+#view-overview .card-title{background:linear-gradient(90deg,#064e3b 0%,#059669 100%) !important}
+#view-overview .card-title .text-link{color:#a7f3d0 !important}
+body.clean-client-view:not(.commander-mode) .sidebar{background:linear-gradient(180deg,#022c22 0%,#064e3b 100%) !important}
+body .order-brand{background:#064e3b !important}
+body .order-brand-name{color:#a7f3d0 !important}
+body .order-brand-name span{color:#6ee7b7 !important}
+body.clean-client-view:not(.commander-mode) .client-glassbar{color:#064e3b}
+body.client-unlocked #pearlDock .pd-btn.active{background:#059669;border-color:#059669;color:#ffffff}
+.order-ready-chip.is-active,body .order-ready-chip:hover:not(:disabled){background:#059669 !important;color:#ffffff !important;border-color:#059669 !important}
+body .order-module-row:hover:not(:disabled){border-color:#059669 !important;background:#f4f7fb}
+@media (max-width:768px){body.clean-client-view .sidebar{background:linear-gradient(180deg,#022c22,#064e3b) !important}}
+
+@media (max-width:1100px){.luxury-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.hero-luxury{padding:26px 22px 22px}.hero-luxury-stats{grid-template-columns:1fr}}
+@media (max-width:620px){.luxury-grid{grid-template-columns:1fr}.hero-luxury h1{font-size:27px}}
 </style>
 </head>
 <body>
@@ -2383,14 +2486,19 @@ body:not(.client-gated) #rootCommanderBtn{display:none!important}
       setActive("home");
       setBreadcrumb("home");
       content.innerHTML = `
-        <section class="view">
-          <div class="hero">
-            <div><p class="eyebrow">Studio Workspace</p><h1>HENRY EDUTECH</h1><p class="hero-copy"><span class="lang-vi">Mở công cụ, quản lý học liệu và trình chiếu Canva trong cùng một không gian làm việc.</span><span class="lang-en">Launch tools, manage learning resources, and present Canva designs in one workspace.</span></p></div>
-            <span class="pill status-badge-emerald">${localizedText("Trạng thái: Sẵn sàng", "Status: Ready")}</span>
-          </div>
+        <section class="view" id="view-overview">
+          <section class="hero-luxury" aria-label="HENRY EDUTECH — Studio Workspace">
+            <span class="hero-luxury-badge">${localizedText("Hệ thống Sẵn sàng · Studio Workspace", "System Ready · Studio Workspace")}</span>
+            <h1>HENRY EDUTECH</h1>
+            <p class="hero-luxury-copy">${localizedText("Hệ sinh thái giáo dục tích hợp AI & IoT: studio phát âm & đầu vào tiếng Anh, phòng lab STEAM Smart Home và nền tảng B2B white-label cho trường học & đối tác.", "An AI & IoT-integrated education ecosystem: pronunciation & English input studio, Smart Home STEAM lab, and enterprise B2B white-label platform for schools & partners.")}</p>
+            <div class="hero-luxury-stats">
+              <div class="hero-luxury-stat"><b>AI Pronunciation &amp; Input Studio</b><span>${localizedText("Phát âm AI, nghe chép theo cụm & đầu vào hiểu được i+1.", "AI pronunciation, chunk-based dictation & comprehensible i+1 input.")}</span></div>
+              <div class="hero-luxury-stat"><b>Smart Home &amp; IoT STEAM Lab</b><span>${localizedText("Thí nghiệm STEAM gắn IoT, Robotics & Smart Home thực tế.", "Hands-on STEAM with IoT, Robotics & real-world Smart Home.")}</span></div>
+              <div class="hero-luxury-stat"><b>Enterprise B2B White-Label</b><span>${localizedText("Gói trường học & nhà đầu tư với thương hiệu riêng cho đối tác.", "School & investor packages with dedicated partner white-label branding.")}</span></div>
+            </div>
+          </section>
+          <div class="luxury-krashen-strip">${iconSvg("compass")}<span>${localizedText("Chuẩn sư phạm cốt lõi · Krashen i+1 — hướng tới 80–85% quen thuộc + 15–20% yếu tố mới · nghe hiểu & chunking trước phân tích", "Core Pedagogical Standard · Krashen i+1 — aiming for 80–85% familiar + 15–20% new elements · comprehension & chunking before analysis")}</span><a href="00-TAI-NGUYEN-GOC/KRASHEN-MANIFESTO.md" data-studio-doc="1">${localizedText("Đọc Manifesto", "Read the Manifesto")}</a></div>
           <div class="grid">
-            ${renderInvestorCard()}
-            ${renderCoreStandardCard()}
             <section class="card span-12 member-stories-card" aria-labelledby="memberStoriesTitle">
               <div class="member-stories-head">
                 <div>
@@ -2470,17 +2578,18 @@ body:not(.client-gated) #rootCommanderBtn{display:none!important}
               <p class="ingest-status" id="ingestStatus" role="status" aria-live="polite"></p>
               <p class="helper">Trình duyệt tải tệp đúng tên chuẩn xuống máy; hãy chọn thư mục gốc tương ứng khi lưu tệp. Dữ liệu localStorage chỉ dùng chung trong cùng hồ sơ trình duyệt.</p>
             </section>
-            <section class="card span-8">
-              <div class="card-title"><div><h2>Công cụ giảng dạy</h2><p>Mở module ngay trong khung làm việc này.</p></div><button class="text-link" id="refreshModules">Làm mới danh sách</button></div>
+            <section class="span-12" aria-labelledby="luxuryGridTitle">
+              <div class="luxury-section-head"><div><h2 id="luxuryGridTitle">${localizedText("Không gian phân hệ", "Module Territories")}</h2><p>${localizedText("Mở từng module ngay trong khung làm việc này.", "Open each module right inside this workspace.")}</p></div><button class="text-link" id="refreshModules" type="button">${localizedText("Làm mới danh sách", "Refresh list")}</button></div>
               <input id="moduleFolderPicker" type="file" webkitdirectory multiple accept=".html,.htm" hidden>
-              <div class="module-grid" id="moduleCards"></div>
+              <div id="moduleCards" class="luxury-grid"></div>
             </section>
             <section class="card span-4">
               <div class="card-title"><div><h2>Google Drive</h2><p>Trạng thái liên kết lưu trên thiết bị này.</p></div></div>
               <div class="drive-state"><span class="drive-icon">◉</span><div><strong id="driveCardStatus">Chưa cấu hình liên kết</strong><p>Liên kết thư mục chỉ là lối tắt. Đồng bộ tự động cần ứng dụng Google Drive API và xác thực OAuth.</p></div></div>
+              <details class="drive-fold"><summary>${localizedText("Cấu hình liên kết Google Drive", "Configure Google Drive link")}</summary>
               <label class="field-label" for="driveUrl">Liên kết thư mục Google Drive</label>
               <input class="text-field" id="driveUrl" type="url" placeholder="https://drive.google.com/drive/folders/...">
-              <div class="button-row"><button class="button button-primary" id="saveDrive">Lưu liên kết</button><button class="button" id="openDrive">Mở Drive</button></div>
+              <div class="button-row"><button class="button button-primary" id="saveDrive">Lưu liên kết</button><button class="button" id="openDrive">Mở Drive</button></div></details>
               <p class="helper">Không tải lên hay đồng bộ tệp tự động. Liên kết được lưu bằng localStorage của trình duyệt.</p>
             </section>
             <section class="card span-8">
@@ -2512,14 +2621,36 @@ body:not(.client-gated) #rootCommanderBtn{display:none!important}
         const key = Object.keys(bespokeModFiles).find(k => bespokeModFiles[k].toLowerCase() === module.file.toLowerCase());
         return Boolean(key && bespokeState.mods.includes(key));
       });
-      target.innerHTML = licensedModules.map(module => {
-        const icon = `<span class="module-icon">${iconSvg(module.icon)}</span>`;
-        if (module.file.toLowerCase() === "henry-live-class.html") {
-          return `<article class="module-card live-class-card">${icon}<span class="live-class-card-content"><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small><button type="button" class="button button-primary live-class-quick-open" data-open-module="${escapeHtml(module.file)}">${iconSvg("video")} <span class="lang-vi">Mở phòng học</span><span class="lang-en">Open Live Class</span></button></span></article>`;
-        }
-        return `<button class="module-card" data-open-module="${escapeHtml(module.file)}">${icon}<span><strong>${escapeHtml(module.name)}</strong><small>${escapeHtml(module.detail || module.file)}</small></span></button>`;
-      }).join("");
+      const luxuryCopy = {
+        "henry-steam-lab.html": ["STEAM English Lab", "palette", "Global STEAM & Smart Home Innovation Lab — Robotics, IoT và thí nghiệm sáng tạo gắn tiếng Anh thực tế."],
+        "henry-flashcard-app.html": ["Henry Flashcard", "cards", "Ôn từ vựng theo Unit với IPA, collocations và câu ví dụ ngữ cảnh thực tế."],
+        "henry-dictation-app.html": ["Henry Dictation", "audio", "Luyện nghe chép chính tả theo cụm — phản xạ nghe và nói tự nhiên."],
+        "henry-live-class.html": ["Live Class", "video", "Smart Google Meet Relay · Breakout & Recorder cho lớp học trực tuyến."],
+        "henry-kahoot-arena.html": ["Edutainment Arena", "trophy", "Kahoot học tập 1 chạm với timer và bảng điểm tốc độ."],
+        "henry-exam-generator.html": ["Exam Generator", "file-check", "Tạo đề, mã đề và đáp án chuẩn cấu trúc trong vài giây."],
+        "henry-student-tracker.html": ["Student & Personalization", "users", "Lộ trình riêng, gói học và báo cáo tiến độ cho từng học viên."]
+      };
+      const luxuryOrder = ["Henry-Steam-Lab.html", "Henry-Flashcard-App.html", "Henry-Dictation-App.html", "Henry-Live-Class.html", "Henry-Kahoot-Arena.html", "Henry-Exam-Generator.html", "Henry-Student-Tracker.html"];
+      const ordered = licensedModules.slice().sort((a, b) => {
+        const ia = luxuryOrder.findIndex(f => f.toLowerCase() === a.file.toLowerCase());
+        const ib = luxuryOrder.findIndex(f => f.toLowerCase() === b.file.toLowerCase());
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      const cards = ordered.map(module => {
+        const copy = luxuryCopy[module.file.toLowerCase()];
+        const key = Object.keys(bespokeModFiles).find(k => bespokeModFiles[k].toLowerCase() === module.file.toLowerCase());
+        const isOrdered = bespokeState.mode !== "commander" && Boolean(key && bespokeState.mods.includes(key));
+        const title = copy ? copy[0] : module.name;
+        const iconName = copy ? copy[1] : module.icon;
+        const detail = copy ? copy[2] : (module.detail || module.file);
+        return `<button type="button" class="luxury-card${isOrdered ? " is-ordered" : ""}" data-open-module="${escapeHtml(module.file)}" title="${escapeHtml(title)}"><span class="luxury-card-icon">${iconSvg(iconName)}</span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail)}</small><span class="luxury-card-cta">${localizedText("Mở không gian", "Open workspace")} →</span></button>`;
+      });
+      const vaultAllowed = bespokeState.mode === "commander" || bespokeState.mods.includes("resources");
+      const vaultCard = vaultAllowed ? `<button type="button" class="luxury-card" data-open-vault="1" title="Digital Resource Vault"><span class="luxury-card-icon">${iconSvg("book-open")}</span><strong>Digital Resource Vault</strong><small>${localizedText("Kho học liệu số đã chuẩn hóa — tệp, link Canva/Drive và ghi chú.", "Standardized digital resource vault — files, Canva/Drive links and notes.")}</small><span class="luxury-card-cta">${localizedText("Mở kho lưu trữ", "Open vault")} →</span></button>` : "";
+      target.innerHTML = cards.join("") + vaultCard;
       target.querySelectorAll("[data-open-module]").forEach(button => bindInstantTap(button, () => openModule(button.dataset.openModule)));
+      const vaultBtn = target.querySelector("[data-open-vault]");
+      if (vaultBtn) bindInstantTap(vaultBtn, () => renderResources());
     }
 
     function bindMemberStories() {
