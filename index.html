@@ -341,6 +341,37 @@
     .bespoke-share-input { flex:1; min-width:0; padding:8px 10px; border:1px solid #0d9488; border-radius:8px; color:#0f766e; background:#f0fdfa; font-size:10px; font-weight:700; }
     .bespoke-share-input:focus { outline:2px solid #5eead4; }
     .bespoke-share-input.is-ready { border-width:2px; box-shadow:0 0 0 3px #99f6e433; }
+    /* Commander protection: custom PIN, recovery, quick-lock, backup */
+    .commander-pin-forgot{display:block;margin:6px auto 0;padding:2px 6px;border:0;background:none;color:#059669;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .commander-pin-recovery{margin-top:10px;padding:10px;border:1px dashed #059669;border-radius:10px;background:#ecfdf5;text-align:left}
+    .commander-pin-recovery[hidden]{display:none!important}
+    .commander-pin-recovery p{margin:0 0 8px;font-size:11px;line-height:1.5;color:#064e3b}
+    .commander-pin-recovery .bespoke-name{width:100%;box-sizing:border-box;margin:0 0 8px}
+    .commander-pin-hint{display:none;margin-top:8px;font-size:11px;font-weight:800;color:#065f46}
+    .commander-pin-hint.show{display:block}
+    .commander-security-box{margin-top:10px;padding:10px;border:1px solid #a7f3d0;border-radius:10px;background:#fff}
+    .commander-security-box h4{margin:0 0 8px;color:#064e3b;font-size:11px}
+    .commander-security-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .commander-security-grid .bespoke-name{width:100%;box-sizing:border-box;margin:3px 0 0}
+    .commander-security-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .commander-security-msg{min-height:14px;margin:6px 0 0;font-size:10px;font-weight:800;color:#065f46}
+    .commander-security-msg.is-error{color:#b91c1c}
+    .commander-quick-lock{display:inline-flex;align-items:center;gap:6px;height:38px;min-height:38px;padding:0 12px;border:1px solid #064e3b;border-radius:999px;background:#064e3b;color:#fff;font-size:12px;font-weight:850;white-space:nowrap;cursor:pointer;line-height:1.2}
+    .commander-quick-lock:hover{background:#059669;border-color:#059669}
+    .commander-quick-lock .lock-hint{font-size:9px;font-weight:750;color:#a7f3d0}
+    body.clean-view .commander-quick-lock,body.clean-client-view .commander-quick-lock,body.bespoke-preview .commander-quick-lock{display:none!important}
+    body.commander-locked .app,body.commander-locked #exitPreviewBtn{visibility:hidden!important}
+    .commander-lock-screen{position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#064e3b,#059669);color:#fff;text-align:center}
+    body.commander-locked .commander-lock-screen{display:flex}
+    .commander-lock-screen .lock-card{width:min(420px,100%);padding:24px;border:1px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(6,78,59,.92);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+    .commander-lock-screen h3{margin:10px 0 6px;font-size:18px}
+    .commander-lock-screen p{margin:0 0 14px;color:#d1fae5;font-size:13px;line-height:1.6}
+    .henry-backup-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#064e3b;font-size:11px;font-weight:850;cursor:pointer;white-space:nowrap}
+    .henry-backup-btn:hover{background:#d1fae5}
+    .henry-backup-btn.is-primary{background:#059669;color:#fff}
+    .henry-backup-btn.is-primary:hover{background:#047857}
+    .gate-renewal-btn{margin-top:10px}
+    .device-lock-note{margin-top:8px;font-size:10px;color:#64748b;line-height:1.5;word-break:break-all}
     .bespoke-copy-mini { flex:0 0 auto; padding:0 14px; border:1px solid #0d9488; border-radius:8px; color:#fff; background:#0d9488; font-size:10px; font-weight:850; cursor:pointer; }
     .bespoke-copy-mini:hover { background:#0f766e; }
     .bespoke-generated-link { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 32px 0; padding:12px 16px; border:2px solid #14b8a6; border-radius:12px; background:#ccfbf1; color:#134e4a; box-shadow:0 6px 20px rgba(20,184,166,.25); }
@@ -863,6 +894,14 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
         <h3 id="commanderPinTitle">Commander Return</h3>
         <p><span class="lang-vi">Nhập mã PIN Admin để khôi phục toàn hệ thống.</span><span class="lang-en">Enter the Admin PIN to restore the full workspace.</span></p>
         <input class="commander-pin-input" id="commanderPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••••" aria-label="Admin PIN">
+        <div class="commander-pin-hint" id="commanderPinHint"></div>
+        <button class="commander-pin-forgot" id="commanderPinForgotBtn" type="button"><span class="lang-vi">Quên mã PIN?</span><span class="lang-en">Forgot PIN?</span></button>
+        <div class="commander-pin-recovery" id="commanderPinRecovery" hidden>
+          <p><span class="lang-vi">Gợi ý của bạn sẽ hiện bên dưới. Hoặc nhập Mã khôi phục khẩn cấp đã đặt trong Customize để đặt lại PIN về <b>8888</b>.</span><span class="lang-en">Your hint will show below. Or enter the Emergency Recovery Code set in Customize to reset the PIN to <b>8888</b>.</span></p>
+          <label class="flabel" for="commanderPinRecoveryInput"><span class="lang-vi">Mã khôi phục khẩn cấp</span><span class="lang-en">Emergency Recovery Code</span></label>
+          <input class="bespoke-name" id="commanderPinRecoveryInput" type="text" autocomplete="off" maxlength="40" placeholder="••••••••">
+          <button class="button button-primary" id="commanderPinResetBtn" type="button" style="width:100%"><span class="lang-vi">Đặt lại PIN về 8888</span><span class="lang-en">Reset PIN to 8888</span></button>
+        </div>
         <div class="commander-pin-error" id="commanderPinError" role="alert"></div>
         <div class="commander-pin-actions">
           <button class="button" id="commanderPinCancel" type="button"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button>
@@ -923,6 +962,23 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
                 <div class="pwd-wrap"><input class="bespoke-name has-eye" id="bespokeCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••"><button type="button" class="pwd-eye" data-pwd-eye="bespokeCode" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eye-on-line" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="eye-on-line" cx="12" cy="12" r="3"/><path class="eye-off-line" d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path class="eye-off-line" d="M6.61 6.61A13.15 13.15 0 0 0 2 12s3.6 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line class="eye-off-line" x1="2" y1="2" x2="22" y2="22"/><path class="eye-off-line" d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></div>
                 <p class="helper"><span class="lang-vi">Tùy chọn — để trống để mở 1 chạm, hoặc đặt mã riêng cho từng học viên. Mã được đóng gói vào link chia sẻ.</span><span class="lang-en">Optional — leave empty for one-tap unlock, or set a private code per learner. The code is packed into the share link.</span></p></div>
               </div>
+              <div class="commander-security-box" id="commanderSecurityBox">
+                <h4><span class="lang-vi">🔐 Đổi Mã PIN Chỉ Huy &amp; Sao Lưu 1-Chạm</span><span class="lang-en">🔐 Change Commander PIN &amp; 1-Click Backup</span></h4>
+                <div class="commander-security-grid">
+                  <div><label class="flabel" for="commanderNewPin"><span class="lang-vi">Mã PIN mới (4–6 số)</span><span class="lang-en">New PIN (4–6 digits)</span></label>
+                  <input class="bespoke-name" id="commanderNewPin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="8888"></div>
+                  <div><label class="flabel" for="commanderPinHintInput"><span class="lang-vi">Gợi ý / Mã khôi phục khẩn cấp</span><span class="lang-en">Hint / Emergency Recovery Code</span></label>
+                  <input class="bespoke-name" id="commanderPinHintInput" type="text" autocomplete="off" maxlength="40" placeholder="8888"></div>
+                </div>
+                <p class="helper"><span class="lang-vi">Mặc định khởi đầu PIN &amp; mã khôi phục đều là <b>8888</b>, lưu cục bộ trên thiết bị này. Đặt gợi ý riêng (VD: ngày sinh con) để tự cứu khi quên PIN.</span><span class="lang-en">Initial PIN &amp; recovery code default to <b>8888</b>, stored locally on this device. Set a personal hint (e.g. a birth date) to self-recover.</span></p>
+                <div class="commander-security-actions">
+                  <button class="button button-primary" id="commanderSavePinBtn" type="button"><span class="lang-vi">Lưu Mã PIN</span><span class="lang-en">Save PIN</span></button>
+                  <button class="henry-backup-btn is-primary" id="henryBackupBtn" type="button"><span class="lang-vi">Tải Bản Sao Lưu (.JSON)</span><span class="lang-en">Download Backup (.JSON)</span></button>
+                  <button class="henry-backup-btn" id="henryRestoreBtn" type="button"><span class="lang-vi">Khôi Phục Dữ Liệu</span><span class="lang-en">Restore Data</span></button>
+                  <input id="henryRestoreFile" type="file" accept=".json,application/json" hidden>
+                </div>
+                <p class="commander-security-msg" id="commanderSecurityMsg" role="status" aria-live="polite"></p>
+              </div>
             </div>
             <div class="bespoke-panel-actions">
               <div class="bespoke-share-row">
@@ -942,6 +998,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
           </section>
           </div>
           <span class="audience-group-badge" id="audienceGroupBadge" hidden role="status" aria-live="polite"><span class="aud-ind"><span class="lang-vi">Học phần Cá nhân hóa</span><span class="lang-en">Personal Learning</span></span><span class="aud-ent"><span class="lang-vi">Không gian Đối tác &amp; Trình diễn</span><span class="lang-en">Enterprise &amp; Partner Showcase</span></span></span>
+          <button class="commander-quick-lock" id="commanderQuickLockBtn" type="button" title="Khóa Nhanh — Alt + L"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg><span class="lang-vi">Khóa Nhanh</span><span class="lang-en">Quick Lock</span><span class="lock-hint">Alt + L</span></button>
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
         </div>
       </header>
@@ -950,6 +1007,23 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
     </div>
   </div>
   <button class="exit-preview-btn" id="exitPreviewBtn" type="button" hidden title="Quay về Tổng Hành Dinh — Commander"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg> Exit Preview -&gt; Back to Commander</button>
+  <div class="commander-lock-screen" id="commanderLockScreen" role="dialog" aria-modal="true" aria-labelledby="commanderLockTitle">
+    <div class="lock-card">
+      <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:34px;height:34px;color:#a7f3d0"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg>
+      <h3 id="commanderLockTitle"><span class="lang-vi">Tổng Hành Dinh Đã Khóa</span><span class="lang-en">Headquarters Locked</span></h3>
+      <p><span class="lang-vi">Nhập Mã PIN Chỉ Huy để tiếp tục. Màn hình tự khóa sau 15 phút không thao tác — phím tắt: <b>Alt + L</b>.</span><span class="lang-en">Enter the Commander PIN to continue. Auto-locks after 15 minutes idle — shortcut: <b>Alt + L</b>.</span></p>
+      <input class="commander-pin-input" id="commanderLockPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••" aria-label="Commander PIN" style="width:100%;box-sizing:border-box;margin:0 0 10px">
+      <div class="commander-pin-error" id="commanderLockPinError" role="alert" style="color:#fecaca;min-height:18px"></div>
+      <button class="button button-primary" id="commanderLockUnlockBtn" type="button" style="width:100%;background:#ffffff;color:#064e3b;border-color:#ffffff"><span class="lang-vi">Mở Khóa</span><span class="lang-en">Unlock</span></button>
+      <button class="commander-pin-forgot" id="commanderLockForgotBtn" type="button" style="color:#a7f3d0"><span class="lang-vi">Quên mã PIN?</span><span class="lang-en">Forgot PIN?</span></button>
+      <div class="commander-pin-recovery" id="commanderLockRecovery" hidden style="background:#ffffff">
+        <p><span class="lang-vi">Nhập Mã khôi phục khẩn cấp để đặt lại PIN về <b>8888</b>.</span><span class="lang-en">Enter the Emergency Recovery Code to reset the PIN to <b>8888</b>.</span></p>
+        <input class="bespoke-name" id="commanderLockRecoveryInput" type="text" autocomplete="off" maxlength="40" placeholder="••••••••">
+        <button class="button button-primary" id="commanderLockResetBtn" type="button" style="width:100%"><span class="lang-vi">Đặt lại PIN về 8888</span><span class="lang-en">Reset PIN to 8888</span></button>
+      </div>
+      <div class="commander-pin-hint" id="commanderLockHint" style="color:#d1fae5"></div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog id="onboardingModal" class="recall-modal" hidden aria-label="Onboarding"><h3><span class="lang-vi">Chào mừng bạn đến với HENRY EDUTECH</span><span class="lang-en">Welcome to HENRY EDUTECH</span></h3><p><span class="lang-vi">Vui lòng điền thông tin để tiếp tục:</span><span class="lang-en">Please fill in the information to continue:</span></p><form id="onboardingForm" class="bespoke-form"><div class="ob-row"><label class="ob-label"><span class="lang-vi">Họ và tên</span><span class="lang-en">Full name</span></label><input class="ob-input" type="text" id="onboardingName" required aria-required="true" placeholder="Nhập họ và tên..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Vai trò</span><span class="lang-en">Role</span></label><select class="ob-select" id="onboardingRole"><option value="student"><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></option><option value="parent"><span class="lang-vi">Phụ huynh</span><span class="lang-en">Parent</span></option><option value="partner"><span class="lang-vi">Đối tác</span><span class="lang-en">Partner</span></option><option value="investor"><span class="lang-vi">Nhà đầu tư</span><span class="lang-en">Investor</span></option></select></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Zalo / Số điện thoại</span><span class="lang-en">Zalo / Phone</span></label><input class="ob-input" type="tel" id="onboardingContact" placeholder="Nhập Zalo ID hoặc số điện thoại..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Mã truy cập / Mã lớp</span><span class="lang-en">Access code / Class code</span></label><input class="ob-input" type="text" id="onboardingClassCode" placeholder="(Tùy chọn)"></div><div class="ob-actions"><button type="button" class="ob-cancel"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button><button type="submit" class="ob-apply"><span class="lang-vi">Tiếp tục</span><span class="lang-en">Continue</span></button></div></dialog>
   <script src="henry-i18n.js"></script>
@@ -1150,9 +1224,88 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
         if (!licensed) button.setAttribute("aria-hidden", "true"); else button.removeAttribute("aria-hidden");
       });
     }
-    const COMMANDER_PIN = "8888";
+    const COMMANDER_PIN_DEFAULT = "8888";
+    const COMMANDER_PIN_KEY = "henry_commander_pin";
+    const COMMANDER_RECOVERY_KEY = "henry_commander_recovery_code";
     const COMMANDER_ADMIN_KEY = "henry_commander_admin";
+    const COMMANDER_AUTOLOCK_MS = 15 * 60 * 1000;
+    let commanderIdleTimer = null;
+    let commanderIsLocked = false;
+    function getCommanderPin() { try { const p = String(localStorage.getItem(COMMANDER_PIN_KEY) || "").trim(); return /^\d{4,6}$/.test(p) ? p : COMMANDER_PIN_DEFAULT; } catch (e) { return COMMANDER_PIN_DEFAULT; } }
+    function getCommanderRecoveryCode() { try { return String(localStorage.getItem(COMMANDER_RECOVERY_KEY) || "").trim() || COMMANDER_PIN_DEFAULT; } catch (e) { return COMMANDER_PIN_DEFAULT; } }
+    function setCommanderPin(pin, recovery) {
+      const p = String(pin || "").trim();
+      if (!/^\d{4,6}$/.test(p)) return { ok: false, error: document.documentElement.lang === "en" ? "PIN must be 4–6 digits." : "Mã PIN phải gồm 4–6 chữ số." };
+      try {
+        localStorage.setItem(COMMANDER_PIN_KEY, p);
+        const r = String(recovery === undefined ? getCommanderRecoveryCode() : recovery || "").trim();
+        if (r) localStorage.setItem(COMMANDER_RECOVERY_KEY, r.slice(0, 40)); else localStorage.removeItem(COMMANDER_RECOVERY_KEY);
+      } catch (e) { return { ok: false, error: document.documentElement.lang === "en" ? "Could not save on this device." : "Không lưu được trên thiết bị này." }; }
+      return { ok: true };
+    }
+    function resetCommanderPinViaRecovery(entered) {
+      const code = String(entered || "").trim();
+      const expected = getCommanderRecoveryCode();
+      if (!code || !expected || code !== expected) return false;
+      try { localStorage.setItem(COMMANDER_PIN_KEY, COMMANDER_PIN_DEFAULT); } catch (e) { return false; }
+      return true;
+    }
+    function showCommanderPinHint(hintEl) {
+      if (!hintEl) return;
+      const hint = getCommanderRecoveryCode();
+      hintEl.textContent = (document.documentElement.lang === "en" ? "Your hint / recovery code: " : "Gợi ý / mã khôi phục của bạn: ") + hint;
+      hintEl.classList.add("show");
+    }
     function isCommanderAdmin() { try { return sessionStorage.getItem(COMMANDER_ADMIN_KEY) === "1"; } catch (e) { return false; } }
+    function isCommanderSurfaceActive() {
+      try {
+        if (commanderIsLocked) return false;
+        if (bespokePreviewActive) return false;
+        return readBespokeState().mode === "commander" && !document.body.classList.contains("clean-client-view");
+      } catch (e) { return false; }
+    }
+    function armCommanderIdleLock() {
+      if (commanderIdleTimer) window.clearTimeout(commanderIdleTimer);
+      commanderIdleTimer = window.setTimeout(() => { if (isCommanderSurfaceActive()) lockCommanderHQ(); }, COMMANDER_AUTOLOCK_MS);
+    }
+    function lockCommanderHQ() {
+      if (!isCommanderSurfaceActive() && !commanderIsLocked) return;
+      commanderIsLocked = true;
+      document.body.classList.add("commander-locked");
+      try { sessionStorage.removeItem(COMMANDER_ADMIN_KEY); } catch (e) {}
+      const inp = document.getElementById("commanderLockPinInput");
+      if (inp) { inp.value = ""; window.setTimeout(() => { try { inp.focus(); } catch (e) {} }, 30); }
+      const err = document.getElementById("commanderLockPinError"); if (err) err.textContent = "";
+      const rec = document.getElementById("commanderLockRecovery"); if (rec) rec.hidden = true;
+      const hint = document.getElementById("commanderLockHint"); if (hint) { hint.textContent = ""; hint.classList.remove("show"); }
+      if (commanderIdleTimer) window.clearTimeout(commanderIdleTimer);
+    }
+    function unlockCommanderHQ() {
+      commanderIsLocked = false;
+      document.body.classList.remove("commander-locked");
+      const inp = document.getElementById("commanderLockPinInput"); if (inp) inp.value = "";
+      const err = document.getElementById("commanderLockPinError"); if (err) err.textContent = "";
+      armCommanderIdleLock();
+    }
+    function submitCommanderLockPin() {
+      const i = document.getElementById("commanderLockPinInput");
+      const e = document.getElementById("commanderLockPinError");
+      if (i && i.value.trim() === getCommanderPin()) { unlockCommanderHQ(); showToast(document.documentElement.lang === "en" ? "Commander unlocked." : "Đã mở khóa Tổng Hành Dinh."); return; }
+      if (e) e.textContent = document.documentElement.lang === "en" ? "Incorrect PIN. Please try again." : "Mã PIN chưa đúng. Vui lòng thử lại.";
+      if (i) { i.select(); i.focus(); }
+    }
+    function resetCommanderLockPin() {
+      const i = document.getElementById("commanderLockRecoveryInput");
+      const e = document.getElementById("commanderLockPinError");
+      if (resetCommanderPinViaRecovery(i ? i.value : "")) {
+        if (i) i.value = "";
+        unlockCommanderHQ();
+        showToast(document.documentElement.lang === "en" ? "PIN reset to 8888. Please change it in Customize." : "Đã đặt lại PIN về 8888. Hãy đổi lại trong Customize.");
+        return;
+      }
+      if (e) e.textContent = document.documentElement.lang === "en" ? "Incorrect recovery code." : "Mã khôi phục chưa đúng.";
+      if (i) { i.focus(); i.select(); }
+    }
     function closeCommanderPin() {
       const m = document.getElementById("commanderPinModal");
       if (m) m.hidden = true;
@@ -1160,6 +1313,12 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       if (i) i.value = "";
       const e = document.getElementById("commanderPinError");
       if (e) e.textContent = "";
+      const rec = document.getElementById("commanderPinRecovery");
+      if (rec) rec.hidden = true;
+      const recInp = document.getElementById("commanderPinRecoveryInput");
+      if (recInp) recInp.value = "";
+      const hint = document.getElementById("commanderPinHint");
+      if (hint) { hint.textContent = ""; hint.classList.remove("show"); }
     }
     function syncExitPreviewButton() {
       const btn = document.getElementById("exitPreviewBtn");
@@ -1252,17 +1411,49 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
     function submitCommanderPin() {
       const i = document.getElementById("commanderPinInput");
       const e = document.getElementById("commanderPinError");
-      if (i && i.value.trim() === COMMANDER_PIN) { restoreCommanderMode(); return; }
+      if (i && i.value.trim() === getCommanderPin()) { restoreCommanderMode(); return; }
       if (e) e.textContent = document.documentElement.lang === "en" ? "Incorrect PIN. Please try again." : "Mã PIN chưa đúng. Vui lòng thử lại.";
       if (i) { i.select(); i.focus(); }
     }
+    function resetCommanderPinFromModal() {
+      const i = document.getElementById("commanderPinRecoveryInput");
+      const e = document.getElementById("commanderPinError");
+      if (resetCommanderPinViaRecovery(i ? i.value : "")) {
+        if (i) i.value = "";
+        showToast(document.documentElement.lang === "en" ? "PIN reset to 8888. You are back in Commander." : "Đã đặt lại PIN về 8888. Bạn đã về Tổng Hành Dinh.");
+        restoreCommanderMode();
+        return;
+      }
+      if (e) e.textContent = document.documentElement.lang === "en" ? "Incorrect recovery code." : "Mã khôi phục chưa đúng.";
+      if (i) { i.focus(); i.select(); }
+    }
+    function toggleCommanderPinRecovery() {
+      const rec = document.getElementById("commanderPinRecovery");
+      if (rec) rec.hidden = !rec.hidden;
+      showCommanderPinHint(document.getElementById("commanderPinHint"));
+      const inp = document.getElementById("commanderPinRecoveryInput");
+      if (inp && rec && !rec.hidden) window.setTimeout(() => { try { inp.focus(); } catch (e) {} }, 30);
+    }
     document.addEventListener("keydown", event => {
+      if (commanderIsLocked) {
+        if (event.altKey && (event.key === "l" || event.key === "L")) { event.preventDefault(); submitCommanderLockPin(); }
+        return;
+      }
       if (event.altKey && !event.ctrlKey && !event.metaKey && (event.key === "h" || event.key === "H")) {
         event.preventDefault();
         requestCommanderReturn();
       }
+      if (event.altKey && !event.ctrlKey && !event.metaKey && (event.key === "l" || event.key === "L")) {
+        event.preventDefault();
+        if (isCommanderSurfaceActive()) lockCommanderHQ();
+        return;
+      }
       if (event.key === "Escape") closeCommanderPin();
     });
+    ["pointerdown", "keydown", "touchstart", "wheel"].forEach(type => {
+      document.addEventListener(type, () => { if (isCommanderSurfaceActive()) armCommanderIdleLock(); }, { passive: true });
+    });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && isCommanderSurfaceActive()) armCommanderIdleLock(); });
     document.addEventListener("DOMContentLoaded", () => {
       const b = document.getElementById("commanderReturnBtn");
       if (b) b.addEventListener("click", requestCommanderReturn);
@@ -1284,7 +1475,136 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       if (pin) pin.addEventListener("keydown", ev => { if (ev.key === "Enter") submitCommanderPin(); });
       const modal = document.getElementById("commanderPinModal");
       if (modal) modal.addEventListener("click", ev => { if (ev.target === modal) closeCommanderPin(); });
+      const forgot = document.getElementById("commanderPinForgotBtn");
+      if (forgot) forgot.addEventListener("click", toggleCommanderPinRecovery);
+      const resetBtn = document.getElementById("commanderPinResetBtn");
+      if (resetBtn) resetBtn.addEventListener("click", resetCommanderPinFromModal);
+      const recInp = document.getElementById("commanderPinRecoveryInput");
+      if (recInp) recInp.addEventListener("keydown", ev => { if (ev.key === "Enter") resetCommanderPinFromModal(); });
+      const quickLock = document.getElementById("commanderQuickLockBtn");
+      if (quickLock) quickLock.addEventListener("click", () => { if (isCommanderSurfaceActive()) lockCommanderHQ(); });
+      const lockInp = document.getElementById("commanderLockPinInput");
+      if (lockInp) lockInp.addEventListener("keydown", ev => { if (ev.key === "Enter") submitCommanderLockPin(); });
+      const lockBtn = document.getElementById("commanderLockUnlockBtn");
+      if (lockBtn) lockBtn.addEventListener("click", submitCommanderLockPin);
+      const lockForgot = document.getElementById("commanderLockForgotBtn");
+      if (lockForgot) lockForgot.addEventListener("click", () => {
+        const rec = document.getElementById("commanderLockRecovery");
+        if (rec) rec.hidden = !rec.hidden;
+        showCommanderPinHint(document.getElementById("commanderLockHint"));
+      });
+      const lockReset = document.getElementById("commanderLockResetBtn");
+      if (lockReset) lockReset.addEventListener("click", resetCommanderLockPin);
+      const lockRecInp = document.getElementById("commanderLockRecoveryInput");
+      if (lockRecInp) lockRecInp.addEventListener("keydown", ev => { if (ev.key === "Enter") resetCommanderLockPin(); });
+      bindCommanderSecurityPanel();
+      armCommanderIdleLock();
     });
+    function commanderSecurityMsg(text, isError) {
+      const el = document.getElementById("commanderSecurityMsg");
+      if (!el) return;
+      el.textContent = text || "";
+      el.classList.toggle("is-error", Boolean(isError));
+    }
+    function bindCommanderSecurityPanel() {
+      const hintInput = document.getElementById("commanderPinHintInput");
+      if (hintInput && !hintInput.value) hintInput.value = getCommanderRecoveryCode();
+      const saveBtn = document.getElementById("commanderSavePinBtn");
+      if (saveBtn) saveBtn.addEventListener("click", () => {
+        const pinEl = document.getElementById("commanderNewPin");
+        const pin = pinEl ? pinEl.value.trim() : "";
+        const recovery = hintInput ? hintInput.value.trim() : getCommanderRecoveryCode();
+        const isEn = document.documentElement.lang === "en";
+        const res = setCommanderPin(pin, recovery);
+        if (!res.ok) { commanderSecurityMsg(res.error, true); if (pinEl) pinEl.focus(); return; }
+        if (pinEl) pinEl.value = "";
+        commanderSecurityMsg(isEn ? "PIN saved on this device." : "Đã lưu Mã PIN trên thiết bị này.", false);
+        showToast(isEn ? "Commander PIN saved." : "Đã lưu Mã PIN Chỉ Huy.");
+        armCommanderIdleLock();
+      });
+      const backupBtn = document.getElementById("henryBackupBtn");
+      if (backupBtn) backupBtn.addEventListener("click", downloadHenryBackupJson);
+      const restoreBtn = document.getElementById("henryRestoreBtn");
+      const restoreFile = document.getElementById("henryRestoreFile");
+      if (restoreBtn && restoreFile) restoreBtn.addEventListener("click", () => restoreFile.click());
+      if (restoreFile) restoreFile.addEventListener("change", () => restoreHenryBackupJson(restoreFile));
+    }
+    const henryBackupStorageKeys = [
+      ...cloudSyncStorageKeys,
+      "henry_users_db", "henry_submissions_db", "henry_recall_tickets", "henry_recall_seen_count",
+      "henry_bespoke_config", "henry_unlocked_units", "henry_flashcard_admin_data",
+      "henry-drive-folder-url", "henry-language", "henry_member_stories",
+      COMMANDER_PIN_KEY, COMMANDER_RECOVERY_KEY,
+      ...Object.values(bespokeKeys)
+    ];
+    function collectHenryBackupData() {
+      const storage = {};
+      const seen = new Set();
+      henryBackupStorageKeys.forEach(key => {
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        try { const v = localStorage.getItem(key); if (v !== null) storage[key] = v; } catch (e) {}
+      });
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || seen.has(k)) continue;
+          if (/^henry[/_-]/i.test(k) || /^henry-/i.test(k)) { try { const v = localStorage.getItem(k); if (v !== null) storage[k] = v; } catch (e) {} }
+        }
+      } catch (e) {}
+      return storage;
+    }
+    function downloadHenryBackupJson() {
+      const storage = collectHenryBackupData();
+      const bundle = {
+        app: "HENRY EDUTECH — Studio Workspace",
+        schemaVersion: 1,
+        kind: "henry-full-backup",
+        exportedAt: new Date().toISOString(),
+        storage
+      };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      a.href = url;
+      a.download = `henry-backup-${stamp}.json`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+      commanderSecurityMsg(document.documentElement.lang === "en" ? "Backup downloaded." : "Đã tải bản sao lưu.", false);
+      showToast(document.documentElement.lang === "en" ? "Backup downloaded (.JSON)." : "Đã tải Bản Sao Lưu (.JSON).");
+    }
+    async function restoreHenryBackupJson(fileInput) {
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const isEn = document.documentElement.lang === "en";
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        const storage = (data && data.storage && typeof data.storage === "object") ? data.storage : (data && typeof data.storage === "undefined" && data && typeof data === "object" ? data : null);
+        if (!storage || typeof storage !== "object" || Array.isArray(storage)) throw new Error("bad-format");
+        const ok = window.confirm(isEn ? "Restore this backup? Current data on this device will be overwritten." : "Khôi phục bản sao lưu này? Dữ liệu hiện tại trên thiết bị sẽ bị ghi đè.");
+        if (!ok) { fileInput.value = ""; return; }
+        let restored = 0;
+        Object.keys(storage).forEach(key => {
+          if (typeof key !== "string" || !key || key.length > 200) return;
+          const val = storage[key];
+          if (val === null) { try { localStorage.removeItem(key); } catch (e) {} return; }
+          const str = typeof val === "string" ? val : JSON.stringify(val);
+          try { localStorage.setItem(key, str); restored++; } catch (e) {}
+        });
+        fileInput.value = "";
+        commanderSecurityMsg((isEn ? "Restored " : "Đã khôi phục ") + restored + (isEn ? " items. Reloading…" : " mục. Đang tải lại…"), false);
+        showToast(isEn ? "Data restored. Reloading…" : "Đã khôi phục dữ liệu. Đang tải lại…");
+        window.setTimeout(() => window.location.reload(), 600);
+      } catch (e) {
+        fileInput.value = "";
+        commanderSecurityMsg(isEn ? "Invalid backup file. Please choose the .JSON exported above." : "Tệp sao lưu không hợp lệ. Hãy chọn đúng tệp .JSON đã tải.", true);
+        showToast(isEn ? "Could not restore backup." : "Không khôi phục được bản sao lưu.");
+      }
+    }
     function buildBespokeUrl(state) {
       // Clean share URL from origin + pathname only (current query/hash dropped),
       // so Admin's own URL params never leak into the client link:
@@ -1338,6 +1658,9 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
           tier: p.has("tier") ? sanitizeBespokeTier(p.get("tier")) : prev.tier,
           code: p.has("code") ? (p.get("code") || "").trim().slice(0, 40) : prev.code
         });
+        if (isClientLink && mode !== "commander") {
+          try { getHenryDeviceId(); bindHenryDeviceToLink(readBespokeState()); } catch (e) {}
+        }
       } catch (error) { console.warn("Không đọc được Bespoke URL:", error); }
     }
     const defaultModules = [
@@ -2337,8 +2660,39 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       const isEnglish = document.documentElement.lang === "en";
       showToast(isEnglish ? "Previewing student view — press Exit Preview -> Back to Commander to return." : "Đang xem thử giao diện học viên — bấm Exit Preview -> Back to Commander để quay về Tổng Hành Dinh.");
     }
+    const HENRY_DEVICE_ID_KEY = "henry_device_id";
+    const HENRY_DEVICE_BIND_KEY = "henry_device_bind";
+    function getHenryDeviceId() {
+      try {
+        let id = String(localStorage.getItem(HENRY_DEVICE_ID_KEY) || "").trim();
+        if (!id) {
+          id = "DEV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+          localStorage.setItem(HENRY_DEVICE_ID_KEY, id);
+        }
+        return id;
+      } catch (e) { return "DEV-UNKNOWN"; }
+    }
+    function henryLinkDeviceKey(state) {
+      const s = state || {};
+      return [s.mode || "", s.name || "", s.exp || "", sanitizeBespokeTier(s.tier)].join("|");
+    }
+    function bindHenryDeviceToLink(state) {
+      try {
+        const s = state || readBespokeState();
+        if (!s || s.mode === "commander") return getHenryDeviceId();
+        const deviceId = getHenryDeviceId();
+        const linkKey = henryLinkDeviceKey(s);
+        let binds = {};
+        try { const raw = localStorage.getItem(HENRY_DEVICE_BIND_KEY); binds = raw ? JSON.parse(raw) : {}; if (!binds || typeof binds !== "object" || Array.isArray(binds)) binds = {}; } catch (e) { binds = {}; }
+        if (!binds[linkKey]) binds[linkKey] = { deviceId, firstSeenAt: new Date().toISOString(), exp: s.exp || "" };
+        else binds[linkKey].lastSeenAt = new Date().toISOString();
+        localStorage.setItem(HENRY_DEVICE_BIND_KEY, JSON.stringify(binds));
+        return deviceId;
+      } catch (e) { return getHenryDeviceId(); }
+    }
     function renderExpiryGate() {
       const state = readBespokeState();
+      const deviceId = bindHenryDeviceToLink(state);
       content.innerHTML = `<section class="view"><div class="gate-card">
         <p class="eyebrow">${localizedText("Truy cập đã hết hạn", "Access Expired")}</p>
         <h2>${localizedText("Liên kết truy cập đã hết thời hạn sử dụng", "This access link has expired")}</h2>
@@ -2352,7 +2706,9 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
           <input class="text-field" id="gateUnlockCode" type="password" maxlength="40" autocomplete="off" placeholder="••••••••" aria-label="Activation Code">
           <button class="button button-primary" type="submit">${localizedText("Mở khóa", "Unlock")}</button>
         </form>
-        <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
+        <p class="gate-msg" id="gateMsg" role="status" aria-live="polite">${localizedText("Liên kết này đã được gắn với thiết bị của bạn (mã bên dưới). Khi gia hạn, Admin sẽ cấp link mới đúng thiết bị này — vui lòng không chia sẻ link cho người khác.", "This link is bound to your device (code below). On renewal Admin will issue a new link for this device — please do not share the link with others.")}</p>
+        <button class="button button-primary gate-renewal-btn" id="gateRenewalBtn" type="button">${localizedText("Gửi Yêu Cầu Gia Hạn", "Send Renewal Request")}</button>
+        <p class="device-lock-note">${localizedText("Mã thiết bị", "Device ID")}: <b>${escapeHtml(deviceId)}</b> · ${localizedText("Hết hạn", "Expires")}: ${escapeHtml(state.exp || "—")}</p>
       </div></section>`;
       document.getElementById("gateUnlockForm").addEventListener("submit", (event) => {
         event.preventDefault();
@@ -2365,6 +2721,36 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
         } else {
           msg.textContent = document.documentElement.lang === "en" ? "Invalid unlock code. Please check again or contact Admin." : "Mã mở khóa chưa đúng. Vui lòng kiểm tra lại hoặc liên hệ Admin.";
         }
+      });
+      const renewalBtn = document.getElementById("gateRenewalBtn");
+      if (renewalBtn) renewalBtn.addEventListener("click", async () => {
+        const isEn = document.documentElement.lang === "en";
+        const msg = document.getElementById("gateMsg");
+        const payload = {
+          type: "henry:renewal-request",
+          studentName: state.name || "",
+          persona: bespokePersonaLabels[state.mode] || state.mode || "",
+          tier: sanitizeBespokeTier(state.tier),
+          exp: state.exp || "",
+          deviceId,
+          message: (isEn ? "Renewal request" : "Yêu cầu gia hạn") + " · " + (state.name || "") + " · " + deviceId,
+          requestedAt: new Date().toISOString()
+        };
+        try {
+          const raw = localStorage.getItem("henry_recall_tickets");
+          const list = raw ? JSON.parse(raw) : [];
+          const arr = Array.isArray(list) ? list : [];
+          arr.push({ id: "R-" + Date.now(), message: payload.message, module: "Renewal Request", name: state.name || "", role: state.mode || "", persona: payload.persona, device: deviceId, createdAt: payload.requestedAt, status: "renewal" });
+          localStorage.setItem("henry_recall_tickets", JSON.stringify(arr.slice(-200)));
+        } catch (e) {}
+        try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, "*"); } catch (e) {}
+        const text = `HENRY EDUTECH — ${isEn ? "Renewal Request" : "Yêu cầu gia hạn"}\n${isEn ? "Learner" : "Học viên"}: ${state.name || "-"}\n${isEn ? "Plan" : "Gói"}: ${bespokeTierLabel(state.tier)} · ${isEn ? "Expired" : "Hết hạn"}: ${state.exp || "-"}\nDevice ID: ${deviceId}`;
+        let copied = false;
+        try { await navigator.clipboard.writeText(text); copied = true; } catch (e) {}
+        if (msg) msg.textContent = copied
+          ? (isEn ? "Renewal request ready — copied. Please send it to Admin (Zalo)." : "Đã sẵn sàng yêu cầu gia hạn — đã sao chép. Vui lòng gửi cho Admin qua Zalo.")
+          : (isEn ? "Please copy your Device ID above and send it to Admin on Zalo." : "Vui lòng sao chép Mã thiết bị ở trên và gửi cho Admin qua Zalo.");
+        showToast(copied ? (isEn ? "Renewal request copied." : "Đã sao chép yêu cầu gia hạn.") : (isEn ? "Send your Device ID to Admin." : "Hãy gửi Mã thiết bị cho Admin."));
       });
     }
     // "Generate & Copy Link" (formerly Apply): build URL + auto-copy + show result box.
