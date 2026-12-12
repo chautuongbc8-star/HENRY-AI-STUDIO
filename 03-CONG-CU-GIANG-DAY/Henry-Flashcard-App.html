@@ -848,11 +848,30 @@
     u.lang = state.accent; u.rate = rateOverride || state.rate;
     var vs = window.speechSynthesis.getVoices().filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(state.accent.toLowerCase()) === 0; });
     if (vs[0]) u.voice = vs[0];
+    u.onend = function(){ stopWaveKeepAlive(); };
+    u.onerror = function(){ stopWaveKeepAlive(); };
+    startWaveKeepAlive();
     window.speechSynthesis.speak(u);
   }
   // ====== Karaoke Wave: highlight từng từ theo thời gian thực ======
-  var waveTimer=null, waveEls=[], waveRaf=null, waveGen=0;
-  function clearWave(){ waveGen++; if(waveTimer){clearTimeout(waveTimer);waveTimer=null;} if(waveRaf){cancelAnimationFrame(waveRaf);waveRaf=null;} waveEls.forEach(function(el){el.classList.remove('wave-active');}); waveEls=[]; }
+  // Spec chuan (dong bo voi Dictation): 430ms/tu o 1.0x + 160ms (tu >=7 ky tu) + 260ms (dau phay/cham), chia cho toc do doc thuc te.
+  var waveTimer=null, waveEls=[], waveRaf=null, waveGen=0, waveKeepAlive=null;
+  function stopWaveKeepAlive(){ if(waveKeepAlive){clearInterval(waveKeepAlive);waveKeepAlive=null;} }
+  function startWaveKeepAlive(){
+    stopWaveKeepAlive();
+    var synthesis=window.speechSynthesis;
+    if(!synthesis||typeof synthesis.resume!=='function') return;
+    try{ synthesis.resume(); }catch(e){}
+    waveKeepAlive=setInterval(function(){ try{ if(synthesis.speaking||synthesis.pending) synthesis.resume(); }catch(e){} },5000);
+  }
+  function waveWordDurationMs(word,rateVal){
+    var w=String(word||''), ms=430;
+    if(w.length>=7) ms+=160;
+    if(/[,.\uFF0C\u3002]/.test(w)) ms+=260;
+    var r=Number(rateVal);
+    return ms/((r>0&&isFinite(r))?r:1);
+  }
+  function clearWave(){ waveGen++; stopWaveKeepAlive(); if(waveTimer){clearTimeout(waveTimer);waveTimer=null;} if(waveRaf){cancelAnimationFrame(waveRaf);waveRaf=null;} waveEls.forEach(function(el){el.classList.remove('wave-active');}); waveEls=[]; }
   function waveActivate(idx){ waveEls.forEach(function(el,i){ el.classList.toggle('wave-active', i===idx); }); }
   function buildWaveWords(containerEl,text){
     if(!containerEl) return [];
@@ -875,58 +894,42 @@
     u.lang=state.accent; u.rate=r;
     var vs=window.speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(state.accent.toLowerCase())===0;});
     if(vs[0]) u.voice=vs[0];
-    var startedAt=0, boundarySeen=false;
-    // Trọng số thời gian từng từ theo số cụm nguyên âm (âm tiết) + nhịp nghỉ dấu ngắt câu
+    var startedAt=0, currentIdx=-1, finished=false;
     var offsets=[],pos=0;
-    function waveSyllableWeight(word){
-      var core=String(word||'').toLowerCase().replace(/[^a-z'-]/g,'');
-      var groups=core.match(/[aeiouy]+/g);
-      var syll=groups?groups.length:1;
-      if(syll>1&&/[^aeiouy]e$/.test(core)) syll--;
-      syll=Math.max(1,syll);
-      if(/[,.?!;:]$/.test(word||'')) syll+= /[.!?]$/.test(word||'') ? 1 : 0.5;
-      return syll;
-    }
-    function waveRateFactor(rateVal){
-      var known={'0.65':1.65,'0.85':1.22,'1':1.0,'1.0':1.0,'1.2':0.80};
-      var key=String(rateVal||'');
-      if(Object.prototype.hasOwnProperty.call(known,key)) return known[key];
-      var rv=Number(rateVal);
-      return (rv>0 && isFinite(rv)) ? 1/rv : 1.0;
-    }
     clean.split(' ').forEach(function(w){ offsets.push(pos); pos+=w.length+1; });
-    var weights=clean.split(' ').map(waveSyllableWeight);
-    var totalWeight=weights.reduce(function(a,b){return a+b;},0)||1;
-    var cumWeights=[],cum=0;
-    weights.forEach(function(w){ cumWeights.push(cum); cum+=w; });
-    var rateFactor=waveRateFactor(r);
-    var BASE_WORD_MS=380;
-    var estimatedTotalMs=totalWeight*BASE_WORD_MS*rateFactor;
-    void estimatedTotalMs;
+    /* Thoi luong tung tu theo spec chuan, chia cho toc do doc thuc te (0.65/0.85/1.0/1.2). */
+    var durations=clean.split(' ').map(function(w){ return waveWordDurationMs(w,r); });
+    var starts=[],cumMs=0;
+    durations.forEach(function(d){ starts.push(cumMs); cumMs+=d; });
     var gen=waveGen;
+    function finishWave(){
+      if(finished||gen!==waveGen) return;
+      finished=true;
+      stopWaveKeepAlive();
+      if(waveEls.length) waveActivate(waveEls.length-1);
+      waveTimer=setTimeout(function(){ if(gen===waveGen) clearWave(); },120);
+    }
     function fallbackTick(){
-      if(boundarySeen||!startedAt||gen!==waveGen) return;
-      // rAF: vị trí theo trọng số âm tiết × hệ số tốc độ thực tế — từ ngắn (to/a/in) chạy nhanh, từ dài/dấu câu nghỉ thêm
+      if(finished||!startedAt||gen!==waveGen) return;
       var elapsedMs=Date.now()-startedAt;
-      var weightPos=(elapsedMs/(BASE_WORD_MS*rateFactor));
-      var idx=0;
-      for(var i=0;i<cumWeights.length;i++){ if(cumWeights[i]<=weightPos) idx=i; else break; }
-      if(idx<waveEls.length) waveActivate(idx);
-      if(idx<waveEls.length-1) waveRaf=requestAnimationFrame(fallbackTick);
+      var idx=durations.length-1;
+      for(var i=0;i<starts.length;i++){ if(starts[i]<=elapsedMs) idx=i; else { idx=Math.max(0,i-1); break; } }
+      if(idx<currentIdx) idx=currentIdx;
+      if(idx!==currentIdx&&idx<waveEls.length){ currentIdx=idx; waveActivate(idx); }
+      if(elapsedMs<cumMs) waveRaf=requestAnimationFrame(fallbackTick);
+      else if(waveEls.length){ currentIdx=waveEls.length-1; waveActivate(currentIdx); }
     }
     u.onboundary=function(ev){
-      boundarySeen=true;
-      if(waveTimer){clearTimeout(waveTimer);waveTimer=null;}
-      if(waveRaf){cancelAnimationFrame(waveRaf);waveRaf=null;}
       var ci=ev.charIndex||0, idx=0;
       for(var i=0;i<offsets.length;i++){ if(offsets[i]<=ci) idx=i; else break; }
-      // Một số trình duyệt báo boundary theo từng âm tiết trong từ — giữ nguyên idx vừa tính
-      if(idx<waveEls.length) waveActivate(idx);
+      if(idx<currentIdx) idx=currentIdx;
+      if(idx<waveEls.length){ currentIdx=idx; waveActivate(idx); }
     };
-    // CHỈ khởi động đồng hồ chạy chữ tại onstart (đúng lúc loa bắt đầu phát tiếng), dừng tại onend
-    u.onstart=function(){ startedAt=Date.now(); waveActivate(0); if(waveRaf) cancelAnimationFrame(waveRaf); waveRaf=requestAnimationFrame(fallbackTick); };
-    u.onend=function(){ clearWave(); };
-    u.onerror=function(){ clearWave(); };
+    // CHỈ khởi động đồng hồ chạy chữ tại onstart (đúng lúc loa bắt đầu phát tiếng); onend tô sáng trọn vẹn từ cuối rồi mới tắt
+    u.onstart=function(){ startedAt=Date.now(); currentIdx=0; waveActivate(0); if(waveRaf) cancelAnimationFrame(waveRaf); waveRaf=requestAnimationFrame(fallbackTick); };
+    u.onend=function(){ finishWave(); };
+    u.onerror=function(){ finishWave(); };
+    startWaveKeepAlive();
     window.speechSynthesis.speak(u);
   }
   async function speakText(raw) {

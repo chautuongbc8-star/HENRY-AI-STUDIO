@@ -122,6 +122,28 @@
   .henry-language-toggle .sharp-icon{display:inline-block;vertical-align:-3px;margin-right:4px}
     .sub-stickers{font-size:20px;letter-spacing:.12em;line-height:1.4;margin-top:8px}
     .sub-feedback{margin-top:6px;font-size:13px;line-height:1.6;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:9px 11px}
+    /* ===== Ultra-compact TTS header: API Key an trong hop ⚙️; mobile chi 1 hang 44px (VI|EN · ⚙️ · voice · rate · status) ===== */
+    .tts-bar{position:relative}
+    .tts-settings-btn{flex:0 0 auto;width:32px;height:32px;padding:0;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:rgba(255,255,255,.18);color:#ffffff;font-size:16px;line-height:1}
+    .tts-settings-btn:hover{background:rgba(255,255,255,.32)}
+    .tts-settings-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:min(330px,calc(100vw - 20px));padding:12px;border:1px solid #10b981;border-radius:14px;background:#064e3b;color:#ffffff;box-shadow:0 18px 40px rgba(6,78,59,.35);display:flex;flex-direction:column;gap:8px}
+    .tts-settings-panel label{font-weight:700;color:#fde68a}
+    .tts-settings-panel input{width:100%}
+    .full-script-box{margin-top:15px;padding:14px;border:1px solid #a7f3d0;border-radius:12px;background:#ecfdf5;color:#064e3b}
+    .full-script-box ol{margin:8px 0 0;padding-left:22px;line-height:1.65;font-size:14px}
+    .full-script-box li{padding:1px 6px;border-radius:6px}
+    .full-script-box li.current{font-weight:800;background:#d1fae5}
+    @media (max-width: 768px) {
+      .header-inner{padding:8px 10px;gap:6px}
+      .title-group h1{font-size:16px}
+      .title-group p{display:none}
+      .tts-bar{flex-wrap:nowrap;width:100%;height:44px;min-height:44px;max-height:44px;padding:4px 6px;gap:6px;overflow:visible}
+      .tts-bar .henry-language-toggle{flex:0 0 auto;height:32px;padding:0 8px;font-size:11px}
+      .tts-settings-btn{width:32px;height:32px}
+      .tts-bar select{flex:1 1 0;min-width:0;height:32px;min-height:32px;padding:4px 5px;font-size:11px}
+      .tts-bar .status{flex:0 0 auto;max-width:80px;height:32px;display:inline-flex;align-items:center;padding:4px 8px;overflow:hidden;text-overflow:ellipsis}
+      main{margin-top:10px}
+    }
   </style>
 </head>
 <body>
@@ -134,23 +156,26 @@
       </div>
       <div class="tts-bar" aria-label="Cài đặt giọng đọc">
         <button type="button" class="henry-language-toggle" data-language-toggle><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg> VI | EN</button>
-        <label for="elevenApikeyInput" style="font-weight:700;color:#fde68a;">ElevenLabs Key:</label>
-        <input id="elevenApikeyInput" type="password" autocomplete="off" placeholder="Dán API Key..." aria-label="ElevenLabs API Key" />
-        <button id="clearApiKeyBtn" class="btn btn-danger" type="button">Xóa Key</button>
+        <button id="ttsSettingsBtn" type="button" class="tts-settings-btn" aria-label="Cài đặt giọng đọc" aria-haspopup="dialog" aria-expanded="false" title="ElevenLabs API Key">⚙️</button>
+        <div id="ttsSettingsPanel" class="tts-settings-panel hidden" role="dialog" aria-label="Cài đặt ElevenLabs">
+          <label for="elevenApikeyInput">ElevenLabs Key:</label>
+          <input id="elevenApikeyInput" type="password" autocomplete="off" placeholder="Paste API key..." aria-label="ElevenLabs API Key" />
+          <button id="clearApiKeyBtn" class="btn btn-danger" type="button">Clear key</button>
+        </div>
         <label for="elevenVoiceselect" class="hidden">Giọng đọc</label>
         <select id="elevenVoiceselect" aria-label="Chọn giọng đọc">
-          <option value="EXAVITQu4vr4xnSDxMaL">Sarah (Nữ Mỹ - Tự nhiên)</option>
-          <option value="cgSgspJ2msm6clMCkdW9">Jessica (Nữ Mỹ - Biểu cảm)</option>
-          <option value="Xb7hH8MSUJpSbSDYk0k2">Alice (Nữ Anh - Sư phạm)</option>
-          <option value="cjVigY5qzO86Huf0OWal">Eric (Nam Mỹ - Truyền cảm)</option>
-          <option value="JBFqnCBsd6RMkjVDRZzb">George (Nam Anh - Ấm áp)</option>
+          <option value="EXAVITQu4vr4xnSDxMaL" data-long="Sarah (Nữ Mỹ - Tự nhiên)" data-short="US Female">Sarah (Nữ Mỹ - Tự nhiên)</option>
+          <option value="cgSgspJ2msm6clMCkdW9" data-long="Jessica (Nữ Mỹ - Biểu cảm)" data-short="US Female">Jessica (Nữ Mỹ - Biểu cảm)</option>
+          <option value="Xb7hH8MSUJpSbSDYk0k2" data-long="Alice (Nữ Anh - Sư phạm)" data-short="Alice UK">Alice (Nữ Anh - Sư phạm)</option>
+          <option value="cjVigY5qzO86Huf0OWal" data-long="Eric (Nam Mỹ - Truyền cảm)" data-short="US Male">Eric (Nam Mỹ - Truyền cảm)</option>
+          <option value="JBFqnCBsd6RMkjVDRZzb" data-long="George (Nam Anh - Ấm áp)" data-short="UK Male">George (Nam Anh - Ấm áp)</option>
         </select>
         <label for="rateSelect" class="hidden">Tốc độ đọc</label>
         <select id="rateSelect" aria-label="Tốc độ đọc">
-          <option value="0.65">0.65x (Chậm)</option>
-          <option value="0.85">0.85x (Vừa)</option>
-          <option value="1" selected>1.0x (Chuẩn)</option>
-          <option value="1.2">1.2x (Nhanh)</option>
+          <option value="0.65" data-long="0.65x (Chậm)" data-short="0.65x">0.65x (Chậm)</option>
+          <option value="0.85" data-long="0.85x (Vừa)" data-short="0.85x">0.85x (Vừa)</option>
+          <option value="1" selected data-long="1.0x (Chuẩn)" data-short="1.0x">1.0x (Chuẩn)</option>
+          <option value="1.2" data-long="1.2x (Nhanh)" data-short="1.2x">1.2x (Nhanh)</option>
         </select>
         <span id="ttsStatus" class="status" role="status" aria-live="polite">Sẵn sàng</span>
       </div>
@@ -231,7 +256,8 @@
       <div class="action-bar">
         <button id="checkBtn" class="btn btn-success" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Kiểm tra đáp án</button>
         <button id="hintBtn" class="btn btn-warning" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg> Gợi ý từ tiếp theo</button>
-        <button id="revealBtn" class="btn btn-dark" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> Hiện đáp án</button>
+        <button id="revealBtn" class="btn btn-dark" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> Show answer</button>
+        <button id="fullScriptBtn" class="btn btn-light" type="button" aria-expanded="false" aria-controls="fullScriptBox"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18a2 2 0 0 0 2 2h3a4 4 0 0 1 4-2h3a2 2 0 0 0 2-2z"/></svg> Full Lesson Script</button>
         <button id="resetBtn" class="btn btn-light push-right" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg> Làm lại</button>
       </div>
 
@@ -250,6 +276,10 @@
           <button id="waveSlowBtn" type="button" class="btn btn-light wave-target-btn">0.65x</button>
         </div>
         <div id="correctText" class="answer-text"></div>
+      </div>
+      <div id="fullScriptBox" class="full-script-box hidden" role="region" aria-label="Full Lesson Script">
+        <div class="answer-label">FULL LESSON SCRIPT:</div>
+        <ol id="fullScriptList"></ol>
       </div>
     </section>
   </main>
@@ -327,6 +357,8 @@
     const elements = {
       apiKey: document.getElementById('elevenApikeyInput'),
       clearApiKey: document.getElementById('clearApiKeyBtn'),
+      ttsSettingsBtn: document.getElementById('ttsSettingsBtn'),
+      ttsSettingsPanel: document.getElementById('ttsSettingsPanel'),
       voice: document.getElementById('elevenVoiceselect'),
       rate: document.getElementById('rateSelect'),
       status: document.getElementById('ttsStatus'),
@@ -362,6 +394,9 @@
       exportAdminBtn: document.getElementById('exportAdminBtn'),
       editSentenceBtn: document.getElementById('editSentenceBtn'),
       deleteSentenceBtn: document.getElementById('deleteSentenceBtn'),
+      fullScriptBtn: document.getElementById('fullScriptBtn'),
+      fullScriptBox: document.getElementById('fullScriptBox'),
+      fullScriptList: document.getElementById('fullScriptList'),
       adminModal: document.getElementById('adminModal'),
       adminModalTitle: document.getElementById('adminModalTitle'),
       adminSentenceText: document.getElementById('adminSentenceText'),
@@ -642,11 +677,37 @@
     }
 
     function showAnswer() {
+      /* Chi dap an cua dung cau hien tai (sentenceIndex) ngay duoi o nhap — khong lo toan bo bai. */
       const unit = currentPracticeUnit();
       if (!unit) return;
       clearWave();
       elements.correctText.textContent = unit.text;
       elements.answerBox.classList.remove('hidden');
+    }
+
+    function toggleFullScript() {
+      const box = elements.fullScriptBox;
+      if (!box) return;
+      const opening = box.classList.contains('hidden');
+      if (opening) {
+        const lesson = currentLesson();
+        const list = elements.fullScriptList;
+        if (lesson && list) {
+          list.replaceChildren();
+          lesson.sentences.forEach((sentence, i) => {
+            const li = document.createElement('li');
+            li.textContent = sentence.text;
+            if (elements.mode.value !== 'paragraph' && i === sentenceIndex) li.classList.add('current');
+            if (elements.mode.value === 'paragraph') {
+              const unit = currentPracticeUnit();
+              if (unit && i >= unit.startIndex && i <= unit.endIndex) li.classList.add('current');
+            }
+            list.append(li);
+          });
+        }
+      }
+      box.classList.toggle('hidden', !opening);
+      if (elements.fullScriptBtn) elements.fullScriptBtn.setAttribute('aria-expanded', String(opening));
     }
 
     function playWaveCurrent() {
@@ -691,6 +752,8 @@
       elements.userInput.value = '';
       elements.resultBox.classList.add('hidden');
       elements.answerBox.classList.add('hidden');
+      if (elements.fullScriptBox) elements.fullScriptBox.classList.add('hidden');
+      if (elements.fullScriptBtn) elements.fullScriptBtn.setAttribute('aria-expanded', 'false');
       elements.hintBox.classList.add('hidden');
       elements.diffOutput.replaceChildren();
       clearWave();
@@ -1256,13 +1319,35 @@
     }
 
     // ====== Karaoke Wave: highlight từng từ theo thời gian thực ======
-    let waveTimer = null, waveEls = [], waveRaf = null, waveGen = 0;
+    // Spec chuan: 430ms/tu o 1.0x + 160ms (tu >=7 ky tu) + 260ms (dau phay/cham), chia cho toc do doc thuc te.
+    let waveTimer = null, waveEls = [], waveRaf = null, waveGen = 0, waveKeepAlive = null;
+    function stopWaveKeepAlive() {
+      if (waveKeepAlive) { clearInterval(waveKeepAlive); waveKeepAlive = null; }
+    }
+    function startWaveKeepAlive() {
+      stopWaveKeepAlive();
+      const synthesis = window.speechSynthesis;
+      if (!synthesis || typeof synthesis.resume !== 'function') return;
+      try { synthesis.resume(); } catch (e) {}
+      waveKeepAlive = setInterval(() => {
+        try { if (synthesis.speaking || synthesis.pending) synthesis.resume(); } catch (e) {}
+      }, 5000);
+    }
     function clearWave() {
       waveGen += 1;
+      stopWaveKeepAlive();
       if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; }
       if (waveRaf) { cancelAnimationFrame(waveRaf); waveRaf = null; }
       waveEls.forEach((el) => el.classList.remove('wave-active'));
       waveEls = [];
+    }
+    function waveWordDurationMs(word, rateVal) {
+      const w = String(word || '');
+      let ms = 430;
+      if (w.length >= 7) ms += 160;
+      if (/[,.\uFF0C\u3002]/.test(w)) ms += 260;
+      const r = Number(rateVal);
+      return ms / ((r > 0 && isFinite(r)) ? r : 1);
     }
     function waveActivate(idx) {
       waveEls.forEach((el, i) => el.classList.toggle('wave-active', i === idx));
@@ -1295,54 +1380,41 @@
       const voice = orderedSpeechVoices(synthesis.getVoices())[0];
       if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
       const offsets = []; let pos = 0;
-      // Trọng số thời gian từng từ theo số cụm nguyên âm (âm tiết) + nhịp nghỉ dấu ngắt câu
-      function waveSyllableWeight(word) {
-        const core = String(word || '').toLowerCase().replace(/[^a-z'-]/g, '');
-        const groups = core.match(/[aeiouy]+/g);
-        let syll = groups ? groups.length : 1;
-        if (syll > 1 && /[^aeiouy]e$/.test(core)) syll--;
-        syll = Math.max(1, syll);
-        if (/[,.?!;:]$/.test(word || '')) syll += /[.!?]$/.test(word || '') ? 1 : 0.5;
-        return syll;
-      }
-      function waveRateFactor(rateVal) {
-        const known = { '0.65': 1.65, '0.85': 1.22, '1': 1.0, '1.0': 1.0, '1.2': 0.80 };
-        const key = String(rateVal || '');
-        if (Object.prototype.hasOwnProperty.call(known, key)) return known[key];
-        const rv = Number(rateVal);
-        return (rv > 0 && isFinite(rv)) ? 1 / rv : 1.0;
-      }
       clean.split(' ').forEach((w) => { offsets.push(pos); pos += w.length + 1; });
-      const weights = clean.split(' ').map(waveSyllableWeight);
-      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-      const cumWeights = []; let cum = 0;
-      weights.forEach((w) => { cumWeights.push(cum); cum += w; });
-      const rateFactor = waveRateFactor(r);
-      const BASE_WORD_MS = 380;
-      void (totalWeight * BASE_WORD_MS * rateFactor);
-      let startedAt = 0, boundarySeen = false;
+      /* Thoi luong tung tu theo spec chuan, chia cho toc do doc thuc te (0.65/0.85/1.0/1.2). */
+      const durations = clean.split(' ').map((w) => waveWordDurationMs(w, r));
+      const starts = []; let cumMs = 0;
+      durations.forEach((d) => { starts.push(cumMs); cumMs += d; });
+      let startedAt = 0, currentIdx = -1, finished = false;
       const waveGeneration = waveGen;
+      function finishWave() {
+        if (finished || waveGeneration !== waveGen) return;
+        finished = true;
+        stopWaveKeepAlive();
+        if (waveEls.length) waveActivate(waveEls.length - 1);
+        waveTimer = setTimeout(() => { if (waveGeneration === waveGen) clearWave(); }, 120);
+      }
       function fallbackTick() {
-        if (boundarySeen || !startedAt || waveGeneration !== waveGen) return;
-        // rAF: vị trí theo trọng số âm tiết × hệ số tốc độ thực tế — từ ngắn (to/a/in) chạy nhanh, từ dài/dấu câu nghỉ thêm
-        const weightPos = (Date.now() - startedAt) / (BASE_WORD_MS * rateFactor);
-        let idx = 0;
-        for (let i = 0; i < cumWeights.length; i++) { if (cumWeights[i] <= weightPos) idx = i; else break; }
-        if (idx < waveEls.length) waveActivate(idx);
-        if (idx < waveEls.length - 1) waveRaf = requestAnimationFrame(fallbackTick);
+        if (finished || !startedAt || waveGeneration !== waveGen) return;
+        const elapsed = Date.now() - startedAt;
+        let idx = durations.length - 1;
+        for (let i = 0; i < starts.length; i++) { if (starts[i] <= elapsed) idx = i; else { idx = Math.max(0, i - 1); break; } }
+        if (idx < currentIdx) idx = currentIdx;
+        if (idx !== currentIdx && idx < waveEls.length) { currentIdx = idx; waveActivate(idx); }
+        if (elapsed < cumMs) waveRaf = requestAnimationFrame(fallbackTick);
+        else if (waveEls.length) { currentIdx = waveEls.length - 1; waveActivate(currentIdx); }
       }
       utterance.onboundary = (ev) => {
-        boundarySeen = true;
-        if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; }
-        if (waveRaf) { cancelAnimationFrame(waveRaf); waveRaf = null; }
         const ci = ev.charIndex || 0; let idx = 0;
         for (let i = 0; i < offsets.length; i++) { if (offsets[i] <= ci) idx = i; else break; }
-        if (idx < waveEls.length) waveActivate(idx);
+        if (idx < currentIdx) idx = currentIdx;
+        if (idx < waveEls.length) { currentIdx = idx; waveActivate(idx); }
       };
-      // CHỈ khởi động đồng hồ chạy chữ tại onstart (đúng lúc loa bắt đầu phát tiếng), dừng tại onend
-      utterance.onstart = () => { startedAt = Date.now(); waveActivate(0); if (waveRaf) cancelAnimationFrame(waveRaf); waveRaf = requestAnimationFrame(fallbackTick); };
-      utterance.onend = () => clearWave();
-      utterance.onerror = () => clearWave();
+      // CHỈ khởi động đồng hồ chạy chữ tại onstart (đúng lúc loa bắt đầu phát tiếng); onend tô sáng trọn vẹn từ cuối rồi mới tắt
+      utterance.onstart = () => { startedAt = Date.now(); currentIdx = 0; waveActivate(0); if (waveRaf) cancelAnimationFrame(waveRaf); waveRaf = requestAnimationFrame(fallbackTick); };
+      utterance.onend = () => finishWave();
+      utterance.onerror = () => finishWave();
+      startWaveKeepAlive();
       synthesis.speak(utterance);
     }
     function speakWithBrowserVoice(text, generation, voice) {
@@ -1358,6 +1430,7 @@
           if (finished) return;
           finished = true;
           window.clearTimeout(timeoutId);
+          stopWaveKeepAlive();
           utterance.onend = null;
           utterance.onerror = null;
           if (cancelActivePlayback === cancel) cancelActivePlayback = null;
@@ -1382,7 +1455,7 @@
           reject(new Error('Web Speech không phản hồi kịp thời.'));
         }, Math.max(15000, Math.min(120000, text.length * 250)));
         try {
-          if (generation === playbackGeneration) synthesis.speak(utterance);
+          if (generation === playbackGeneration) { startWaveKeepAlive(); synthesis.speak(utterance); }
           else cancel();
         } catch (error) {
           cleanup();
@@ -1568,6 +1641,56 @@
       }
     }
 
+    /* ⚙️ panel: student mode (own/parent URL mode khac commander hoac bespoke mode khac commander) -> an nut ⚙️ luon */
+    function isStudentModeForSettings() {
+      try {
+        const modes = [
+          String(new URLSearchParams(window.location.search || '').get('mode') || '').toLowerCase(),
+          String(localStorage.getItem('henry_bespoke_mode') || '').toLowerCase()
+        ];
+        try { if (window.parent && window.parent.location) modes.push(String(new URLSearchParams(window.parent.location.search || '').get('mode') || '').toLowerCase()); } catch (e) {}
+        if (modes.indexOf('commander') !== -1) return false;
+        return modes.some((m) => Boolean(m));
+      } catch (e) { return false; }
+    }
+    function syncCompactSelectLabels() {
+      const compact = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+      [elements.voice, elements.rate].forEach((sel) => {
+        if (!sel) return;
+        Array.from(sel.options).forEach((opt) => {
+          const target = compact ? (opt.getAttribute('data-short') || opt.textContent) : (opt.getAttribute('data-long') || opt.textContent);
+          if (target && opt.textContent !== target) opt.textContent = target;
+        });
+      });
+    }
+    if (elements.ttsSettingsBtn && elements.ttsSettingsPanel) {
+      if (isStudentModeForSettings()) {
+        elements.ttsSettingsBtn.classList.add('hidden');
+        elements.ttsSettingsPanel.classList.add('hidden');
+      } else {
+        elements.ttsSettingsBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const opening = elements.ttsSettingsPanel.classList.contains('hidden');
+          elements.ttsSettingsPanel.classList.toggle('hidden', !opening);
+          elements.ttsSettingsBtn.setAttribute('aria-expanded', String(opening));
+          if (opening && elements.apiKey) elements.apiKey.focus();
+        });
+        elements.ttsSettingsPanel.addEventListener('click', (event) => event.stopPropagation());
+        document.addEventListener('click', (event) => {
+          if (elements.ttsSettingsPanel.classList.contains('hidden')) return;
+          if (event.target === elements.ttsSettingsBtn || elements.ttsSettingsPanel.contains(event.target)) return;
+          elements.ttsSettingsPanel.classList.add('hidden');
+          elements.ttsSettingsBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    }
+    syncCompactSelectLabels();
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(max-width: 768px)');
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', syncCompactSelectLabels);
+      else if (typeof mq.addListener === 'function') mq.addListener(syncCompactSelectLabels);
+    }
+
     elements.apiKey.value = readLocalStorage(API_KEY_STORAGE_KEY) || '';
     const savedVoice = readLocalStorage(VOICE_STORAGE_KEY);
     if (savedVoice && Array.from(elements.voice.options).some((option) => option.value === savedVoice)) {
@@ -1605,6 +1728,7 @@
     document.getElementById('checkBtn').addEventListener('click', checkAnswer);
     document.getElementById('hintBtn').addEventListener('click', hintNextWord);
     document.getElementById('revealBtn').addEventListener('click', showAnswer);
+    if (elements.fullScriptBtn) elements.fullScriptBtn.addEventListener('click', toggleFullScript);
     document.getElementById('resetBtn').addEventListener('click', () => resetCurrent(true));
     elements.appendixToggle.addEventListener('click', () => {
       const isOpening = elements.appendixBox.classList.contains('hidden');
@@ -1615,6 +1739,10 @@
       const target = event.target;
       const isEditing = target instanceof HTMLElement &&
         (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+      if (event.key === 'Escape' && elements.ttsSettingsPanel && !elements.ttsSettingsPanel.classList.contains('hidden')) {
+        elements.ttsSettingsPanel.classList.add('hidden');
+        if (elements.ttsSettingsBtn) elements.ttsSettingsBtn.setAttribute('aria-expanded', 'false');
+      }
       if (event.key === 'Control' && !event.repeat && !isEditing) {
         event.preventDefault();
         playCurrentSentence();
