@@ -262,7 +262,7 @@
       .nav-icon { width: 19px; }
       .topbar { height: 56px; min-height: 56px; flex-wrap: nowrap; gap: 8px; padding: 0 12px; }
       .breadcrumb { flex: 1 1 auto; font-size: 11px; }
-      .topbar-tools { flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
+      .topbar-tools { flex-wrap: nowrap; justify-content: flex-end; gap: 8px; }
       .top-status { font-size: 9px; }
       .publish-bundle-button { max-width: 170px; overflow: visible; text-overflow: clip; white-space: normal; }
       .content { padding: 22px 14px 35px; }
@@ -301,20 +301,20 @@
     .nav-button.active { background: #4f46e5; color: #ffffff; }
     .brand-caption { text-align: center; display: block; width: 100%; color: #fbbf24; }
     /* Bespoke Branding & Showcase Switcher (Phase 3) — #f4f7fb + #4f46e5 */
-    .topbar .henry-language-toggle { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-height: 36px; padding: 0 12px; border-radius: 999px; white-space: nowrap; line-height: 1.2; flex: 0 0 auto; }
+    .topbar .henry-language-toggle { display: inline-flex; align-items: center; justify-content: center; height: 38px; min-height: 38px; padding: 0 12px; border-radius: 999px; font-size: 13.5px; white-space: nowrap; line-height: 1.2; flex: 0 0 auto; }
     .bespoke-controls { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; min-width: 0; }
-    .bespoke-controls .bespoke-select, .bespoke-controls .bespoke-name { min-height: 36px; height: 36px; padding: 0 10px; border: 1px solid #c7d2fe; border-radius: 999px; color: #312e81; background: #ffffff; font-size: 10px; font-weight: 700; line-height: 1.2; }
-    .bespoke-controls .bespoke-select { flex: 1 1 190px; min-width: 0; max-width: 230px; }
+    .bespoke-controls .bespoke-select, .bespoke-controls .bespoke-name { min-height: 38px; height: 38px; padding: 0 10px; border: 1px solid #c7d2fe; border-radius: 999px; color: #312e81; background: #ffffff; font-size: 13.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+    .bespoke-controls .bespoke-select { width: auto; min-width: unset; max-width: 210px; padding: 0 32px 0 16px; flex: 0 1 auto; }
     .bespoke-controls .bespoke-name { width: 168px; }
     .bespoke-controls .bespoke-name.sr-only-topbar-name { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .bespoke-name { min-height: 32px; padding: 6px 8px; border: 1px solid #c7d2fe; border-radius: 8px; color: #312e81; background: #ffffff; font-size: 10px; font-weight: 700; }
-    .bespoke-apply { height: 36px; min-height: 36px; padding: 0 14px; border: 1px solid #fbbf24; border-radius: 999px; color: #312e81; background: #fbbf24; font-size: 10px; font-weight: 850; line-height: 1.2; white-space: nowrap; }
+    .bespoke-apply { height: 38px; min-height: 38px; padding: 0 14px; border: 1px solid #fbbf24; border-radius: 999px; color: #312e81; background: #fbbf24; font-size: 13.5px; font-weight: 850; line-height: 1.2; white-space: nowrap; }
     .bespoke-apply:hover { background: #f59e0b; }
     .bespoke-banner { margin: 14px 32px 0; padding: 11px 16px; border: 1px solid #c7d2fe; border-left: 5px solid #4f46e5; border-radius: 10px; color: #312e81; background: #eef2ff; font-size: 12px; text-align: center; box-shadow: 0 4px 14px #4f46e512; }
     .bespoke-banner[hidden] { display: none; }
     .bespoke-banner b { color: #4f46e5; }
     .bespoke-wrap { position: relative; flex: 0 1 auto; min-width: 0; }
-    .bespoke-modules-btn { height: 36px; min-height: 36px; padding: 0 12px; border: 1px solid #c7d2fe; border-radius: 999px; color: #4f46e5; background: #eef2ff; font-size: 10px; font-weight: 850; cursor: pointer; white-space: nowrap; line-height: 1.2; }
+    .bespoke-modules-btn { height: 38px; min-height: 38px; padding: 0 12px; border: 1px solid #c7d2fe; border-radius: 999px; color: #4f46e5; background: #eef2ff; font-size: 13.5px; font-weight: 850; cursor: pointer; white-space: nowrap; line-height: 1.2; }
     .bespoke-modules-btn:hover { background: #e0e7ff; }
     .bespoke-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 120; width: min(440px, 92vw); max-height: 76vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 1px solid #c7d2fe; border-radius: 12px; background: #f4f7fb; box-shadow: 0 18px 40px #312e8126; }
     .bespoke-panel[hidden] { display: none; }
@@ -331,11 +331,11 @@
     .nav-button.bespoke-hidden { display: none !important; }
     .nav-button.bespoke-highlighted { color: #4f46e5; background: #eef2ff; box-shadow: inset 3px 0 0 #4f46e5; font-weight: 800; }
     @media (max-width: 620px) { .bespoke-mod-grid { grid-template-columns: 1fr; } .bespoke-panel { right: -8px; } }
-    .bespoke-share { height:36px; min-height:36px; padding:0 14px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:11px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
+    .bespoke-share { height:38px; min-height:38px; padding:0 14px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:13.5px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
     .bespoke-share:hover { background:#0f766e; }
-    .bespoke-generate { height:36px; min-height:36px; padding:0 14px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:11px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
+    .bespoke-generate { height:38px; min-height:38px; padding:0 14px; border:1px solid #0d9488; border-radius:999px; color:#fff; background:#0d9488; font-size:13.5px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
     .bespoke-generate:hover { background:#0f766e; }
-    .bespoke-preview-btn { height:36px; min-height:36px; padding:0 12px; border:1px solid #4f46e5; border-radius:999px; color:#4f46e5; background:#eef2ff; font-size:10px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
+    .bespoke-preview-btn { height:38px; min-height:38px; padding:0 12px; border:1px solid #4f46e5; border-radius:999px; color:#4f46e5; background:#eef2ff; font-size:13.5px; font-weight:850; white-space:nowrap; cursor:pointer; line-height:1.2; }
     .bespoke-preview-btn:hover { background:#e0e7ff; }
     .bespoke-share-box { display:flex; gap:6px; margin:3px 0 10px; }
     .bespoke-share-input { flex:1; min-width:0; padding:8px 10px; border:1px solid #0d9488; border-radius:8px; color:#0f766e; background:#f0fdfa; font-size:10px; font-weight:700; }
@@ -423,15 +423,15 @@
       .sidebar-toggle { display:inline-flex; flex:0 0 auto; min-height:36px; height:36px; }
       .topbar { flex-wrap:nowrap; gap:8px; padding:0 12px; height:56px; min-height:56px; }
       .breadcrumb { flex:1 1 auto; min-width:0; font-size:11px; }
-      .topbar-tools { flex-wrap:nowrap; gap:6px; width:auto; justify-content:flex-end; margin-left:auto; }
-      .topbar-tools .henry-language-toggle, .publish-bundle-button { min-height:36px; }
+      .topbar-tools { flex-wrap:nowrap; gap:8px; width:auto; justify-content:flex-end; margin-left:auto; }
+      .topbar-tools .henry-language-toggle, .publish-bundle-button { min-height:38px; height:38px; font-size:13.5px; white-space:nowrap; }
       .bespoke-wrap { flex:0 1 auto; min-width:0; }
-      .bespoke-controls { flex-wrap:nowrap; gap:6px; width:auto; }
-      .bespoke-select { flex:1 1 120px; min-width:0; max-width:170px; min-height:36px; height:36px; }
+      .bespoke-controls { flex-wrap:nowrap; gap:8px; width:auto; }
+      .bespoke-select { width:auto; min-width:unset; max-width:210px; min-height:38px; height:38px; font-size:13.5px; padding:0 32px 0 16px; flex:0 1 auto; white-space:nowrap; }
       .bespoke-controls .bespoke-name { display:none; }
-      .bespoke-share { flex:0 0 auto; min-height:36px; height:36px; font-size:10px; padding:0 10px; }
-      .bespoke-preview-btn { flex:0 0 auto; min-height:36px; height:36px; font-size:10px; padding:0 10px; }
-      .bespoke-apply, .bespoke-modules-btn { flex:0 0 auto; min-height:36px; height:36px; }
+      .bespoke-share { flex:0 0 auto; min-height:38px; height:38px; font-size:13.5px; padding:0 14px; white-space:nowrap; }
+      .bespoke-preview-btn { flex:0 0 auto; min-height:38px; height:38px; font-size:13.5px; padding:0 12px; white-space:nowrap; }
+      .bespoke-apply, .bespoke-modules-btn { flex:0 0 auto; min-height:38px; height:38px; font-size:13.5px; white-space:nowrap; }
       .bespoke-panel { position:absolute; top:calc(100% + 10px); right:0; width:min(440px,92vw); margin-top:0; box-shadow:0 18px 40px #312e8126; }
       .bespoke-banner { margin:10px 12px 0; font-size:11px; }
       .content { width:100%; padding:16px 12px 36px; }
