@@ -658,6 +658,29 @@ body.clean-client-view .client-module-bar{display:none!important}
 body.clean-client-view .module-toolbar{display:none!important}
 body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(safe-area-inset-bottom,0px))}
 }
+/* ===== Frosted Pearl Dock + Pre-unlock Gate + WebView Escape ===== */
+body.client-gated .sidebar, body.client-gated .client-glassbar, body.client-gated #moduleNav, body.client-gated #mainNav{display:none!important}
+body.client-gated .content{padding-top:16px!important}
+#pearlDock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;display:none;align-items:stretch;gap:6px;max-width:calc(100vw - 16px);padding:6px;border-radius:18px;background:rgba(255,255,255,0.95);border:1px solid #e2e8f0;box-shadow:0 14px 36px rgba(15,23,42,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto}
+#pearlDock.show{display:flex}
+#pearlDock .pd-btn{pointer-events:auto;flex:1 1 0;min-width:0;min-height:44px;padding:6px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;color:#475569;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pearlDock .pd-btn.active{background:#4f46e5;border-color:#4f46e5;color:#fff}
+body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#1e1b4b;border-color:#f59e0b;color:#f59e0b}
+body.client-unlocked .content{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+body.client-unlocked .app{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+@media (max-width:768px){
+  body.clean-client-view.client-unlocked .sidebar{display:none!important}
+  body.clean-client-view.client-unlocked .app{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+#webviewEscape{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(241,245,249,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#webviewEscape.show{display:flex}
+.wv-card{width:min(420px,100%);padding:22px;border:1px solid #e2e8f0;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 20px 50px rgba(15,23,42,.22);text-align:center}
+.wv-card h3{margin:0 0 8px;color:#1e1b4b;font-size:16px}
+.wv-card p{margin:0 0 14px;color:#475569;font-size:13px;line-height:1.6}
+.wv-actions{display:flex;flex-direction:column;gap:8px}
+.wv-actions .button{min-height:46px}
+#rootCommanderBtn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9997;min-height:36px;padding:7px 12px;border:1px solid #4f46e5;border-radius:999px;background:#fff;color:#4f46e5;font-size:11px;font-weight:850;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.14)}
+body:not(.client-gated) #rootCommanderBtn{display:none!important}
 </style>
 </head>
 <body>
@@ -1087,6 +1110,8 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
         button.style.removeProperty("display");
         button.removeAttribute("aria-hidden");
       });
+      document.body.classList.remove("client-gated");
+      document.body.classList.remove("client-unlocked");
       if (activeView === "home") renderHome();
       else if (activeView === "resources") renderResources();
       closeCommanderPin();
@@ -2352,6 +2377,7 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
       });
     }
     function renderHome() {
+      if (window.__henrySyncClientGate) try { window.__henrySyncClientGate(); } catch (e) {}
       if (isBespokeExpired()) { renderExpiryGate(); return; }
       if (document.body.classList.contains("clean-client-view") || readBespokeState().mode !== "commander") { renderBespokeOrderReadyCard(); return; }
       setActive("home");
@@ -3687,6 +3713,7 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
     }
     ["pointerdown", "touchstart"].forEach(type => document.addEventListener(type, henryUnlockAudio, { passive: true, once: false }));
     function openModule(file) {
+      if (typeof henryClientGateNeeded === "function" && henryClientGateNeeded()) { renderHome(); return; }
       if (isClientSandboxActive()) {
         const sb = readBespokeState();
         const allowedFiles = (sb.mods || []).map(k => String(bespokeModFiles[k] || "").toLowerCase()).filter(Boolean);
@@ -3718,6 +3745,7 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
       syncOpenModuleLanguage();
       const frame = document.getElementById("moduleFrame");
       if (frame) frame.addEventListener("load", syncBespokeToOpenModule);
+      if (window.__henrySyncPearlDock) try { window.__henrySyncPearlDock(); } catch (e) {}
     }
 
     function syncOpenModuleLanguage() {
@@ -4010,6 +4038,12 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
           const state = readBespokeState();
           const record = { name: state.name || "", role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", module: d.module || currentModuleLabel(), event: type, score: (d.score !== undefined ? d.score : null), detail: d.detail || d.summary || "", at: new Date().toISOString(), device: deviceOf() };
           upsertProgressUser(record);
+          try {
+            const subs = JSON.parse(localStorage.getItem("henry_submissions_db") || "[]");
+            const arr = Array.isArray(subs) ? subs : [];
+            arr.push({ studentName: d.studentName || record.name || "", module: d.module || record.module, unit: d.unit || "", score: record.score, timestamp: record.at });
+            localStorage.setItem("henry_submissions_db", JSON.stringify(arr.slice(-500)));
+          } catch (e) {}
           const shown = readTickets();
           shown.push({ id: "P-" + Date.now(), message: (isEnUi() ? "Progress: " : "Tiến độ: ") + type + (record.score !== null ? " · " + record.score : "") + (record.detail ? " · " + record.detail : ""), module: record.module, name: record.name, role: record.role, persona: record.persona, device: record.device, createdAt: record.at, status: "progress" });
           writeTickets(shown);
@@ -4028,11 +4062,101 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
       window.__henryRecallSync = syncCommanderBadge;
       syncRecallVisibility();
     })();
+    /* ===== WebView Escape + Frosted Pearl Dock + Pre-unlock Gate ===== */
+    function henryIsInAppWebView() {
+      const ua = navigator.userAgent || "";
+      return /Zalo|FBAN|FBAV|Instagram|TikTok|Musical\.ly/i.test(ua);
+    }
+    function henryIsIOS() { return /iPhone|iPad|iPod/i.test(navigator.userAgent || ""); }
+    function henryChromeIntentUrl() {
+      try {
+        const u = new URL(window.location.href);
+        const hostPath = u.host + u.pathname + u.search;
+        return "intent://" + hostPath + "#Intent;scheme=https;package=com.android.chrome;end";
+      } catch (e) { return ""; }
+    }
+    function henryInitWebViewEscape() {
+      const wrap = document.getElementById("webviewEscape");
+      if (!wrap || !henryIsInAppWebView()) return;
+      const ios = henryIsIOS();
+      const steps = document.getElementById("wvIosSteps");
+      const chromeBtn = document.getElementById("wvOpenChrome");
+      if (steps) steps.hidden = !ios;
+      if (chromeBtn) {
+        chromeBtn.hidden = ios;
+        chromeBtn.addEventListener("click", () => {
+          const intent = henryChromeIntentUrl();
+          if (intent) window.location.href = intent;
+          setTimeout(() => { try { window.open(window.location.href, "_blank"); } catch (e) {} }, 700);
+        });
+      }
+      const copyBtn = document.getElementById("wvCopyLink");
+      if (copyBtn) copyBtn.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(window.location.href); showToast(document.documentElement.lang === "en" ? "Link copied." : "Đã sao chép link."); }
+        catch (e) { showToast(document.documentElement.lang === "en" ? "Copy failed — long-press the address bar to copy." : "Chưa sao chép được — hãy giữ địa chỉ để sao chép."); }
+      });
+      const contBtn = document.getElementById("wvContinue");
+      if (contBtn) contBtn.addEventListener("click", () => wrap.classList.remove("show"));
+      wrap.classList.add("show");
+    }
+    function henryClientGateNeeded() {
+      try {
+        const st = readBespokeState();
+        if (!st || st.mode === "commander" || bespokePreviewActive || isCommanderAdmin()) return false;
+        return !isClientUnlocked();
+      } catch (e) { return false; }
+    }
+    function henrySyncClientGate() {
+      const gated = henryClientGateNeeded();
+      document.body.classList.toggle("client-gated", gated);
+      document.body.classList.toggle("client-unlocked", !gated && readBespokeState().mode !== "commander");
+    }
+    function henryDockEntries() {
+      try {
+        const st = readBespokeState();
+        if (st.mode === "commander" && !bespokePreviewActive) return [];
+        return bespokeOrderEntries(st);
+      } catch (e) { return []; }
+    }
+    function henrySyncPearlDock() {
+      const dock = document.getElementById("pearlDock");
+      if (!dock) return;
+      const gated = henryClientGateNeeded();
+      const entries = henryDockEntries();
+      if (gated || !entries.length) { dock.classList.remove("show"); dock.innerHTML = ""; return; }
+      const isEn = document.documentElement.lang === "en";
+      dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file ? " active" : ""}" data-pd-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}">${escapeHtml(e.badge)}</button>`).join("");
+      dock.classList.add("show");
+      dock.querySelectorAll("[data-pd-open]").forEach(b => bindInstantTap(b, () => openModule(b.dataset.pdOpen)));
+    }
+    window.__henrySyncPearlDock = henrySyncPearlDock;
+    window.__henrySyncClientGate = henrySyncClientGate;
+    const rootCommanderBtn = document.getElementById("rootCommanderBtn");
+    if (rootCommanderBtn) rootCommanderBtn.addEventListener("click", requestCommanderReturn);
+    henryInitWebViewEscape();
+    henrySyncClientGate();
     restoreCloudSyncBundle();
     updateDriveStatus();
     updateNavigation();
     renderHome();
     discoverModules().then(() => { if (activeView === "home") renderModuleCards(); });
   </script>
+  <nav id="pearlDock" aria-label="Frosted Pearl Dock"></nav>
+  <button id="rootCommanderBtn" type="button"><span class="lang-vi">Commander PIN</span><span class="lang-en">Commander PIN</span></button>
+  <div id="webviewEscape" role="dialog" aria-modal="true" aria-labelledby="wvTitle">
+    <div class="wv-card">
+      <h3 id="wvTitle"><span class="lang-vi">Mở bằng trình duyệt ngoài</span><span class="lang-en">Open in external browser</span></h3>
+      <p id="wvText"><span class="lang-vi">Trình duyệt trong ứng dụng có thể chặn ghi âm, micro và một số tính năng học. Hãy mở link này bằng Chrome/Safari để học đầy đủ.</span><span class="lang-en">In-app browsers may block recording, microphone and some learning features. Open this link in Chrome/Safari for the full experience.</span></p>
+      <ol id="wvIosSteps" style="text-align:left;margin:0 0 12px;padding-left:22px;color:#334155;font-size:13px;line-height:1.7" hidden>
+        <li><span class="lang-vi">Chạm dấu <b>•••</b> ở góc trình duyệt</span><span class="lang-en">Tap <b>•••</b> in the browser corner</span></li>
+        <li><span class="lang-vi">Chọn <b>Mở bằng Safari…</b></span><span class="lang-en">Choose <b>Open in Safari…</b></span></li>
+      </ol>
+      <div class="wv-actions">
+        <button class="button button-primary" id="wvOpenChrome" type="button" hidden><span class="lang-vi">Mở bằng Chrome</span><span class="lang-en">Open in Chrome</span></button>
+        <button class="button" id="wvCopyLink" type="button"><span class="lang-vi">Copy Link</span><span class="lang-en">Copy Link</span></button>
+        <button class="button" id="wvContinue" type="button"><span class="lang-vi">Tiếp tục trong ứng dụng</span><span class="lang-en">Continue in app</span></button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

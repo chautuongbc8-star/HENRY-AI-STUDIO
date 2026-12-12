@@ -120,6 +120,8 @@
     .admin-modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
     .sharp-icon{display:block;flex:0 0 auto}
   .henry-language-toggle .sharp-icon{display:inline-block;vertical-align:-3px;margin-right:4px}
+    .sub-stickers{font-size:20px;letter-spacing:.12em;line-height:1.4;margin-top:8px}
+    .sub-feedback{margin-top:6px;font-size:13px;line-height:1.6;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:9px 11px}
   </style>
 </head>
 <body>
@@ -240,6 +242,7 @@
           <span id="scoreBadge" style="font-size:12px;font-weight:700;color:#3730a3;background:#e0e7ff;padding:3px 10px;border-radius:99px;">0%</span>
         </div>
         <div id="diffOutput"></div>
+        <div id="subFeedback" class="hidden" aria-live="polite"></div>
       </div>
       <div id="answerBox" class="box-answer hidden" aria-live="polite">
         <div class="answer-label">ĐÁP ÁN CHUẨN:
@@ -541,6 +544,39 @@
       return word.toLowerCase().replace(/[^a-z0-9']/g, '');
     }
 
+    function henryStudentName() {
+      try {
+        const keys = ['henry_bespoke_client_name', 'henry_student_name'];
+        for (const k of keys) { const v = localStorage.getItem(k); if (v && v.trim()) return v.trim(); }
+        const u = JSON.parse(sessionStorage.getItem('henry_unlocked_user') || 'null');
+        if (u && u.name) return String(u.name).trim();
+      } catch (e) {}
+      return 'Học viên';
+    }
+    function pushDictationSubmission(pct, unit) {
+      const lesson = currentLesson();
+      const rec = { studentName: henryStudentName(), module: 'Dictation', unit: lesson ? lesson.title : '', score: pct, detail: unit ? unit.text : '', timestamp: new Date().toISOString() };
+      try {
+        const list = JSON.parse(localStorage.getItem('henry_submissions_db') || '[]');
+        const arr = Array.isArray(list) ? list : [];
+        arr.push(rec);
+        localStorage.setItem('henry_submissions_db', JSON.stringify(arr.slice(-500)));
+      } catch (e) {}
+      try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ type: 'henry:submission' }, rec), '*'); } catch (e) {}
+      const box = document.getElementById('subFeedback');
+      if (box) {
+        const en = document.documentElement.lang === 'en';
+        const stickers = pct >= 80 ? '🌟 🎯 🚀' : pct >= 50 ? '🎯 👏 🌟' : '🚀 👏 🎯';
+        const msg = pct >= 80
+          ? (en ? 'Excellent dictation! Your listening and spelling are very sharp today.' : 'Nghe chép xuất sắc! Tai nghe và chính tả của em hôm nay rất bén.')
+          : pct >= 50
+            ? (en ? 'Good progress! Compare the red words, listen again at 0.65x and rewrite the sentence once more.' : 'Tiến bộ tốt! Hãy xem các từ màu đỏ, nghe lại 0.65x rồi viết lại câu một lần nữa.')
+            : (en ? 'Nice try! Listen slowly, type along with the model sentence, and you will get it.' : 'Cố gắng tốt lắm! Hãy nghe chậm, gõ theo câu mẫu rồi viết lại — em sẽ làm được.');
+        box.innerHTML = '<div class="sub-stickers">' + stickers + '</div><div class="sub-feedback">' + escHtml(msg) + '</div>';
+        box.classList.remove('hidden');
+      }
+    }
+
     function checkAnswer() {
       const unit = currentPracticeUnit();
       if (!unit) return;
@@ -563,9 +599,11 @@
         elements.diffOutput.append(word);
       }
 
-      elements.score.textContent = `${total ? Math.round((correct / total) * 100) : 0}%`;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      elements.score.textContent = `${pct}%`;
       elements.resultBox.classList.remove('hidden');
-      saveDictationMistake(unit, total ? Math.round((correct / total) * 100) : 0);
+      saveDictationMistake(unit, pct);
+      pushDictationSubmission(pct, unit);
     }
 
     function saveDictationMistake(unit, score) {

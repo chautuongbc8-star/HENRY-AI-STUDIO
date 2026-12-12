@@ -183,6 +183,16 @@
   body.student-sandbox-lock #adminLockBtn, body.student-sandbox-lock #addCardBtn, body.student-sandbox-lock #exportAdminBtn, body.student-sandbox-lock #changePinBtn, body.student-sandbox-lock .edit-btn, body.student-sandbox-lock .add-card-tile, body.student-sandbox-lock #gradeSelect, body.student-sandbox-lock #togglePasteBtn, body.student-sandbox-lock #pastePanel, body.student-sandbox-lock #adminModal, body.student-sandbox-lock #unitLockModal .admin-modal-actions #unitUnlockBtn { display:none !important; }
   body.student-sandbox-lock .tts-bar label[for="elevenApikeyInput"], body.student-sandbox-lock #elevenApikeyInput, body.student-sandbox-lock #clearApiKeyBtn, body.student-sandbox-lock #elevenVoiceselect { display:none !important; }
   body.student-sandbox-lock .teacher-signoff { display:none !important; }
+  .sub-stickers{font-size:20px;letter-spacing:.12em;line-height:1.4}
+  .sub-feedback{margin-top:10px;font-size:13px;line-height:1.6;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px}
+  @media(max-width:640px){
+    .micro-tabs{height:34px;min-height:34px;margin-bottom:10px}
+    .micro-tab{font-size:10px}
+    .pron-ipa{font-size:24px}
+    .pron-syll{font-size:13px}
+    .gram-row{font-size:12px}
+    .vcard{padding:12px}
+  }
 </style>
 </head>
 <body>
@@ -350,7 +360,7 @@
     </div>
   </div>
 </div>
-<script src="data-flashcard.js?v=20261211v3"></script>
+<script src="../02-KHO-HOC-LIEU/data-flashcard.js?v=20261212v4"></script>
 <script src="../henry-i18n.js"></script>
 <script>
 (function () {
@@ -532,7 +542,7 @@
     if (target) selectUnit(String(target));
   }
   // ====== DATA_VERSION: chống cache localStorage cũ đè dữ liệu mới từ data-flashcard.js ======
-  var DATA_VERSION = '2026.12.11.v3';
+  var DATA_VERSION = '2026.12.12.v4';
   var DATA_VERSION_KEY = 'henry_flashcard_data_version';
   var SOURCE_DATA_VERSION = (window.FLASHCARD_DATA && window.FLASHCARD_DATA.DATA_VERSION) || DATA_VERSION;
   function compareDataVersion(a, b) {
@@ -580,6 +590,14 @@
             pronunciationTip: String(w.pronunciationTip || ''), grammarNote: String(w.grammarNote || '') };
         }) };
     });
+  UNITS.forEach(function (u) {
+    (u.words || []).forEach(function (w) {
+      if (!w.pos) {
+        var m = String(w.meaning || '').match(/^\(([^)]{1,30})\)\s*/);
+        if (m) { w.pos = m[1].trim(); w.meaning = String(w.meaning).slice(m[0].length).trim() || w.meaning; }
+      }
+    });
+  });
   function unitGrade(u) {
     var g = u.grade;
     if (!g) { var m = String(u.title).match(/grade\s*(\d{1,2})/i); g = m ? Number(m[1]) : 8; }
@@ -1175,12 +1193,41 @@
     u.words.forEach(function (w) { if (pronScoreFor(u.key, w)) rec++; });
     el.textContent = '✓ Mastered: ' + c.mastered + ' · ⚑ Needs Review: ' + c.review + ' · 🎙️ Đã ghi âm: ' + rec + '/' + u.words.length;
   }
+  function currentStudentName() {
+    try {
+      var keys = ['henry_bespoke_client_name', 'henry_student_name'];
+      for (var i = 0; i < keys.length; i++) { var v = localStorage.getItem(keys[i]); if (v && v.trim()) return v.trim(); }
+      var u = JSON.parse(sessionStorage.getItem('henry_unlocked_user') || 'null');
+      if (u && u.name) return String(u.name).trim();
+    } catch (e) {}
+    return 'Học viên';
+  }
+  function pushSubmission(score, detail) {
+    var u = currentUnit();
+    var rec = { studentName: currentStudentName(), module: 'Flashcard', unit: u ? (u.badge || u.title || u.key) : '', score: (typeof score === 'number' ? score : null), detail: detail || '', timestamp: new Date().toISOString() };
+    try {
+      var list = JSON.parse(localStorage.getItem('henry_submissions_db') || '[]');
+      if (!Array.isArray(list)) list = [];
+      list.push(rec);
+      localStorage.setItem('henry_submissions_db', JSON.stringify(list.slice(-500)));
+    } catch (e) {}
+    try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ type: 'henry:submission' }, rec), '*'); } catch (e) {}
+    return rec;
+  }
+  function stickerLine(score) {
+    if (score !== null && score !== undefined && score >= 80) return '🌟 🎯 🚀';
+    if (score !== null && score !== undefined && score >= 50) return '🎯 👏 🌟';
+    return '🚀 👏 🎯';
+  }
   function saveStudentProgress() {
     saveGaps(); saveHistory(); savePronScores();
+    var fb = buildEmpatheticFeedback();
+    var score = fb && fb.avg !== null && fb.avg !== undefined ? fb.avg : null;
+    pushSubmission(score, fb ? fb.stats : '');
     var msg = $('saveProgressMsg');
     if (msg) {
-      msg.textContent = '✓ Saved!';
-      setTimeout(function () { if (msg.textContent === '✓ Saved!') msg.textContent = ''; }, 3000);
+      msg.textContent = '✓ Saved! ' + stickerLine(score);
+      setTimeout(function () { if (msg.textContent.indexOf('✓ Saved!') === 0) msg.textContent = ''; }, 4000);
     }
     updateStudentProgressSummary();
     setStatus('Saved! Đã lưu tiến độ thuộc bài & điểm ghi âm.', '');
@@ -1397,6 +1444,16 @@
     $('feedbackProgressText').textContent = fb.progress;
     $('feedbackImproveText').textContent = fb.improve;
     $('feedbackInspireText').textContent = '💪 ' + fb.inspire;
+    pushSubmission(fb.avg, fb.stats);
+    var fbBox = $('feedbackInspireText');
+    if (fbBox) {
+      var old = fbBox.querySelector('.sub-feedback');
+      if (old) old.remove();
+      var box = document.createElement('div');
+      box.className = 'sub-feedback';
+      box.innerHTML = '<div class="sub-stickers">' + stickerLine(fb.avg) + '</div><div>' + escHtml(isUiEnglish() ? ('Great effort' + (fb.avg !== null && fb.avg !== undefined ? ' — pronunciation average ' + fb.avg + '%' : '') + '. Keep practising a little every day and you will improve fast!') : ('Làm tốt lắm' + (fb.avg !== null && fb.avg !== undefined ? ' — điểm phát âm trung bình ' + fb.avg + '%' : '') + '. Cứ luyện một chút mỗi ngày là tiến bộ rất nhanh!')) + '</div>';
+      fbBox.appendChild(box);
+    }
     $('feedbackReportText').value = fb.report;
     var cm = $('copyReportMsg'); if (cm) cm.textContent = '';
     var sm = $('teacherSignoffMsg'); if (sm) { sm.textContent = ''; sm.className = 'signoff-msg'; }
