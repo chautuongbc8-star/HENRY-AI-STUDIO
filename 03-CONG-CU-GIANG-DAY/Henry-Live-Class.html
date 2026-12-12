@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#059669">
 <title>HENRY EDUTECH | Live Class — Smart Google Meet Relay &amp; Recording Hub</title>
 <style>
-:root{color-scheme:light;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172033;background:#f4f7fb;--brand:#4f46e5;--brand-dark:#312e81;--line:#e2e8f0;--muted:#748096;--gold:#f59e0b;--red:#dc2626;--green:#16a34a}
+:root{color-scheme:light;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172033;background:#f4f7fb;--brand:#059669;--brand-dark:#064e3b;--line:#e2e8f0;--muted:#748096;--gold:#f59e0b;--red:#dc2626;--green:#16a34a}
 *{box-sizing:border-box}
 html[lang="vi"] .lang-en,html[lang="en"] .lang-vi{display:none!important}
 body{margin:0;min-height:100vh;background:#f4f7fb;color:#0f172a}
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.55}
-.topbar{background:linear-gradient(90deg,#312e81 0%,#4338ca 50%,#4f46e5 100%);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.topbar{background:linear-gradient(90deg,#064e3b 0%,#059669 50%,#059669 100%);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand-mark{display:grid;width:48px;height:48px;place-items:center;border-radius:13px;background:#ffffff22;border:1px solid #ffffff33;font-weight:900;font-size:22px;flex:0 0 auto}
 .brand h1{margin:0;font-size:18px;letter-spacing:.01em}
-.brand p{margin:3px 0 0;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c7d2fe}
+.brand p{margin:3px 0 0;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a7f3d0}
 .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .henry-language-toggle{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 13px;border:1px solid #ffffff55;border-radius:8px;color:#fff;background:#ffffff1f;font-size:12px;font-weight:800}
 .henry-language-toggle:hover{background:#ffffff33}
@@ -30,13 +30,13 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .card{min-width:0;padding:19px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 3px 12px #17203306}
 .span-12{grid-column:span 12}.span-7{grid-column:span 7}.span-5{grid-column:span 5}
-.card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(90deg,#312e81,#4338ca,#4f46e5);color:#fff}
+.card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(90deg,#064e3b,#059669,#059669);color:#fff}
 .card-title h3{margin:0;font-size:14px}
-.card-title p{margin:4px 0 0;font-size:11px;line-height:1.5;color:#e0e7ff}
+.card-title p{margin:4px 0 0;font-size:11px;line-height:1.5;color:#d1fae5}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:8px 14px;border:1px solid #e2e5ed;border-radius:8px;color:#354158;background:#fff;font-size:11px;font-weight:750;text-decoration:none}
-.btn:hover{border-color:#c7d2fe;color:var(--brand)}
+.btn:hover{border-color:#a7f3d0;color:var(--brand)}
 .btn-primary{border-color:var(--brand);color:#fff;background:var(--brand)}
-.btn-primary:hover{background:#4338ca;color:#fff}
+.btn-primary:hover{background:#059669;color:#fff}
 .btn-gold{border-color:var(--gold);color:#fff;background:var(--gold)}
 .btn-gold:hover{background:#d97706;color:#fff;border-color:#d97706}
 .btn-danger{border-color:var(--red);color:#fff;background:var(--red)}
@@ -49,7 +49,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .timer-display{margin:6px 0 2px;font-size:clamp(52px,9vw,84px);font-weight:900;letter-spacing:-.04em;line-height:1;color:#111827;font-variant-numeric:tabular-nums}
 .timer-sub{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 .timer-bar{height:10px;margin:16px 0 6px;border-radius:999px;background:#e2e8f0;overflow:hidden}
-.timer-bar-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#4338ca,#4f46e5);transition:width .4s linear}
+.timer-bar-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#059669);transition:width .4s linear}
 .alert10{display:none;margin-top:14px;padding:14px;border:1px solid #f59e0b;border-radius:11px;background:#fff7e6;color:#92400e;text-align:center;box-shadow:0 6px 20px #f59e0b2e}
 .alert10.show{display:block;animation:pulseAlert 1.2s ease-in-out infinite}
 .alert10 strong{display:block;font-size:15px}
@@ -71,7 +71,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .status-pill.done::before{background:#22c55e}
 .field-label{display:block;margin:11px 0 5px;color:#39445a;font-size:10px;font-weight:750}
 .text-field{width:100%;min-height:38px;padding:9px 11px;border:1px solid #dfe3eb;border-radius:8px;color:#243047;background:#fff;font-size:12px}
-.text-field:focus{outline:3px solid #818cf822;border-color:#818cf8}
+.text-field:focus{outline:3px solid #10b98122;border-color:#10b981}
 .session-card .actions{margin-top:11px}
 .hint{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
 .helper{color:#81899a;font-size:10px;line-height:1.6}
@@ -79,12 +79,12 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .status-msg.error{color:#be123c}
 .breakout-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .pod{padding:13px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe;text-align:left}
-.pod.main{border-color:#c7d2fe;background:#eef2ff}
+.pod.main{border-color:#a7f3d0;background:#ecfdf5}
 .pod strong{display:block;font-size:12px;color:#111827}
 .pod code{display:block;margin-top:6px;font-size:9px;color:#81899a;overflow-wrap:anywhere;font-family:Consolas,monospace}
 .pod .btn{margin-top:10px;width:100%}
 .duration-row{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 12px}
-.duration-btn{padding:8px 13px;border:1px solid #c7d2fe;border-radius:999px;color:var(--brand);background:#fff;font-size:11px;font-weight:800}
+.duration-btn{padding:8px 13px;border:1px solid #a7f3d0;border-radius:999px;color:var(--brand);background:#fff;font-size:11px;font-weight:800}
 .duration-btn.active{border-color:var(--brand);background:var(--brand);color:#fff}
 .breakout-timer{font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:-.03em;color:#111827;font-variant-numeric:tabular-nums}
 .rec-status{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#f8fafc;font-size:10px;font-weight:800;color:#475569}
@@ -273,7 +273,7 @@ video.preview{width:100%;max-height:320px;margin-top:12px;border:1px solid var(-
     $('timerDisplay').textContent = fmt(timer.remaining);
     var pct = SESSION_SECONDS > 0 ? Math.max(0, Math.min(100, (timer.remaining / SESSION_SECONDS) * 100)) : 0;
     $('timerBarFill').style.width = pct + '%';
-    $('timerBarFill').style.background = timer.remaining <= ALERT_SECONDS ? 'linear-gradient(90deg,#d97706,#f59e0b)' : 'linear-gradient(90deg,#4338ca,#4f46e5)';
+    $('timerBarFill').style.background = timer.remaining <= ALERT_SECONDS ? 'linear-gradient(90deg,#d97706,#f59e0b)' : 'linear-gradient(90deg,#059669,#059669)';
     var ai = activeIndex();
     $('currentSessionLabel').textContent = ai >= 0 ? sessions[ai].label : t('Chưa chọn', 'Not selected');
     $('pauseTimerBtn').disabled = !timer.running;

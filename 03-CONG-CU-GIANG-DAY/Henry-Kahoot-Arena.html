@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#312e81" />
+  <meta name="theme-color" content="#064e3b" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
     body{margin:0;min-height:100vh;background:#f4f7fb;font-family:'Plus Jakarta Sans',"Segoe UI",Roboto,Arial,sans-serif}
     button,input,select,textarea{font:inherit}
     button{cursor:pointer}
-    header{position:sticky;top:0;z-index:20;color:#fff;background:linear-gradient(90deg,#312e81 0%,#4338ca 50%,#4f46e5 100%);border-radius:16px;box-shadow:0 5px 22px rgba(30,41,59,.18)}
+    header{position:sticky;top:0;z-index:20;color:#fff;background:linear-gradient(90deg,#064e3b 0%,#059669 50%,#059669 100%);border-radius:16px;box-shadow:0 5px 22px rgba(30,41,59,.18)}
     .header-inner{max-width:1120px;margin:auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
     .title-group h1{margin:0;font-size:19px;letter-spacing:.35px}
-    .title-group p{margin:4px 0 0;color:#dbeafe;font-size:12px}
+    .title-group p{margin:4px 0 0;color:#d1fae5;font-size:12px}
     .tts-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 11px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.13);font-size:12px}
     .status{max-width:300px;padding:5px 9px;border-radius:999px;background:rgba(15,23,42,.62);color:#bbf7d0;font-size:11px;font-weight:700}
     .status.error{background:#fff1f2;color:#be123c}
@@ -27,9 +27,9 @@
     .eyebrow{color:#475569;font-size:12px;font-weight:800;letter-spacing:.04em}
     .btn{border:0;border-radius:9px;padding:8px 13px;font-size:12px;font-weight:700;transition:transform .12s,filter .12s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
     .btn:hover{filter:brightness(1.06)} .btn:active{transform:scale(.98)} .btn:disabled{opacity:.45;cursor:not-allowed}
-    .btn-danger{color:#fff;background:#e11d48} .btn-primary{color:#fff;background:#4f46e5} .btn-success{color:#fff;background:#059669}
+    .btn-danger{color:#fff;background:#e11d48} .btn-primary{color:#fff;background:#059669} .btn-success{color:#fff;background:#059669}
     .btn-warning{color:#fff;background:#d97706} .btn-dark{color:#fff;background:#334155} .btn-light{color:#334155;background:#e2e8f0}
-    .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.answer-btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+    .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.answer-btn:focus-visible{outline:3px solid #10b981;outline-offset:2px}
     .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px}
     .hidden{display:none!important}
     .field-label{display:block;margin:10px 0 5px;color:#334155;font-size:12px;font-weight:700}
@@ -40,18 +40,18 @@
     .push-right{margin-left:auto}
     .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .player-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-    .player-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 8px 6px 12px;border:1px solid #c7d2fe;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:12px;font-weight:800}
-    .player-chip button{border:0;border-radius:999px;width:20px;height:20px;line-height:1;background:#4f46e5;color:#fff;font-size:12px;font-weight:900}
+    .player-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 8px 6px 12px;border:1px solid #a7f3d0;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:800}
+    .player-chip button{border:0;border-radius:999px;width:20px;height:20px;line-height:1;background:#059669;color:#fff;font-size:12px;font-weight:900}
     .player-empty{color:#64748b;font-size:12px;font-style:italic}
-    .quiz-source-chip{display:inline-flex;padding:4px 11px;border-radius:999px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:800}
+    .quiz-source-chip{display:inline-flex;padding:4px 11px;border-radius:999px;background:#d1fae5;color:#047857;font-size:12px;font-weight:800}
     .arena-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-    .timer-num{font-size:34px;font-weight:900;color:#312e81;min-width:64px;text-align:center}
+    .timer-num{font-size:34px;font-weight:900;color:#064e3b;min-width:64px;text-align:center}
     .timer-num.urgent{color:#e11d48}
     .timer-track{flex:1;min-width:180px;height:16px;border-radius:999px;background:#e2e8f0;overflow:hidden;box-shadow:inset 0 1px 3px rgba(15,23,42,.15)}
-    .timer-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#4f46e5,#818cf8);transition:width .1s linear}
+    .timer-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981);transition:width .1s linear}
     .timer-fill.warn{background:linear-gradient(90deg,#d97706,#f59e0b)}
     .timer-fill.danger{background:linear-gradient(90deg,#e11d48,#fb7185)}
-    .question-text{margin:18px 0 6px;text-align:center;font-size:clamp(26px,4.6vw,46px);font-weight:900;line-height:1.25;color:#1e1b4b;overflow-wrap:anywhere}
+    .question-text{margin:18px 0 6px;text-align:center;font-size:clamp(26px,4.6vw,46px);font-weight:900;line-height:1.25;color:#064e3b;overflow-wrap:anywhere}
     .question-meta{text-align:center;color:#64748b;font-size:12px;font-weight:700}
     .answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
     .answer-btn{display:flex;align-items:center;gap:14px;min-height:104px;padding:18px;border:0;border-radius:16px;color:#fff;text-align:left;font-size:clamp(17px,2.4vw,25px);font-weight:800;line-height:1.3;box-shadow:0 6px 16px rgba(15,23,42,.18);transition:transform .12s,filter .12s,opacity .2s;overflow-wrap:anywhere}
@@ -67,10 +67,10 @@
     .feedback-box.correct{border-color:#6ee7b7;background:#ecfdf5;color:#065f46}
     .feedback-box.wrong{border-color:#fda4af;background:#fff1f2;color:#9f1239}
     .score-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-    .score-chip{padding:5px 12px;border-radius:999px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:800}
+    .score-chip{padding:5px 12px;border-radius:999px;background:#d1fae5;color:#047857;font-size:12px;font-weight:800}
     .podium{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;align-items:end;margin-top:18px}
     .podium-col{text-align:center}
-    .podium-name{font-weight:900;color:#1e1b4b;font-size:clamp(14px,2vw,20px);overflow-wrap:anywhere}
+    .podium-name{font-weight:900;color:#064e3b;font-size:clamp(14px,2vw,20px);overflow-wrap:anywhere}
     .podium-points{color:#64748b;font-size:12px;font-weight:700;margin-bottom:8px}
     .podium-bar{border-radius:14px 14px 0 0;color:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font-size:30px;font-weight:900;box-shadow:inset 0 -4px 14px rgba(15,23,42,.12)}
     .podium-1 .podium-bar{height:158px;background:linear-gradient(180deg,#fbbf24,#d97706)}
@@ -79,7 +79,7 @@
     .rank-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
     .rank-table th,.rank-table td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left}
     .rank-table th{color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-    .rank-table tr.me td{background:#eef2ff;font-weight:800}
+    .rank-table tr.me td{background:#ecfdf5;font-weight:800}
     footer{padding:16px;color:#64748b;text-align:center;font-size:12px}
     .sharp-icon{display:block;flex:0 0 auto}
     .henry-language-toggle .sharp-icon{display:inline-block;vertical-align:-3px;margin-right:4px}
@@ -103,7 +103,7 @@
 <main>
   <section class="card" aria-labelledby="setupTitle">
     <div class="row-between">
-      <strong id="setupTitle" style="color:#312e81;font-size:16px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-kh="setup"> Thiết lập sàn đấu Kahoot</span></strong>
+      <strong id="setupTitle" style="color:#064e3b;font-size:16px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-kh="setup"> Thiết lập sàn đấu Kahoot</span></strong>
       <div class="toolbar">
         <span id="quizSourceChip" class="quiz-source-chip hidden"></span>
         <button id="resetArenaBtn" class="btn btn-light" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg><span data-kh="resetTop"> Chơi lại từ đầu</span></button>
@@ -120,7 +120,7 @@
           <button id="buildQuizBtn" class="btn btn-primary" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg><span data-kh="pasteBuild"> + Paste Quiz Content (1-Click Build)</span></button>
           <button id="buildFromFlashcardBtn" class="btn btn-success" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 8h6M8 12h6M20 7v12a2 2 0 0 1-2 2H8"/></svg><span data-kh="loadFlash"> Lấy tự động từ bộ từ vựng Flashcard hiện tại</span></button>
         </div>
-        <p id="quizParseStatus" class="form-help" role="status" aria-live="polite" style="font-weight:700;color:#3730a3"></p>
+        <p id="quizParseStatus" class="form-help" role="status" aria-live="polite" style="font-weight:700;color:#047857"></p>
       </div>
       <div>
         <label class="field-label" for="playerNameInput"><span data-kh="players">Người chơi tham gia trận (1 chạm)</span></label>
@@ -140,7 +140,7 @@
   <section id="arenaSection" class="card hidden" aria-labelledby="arenaTitle">
     <div class="row-between" style="padding-bottom:12px;border-bottom:1px solid #e2e8f0">
       <div>
-        <h2 id="arenaTitle" style="margin:0;color:#1e1b4b;font-size:18px"><span data-kh="arenaTitle">Sàn đấu Kahoot</span></h2>
+        <h2 id="arenaTitle" style="margin:0;color:#064e3b;font-size:18px"><span data-kh="arenaTitle">Sàn đấu Kahoot</span></h2>
         <p id="arenaProgress" style="margin:4px 0 0;color:#64748b;font-size:12px;font-weight:700">Câu 1 / 1</p>
       </div>
       <div class="toolbar">
@@ -167,7 +167,7 @@
 
   <section id="podiumSection" class="card hidden" aria-labelledby="podiumTitle">
     <div class="row-between">
-      <strong id="podiumTitle" style="color:#312e81;font-size:16px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg> <span data-kh="podium">Bảng Vinh Danh (Podium Top 3)</span></strong>
+      <strong id="podiumTitle" style="color:#064e3b;font-size:16px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg> <span data-kh="podium">Bảng Vinh Danh (Podium Top 3)</span></strong>
       <button id="playAgainBtn" class="btn btn-primary" type="button"><span data-kh="playAgain">Chơi lại trận này</span></button>
     </div>
     <div id="podiumGrid" class="podium"></div>
@@ -347,7 +347,7 @@
     '<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>',
     '<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>'
   ];
-  var ANSWER_COLORS = ['#e11d48', '#2563eb', '#d97706', '#059669'];
+  var ANSWER_COLORS = ['#e11d48', '#059669', '#d97706', '#059669'];
   function resolveAnswerIndex(question) {
     var raw = String(question.answerRaw || '').trim();
     if (!raw) return -1;
