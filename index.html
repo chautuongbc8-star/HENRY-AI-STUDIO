@@ -835,6 +835,18 @@ body .order-module-row:hover:not(:disabled){border-color:#059669 !important;back
 #pearlDock .pd-btn.active{background:#059669;border-color:#059669;color:#ffffff;box-shadow:0 4px 14px rgba(5,150,105,.35)}
 body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059669;border-color:#059669;color:#ffffff}
 .wv-card h3{color:#064e3b}
+/* ===== Client full-viewport iframe + dock active highlight (mobile, client) =====
+   56px topbar + 62px bottom dock = 118px. Iframe/shell stretch edge-to-edge
+   between them so no empty band remains under the lesson on phones. */
+@media (max-width:768px){
+  body.clean-client-view .module-shell,body.client-unlocked .module-shell,body.unlocked .module-shell{height:calc(100dvh - 118px) !important;min-height:calc(100vh - 118px) !important;width:100% !important;display:block !important;padding-bottom:0 !important;margin:0 !important}
+  body.clean-client-view .module-shell iframe.module-frame,body.clean-client-view .module-frame,body.clean-client-view .embed-frame,body.client-unlocked .module-shell iframe.module-frame,body.client-unlocked .module-frame,body.client-unlocked .embed-frame,body.unlocked .module-shell iframe.module-frame,body.unlocked .module-frame,body.unlocked .embed-frame{height:calc(100dvh - 118px) !important;min-height:calc(100vh - 118px) !important;width:100% !important;display:block !important;padding-bottom:0 !important;border:0 !important}
+  body.clean-client-view .content{padding-top:0 !important;padding-bottom:calc(62px + env(safe-area-inset-bottom,0px)) !important}
+  #client-mobile-dock .pd-btn{background:#ffffff !important;color:#334155 !important;border-radius:10px !important}
+  #client-mobile-dock .pd-btn.active{background:#059669 !important;color:#ffffff !important;border-color:#059669 !important;border-radius:10px !important}
+  body.client-unlocked #client-mobile-dock .pd-btn.active,body.unlocked #client-mobile-dock .pd-btn.active{background:#059669 !important;color:#ffffff !important;border-color:#059669 !important;border-radius:10px !important}
+  body.client-unlocked #client-mobile-dock .pd-btn:not(.active),body.unlocked #client-mobile-dock .pd-btn:not(.active){background:#ffffff !important;color:#334155 !important}
+}
 </style>
 </head>
 <body>
@@ -1764,6 +1776,9 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
         button.classList.toggle("active", selected);
         if (selected) button.setAttribute("aria-current", "page");
         else button.removeAttribute("aria-current");
+      });
+      document.querySelectorAll("#client-mobile-dock .pd-btn, #pearlDock .pd-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.pdOpen === key);
       });
     }
 
