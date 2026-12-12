@@ -620,6 +620,23 @@ body.clean-client-view:not(.commander-mode) .order-module-row.feed-order{border-
 body.clean-client-view:not(.commander-mode) .order-module-row.feed-order:hover{border-color:#f59e0b;box-shadow:0 0 14px rgba(245,158,11,.45)}
 body.clean-client-view:not(.commander-mode) .client-module-bar{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(245,158,11,.7);box-shadow:0 8px 24px rgba(15,23,42,.25)}
 body.clean-client-view:not(.commander-mode) .client-module-bar .order-ready-chip{box-shadow:inset 0 0 0 1px rgba(79,70,229,.25)}
+    /* Luxury client shell override: 1 glass bar only, keep Sidebar accents. */
+    .client-glassbar{display:none}
+    @media (min-width:769px){
+    body.clean-client-view:not(.commander-mode) .app{display:grid!important;grid-template-columns:232px minmax(0,1fr)!important}
+    body.clean-client-view:not(.commander-mode) .workspace{display:flex!important;flex-direction:column;min-width:0}
+    }
+    body.clean-client-view:not(.commander-mode) .topbar,body.clean-client-view:not(.commander-mode) .bespoke-banner,body.clean-client-view:not(.commander-mode) #recallFab,body.clean-client-view:not(.commander-mode) #recallModal{display:none!important}
+    body.clean-client-view:not(.commander-mode) .client-glassbar{display:flex!important;height:52px;min-height:52px;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(255,255,255,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;color:#1e1b4b;position:sticky;top:0;z-index:1200;flex:0 0 52px}
+    .client-glassbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .client-glassbar-hello{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .client-glassbar-badge{display:inline-flex;align-items:center;min-height:22px;padding:3px 10px;border:1px solid #f59e0b;border-radius:999px;background:rgba(245,158,11,.14);color:#92400e;font-size:10px;font-weight:850;white-space:nowrap}
+    .client-glassbar-lang{flex:0 0 auto}
+    body.clean-client-view:not(.commander-mode) .sidebar{display:flex!important;overflow-y:auto;scrollbar-width:none}
+    body.clean-client-view:not(.commander-mode) .sidebar::-webkit-scrollbar{display:none}
+    body.clean-client-view:not(.commander-mode) .sidebar .bespoke-hidden,body.clean-client-view:not(.commander-mode) .sidebar .nav-button[data-view="home"]{display:none!important}
+    body.clean-client-view:not(.commander-mode) .sidebar .nav-button.bespoke-highlighted{border:1px solid #f59e0b;box-shadow:inset 0 0 0 1px rgba(79,70,229,.45),0 0 12px rgba(245,158,11,.35);color:#fff;background:linear-gradient(180deg,rgba(79,70,229,.28),rgba(245,158,11,.18));transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+    body.clean-client-view:not(.commander-mode) .content{min-height:0}
 @media (max-width:768px){
 body.clean-client-view .app{padding-bottom:calc(50px + env(safe-area-inset-bottom,0px))}
 body.clean-client-view .sidebar{display:flex!important;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9000;height:calc(50px + env(safe-area-inset-bottom,0px));min-height:50px;width:100%;padding:0 4px env(safe-area-inset-bottom,0px);flex-direction:row;align-items:stretch;overflow:hidden;background:linear-gradient(180deg,rgba(30,27,75,.96),rgba(49,46,129,.96));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -635,7 +652,8 @@ body.clean-client-view .sidebar .nav-coming-soon{display:none}
 body.clean-client-view .sidebar .nav-button.bespoke-highlighted{background:rgba(245,158,11,.92);color:#1e1b4b;box-shadow:0 0 12px rgba(245,158,11,.75)}
 body.clean-client-view .sidebar .nav-button.active{background:#f59e0b;color:#1e1b4b;box-shadow:0 0 12px rgba(245,158,11,.8)}
 body.clean-client-view .content{padding:8px 8px calc(58px + env(safe-area-inset-bottom,0px))!important}
-body.clean-client-view .module-shell{height:calc(100dvh - 66px - env(safe-area-inset-bottom,0px))!important;min-height:0!important}
+body.clean-client-view .sidebar .nav-button.bespoke-highlighted{border:1px solid #f59e0b;box-shadow:0 0 12px rgba(245,158,11,.65),inset 0 0 0 1px rgba(79,70,229,.5)}
+body.clean-client-view .module-shell{height:calc(100dvh - 118px - env(safe-area-inset-bottom,0px))!important;min-height:0!important}
 body.clean-client-view .client-module-bar{display:none!important}
 body.clean-client-view .module-toolbar{display:none!important}
 body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(safe-area-inset-bottom,0px))}
@@ -710,6 +728,10 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
     </div>
 
     <div class="workspace">
+      <header class="client-glassbar" id="clientGlassbar" hidden>
+        <div class="client-glassbar-left"><span class="client-glassbar-hello" id="clientGlassbarHello"></span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span></div>
+        <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
+      </header>
       <header class="topbar">
         <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true" aria-controls="mainNav moduleNav"><span aria-hidden="true">☰</span><span class="lang-vi">Menu</span><span class="lang-en">Menu</span></button>
         <div class="breadcrumb">HENRY EDUTECH <span aria-hidden="true"> / </span><strong id="breadcrumbName">Tổng quan</strong></div>
@@ -958,12 +980,27 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
       const file = (button.dataset.module || "").toLowerCase();
       return Object.keys(bespokeModFiles).find(k => bespokeModFiles[k].toLowerCase() === file) || "";
     }
+    function syncClientGlassbar(state) {
+      const bar = document.getElementById("clientGlassbar");
+      if (!bar) return;
+      const isEn = document.documentElement.lang === "en";
+      const external = state.mode !== "commander";
+      const who = state.name || bespokePersonaLabels[state.mode] || state.mode || "";
+      const helloEl = document.getElementById("clientGlassbarHello");
+      const badgeEl = document.getElementById("clientGlassbarBadge");
+      bar.hidden = !external;
+      if (helloEl) helloEl.textContent = external ? ((isEn ? "Hello, " : "Xin chào, ") + who) : "";
+      if (badgeEl) badgeEl.textContent = external ? bespokeTierLabel(state.tier) : "";
+      if (badgeEl) badgeEl.hidden = !external;
+    }
     function applyBespokeSidebar() {
       const state = readBespokeState();
       const external = state.mode !== "commander";
+      syncClientGlassbar(state);
+      document.body.classList.toggle("client-overview-hidden", external);
       document.querySelectorAll(".nav-button").forEach(button => {
         const key = bespokeKeyForNav(button);
-        const licensed = !external || Boolean(key && state.mods.includes(key));
+        const licensed = !external || (key !== "home" && Boolean(key && state.mods.includes(key)));
         button.classList.toggle("bespoke-hidden", !licensed);
         button.classList.toggle("bespoke-highlighted", external && Boolean(key) && state.mods.includes(key));
         if (!licensed) button.setAttribute("aria-hidden", "true"); else button.removeAttribute("aria-hidden");
@@ -999,10 +1036,10 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
         if (t0 && !bespokePreviewActive) { t0.disabled = false; t0.removeAttribute("aria-disabled"); }
         return;
       }
-      document.body.classList.add("sidebar-collapsed");
+      document.body.classList.remove("sidebar-collapsed");
       const toggle = document.getElementById("sidebarToggle");
       if (toggle) { toggle.disabled = true; toggle.setAttribute("aria-disabled", "true"); toggle.setAttribute("aria-expanded", "false"); }
-      document.querySelectorAll(".nav-button").forEach(btn => { btn.disabled = true; btn.setAttribute("aria-disabled", "true"); });
+      document.querySelectorAll(".nav-button").forEach(btn => { btn.disabled = false; btn.removeAttribute("aria-disabled"); });
       const ret = document.getElementById("commanderReturnBtn");
       if (ret) { ret.disabled = true; ret.setAttribute("aria-hidden", "true"); }
     }
@@ -1138,11 +1175,14 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
     function initBespokeFromUrl() {
       try {
         const p = new URLSearchParams(window.location.search);
-        if (!p.has("mode") && !p.has("name") && !p.has("mods") && !p.has("units") && !p.has("exp") && !p.has("tier") && !p.has("code")) return;
+        const isClientLink = p.get("client") === "1" || p.has("modules") || (p.get("mode") && p.get("mode") !== "commander");
+        if (!p.has("mode") && !p.has("name") && !p.has("mods") && !p.has("modules") && !p.has("client") && !p.has("units") && !p.has("exp") && !p.has("tier") && !p.has("code")) return;
         let mode = p.get("mode") || "commander";
         if (mode === "vip") mode = "a2b1";
         if (!bespokeModes.includes(mode)) mode = "commander";
-        const mods = p.has("mods") ? sanitizeBespokeMods(p.get("mods")) : (bespokePresets[mode] || bespokeAllMods).slice();
+        if (isClientLink && mode === "commander") mode = "a2b1";
+        const modsRaw = p.has("mods") ? p.get("mods") : (p.has("modules") ? p.get("modules") : null);
+        const mods = modsRaw !== null ? sanitizeBespokeMods(modsRaw) : (bespokePresets[mode] || bespokeAllMods).slice();
         const prev = readBespokeState();
         persistBespoke({
           mode, name: (p.get("name") || "").trim(), note: (p.get("note") || "").trim(), mods,
@@ -3688,7 +3728,7 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
     }
 
     document.querySelectorAll("[data-language-toggle]").forEach(button => {
-      button.addEventListener("click", () => window.setTimeout(() => { syncOpenModuleLanguage(); syncBespokeBanner(); }, 0));
+      button.addEventListener("click", () => window.setTimeout(() => { syncOpenModuleLanguage(); syncBespokeBanner(); syncClientGlassbar(readBespokeState()); }, 0));
     });
 
     async function discoverModules() {
@@ -3826,6 +3866,7 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
       event.preventDefault();
     }, true);
     syncBespokeBanner();
+    syncClientGlassbar(readBespokeState());
     syncExitPreviewButton();
 
     bindInstantTap(mainNav.querySelector('[data-view="home"]'), renderHome);
@@ -3848,6 +3889,7 @@ body.clean-client-view .order-ready-card{max-height:calc(100dvh - 76px - env(saf
         return isClientSandboxActive() ? "Workspace" : "Home";
       }
       function ensureBeaconDom() {
+        if (!isCommanderHere()) return;
         if (document.getElementById("recallFab")) return;
         document.body.insertAdjacentHTML("beforeend",
           '<button id="recallFab" type="button" aria-haspopup="dialog"><span class="lang-vi">Báo lỗi / Góp ý</span><span class="lang-en">Report / Feedback</span></button>' +
