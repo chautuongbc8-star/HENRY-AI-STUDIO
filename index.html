@@ -474,6 +474,55 @@
       .vault-tools { grid-template-columns: 1fr; }
     }
   </style>
+<style id="smart-onboarding-css">
+#onboardingModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:#11182799;backdrop-filter:blur(3px)}
+#onboardingModal.open{display:flex}
+.onboarding-card{width:min(420px,calc(100vw - 32px));padding:24px;border:1px solid #c7d2fe;border-top:5px solid #4f46e5;border-radius:14px;background:#fff;box-shadow:0 18px 44px #11182740}
+.onboarding-card h3{margin:0 0 8px;color:#312e81;font-size:16px}
+.onboarding-card p{margin:0 0 14px;color:#5d6680;font-size:12px;line-height:1.6}
+.ob-row{margin-bottom:12px}
+.ob-label{display:block;margin-bottom:6px;color:#39445a;font-size:10px;font-weight:750}
+.ob-input,.ob-select{width:100%;min-height:38px;padding:9px 11px;border:1px solid #dfe3eb;border-radius:8px;color:#243047;background:#fff;font-size:12px}
+.ob-input:focus,.ob-select:focus{outline:3px solid #818cf822;border-color:#818cf8}
+.ob-actions{display:flex;gap:8px;margin-top:16px}
+.ob-actions .button{flex:1;min-height:40px}
+#recallFab{position:fixed;right:16px;bottom:16px;z-index:9998;min-height:44px;padding:10px 14px;border:1px solid #4f46e5;border-radius:999px;color:#fff;background:#4f46e5;font-size:11px;font-weight:850;box-shadow:0 8px 22px #4f46e540;cursor:pointer}
+#recallFab:hover{background:#4338ca}
+#recallModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:#11182799;backdrop-filter:blur(3px)}
+#recallModal.open{display:flex}
+.recall-card{width:min(440px,calc(100vw - 32px));padding:20px;border:1px solid #c7d2fe;border-top:5px solid #4f46e5;border-radius:14px;background:#fff}
+.recall-card h3{margin:0 0 6px;color:#312e81;font-size:14px}
+.recall-card p{margin:0 0 12px;color:#5d6680;font-size:11px;line-height:1.6}
+.recall-meta{font-size:10px;color:#748096;margin-bottom:10px}
+.recall-textarea{width:100%;min-height:90px;padding:9px 11px;border:1px solid #dfe3eb;border-radius:8px;font-size:12px;line-height:1.6}
+.recall-actions{display:flex;gap:8px;margin-top:12px}
+.recall-actions .button{flex:1;min-height:40px}
+.quick-jump-wrap{position:relative;display:inline-flex;align-items:center;margin-left:8px}
+.quick-jump-search{min-height:36px;padding:0 10px;border:1px solid #c7d2fe;border-radius:999px;color:#312e81;background:#fff;font-size:11px;width:170px}
+.quick-jump-search:focus{outline:3px solid #818cf833;border-color:#818cf8}
+.quick-jump-panel{position:absolute;top:calc(100% + 8px);right:0;width:min(320px,92vw);max-height:360px;overflow-y:auto;padding:8px;border:1px solid #c7d2fe;border-radius:12px;background:#fff;box-shadow:0 18px 40px #312e8126;z-index:120}
+.quick-jump-panel[hidden]{display:none}
+.quick-jump-item{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#312e81;font-size:12px;font-weight:650;text-align:left;cursor:pointer}
+.quick-jump-item:hover{background:#eef2ff}
+.resume-card{margin:0 0 16px;padding:14px;border:1px solid #c7d2fe;border-left:5px solid #4f46e5;border-radius:12px;background:#eef2ff}
+.resume-card strong{color:#312e81}
+.resume-card .button{margin-left:8px}
+.fab-toggles{display:inline-flex;gap:6px;margin-left:8px}
+.fab-toggle{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #c7d2fe;border-radius:999px;color:#312e81;background:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.fab-toggle.active{border-color:#4f46e5;color:#fff;background:#4f46e5}
+body.warm-light{background:#f4f7fb}
+body.warm-light .card,body.warm-light .module-card,body.warm-light .blueprint-item{background:#fffbeb!important}
+body.zen-focus .nav-button,body.zen-focus .button,body.zen-focus .text-field{min-height:44px}
+html.mode-mobile .sidebar{width:100%;height:auto;position:sticky;top:0}
+html.mode-mobile .app{display:block}
+html.mode-mobile .module-grid{grid-template-columns:1fr}
+html.mode-desktop .sidebar{width:260px}
+.recall-tickets-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#fee2e2;color:#991b1b;font-size:10px;font-weight:800}
+.recall-tickets-panel{margin-top:10px;padding:10px;border:1px solid #fecaca;border-radius:10px;background:#fff1f2}
+.recall-ticket{padding:10px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#fff}
+.recall-ticket-meta{font-size:10px;color:#748096}
+.export-csv-btn{min-height:36px;padding:0 12px;border:1px solid #0d9488;border-radius:999px;color:#fff;background:#0d9488;font-size:10px;font-weight:850;cursor:pointer}
+</style>
 </head>
 <body>
   <div class="app">
@@ -620,6 +669,7 @@
   </div>
   <button class="exit-preview-btn" id="exitPreviewBtn" type="button" hidden title="Quay về Tổng Hành Dinh — Commander"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg> Exit Preview -&gt; Back to Commander</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="onboardingModal" class="recall-modal" hidden aria-label="Onboarding"><h3><span class="lang-vi">Chào mừng bạn đến với HENRY EDUTECH</span><span class="lang-en">Welcome to HENRY EDUTECH</span></h3><p><span class="lang-vi">Vui lòng điền thông tin để tiếp tục:</span><span class="lang-en">Please fill in the information to continue:</span></p><form id="onboardingForm" class="bespoke-form"><div class="ob-row"><label class="ob-label"><span class="lang-vi">Họ và tên</span><span class="lang-en">Full name</span></label><input class="ob-input" type="text" id="onboardingName" required aria-required="true" placeholder="Nhập họ và tên..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Vai trò</span><span class="lang-en">Role</span></label><select class="ob-select" id="onboardingRole"><option value="student"><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></option><option value="parent"><span class="lang-vi">Phụ huynh</span><span class="lang-en">Parent</span></option><option value="partner"><span class="lang-vi">Đối tác</span><span class="lang-en">Partner</span></option><option value="investor"><span class="lang-vi">Nhà đầu tư</span><span class="lang-en">Investor</span></option></select></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Zalo / Số điện thoại</span><span class="lang-en">Zalo / Phone</span></label><input class="ob-input" type="tel" id="onboardingContact" placeholder="Nhập Zalo ID hoặc số điện thoại..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Mã truy cập / Mã lớp</span><span class="lang-en">Access code / Class code</span></label><input class="ob-input" type="text" id="onboardingClassCode" placeholder="(Tùy chọn)"></div><div class="ob-actions"><button type="button" class="ob-cancel"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button><button type="submit" class="ob-apply"><span class="lang-vi">Tiếp tục</span><span class="lang-en">Continue</span></button></div></dialog>
   <script src="henry-i18n.js"></script>
   <script src="03-CONG-CU-GIANG-DAY/data-vocab.js"></script>
   <script src="00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
