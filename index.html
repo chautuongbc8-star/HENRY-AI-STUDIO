@@ -368,7 +368,11 @@
     .bespoke-unit-chip:hover { background:#eef2ff; }
     .bespoke-unit-chip.active { border-color:#4f46e5; color:#fff; background:#4f46e5; }
     .bespoke-custom-units .bespoke-unit-quick { width:100%; box-sizing:border-box; margin-top:8px; padding:6px 8px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#f4f7fb; font-size:10px; font-weight:700; }
-    .bespoke-panel-actions .publish-bundle-button { height:36px; min-height:36px; padding:0 14px; border-radius:999px; white-space:nowrap; line-height:1.2; flex-basis:100%; }
+    .bespoke-panel-actions .publish-bundle-button { height:42px; min-height:42px; padding:0 14px; border-radius:999px; white-space:nowrap; line-height:1.2; flex:1 1 0; }
+    .bespoke-panel-actions .bespoke-actions-row { display:flex; flex:1 1 100%; gap:8px; align-items:stretch; }
+    .bespoke-panel-actions .bespoke-actions-row .publish-bundle-button { flex:0 0 auto; }
+    .recall-beacon-badge { display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; margin-left:6px; padding:0 6px; border-radius:999px; background:#f59e0b; color:#1e1b4b; font-size:10px; font-weight:900; line-height:1; }
+    .recall-beacon-badge[hidden] { display:none; }
     .bespoke-panel-actions .top-status { align-items:center; }
     body.clean-view .bespoke-wrap, body.clean-view #publishBundle, body.clean-view #bespokeApply, body.clean-view .top-status { display:none !important; }
     body.clean-view .topbar-tools { margin-left:auto; }
@@ -386,7 +390,7 @@
     body.clean-client-view .module-shell, body.clean-client-view .module-shell * { pointer-events:auto !important; }
     body.clean-client-view #exitPreviewBtn.sandbox-admin-preview { pointer-events:auto !important; }
     .order-ready-card { display:flex; flex-direction:column; max-width:560px; max-height:calc(100dvh - 28px); margin:0 auto; border:1px solid #e2e8f0; border-radius:20px; background:#ffffff; box-shadow:0 20px 50px rgba(15, 23, 42, 0.12); text-align:center; animation:enter .25s ease both; color:#0f172a; overflow:hidden; }
-    .order-brand { display:flex; flex-direction:row; align-items:center; gap:12px; flex:0 0 auto; height:88px; min-height:88px; padding:12px 18px; background:#1e1b4b; text-align:left; }
+    .order-brand { display:flex; flex-direction:row; align-items:center; gap:12px; flex:0 0 auto; height:84px; min-height:84px; padding:10px 18px; background:#1e1b4b; text-align:left; }
     .order-brand-logo { display:block; width:56px; height:56px; flex:0 0 auto; border-radius:12px; }
     .order-brand-name { color:#f59e0b; font-size:16px; font-weight:800; letter-spacing:.04em; line-height:1.25; }
     .order-brand-name span { margin-left:8px; color:#fbbf24; font-size:11px; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
@@ -431,8 +435,10 @@
     .pwd-eye .eye-off-line { display:none; }
     .pwd-eye.is-visible .eye-off-line { display:block; }
     .pwd-eye.is-visible .eye-on-line { display:none; }
-    .client-module-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; padding:10px 12px; border-radius:12px; background:linear-gradient(180deg,#1e1b4b 0%,#312e81 100%); }
+    .client-module-bar { position:relative; z-index:9999; pointer-events:auto !important; display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; padding:10px 12px; border-radius:12px; background:linear-gradient(180deg,#1e1b4b 0%,#312e81 100%); -webkit-tap-highlight-color:transparent; }
+    .client-module-bar .order-ready-chip { position:relative; z-index:9999; pointer-events:auto !important; min-height:44px; touch-action:manipulation; cursor:pointer; -webkit-tap-highlight-color:transparent; }
     .client-module-bar .order-ready-chip.is-active { background:#f59e0b; color:#1e1b4b; }
+    body.clean-client-view .client-module-bar, body.clean-client-view .client-module-bar * { pointer-events:auto !important; }
     @media (max-width:620px) { .order-ready-card { max-width:none; } .order-brand { height:80px; min-height:80px; padding:10px 14px; } .order-brand-logo { width:48px; height:48px; } .order-brand-name { font-size:14px; } .order-ready-body { padding:14px 14px 10px; } .order-ready-title { font-size:21px; } .order-module-row { min-height:48px; padding:8px 12px; } .order-ready-launch { font-size:15px; } }
     .bespoke-panel select, .bespoke-panel input[type="date"] { width:100%; margin:3px 0 8px; box-sizing:border-box; min-height:32px; padding:6px 8px; border:1px solid #c7d2fe; border-radius:8px; color:#312e81; background:#fff; font-size:10px; font-weight:700; }
     .bespoke-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -693,9 +699,11 @@ html.mode-desktop .sidebar{width:260px}
                   <button class="bespoke-copy-mini" id="bespokeCopyGenerated" type="button"><span class="lang-vi">Copy Link</span><span class="lang-en">Copy Link</span></button>
                 </div>
               </div>
+              <div class="bespoke-actions-row">
               <button class="bespoke-generate" id="bespokeGenerate" type="button" title="Tạo link gửi khách & tự động sao chép — Admin vẫn ở Commander"><span class="lang-vi">Generate &amp; Copy Link</span><span class="lang-en">Generate &amp; Copy Link</span></button>
               <button class="bespoke-preview-btn" id="bespokePreviewPanelBtn" type="button" title="Xem thử giao diện học viên/đối tác — bấm Exit Preview để quay về Commander"><span class="lang-vi">Preview Student View</span><span class="lang-en">Preview Student View</span></button>
               <button class="button publish-bundle-button" id="publishBundle" type="button"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16.5v2A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-2"/></svg> <span class="lang-vi">Xuất Gói Đồng Bộ</span><span class="lang-en">Export Publish Bundle</span></button>
+              </div>
               <div class="top-status"><span class="status-dot"></span><span id="driveTopStatus">Google Drive chưa cấu hình</span></div>
             </div>
           </section>
@@ -843,10 +851,13 @@ html.mode-desktop .sidebar{width:260px}
         });
       });
     }
-    function persistUnlockedClientUser(state, enteredName) {
+    function persistUnlockedClientUser(state, enteredName, openedModule) {
       const fullName = (enteredName || state.name || "").trim() || state.name || "";
       const modules = (state.mods || []).slice();
-      const record = { name: fullName, role: state.mode || "student", persona: bespokePersonaLabels[state.mode] || state.mode || "", modules, activatedAt: new Date().toISOString(), tier: sanitizeBespokeTier(state.tier) };
+      const nowIso = new Date().toISOString();
+      const moduleLabel = (() => { try { const hit = (typeof availableModules !== "undefined" ? availableModules : []).find(m => String(m.file).toLowerCase() === String(openedModule || "").toLowerCase()); return hit ? hit.name : String(openedModule || "").replace(/\.html?$/i, ""); } catch (e) { return String(openedModule || ""); } })();
+      const deviceLabel = (() => { const ua = navigator.userAgent || ""; if (/Zalo/i.test(ua)) return "Zalo"; if (/Android/i.test(ua)) return "Android"; if (/iPhone|iPad|iPod/i.test(ua)) return "iOS"; if (/Windows/i.test(ua)) return "Windows PC"; if (/Macintosh|Mac OS/i.test(ua)) return "macOS"; if (/Linux/i.test(ua)) return "Linux"; return "Web"; })();
+      const record = { name: fullName, role: state.mode || "student", persona: bespokePersonaLabels[state.mode] || state.mode || "", modules, openedModule: moduleLabel, openedAt: nowIso, lastOpenedAt: nowIso, device: deviceLabel, activatedAt: nowIso, tier: sanitizeBespokeTier(state.tier) };
       try {
         const raw = localStorage.getItem("henry_users_db");
         const db = raw ? JSON.parse(raw) : {};
@@ -2167,16 +2178,21 @@ html.mode-desktop .sidebar{width:260px}
         if (!target) return;
         const enteredNameEl = document.getElementById("orderUnlockName");
         const enteredName = enteredNameEl ? enteredNameEl.value.trim() : "";
-        persistUnlockedClientUser(state, enteredName);
+        persistUnlockedClientUser(state, enteredName, target.file);
         if (enteredName && enteredName !== state.name) persistBespoke({ ...state, name: enteredName });
         openModule(target.file);
       };
-      content.querySelectorAll("[data-order-open]").forEach(chip => chip.addEventListener("click", () => {
-        if (needsPassword) return;
-        launchDirect(chip.dataset.orderOpen);
-      }));
+      content.querySelectorAll("[data-order-open]").forEach(chip => {
+        let chipTouched = false;
+        chip.addEventListener("click", () => { if (chipTouched || needsPassword) return; launchDirect(chip.dataset.orderOpen); });
+        chip.addEventListener("touchend", (ev) => { chipTouched = true; window.setTimeout(() => { chipTouched = false; }, 700); try { ev.preventDefault(); } catch (e) {} if (!needsPassword) launchDirect(chip.dataset.orderOpen); }, { passive: false });
+      });
       const directLaunchBtn = document.getElementById("orderReadyLaunch");
-      if (directLaunchBtn && !needsPassword) directLaunchBtn.addEventListener("click", () => launchDirect(""));
+      if (directLaunchBtn && !needsPassword) {
+        let launchTouched = false;
+        directLaunchBtn.addEventListener("click", () => { if (launchTouched) return; launchDirect(""); });
+        directLaunchBtn.addEventListener("touchend", (ev) => { launchTouched = true; window.setTimeout(() => { launchTouched = false; }, 700); try { ev.preventDefault(); } catch (e) {} launchDirect(""); }, { passive: false });
+      }
       if (form) form.addEventListener("submit", (event) => {
         event.preventDefault();
         if (!first) return;
@@ -2190,7 +2206,7 @@ html.mode-desktop .sidebar{width:260px}
           codeInput.focus(); codeInput.select();
           return;
         }
-        persistUnlockedClientUser(state, enteredName);
+        persistUnlockedClientUser(state, enteredName, first.file);
         if (enteredName && enteredName !== state.name) persistBespoke({ ...state, name: enteredName });
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
         showToast(isEn ? "Workspace unlocked." : "Đã mở khóa học phần.");
@@ -3427,13 +3443,24 @@ html.mode-desktop .sidebar{width:260px}
 
     function bespokeDripParams(file) {
       const name = String(file || "").toLowerCase();
+      const langNow = ((window.HenryI18n && window.HenryI18n.getLanguage()) || "vi").toUpperCase();
       if (!/(flashcard|dictation)/.test(name)) {
-        /* Sandbox: module con khac van nhan mode=student_* de tu khoa quyen quan tri noi bo. */
+        /* Sandbox: module con khac van nhan mode=student_* de tu khoa quyen quan tri noi bo, kem units/tier/name/lang. */
         if (isClientSandboxActive()) {
           try {
             const sb = readBespokeState();
             const sm = String(sb.mode || "");
-            if (sm && sm !== "commander") return "?mode=" + encodeURIComponent(/student_/i.test(sm) ? sm : "student_" + sm);
+            if (sm && sm !== "commander") {
+              const p = new URLSearchParams();
+              p.set("mode", /student_/i.test(sm) ? sm : "student_" + sm);
+              p.set("units", bespokeUnitsValue(sb));
+              p.set("tier", sanitizeBespokeTier(sb.tier));
+              if (sb.name) p.set("name", sb.name);
+              p.set("lang", langNow);
+              const sbExp = sanitizeBespokeExp(sb.exp);
+              if (sbExp) p.set("exp", sbExp);
+              return "&" + p.toString();
+            }
           } catch (e) {}
         }
         return "";
@@ -3444,6 +3471,7 @@ html.mode-desktop .sidebar{width:260px}
       params.set("units", bespokeUnitsValue(state));
       if (state.name) params.set("name", state.name);
       params.set("tier", sanitizeBespokeTier(state.tier));
+      params.set("lang", langNow);
       const exp = sanitizeBespokeExp(state.exp);
       if (exp) params.set("exp", exp);
       return "&" + params.toString();
@@ -3472,6 +3500,7 @@ html.mode-desktop .sidebar{width:260px}
       const module = availableModules.find(item => item.file === file);
       setActive(file);
       setBreadcrumb(file);
+      try { if (isClientSandboxActive()) persistUnlockedClientUser(readBespokeState(), "", file); } catch (e) {}
       const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${bespokeDripParams(file)}`;
       const clientBar = isClientSandboxActive() ? (() => {
         const sb2 = readBespokeState();
@@ -3485,7 +3514,11 @@ html.mode-desktop .sidebar{width:260px}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
           <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${bustSrc()}" allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div>
         </section>`;
-      content.querySelectorAll("[data-client-open]").forEach(b => b.addEventListener("click", () => openModule(b.dataset.clientOpen)));
+      content.querySelectorAll("[data-client-open]").forEach(b => {
+        let touched = false;
+        b.addEventListener("click", () => { if (touched) return; openModule(b.dataset.clientOpen); });
+        b.addEventListener("touchend", (ev) => { touched = true; window.setTimeout(() => { touched = false; }, 700); try { ev.preventDefault(); } catch (e) {} openModule(b.dataset.clientOpen); }, { passive: false });
+      });
       document.getElementById("reloadModule").addEventListener("click", () => {
         const frame = document.getElementById("moduleFrame");
         frame.src = bustSrc();
@@ -3644,6 +3677,150 @@ html.mode-desktop .sidebar{width:260px}
 
     mainNav.querySelector('[data-view="home"]').addEventListener("click", renderHome);
     mainNav.querySelector('[data-view="resources"]').addEventListener("click", renderResources);
+    /* ===== 2-Way Recall Beacon + inbound progress sync (Commander <-> Client) ===== */
+    (function initRecallBeaconAndProgressSync() {
+      const TICKETS_KEY = "henry_recall_tickets";
+      const SEEN_KEY = "henry_recall_seen_count";
+      const isEnUi = () => document.documentElement.lang === "en";
+      const readTickets = () => { try { const v = JSON.parse(localStorage.getItem(TICKETS_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+      const writeTickets = (list) => { try { localStorage.setItem(TICKETS_KEY, JSON.stringify(list.slice(-200))); } catch (e) {} };
+      const deviceOf = () => { const ua = navigator.userAgent || ""; if (/Zalo/i.test(ua)) return "Zalo"; if (/Android/i.test(ua)) return "Android"; if (/iPhone|iPad/i.test(ua)) return "iOS"; if (/Windows/i.test(ua)) return "Windows PC"; if (/Macintosh/i.test(ua)) return "macOS"; if (/Linux/i.test(ua)) return "Linux"; return "Web"; };
+      const isCommanderHere = () => { try { return readBespokeState().mode === "commander" && !bespokePreviewActive; } catch (e) { return false; } };
+      function currentModuleLabel() {
+        try {
+          const frame = document.getElementById("moduleFrame");
+          if (frame) { const src = frame.getAttribute("src") || frame.src || ""; const hit = (availableModules || []).find(m => src.toLowerCase().includes(String(m.file).toLowerCase())); if (hit) return hit.name; }
+          const act = document.querySelector(".nav-button.active"); if (act) return (act.textContent || "").trim();
+        } catch (e) {}
+        return isClientSandboxActive() ? "Workspace" : "Home";
+      }
+      function ensureBeaconDom() {
+        if (document.getElementById("recallFab")) return;
+        document.body.insertAdjacentHTML("beforeend",
+          '<button id="recallFab" type="button" aria-haspopup="dialog"><span class="lang-vi">Báo lỗi / Góp ý</span><span class="lang-en">Report / Feedback</span></button>' +
+          '<div id="recallModal" role="dialog" aria-modal="true"><div class="recall-card">' +
+            '<h3><span class="lang-vi">Gửi phản hồi nhanh</span><span class="lang-en">Quick feedback</span></h3>' +
+            '<p class="recall-meta" id="recallMeta"></p>' +
+            '<textarea class="recall-textarea" id="recallText" maxlength="600"></textarea>' +
+            '<div class="recall-actions"><button type="button" class="button" id="recallCancel"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button>' +
+            '<button type="button" class="button button-primary" id="recallSend"><span class="lang-vi">Gửi cho Commander</span><span class="lang-en">Send to Commander</span></button></div>' +
+            '<div id="recallCommanderBox"></div></div></div>');
+      }
+      function newTicketCount() { const seen = parseInt(localStorage.getItem(SEEN_KEY) || "0", 10) || 0; return Math.max(0, readTickets().length - seen); }
+      function syncCommanderBadge() {
+        const fab = document.getElementById("recallFab");
+        if (!fab) return;
+        let badge = document.getElementById("recallFabBadge");
+        if (!isCommanderHere()) { if (badge) badge.remove(); return; }
+        if (!badge) { badge = document.createElement("span"); badge.id = "recallFabBadge"; badge.className = "recall-beacon-badge"; fab.append(document.createTextNode(" ")); fab.append(badge); }
+        const n = newTicketCount();
+        badge.hidden = n <= 0;
+        badge.textContent = String(n);
+      }
+      function markTicketsSeen() { try { localStorage.setItem(SEEN_KEY, String(readTickets().length)); } catch (e) {} syncCommanderBadge(); }
+      function copyFixPrompt(ticket) {
+        const prompt = "Fix this HENRY EDUTECH issue in D:\\HENRY-AI-STUDIO\\index.html (keep VI | EN, push to main):\n" +
+          "Module: " + (ticket.module || "Home") + "\nReporter: " + (ticket.name || "-") + " (" + (ticket.persona || ticket.role || "-") + ")\nDevice: " + (ticket.device || "-") + "\nMessage: " + (ticket.message || "-") + "\nAt: " + (ticket.createdAt || "-");
+        const done = () => showToast(isEnUi() ? "Copied Fix Prompt for Cline." : "Đã sao chép Fix Prompt cho Cline.");
+        const fallback = () => { const ta = document.createElement("textarea"); ta.value = prompt; document.body.append(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prompt).then(done).catch(fallback);
+        else fallback();
+      }
+      function renderCommanderTickets() {
+        const box = document.getElementById("recallCommanderBox");
+        if (!box) return;
+        if (!isCommanderHere()) { box.innerHTML = ""; return; }
+        const all = readTickets();
+        const seen = parseInt(localStorage.getItem(SEEN_KEY) || "0", 10) || 0;
+        const head = '<p class="recall-tickets-badge">' + (isEnUi() ? "New tickets" : "Phiếu mới") + ": " + newTicketCount() + "</p>" +
+          '<p class="recall-meta">' + (isEnUi() ? "Tickets stored in henry_recall_tickets on this device." : "Phiếu lưu trong henry_recall_tickets trên thiết bị này.") + "</p>";
+        if (!all.length) { box.innerHTML = head + '<p class="recall-meta">' + (isEnUi() ? "No feedback tickets yet." : "Chưa có phiếu phản hồi nào.") + "</p>"; return; }
+        box.innerHTML = head + all.slice().reverse().slice(0, 20).map((t, i) => {
+          const idx = all.length - 1 - i;
+          const isNew = idx >= seen;
+          return '<div class="recall-ticket"><div class="recall-ticket-meta">' + escapeHtml(t.createdAt || "") + (isNew ? ' <span class="recall-tickets-badge">NEW</span>' : "") + "</div>" +
+            "<div><b>" + escapeHtml(t.module || "-") + "</b> · " + escapeHtml((t.name || "-") + " (" + (t.persona || t.role || "-") + ")") + " · " + escapeHtml(t.device || "-") + "</div>" +
+            '<p style="margin:6px 0">' + escapeHtml(t.message || "") + '</p><button type="button" class="button" data-copy-fix="' + idx + '">Copy Fix Prompt</button></div>';
+        }).join("");
+        box.querySelectorAll("[data-copy-fix]").forEach(btn => btn.addEventListener("click", () => { const t = readTickets()[parseInt(btn.getAttribute("data-copy-fix"), 10)]; if (t) copyFixPrompt(t); }));
+      }
+      function openRecallModal() {
+        ensureBeaconDom();
+        const modal = document.getElementById("recallModal");
+        const meta = document.getElementById("recallMeta");
+        const state = readBespokeState();
+        const who = state.name || bespokePersonaLabels[state.mode] || state.mode || "";
+        if (meta) meta.textContent = (isEnUi() ? "Module: " : "Học phần: ") + currentModuleLabel() + (who ? " · " + who : "") + " · " + deviceOf();
+        const ta = document.getElementById("recallText");
+        if (ta) { ta.value = ""; ta.placeholder = isEnUi() ? "Describe the issue or feature request..." : "Mô tả lỗi hoặc yêu cầu nâng cấp..."; }
+        if (modal) modal.classList.add("open");
+        renderCommanderTickets();
+        if (isCommanderHere()) markTicketsSeen();
+        if (ta) ta.focus();
+      }
+      function closeRecallModal() { const m = document.getElementById("recallModal"); if (m) m.classList.remove("open"); }
+      function sendTicket() {
+        const ta = document.getElementById("recallText");
+        const message = ta ? ta.value.trim() : "";
+        if (!message) { if (ta) ta.focus(); return; }
+        const state = readBespokeState();
+        const ticket = { id: "T-" + Date.now(), message, module: currentModuleLabel(), name: state.name || "", role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", device: deviceOf(), createdAt: new Date().toISOString(), status: "open" };
+        const list = readTickets(); list.push(ticket); writeTickets(list);
+        closeRecallModal();
+        showToast(isEnUi() ? "Feedback sent to Commander." : "Đã gửi phản hồi cho Commander.");
+        syncCommanderBadge();
+      }
+      function bindBeacon() {
+        ensureBeaconDom();
+        const fab = document.getElementById("recallFab");
+        if (fab && fab.dataset.bound !== "1") { fab.dataset.bound = "1"; fab.addEventListener("click", openRecallModal); }
+        const send = document.getElementById("recallSend");
+        if (send && send.dataset.bound !== "1") { send.dataset.bound = "1"; send.addEventListener("click", sendTicket); }
+        const cancel = document.getElementById("recallCancel");
+        if (cancel && cancel.dataset.bound !== "1") { cancel.dataset.bound = "1"; cancel.addEventListener("click", closeRecallModal); }
+        const modal = document.getElementById("recallModal");
+        if (modal && modal.dataset.bound !== "1") { modal.dataset.bound = "1"; modal.addEventListener("click", (e) => { if (e.target === modal) closeRecallModal(); }); }
+        syncCommanderBadge();
+      }
+      function upsertProgressUser(record) {
+        try {
+          const raw = localStorage.getItem("henry_users_db");
+          const db = raw ? JSON.parse(raw) : { users: [] };
+          const users = Array.isArray(db.users) ? db.users : [];
+          const hit = users.find(u => u && (u.name || "") === (record.name || ""));
+          if (hit) { hit.lastProgress = record; hit.lastActivityAt = record.at; }
+          else { const st = readBespokeState(); users.push({ name: record.name || "", role: record.role || st.mode || "", persona: record.persona || bespokePersonaLabels[st.mode] || "", modules: st.mods || [], openedModule: record.module || "", openedAt: record.at, lastOpenedAt: record.at, lastProgress: record, lastActivityAt: record.at, device: record.device || deviceOf(), tier: sanitizeBespokeTier(st.tier) }); }
+          localStorage.setItem("henry_users_db", JSON.stringify({ users }));
+        } catch (e) {}
+      }
+      window.addEventListener("message", (event) => {
+        try {
+          const frame = document.getElementById("moduleFrame");
+          if (!frame || !frame.contentWindow || event.source !== frame.contentWindow) return;
+          const d = event.data;
+          if (!d || typeof d !== "object") return;
+          const type = String(d.type || d.event || "");
+          if (!/progress|submit|complete|score|result/i.test(type)) return;
+          const state = readBespokeState();
+          const record = { name: state.name || "", role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", module: d.module || currentModuleLabel(), event: type, score: (d.score !== undefined ? d.score : null), detail: d.detail || d.summary || "", at: new Date().toISOString(), device: deviceOf() };
+          upsertProgressUser(record);
+          const shown = readTickets();
+          shown.push({ id: "P-" + Date.now(), message: (isEnUi() ? "Progress: " : "Tiến độ: ") + type + (record.score !== null ? " · " + record.score : "") + (record.detail ? " · " + record.detail : ""), module: record.module, name: record.name, role: record.role, persona: record.persona, device: record.device, createdAt: record.at, status: "progress" });
+          writeTickets(shown);
+          syncCommanderBadge();
+        } catch (e) {}
+      });
+      window.addEventListener("storage", (event) => {
+        try {
+          if (event.key === TICKETS_KEY) { syncCommanderBadge(); const m = document.getElementById("recallModal"); if (m && m.classList.contains("open")) renderCommanderTickets(); return; }
+          if (!event.key || !/(flashcard|dictation|progress|submit|mistake|history)/i.test(event.key)) return;
+          const state = readBespokeState();
+          upsertProgressUser({ name: state.name || "", role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", module: currentModuleLabel(), event: "storage:" + event.key, score: null, detail: "", at: new Date().toISOString(), device: deviceOf() });
+        } catch (e) {}
+      });
+      bindBeacon();
+      window.__henryRecallSync = syncCommanderBadge;
+    })();
     restoreCloudSyncBundle();
     updateDriveStatus();
     updateNavigation();
