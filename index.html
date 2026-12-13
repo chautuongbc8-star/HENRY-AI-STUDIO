@@ -1054,8 +1054,11 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
             </div>
             <div class="bespoke-panel-body">
               <div class="bespoke-mod-grid" id="bespokeModGrid"></div>
-              <label class="flabel" for="bespokePanelName"><span class="lang-vi">Tên đối tượng</span><span class="lang-en">Client name</span></label>
+              <label class="flabel" for="bespokePanelName"><span class="lang-vi">Tên học viên / Đối tác</span><span class="lang-en">Learner / Partner Name</span></label>
               <input class="bespoke-name" id="bespokePanelName" type="text" maxlength="120" autocomplete="off" placeholder="Nguyễn Văn A / Trường XYZ">
+              <p class="helper"><span class="lang-vi">Để trống nếu tạo link chung cho một khóa học — học viên sẽ tự nhập họ và tên thật khi mở khóa.</span><span class="lang-en">Leave empty for a shared course link — the learner enters their own full name at unlock.</span></p>
+              <label class="flabel" for="bespokeProgramTitle"><span class="lang-vi">Tên chương trình / Khóa học</span><span class="lang-en">Program / Course Name</span></label>
+              <input class="bespoke-name" id="bespokeProgramTitle" type="text" maxlength="120" autocomplete="off" placeholder="CHALLENGE 21 DAYS / Tiếng Anh 8 / Úc A0">
               <label class="flabel" for="bespokeNote"><span class="lang-vi">Mục tiêu / Ghi chú đánh giá</span><span class="lang-en">Goal / Assessment note</span></label>
               <input class="bespoke-name bespoke-note" id="bespokeNote" type="text" maxlength="240" autocomplete="off" placeholder="VD: Mất gốc → nền tảng A1 trong 3 tháng">
               <div class="bespoke-grid2">
@@ -1194,7 +1197,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       "henry-canva-url"
     ];
     const cloudSyncAppliedKey = "henry_cloud_sync_applied_at";
-    const bespokeKeys = { mode: "henry_bespoke_mode", name: "henry_bespoke_client_name", mods: "henry_bespoke_mods", note: "henry_bespoke_note", units: "henry_bespoke_units", exp: "henry_bespoke_exp", tier: "henry_bespoke_tier", code: "henry_bespoke_code", customUnits: "henry_bespoke_custom_units" };
+    const bespokeKeys = { mode: "henry_bespoke_mode", name: "henry_bespoke_client_name", recipient: "henry_bespoke_recipient_name", program: "henry_bespoke_program_title", mods: "henry_bespoke_mods", note: "henry_bespoke_note", units: "henry_bespoke_units", exp: "henry_bespoke_exp", tier: "henry_bespoke_tier", code: "henry_bespoke_code", customUnits: "henry_bespoke_custom_units" };
     const bespokeUnitOptions = ["all", "u1", "u1-2", "u1-3", "u1-4", "u1-6", "u1-8", "u1-10", "custom"];
     const bespokeTierOptions = ["basic", "standard", "pro"];
     const bespokeUnlockCodes = ["HENRY2026", "8888"];
@@ -1207,6 +1210,14 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function bespokeUnitsLabel(v, customUnits) { const u = sanitizeBespokeUnits(v); const labels = { all: "All Units", u1: "Unit 1 Only", "u1-2": "Unit 1–2", "u1-3": "Unit 1–3", "u1-4": "Unit 1–4", "u1-6": "Unit 1–6", "u1-8": "Unit 1–8", "u1-10": "Unit 1–10", custom: "Custom Units" }; if (u === "custom") { const c = sanitizeBespokeCustomUnits(customUnits); return c ? "Custom Units: " + c.split(",").map(n => "U" + n).join(", ") : "Custom Units"; } if (/^\d/.test(u) || /^u\d/.test(u)) return "Custom Units: " + parseBespokeUnitList(u).map(n => "U" + n).join(", "); return labels[u] || "All Units"; }
     function bespokeCustomUnitsFromState(state) { const u = sanitizeBespokeUnits(state && state.units); if (u === "custom") return parseBespokeUnitList(state && state.customUnits); if (/^\d/.test(u) || /^u\d/.test(u)) return parseBespokeUnitList(u); return []; }
     function bespokeTierLabel(v) { return { basic: "Basic Free Trial", standard: "Standard", pro: "Commercial Pro" }[sanitizeBespokeTier(v)]; }
+    /* Recipient/Partner Name vs Program Title: 2 truong doc lap. recipientName = ten nguoi nhan cu the (co the trong);
+       programTitle = ten goi/chuong trinh dao tao. state.name van la khoa luu recipient tuong thich nguoc. */
+    function sanitizeBespokeProgram(v) { return String(v || "").trim().slice(0, 120); }
+    function bespokeRecipientName(state) { return String((state && (state.recipientName || state.recipient || state.name)) || "").trim(); }
+    function bespokeProgramTitleOf(state) { return sanitizeBespokeProgram(state && (state.programTitle || state.program)); }
+    function bespokeGenericHelloName(mode, isEn) { return bespokeAudienceGroup(mode) === "enterprise" ? (isEn ? "Partner" : "Đ\u1ED1i t\u00E1c") : (isEn ? "Learner" : "H\u1ECDc vi\u00EAn"); }
+    function bespokeHelloWho(state, isEn) { return bespokeRecipientName(state) || bespokeGenericHelloName(state && state.mode, isEn); }
+    function bespokeBadgeLabel(state) { return bespokeProgramTitleOf(state) || bespokeTierLabel(state && state.tier); }
     const bespokeModes = ["commander", "a0a1", "a2b1", "b2c1", "school", "investor"];
     const bespokeAllMods = ["home", "resources", "flashcard", "dictation", "student", "exam", "arena", "steam", "live"];
     const bespokeModFiles = { flashcard: "Henry-Flashcard-App.html", dictation: "Henry-Dictation-App.html", student: "Henry-Student-Tracker.html", exam: "Henry-Exam-Generator.html", arena: "Henry-Kahoot-Arena.html", steam: "Henry-Steam-Lab.html", live: "Henry-Live-Class.html" };
@@ -1240,10 +1251,11 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       return valid.length ? bespokeAllMods.filter(v => valid.includes(v)) : [];
     }
     function readBespokeState() {
-      let mode = "commander", name = "", note = "", mods = null, units = "all", customUnits = "", exp = "", tier = "basic", code = "";
+      let mode = "commander", name = "", programTitle = "", note = "", mods = null, units = "all", customUnits = "", exp = "", tier = "basic", code = "";
       try {
         mode = localStorage.getItem(bespokeKeys.mode) || "commander";
-        name = (localStorage.getItem(bespokeKeys.name) || "").trim();
+        name = (localStorage.getItem(bespokeKeys.recipient) || localStorage.getItem(bespokeKeys.name) || "").trim();
+        programTitle = sanitizeBespokeProgram(localStorage.getItem(bespokeKeys.program) || "");
         note = (localStorage.getItem(bespokeKeys.note) || "").trim();
         units = sanitizeBespokeUnits(localStorage.getItem(bespokeKeys.units) || "all");
         customUnits = sanitizeBespokeCustomUnits(localStorage.getItem(bespokeKeys.customUnits) || "");
@@ -1257,7 +1269,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       if (!bespokeModes.includes(mode)) mode = "commander";
       /* Stored/URL mods la "don hang" cua khach: ton trong [] thay vi fallback preset/toan bo. Chi khi chua co mods nao (null) moi dung preset cua persona. */
       if (!mods) mods = (bespokePresets[mode] || bespokeAllMods).slice();
-      return { mode, name, note, mods, units, customUnits, exp, tier, code };
+      return { mode, name, recipientName: name, recipient: name, programTitle, program: programTitle, note, mods, units, customUnits, exp, tier, code };
     }
     function isBespokeExpired(state) {
       const s = state || readBespokeState();
@@ -1292,7 +1304,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const nowIso = new Date().toISOString();
       const moduleLabel = (() => { try { const hit = (typeof availableModules !== "undefined" ? availableModules : []).find(m => String(m.file).toLowerCase() === String(openedModule || "").toLowerCase()); return hit ? hit.name : String(openedModule || "").replace(/\.html?$/i, ""); } catch (e) { return String(openedModule || ""); } })();
       const deviceLabel = (() => { const ua = navigator.userAgent || ""; if (/Zalo/i.test(ua)) return "Zalo"; if (/Android/i.test(ua)) return "Android"; if (/iPhone|iPad|iPod/i.test(ua)) return "iOS"; if (/Windows/i.test(ua)) return "Windows PC"; if (/Macintosh|Mac OS/i.test(ua)) return "macOS"; if (/Linux/i.test(ua)) return "Linux"; return "Web"; })();
-      const record = { name: fullName, role: state.mode || "student", persona: bespokePersonaLabels[state.mode] || state.mode || "", modules, openedModule: moduleLabel, openedAt: nowIso, lastOpenedAt: nowIso, device: deviceLabel, activatedAt: nowIso, tier: sanitizeBespokeTier(state.tier) };
+      const record = { name: fullName, recipientName: bespokeRecipientName(state) || fullName, programTitle: bespokeProgramTitleOf(state), role: state.mode || "student", persona: bespokePersonaLabels[state.mode] || state.mode || "", modules, openedModule: moduleLabel, openedAt: nowIso, lastOpenedAt: nowIso, device: deviceLabel, activatedAt: nowIso, tier: sanitizeBespokeTier(state.tier) };
       try {
         const raw = localStorage.getItem("henry_users_db");
         const db = raw ? JSON.parse(raw) : {};
@@ -1307,7 +1319,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function isClientUnlocked() { try { return sessionStorage.getItem("henry_bespoke_unlocked") === "1"; } catch (e) { return false; } }
     function isBespokeExternal() {
       const state = readBespokeState();
-      return state.mode !== "commander" && Boolean(state.name);
+      return state.mode !== "commander" && Boolean(bespokeRecipientName(state) || bespokeProgramTitleOf(state));
     }
     function bespokeKeyForNav(button) {
       if (!button) return "";
@@ -1334,7 +1346,9 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       try {
         const st = readBespokeState();
         const external = st.mode !== "commander";
-        const who = st.name || bespokePersonaLabels[st.mode] || st.mode || "";
+        let unlockedStarName = "";
+        try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); unlockedStarName = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
+        const who = unlockedStarName || bespokeRecipientName(st) || bespokePersonaLabels[st.mode] || st.mode || "";
         const total = henryStudentStarTotal(who);
         const chip = document.getElementById("clientGlassbarStars");
         const totalEl = document.getElementById("clientGlassbarStarTotal");
@@ -1355,13 +1369,17 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       if (!bar) return;
       const isEn = document.documentElement.lang === "en";
       const external = state.mode !== "commander";
-      const who = state.name || bespokePersonaLabels[state.mode] || state.mode || "";
+      /* Header Hello: chi dung ten nguoi nhan that (hoac ten nguoi dung tu nhap sau unlock qua henry_unlocked_user),
+         tuyet doi khong dua programTitle vao sau Hello. Badge = programTitle (fallback tier cu). */
+      let unlockedName = "";
+      try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); unlockedName = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
+      const who = unlockedName || bespokeRecipientName(state) || bespokeGenericHelloName(state.mode, isEn);
       const helloEl = document.getElementById("clientGlassbarHello");
       const badgeEl = document.getElementById("clientGlassbarBadge");
       bar.hidden = !external;
       if (helloEl) helloEl.textContent = external ? ((isEn ? "Hello, " : "Xin chào, ") + who) : "";
-      if (badgeEl) badgeEl.textContent = external ? bespokeTierLabel(state.tier) : "";
-      if (badgeEl) badgeEl.hidden = !external;
+      if (badgeEl) badgeEl.textContent = external ? bespokeBadgeLabel(state) : "";
+      if (badgeEl) badgeEl.hidden = !external || !bespokeBadgeLabel(state);
       try { henrySyncClientStars(0); } catch (e) {}
     }
     window.addEventListener("storage", (event) => {
@@ -1779,7 +1797,10 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       // ?mode=...&name=...&units=...&exp=...&tier=...&mods=...
       const url = new URL(window.location.pathname, window.location.origin);
       url.searchParams.set("mode", state.mode);
-      if (state.name) url.searchParams.set("name", state.name);
+      const recipientName = bespokeRecipientName(state);
+      if (recipientName) { url.searchParams.set("recipient", recipientName); url.searchParams.set("name", recipientName); }
+      const programTitle = bespokeProgramTitleOf(state);
+      if (programTitle) url.searchParams.set("program", programTitle);
       url.searchParams.set("units", bespokeUnitsValue(state));
       const exp = sanitizeBespokeExp(state.exp);
       if (exp) url.searchParams.set("exp", exp);
@@ -1793,7 +1814,11 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function persistBespoke(state) {
       try {
         localStorage.setItem(bespokeKeys.mode, state.mode);
-        if (state.name) localStorage.setItem(bespokeKeys.name, state.name); else localStorage.removeItem(bespokeKeys.name);
+        const recipientName = bespokeRecipientName(state);
+        if (recipientName) { localStorage.setItem(bespokeKeys.recipient, recipientName); localStorage.setItem(bespokeKeys.name, recipientName); }
+        else { localStorage.removeItem(bespokeKeys.recipient); localStorage.removeItem(bespokeKeys.name); }
+        const programTitle = bespokeProgramTitleOf(state);
+        if (programTitle) localStorage.setItem(bespokeKeys.program, programTitle); else localStorage.removeItem(bespokeKeys.program);
         localStorage.setItem(bespokeKeys.mods, sanitizeBespokeMods(state.mods).join(","));
         if (state.note) localStorage.setItem(bespokeKeys.note, state.note); else localStorage.removeItem(bespokeKeys.note);
         localStorage.setItem(bespokeKeys.units, sanitizeBespokeUnits(state.units));
@@ -1809,8 +1834,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function initBespokeFromUrl() {
       try {
         const p = new URLSearchParams(window.location.search);
-        const isClientLink = p.get("client") === "1" || p.has("modules") || (p.get("mode") && p.get("mode") !== "commander");
-        if (!p.has("mode") && !p.has("name") && !p.has("mods") && !p.has("modules") && !p.has("client") && !p.has("units") && !p.has("exp") && !p.has("tier") && !p.has("code")) return;
+        const isClientLink = p.get("client") === "1" || p.has("modules") || p.has("recipient") || p.has("program") || (p.get("mode") && p.get("mode") !== "commander");
+        if (!p.has("mode") && !p.has("name") && !p.has("recipient") && !p.has("program") && !p.has("mods") && !p.has("modules") && !p.has("client") && !p.has("units") && !p.has("exp") && !p.has("tier") && !p.has("code")) return;
         let mode = p.get("mode") || "commander";
         if (mode === "vip") mode = "a2b1";
         if (!bespokeModes.includes(mode)) mode = "commander";
@@ -1819,7 +1844,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         const mods = modsRaw !== null ? sanitizeBespokeMods(modsRaw) : (bespokePresets[mode] || bespokeAllMods).slice();
         const prev = readBespokeState();
         persistBespoke({
-          mode, name: (p.get("name") || "").trim(), note: (p.get("note") || "").trim(), mods,
+          mode, name: ((p.get("recipient") || p.get("name")) || "").trim(), recipientName: ((p.get("recipient") || p.get("name")) || "").trim(), programTitle: p.has("program") ? sanitizeBespokeProgram(p.get("program")) : prev.programTitle, program: p.has("program") ? sanitizeBespokeProgram(p.get("program")) : prev.programTitle, note: (p.get("note") || "").trim(), mods,
           units: p.has("units") ? sanitizeBespokeUnits(p.get("units")) : prev.units,
           customUnits: p.has("units") ? sanitizeBespokeCustomUnits(p.get("units")) : prev.customUnits,
           exp: p.has("exp") ? sanitizeBespokeExp(p.get("exp")) : prev.exp,
@@ -2652,6 +2677,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       if (!preview) return;
       const mode = (document.getElementById("bespokeMode") || {}).value || "commander";
       const name = ((document.getElementById("bespokePanelName") || document.getElementById("bespokeClientName") || {}).value || "").trim();
+      const programTitle = sanitizeBespokeProgram(((document.getElementById("bespokeProgramTitle") || {}).value || "").trim());
       const note = ((document.getElementById("bespokeNote") || {}).value || "").trim();
       const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
       const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods);
@@ -2661,7 +2687,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const exp = ((document.getElementById("bespokeExp") || {}).value || "");
       const tier = ((document.getElementById("bespokeTier") || {}).value || "basic");
       const code = (((document.getElementById("bespokeCode") || {}).value || "").trim());
-      const url = buildBespokeUrl({ mode, name, note, mods, units, customUnits, exp, tier, code });
+      const url = buildBespokeUrl({ mode, name, recipientName: name, recipient: name, programTitle, program: programTitle, note, mods, units, customUnits, exp, tier, code });
       preview.value = url;
       bespokeGeneratedUrl = url;
       preview.classList.add("is-ready");
@@ -2678,7 +2704,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     }
     function bespokeBannerText(state) {
       const label = bespokePersonaLabels[state.mode] || state.mode;
-      const who = state.name || label;
+      const recipientName = bespokeRecipientName(state);
+      const who = recipientName || bespokeGenericHelloName(state.mode, document.documentElement.lang === "en");
       const isEn = document.documentElement.lang === "en";
       const head = isEn ? `Tailored Exclusively for: <b>${escapeHtml(who)}</b> • ${escapeHtml(label)}`
         : `Thiết kế độc bản dành riêng cho: <b>${escapeHtml(who)}</b> • ${escapeHtml(label)}`;
@@ -2686,7 +2713,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const metrics = state.mode === "investor"
         ? (isEn ? ` • 9 modules • AI automation • Smart Home / STEAM scale showcase` : ` • Trọn 9 module • Tự động hóa AI • Quy mô Smart Home / STEAM thực tế`)
         : "";
-      const meta = `<span class="bespoke-meta"><span>${escapeHtml(bespokeUnitsLabel(state.units, state.customUnits))}</span><span>${escapeHtml(bespokeTierLabel(state.tier))}</span>${state.exp ? `<span>${isEn ? "Expiry" : "Hết hạn"}: ${escapeHtml(state.exp)}</span>` : ""}</span>`;
+      const meta = `<span class="bespoke-meta">${bespokeProgramTitleOf(state) ? `<span>${escapeHtml(bespokeProgramTitleOf(state))}</span>` : ""}<span>${escapeHtml(bespokeUnitsLabel(state.units, state.customUnits))}</span><span>${escapeHtml(bespokeTierLabel(state.tier))}</span>${state.exp ? `<span>${isEn ? "Expiry" : "Hết hạn"}: ${escapeHtml(state.exp)}</span>` : ""}</span>`;
       return head + note + metrics + "<br>" + meta;
     }
     function syncBespokeBanner() {
@@ -2701,14 +2728,16 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const select = document.getElementById("bespokeMode");
       const input = document.getElementById("bespokeClientName");
       const panelName = document.getElementById("bespokePanelName");
+      const programInput = document.getElementById("bespokeProgramTitle");
       const noteInput = document.getElementById("bespokeNote");
       const unitsEl = document.getElementById("bespokeUnits");
       const expEl = document.getElementById("bespokeExp");
       const tierEl = document.getElementById("bespokeTier");
       const codeEl = document.getElementById("bespokeCode");
       if (select) select.value = state.mode;
-      if (input && document.activeElement !== input) input.value = state.name;
-      if (panelName && document.activeElement !== panelName) panelName.value = state.name;
+      if (input && document.activeElement !== input) input.value = bespokeRecipientName(state);
+      if (panelName && document.activeElement !== panelName) panelName.value = bespokeRecipientName(state);
+      if (programInput && document.activeElement !== programInput) programInput.value = bespokeProgramTitleOf(state);
       if (noteInput && document.activeElement !== noteInput) noteInput.value = state.note || "";
       if (unitsEl && document.activeElement !== unitsEl) unitsEl.value = bespokeUnitOptions.includes(sanitizeBespokeUnits(state.units)) ? sanitizeBespokeUnits(state.units) : "custom";
       syncBespokeCustomUnitsUI(state.customUnits);
@@ -2760,9 +2789,11 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const select = document.getElementById("bespokeMode");
       const topName = document.getElementById("bespokeClientName");
       const panelName = document.getElementById("bespokePanelName");
+      const programInput = document.getElementById("bespokeProgramTitle");
       const noteInput = document.getElementById("bespokeNote");
       const mode = select ? select.value : "commander";
       const name = ((panelName && panelName.value.trim()) || (topName ? topName.value.trim() : ""));
+      const programTitle = sanitizeBespokeProgram(programInput ? programInput.value : "");
       const note = noteInput ? noteInput.value.trim() : "";
       const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
       const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods).slice();
@@ -2771,7 +2802,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const exp = ((document.getElementById("bespokeExp") || {}).value || "");
       const tier = ((document.getElementById("bespokeTier") || {}).value || "basic");
       const code = (((document.getElementById("bespokeCode") || {}).value || "").trim());
-      return { mode, name, note, mods, units, customUnits, exp, tier, code };
+      return { mode, name, recipientName: name, recipient: name, programTitle, program: programTitle, note, mods, units, customUnits, exp, tier, code };
     }
     function showGeneratedShareLink(url) {
       bespokeGeneratedUrl = url;
@@ -2961,11 +2992,14 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       setBreadcrumb("home");
       const isEn = document.documentElement.lang === "en";
       const persona = String(bespokePersonaLabels[state.mode] || state.mode).replace(/\s*\(.*\)\s*$/, "").trim();
-      const who = state.name || persona;
+      const recipientName = bespokeRecipientName(state);
+      const programTitle = bespokeProgramTitleOf(state);
+      const who = recipientName || bespokeGenericHelloName(state.mode, isEn);
       const entries = bespokeOrderEntries(state);
       const first = entries[0] || null;
       const tierShort = { basic: "Basic", standard: "Standard", pro: "Commercial Pro" }[sanitizeBespokeTier(state.tier)];
-      const meta = [persona, tierShort, bespokeUnitsLabel(state.units, state.customUnits)].filter(Boolean).join(" · ");
+      const badgeLabel = programTitle || tierShort;
+      const meta = [badgeLabel, persona, bespokeUnitsLabel(state.units, state.customUnits)].filter(Boolean).join(" · ");
       const hasCode = Boolean((state.code || "").trim());
       const alreadyUnlocked = isClientUnlocked();
       const needsPassword = hasCode && !alreadyUnlocked;
@@ -2998,8 +3032,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         <div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${needsPassword ? `<form class="order-ready-form" id="orderUnlockForm" novalidate>
           <div class="order-field">
-            <label for="orderUnlockName">${isEn ? "Full name" : "Họ tên"}</label>
-            <input class="order-input" id="orderUnlockName" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(state.name || "")}" placeholder="${isEn ? "Your full name" : "Họ và tên của bạn"}">
+            <label for="orderUnlockName">${isEn ? "Full name" : "Họ và tên"}</label>
+            <input class="order-input" id="orderUnlockName" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(recipientName)}" placeholder="${isEn ? "Enter your full name..." : "Nhập họ và tên của bạn..."}">
           </div>
           <div class="order-field">
             <label for="orderUnlockCode">${isEn ? "Password / Activation code" : "Mật khẩu / Mã kích hoạt học phần"}</label>
@@ -3023,7 +3057,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         const enteredNameEl = document.getElementById("orderUnlockName");
         const enteredName = enteredNameEl ? enteredNameEl.value.trim() : "";
         persistUnlockedClientUser(state, enteredName, target.file);
-        if (enteredName && enteredName !== state.name) persistBespoke({ ...state, name: enteredName });
+        if (enteredName && enteredName !== state.name) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
+        try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         openModule(target.file);
       };
       content.querySelectorAll("[data-order-open]").forEach(chip => {
@@ -3050,7 +3085,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
           return;
         }
         persistUnlockedClientUser(state, enteredName, first.file);
-        if (enteredName && enteredName !== state.name) persistBespoke({ ...state, name: enteredName });
+        if (enteredName && enteredName !== state.name) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
+        try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
         showToast(isEn ? "Workspace unlocked." : "Đã mở khóa học phần.");
         openModule(first.file);
@@ -4632,11 +4668,13 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const el = document.getElementById(id);
       if (el) el.addEventListener("input", syncBespokePreviewOnUserEdit);
     });
-    ["bespokePanelName", "bespokeNote", "bespokeClientName"].forEach(id => {
+    ["bespokePanelName", "bespokeNote", "bespokeClientName", "bespokeProgramTitle"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("input", () => {
-        const other = id === "bespokePanelName" ? document.getElementById("bespokeClientName") : document.getElementById("bespokePanelName");
-        if (other && document.activeElement === el) other.value = el.value;
+        if (id === "bespokePanelName" || id === "bespokeClientName") {
+          const other = id === "bespokePanelName" ? document.getElementById("bespokeClientName") : document.getElementById("bespokePanelName");
+          if (other && document.activeElement === el) other.value = el.value;
+        }
         window.__bespokeSyncCopy = true; syncBespokePreview(); window.__bespokeSyncCopy = false;
       });
     });
