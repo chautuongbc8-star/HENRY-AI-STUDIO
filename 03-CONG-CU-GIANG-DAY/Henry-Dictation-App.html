@@ -121,8 +121,7 @@
     .admin-modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
     .sharp-icon{display:block;flex:0 0 auto}
   .henry-language-toggle .sharp-icon{display:inline-block;vertical-align:-3px;margin-right:4px}
-    .sub-stickers{font-size:20px;letter-spacing:.12em;line-height:1.4;margin-top:8px}
-    .sub-feedback{margin-top:6px;font-size:13px;line-height:1.6;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:9px 11px}
+    .sub-feedback{display:none!important}
     /* ===== Ultra-compact TTS header: API Key an trong hop ⚙️; mobile chi 1 hang 44px (VI|EN · ⚙️ · voice · rate · status) ===== */
     .tts-bar{position:relative}
     .tts-settings-btn{flex:0 0 auto;width:32px;height:32px;padding:0;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:rgba(255,255,255,.18);color:#ffffff;font-size:16px;line-height:1}
@@ -328,6 +327,17 @@
     @media (max-width:480px){.golden-title-switch button{padding:6px 7px;font-size:11px}}
     #compactFullBtn{background:#00b14f!important;border-color:#00b14f!important}
     #progressText{display:none!important}
+    /* ===== Upgrade: tier order, tinted Prev/Next, status nowrap, Speaking full-height, pure Check/Result ===== */
+    #ttsStatus,.tts-bar .status{white-space:nowrap!important;max-width:110px!important;overflow:hidden!important;text-overflow:ellipsis!important;display:inline-block!important;vertical-align:middle}
+    .tts-bar{min-width:0}
+    #compactPrevBtn,.listen-bar .listen-prev{background:#fff7ed!important;border:1px solid #fdba74!important;color:#ea580c!important}
+    #compactNextBtn,.listen-bar .listen-next{background:#ecfdf5!important;border:1px solid #6ee7b7!important;color:#059669!important}
+    .speaking-reading,.speaking-reading .speaking-text,#speakingText{height:auto!important;max-height:none!important;overflow:visible!important}
+    #resultBox .row-between,#scoreBadge,#subFeedback{display:none!important}
+    .result-anchor-msg{display:none!important}
+    #diffOutput .word-ok{background:transparent!important;border-color:transparent!important;color:#059669!important;font-weight:700}
+    #diffOutput .word-err{background:transparent!important;border-color:transparent!important;color:#dc2626!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px}
+    .golden-controls{margin-top:8px!important}
 
   </style>
 </head>
@@ -372,7 +382,7 @@
   </header>
 
   <main>
-    <section class="card" aria-labelledby="lessonChooserLabel">
+    <section class="card" aria-labelledby="lessonChooserLabel" style="display:none!important" aria-hidden="true">
       <div class="row-between">
         <span id="lessonChooserLabel" class="eyebrow">CHỌN BÀI LUYỆN NGHE:</span>
         <div class="toolbar">
@@ -387,12 +397,6 @@
           <button id="toggleInputBtn" class="btn btn-primary hidden" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nhập dữ liệu bài nghe trực tiếp</button>
           <button id="exportDataBtn" class="btn btn-light" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> Xuất file data-dictation.js</button>
         </div>
-      </div>
-      <div class="golden-controls" data-no-translate role="group" aria-label="Listening controls">
-        <button id="goldenChunkBtn" class="golden-tab t-chunk" type="button" aria-pressed="true" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('chunk')}catch(e){}">Chunk</button>
-        <button id="goldenModeBtn" class="golden-tab t-mode" type="button" aria-pressed="false" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('mode')}catch(e){}">Sentence</button>
-        <button id="goldenPunctBtn" class="golden-tab t-punct" type="button" aria-pressed="false" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('punct')}catch(e){}">Punctuation</button>
-        <button id="goldenAddBtn" class="golden-tab golden-add-btn" type="button" data-no-translate onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('add')}catch(e){}">+ Add</button>
       </div>
       <div id="unitTabs" class="tabs" role="tablist" aria-label="Danh sách bài nghe"></div>
     </section>
@@ -436,13 +440,19 @@
           <button id="adminLockBtn" class="btn btn-light" type="button" title="Admin Edit Mode — PIN mặc định 8888"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="adminLockLabel">Admin Edit</span></button>
         </div>
       </div>
+      <div class="golden-controls" data-no-translate role="group" aria-label="Listening controls">
+        <button id="goldenChunkBtn" class="golden-tab t-chunk" type="button" aria-pressed="true" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('chunk')}catch(e){}">Chunk</button>
+        <button id="goldenModeBtn" class="golden-tab t-mode" type="button" aria-pressed="false" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('mode')}catch(e){}">Sentence</button>
+        <button id="goldenPunctBtn" class="golden-tab t-punct" type="button" aria-pressed="false" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('punct')}catch(e){}">Punctuation</button>
+        <button id="goldenAddBtn" class="golden-tab golden-add-btn" type="button" data-no-translate onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('add')}catch(e){}">+ Add</button>
+      </div>
       <div id="appendixBox" class="appendix-box hidden" role="region" aria-label="Phụ lục mở rộng"></div>
 
       <div class="listen-bar" id="goldenModeSwitch" data-no-translate role="group" aria-label="Playback controls">
-        <button id="compactPrevBtn" class="listen-nav" type="button" aria-label="Previous" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('prev')}catch(e){}">◀</button>
+        <button id="compactPrevBtn" class="listen-nav listen-prev" type="button" aria-label="Previous" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('prev')}catch(e){}">◀</button>
         <button id="compactListenBtn" class="listen-play" type="button" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('listen')}catch(e){}">🔊 Listen</button>
         <button id="compactFullBtn" class="listen-full" type="button" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('full')}catch(e){}">📖 Full</button>
-        <button id="compactNextBtn" class="listen-nav" type="button" aria-label="Next" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('next')}catch(e){}">▶</button>
+        <button id="compactNextBtn" class="listen-nav listen-next" type="button" aria-label="Next" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('next')}catch(e){}">▶</button>
       </div>
       <div class="voice-bar">
         <button id="voiceToggleBtn" type="button" aria-expanded="false" aria-controls="voicePanel">🎙️ Voice</button>
@@ -890,7 +900,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       box.classList.add('speaking-text');
       // Speaking: hien chinh xac 100% van ban cau/bai dang chon — chi chuan hoa khoang trang, tuyet doi khong bien doi chu.
       const _lessonKar = currentLesson();
-      const _fullKar = elements.mode.value === 'paragraph' && _lessonKar && _lessonKar.sentences && _lessonKar.sentences.length
+      const _fullKar = _lessonKar && _lessonKar.sentences && _lessonKar.sentences.length
         ? _lessonKar.sentences.map((s) => s.text).join(' ')
         : unit.text;
       const _exactText = String(_fullKar || '').trim().replace(/\s+/g, ' ');
@@ -937,11 +947,18 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       });
     }
     function karaokeWordOffsetForUnit() {
-      if (!elements || elements.mode.value !== 'paragraph') return 0;
+      if (!elements) return 0;
       const lesson = currentLesson(), unit = currentPracticeUnit();
       if (!lesson || !unit) return 0;
       let n = 0;
       for (let i = 0; i < unit.startIndex && i < lesson.sentences.length; i++) n += String(lesson.sentences[i].text || '').trim().split(/\s+/).filter(Boolean).length;
+      return n;
+    }
+    function karaokeWordOffsetForSentence(idx) {
+      const lesson = currentLesson();
+      if (!lesson || !lesson.sentences || idx < 0) return 0;
+      let n = 0;
+      for (let i = 0; i < idx && i < lesson.sentences.length; i++) n += String(lesson.sentences[i].text || '').trim().split(/\s+/).filter(Boolean).length;
       return n;
     }
     function karaokeBaseForSpeech(text) {
@@ -980,17 +997,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       } catch (e) {}
       try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ type: 'henry:submission' }, rec), '*'); } catch (e) {}
       const box = document.getElementById('subFeedback');
-      if (box) {
-        const en = document.documentElement.lang === 'en';
-        const stickers = pct >= 80 ? '🌟 🎯 🚀' : pct >= 50 ? '🎯 👏 🌟' : '🚀 👏 🎯';
-        const msg = pct >= 80
-          ? (en ? 'Excellent dictation! Your listening and spelling are very sharp today.' : 'Nghe chép xuất sắc! Tai nghe và chính tả của em hôm nay rất bén.')
-          : pct >= 50
-            ? (en ? 'Good progress! Compare the red words, listen again at 0.65x and rewrite the sentence once more.' : 'Tiến bộ tốt! Hãy xem các từ màu đỏ, nghe lại 0.65x rồi viết lại câu một lần nữa.')
-            : (en ? 'Nice try! Listen slowly, type along with the model sentence, and you will get it.' : 'Cố gắng tốt lắm! Hãy nghe chậm, gõ theo câu mẫu rồi viết lại — em sẽ làm được.');
-        box.innerHTML = '<div class="sub-stickers">' + stickers + '</div><div class="sub-feedback">' + escHtml(msg) + '</div>';
-        box.classList.remove('hidden');
-      }
+      if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
     }
 
     function checkAnswer() {
@@ -1010,15 +1017,17 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
         if (isCorrect) correct += 1;
         const word = document.createElement('span');
         word.className = isCorrect ? 'word-ok' : 'word-err';
-        word.textContent = expectedWord === undefined ? actualWord : expectedWord;
-        word.title = isCorrect ? 'Đúng' : expectedWord === undefined ? 'Từ thừa' : `Đáp án: ${expectedWord}`;
+        word.textContent = expectedWord !== undefined ? expectedWord : '';
+        if (!word.textContent) { word.append(document.createTextNode(' ')); continue; }
+        word.title = isCorrect ? 'Đúng' : `Đáp án: ${expectedWord}`;
         elements.diffOutput.append(word);
       }
 
       const pct = total ? Math.round((correct / total) * 100) : 0;
       const lessonNow = currentLesson();
       if (lessonNow && lessonNow.id) dictationScores[lessonNow.id + '|' + elements.mode.value + '|' + sentenceIndex] = pct;
-      elements.score.textContent = `${pct}%`;
+      try { elements.score.textContent = `${pct}%`; } catch (e) {}
+      try { const _sf = document.getElementById('subFeedback'); if (_sf) { _sf.classList.add('hidden'); _sf.innerHTML = ''; } } catch (e) {}
       elements.resultBox.classList.remove('hidden');
       if (elements.resultAnchorCard && !elements.resultAnchorCard.classList.contains('hidden')) renderResultAnchor();
       saveDictationMistake(unit, pct);
@@ -1080,15 +1089,11 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       const en = (document.documentElement.lang || 'vi').toLowerCase() === 'en';
       const st = henryResultAnchorStats();
       if (en) {
-        elements.resultAnchorStats.textContent = st.done + '/' + st.totalUnits + ' sentences · ' + st.avg + '% accuracy';
-        elements.resultAnchorMsg.textContent = st.done === 0
-          ? 'Press Check on a sentence first — your anchor will grow from there.'
-          : (st.avg >= 80 ? 'Discipline on track — keep moving forward, champion!' : 'Keep going — every check makes your ear sharper. Try again!');
+        elements.resultAnchorStats.textContent = 'Sentences done: ' + st.done + '/' + st.totalUnits + ' · Actual accuracy: ' + st.avg + '%';
+        elements.resultAnchorMsg.textContent = '';
       } else {
-        elements.resultAnchorStats.textContent = st.done + '/' + st.totalUnits + ' câu · Độ chuẩn ' + st.avg + '%';
-        elements.resultAnchorMsg.textContent = st.done === 0
-          ? 'Hãy bấm Kiểm tra ít nhất một câu — mỏ neo của em sẽ lớn dần từ đó.'
-          : (st.avg >= 80 ? 'Kỷ luật vững vàng — tiến về phía trước, nhà vô địch!' : 'Kiên trì lên — mỗi lần kiểm tra tai em lại bén hơn. Làm lại nhé!');
+        elements.resultAnchorStats.textContent = 'Số câu đã làm: ' + st.done + '/' + st.totalUnits + ' · Độ chính xác thực tế: ' + st.avg + '%';
+        elements.resultAnchorMsg.textContent = '';
       }
     }
     function toggleResultAnchor() {
@@ -2025,15 +2030,34 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       return chunks ? chunks.map((chunk) => chunk.trim()).filter(Boolean) : [text];
     }
 
-    async function playTextWithChunking(text, generation) {
+    async function playTextWithChunking(text, generation, karaokeBase) {
       const chunks = elements.chunking.checked ? splitIntoChunks(text) : [text];
+      let chunkWordOffset = 0;
       for (let index = 0; index < chunks.length; index += 1) {
         if (generation !== playbackGeneration) return false;
+        const _chunkWords = chunks[index].trim().split(/\s+/).filter(Boolean).length;
+        if (typeof karaokeBase === 'number') { try { window.__henryKaraokeBase = karaokeBase + chunkWordOffset; window.__henryKaraokeText = chunks[index]; } catch (e) {} }
         const played = await speakText(chunks[index], generation);
+        chunkWordOffset += _chunkWords;
         if (!played || generation !== playbackGeneration) return false;
         if (index < chunks.length - 1) {
           await new Promise((resolve) => window.setTimeout(resolve, 320));
         }
+      }
+      return true;
+    }
+    async function playLessonChained(generation) {
+      const lesson = currentLesson();
+      if (!lesson || !lesson.sentences || !lesson.sentences.length) return false;
+      const speaking = typeof goldenPracticeMode !== 'undefined' && goldenPracticeMode === 'speaking';
+      for (let si = 0; si < lesson.sentences.length; si += 1) {
+        if (generation !== playbackGeneration) return false;
+        const sentenceText = lesson.sentences[si].text;
+        let base = 0;
+        if (speaking) base = karaokeWordOffsetForSentence(si);
+        try { karaokeCursorPos = 0; window.__henryKaraokeText = sentenceText; window.__henryKaraokeBase = base; } catch (e) {}
+        const finished = await playTextWithChunking(sentenceText, generation, base);
+        if (!finished || generation !== playbackGeneration) return false;
       }
       return true;
     }
@@ -2062,18 +2086,8 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       elements.playWholeLessonBtn.textContent = document.documentElement.lang === 'en' ? '⏹ Stop' : '⏹ Dừng';
       const generation = playbackGeneration;
       let completed = true;
-      try { karaokeClear(); karaokeCursorPos = 0; window.__henryKaraokeText = lesson.sentences.map((s) => s.text).join(' '); window.__henryKaraokeBase = 0; } catch (e) {}
-      for (const sentence of lesson.sentences) {
-        if (generation !== playbackGeneration) {
-          completed = false;
-          break;
-        }
-        const finished = await playTextWithChunking(sentence.text, generation);
-        if (!finished || generation !== playbackGeneration) {
-          completed = false;
-          break;
-        }
-      }
+      try { karaokeClear(); karaokeCursorPos = 0; } catch (e) {}
+      completed = await playLessonChained(generation);
       try { karaokeClear(); window.__henryKaraokeText = ''; } catch (e) {}
       if (generation === playbackGeneration) {
         isReadingAll = false;
