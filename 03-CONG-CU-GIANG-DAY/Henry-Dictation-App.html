@@ -172,6 +172,23 @@
     .btn:focus-visible,.tab-btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--brand-bright)!important}
     .modal-panel{background:var(--brand-tint)!important;border-color:var(--brand-bright)!important}
     #scoreBadge{color:var(--brand-text)!important;background:var(--brand-soft)!important}
+    /* ===== Lean Dictation (Binh quy tinh bat quy da): an panel phu, giu nguyen DOM/JS ===== */
+    footer{display:none!important}
+    #exportDataBtn{display:none!important}
+    #ttsSettingsBtn{display:none!important}
+    /* ===== Instant Dictionary popover ===== */
+    #dictPopover{position:fixed;z-index:90;width:min(320px,calc(100vw - 16px));max-height:70vh;overflow:auto;padding:12px 14px;border:2px solid var(--brand-main);border-radius:14px;background:#fff;box-shadow:0 16px 40px rgba(15,23,42,.25);font-size:14px;line-height:1.5;color:#1e293b}
+    #dictPopover[hidden]{display:none!important}
+    #dictPopover .dict-word{font-size:17px;font-weight:900;color:var(--brand-deep)}
+    #dictPopover .dict-ipa{color:#64748b;font-size:13px;margin-left:6px}
+    #dictPopover .dict-pos{font-weight:800;color:var(--brand-main)}
+    #dictPopover .dict-ex{margin-top:6px;font-size:12.5px;font-style:italic;color:#475569}
+    #dictPopover .dict-note{margin-top:6px;font-size:12px;color:#64748b}
+    #dictPopover .dict-actions{display:flex;gap:8px;margin-top:10px}
+    #dictPopover .dict-actions button{flex:1;padding:7px 10px;border:1px solid var(--brand-main);border-radius:9px;background:var(--brand-main);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+    #dictPopover .dict-actions button.secondary{background:#fff;color:var(--brand-text)}
+    #dictPopover .dict-close{float:right;border:0;background:transparent;font-size:15px;font-weight:900;color:#94a3b8;cursor:pointer;padding:0 2px}
+    #correctText,#hintBox,#fullScriptBox,#diffOutput,#coachPanel{user-select:text}
   </style>
 </head>
 <body>
@@ -328,6 +345,7 @@
     </div>
   </div>
   <script src="../henry-i18n.js"></script>
+  <script src="data-vocab.js"></script>
   <script>
     'use strict';
 
@@ -1802,6 +1820,146 @@
 
     renderTabs();
     renderSentence();
+    // ===== Instant Dictionary: dblclick/tap word in answer/hint/script/result -> popover (data-vocab.js) =====
+    (function initInstantDictionary() {
+      const dict = {};
+      function addEntry(e) {
+        if (!e || !e.word) return;
+        const key = String(e.word).toLowerCase().trim();
+        if (key && !dict[key]) dict[key] = e;
+      }
+      function harvest(source) {
+        if (!source || typeof source !== 'object') return;
+        const units = Array.isArray(source.units) ? source.units : Object.keys(source).map((k) => source[k]);
+        units.forEach((u) => { if (u && Array.isArray(u.words)) u.words.forEach(addEntry); });
+      }
+      harvest(window.VOCAB_DATA);
+      harvest(window.FLASHCARD_DATA);
+      function normDict(w) { return String(w || '').toLowerCase().replace(/[^a-z0-9'-]/g, '').replace(/^-+|-+$/g, ''); }
+      function lookupWord(raw) {
+        const w = normDict(raw);
+        if (!w) return null;
+        if (dict[w]) return dict[w];
+        const toks = String(raw || '').toLowerCase().split(/[^a-z0-9'-]+/).map(normDict).filter(Boolean);
+        for (let n = Math.min(3, toks.length); n >= 1; n--) {
+          const cand = toks.slice(-n).join(' ');
+          if (dict[cand]) return dict[cand];
+        }
+        const tries = [w];
+        if (w.endsWith('ies') && w.length > 3) tries.push(w.slice(0, -3) + 'y');
+        if (w.endsWith('es') && w.length > 2) tries.push(w.slice(0, -2));
+        if (w.endsWith('s') && w.length > 1) tries.push(w.slice(0, -1));
+        if (w.endsWith('ed') && w.length > 2) tries.push(w.slice(0, -2));
+        if (w.endsWith('ing') && w.length > 3) tries.push(w.slice(0, -3));
+        for (const t of tries) { if (dict[t]) return dict[t]; }
+        if (w.length >= 4) { for (const k in dict) { if (k.indexOf(w) === 0) return dict[k]; } }
+        return null;
+      }
+      const pop = document.createElement('div');
+      pop.id = 'dictPopover';
+      pop.setAttribute('role', 'dialog');
+      pop.hidden = true;
+      document.body.appendChild(pop);
+      function isEnUi() { return document.documentElement.lang === 'en'; }
+      function closePop() { pop.hidden = true; }
+      function placePop(anchorEl) {
+        try {
+          const r = (anchorEl && anchorEl.getBoundingClientRect) ? anchorEl.getBoundingClientRect() : { left: 12, top: 12, bottom: 12 };
+          const pw = pop.offsetWidth || 320, ph = pop.offsetHeight || 200;
+          let x = Math.max(8, Math.min(r.left, window.innerWidth - pw - 8));
+          let y = r.bottom + 8;
+          if (y + ph > window.innerHeight - 8) y = Math.max(8, r.top - ph - 8);
+          pop.style.left = x + 'px'; pop.style.top = y + 'px';
+        } catch (e) { pop.style.left = '12px'; pop.style.top = '12px'; }
+      }
+      function speakDictWord(text) {
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US'; u.rate = 0.85;
+          const v = orderedSpeechVoices(speechSynthesis.getVoices())[0];
+          if (v) { u.voice = v; u.lang = v.lang; }
+          speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+      function openPop(entry, word, anchorEl) {
+        const meaning = String(entry.meaning || '');
+        const m = meaning.match(/^\(([^)]+)\)\s*(?:—|--|-)?\s*(.*)$/);
+        const pos = m ? m[1].trim() : '';
+        const vi = m ? m[2].trim() : meaning;
+        let html = '<button type="button" class="dict-close" aria-label="Close">✕</button>';
+        html += '<span class="dict-word">' + escHtml(entry.word || word) + '</span>';
+        if (entry.ipa) html += '<span class="dict-ipa">' + escHtml(entry.ipa) + '</span>';
+        if (pos) html += '<div class="dict-pos">(' + escHtml(pos) + ')</div>';
+        if (vi) html += '<div>' + escHtml(vi) + '</div>';
+        if (entry.example) html += '<div class="dict-ex">“' + escHtml(entry.example) + '”</div>';
+        html += '<div class="dict-actions"><button type="button" data-dict-play>▶ ' + (isEnUi() ? 'Listen' : 'Nghe') + '</button>'
+          + '<button type="button" class="secondary" data-dict-add>+ Flashcard</button></div>';
+        pop.innerHTML = html;
+        pop.hidden = false;
+        placePop(anchorEl);
+        const cb = pop.querySelector('.dict-close');
+        if (cb) cb.addEventListener('click', (ev) => { ev.stopPropagation(); closePop(); });
+        const pb = pop.querySelector('[data-dict-play]');
+        if (pb) pb.addEventListener('click', () => speakDictWord(entry.word || word));
+        const ab = pop.querySelector('[data-dict-add]');
+        if (ab) ab.addEventListener('click', () => {
+          try {
+            const key = 'henry_dictation_dict_adds';
+            const list = JSON.parse(localStorage.getItem(key) || '[]');
+            list.push({ word: entry.word || word, ipa: entry.ipa || '', meaning: entry.meaning || '', at: new Date().toISOString() });
+            localStorage.setItem(key, JSON.stringify(list.slice(-300)));
+          } catch (e) {}
+          ab.textContent = isEnUi() ? 'Added ✓' : 'Đã thêm ✓';
+          ab.disabled = true;
+        });
+      }
+      function handleWord(raw, anchorEl) {
+        const entry = lookupWord(raw);
+        if (!entry) {
+          pop.innerHTML = '<button type="button" class="dict-close" aria-label="Close">✕</button>'
+            + '<span class="dict-word">' + escHtml(normDict(raw)) + '</span>'
+            + '<div class="dict-note">' + (isEnUi() ? 'Not in the course glossary yet. Tap another word.' : 'Chưa có trong từ điển khóa học. Hãy chạm từ khác.') + '</div>';
+          pop.hidden = false;
+          placePop(anchorEl);
+          const cb2 = pop.querySelector('.dict-close');
+          if (cb2) cb2.addEventListener('click', closePop);
+          return;
+        }
+        openPop(entry, raw, anchorEl);
+      }
+      function selectedTextIn(el) {
+        try {
+          const sel = window.getSelection && window.getSelection();
+          if (sel && sel.rangeCount && !sel.isCollapsed && el.contains(sel.anchorNode)) return String(sel.toString() || '').trim();
+        } catch (e) {}
+        return '';
+      }
+      let lastTapAt = 0, lastTapWord = '';
+      const zones = ['correctText', 'hintBox', 'fullScriptBox', 'diffOutput', 'coachPanel']
+        .map((id) => document.getElementById(id)).filter(Boolean);
+      zones.forEach((zone) => {
+        zone.addEventListener('dblclick', (ev) => {
+          ev.preventDefault();
+          const selText = selectedTextIn(zone);
+          const tail = String((ev.target && ev.target.textContent) || '').trim().split(/\s+/).pop() || '';
+          const w = selText || tail;
+          if (w) handleWord(w, zone);
+        });
+        zone.addEventListener('click', (ev) => {
+          const now = Date.now();
+          const w = String((ev.target && ev.target.textContent) || '').trim().split(/\s+/).pop() || '';
+          if (w && w === lastTapWord && now - lastTapAt < 450) { handleWord(w, zone); lastTapAt = 0; lastTapWord = ''; }
+          else { lastTapAt = now; lastTapWord = w; }
+        });
+      });
+      document.addEventListener('click', (ev) => {
+        if (pop.hidden) return;
+        if (ev.target === pop || pop.contains(ev.target)) return;
+        closePop();
+      });
+      document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closePop(); });
+      window.addEventListener('scroll', closePop, { passive: true });
+    })();
     // Khôi phục bản ghi của câu hiện tại (A/B) nếu đã có trong phiên này:
     const _initKey = recordingKeyForCurrent();
     if (_initKey && dictationRecordings[_initKey] && elements.playMyVoiceBtn) elements.playMyVoiceBtn.classList.remove('hidden');

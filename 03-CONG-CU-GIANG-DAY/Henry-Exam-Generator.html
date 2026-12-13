@@ -119,6 +119,38 @@
     }
     .sharp-icon{display:block;flex:0 0 auto}
   .henry-language-toggle .sharp-icon{display:inline-block;vertical-align:-3px;margin-right:4px}
+  /* ===== Regime Commander vs Student (?mode=) ===== */
+  .role-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:min(1180px,100%);margin:12px auto 0;padding:0 18px}
+  .role-switch{display:inline-flex;gap:6px;padding:4px;border:1px solid #cbd5e1;border-radius:999px;background:#fff}
+  .role-switch button{border:0;border-radius:999px;padding:7px 14px;font-size:11px;font-weight:800;background:transparent;color:#475569;cursor:pointer}
+  .role-switch button.active{background:var(--brand);color:#fff}
+  .role-note{font-size:11px;color:#64748b;font-weight:700}
+  body.student-mode main{grid-template-columns:1fr}
+  body.student-mode .controls{display:none!important}
+  body.student-mode .preview-head p{display:none}
+  .student-shell{max-width:860px;margin:0 auto}
+  .student-wait,.student-result{padding:26px;border:1px dashed #cbd5e1;border-radius:14px;background:#f8fafc;text-align:center}
+  .student-wait h3,.student-result h3{margin:0 0 8px;font-size:16px;color:#18243a}
+  .student-wait p,.student-result p{margin:0;color:#64748b;font-size:12px;line-height:1.6}
+  .student-start{margin-top:16px;padding:13px 26px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:900;font-size:14px;cursor:pointer}
+  .student-count{position:sticky;top:10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;padding:10px 14px;border:1px solid #c7d2fe;border-radius:12px;background:#eef2ff;color:#312e81;font-weight:900;font-size:14px}
+  .student-count.low{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+  .student-count .student-submit-top{padding:8px 16px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-weight:900;cursor:pointer}
+  .iq{margin:10px 0;padding:12px 14px;border:1px solid #e2e8f0;border-radius:11px;background:#fff}
+  .iq-stem{margin:0 0 8px;font-size:12px;line-height:1.6}
+  .iq-choice{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;margin:5px 0;padding:9px 11px;border:1px solid #d8deea;border-radius:9px;background:#f8fafc;font-size:11px;cursor:pointer;line-height:1.5}
+  .iq-choice:hover{border-color:#a5b4fc}
+  .iq-choice.picked{border-color:var(--brand);background:#eef2ff;font-weight:800}
+  .iq-choice.correct{border-color:#059669;background:#ecfdf5}
+  .iq-choice.wrong{border-color:#e11d48;background:#fff1f2}
+  .iq-text{width:100%;min-height:64px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12px;line-height:1.55;resize:vertical}
+  .iq-answer{margin-top:8px;padding:8px 10px;border-radius:8px;background:#eff6ff;color:#1e3a8a;font-size:11px;line-height:1.6}
+  .student-submit-big{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:900;font-size:14px;cursor:pointer}
+  .submissions-box{margin-top:14px;padding:12px;border:1px solid #c7d2fe;border-radius:12px;background:#f8f7ff}
+  .submissions-box h3{margin:0 0 8px;font-size:12px;color:#312e81}
+  .submission-row{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;padding:7px 0;border-top:1px solid #e0e7ff;font-size:11px;color:#334155}
+  .submission-row:first-of-type{border-top:0}
+  @media print{.role-bar,.student-count,.student-submit-big,.student-shell{display:none!important}}
   </style>
 </head>
 <body>
@@ -128,6 +160,13 @@
       <div class="top-actions"><button type="button" class="henry-language-toggle" data-language-toggle><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg> VI | EN</button><div class="top-badge">BẢN IN A4 · WORD .DOC</div></div>
     </div>
   </header>
+  <div class="role-bar" aria-label="Chế độ xem">
+    <div class="role-switch" role="tablist" aria-label="Commander / Student">
+      <button type="button" id="roleCommanderBtn" role="tab">Commander</button>
+      <button type="button" id="roleStudentBtn" role="tab">Student</button>
+    </div>
+    <span class="role-note" id="roleNote"></span>
+  </div>
   <main>
     <section class="panel controls" aria-labelledby="configTitle">
       <h2 class="section-heading" id="configTitle">Thiết lập đề kiểm tra</h2>
@@ -207,7 +246,9 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
     </section>
     <section class="panel preview" aria-labelledby="previewTitle">
       <div class="preview-head"><div><h2 id="previewTitle">Bản xem trước đề thi</h2><p>Mỗi mã đề được trộn thứ tự câu hỏi và lựa chọn.</p></div></div>
+      <div id="studentZone"></div>
       <div id="output" class="empty">Chọn loại đề và nhấn <b>“Tạo đề & trộn mã đề”</b> để tạo bản xem trước. Nội dung đề được xử lý cục bộ trong trình duyệt.</div>
+      <div id="submissionsBox" class="submissions-box" hidden></div>
     </section>
   </main>
   <footer>Tài liệu do giáo viên tạo cần được rà soát trước khi phát hành chính thức.</footer>
@@ -742,6 +783,192 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
     document.getElementById("showAnswers").addEventListener("change", () => {
       if (generatedPapers.length) generate();
     });
+    /* ===== Commander vs Student regime (?mode= + localStorage henry_exam_mode) ===== */
+    const EXAM_MODE_KEY = "henry_exam_mode";
+    let examRole = ((new URLSearchParams(location.search).get("mode") || "").toLowerCase() === "student"
+      || (function () { try { return localStorage.getItem(EXAM_MODE_KEY) === "student"; } catch (e) { return false; } })())
+      ? "student" : "commander";
+    let studentTimer = null, studentRemaining = 0, studentStarted = false, studentSubmitted = false;
+    const studentAnswers = {};
+    function studentIsEn() { return document.documentElement.lang === "en"; }
+    function setExamRole(role) {
+      examRole = role === "student" ? "student" : "commander";
+      try { localStorage.setItem(EXAM_MODE_KEY, examRole); } catch (e) {}
+      document.body.classList.toggle("student-mode", examRole === "student");
+      const cBtn = document.getElementById("roleCommanderBtn"), sBtn = document.getElementById("roleStudentBtn"), note = document.getElementById("roleNote");
+      if (cBtn) cBtn.classList.toggle("active", examRole === "commander");
+      if (sBtn) sBtn.classList.toggle("active", examRole === "student");
+      if (note) note.textContent = examRole === "student"
+        ? (studentIsEn() ? "Student view: waiting → Start Exam → countdown → interactive → Submit & Send" : "Góc nhìn học viên: chờ đề → Bắt đầu thi → đếm ngược → làm bài tương tác → Nộp bài")
+        : (studentIsEn() ? "Commander view: authoring, printing, Word export & submissions" : "Góc nhìn giáo viên: soạn đề, in ấn, xuất Word & xem bài nộp");
+      if (examRole === "student") { renderStudentWaiting(); renderSubmissionsBox(); }
+      else stopStudentClock();
+    }
+    function fmtCountdown(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+      const pad = (n) => (n < 10 ? "0" : "") + n;
+      return h > 0 ? h + ":" + pad(m) + ":" + pad(s) : pad(m) + ":" + pad(s);
+    }
+    function stopStudentClock() { if (studentTimer) { clearInterval(studentTimer); studentTimer = null; } }
+    function ensureStudentPaper() {
+      if (generatedPapers.length) return generatedPapers[0];
+      document.getElementById("showAnswers").checked = false;
+      generate();
+      return generatedPapers[0] || null;
+    }
+    function renderStudentWaiting() {
+      const zone = document.getElementById("studentZone");
+      if (!zone) return;
+      zone.innerHTML = "";
+      if (examRole !== "student") return;
+      const type = document.getElementById("examType").value;
+      const duration = type === "semester" ? 60 : Number(type);
+      zone.innerHTML = '<div class="student-shell"><div class="student-wait">'
+        + "<h3>" + (studentIsEn() ? "Exam ready" : "Đề thi đã sẵn sàng") + "</h3>"
+        + "<p>" + (studentIsEn()
+          ? "Duration: " + duration + " minutes · Code " + (generatedPapers[0] ? generatedPapers[0].code : "101") + ". Press Start when your teacher says go. The countdown starts immediately."
+          : "Thời gian làm bài: " + duration + " phút · Mã đề " + (generatedPapers[0] ? generatedPapers[0].code : "101") + ". Bấm Bắt đầu khi giáo viên ra hiệu. Đồng hồ đếm ngược chạy ngay.") + "</p>"
+        + '<button type="button" class="student-start" id="studentStartBtn">' + (studentIsEn() ? "Start Exam" : "Bắt Đầu Thi · Start Exam") + "</button>"
+        + "</div></div>";
+      const btn = document.getElementById("studentStartBtn");
+      if (btn) btn.addEventListener("click", startStudentExam);
+      const out = document.getElementById("output");
+      if (out) out.style.display = "none";
+    }
+    function startStudentExam() {
+      const paper = ensureStudentPaper();
+      if (!paper) return;
+      const type = document.getElementById("examType").value;
+      const durationMin = type === "semester" ? 60 : Number(type);
+      studentStarted = true; studentSubmitted = false;
+      Object.keys(studentAnswers).forEach((k) => delete studentAnswers[k]);
+      studentRemaining = durationMin * 60;
+      const zone = document.getElementById("studentZone");
+      let html = '<div class="student-shell">'
+        + '<div class="student-count" id="studentCountBar"><span>⏱ <span id="studentCountText">' + fmtCountdown(studentRemaining) + '</span></span>'
+        + '<button type="button" class="student-submit-top" id="studentSubmitTop">' + (studentIsEn() ? "Submit & Send" : "Nộp bài") + "</button></div>";
+      const order = ["pronunciation", "stress", "grammar", "reading", "writing"];
+      let qn = 0;
+      order.forEach((key) => {
+        const qs = paper.sections[key] || [];
+        if (!qs.length) return;
+        if (key === "reading" && paper.passage) html += '<div class="passage">' + escapeHtml(paper.passage) + "</div>";
+        html += '<div class="exam-section"><h4>' + escapeHtml(sectionNames[key].toLocaleUpperCase("vi")) + "</h4>";
+        qs.forEach((q, qi) => {
+          qn += 1;
+          const gid = key + "-" + qi;
+          html += '<div class="iq" data-gid="' + gid + '"><p class="iq-stem"><b>' + (studentIsEn() ? "Question" : "Câu") + " " + qn + ".</b> " + escapeHtml(q.prompt) + "</p>";
+          if (Array.isArray(q.choices) && q.choices.length) {
+            q.choices.forEach((ch, ci) => {
+              html += '<button type="button" class="iq-choice" data-gid="' + gid + '" data-ci="' + ci + '">' + escapeHtml(ch) + "</button>";
+            });
+          } else {
+            html += '<textarea class="iq-text" data-gid="' + gid + '" placeholder="' + (studentIsEn() ? "Type your answer..." : "Viết câu trả lời...") + '"></textarea>';
+          }
+          html += '<div class="iq-answer" id="ans-' + gid + '" hidden></div></div>';
+        });
+        html += "</div>";
+      });
+      html += '<button type="button" class="student-submit-big" id="studentSubmitBig">' + (studentIsEn() ? "Submit & Send ✓" : "Nộp Bài & Gửi ✓") + "</button></div>";
+      zone.innerHTML = html;
+      zone.querySelectorAll(".iq-choice").forEach((b) => b.addEventListener("click", () => {
+        if (studentSubmitted) return;
+        const gid = b.getAttribute("data-gid");
+        studentAnswers[gid] = Number(b.getAttribute("data-ci"));
+        zone.querySelectorAll('.iq-choice[data-gid="' + gid + '"]').forEach((x) => x.classList.toggle("picked", x === b));
+      }));
+      zone.querySelectorAll(".iq-text").forEach((t) => t.addEventListener("input", () => {
+        studentAnswers[t.getAttribute("data-gid")] = t.value;
+      }));
+      const top = document.getElementById("studentSubmitTop"), big = document.getElementById("studentSubmitBig");
+      if (top) top.addEventListener("click", () => submitStudentExam(false));
+      if (big) big.addEventListener("click", () => submitStudentExam(false));
+      stopStudentClock();
+      studentTimer = setInterval(() => {
+        studentRemaining -= 1;
+        const txt = document.getElementById("studentCountText"), bar = document.getElementById("studentCountBar");
+        if (txt) txt.textContent = fmtCountdown(studentRemaining);
+        if (bar) bar.classList.toggle("low", studentRemaining <= 60);
+        if (studentRemaining <= 0) submitStudentExam(true);
+      }, 1000);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function submitStudentExam(auto) {
+      if (studentSubmitted || !studentStarted) return;
+      studentSubmitted = true;
+      stopStudentClock();
+      const paper = generatedPapers[0];
+      if (!paper) return;
+      let total = 0, correct = 0;
+      const order = ["pronunciation", "stress", "grammar", "reading", "writing"];
+      order.forEach((key) => {
+        (paper.sections[key] || []).forEach((q, qi) => {
+          const gid = key + "-" + qi;
+          total += 1;
+          const picked = studentAnswers[gid];
+          const isRight = Array.isArray(q.choices) && q.choices.length
+            ? (typeof picked === "number" && q.choices[picked] === q.answer)
+            : (typeof picked === "string" && picked.trim().toLowerCase() === String(q.answer || "").trim().toLowerCase());
+          if (isRight) correct += 1;
+          const box = document.getElementById("ans-" + gid);
+          if (box) {
+            box.hidden = false;
+            box.innerHTML = "<b>" + (isRight ? "✓ " : "✗ ") + (studentIsEn() ? "Correct answer: " : "Đáp án: ") + "</b>" + escapeHtml(q.answer || "—")
+              + (q.explanation ? "<br>" + escapeHtml(q.explanation) : "");
+          }
+          document.querySelectorAll('.iq-choice[data-gid="' + gid + '"]').forEach((b) => {
+            const isAns = q.choices[Number(b.getAttribute("data-ci"))] === q.answer;
+            b.classList.toggle("correct", isAns);
+            b.classList.toggle("wrong", !isAns && Number(b.getAttribute("data-ci")) === picked);
+          });
+        });
+      });
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      try {
+        const subs = JSON.parse(localStorage.getItem("henry_submissions_db") || "[]");
+        const arr = Array.isArray(subs) ? subs : [];
+        arr.push({
+          studentName: (document.getElementById("bespokeName").value.trim().split("/")[0] || "").trim() || "Student",
+          module: "Exam Generator",
+          unit: (CYCLE_SYLLABI[activeCycle] || {}).label || "",
+          score: correct + "/" + total + " (" + pct + "%)" + (auto ? " · auto-submit" : ""),
+          timestamp: new Date().toISOString()
+        });
+        localStorage.setItem("henry_submissions_db", JSON.stringify(arr.slice(-500)));
+      } catch (e) {}
+      try { window.parent && window.parent.postMessage({ type: "exam-submit", module: "Exam Generator", score: pct, detail: correct + "/" + total }, "*"); } catch (e) {}
+      const zone = document.getElementById("studentZone");
+      const banner = document.createElement("div");
+      banner.className = "student-result";
+      banner.style.marginBottom = "14px";
+      banner.innerHTML = "<h3>" + (studentIsEn() ? "Submitted ✓" : "Đã nộp bài ✓") + "</h3><p>"
+        + (studentIsEn() ? "Score: " + correct + "/" + total + " (" + pct + "%) — answers revealed below. Your teacher can see this in Commander view."
+          : "Điểm: " + correct + "/" + total + " (" + pct + "%) — đáp án đã hiện bên dưới. Giáo viên xem được bài nộp ở chế độ Commander.") + "</p>";
+      if (zone) zone.prepend(banner);
+      const top = document.getElementById("studentSubmitTop"), big = document.getElementById("studentSubmitBig");
+      if (top) top.disabled = true;
+      if (big) big.disabled = true;
+      renderSubmissionsBox();
+    }
+    function renderSubmissionsBox() {
+      const box = document.getElementById("submissionsBox");
+      if (!box) return;
+      if (examRole === "student") { box.hidden = true; box.innerHTML = ""; return; }
+      let subs = [];
+      try { subs = JSON.parse(localStorage.getItem("henry_submissions_db") || "[]"); } catch (e) { subs = []; }
+      const list = (Array.isArray(subs) ? subs : []).slice(-30).reverse();
+      box.hidden = false;
+      box.innerHTML = '<h3>' + (studentIsEn() ? "Submissions (henry_submissions_db)" : "Bài nộp của học viên (henry_submissions_db)") + "</h3>"
+        + (list.length
+          ? list.map((s) => '<div class="submission-row"><span><b>' + escapeHtml(s.studentName || "Student") + "</b> · " + escapeHtml(s.module || "") + (s.unit ? " · " + escapeHtml(s.unit) : "") + "</span><span>" + escapeHtml(String(s.score != null ? s.score : "") + (s.timestamp ? " · " + new Date(s.timestamp).toLocaleString() : "")) + "</span></div>").join("")
+          : "<p style='margin:0;font-size:11px;color:#64748b'>" + (studentIsEn() ? "No submissions yet." : "Chưa có bài nộp nào.") + "</p>");
+    }
+    const roleCB = document.getElementById("roleCommanderBtn"), roleSB = document.getElementById("roleStudentBtn");
+    if (roleCB) roleCB.addEventListener("click", () => setExamRole("commander"));
+    if (roleSB) roleSB.addEventListener("click", () => setExamRole("student"));
+    if (document.getElementById("examType")) document.getElementById("examType").addEventListener("change", () => { if (examRole === "student") renderStudentWaiting(); });
+    setExamRole(examRole);
     loadSharedExamRecords();
     initUnits();
     renderSyllabus();

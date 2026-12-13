@@ -143,22 +143,34 @@
   .coach-btn.secondary{background:#fff;color:#047857}
   .coach-btn:disabled{opacity:.45;cursor:not-allowed}
   .vcard.hide-mode:not(.open) .concealable{filter:blur(7px);opacity:.3;pointer-events:none;user-select:none}
-  .micro-tabs{display:flex;height:36px;min-height:36px;border:1px solid #a7f3d0;border-radius:10px;background:#ecfdf5;padding:3px;gap:3px;margin-bottom:12px}
-  .micro-tab{flex:1;border:0;border-radius:8px;background:transparent;color:#475569;font-size:11px;font-weight:800;line-height:1.1;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .micro-tab.active{background:#059669;color:#fff;box-shadow:0 2px 8px rgba(5,150,105,.35)}
-  .micro-tab:focus-visible{outline:3px solid #10b981;outline-offset:2px}
-  .micro-panel.hidden{display:none!important}
-  .pron-ipa{font-size:28px;font-weight:900;color:#047857;line-height:1.25;overflow-wrap:anywhere}
-  .pron-syll{margin-top:6px;font-size:14px;font-weight:700;color:#334155;overflow-wrap:anywhere}
-  .pron-syll .syll-on{color:#059669;background:#d1fae5;border-radius:6px;padding:1px 6px}
-  .pron-tip{margin-top:10px;font-size:13px;line-height:1.55;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px}
-  .pron-tip b{color:#b45309}
-  .pron-rec{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .gram-row{margin-top:8px;font-size:13px;line-height:1.55;color:#334155;overflow-wrap:anywhere}
-  .gram-row:first-child{margin-top:0}
-  .gram-lbl{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:2px}
-  .gram-pattern{font-weight:800;color:#064e3b;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:9px;padding:7px 10px}
-  .gram-tip{color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:9px;padding:7px 10px}
+  /* Declutter: Pronunciation & Grammar micro-tabs removed — flip-card thi tu vung thuan tuy */
+  .flip-inner{transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-style:preserve-3d;position:relative}
+  .vcard.open .flip-inner{transform:rotateY(180deg)}
+  .flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .flip-back{transform:rotateY(180deg)}
+  .vcard .flip-back{display:none}
+  .vcard.open .flip-back{display:block}
+  .vcard.open .flip-front{display:none}
+  .vcard:focus-visible{outline:3px solid #10b981;outline-offset:2px}
+  .streak-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;padding:12px 16px;border:1px solid #a7f3d0;border-radius:16px;background:linear-gradient(90deg,#ecfdf5,#ffffff);box-shadow:0 3px 14px rgba(15,23,42,.05)}
+  .xp-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:#064e3b;color:#a7f3d0;font-size:13px;font-weight:900;white-space:nowrap}
+  .xp-chip b{color:#fff;font-size:15px}
+  .streak-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;font-size:13px;font-weight:900;white-space:nowrap}
+  .streak-chip b{color:#ea580c;font-size:15px}
+  .btn-challenge60{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:999px;padding:0 20px;font-size:14px;font-weight:900;background:linear-gradient(90deg,#f97316,#ea580c);color:#fff;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(249,115,22,.35);transition:transform .12s,filter .12s;margin-left:auto}
+  .btn-challenge60:hover{filter:brightness(1.08)} .btn-challenge60:active{transform:scale(.97)}
+  .challenge-panel{margin:0 0 16px;padding:16px;border:2px solid #f97316;border-radius:16px;background:#fff7ed;box-shadow:0 8px 24px rgba(249,115,22,.16)}
+  .challenge-panel h3{margin:0 0 4px;color:#9a3412;font-size:16px}
+  .challenge-timer{font-size:28px;font-weight:900;color:#ea580c;font-variant-numeric:tabular-nums}
+  .challenge-word{font-size:26px;font-weight:900;color:#0f172a;margin:8px 0 2px;overflow-wrap:anywhere}
+  .challenge-q{font-size:15px;font-weight:700;color:#334155;line-height:1.5}
+  .challenge-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .challenge-opt{min-height:48px;border:1px solid #fdba74;border-radius:12px;background:#fff;color:#0f172a;font-size:14px;font-weight:800;padding:10px 12px;cursor:pointer;text-align:left;line-height:1.35}
+  .challenge-opt:hover{background:#ffedd5} .challenge-opt:disabled{opacity:.6;cursor:default}
+  .challenge-opt.correct{background:#059669;border-color:#059669;color:#fff}
+  .challenge-opt.wrong{background:#fff1f2;border-color:#fda4af;color:#9f1239}
+  .challenge-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:800;color:#9a3412}
+  @media(max-width:640px){.challenge-opts{grid-template-columns:1fr}.btn-challenge60{margin-left:0;width:100%}}
   .add-card-tile{border:2px dashed #10b981;background:#ecfdf5;color:#047857;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:17px;border-radius:1rem;cursor:pointer;width:100%}
   .add-card-tile:hover{background:#d1fae5}
   .admin-modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
@@ -301,6 +313,23 @@
     <span id="saveProgressMsg" class="sab-saved" role="status" aria-live="polite"></span>
     <button type="button" id="submitTeacherBtn" class="btn-submit-teacher" title="Nộp bài — mở Bảng Đánh Giá & Nhận Xét của Trợ Giảng AI">🚀 Submit &amp; Send to Teacher</button>
   </section>
+  <section class="streak-bar" aria-label="Streak and XP">
+    <span class="xp-chip">⭐ XP <b id="xpTotal">0</b></span>
+    <span class="streak-chip">🔥 Streak <b id="streakCount">0</b> ngày</span>
+    <span id="streakMsg" style="font-size:13px;font-weight:800;color:#065f46" role="status" aria-live="polite">Lật thẻ, đánh dấu Mastered để nhận XP!</span>
+    <button type="button" id="startChallenge60Btn" class="btn-challenge60">⏱ Thử thách 60 giây</button>
+  </section>
+  <section id="challengePanel" class="challenge-panel hidden" aria-live="polite">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between">
+      <h3 style="margin:0">⏱ Thử thách 60 giây — Chọn nghĩa đúng</h3>
+      <span class="challenge-timer" id="challengeTimer">60</span>
+    </div>
+    <div class="challenge-word" id="challengeWord"></div>
+    <div class="challenge-q" id="challengeQ">Chọn đáp án đúng:</div>
+    <div class="challenge-opts" id="challengeOpts"></div>
+    <div class="challenge-meta"><span id="challengeScore">Đúng: 0 · Sai: 0</span><span id="challengeMsg" role="status" aria-live="polite"></span>
+      <button type="button" id="stopChallengeBtn" class="btn btn-light">Dừng thử thách</button></div>
+  </section>
   <section id="cardGrid" class="grid3" aria-live="polite" aria-label="Thẻ từ vựng"></section>
   <div id="emptyState" class="empty-state hidden" style="margin-top:18px">
     <div style="font-size:34px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M4 4h16l2 11v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4z"/><path d="M2 15h6l2 3h4l2-3h6"/></svg></div>
@@ -366,10 +395,10 @@
     <input id="adminPos" type="text" autocomplete="off" placeholder="e.g. noun" />
     <label for="adminCollocation">Collocation — tùy chọn</label>
     <input id="adminCollocation" type="text" autocomplete="off" placeholder="Collocation" />
-    <label for="adminPronTip">Pronunciation Tip — khẩu hình (để trống = tự sinh)</label>
-    <textarea id="adminPronTip" rows="2" placeholder="Mouth &amp; Tongue Tip — để trống để hệ thống tự sinh theo IPA"></textarea>
-    <label for="adminGrammar">Grammar Note — cấu trúc (để trống = tự sinh)</label>
-    <textarea id="adminGrammar" rows="2" placeholder="Pattern / Example / Quick Tip — để trống để hệ thống tự sinh theo từ loại"></textarea>
+    <label for="adminPronTip" class="hidden">Pronunciation Tip — khẩu hình (để trống = tự sinh)</label>
+    <textarea id="adminPronTip" rows="2" class="hidden" placeholder="Mouth &amp; Tongue Tip — để trống để hệ thống tự sinh theo IPA"></textarea>
+    <label for="adminGrammar" class="hidden">Grammar Note — cấu trúc (để trống = tự sinh)</label>
+    <textarea id="adminGrammar" rows="2" class="hidden" placeholder="Pattern / Example / Quick Tip — để trống để hệ thống tự sinh theo từ loại"></textarea>
     <div class="admin-modal-actions">
       <button type="button" id="saveAdminCardBtn" class="btn btn-paste-vocab">Lưu (Save)</button>
       <button type="button" id="cancelAdminCardBtn" class="btn btn-light">Hủy (Cancel)</button>
@@ -691,7 +720,9 @@
   }
   function setMark(w, status) {
     var k = wordKey(state.unitKey, w);
+    var wasKnown = marks[k] === 'known';
     if (marks[k] === status) delete marks[k]; else marks[k] = status;
+    if (status === 'known' && !wasKnown && marks[k] === 'known') awardXp(20, '⭐ +20 XP — Mastered "' + w.word + '"!');
     saveGaps(); saveHistory(); renderGrid();
     setStatus(marks[k] === 'review' ? 'Đã đánh dấu cần ôn: ' + w.word : marks[k] === 'known' ? 'Đã thuộc: ' + w.word : 'Đã bỏ đánh dấu: ' + w.word, '');
   }
@@ -1341,6 +1372,90 @@
     u.words.forEach(function (w) { if (pronScoreFor(u.key, w)) rec++; });
     el.textContent = '✓ Mastered: ' + c.mastered + ' · ⚑ Needs Review: ' + c.review + ' · 🎙️ Đã ghi âm: ' + rec + '/' + u.words.length;
   }
+  // ====== XP + Streak + Thu thach 60 giay (declutter) ======
+  var XP_KEY = 'henry_flashcard_xp_state', xpState = { xp: 0, streak: 0, lastDay: '', flipped: {} };
+  function loadXpState() { try { var p = JSON.parse(localStorage.getItem(XP_KEY) || 'null'); if (p && typeof p === 'object') xpState = { xp: p.xp | 0, streak: p.streak | 0, lastDay: p.lastDay || '', flipped: p.flipped || {} }; } catch (e) {} touchStreak(false); renderXpBar(''); }
+  function saveXpState() { try { localStorage.setItem(XP_KEY, JSON.stringify(xpState)); } catch (e) {} }
+  function todayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function touchStreak(announce) {
+    var t = todayKey();
+    if (xpState.lastDay === t) return;
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    var yk = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+    xpState.streak = (xpState.lastDay === yk) ? (xpState.streak | 0) + 1 : 1;
+    xpState.lastDay = t; xpState.flipped = {}; saveXpState();
+    if (announce) renderXpBar('🔥 Streak ' + xpState.streak + ' ngày — học tiếp thôi!');
+  }
+  function renderXpBar(msg) {
+    var xp = $('xpTotal'), st = $('streakCount'), m = $('streakMsg');
+    if (xp) xp.textContent = String(xpState.xp | 0);
+    if (st) st.textContent = String(xpState.streak | 0);
+    if (m && msg) m.textContent = msg;
+  }
+  function awardXp(n, msg) { touchStreak(false); xpState.xp = (xpState.xp | 0) + n; saveXpState(); renderXpBar(msg || ('+ ' + n + ' XP — tuyệt lắm!')); }
+  function awardFlipXp(w) {
+    touchStreak(false);
+    var k = (state.unitKey || '') + '|' + (w && w.id ? w.id : (w && w.word) || '');
+    if (!xpState.flipped[k]) { xpState.flipped[k] = 1; saveXpState(); awardXp(10, '⭐ +10 XP — đã lật thẻ "' + w.word + '"!'); }
+  }
+  var chTimer = null, chLeft = 0, chRight = 0, chWrong = 0, chCurrent = null, chPool = [];
+  function stopChallenge60(silent) {
+    if (chTimer) { clearInterval(chTimer); chTimer = null; }
+    var p = $('challengePanel'); if (p) p.classList.add('hidden');
+    if (!silent) setStatus('Đã dừng thử thách 60 giây', '');
+  }
+  function pickChallengeWord() {
+    var u = currentUnit(); if (!u || !u.words.length) return null;
+    var pool = u.words;
+    for (var t = 0; t < 8; t++) { var c = pool[Math.floor(Math.random() * pool.length)]; if (!chCurrent || c.word !== chCurrent.word) return c; }
+    return pool[0];
+  }
+  function nextChallengeQuestion() {
+    var optsBox = $('challengeOpts'); if (!optsBox) return;
+    var w = pickChallengeWord(); if (!w || !w.meaning) { stopChallenge60(false); return; }
+    chCurrent = w;
+    $('challengeWord').textContent = w.word + (w.ipa ? '  ' + w.ipa : '');
+    var u = currentUnit(), distract = [];
+    var tries = 0;
+    while (distract.length < 3 && tries++ < 40) { var c = u.words[Math.floor(Math.random() * u.words.length)]; if (c && c.meaning && c.meaning !== w.meaning && distract.indexOf(c.meaning) === -1) distract.push(c.meaning); }
+    var all = shuffleArray([w.meaning].concat(distract));
+    optsBox.innerHTML = '';
+    var msg = $('challengeMsg'); if (msg) msg.textContent = 'Chọn nghĩa đúng của "' + w.word + '"';
+    all.forEach(function (meaning) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'challenge-opt'; b.textContent = meaning;
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var correct = meaning === w.meaning;
+        b.classList.add(correct ? 'correct' : 'wrong');
+        Array.prototype.forEach.call(optsBox.querySelectorAll('.challenge-opt'), function (x) { x.disabled = true; });
+        if (correct) { chRight++; awardXp(15, '⭐ +15 XP — đúng rồi!'); } else { chWrong++; var sm = $('streakMsg'); if (sm) sm.textContent = 'Chưa đúng — đáp án: ' + w.meaning; }
+        var sc = $('challengeScore'); if (sc) sc.textContent = 'Đúng: ' + chRight + ' · Sai: ' + chWrong;
+        setTimeout(nextChallengeQuestion, correct ? 450 : 1100);
+      });
+      optsBox.appendChild(b);
+    });
+  }
+  function startChallenge60() {
+    var u = currentUnit();
+    if (!u || !u.words || u.words.length < 4) { setStatus('Unit này cần ít nhất 4 từ để chơi thử thách 60 giây', 'error'); return; }
+    stopChallenge60(true);
+    chRight = 0; chWrong = 0; chLeft = 60; chCurrent = null;
+    var p = $('challengePanel'); if (p) p.classList.remove('hidden');
+    var sc0 = $('challengeScore'); if (sc0) sc0.textContent = 'Đúng: 0 · Sai: 0';
+    var tm = $('challengeTimer'); if (tm) tm.textContent = '60';
+    nextChallengeQuestion();
+    chTimer = setInterval(function () {
+      chLeft--;
+      var t = $('challengeTimer'); if (t) t.textContent = String(Math.max(0, chLeft));
+      if (chLeft <= 0) {
+        stopChallenge60(true);
+        renderXpBar('⏱ Hết giờ! Đúng ' + chRight + ' · Sai ' + chWrong + ' — tuyển thủ 60 giây!');
+        pushSubmission(null, 'Challenge60s Unit ' + (u.badge || u.key) + ': đúng ' + chRight + ', sai ' + chWrong);
+        setStatus('Thử thách 60 giây kết thúc — Đúng: ' + chRight + ' · Sai: ' + chWrong, '');
+      }
+    }, 1000);
+    if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
   function currentStudentName() {
     try {
       var keys = ['henry_bespoke_client_name', 'henry_student_name'];
@@ -1468,11 +1583,35 @@
       card.setAttribute('aria-label', 'Thẻ ' + w.word + '. Nhấn để xem câu ví dụ.');
       var m = marks[wordKey(state.unitKey, w)];
       var inner = '';
-      inner += '<div class="micro-tabs" role="tablist" aria-label="Ba ngăn học: Vocabulary, Pronunciation, Grammar">'
-        + '<button type="button" class="micro-tab active" role="tab" aria-selected="true" data-micro-tab="vocab">Vocabulary</button>'
-        + '<button type="button" class="micro-tab" role="tab" aria-selected="false" data-micro-tab="pron">Pronunciation</button>'
-        + '<button type="button" class="micro-tab" role="tab" aria-selected="false" data-micro-tab="gram">Grammar</button></div>';
-      inner += '<div class="micro-panel" data-micro-panel="vocab">';
+      inner += '<div class="flip-inner"><div class="flip-face flip-front">';
+      inner += '<div class="vcard-top"><span class="num-badge">#' + (i + 1) + '</span><span class="top-actions">'
+        + '<button type="button" class="rec-btn" data-record="word" title="Record — Ghi âm đọc Từ vựng để chấm phát âm" aria-label="Ghi âm từ vựng ' + escAttr(w.word) + '">' + SVG_MIC + '<span>Record</span></button>'
+        + (app.adminUnlocked ? '<button type="button" class="edit-btn" data-edit-card title="Edit / Sửa thẻ này (Admin)">Edit / Sửa</button>' : '')
+        + '<button type="button" class="speaker" data-speak="word" title="Play Native — Nghe phát âm mẫu: ' + escAttr(w.word) + '" aria-label="Nghe phát âm ' + escAttr(w.word) + '">' + SVG_SPEAKER + '</button></span></div>';
+      if (m) inner += '<span class="badge-mark ' + m + '">' + (m === 'known' ? '✓ Đã nhớ' : '● Cần ôn lại') + '</span>';
+      inner += '<div class="vword">' + escHtml(w.word) + '</div>';
+      if (w.ipa) inner += '<div class="vipa-row"><span class="vipa">' + escHtml(w.ipa) + '</span><button type="button" class="slow-btn" data-speak-slow="word" title="Nghe chậm 0.65x — rõ âm đuôi" aria-label="Nghe chậm 0.65x từ ' + escAttr(w.word) + '">' + SVG_SLOW + '<span>0.65x</span></button></div>';
+      if (w.pos) inner += '<div class="vpos">' + escHtml(w.pos) + '</div>';
+      inner += '<div style="margin-top:14px;font-size:12px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em">↻ Bấm thẻ để lật xem đáp án</div>';
+      inner += '</div><div class="flip-face flip-back">';
+      inner += '<div class="vcard-top"><span class="num-badge">#' + (i + 1) + '</span><span class="top-actions">'
+        + '<button type="button" class="rec-btn" data-record="word" title="Record — Ghi âm đọc Từ vựng" aria-label="Ghi âm từ vựng ' + escAttr(w.word) + '">' + SVG_MIC + '<span>Record</span></button>'
+        + '<button type="button" class="speaker" data-speak="word" title="Play Native" aria-label="Nghe phát âm ' + escAttr(w.word) + '">' + SVG_SPEAKER + '</button></span></div>';
+      inner += '<div class="vmeaning-lbl">NGHĨA TIẾNG VIỆT</div>';
+      inner += '<div class="vmeaning">' + escHtml(w.meaning) + (w.pos ? ' <span style="color:#059669;font-weight:700">(' + escHtml(w.pos) + ')</span>' : '') + '</div>';
+      if (w.collocation) inner += '<div style="font-size:13px;color:#475569;margin-top:6px"><b>Collocation:</b> ' + escHtml(w.collocation) + '</div>';
+      inner += '<div class="vexpand"><div class="vexample-row">'
+        + '<button type="button" class="speaker small" data-speak="example" title="Play Native — Nghe câu ví dụ mẫu (sóng âm dẫn chữ)" aria-label="Nghe câu ví dụ">' + SVG_EXAMPLE + '</button>'
+        + (w.example ? '<button type="button" class="slow-btn" data-speak-slow="example" title="Nghe chậm 0.65x câu ví dụ (sóng âm dẫn chữ)" aria-label="Nghe chậm 0.65x câu ví dụ">' + SVG_SLOW + '<span>0.65x</span></button>' : '')
+        + '<span class="vexample">' + escHtml(w.example ? '"' + w.example + '"' : '') + '</span></div></div>';
+      inner += '<div class="coach-panel hidden" data-coach="word" aria-live="polite"></div>';
+      inner += '<div class="coach-panel hidden" data-coach="sentence" aria-live="polite"></div>';
+      inner += '<div class="card-actions">'
+        + '<button type="button" class="rec-btn" data-record="sentence" title="Record câu ví dụ — Ghi âm đọc cả câu ví dụ" aria-label="Ghi âm câu ví dụ">' + SVG_MIC + '<span>Record câu ví dụ</span></button>'
+        + '<button type="button" class="mark-btn mastered' + (m === 'known' ? ' is-active' : '') + '" data-mark="known" aria-pressed="' + (m === 'known' ? 'true' : 'false') + '">✓ Mastered</button>'
+        + '<button type="button" class="mark-btn review' + (m === 'review' ? ' is-active' : '') + '" data-mark="review" aria-pressed="' + (m === 'review' ? 'true' : 'false') + '">⚑ Review</button></div>';
+      inner += '</div></div>';
+      inner += '<div style="display:none" aria-hidden="true"><div class="micro-panel" data-micro-panel="vocab">';
       inner += '<div class="vcard-top"><span class="num-badge">#' + (i + 1) + '</span><span class="top-actions">'
         + '<button type="button" class="rec-btn" data-record="word" title="Record — Ghi âm đọc Từ vựng để chấm phát âm" aria-label="Ghi âm từ vựng ' + escAttr(w.word) + '">' + SVG_MIC + '<span>Record</span></button>'
         + (app.adminUnlocked ? '<button type="button" class="edit-btn" data-edit-card title="Edit / Sửa thẻ này (Admin)">Edit / Sửa</button>' : '')
@@ -1514,7 +1653,7 @@
       inner += '<div class="card-actions">'
         + '<button type="button" class="rec-btn" data-record="sentence" title="Record câu ví dụ — Ghi âm đọc cả câu ví dụ" aria-label="Ghi âm câu ví dụ">' + SVG_MIC + '<span>Record câu ví dụ</span></button>'
         + '<button type="button" class="mark-btn mastered' + (m === 'known' ? ' is-active' : '') + '" data-mark="known" aria-pressed="' + (m === 'known' ? 'true' : 'false') + '">✓ Mastered</button>'
-        + '<button type="button" class="mark-btn review' + (m === 'review' ? ' is-active' : '') + '" data-mark="review" aria-pressed="' + (m === 'review' ? 'true' : 'false') + '">⚑ Review</button></div>';
+        + '<button type="button" class="mark-btn review' + (m === 'review' ? ' is-active' : '') + '" data-mark="review" aria-pressed="' + (m === 'review' ? 'true' : 'false') + '">⚑ Review</button></div></div>';
       card.innerHTML = inner;
       var speakWordBtn = card.querySelector('[data-speak="word"]');
       var speakExBtn = card.querySelector('[data-speak="example"]');
@@ -1527,14 +1666,7 @@
       if (slowBtn) slowBtn.addEventListener('click', function (e) { e.stopPropagation(); speakSlow(w.word); });
       card.querySelectorAll('[data-speak="word"]').forEach(function (b) { if (b !== speakWordBtn) b.addEventListener('click', function (e) { e.stopPropagation(); speakText(w.word); }); });
       card.querySelectorAll('[data-speak-slow="word"]').forEach(function (b) { if (b !== slowBtn) b.addEventListener('click', function (e) { e.stopPropagation(); speakSlow(w.word); }); });
-      card.querySelectorAll('[data-micro-tab]').forEach(function (tb) {
-        tb.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var name = tb.getAttribute('data-micro-tab');
-          card.querySelectorAll('[data-micro-tab]').forEach(function (x) { var on = x === tb; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-          card.querySelectorAll('[data-micro-panel]').forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-micro-panel') !== name); });
-        });
-      });
+      /* micro-tabs Pron/Grammar đã gỡ ở declutter — flip dùng chung lớp .open */
       card.querySelectorAll('[data-record]').forEach(function (rb) {
         rb.addEventListener('click', function (e) { e.stopPropagation(); startRecording(card, w, rb.getAttribute('data-record') === 'sentence' ? 'sentence' : 'word', rb); });
       });
@@ -1543,7 +1675,7 @@
       });
       var editBtn = card.querySelector('[data-edit-card]');
       if (editBtn) editBtn.addEventListener('click', function (e) { e.stopPropagation(); openAdminModal(w); });
-      card.addEventListener('click', function () { card.classList.toggle('open'); });
+      card.addEventListener('click', function () { card.classList.toggle('open'); if (card.classList.contains('open')) awardFlipXp(w); });
       grid.appendChild(card);
     });
   }
@@ -1709,6 +1841,7 @@
     loadMarks();
     loadGaps();
     loadPronScores();
+    loadXpState();
     loadPastedUnits();
     applyAdminData();
     logGradeWordCounts(8);
@@ -1774,6 +1907,8 @@
     var teacherPinEl = $('teacherPinInput');
     if (teacherPinEl) teacherPinEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); approveUnlockNext(); } });
     updateStudentProgressSummary();
+    var chStart = $('startChallenge60Btn'); if (chStart) chStart.addEventListener('click', startChallenge60);
+    var chStop = $('stopChallengeBtn'); if (chStop) chStop.addEventListener('click', function () { stopChallenge60(false); });
     $('rateSelect') && $('rateSelect').addEventListener('change', function (e) { setRate(parseFloat(e.target.value) || 1); });
     $('elevenApikeyInput') && $('elevenApikeyInput').addEventListener('input', function (e) {
       var v = cleanKey(e.target.value);

@@ -115,6 +115,23 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
 .pod.main{border-color:var(--brand-bright)!important;background:var(--brand-tint)!important}
 .duration-btn{border-color:var(--brand-bright)!important;color:var(--brand-main)!important}
 .duration-btn.active{border-color:var(--brand-main)!important;background:var(--brand-main)!important;color:#fff!important}
+/* ===== Commander vs Student regime (?mode= + localStorage henry_live_mode) ===== */
+.role-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:min(1240px,100%);margin:14px auto 0;padding:0 28px}
+.role-switch{display:inline-flex;gap:6px;padding:4px;border:1px solid #cbd5e1;border-radius:999px;background:#fff}
+.role-switch button{border:0;border-radius:999px;padding:7px 14px;font-size:11px;font-weight:800;background:transparent;color:#475569;cursor:pointer}
+.role-switch button.active{background:var(--brand-main);color:#fff}
+.role-note{font-size:11px;color:#64748b;font-weight:700}
+body.student-mode .hero,body.student-mode #recordCard,body.student-mode #sessionsCard,body.student-mode #breakoutCard,body.student-mode .timer-controls,body.student-mode #relayBtnWrap,body.student-mode #relayHint{display:none!important}
+body.student-mode .grid{grid-template-columns:1fr}
+body.student-mode .timer-card{grid-column:span 12}
+.live-student-head{display:none}
+body.student-mode .live-student-head{display:block;text-align:center;margin-bottom:10px}
+.live-dot{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-weight:900;font-size:12px;letter-spacing:.08em}
+.live-dot::before{width:10px;height:10px;border-radius:50%;background:#ef4444;content:"";box-shadow:0 0 0 4px #fee2e2;animation:blink 1s infinite}
+.live-dot.idle{border-color:#e2e8f0;background:#f1f5f9;color:#64748b}
+.live-dot.idle::before{background:#94a3b8;box-shadow:none;animation:none}
+.student-join{width:100%;min-height:60px;margin-top:16px;border-radius:14px;font-size:16px;font-weight:900}
+@media(max-width:620px){.role-bar{padding:0 14px}}
 </style>
 </head>
 <body>
@@ -127,6 +144,13 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
     <button type="button" class="henry-language-toggle" data-language-toggle><svg class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg> VI | EN</button>
   </div>
 </header>
+<div class="role-bar" aria-label="Chế độ xem">
+  <div class="role-switch" role="tablist" aria-label="Commander / Student">
+    <button type="button" id="roleCommanderBtn" role="tab">Commander</button>
+    <button type="button" id="roleStudentBtn" role="tab">Student</button>
+  </div>
+  <span class="role-note" id="roleNote"></span>
+</div>
 <main class="wrap">
   <section class="hero">
     <p class="eyebrow"><span class="lang-vi">Trạm điều phối chuyển tiếp Google Meet</span><span class="lang-en">Smart Google Meet Relay Hub</span></p>
@@ -138,9 +162,10 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
       <div class="card-title" style="text-align:left"><div><h3 id="relayTitle"><span class="lang-vi">Bộ đếm ngược phiên đang phát (50 phút)</span><span class="lang-en">Live Session Countdown (50 minutes)</span></h3><p><span class="lang-vi">Mốc 10 phút cuối sẽ bật cảnh báo vàng cam, chuông nhắc và mở sẵn tab phiên kế tiếp ở chế độ chờ.</span><span class="lang-en">At the 10-minute mark, a gold-orange alert, chime, and pre-opened next-session tab will appear.</span></p></div></div>
       <p class="timer-label"><span class="lang-vi">Phiên hiện tại</span><span class="lang-en">Current session</span>: <span id="currentSessionLabel">Session 1</span></p>
       <p class="timer-display" id="timerDisplay" aria-live="off">50:00</p>
+      <div class="live-student-head"><span class="live-dot idle" id="studentLiveDot"><span class="lang-vi">ĐANG CHỜ PHÒNG HỌC…</span><span class="lang-en">WAITING FOR CLASSROOM…</span></span></div>
       <p class="timer-sub" id="timerSub"><span class="lang-vi">Chưa bắt đầu — hãy chọn một Session và bấm Start.</span><span class="lang-en">Not started — pick a session and press Start.</span></p>
       <div class="timer-bar" aria-hidden="true"><div class="timer-bar-fill" id="timerBarFill"></div></div>
-      <div class="actions" style="justify-content:center;margin-top:6px">
+      <div class="actions timer-controls" style="justify-content:center;margin-top:6px">
         <button type="button" class="btn btn-primary" id="startTimerBtn"><span class="lang-vi">Bắt đầu phiên (Start)</span><span class="lang-en">Start Session</span></button>
         <button type="button" class="btn" id="pauseTimerBtn" disabled><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span></button>
         <button type="button" class="btn" id="resetTimerBtn"><span class="lang-vi">Đặt lại 50:00</span><span class="lang-en">Reset 50:00</span></button>
@@ -151,12 +176,13 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
         <button type="button" class="btn btn-gold" id="preOpenNextBtn"><span class="lang-vi">Mở sẵn tab phiên kế tiếp</span><span class="lang-en">Pre-open Next Session Tab</span></button>
       </div>
       <button type="button" class="btn btn-primary join-live" id="joinLiveBtn"><span class="lang-vi">VÀO PHÒNG ĐANG PHÁT — JOIN ACTIVE LIVE SESSION</span><span class="lang-en">JOIN ACTIVE LIVE SESSION</span></button>
-      <div class="actions" style="justify-content:center;margin-top:14px">
+      <button type="button" class="btn btn-primary student-join" id="studentJoinBtn" hidden><span class="lang-vi">Kết Nối Phòng Học Ngay</span><span class="lang-en">Join Classroom Now</span></button>
+      <div class="actions" id="relayBtnWrap" style="justify-content:center;margin-top:14px">
         <button type="button" class="btn btn-gold" id="relayBtn" disabled><span class="lang-vi">Switch to Next Session (1-Click Relay)</span><span class="lang-en">Switch to Next Session (1-Click Relay)</span></button>
       </div>
       <p class="helper" id="relayHint"><span class="lang-vi">Chuyển tiếp sẽ kết thúc phiên hiện tại (Completed) và kích hoạt phiên kế tiếp (LIVE NOW) với đồng hồ 50:00 mới.</span><span class="lang-en">Relay completes the current session and activates the next one (LIVE NOW) with a fresh 50:00 clock.</span></p>
     </section>
-    <section class="card span-5" aria-labelledby="recordTitle">
+    <section class="card span-5" id="recordCard" aria-labelledby="recordTitle">
       <div class="card-title"><div><h3 id="recordTitle"><span class="lang-vi">Ghi hình buổi học miễn phí (Screen + Audio)</span><span class="lang-en">Free Class Recorder (Screen + Audio)</span></h3><p><span class="lang-vi">Quay toàn bộ màn hình dạy học + âm thanh, lưu file .webm về máy khi dừng — miễn phí, không giới hạn thời gian.</span><span class="lang-en">Record your full teaching screen + audio and download a .webm file on stop — free, no time limit.</span></p></div></div>
       <p><span class="rec-status" id="recStatus"><span class="lang-vi">Đang chờ ghi hình</span><span class="lang-en">Ready to record</span></span></p>
       <div class="actions">
@@ -167,7 +193,7 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
       <p class="helper"><span class="lang-vi">Mẹo: Hãy mở Henry-Live-Class.html trong một tab riêng khi ghi hình để thao tác ghi không bị gián đoạn. Trình duyệt sẽ hỏi bạn chọn màn hình/tab cần quay và quyền âm thanh.</span><span class="lang-en">Tip: Open Henry-Live-Class.html in its own tab while recording so controls stay uninterrupted. The browser will ask you to pick the screen/tab and audio permission.</span></p>
       <p class="status-msg" id="recMsg" role="status" aria-live="polite"></p>
     </section>
-    <section class="card span-12" aria-labelledby="sessionsTitle">
+    <section class="card span-12" id="sessionsCard" aria-labelledby="sessionsTitle">
       <div class="card-title"><div><h3 id="sessionsTitle"><span class="lang-vi">4 kênh / 4 tài khoản Google Meet cố định</span><span class="lang-en">4 Fixed Google Meet Channels / Accounts</span></h3><p><span class="lang-vi">Dán và lưu link Meet cho từng Session. Trạng thái: Standby / Sẵn sàng · LIVE NOW / Đang phát · Completed / Đã xong.</span><span class="lang-en">Paste and save a Meet link per session. Status: Standby · LIVE NOW · Completed.</span></p></div>
       <div class="actions">
         <button type="button" class="btn" id="exportJsonBtn"><span class="lang-vi">Xuất JSON</span><span class="lang-en">Export JSON</span></button>
@@ -178,7 +204,7 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
       <p class="status-msg" id="sessionMsg" role="status" aria-live="polite"></p>
       <p class="helper"><span class="lang-vi">Lưu ý: Google Meet miễn phí giới hạn mỗi phòng họp nhóm tối đa 60 phút. Việc chuyển tiếp giữa 4 tài khoản/kênh là cách nối tiếp buổi học dài — hãy kết thúc lịch sự phòng cũ trước khi cả lớp chuyển sang phòng mới.</span><span class="lang-en">Note: Google Meet free group meetings last up to 60 minutes per room. Relaying across 4 accounts/channels extends a long lesson — politely end the old room before the class moves to the new one.</span></p>
     </section>
-    <section class="card span-12" aria-labelledby="breakoutTitle">
+    <section class="card span-12" id="breakoutCard" aria-labelledby="breakoutTitle">
       <div class="card-title"><div><h3 id="breakoutTitle"><span class="lang-vi">Chia phòng nhóm — Breakout Pods</span><span class="lang-en">Breakout Rooms — Breakout Pods</span></h3><p><span class="lang-vi">Phân bổ 4 link Meet thành Main Room + Group Room 1, 2, 3 với đồng hồ thảo luận nhóm.</span><span class="lang-en">Assign the 4 Meet links as Main Room + Group Room 1, 2, 3 with a group-discussion countdown.</span></p></div></div>
       <p class="field-label" style="margin-top:0"><span class="lang-vi">Thời lượng thảo luận nhóm</span><span class="lang-en">Group discussion duration</span></p>
       <div class="duration-row" id="durationRow">
@@ -300,6 +326,7 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
     var hasNext = ai >= 0 && nextIndex(ai) >= 0;
     $('relayBtn').disabled = !(ai >= 0 && hasNext);
     $('joinLiveBtn').classList.toggle('show', ai >= 0 && Boolean(sessions[ai].url));
+    if (typeof syncStudentLiveView === 'function') syncStudentLiveView();
     if (ai >= 0) {
       var ni = nextIndex(ai);
       $('relayHint').textContent = hasNext
@@ -713,9 +740,54 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
     });
     $('recordBtn').addEventListener('click', startRecording);
     $('stopRecordBtn').addEventListener('click', stopRecording);
+    var rcb = $('roleCommanderBtn'), rsb = $('roleStudentBtn');
+    if (rcb) rcb.addEventListener('click', function () { setLiveRole('commander'); });
+    if (rsb) rsb.addEventListener('click', function () { setLiveRole('student'); });
+    var sjb = $('studentJoinBtn');
+    if (sjb) sjb.addEventListener('click', function () {
+      var ai = activeIndex();
+      if (ai >= 0) openMeetTab(sessions[ai].url);
+    });
   }
 
+  /* ===== Commander vs Student regime (?mode= + localStorage henry_live_mode) ===== */
+  var LIVE_MODE_KEY = 'henry_live_mode';
+  var liveRole = ((new URLSearchParams(location.search).get('mode') || '').toLowerCase() === 'student'
+    || (function () { try { return localStorage.getItem(LIVE_MODE_KEY) === 'student'; } catch (e) { return false; } })())
+    ? 'student' : 'commander';
+  function syncStudentLiveView() {
+    var ai = activeIndex();
+    var dot = $('studentLiveDot');
+    if (dot) {
+      var live = ai >= 0;
+      dot.classList.toggle('idle', !live);
+      dot.innerHTML = '';
+      var s = document.createElement('span');
+      s.className = document.documentElement.lang === 'en' ? 'lang-en' : 'lang-vi';
+      s.textContent = live ? t('ĐANG PHÁT TRỰC TIẾP — ' + sessions[ai].label, 'LIVE NOW — ' + sessions[ai].label)
+        : t('ĐANG CHỜ PHÒNG HỌC…', 'WAITING FOR CLASSROOM…');
+      dot.appendChild(s);
+    }
+    var jb = $('studentJoinBtn');
+    if (jb) jb.hidden = !(ai >= 0 && Boolean(sessions[ai].url));
+    if (liveRole === 'student') {
+      try { $('timerDisplay').textContent = fmt(timer.remaining); } catch (e) {}
+    }
+  }
+  function setLiveRole(role) {
+    liveRole = role === 'student' ? 'student' : 'commander';
+    try { localStorage.setItem(LIVE_MODE_KEY, liveRole); } catch (e) {}
+    document.body.classList.toggle('student-mode', liveRole === 'student');
+    var cBtn = $('roleCommanderBtn'), sBtn = $('roleStudentBtn'), note = $('roleNote');
+    if (cBtn) cBtn.classList.toggle('active', liveRole === 'commander');
+    if (sBtn) sBtn.classList.toggle('active', liveRole === 'student');
+    if (note) note.textContent = liveRole === 'student'
+      ? t('Góc nhìn học viên: chỉ LIVE + đồng hồ chung + Kết Nối Phòng Học Ngay', 'Student view: LIVE light + shared countdown + Join Classroom Now')
+      : t('Góc nhìn giáo viên: link Meet, chuyển phiên, ghi hình & phòng nhóm', 'Commander view: Meet links, relay, recorder & breakout');
+    syncStudentLiveView();
+  }
   function init() {
+    setLiveRole(liveRole);
     renderSessions();
     renderBreakout();
     renderTimerState();
@@ -738,6 +810,13 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
     new MutationObserver(refreshDynamicLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   } catch (e) { /* noop */ }
   window.addEventListener('storage', function (e) { if (e.key === 'henry_ui_lang') setTimeout(refreshDynamicLanguage, 0); });
+  /* Student countdown sync: Commander tab writes henry_live_class_sessions_v1 -> re-read here */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== STORAGE_KEY) return;
+    sessions = loadSessions();
+    renderSessions(); renderBreakout(); renderTimerState();
+    setLiveRole(liveRole);
+  });
 
   init();
 })();

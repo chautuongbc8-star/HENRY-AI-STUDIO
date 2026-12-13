@@ -25,8 +25,15 @@
 - [x] Chặn truy cập trái phép vào Tổng Hành Dinh bằng `Commander PIN: 8888`.
 - [x] Cấp quyền micro xuyên khung `iframe`, nâng cấp nhận dạng giọng nói đa phương án kèm phân tích sóng âm dự phòng, và đồng bộ sóng âm dẫn chữ theo tốc độ (`0.65x–1.2x`).
 - [x] Tinh gọn thanh công cụ đầu trang `Dictation` trên di động và giới hạn `Show answer` chỉ hiện đáp án câu hiện tại.
+- [x] **Declutter Flashcard:** thẻ lật + thanh Streak/XP + thử thách 60 giây (đáp án đúng chỉ +15 XP, không cộng dồn cuối giờ), mặt sau thẻ có Record câu ví dụ / ✓ Mastered / ⚑ Review; panel legacy ẩn nhưng giữ nguyên admin/TTS/Record/nộp bài.
+- [x] **Dictation 2-in-1 (trạm Nghe + Tự điển tức thì):** ẩn panel ⚙️/export/footer (giữ DOM/JS), nạp `data-vocab.js`; double-click/chạm 2 lần vào từ ở đáp án/gợi ý/full-script/kết quả → popover IPA + POS + nghĩa VI + câu ví dụ + nghe audio + thêm Flashcard. Giữ nguyên TTS ElevenLabs + chunking, Record coach A/B, chấm điểm, hint, show-answer, bài tự nhập localStorage.
+- [x] **Exam Commander vs Student (`?mode=` + khóa `henry_exam_mode`):** Commander giữ soạn đề/blueprint/trộn mã/in A4/xuất Word + hộp xem bài nộp `henry_submissions_db`; Student: chờ đề → **Start Exam** → countdown theo loại đề → làm bài tương tác (MCQ + viết) → **Submit & Send** (tự nộp khi hết giờ, ghi `henry_submissions_db` + postMessage về shell).
+- [x] **Live Class Commander vs Student (`?mode=` + khóa `henry_live_mode`):** Commander giữ 4 link Meet, chuyển phiên 50′, cảnh báo 10′, recorder, breakout; Student chỉ còn đèn LIVE + countdown đồng bộ qua `storage` (`henry_live_class_sessions_v1`) + nút **Kết Nối Phòng Học Ngay** (`openMeetTab`).
+- [x] **Shell `index.html`:** `openModule` tự gắn `&mode=commander|student` cho Exam & Live Class theo trạng thái bespoke (Commander thật → commander, preview/khách → student).
 
 ## 4. LỘ TRÌNH TIẾP THEO (NEXT MILESTONES)
 1. **Bảo mật nâng cao & Cổng Đặt Thêm Order tại chỗ:** Mã hóa tham số link (`?token=...`), băm mật khẩu `SHA-256`, cổng chặn mở trần file con, đổi mã PIN kèm khôi phục khẩn cấp, sao lưu `.JSON` 1-chạm, và nút `+ Mở Rộng Học Phần` cho khách xem trước & order thêm Unit/module.
 2. **Khép kín luồng Input → Output & Báo cáo Tiến độ:** Đồng bộ 12 Unit Tiếng Anh 8 + nhận xét nộp bài kèm sticker cho `Dictation` và xuất Phiếu Báo Cáo Tiến Độ tại `Student & Personalization`.
 3. **Recap & Xuất bản Series Video Hành Trình Dự Án:** Tổng hợp tư liệu từ khi khởi tạo, các lần tái thiết kiến trúc cho đến bản vận hành hoàn chỉnh để demo cộng đồng.
+4. **Đồng bộ countdown Live Class đa thiết bị:** hiện đồng bộ qua `localStorage` (cùng máy/tab); nâng cấp lên đồng bộ đa máy qua cloud khi có hạ tầng.
+5. **Flashcard legacy cleanup:** sau khi ổn định, gỡ hẳn panel legacy + các hàm phụ thuộc (`autoPronTip`/`autoGrammar`/`syllablesOf`) khi không còn dùng.

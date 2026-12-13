@@ -4390,7 +4390,18 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       setActive(file);
       setBreadcrumb(file);
       try { if (isClientSandboxActive()) persistUnlockedClientUser(readBespokeState(), "", file); } catch (e) {}
-      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}`;
+      const henryRoleModeParam = (() => {
+        const f = String(file || "").toLowerCase();
+        if (f !== "henry-exam-generator.html" && f !== "henry-live-class.html") return "";
+        let role = "student";
+        try {
+          const st = readBespokeState();
+          if (st && st.mode === "commander" && !bespokePreviewActive) role = "commander";
+          else if (isCommanderAdmin()) role = "commander";
+        } catch (e) {}
+        return `&mode=${role}`;
+      })();
+      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
       const clientBar = isClientSandboxActive() ? (() => {
         const sb2 = readBespokeState();
         const entries2 = bespokeOrderEntries(sb2);
