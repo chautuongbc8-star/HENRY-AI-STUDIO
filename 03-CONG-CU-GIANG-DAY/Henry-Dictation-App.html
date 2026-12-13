@@ -306,6 +306,9 @@
         </div>
         <label for="elevenVoiceselect" class="hidden">Giọng đọc</label>
         <select id="elevenVoiceselect" aria-label="Chọn giọng đọc">
+          <option value="21m00Tcm4TlvDq8ikWAM" data-long="Rachel (Nữ Mỹ - Truyền cảm)" data-short="Rachel">Rachel (Nữ Mỹ - Truyền cảm)</option>
+          <option value="pNInz6obpgDQGcFmaJgB" data-long="Adam (Nam Mỹ - Ấm áp)" data-short="Adam">Adam (Nam Mỹ - Ấm áp)</option>
+          <option value="IGYhoaiql2BuLhFs8FBw" data-long="Charlie (Nam Mỹ - Sống động)" data-short="Charlie">Charlie (Nam Mỹ - Sống động)</option>
           <option value="EXAVITQu4vr4xnSDxMaL" data-long="Sarah (Nữ Mỹ - Tự nhiên)" data-short="US Female">Sarah (Nữ Mỹ - Tự nhiên)</option>
           <option value="cgSgspJ2msm6clMCkdW9" data-long="Jessica (Nữ Mỹ - Biểu cảm)" data-short="US Female">Jessica (Nữ Mỹ - Biểu cảm)</option>
           <option value="Xb7hH8MSUJpSbSDYk0k2" data-long="Alice (Nữ Anh - Sư phạm)" data-short="Alice UK">Alice (Nữ Anh - Sư phạm)</option>
@@ -414,6 +417,11 @@
           <option value="Xb7hH8MSUJpSbSDYk0k2">Alice</option>
           <option value="cjVigY5qzO86Huf0OWal">Eric</option>
           <option value="JBFqnCBsd6RMkjVDRZzb">George</option>
+        </select>
+        <label for="voiceModelSelect">ElevenLabs Model</label>
+        <select id="voiceModelSelect" aria-label="ElevenLabs model">
+          <option value="eleven_multilingual_v2">eleven_multilingual_v2</option>
+          <option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option>
         </select>
         <div class="voice-actions">
           <button id="voiceTestBtn" type="button">▶ Test</button>
@@ -550,6 +558,14 @@
     function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
     const API_KEY_STORAGE_KEY = 'elevenlabs_api_key';
     const VOICE_STORAGE_KEY = 'elevenlabs_voice_id';
+    const MODEL_STORAGE_KEY = 'elevenlabs_model_id';
+    const ELEVENLABS_MODELS = ['eleven_multilingual_v2', 'eleven_turbo_v2_5'];
+    function getElevenLabsModel() {
+      const sel = document.getElementById('voiceModelSelect');
+      const saved = readLocalStorage(MODEL_STORAGE_KEY);
+      const model = (sel && sel.value) || saved || 'eleven_multilingual_v2';
+      return ELEVENLABS_MODELS.indexOf(model) >= 0 ? model : 'eleven_multilingual_v2';
+    }
     const BROWSER_FALLBACK_STATUS = 'Dự phòng giọng trình duyệt (11Labs hết hạn/lỗi)';
     const elements = {
       apiKey: document.getElementById('elevenApikeyInput'),
@@ -1761,8 +1777,9 @@
       const apiKey = elements.apiKey.value.trim().replace(/[^\x20-\x7E]/g, '');
       const voiceId = elements.voice.value;
 
-      if (apiKey) {
-        const cacheKey = `${voiceId}_${speechText}`;
+      if (apiKey && voiceId) {
+        const modelId = getElevenLabsModel();
+        const cacheKey = `${modelId}_${voiceId}_${speechText}`;
         try {
           let cachedBlob = null;
           try {
@@ -1787,7 +1804,7 @@
             },
             body: JSON.stringify({
               text: speechText,
-              model_id: 'eleven_multilingual_v2',
+              model_id: modelId,
               voice_settings: { stability: 0.5, similarity_boost: 0.75 }
             })
           };
@@ -2282,10 +2299,11 @@
       const vBtn = document.getElementById('voiceToggleBtn'), vPanel = document.getElementById('voicePanel');
       const vKey = document.getElementById('voiceApiKeyInput'), vSel = document.getElementById('voiceSelectEl');
       const vHint = document.getElementById('voiceHint'), vClear = document.getElementById('voiceClearBtn'), vTest = document.getElementById('voiceTestBtn');
+      const vModel = document.getElementById('voiceModelSelect');
       function syncVoiceUi() {
         const key = (elements.apiKey && elements.apiKey.value || '').trim();
         const opt = vSel && vSel.options[vSel.selectedIndex];
-        if (vHint) vHint.textContent = key ? ('ElevenLabs · ' + (opt ? opt.textContent : '')) : 'Neural Natural';
+        if (vHint) vHint.textContent = key ? ('ElevenLabs · ' + (opt ? opt.textContent : '') + ' · ' + getElevenLabsModel()) : 'Neural Natural';
         if (vKey && vKey.value !== key) vKey.value = key;
       }
       function ensureVoiceOption(val) {
@@ -2311,6 +2329,11 @@
         syncVoiceUi();
       });
       if (elements.voice) elements.voice.addEventListener('change', syncVoiceUi);
+      if (vModel) {
+        const savedModel = readLocalStorage(MODEL_STORAGE_KEY);
+        if (savedModel && ELEVENLABS_MODELS.indexOf(savedModel) >= 0) vModel.value = savedModel;
+        vModel.addEventListener('change', () => { writeLocalStorage(MODEL_STORAGE_KEY, vModel.value); syncVoiceUi(); });
+      }
       if (vClear) vClear.addEventListener('click', () => {
         try { localStorage.removeItem(API_KEY_STORAGE_KEY); } catch (e) {}
         if (elements.apiKey) elements.apiKey.value = '';
