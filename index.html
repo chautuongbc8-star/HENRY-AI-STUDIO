@@ -590,7 +590,76 @@
       .vault-field-file, .vault-field-url, .vault-field-title, .vault-field-grade, .vault-field-audience, .vault-field-category, .vault-field-note, .vault-field-submit { grid-column: span 12; }
       .vault-tools { grid-template-columns: 1fr; }
     }
-  </style>
+  /* Dual-theme EDU TECH: amber = Internal (#f97316) | emerald = External (#059669) */
+:root{--logo-fill:#059669;--brand-deep:#064e3b;--brand-main:#059669;--brand-bright:#10b981;--brand-hover:#047857;--brand-tint:#ecfdf5;--brand-soft:#d1fae5;--brand-text:#065f46}
+html[data-theme="amber"],body[data-theme="amber"]{--logo-fill:#f97316;--brand-deep:#9a3412;--brand-main:#ea580c;--brand-bright:#f97316;--brand-hover:#c2410c;--brand-tint:#fff7ed;--brand-soft:#ffedd5;--brand-text:#9a3412}
+html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--brand-deep:#064e3b;--brand-main:#059669;--brand-bright:#10b981;--brand-hover:#047857;--brand-tint:#ecfdf5;--brand-soft:#d1fae5;--brand-text:#065f46}
+.brand-name{color:var(--brand-bright)!important}
+.hero-luxury{border-color:var(--brand-main)!important}
+.hero-luxury-badge{border-color:var(--brand-bright)!important;background:var(--brand-main)!important;color:#fff!important}
+.hero-luxury-badge::before{background:var(--brand-bright)!important}
+.hero-luxury-stat b{color:var(--brand-bright)!important}
+.luxury-card:hover{border-color:var(--brand-bright)!important;box-shadow:0 18px 38px var(--brand-main)!important}
+.luxury-card.is-ordered{border-color:var(--brand-bright)!important}
+.luxury-card-icon{background:var(--brand-tint)!important;color:var(--brand-main)!important}
+.luxury-card-cta{color:var(--brand-main)!important}
+.luxury-krashen-strip{border-color:var(--brand-bright)!important}
+.luxury-krashen-strip .line-icon{color:var(--brand-main)!important}
+.luxury-krashen-strip a{color:var(--brand-main)!important}
+.luxury-krashen-strip a:hover{color:var(--brand-hover)!important}
+.drive-fold summary{color:var(--brand-main)!important}
+.drive-fold summary:hover{color:var(--brand-hover)!important}
+.krashen-core-card{border-color:var(--brand-bright)!important}
+.krashen-core-rule b{color:var(--brand-main)!important}
+.view .button-primary,.order-ready-launch{background:var(--brand-main)!important;border-color:var(--brand-main)!important}
+.view .button-primary:hover,.order-ready-launch:hover:not(:disabled){background:var(--brand-hover)!important}
+.eyebrow,.order-ready-eyebrow{color:var(--brand-main)!important}
+.member-story-filter.active{border-color:var(--brand-main)!important;background:var(--brand-main)!important}
+.member-story-badge{background:var(--brand-main)!important}
+.member-story-item:hover{border-color:var(--brand-bright)!important}
+.drive-state{border-color:var(--brand-bright)!important;background:var(--brand-tint)!important}
+.drive-icon{color:var(--brand-main)!important}
+.drive-state strong{color:var(--brand-text)!important}
+.text-field:focus{border-color:var(--brand-bright)!important}
+.order-ready-badge{background:var(--brand-tint)!important;color:var(--brand-text)!important;border-color:var(--brand-main)!important}
+.order-module-icon{background:var(--brand-tint)!important;color:var(--brand-main)!important}
+.order-module-arrow{color:var(--brand-main)!important}
+.pwd-eye{color:var(--brand-main)!important}
+.pwd-eye:hover{color:var(--brand-text)!important;background:var(--brand-tint)!important}
+.order-input:focus{border-color:var(--brand-main)!important}
+body[data-audience-group="enterprise"] .button-primary,body[data-audience-group="enterprise"] .order-ready-launch,body[data-audience-group="enterprise"] .bespoke-generate,body[data-audience-group="enterprise"] .bespoke-share,body[data-audience-group="enterprise"] .bespoke-apply{background:var(--brand-main)!important;border-color:var(--brand-main)!important}
+body[data-audience-group="enterprise"] .topbar{border-bottom:2px solid var(--brand-bright)!important}
+body[data-audience-group="enterprise"] .nav-button.active,body[data-audience-group="enterprise"] .nav-button.bespoke-highlighted{background:var(--brand-main)!important;box-shadow:inset 3px 0 0 var(--brand-deep)!important}
+body[data-audience-group="enterprise"] .bespoke-banner{border-color:var(--brand-main)!important}
+body[data-audience-group="enterprise"] .bespoke-banner b{color:var(--brand-main)!important}
+body[data-audience-group="enterprise"] .bespoke-meta span{background:var(--brand-main)!important}
+body[data-audience-group="enterprise"] .client-module-bar{border:1px solid var(--brand-bright)!important}
+body[data-audience-group="enterprise"] .investor-metric b{color:var(--brand-main)!important}
+body[data-audience-group="enterprise"] .audience-group-badge{background:var(--brand-deep)!important;color:var(--brand-soft)!important;border-color:var(--brand-bright)!important}
+body[data-audience-group="individual"] .order-ready-badge,body[data-audience-group="individual"] .bespoke-meta span,body[data-audience-group="individual"] .status-dot{background:var(--brand-main)!important;border-color:var(--brand-main)!important}
+body[data-audience-group="individual"] .button-primary,body[data-audience-group="individual"] .order-ready-launch,body[data-audience-group="individual"] .bespoke-generate,body[data-audience-group="individual"] .bespoke-share{background:var(--brand-main)!important;border-color:var(--brand-main)!important}
+body[data-audience-group="individual"] .eyebrow,body[data-audience-group="individual"] .order-ready-eyebrow{color:var(--brand-main)!important}
+body.clean-client-view:not(.commander-mode) .order-ready-card{border:1px solid var(--brand-bright)!important}
+body.clean-client-view:not(.commander-mode) .order-module-row.feed-order{border-color:var(--brand-bright)!important}
+body.clean-client-view:not(.commander-mode) .order-module-row.feed-order:hover{border-color:var(--brand-main)!important}
+body.clean-client-view:not(.commander-mode) .client-module-bar{border:1px solid var(--brand-bright)!important}
+body.clean-client-view:not(.commander-mode) .client-glassbar-badge{border-color:var(--brand-main)!important;background:var(--brand-tint)!important;color:var(--brand-text)!important}
+body.clean-client-view:not(.commander-mode) .sidebar .nav-button.bespoke-highlighted{border:1px solid var(--brand-bright)!important;background:linear-gradient(180deg,var(--brand-main),var(--brand-bright))!important}
+body.clean-client-view .sidebar .nav-button.bespoke-highlighted{background:var(--brand-main)!important}
+body.clean-client-view .sidebar .nav-button.active{background:var(--brand-main)!important}
+body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}
+body.clean-client-view .sidebar{background:linear-gradient(180deg,var(--brand-deep),var(--brand-main))!important}
+body .order-brand{background:var(--brand-deep)!important}
+.order-ready-chip.is-active,body .order-ready-chip:hover:not(:disabled){background:var(--brand-main)!important;border-color:var(--brand-main)!important}
+body .order-module-row:hover:not(:disabled){border-color:var(--brand-main)!important;background:var(--brand-tint)!important}
+.sidebar{background:linear-gradient(180deg,var(--brand-deep),var(--brand-main))!important}
+.topbar{background:linear-gradient(90deg,var(--brand-deep),var(--brand-main))!important}
+.card-title{background:linear-gradient(90deg,var(--brand-deep),var(--brand-main))!important}
+.sidebar .nav-button.active{background:var(--brand-main)!important}
+#pearlDock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}
+.wv-card h3{color:var(--brand-deep)!important}
+@media (max-width:768px){#client-mobile-dock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}body.client-unlocked #client-mobile-dock .pd-btn.active,body.unlocked #client-mobile-dock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}body.clean-client-view .sidebar{background:linear-gradient(180deg,var(--brand-deep),var(--brand-main))!important}}
+</style>
 <style id="smart-onboarding-css">
 #onboardingModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:#11182799;backdrop-filter:blur(3px)}
 #onboardingModal.open{display:flex}
@@ -859,7 +928,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       <div class="brand">
         <div class="brand-mark">
           <svg class="brand-logo-svg" viewBox="0 0 200 200" role="img" aria-label="EDU TECH — BEST CHOICE - BEST SUCCESS">
-            <rect width="200" height="200" rx="20" fill="#f97316"/>
+            <rect width="200" height="200" rx="20" fill="var(--logo-fill)"/>
             <g stroke="#000000" stroke-width="2.5" fill="none">
               <path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/>
               <path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/>
@@ -873,12 +942,12 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
               <circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/>
               <circle cx="144" cy="64" r="24"/>
             </g>
-            <g fill="#f97316">
+            <g fill="var(--logo-fill)">
               <path d="M144 52 163 62 144 72 125 62Z"/>
               <path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/>
             </g>
-            <path d="M163 62v9" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="163" cy="74" r="2.6" fill="#f97316"/>
+            <path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/>
             <g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38">
               <text x="24" y="84">EDU</text>
               <text x="24" y="134">TECH</text>
@@ -1131,6 +1200,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
     function syncAudienceGroup(mode) {
       const group = bespokeAudienceGroup(mode);
       document.body.dataset.audienceGroup = group;
+      try { henrySyncDocumentTheme(); } catch (e) {}
       const badge = document.getElementById("audienceGroupBadge");
       if (badge) badge.hidden = group === "commander";
       return group;
@@ -2839,7 +2909,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       const lockedChipsHtml = needsPassword ? "" : chipsHtml;
       content.innerHTML = `<section class="view"><div class="order-ready-card">
         <div class="order-brand">
-          <svg class="order-brand-logo" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="#f97316"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="#f97316"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="#f97316"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
+          <svg class="order-brand-logo" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
           <div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>
         </div>
         <div class="order-ready-body">
@@ -4203,6 +4273,38 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       }));
     }
 
+    function henryThemeForState(state) {
+      try {
+        const s = state || readBespokeState();
+        const m = String(s.mode || "commander");
+        if (bespokeEnterpriseModes.includes(m)) return "emerald";
+        if (bespokeIndividualModes.includes(m)) return "amber";
+        return "emerald";
+      } catch (e) { return "emerald"; }
+    }
+    function henryThemeTagForState(state) {
+      try {
+        const s = state || readBespokeState();
+        return henryThemeForState(s) === "amber" ? (bespokeIndividualModes.includes(s.mode) ? "student_" + s.mode : "student") : "partner";
+      } catch (e) { return "partner"; }
+    }
+    function henrySyncDocumentTheme() {
+      try {
+        const t = henryThemeForState();
+        document.documentElement.dataset.theme = t;
+        document.body.dataset.theme = t;
+        document.body.classList.toggle("theme-amber", t === "amber");
+        document.body.classList.toggle("theme-emerald", t === "emerald");
+        localStorage.setItem("henry_ui_theme", t);
+        localStorage.setItem("henry_ui_tag", henryThemeTagForState());
+        return t;
+      } catch (e) { return "emerald"; }
+    }
+    function henryIframeThemeParams() {
+      const st = readBespokeState();
+      return "&theme=" + encodeURIComponent(henryThemeForState(st)) + "&tag=" + encodeURIComponent(henryThemeTagForState(st));
+    }
+
     function bespokeDripParams(file) {
       const name = String(file || "").toLowerCase();
       const langNow = ((window.HenryI18n && window.HenryI18n.getLanguage()) || "vi").toUpperCase();
@@ -4248,7 +4350,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
         const want = new URLSearchParams(bespokeDripParams(file).replace(/^&/, ""));
         const sameParam = (key) => (cur.searchParams.get(key) || "") === (want.get(key) || "");
         if (sameParam("mode") && sameParam("units") && sameParam("name") && sameParam("tier") && sameParam("exp")) return;
-        frame.src = `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${bespokeDripParams(file)}`;
+        frame.src = `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}`;
       } catch (e) { /* ignore */ }
     }
 
@@ -4288,7 +4390,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       setActive(file);
       setBreadcrumb(file);
       try { if (isClientSandboxActive()) persistUnlockedClientUser(readBespokeState(), "", file); } catch (e) {}
-      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${bespokeDripParams(file)}`;
+      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}`;
       const clientBar = isClientSandboxActive() ? (() => {
         const sb2 = readBespokeState();
         const entries2 = bespokeOrderEntries(sb2);
@@ -4363,6 +4465,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
     }
 
     initBespokeFromUrl();
+    try { henrySyncDocumentTheme(); } catch (e) {}
     const bespokeShareBtn = document.getElementById("bespokeCopyShare");
     if (bespokeShareBtn) bespokeShareBtn.addEventListener("click", () => { copyShareLink(); });
     const bespokeGenerateBtn = document.getElementById("bespokeGenerate");

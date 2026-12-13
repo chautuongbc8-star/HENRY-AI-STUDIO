@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t!=='amber'&&t!=='emerald'){try{t=localStorage.getItem('henry_ui_theme');}catch(e){}}if(t!=='amber'&&t!=='emerald')t='emerald';document.documentElement.dataset.theme=t;try{localStorage.setItem('henry_ui_theme',t);}catch(e){}}catch(e){document.documentElement.dataset.theme='emerald';}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#059669">
@@ -123,12 +124,44 @@ audio.pitch-audio{width:100%;margin-top:12px}
 .demo-steps .en-line{font-weight:700;color:#1e2a44}
 @media(max-width:900px){.sim-shell{grid-template-columns:1fr}.span-7,.span-5{grid-column:span 12}.live-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.wrap{padding:20px 14px 44px}.topbar{padding:12px 14px}.vocab-grid,.home-room{grid-template-columns:1fr}.certificate{padding:22px 16px}}
+/* Dual-theme EDU TECH synced from shell (?theme=amber|emerald) */
+:root{--logo-fill:#059669;--brand-deep:#064e3b;--brand-main:#059669;--brand-bright:#10b981;--brand-hover:#047857;--brand-tint:#ecfdf5;--brand-soft:#d1fae5;--brand-text:#065f46}
+html[data-theme="amber"],body[data-theme="amber"]{--logo-fill:#f97316;--brand-deep:#9a3412;--brand-main:#ea580c;--brand-bright:#f97316;--brand-hover:#c2410c;--brand-tint:#fff7ed;--brand-soft:#ffedd5;--brand-text:#9a3412;--brand:#ea580c;--brand-dark:#9a3412;--indigo:#ea580c}
+html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--brand-deep:#064e3b;--brand-main:#059669;--brand-bright:#10b981;--brand-hover:#047857;--brand-tint:#ecfdf5;--brand-soft:#d1fae5;--brand-text:#065f46;--brand:#059669;--brand-dark:#064e3b;--indigo:#059669}
+.topbar{background:linear-gradient(90deg,var(--brand-deep) 0%,var(--brand-main) 50%,var(--brand-main) 100%)!important}
+.topbar .brand p{color:var(--brand-soft)!important}
+.card-title{background:linear-gradient(90deg,var(--brand-deep),var(--brand-main),var(--brand-main))!important}
+.card-title p{color:var(--brand-soft)!important}
+.brand-mark{background:transparent!important;border:0!important;width:48px;height:48px;padding:0}
+.brand-mark svg{display:block;width:100%;height:100%}
+.btn-primary{border-color:var(--brand-main)!important;background:var(--brand-main)!important}
+.btn-primary:hover{background:var(--brand-hover)!important}
+.eyebrow{color:var(--brand-main)!important}
+.text-field:focus{outline-color:var(--brand-bright)!important;border-color:var(--brand-bright)!important}
+input[type=range]{accent-color:var(--brand-main)!important}
+.proj-pill.active{border-color:var(--brand-main)!important;background:linear-gradient(90deg,var(--brand-main),var(--brand-bright))!important}
+.scenario-btn.active{border-color:var(--brand-main)!important;background:var(--brand-main)!important}
+.pitch-steps li::before{background:var(--brand-main)!important}
+.certificate{border-color:var(--brand-main)!important;outline-color:var(--brand-bright)!important;background:linear-gradient(160deg,#ffffff 60%,var(--brand-tint))!important}
+.cert-eyebrow{color:var(--brand-main)!important}
+.cert-title{color:var(--brand-deep)!important}
+.cert-meta b{color:var(--brand-deep)!important}
+.launch-card{border-color:var(--brand-bright)!important;background:var(--brand-tint)!important}
+.launch-card b{color:var(--brand-deep)!important}
+.speak-btn{border-color:var(--brand-bright)!important;color:var(--brand-main)!important;background:var(--brand-tint)!important}
+.speak-btn:hover{background:var(--brand-main)!important;color:#fff!important}
+.vocab-pos{background:var(--brand-main)!important}
+.goal-list li{border-color:var(--brand-soft)!important}
+.goal-list li b{color:var(--brand-main)!important}
+.home-visual{border-color:var(--brand-bright)!important;background:linear-gradient(180deg,var(--brand-soft) 0%,var(--brand-tint) 55%,#ffffff 100%)!important}
+.log-line{border-left-color:var(--brand-bright)!important}
+.console-box h4{color:var(--brand-bright)!important}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
-    <div class="brand-mark" aria-hidden="true">S</div>
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 200 200" role="img" aria-label="EDU TECH — BEST CHOICE - BEST SUCCESS"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg></div>
     <div><h1>HENRY EDUTECH</h1><p>Studio Workspace · STEAM English Lab</p></div>
   </div>
   <div class="top-actions">
@@ -273,7 +306,7 @@ function speak(text){
     window.speechSynthesis.speak(u);
   }catch(e){toast(t('Không phát được âm thanh. Hãy thử lại.','Could not play audio. Please try again.'));}
 }
-var EDU_TECH_LOGO='<svg width="132" height="132" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="#f97316"/><g stroke="#000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000"><circle cx="122" cy="26" r="3"/><circle cx="141" cy="22" r="3"/><circle cx="147" cy="22" r="3"/><circle cx="166" cy="26" r="3"/><circle cx="122" cy="104" r="3"/><circle cx="141" cy="108" r="3"/><circle cx="147" cy="108" r="3"/><circle cx="166" cy="104" r="3"/><circle cx="104" cy="44" r="3"/><circle cx="108" cy="61" r="3"/><circle cx="108" cy="67" r="3"/><circle cx="104" cy="84" r="3"/><circle cx="186" cy="44" r="3"/><circle cx="190" cy="61" r="3"/><circle cx="190" cy="67" r="3"/><circle cx="186" cy="84" r="3"/><circle cx="144" cy="64" r="24"/></g><g fill="#f97316"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="#f97316"/><g fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>';
+var EDU_TECH_LOGO='<svg width="132" height="132" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000"><circle cx="122" cy="26" r="3"/><circle cx="141" cy="22" r="3"/><circle cx="147" cy="22" r="3"/><circle cx="166" cy="26" r="3"/><circle cx="122" cy="104" r="3"/><circle cx="141" cy="108" r="3"/><circle cx="147" cy="108" r="3"/><circle cx="166" cy="104" r="3"/><circle cx="104" cy="44" r="3"/><circle cx="108" cy="61" r="3"/><circle cx="108" cy="67" r="3"/><circle cx="104" cy="84" r="3"/><circle cx="186" cy="44" r="3"/><circle cx="190" cy="61" r="3"/><circle cx="190" cy="67" r="3"/><circle cx="186" cy="84" r="3"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>';
 var PROJECTS=[
 {id:'smart-home',icon:'🏠',steam:['S','T','E','M'],level:{vi:'B1–B2 · STEM nền tảng',en:'B1–B2 · Core STEM'},
  title:{en:'Smart Home & IoT Automation',vi:'Nhà Thông Minh & Tự Động Hóa IoT',sub:{vi:'Điều khiển điện thông minh, cảm biến & camera AI',en:'Smart power control, sensors & AI cameras'}},
@@ -832,3 +865,4 @@ langObserver.observe(document.documentElement,{attributes:true,attributeFilter:[
 </script>
 </body>
 </html>
+
