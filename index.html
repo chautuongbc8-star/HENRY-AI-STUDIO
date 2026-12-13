@@ -945,6 +945,10 @@ html[data-theme="emerald"] #client-mobile-dock .pd-btn.active{background:#059669
 body.client-unlocked #client-mobile-dock,body.unlocked #client-mobile-dock,#client-mobile-dock.show{box-sizing:border-box!important;width:calc(100% - 24px)!important;max-width:520px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;gap:6px!important;overflow-x:hidden!important;overflow-y:hidden!important}
 body.client-unlocked #client-mobile-dock .pd-btn,body.unlocked #client-mobile-dock .pd-btn,#client-mobile-dock.show .pd-btn{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-size:12px!important;font-weight:600!important;white-space:nowrap!important;padding:0 4px!important;height:40px!important;min-height:40px!important;border-radius:11px!important;min-width:0!important;width:auto!important;max-width:none!important;overflow:hidden!important;text-overflow:ellipsis!important}
 body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #client-mobile-dock.dock-overflow .pd-btn,#client-mobile-dock.show.dock-overflow .pd-btn{flex:none!important;width:auto!important;min-width:0!important;max-width:none!important}
+/* ===== Dictation touch pass-through: vung trong cua dock khong chan cham xuong iframe, nut van nhan cham ===== */
+#client-mobile-dock,#pearlDock{pointer-events:none!important}
+#client-mobile-dock .pd-btn,#pearlDock .pd-btn{pointer-events:auto!important}
+.module-frame,.module-shell iframe{pointer-events:auto!important}
 
 </style>
 </head>
@@ -4555,8 +4559,10 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         if (!/(flashcard|dictation)/i.test(file)) return;
         const want = new URLSearchParams(bespokeDripParams(file).replace(/^&/, ""));
         const sameParam = (key) => (cur.searchParams.get(key) || "") === (want.get(key) || "");
-        if (sameParam("mode") && sameParam("units") && sameParam("name") && sameParam("tier") && sameParam("exp")) return;
-        frame.src = `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}`;
+        const isDict = /dictation/i.test(file);
+        const dictOk = !isDict || (cur.searchParams.get("v") || "") === "20261213-dict2";
+        if (dictOk && sameParam("mode") && sameParam("units") && sameParam("name") && sameParam("tier") && sameParam("exp")) return;
+        frame.src = `${moduleDirectory}${encodeURIComponent(file)}?v=${isDict ? "20261213-dict2" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}`;
       } catch (e) { /* ignore */ }
     }
 
@@ -4607,7 +4613,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         } catch (e) {}
         return `&mode=${role}`;
       })();
-      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
+      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${/dictation/i.test(String(file || "")) ? "20261213-dict2" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
       const clientBar = isClientSandboxActive() ? (() => {
         const sb2 = readBespokeState();
         const entries2 = bespokeOrderEntries(sb2);
