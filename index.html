@@ -777,6 +777,10 @@ body.client-gated .content{padding-top:16px!important}
   body.client-unlocked .module-shell,body.unlocked .module-shell{padding-bottom:78px !important}
   body.client-unlocked .content,body.unlocked .content{padding-bottom:78px !important}
   body.client-unlocked .app,body.unlocked .app{padding-bottom:78px !important}
+  /* ===== Happy Thi Giac: dock centered, khong lem khung, ho tro 1-5+ tab ===== */
+  body.client-unlocked #client-mobile-dock,body.unlocked #client-mobile-dock{box-sizing:border-box !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;bottom:calc(8px + env(safe-area-inset-bottom,0px)) !important;width:max-content !important;max-width:calc(100vw - 16px) !important;margin:0 auto 8px auto !important;border-radius:16px !important;display:flex !important;gap:6px !important;padding:6px !important;overflow-x:auto !important;overflow-y:hidden !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important}
+  body.client-unlocked #client-mobile-dock::-webkit-scrollbar,body.unlocked #client-mobile-dock::-webkit-scrollbar{display:none !important}
+  body.client-unlocked #client-mobile-dock .pd-btn,body.unlocked #client-mobile-dock .pd-btn{flex:0 0 auto !important;width:max-content !important;min-width:0 !important;max-width:160px !important}
 }
 #pearlDock .pd-btn.active{background:#059669;border-color:#059669;color:#fff}
 body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#064e3b;border-color:#f59e0b;color:#f59e0b}

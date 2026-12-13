@@ -238,6 +238,30 @@
   .challenge-win p{margin:6px 0;font-size:14px;font-weight:700;color:#334155}
   .challenge-win .win-star-note{font-size:15px;font-weight:900;color:#b45309}
   .challenge-win .win-star-note{display:inline-block;padding:7px 14px;border-radius:999px;background:#fef3c7;border:1px solid #fcd34d;margin-top:8px}
+  /* ===== Happy Thi Giac: Content 44px + 1 hang dieu khien + Save/Send cuoi trang + Instant Friendly Result ===== */
+  .content-select-wrap{position:relative;margin:0 0 10px}
+  .content-select-btn{display:flex;align-items:center;gap:8px;width:100%;height:44px;min-height:44px;padding:0 14px;border:1px solid var(--brand-soft);border-radius:14px;background:#fff;color:var(--brand-text);font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(15,23,42,.05);text-align:left}
+  .content-select-btn:hover{background:var(--brand-tint)}
+  .content-select-label{flex:0 0 auto}
+  .content-select-current{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0f172a}
+  .content-select-caret{flex:0 0 auto;color:var(--brand-main);font-weight:900;transition:transform .15s}
+  .content-select-wrap.open .content-select-caret{transform:rotate(180deg)}
+  .content-panel{display:none;margin-top:8px;padding:12px;border:1px solid var(--brand-soft);border-radius:16px;background:#fff;box-shadow:0 12px 32px rgba(15,23,42,.10)}
+  .content-select-wrap.open .content-panel{display:block}
+  .content-panel .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .content-panel .paste-actions{margin-top:12px}
+  .learn-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+  .learn-toolbar .total-chip{height:36px;min-height:36px}
+  .learn-toolbar .btn-challenge60{margin-left:auto;min-height:36px;height:36px;padding:0 14px;font-size:13px}
+  .learn-toolbar .chunky-filter{height:36px;min-height:36px}
+  .bottom-save-send{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:20px 0 0}
+  .bottom-save-send .btn-save-progress,.bottom-save-send .btn-submit-teacher{flex:1 1 180px;max-width:320px;min-height:48px}
+  .instant-result-card{margin:14px 0 4px;padding:16px;border:1px solid var(--brand-soft);border-radius:16px;background:var(--brand-tint);box-shadow:0 6px 22px rgba(15,23,42,.06)}
+  .instant-result-card h3{margin:0 0 10px;font-size:15px;color:var(--brand-text)}
+  .instant-result-card ul{margin:0;padding-left:18px}
+  .instant-result-card li{margin:6px 0;font-size:14px;line-height:1.55;color:#1e293b}
+  .instant-result-card li b{color:var(--brand-text)}
+  @media(max-width:640px){.learn-toolbar .btn-challenge60{margin-left:0}.bottom-save-send .btn-save-progress,.bottom-save-send .btn-submit-teacher{flex:1 1 100%;max-width:none}}
 
 </style>
 </head>
@@ -282,8 +306,13 @@
   </div>
 </div></header>
 <main class="wrap" style="padding-top:18px;padding-bottom:34px">
-  <section class="pills-bar" aria-label="Chọn unit học tập">
-    <span class="lbl" for="unitPills">CHỌN UNIT HỌC TẬP (1 - 12):</span>
+  <section class="content-select-wrap" id="contentSelectWrap" aria-label="Chọn unit học tập">
+    <button type="button" class="content-select-btn" id="contentSelectBtn" aria-expanded="false" aria-controls="contentPanel">
+      <span class="content-select-label">📂 Content</span>
+      <span class="content-select-current" id="contentSelectCurrent">Unit 1: Leisure Time</span>
+      <span class="content-select-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="content-panel" id="contentPanel">
     <div class="pills" id="unitPills" role="tablist" aria-label="Danh sách Unit"></div>
     <div class="paste-actions" style="margin-top:12px;border-top:1px solid #d1fae5;padding-top:12px">
       <button type="button" id="togglePasteBtn" class="btn btn-paste-vocab" aria-expanded="false" aria-controls="pastePanel"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> + Paste Vocabulary List</button>
@@ -305,38 +334,29 @@
         <span id="pasteStatus" class="paste-count" role="status" aria-live="polite"></span>
       </div>
     </div>
+    </div>
   </section>
   <div class="unit-head">
     <span class="unit-badge" id="unitBadge">Unit 1</span>
     <h2 class="unit-title" id="unitTitleText">Unit 1: Leisure Time</h2>
-    <div class="unit-tools">
+    <div class="unit-tools learn-toolbar">
       <span class="total-chip" id="totalWords">Tổng số từ: 0</span>
-      <a id="playKahootBtn" class="btn btn-light" href="Henry-Kahoot-Arena.html" target="_blank" rel="noopener noreferrer" title="Mở Edutainment Arena (Kahoot) — chơi với bộ từ hiện tại"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg> Chơi Kahoot Arena</a>
       <button type="button" id="shuffleBtn" class="btn btn-light"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="m2 4 3 3M2 20l3-3"/><path d="M22 4h-5a4 4 0 0 0-3.2 1.6L5 14"/><path d="m22 20h-5a4 4 0 0 1-3.2-1.6L9 14"/><path d="M16 4h6v6M16 20h6v-6"/></svg> Trộn thẻ</button>
-      <button type="button" id="resetBtn" class="btn btn-light"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg> Đặt lại</button>
-      <button type="button" id="hideMeaningBtn" class="btn btn-light" aria-pressed="false" title="Che nghĩa & ví dụ để tự kiểm tra — bấm vào thẻ để mở">Hide Meaning</button>
-      <button type="button" id="filterAllBtn" class="btn btn-light on">All Words</button>
-      <button type="button" id="filterReviewBtn" class="btn btn-light">Needs Review</button>
+      <button type="button" id="filterAllBtn" class="btn btn-light on">Tất cả</button>
+      <button type="button" id="filterReviewBtn" class="btn btn-light">Cần ôn</button>
+      <button type="button" id="startChallenge60Btn" class="btn-challenge60">⚡ Thử thách 60s</button>
       <button type="button" id="addCardBtn" class="btn btn-paste-vocab hidden">+ Add Card</button>
       <button type="button" id="changePinBtn" class="btn btn-light hidden">Đổi PIN</button>
       <button type="button" id="exportAdminBtn" class="btn btn-light hidden" title="Xuất file .js cập nhật từ dữ liệu hiện tại">Export .js</button>
       <button type="button" id="adminLockBtn" class="btn btn-light" title="Admin Edit Mode"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="adminLockLabel">Admin Edit</span></button>
     </div>
   </div>
-  <section class="student-action-bar" aria-label="Student Action Bar — Làm Bài, Lưu Bài, Nộp Bài">
-    <span class="sab-label">📚 Làm Bài · Lưu Bài · Nộp Bài</span>
-    <span class="sab-progress" id="studentProgressSummary" role="status">✓ Mastered: 0 · ⚑ Needs Review: 0</span>
-    <span class="sab-spacer"></span>
-    <button type="button" id="saveProgressBtn" class="btn-save-progress" title="Lưu tiến độ thuộc bài & điểm ghi âm">💾 Save Progress</button>
-    <span id="saveProgressMsg" class="sab-saved" role="status" aria-live="polite"></span>
-    <button type="button" id="submitTeacherBtn" class="btn-submit-teacher" title="Nộp bài — mở Bảng Đánh Giá & Nhận Xét của Trợ Giảng AI">🚀 Submit &amp; Send to Teacher</button>
-  </section>
   <section class="streak-bar" aria-label="Streak and XP">
     <span class="xp-chip">⭐ XP <b id="xpTotal">0</b></span>
-    <span class="streak-chip">🔥 Streak <b id="streakCount">0</b> ngày</span>
-    <span class="star-chip" id="studentStarChip" title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="studentStarTotal">0</b> Ngôi sao</span>
+    <span class="streak-chip">🔥 <b id="streakCount">0</b></span>
+    <span class="star-chip" id="studentStarChip" title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="studentStarTotal">0</b></span>
+    <span id="studentProgressSummary" role="status">✓ 0 · ⚑ 0</span>
     <span id="streakMsg" style="font-size:13px;font-weight:800;color:#065f46" role="status" aria-live="polite">Lật thẻ, đánh dấu Mastered để nhận XP!</span>
-    <button type="button" id="startChallenge60Btn" class="btn-challenge60">⏱ Thử thách 60 giây</button>
   </section>
   <section id="challengePanel" class="challenge-panel hidden" aria-live="polite">
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between">
@@ -361,38 +381,29 @@
     <div style="font-size:34px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M4 4h16l2 11v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4z"/><path d="M2 15h6l2 3h4l2-3h6"/></svg></div>
     <p id="emptyText" style="margin:6px 0 0">Chưa có thẻ nào.</p>
   </div>
-  <footer style="text-align:center;font-size:12px;color:#94a3b8;margin-top:22px">HENRY EDUTECH · Studio Workspace · Henry Flashcard Studio</footer>
-</main>
-<div id="feedbackModal" class="admin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
-  <div class="admin-modal feedback-modal">
-    <h3 id="feedbackModalTitle">💛 Trợ Giảng AI Nhận Xét Thấu Cảm</h3>
-    <p id="feedbackUnitLine" style="margin:0 0 10px;font-size:13px;font-weight:800;color:#047857"></p>
-    <div class="feedback-stats" id="feedbackStats"></div>
-    <h4>🌿 Ghi nhận tiến bộ thực tế của em</h4>
-    <p class="feedback-text" id="feedbackProgressText"></p>
-    <h4>🎯 Điểm cần chú ý cải thiện</h4>
-    <p class="feedback-text" id="feedbackImproveText"></p>
-    <div class="feedback-inspire" id="feedbackInspireText"></div>
-    <h4>📋 Phiếu nhận xét để gửi Thầy (Zalo / Messenger)</h4>
-    <textarea id="feedbackReportText" rows="11" readonly aria-label="Phiếu nhận xét để gửi Thầy"></textarea>
-    <div>
-      <button type="button" id="copyReportBtn" class="btn-copy-report">📋 Copy Report to Send Teacher</button>
-      <span id="copyReportMsg" class="copy-msg" role="status" aria-live="polite"></span>
-    </div>
-    <div class="teacher-signoff">
-      <h4>✍️ Teacher Final Sign-Off</h4>
+  <section id="instantResultCard" class="instant-result-card hidden" aria-live="polite">
+    <h3 id="instantResultTitle">🌟 Nhận xét nhanh</h3>
+    <ul>
+      <li><b id="instantGoodLabel">🌟 Điểm làm tốt:</b> <span id="instantGoodText"></span></li>
+      <li><b id="instantGrowLabel">🌱 Điểm cải thiện nhẹ:</b> <span id="instantGrowText"></span></li>
+    </ul>
+    <textarea id="feedbackReportText" class="hidden" readonly aria-hidden="true" tabindex="-1"></textarea>
+    <details id="teacherSignoffBox" class="hidden">
+      <summary>✍️ Teacher Final Sign-Off</summary>
       <label for="teacherPinInput">Mã PIN của Thầy</label>
       <input id="teacherPinInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Mã PIN của Thầy" />
       <label for="teacherMessageInput">Lời nhắn của Thầy</label>
       <textarea id="teacherMessageInput" rows="3" placeholder="Gửi em một lời nhắn khích lệ..."></textarea>
       <p class="signoff-msg" id="teacherSignoffMsg" role="alert"></p>
       <button type="button" id="approveUnlockBtn" class="btn-approve-unlock">✓ Approve &amp; Unlock Next Unit</button>
-    </div>
-    <div class="admin-modal-actions">
-      <button type="button" id="closeFeedbackBtn" class="btn btn-light">Đóng</button>
-    </div>
-  </div>
-</div>
+    </details>
+  </section>
+  <section class="bottom-save-send" aria-label="Lưu tiến độ và gửi bài">
+    <button type="button" id="saveProgressBtn" class="btn-save-progress" title="Lưu tiến độ thuộc bài & điểm ghi âm">💾 Lưu tiến độ</button>
+    <span id="saveProgressMsg" role="status" aria-live="polite"></span>
+    <button type="button" id="submitTeacherBtn" class="btn-submit-teacher" title="Gửi bài cho Thầy">🚀 Gửi bài</button>
+  </section>
+</main>
 <div id="unitLockModal" class="admin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unitLockTitle">
   <div class="admin-modal">
     <h3 id="unitLockTitle">Unit này đang khóa</h3>
@@ -460,6 +471,34 @@
     if (textEl) textEl.textContent = en ? UNIT_LOCKED_MSG_EN : UNIT_LOCKED_MSG_VI;
     if (labelEl) labelEl.textContent = en ? 'Unlock Code (Provided by Teacher)' : 'Mã Mở Khóa (Do Giảng viên cấp)';
     if (inputEl) inputEl.type = 'password';
+  }
+  function closeContentPanel() {
+    var wrap = $('contentSelectWrap'), btn = $('contentSelectBtn');
+    if (wrap) wrap.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  function toggleContentPanel() {
+    var wrap = $('contentSelectWrap'), btn = $('contentSelectBtn'); if (!wrap) return;
+    var open = wrap.classList.toggle('open');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function syncContentCurrentLabel() {
+    var el = $('contentSelectCurrent'); if (!el) return;
+    var u = currentUnit();
+    el.textContent = u ? u.title : '';
+  }
+  function refreshHappyLabels() {
+    var en = isUiEnglish();
+    var saveBtn = $('saveProgressBtn'), sendBtn = $('submitTeacherBtn');
+    if (saveBtn) saveBtn.textContent = en ? '💾 Save progress' : '💾 Lưu tiến độ';
+    if (sendBtn) sendBtn.textContent = en ? '🚀 Send work' : '🚀 Gửi bài';
+    var fAll = $('filterAllBtn');
+    if (fAll) fAll.textContent = en ? 'All Words' : 'Tất cả';
+    var good = $('instantGoodLabel'), grow = $('instantGrowLabel'), title = $('instantResultTitle');
+    if (good) good.textContent = en ? '🌟 What you did well:' : '🌟 Điểm làm tốt:';
+    if (grow) grow.textContent = en ? '🌱 Gently improve:' : '🌱 Điểm cải thiện nhẹ:';
+    if (title) title.textContent = en ? '🌟 Quick feedback' : '🌟 Nhận xét nhanh';
+    syncContentCurrentLabel();
   }
   var pendingLockedUnit = null;
   function parseMaxUnit(raw) {
@@ -1622,7 +1661,7 @@
     $('unitBadge').textContent = u.badge;
     $('unitTitleText').textContent = u.title;
     $('totalWords').textContent = 'Tổng số từ: ' + u.words.length;
-    var fb = $('filterReviewBtn'); if (fb) fb.textContent = 'Needs Review (' + Object.keys(marks).filter(function (k) { return marks[k] === 'review'; }).length + ')';
+    var fb = $('filterReviewBtn'); if (fb) fb.textContent = (isUiEnglish() ? 'Needs Review (' : 'Cần ôn (') + Object.keys(marks).filter(function (k) { return marks[k] === 'review'; }).length + ')';
     updateStudentProgressSummary();
     if (!displayOrder.length) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa có thẻ nào trong Unit này.'; return; }
     var visibleWords = app.filter === 'review' ? displayOrder.filter(function (w) { return marks[wordKey(state.unitKey, w)] === 'review'; }) : displayOrder.slice();
@@ -1769,56 +1808,24 @@
   }
   function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function escAttr(s) { return escHtml(s).replace(/"/g, '&quot;'); }
-  function openFeedbackModal() {
+  function sendStudentWork() {
     saveGaps(); saveHistory(); savePronScores();
     var fb = buildEmpatheticFeedback();
     if (!fb) { setStatus('Chưa có Unit nào để nộp bài', 'error'); return; }
-    $('feedbackUnitLine').textContent = (fb.unit.badge || ('Unit ' + fb.unit.key)) + ' · ' + fb.unit.title;
-    $('feedbackStats').textContent = fb.stats;
-    $('feedbackProgressText').textContent = fb.progress;
-    $('feedbackImproveText').textContent = fb.improve;
-    $('feedbackInspireText').textContent = '💪 ' + fb.inspire;
     pushSubmission(fb.avg, fb.stats);
-    var fbBox = $('feedbackInspireText');
-    if (fbBox) {
-      var old = fbBox.querySelector('.sub-feedback');
-      if (old) old.remove();
-      var box = document.createElement('div');
-      box.className = 'sub-feedback';
-      box.innerHTML = '<div class="sub-stickers">' + stickerLine(fb.avg) + '</div><div>' + escHtml(isUiEnglish() ? ('Great effort' + (fb.avg !== null && fb.avg !== undefined ? ' — pronunciation average ' + fb.avg + '%' : '') + '. Keep practising a little every day and you will improve fast!') : ('Làm tốt lắm' + (fb.avg !== null && fb.avg !== undefined ? ' — điểm phát âm trung bình ' + fb.avg + '%' : '') + '. Cứ luyện một chút mỗi ngày là tiến bộ rất nhanh!')) + '</div>';
-      fbBox.appendChild(box);
-    }
-    $('feedbackReportText').value = fb.report;
-    var cm = $('copyReportMsg'); if (cm) cm.textContent = '';
+    var rep = $('feedbackReportText'); if (rep) rep.value = fb.report;
+    var en = isUiEnglish();
+    var goodEl = $('instantGoodText'), growEl = $('instantGrowText'), card = $('instantResultCard');
+    if (goodEl) goodEl.textContent = fb.progress + ' ' + stickerLine(fb.avg);
+    if (growEl) growEl.textContent = fb.improve;
+    if (card) card.classList.remove('hidden');
     var sm = $('teacherSignoffMsg'); if (sm) { sm.textContent = ''; sm.className = 'signoff-msg'; }
     var pinEl = $('teacherPinInput'); if (pinEl) pinEl.value = '';
     var msgEl = $('teacherMessageInput'); if (msgEl) msgEl.value = '';
-    $('feedbackModal').classList.remove('hidden');
-    setTimeout(function () { var b = $('copyReportBtn'); if (b) b.focus(); }, 30);
-  }
-  function closeFeedbackModal() {
-    var modal = $('feedbackModal'); if (modal) modal.classList.add('hidden');
-    var pinEl = $('teacherPinInput'); if (pinEl) pinEl.value = '';
-    var btn = $('submitTeacherBtn'); if (btn) btn.focus();
-  }
-  function copyFeedbackReport() {
-    var ta = $('feedbackReportText'); if (!ta) return;
-    var text = ta.value;
-    function done(ok) {
-      var m = $('copyReportMsg');
-      if (m) m.textContent = ok ? '✓ Đã copy! Dán vào Zalo/Messenger gửi Thầy nhé.' : 'Hãy chọn toàn bộ nội dung trong ô trên rồi bấm Ctrl+C.';
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () {
-        ta.select();
-        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-        done(ok);
-      });
-    } else {
-      ta.select();
-      var ok2 = false; try { ok2 = document.execCommand('copy'); } catch (e) {}
-      done(ok2);
-    }
+    var signBox = $('teacherSignoffBox');
+    if (signBox) signBox.classList.toggle('hidden', !app.adminUnlocked);
+    setStatus(en ? 'Sent! Well done — keep going.' : 'Đã gửi bài! Làm tốt lắm — cứ tiếp tục nhé.', '');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   function approveUnlockNext() {
     var pinEl = $('teacherPinInput'), msgEl = $('teacherSignoffMsg');
@@ -1858,7 +1865,9 @@
     state.unitKey = key;
     var u = currentUnit();
     displayOrder = u ? u.words.slice() : [];
+    closeContentPanel();
     renderPills(); renderGrid();
+    syncContentCurrentLabel();
   }
 
   function fillGrades() {
@@ -1910,6 +1919,9 @@
     displayOrder = first ? first.words.slice() : [];
     renderPills(); renderGrid(); setRate(1);
     renderPastedChip(); updateKahootLinks();
+    closeContentPanel(); refreshHappyLabels();
+    var contentBtn = $('contentSelectBtn');
+    if (contentBtn) contentBtn.addEventListener('click', toggleContentPanel);
     var togglePasteBtn = $('togglePasteBtn'), closePasteBtn = $('closePasteBtn'), buildBtn = $('buildPastedDeckBtn');
     if (togglePasteBtn) togglePasteBtn.addEventListener('click', function () { togglePastePanel(); });
     if (closePasteBtn) closePasteBtn.addEventListener('click', function () { togglePastePanel(false); if (togglePasteBtn) togglePasteBtn.focus(); });
@@ -1920,7 +1932,8 @@
       selectUnit(firstUnlockedUnitKey(state.grade));
     });
     $('shuffleBtn').addEventListener('click', function () { if (displayOrder.length) { shuffleArray(displayOrder); renderGrid(); } });
-    $('resetBtn').addEventListener('click', function () { var u = currentUnit(); if (u) { displayOrder = u.words.slice(); renderGrid(); } });
+    var resetBtn = $('resetBtn');
+    if (resetBtn) resetBtn.addEventListener('click', function () { var u = currentUnit(); if (u) { displayOrder = u.words.slice(); renderGrid(); } });
     var hideBtn = $('hideMeaningBtn');
     if (hideBtn) hideBtn.addEventListener('click', function () {
       app.hideMeaning = !app.hideMeaning;
@@ -1935,7 +1948,7 @@
     if (fAll) fAll.addEventListener('click', function () { app.filter = 'all'; refreshFilterBtns(); renderGrid(); });
     if (fRev) fRev.addEventListener('click', function () { app.filter = 'review'; refreshFilterBtns(); renderGrid(); });
     refreshFilterBtns(); refreshAdminUi(); refreshUnitLockLanguage();
-    document.querySelectorAll('[data-language-toggle]').forEach(function (btn) { btn.addEventListener('click', function () { setTimeout(function () { refreshUnitLockLanguage(); renderPills(); }, 0); }); });
+    document.querySelectorAll('[data-language-toggle]').forEach(function (btn) { btn.addEventListener('click', function () { setTimeout(function () { refreshUnitLockLanguage(); refreshHappyLabels(); renderPills(); }, 0); }); });
     var admBtn = $('adminLockBtn'); if (admBtn) admBtn.addEventListener('click', toggleAdmin);
     var addBtn = $('addCardBtn'); if (addBtn) addBtn.addEventListener('click', function () { openAdminModal(null); });
     var pinBtn = $('changePinBtn'); if (pinBtn) pinBtn.addEventListener('click', changeAdminPin);
@@ -1952,12 +1965,8 @@
     if (lockCloseBtn) lockCloseBtn.addEventListener('click', closeUnitLockDialog);
     if (unlockInput) unlockInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlockUnit(); });
     var saveBtn = $('saveProgressBtn'); if (saveBtn) saveBtn.addEventListener('click', saveStudentProgress);
-    var submitBtn = $('submitTeacherBtn'); if (submitBtn) submitBtn.addEventListener('click', openFeedbackModal);
-    var closeFbBtn = $('closeFeedbackBtn'); if (closeFbBtn) closeFbBtn.addEventListener('click', closeFeedbackModal);
-    var copyBtn = $('copyReportBtn'); if (copyBtn) copyBtn.addEventListener('click', copyFeedbackReport);
+    var submitBtn = $('submitTeacherBtn'); if (submitBtn) submitBtn.addEventListener('click', sendStudentWork);
     var approveBtn = $('approveUnlockBtn'); if (approveBtn) approveBtn.addEventListener('click', approveUnlockNext);
-    var fbModal = $('feedbackModal');
-    if (fbModal) fbModal.addEventListener('click', function (e) { if (e.target === fbModal) closeFeedbackModal(); });
     var teacherPinEl = $('teacherPinInput');
     if (teacherPinEl) teacherPinEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); approveUnlockNext(); } });
     updateStudentProgressSummary();
@@ -1979,7 +1988,7 @@
     });
     window.addEventListener('storage', function (e) {
       if (e.key === API_KEY || e.key === VOICE_KEY) syncTtsFromStorage();
-      if (e.key === 'henry_ui_lang') { refreshUnitLockLanguage(); renderPills(); renderGrid(); }
+      if (e.key === 'henry_ui_lang') { refreshUnitLockLanguage(); refreshHappyLabels(); renderPills(); renderGrid(); }
       if (e.key === 'henry_student_stars' || e.key === 'henry_users_db') renderStarBadge();
     });
     $('cardGrid').addEventListener('keydown', function (e) {
