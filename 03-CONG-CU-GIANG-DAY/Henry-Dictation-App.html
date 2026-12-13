@@ -209,13 +209,20 @@
     /* ===== STUDENT GOLDEN FRAME — Survival Hub 2-in-1 (Tri-color brand) ===== */
     main{padding-bottom:96px!important}
     .golden-controls{display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;margin-top:12px}
-    .golden-tab{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 6px;border:2px solid transparent;border-radius:12px;font-size:13px;font-weight:800;line-height:1.2;text-align:center;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92;transition:opacity .12s,filter .12s,box-shadow .12s}
+    .golden-tab{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 6px;border:2px solid transparent;border-radius:12px;font-size:13px;font-weight:800;line-height:1.2;text-align:center;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .12s,color .12s,border-color .12s,box-shadow .12s}
     .golden-tab:active{transform:scale(.98)}
-    .golden-tab.t-chunk{background:#f97316;color:#ffffff}
-    .golden-tab.t-mode{background:#f59e0b;color:#ffffff}
-    .golden-tab.t-punct{background:#00b14f;color:#ffffff}
-    .golden-tab[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 2px #ffffff,0 4px 12px rgba(15,23,42,.22);filter:brightness(1.04)}
-    .golden-tab[aria-pressed="false"]{opacity:.38;filter:saturate(.35)}
+    .golden-tab.t-chunk{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+    .golden-tab.t-mode{background:#fffbeb;color:#b45309;border-color:#fde68a}
+    .golden-tab.t-punct{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+    .golden-tab.t-chunk[aria-pressed="true"]{background:#f97316;color:#ffffff;border-color:#f97316;box-shadow:0 4px 12px rgba(249,115,22,.35)}
+    .golden-tab.t-mode[aria-pressed="true"]{background:#f59e0b;color:#ffffff;border-color:#f59e0b;box-shadow:0 4px 12px rgba(245,158,11,.35)}
+    .golden-tab.t-punct[aria-pressed="true"]{background:#00b14f;color:#ffffff;border-color:#00b14f;box-shadow:0 4px 12px rgba(0,177,79,.35)}
+    .golden-tab[aria-pressed="false"]{opacity:1;filter:none}
+    /* ===== Touch responsiveness: moi nut nhan cam ung tuc thi, phan tu an khong chan cham ===== */
+    button,.btn,.golden-tab,.golden-add-btn,.golden-switch button,.golden-bottom-bar button,.golden-after-save button,.rec-btn,.coach-btn,.tab-btn,.btn-play-big{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    button:disabled{cursor:not-allowed}
+    .hidden,[hidden],#dictPopover[hidden],.admin-modal-backdrop.hidden,#ttsSettingsPanel.hidden{pointer-events:none!important}
+    .play-buttons .btn-play-big{flex:1 1 0;min-width:0;padding:10px 8px;font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
     .sr-only-control{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap!important;padding:0!important;margin:-1px!important;border:0!important}
     .golden-add-row{margin-top:10px;display:flex}
     .golden-add-btn{flex:1 1 auto;min-height:42px;border-radius:12px;border:2px dashed var(--brand-main);background:var(--brand-tint);color:var(--brand-text);font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
@@ -354,8 +361,8 @@
 
       <div class="play-zone">
         <div class="play-buttons">
-          <button id="playBtn" class="btn-play-big" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg> Nghe câu này (Phím Ctrl)</button>
-          <button id="playWholeLessonBtn" class="btn-play-big btn-play-all" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18a2 2 0 0 0 2 2h3a4 4 0 0 1 4 2 4 4 0 0 1 4-2h3a2 2 0 0 0 2-2z"/></svg> Đọc cả bài</button>
+          <button id="playBtn" class="btn-play-big" type="button">🔊 Nghe câu</button>
+          <button id="playWholeLessonBtn" class="btn-play-big btn-play-all" type="button">📖 Toàn bài</button>
         </div>
         <p class="play-tip">Mẹo: Nhấn phím <b>Ctrl</b> bất cứ lúc nào để nghe lại</p>
         <div class="play-buttons" style="margin-top:12px">
@@ -608,8 +615,9 @@
       return true;
     }
 
+    const EMPTY_LESSON = { id: '', title: '', sentences: [], paragraphs: [] };
     function currentLesson() {
-      return lessons[activeLessonIndex];
+      return lessons[activeLessonIndex] || EMPTY_LESSON;
     }
 
     function practiceUnits() {
@@ -671,13 +679,13 @@
         elements.progress.textContent = `Paragraph ${sentenceIndex + 1} / ${units.length} (Câu ${unit.startIndex + 1}–${unit.endIndex + 1} / ${lesson.sentences.length})`;
         elements.prevBtn.textContent = '◀ Đoạn trước';
         elements.nextBtn.textContent = 'Đoạn tiếp ▶';
-        elements.playBtn.innerHTML = '<svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg> Nghe đoạn này (Phím Ctrl)';
+        elements.playBtn.textContent = '🔊 Nghe đoạn';
         elements.dictationInputLabel.textContent = 'GÕ LẠI CHÍNH XÁC ĐOẠN BẠN VỪA NGHE:';
       } else {
         elements.progress.textContent = `Câu ${sentenceIndex + 1} / ${lesson.sentences.length}`;
         elements.prevBtn.textContent = '◀ Câu trước';
         elements.nextBtn.textContent = 'Câu tiếp ▶';
-        elements.playBtn.innerHTML = '<svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg> Nghe câu này (Phím Ctrl)';
+        elements.playBtn.textContent = '🔊 Nghe câu';
         elements.dictationInputLabel.textContent = 'GÕ LẠI CHÍNH XÁC CÂU BẠN VỪA NGHE:';
       }
       resetCurrent(false);
@@ -1744,7 +1752,7 @@
       if (!lesson || !lesson.sentences.length) return;
       cancelPlayback();
       isReadingAll = true;
-      elements.playWholeLessonBtn.innerHTML = '<svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> Dừng đọc';
+      elements.playWholeLessonBtn.textContent = document.documentElement.lang === 'en' ? '⏹ Stop' : '⏹ Dừng';
       const generation = playbackGeneration;
       let completed = true;
       for (const sentence of lesson.sentences) {
@@ -1760,7 +1768,7 @@
       }
       if (generation === playbackGeneration) {
         isReadingAll = false;
-        elements.playWholeLessonBtn.innerHTML = '<svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18a2 2 0 0 0 2 2h3a4 4 0 0 1 4 2 4 4 0 0 1 4-2h3a2 2 0 0 0 2-2z"/></svg> Đọc cả bài';
+        elements.playWholeLessonBtn.textContent = document.documentElement.lang === 'en' ? '📖 Full audio' : '📖 Toàn bài';
         setStatus(completed ? 'Sẵn sàng' : 'Đã dừng đọc', '');
       }
     }
@@ -2068,8 +2076,10 @@
     function goldenLang() { return (document.documentElement.lang || 'vi').toLowerCase(); }
     function syncGoldenPlayLabels(en) {
       const para = elements.mode.value === 'paragraph';
-      if (elements.playBtn) elements.playBtn.textContent = para ? (en ? '🔊 Listen' : '🔊 Nghe đoạn') : (en ? '🔊 Listen' : '🔊 Nghe câu');
-      if (elements.playWholeLessonBtn) elements.playWholeLessonBtn.textContent = en ? '📖 Full audio' : '📖 Nghe cả bài';
+      const playLabel = para ? (en ? '🔊 Listen' : '🔊 Nghe đoạn') : (en ? '🔊 Listen' : '🔊 Nghe câu');
+      const fullLabel = en ? '📖 Full audio' : '📖 Toàn bài';
+      if (elements.playBtn && elements.playBtn.textContent !== playLabel) elements.playBtn.textContent = playLabel;
+      if (elements.playWholeLessonBtn && !isReadingAll && elements.playWholeLessonBtn.textContent !== fullLabel) elements.playWholeLessonBtn.textContent = fullLabel;
       if (elements.recordBtn) { const sp = elements.recordBtn.querySelector('span'); if (sp) sp.textContent = en ? '🎙️ Record' : '🎙️ Thu âm'; }
     }
     function syncGoldenLabels() {
