@@ -254,6 +254,8 @@
   .learn-toolbar .total-chip{height:36px;min-height:36px}
   .learn-toolbar .btn-challenge60{margin-left:auto;min-height:36px;height:36px;padding:0 14px;font-size:13px}
   .learn-toolbar .chunky-filter{height:36px;min-height:36px}
+  .bottom-challenge60{display:flex;justify-content:center;margin:26px 0 14px}
+  .bottom-challenge60 .btn-challenge60{margin-left:0}
   .bottom-save-send{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:20px 0 0}
   .bottom-save-send .btn-save-progress,.bottom-save-send .btn-submit-teacher{flex:1 1 180px;max-width:320px;min-height:48px}
   .instant-result-card{margin:14px 0 4px;padding:16px;border:1px solid var(--brand-soft);border-radius:16px;background:var(--brand-tint);box-shadow:0 6px 22px rgba(15,23,42,.06)}
@@ -305,7 +307,7 @@
     <span id="ttsStatus" class="status" role="status" aria-live="polite">Sẵn sàng</span>
   </div>
 </div></header>
-<main class="wrap" style="padding-top:18px;padding-bottom:34px">
+<main class="wrap" style="padding-top:18px;padding-bottom:96px !important">
   <section class="content-select-wrap" id="contentSelectWrap" aria-label="Chọn unit học tập">
     <button type="button" class="content-select-btn" id="contentSelectBtn" aria-expanded="false" aria-controls="contentPanel">
       <span class="content-select-label">📂 Content</span>
@@ -340,42 +342,17 @@
     <span class="unit-badge" id="unitBadge">Unit 1</span>
     <h2 class="unit-title" id="unitTitleText">Unit 1: Leisure Time</h2>
     <div class="unit-tools learn-toolbar">
-      <span class="total-chip" id="totalWords">Tổng số từ: 0</span>
-      <button type="button" id="shuffleBtn" class="btn btn-light"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="m2 4 3 3M2 20l3-3"/><path d="M22 4h-5a4 4 0 0 0-3.2 1.6L5 14"/><path d="m22 20h-5a4 4 0 0 1-3.2-1.6L9 14"/><path d="M16 4h6v6M16 20h6v-6"/></svg> Trộn thẻ</button>
-      <button type="button" id="filterAllBtn" class="btn btn-light on">Tất cả</button>
-      <button type="button" id="filterReviewBtn" class="btn btn-light">Cần ôn</button>
-      <button type="button" id="startChallenge60Btn" class="btn-challenge60">⚡ Thử thách 60s</button>
       <button type="button" id="addCardBtn" class="btn btn-paste-vocab hidden">+ Add Card</button>
       <button type="button" id="changePinBtn" class="btn btn-light hidden">Đổi PIN</button>
       <button type="button" id="exportAdminBtn" class="btn btn-light hidden" title="Xuất file .js cập nhật từ dữ liệu hiện tại">Export .js</button>
       <button type="button" id="adminLockBtn" class="btn btn-light" title="Admin Edit Mode"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="adminLockLabel">Admin Edit</span></button>
     </div>
   </div>
-  <section class="streak-bar" aria-label="Streak and XP">
-    <span class="xp-chip">⭐ XP <b id="xpTotal">0</b></span>
-    <span class="streak-chip">🔥 <b id="streakCount">0</b></span>
-    <span class="star-chip" id="studentStarChip" title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="studentStarTotal">0</b></span>
-    <span id="studentProgressSummary" role="status">✓ 0 · ⚑ 0</span>
-    <span id="streakMsg" style="font-size:13px;font-weight:800;color:#065f46" role="status" aria-live="polite">Lật thẻ, đánh dấu Mastered để nhận XP!</span>
-  </section>
-  <section id="challengePanel" class="challenge-panel hidden" aria-live="polite">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between">
-      <h3 style="margin:0">⏱ Thử thách 60 giây — Chọn nghĩa đúng</h3>
-      <span class="challenge-timer" id="challengeTimer">60</span>
-    </div>
-    <div class="challenge-word" id="challengeWord"></div>
-    <div class="challenge-q" id="challengeQ">Chọn đáp án đúng:</div>
-    <div class="challenge-opts" id="challengeOpts"></div>
-    <div class="challenge-meta"><span id="challengeScore">Đúng: 0 · Sai: 0</span><span id="challengeMsg" role="status" aria-live="polite"></span>
-      <button type="button" id="stopChallengeBtn" class="btn btn-light">Dừng thử thách</button></div>
-  </section>
-  <section id="challengeWinCard" class="challenge-win hidden" aria-live="polite">
-    <div class="win-stickers" aria-hidden="true">🌟 🏆 🔥</div>
-    <h3 id="challengeWinTitle">🎉 Thử thách 60 giây hoàn thành!</h3>
-    <p id="challengeWinScore"></p>
-    <p id="challengeWinPraise"></p>
-    <div><span class="win-star-note" id="challengeWinStarNote"></span></div>
-  </section>
+  <span id="studentProgressSummary" class="hidden" role="status">✓ 0 · ⚑ 0</span>
+  <span id="streakMsg" class="hidden" role="status" aria-live="polite">Lật thẻ, đánh dấu Mastered để nhận XP!</span>
+  <span id="xpTotal" class="hidden">0</span>
+  <span id="streakCount" class="hidden">0</span>
+  <span class="hidden" id="studentStarChip"><b id="studentStarTotal">0</b></span>
   <section id="cardGrid" class="grid3" aria-live="polite" aria-label="Thẻ từ vựng"></section>
   <div id="emptyState" class="empty-state hidden" style="margin-top:18px">
     <div style="font-size:34px"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M4 4h16l2 11v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4z"/><path d="M2 15h6l2 3h4l2-3h6"/></svg></div>
@@ -397,6 +374,27 @@
       <p class="signoff-msg" id="teacherSignoffMsg" role="alert"></p>
       <button type="button" id="approveUnlockBtn" class="btn-approve-unlock">✓ Approve &amp; Unlock Next Unit</button>
     </details>
+  </section>
+  <div class="bottom-challenge60">
+    <button type="button" id="startChallenge60Btn" class="btn-challenge60">⚡ Thử thách 60s</button>
+  </div>
+  <section id="challengePanel" class="challenge-panel hidden" aria-live="polite">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between">
+      <h3 style="margin:0">⏱ Thử thách 60 giây — Chọn nghĩa đúng</h3>
+      <span class="challenge-timer" id="challengeTimer">60</span>
+    </div>
+    <div class="challenge-word" id="challengeWord"></div>
+    <div class="challenge-q" id="challengeQ">Chọn đáp án đúng:</div>
+    <div class="challenge-opts" id="challengeOpts"></div>
+    <div class="challenge-meta"><span id="challengeScore">Đúng: 0 · Sai: 0</span><span id="challengeMsg" role="status" aria-live="polite"></span>
+      <button type="button" id="stopChallengeBtn" class="btn btn-light">Dừng thử thách</button></div>
+  </section>
+  <section id="challengeWinCard" class="challenge-win hidden" aria-live="polite">
+    <div class="win-stickers" aria-hidden="true">🌟 🏆 🔥</div>
+    <h3 id="challengeWinTitle">🎉 Thử thách 60 giây hoàn thành!</h3>
+    <p id="challengeWinScore"></p>
+    <p id="challengeWinPraise"></p>
+    <div><span class="win-star-note" id="challengeWinStarNote"></span></div>
   </section>
   <section class="bottom-save-send" aria-label="Lưu tiến độ và gửi bài">
     <button type="button" id="saveProgressBtn" class="btn-save-progress" title="Lưu tiến độ thuộc bài & điểm ghi âm">💾 Lưu tiến độ</button>
@@ -1647,7 +1645,7 @@
     var u = currentUnit(), grid = $('cardGrid');
     grid.innerHTML = '';
     $('emptyState').classList.add('hidden');
-    if (!u) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa nạp được dữ liệu gốc.'; $('totalWords').textContent = 'Tổng số từ: 0'; return; }
+    if (!u) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa nạp được dữ liệu gốc.'; var twNoData = $('totalWords'); if (twNoData) twNoData.textContent = 'Tổng số từ: 0'; return; }
     if (isUnitLocked(u.key)) {
       var fallbackKey = firstUnlockedUnitKey(state.grade);
       if (fallbackKey && fallbackKey !== u.key) { selectUnit(fallbackKey); return; }
@@ -1655,12 +1653,12 @@
       renderPills();
       $('emptyState').classList.remove('hidden');
       $('emptyText').textContent = 'Chưa có Unit nào được mở khóa ở Khối này.';
-      $('totalWords').textContent = 'Tổng số từ: 0';
+      var twLocked = $('totalWords'); if (twLocked) twLocked.textContent = 'Tổng số từ: 0';
       return;
     }
     $('unitBadge').textContent = u.badge;
     $('unitTitleText').textContent = u.title;
-    $('totalWords').textContent = 'Tổng số từ: ' + u.words.length;
+    var twUnit = $('totalWords'); if (twUnit) twUnit.textContent = 'Tổng số từ: ' + u.words.length;
     var fb = $('filterReviewBtn'); if (fb) fb.textContent = (isUiEnglish() ? 'Needs Review (' : 'Cần ôn (') + Object.keys(marks).filter(function (k) { return marks[k] === 'review'; }).length + ')';
     updateStudentProgressSummary();
     if (!displayOrder.length) { $('emptyState').classList.remove('hidden'); $('emptyText').textContent = 'Chưa có thẻ nào trong Unit này.'; return; }
@@ -1931,7 +1929,7 @@
       state.grade = Number(e.target.value) || 8;
       selectUnit(firstUnlockedUnitKey(state.grade));
     });
-    $('shuffleBtn').addEventListener('click', function () { if (displayOrder.length) { shuffleArray(displayOrder); renderGrid(); } });
+    var shuffleBtnEl = $('shuffleBtn'); if (shuffleBtnEl) shuffleBtnEl.addEventListener('click', function () { if (displayOrder.length) { shuffleArray(displayOrder); renderGrid(); } });
     var resetBtn = $('resetBtn');
     if (resetBtn) resetBtn.addEventListener('click', function () { var u = currentUnit(); if (u) { displayOrder = u.words.slice(); renderGrid(); } });
     var hideBtn = $('hideMeaningBtn');
