@@ -267,11 +267,11 @@
   /* ===== Bottom actions: 3 nut cuoi bai cung 1 hang ngang (60s / Luu / Gui bai) ===== */
   .bottom-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 0}
   .bottom-actions .btn-challenge60,.bottom-actions .btn-save-progress,.bottom-actions .btn-submit-teacher{display:inline-flex;align-items:center;justify-content:center;width:100%;min-width:0;height:44px;min-height:44px;border-radius:12px;padding:0 6px;margin:0;font-size:13px;font-weight:600;white-space:nowrap}
-  .bottom-actions .btn-challenge60{background:linear-gradient(135deg, #f97316 0%, #f59e0b 100%);border:1px solid #f97316;color:#ffffff;box-shadow:0 4px 12px rgba(249, 115, 22, 0.28)}
-  .bottom-actions .btn-save-progress{background:#e0f2fe;border:1px solid #bae6fd;color:#0369a1;font-weight:600}
-  .bottom-actions .btn-submit-teacher{background:#f8fafc;border:1px solid #94a3b8;color:#1e293b;font-weight:600;box-shadow:none}
-  .bottom-actions .btn-submit-teacher.is-ready{background:#059669;border-color:#059669;color:#ffffff}
-  html[data-theme="amber"] .bottom-actions .btn-submit-teacher.is-ready{background:#059669;border-color:#059669;color:#ffffff}
+  .bottom-actions .btn-challenge60{background:#f97316;border:1px solid #f97316;color:#ffffff;font-weight:700;box-shadow:0 4px 12px rgba(249,115,22,.28)}
+  .bottom-actions .btn-save-progress{background:#f59e0b;border:1px solid #f59e0b;color:#ffffff;font-weight:700}
+  .bottom-actions .btn-submit-teacher{background:#ffffff;border:1px solid #059669;color:#065f46;font-weight:700;box-shadow:none}
+  .bottom-actions .btn-submit-teacher.is-completed,.bottom-actions .btn-submit-teacher.is-ready{background:#00b14f;border-color:#00b14f;color:#ffffff;font-weight:700}
+  html[data-theme="amber"] .bottom-actions .btn-submit-teacher.is-completed,html[data-theme="amber"] .bottom-actions .btn-submit-teacher.is-ready{background:#00b14f;border-color:#00b14f;color:#ffffff}
   .bottom-actions-msg{display:block;text-align:center;margin-top:8px;font-size:13px;font-weight:700;color:#047857}
 
 </style>
@@ -496,7 +496,7 @@
     var en = isUiEnglish();
     var saveBtn = $('saveProgressBtn'), sendBtn = $('submitTeacherBtn');
     if (saveBtn) saveBtn.textContent = en ? '💾 Save' : '💾 Lưu';
-    if (sendBtn) sendBtn.textContent = en ? '🚀 Send' : '🚀 Gửi bài';
+    if (sendBtn) sendBtn.textContent = sendBtn.classList.contains('is-completed') ? (en ? '✅ Completed' : '✅ Hoàn thành') : (en ? '🚀 Send' : '🚀 Gửi bài');
     var fAll = $('filterAllBtn');
     if (fAll) fAll.textContent = en ? 'All Words' : 'Tất cả';
     var good = $('instantGoodLabel'), grow = $('instantGrowLabel'), title = $('instantResultTitle');
@@ -1479,9 +1479,11 @@
   function syncSubmitReady() {
     var btn = $('submitTeacherBtn'); if (!btn) return;
     var u = currentUnit();
-    var ready = unitAllCardsMarked(u) || (!!submitConfirmedKey && submitConfirmedKey === unitKeyProgress(u));
-    btn.classList.toggle('is-ready', ready);
-    btn.setAttribute('aria-pressed', ready ? 'true' : 'false');
+    var done = !!submitConfirmedKey && submitConfirmedKey === unitKeyProgress(u);
+    btn.classList.toggle('is-completed', done);
+    btn.classList.remove('is-ready');
+    btn.textContent = done ? (isUiEnglish() ? '✅ Completed' : '✅ Hoàn thành') : (isUiEnglish() ? '🚀 Send' : '🚀 Gửi bài');
+    btn.setAttribute('aria-pressed', done ? 'true' : 'false');
   }
   // ====== XP + Streak + Thu thach 60 giay (declutter) ======
   var XP_KEY = 'henry_flashcard_xp_state', xpState = { xp: 0, streak: 0, lastDay: '', flipped: {} };
@@ -1794,6 +1796,18 @@
         + '<button type="button" class="mark-btn mastered' + (m === 'known' ? ' is-active' : '') + '" data-mark="known" aria-pressed="' + (m === 'known' ? 'true' : 'false') + '">✓ Mastered</button>'
         + '<button type="button" class="mark-btn review' + (m === 'review' ? ' is-active' : '') + '" data-mark="review" aria-pressed="' + (m === 'review' ? 'true' : 'false') + '">⚑ Review</button></div></div>';
       card.innerHTML = inner;
+      var enCard = isUiEnglish();
+      card.querySelectorAll('[data-record]').forEach(function (rb2) {
+        var sp = rb2.querySelector('span'); if (!sp) return;
+        var isSent = rb2.getAttribute('data-record') === 'sentence';
+        sp.textContent = enCard ? (isSent ? 'Record sentence' : 'Record') : (isSent ? 'Thu âm câu ví dụ' : 'Thu âm');
+        rb2.title = enCard ? (isSent ? 'Record sentence' : 'Record word') : (isSent ? 'Thu âm câu ví dụ' : 'Thu âm từ vựng');
+      });
+      card.querySelectorAll('.mark-btn.review').forEach(function (mb3) { mb3.textContent = enCard ? '⚑ Needs review' : '⚑ Cần ôn lại'; });
+      card.querySelectorAll('.badge-mark').forEach(function (bd) {
+        var lookup = function () { Array.prototype.forEach.call(bd.childNodes, function (n) { if (n.nodeType === 3) { if (bd.classList.contains('review')) n.textContent = enCard ? ' Needs review' : ' Cần ôn lại'; else if (!enCard) n.textContent = ' Đã nhớ'; else n.textContent = ' Mastered'; } }); };
+        lookup();
+      });
       var speakWordBtn = card.querySelector('[data-speak="word"]');
       var speakExBtn = card.querySelector('[data-speak="example"]');
       var slowBtn = card.querySelector('[data-speak-slow="word"]');
@@ -1873,6 +1887,7 @@
     var fb = buildEmpatheticFeedback();
     if (!fb) { setStatus('Chưa có Unit nào để nộp bài', 'error'); return; }
     pushSubmission(fb.avg, fb.stats);
+    submitConfirmedKey = unitKeyProgress(currentUnit()); syncSubmitReady();
     var rep = $('feedbackReportText'); if (rep) rep.value = fb.report;
     var en = isUiEnglish();
     var goodEl = $('instantGoodText'), growEl = $('instantGrowText'), card = $('instantResultCard');
@@ -2008,7 +2023,7 @@
     if (fAll) fAll.addEventListener('click', function () { app.filter = 'all'; refreshFilterBtns(); renderGrid(); });
     if (fRev) fRev.addEventListener('click', function () { app.filter = 'review'; refreshFilterBtns(); renderGrid(); });
     refreshFilterBtns(); refreshAdminUi(); refreshUnitLockLanguage();
-    document.querySelectorAll('[data-language-toggle]').forEach(function (btn) { btn.addEventListener('click', function () { setTimeout(function () { refreshUnitLockLanguage(); refreshHappyLabels(); renderPills(); }, 0); }); });
+    document.querySelectorAll('[data-language-toggle]').forEach(function (btn) { btn.addEventListener('click', function () { setTimeout(function () { refreshUnitLockLanguage(); refreshHappyLabels(); renderPills(); renderGrid(); syncSubmitReady(); }, 0); }); });
     var admBtn = $('adminLockBtn'); if (admBtn) admBtn.addEventListener('click', toggleAdmin);
     var addBtn = $('addCardBtn'); if (addBtn) addBtn.addEventListener('click', function () { openAdminModal(null); });
     var pinBtn = $('changePinBtn'); if (pinBtn) pinBtn.addEventListener('click', changeAdminPin);
