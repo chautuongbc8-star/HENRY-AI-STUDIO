@@ -39,3 +39,9 @@
 3. **Recap & Xuất bản Series Video Hành Trình Dự Án:** Tổng hợp tư liệu từ khi khởi tạo, các lần tái thiết kiến trúc cho đến bản vận hành hoàn chỉnh để demo cộng đồng.
 4. **Đồng bộ countdown Live Class đa thiết bị:** hiện đồng bộ qua `localStorage` (cùng máy/tab); nâng cấp lên đồng bộ đa máy qua cloud khi có hạ tầng.
 5. **Flashcard legacy cleanup:** sau khi ổn định, gỡ hẳn panel legacy + các hàm phụ thuộc (`autoPronTip`/`autoGrammar`/`syllablesOf`) khi không còn dùng.
+
+## 5. QUY CHUẨN KHUNG VÀNG HỌC VIÊN (STUDENT GOLDEN FRAME — LOCKED)
+- **Trạng thái chính thức:** `index.html` và `03-CONG-CU-GIANG-DAY/Henry-Flashcard-App.html` là **STUDENT GOLDEN FRAME (KHUNG CHUẨN HỌC VIÊN — ĐÃ KHÓA BỐ CỤC)**. Mốc an toàn: Git tag `v1.0-flashcard-golden-frame` trên nhánh `main`.
+- **Nguyên tắc bất biến 1 — Khóa bố cục:** Tuyệt đối không phá vỡ bố cục, khoảng cách, thanh điều hướng đáy 4 cột đều nhau (`Flashcard`, `Dictation`, `Exam`, `Live Class`) và cấu trúc đã khóa của `Henry-Flashcard-App.html` & `index.html` trong mọi phiên làm việc sau; chỉ thay đổi nội dung/dữ liệu bài học bên trong khung, không tự ý viết lại CSS/layout.
+- **Nguyên tắc bất biến 2 — Đổi tone linh hoạt, giữ Bộ Ba Sắc Màu:** Hỗ trợ đổi linh hoạt 2 tone màu chủ đạo từ Tổng Hành Dinh (`Cam Nóng #f97316` cho Nội bộ / `Xanh Ngọc Bích #059669` cho Đối ngoại) trong khi vẫn giữ nguyên Bộ Ba Sắc Màu Thương Hiệu (`Cam #f97316` · `Vàng #f59e0b` · `Xanh Ngọc Bích #00b14f`) cho cụm 3 nút hành động cuối bài.
+- **Nguyên tắc bất biến 3 — Kế thừa cho các tab tiếp theo:** Các tab tiếp theo (`Dictation`, `Exam`, `Live Class`) khi tinh chỉnh phải kế thừa đúng tỷ lệ khung hình, mật độ thoáng đãng và chuẩn ngôn ngữ 1 chiều `VI | EN` của Khung Vàng này.
