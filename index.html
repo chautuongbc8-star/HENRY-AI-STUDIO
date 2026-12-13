@@ -920,6 +920,16 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
   body.client-unlocked #client-mobile-dock .pd-btn.active,body.unlocked #client-mobile-dock .pd-btn.active{background:#059669 !important;color:#ffffff !important;border-color:#059669 !important;border-radius:10px !important}
   body.client-unlocked #client-mobile-dock .pd-btn:not(.active),body.unlocked #client-mobile-dock .pd-btn:not(.active){background:#ffffff !important;color:#334155 !important}
 }
+/* ===== Ultra-slim shell banner + bottom-dock active color sync theo data-theme (amber #f97316 / emerald #059669) — override cuoi stylesheet ===== */
+.topbar{height:48px!important;min-height:48px!important;padding:0 14px!important}
+.bespoke-banner{margin:6px 14px 0!important;padding:4px 10px!important;font-size:11px!important}
+.content{padding-top:18px!important}
+.client-glassbar-stars{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:900;border:1px solid #fcd34d}
+.client-glassbar-stars[hidden]{display:none!important}
+html[data-theme="amber"] #client-mobile-dock .pd-btn.active,html[data-theme="amber"] #pearlDock .pd-btn.active,html[data-theme="amber"] .sidebar .nav-button.active,html[data-theme="amber"] .order-ready-chip.is-active{background:#f97316!important;border-color:#f97316!important;color:#ffffff!important}
+html[data-theme="emerald"] #client-mobile-dock .pd-btn.active,html[data-theme="emerald"] #pearlDock .pd-btn.active,html[data-theme="emerald"] .sidebar .nav-button.active,html[data-theme="emerald"] .order-ready-chip.is-active{background:#059669!important;border-color:#059669!important;color:#ffffff!important}
+@media (max-width:768px){body.clean-client-view .module-shell,body.client-unlocked .module-shell,body.unlocked .module-shell{height:calc(100dvh - 110px)!important;min-height:calc(100vh - 110px)!important}body.clean-client-view .module-shell iframe.module-frame,body.clean-client-view .module-frame,body.clean-client-view .embed-frame,body.client-unlocked .module-shell iframe.module-frame,body.client-unlocked .module-frame,body.client-unlocked .embed-frame,body.unlocked .module-shell iframe.module-frame,body.unlocked .module-frame,body.unlocked .embed-frame{height:calc(100dvh - 110px)!important;min-height:calc(100vh - 110px)!important}}
+
 </style>
 </head>
 <body>
@@ -999,7 +1009,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
 
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
-        <div class="client-glassbar-left"><span class="client-glassbar-hello" id="clientGlassbarHello"></span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span></div>
+        <div class="client-glassbar-left"><span class="client-glassbar-hello" id="clientGlassbarHello"></span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
       <header class="topbar">
@@ -1289,6 +1299,41 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       const file = (button.dataset.module || "").toLowerCase();
       return Object.keys(bespokeModFiles).find(k => bespokeModFiles[k].toLowerCase() === file) || "";
     }
+    function henryStudentStarTotal(name) {
+      try {
+        const key = String(name || "").trim();
+        if (!key) return 0;
+        const map = JSON.parse(localStorage.getItem("henry_student_stars") || "{}");
+        if (map && typeof map === "object" && !Array.isArray(map) && map[key] !== undefined) return parseInt(map[key], 10) || 0;
+      } catch (e) {}
+      try {
+        const raw = localStorage.getItem("henry_users_db");
+        const db = raw ? JSON.parse(raw) : null;
+        const users = Array.isArray(db) ? db : (db && Array.isArray(db.users) ? db.users : []);
+        const hit = users.find(u => u && (u.name || "") === key);
+        return hit && hit.stars !== undefined ? (parseInt(hit.stars, 10) || 0) : 0;
+      } catch (e) { return 0; }
+    }
+    function henrySyncClientStars(added) {
+      try {
+        const st = readBespokeState();
+        const external = st.mode !== "commander";
+        const who = st.name || bespokePersonaLabels[st.mode] || st.mode || "";
+        const total = henryStudentStarTotal(who);
+        const chip = document.getElementById("clientGlassbarStars");
+        const totalEl = document.getElementById("clientGlassbarStarTotal");
+        if (totalEl) totalEl.textContent = String(total);
+        if (chip) chip.hidden = !(external && total > 0);
+        const n = parseInt(added, 10) || 0;
+        if (n > 0) {
+          const msg = document.documentElement.lang === "en"
+            ? ("✨ +" + n + " star(s) recorded to your student profile! Total: ⭐ " + total)
+            : ("✨ +" + n + " Ngôi sao đã được ghi nhận vào Hồ sơ học viên của bạn! Tổng: ⭐ " + total);
+          try { showToast(msg); } catch (e) {}
+        }
+      } catch (e) {}
+      return 0;
+    }
     function syncClientGlassbar(state) {
       const bar = document.getElementById("clientGlassbar");
       if (!bar) return;
@@ -1301,7 +1346,23 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:#059
       if (helloEl) helloEl.textContent = external ? ((isEn ? "Hello, " : "Xin chào, ") + who) : "";
       if (badgeEl) badgeEl.textContent = external ? bespokeTierLabel(state.tier) : "";
       if (badgeEl) badgeEl.hidden = !external;
+      try { henrySyncClientStars(0); } catch (e) {}
     }
+    window.addEventListener("storage", (event) => {
+      try {
+        if (event.key === "henry_student_stars" || event.key === "henry_users_db") henrySyncClientStars(0);
+      } catch (e) {}
+    });
+    window.addEventListener("message", (event) => {
+      try {
+        const d = event.data;
+        if (!d || typeof d !== "object") return;
+        if (String(d.type || d.event || "") !== "henry:score-stars-awarded") return;
+        const frame = document.getElementById("moduleFrame");
+        if (frame && frame.contentWindow && event.source !== frame.contentWindow) return;
+        henrySyncClientStars(parseInt(d.starsAwarded, 10) || 0);
+      } catch (e) {}
+    });
     function applyBespokeSidebar() {
       const state = readBespokeState();
       const external = state.mode !== "commander";

@@ -222,6 +222,23 @@
     .gram-row{font-size:12px}
     .vcard{padding:12px}
   }
+  /* ===== Ultra-slim brand banner: 1 hang ngang ===== */
+  header .header-inner{padding:6px 14px!important;gap:8px!important}
+  .henry-brand-logo{width:32px!important;height:32px!important}
+  .title-group>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .title-group h1{font-size:16px!important}
+  .title-group p{margin:0!important;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d1fae5}
+  .title-group .subtitle,.title-group div>p:last-child{display:none!important}
+  .tts-bar{padding:5px 8px!important;gap:6px!important;border-radius:10px!important}
+  main.wrap{padding-top:8px!important}
+  .star-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-size:13px;font-weight:900}
+  .challenge-win{margin:16px 0;padding:20px;border:2px solid #fcd34d;border-radius:16px;background:linear-gradient(135deg,#fffbeb,#ecfdf5);text-align:center;box-shadow:0 10px 30px rgba(217,119,6,.18)}
+  .challenge-win .win-stickers{font-size:34px;line-height:1.2;letter-spacing:.15em}
+  .challenge-win h3{margin:8px 0 6px;font-size:20px;color:#92400e}
+  .challenge-win p{margin:6px 0;font-size:14px;font-weight:700;color:#334155}
+  .challenge-win .win-star-note{font-size:15px;font-weight:900;color:#b45309}
+  .challenge-win .win-star-note{display:inline-block;padding:7px 14px;border-radius:999px;background:#fef3c7;border:1px solid #fcd34d;margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -317,6 +334,7 @@
   <section class="streak-bar" aria-label="Streak and XP">
     <span class="xp-chip">⭐ XP <b id="xpTotal">0</b></span>
     <span class="streak-chip">🔥 Streak <b id="streakCount">0</b> ngày</span>
+    <span class="star-chip" id="studentStarChip" title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="studentStarTotal">0</b> Ngôi sao</span>
     <span id="streakMsg" style="font-size:13px;font-weight:800;color:#065f46" role="status" aria-live="polite">Lật thẻ, đánh dấu Mastered để nhận XP!</span>
     <button type="button" id="startChallenge60Btn" class="btn-challenge60">⏱ Thử thách 60 giây</button>
   </section>
@@ -330,6 +348,13 @@
     <div class="challenge-opts" id="challengeOpts"></div>
     <div class="challenge-meta"><span id="challengeScore">Đúng: 0 · Sai: 0</span><span id="challengeMsg" role="status" aria-live="polite"></span>
       <button type="button" id="stopChallengeBtn" class="btn btn-light">Dừng thử thách</button></div>
+  </section>
+  <section id="challengeWinCard" class="challenge-win hidden" aria-live="polite">
+    <div class="win-stickers" aria-hidden="true">🌟 🏆 🔥</div>
+    <h3 id="challengeWinTitle">🎉 Thử thách 60 giây hoàn thành!</h3>
+    <p id="challengeWinScore"></p>
+    <p id="challengeWinPraise"></p>
+    <div><span class="win-star-note" id="challengeWinStarNote"></span></div>
   </section>
   <section id="cardGrid" class="grid3" aria-live="polite" aria-label="Thẻ từ vựng"></section>
   <div id="emptyState" class="empty-state hidden" style="margin-top:18px">
@@ -1392,6 +1417,38 @@
     if (xp) xp.textContent = String(xpState.xp | 0);
     if (st) st.textContent = String(xpState.streak | 0);
     if (m && msg) m.textContent = msg;
+    renderStarBadge();
+  }
+  function readStarMap() { try { var m = JSON.parse(localStorage.getItem('henry_student_stars') || '{}'); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; } catch (e) { return {}; } }
+  function totalStarsFor(name) { var m = readStarMap(); var v = parseInt(m[name], 10); return isNaN(v) ? 0 : v; }
+  function renderStarBadge() { var el = $('studentStarTotal'); if (el) el.textContent = String(totalStarsFor(currentStudentName())); }
+  function awardStars60(starsAwarded, pct) {
+    var name = currentStudentName();
+    var add = Math.max(0, parseInt(starsAwarded, 10) || 0);
+    var map = readStarMap();
+    var total = (parseInt(map[name], 10) || 0) + add;
+    if (add > 0) { map[name] = total; try { localStorage.setItem('henry_student_stars', JSON.stringify(map)); } catch (e) {} }
+    try {
+      var rawDb = localStorage.getItem('henry_users_db');
+      var db = rawDb ? JSON.parse(rawDb) : { users: [] };
+      var users = Array.isArray(db) ? db : (Array.isArray(db.users) ? db.users : []);
+      var hit = null;
+      for (var i = 0; i < users.length; i++) { if (users[i] && (users[i].name || '') === name) { hit = users[i]; break; } }
+      if (hit) { hit.stars = total; hit.lastActivityAt = new Date().toISOString(); }
+      else if (name && name !== 'Học viên') { users.push({ name: name, stars: total, role: 'student', lastActivityAt: new Date().toISOString() }); }
+      localStorage.setItem('henry_users_db', JSON.stringify(Array.isArray(db) ? users : { users: users }));
+    } catch (e) {}
+    renderStarBadge();
+    var card = $('challengeWinCard');
+    var scoreEl = $('challengeWinScore'), praiseEl = $('challengeWinPraise'), noteEl = $('challengeWinStarNote');
+    var totalQ = chRight + chWrong;
+    if (scoreEl) scoreEl.textContent = 'Đúng ' + chRight + '/' + totalQ + ' câu · Chính xác ' + pct + '% · Tốc độ: ' + chRight + ' câu đúng trong 60 giây';
+    if (praiseEl) praiseEl.textContent = pct >= 85 ? '🌟 🏆 Siêu tốc độ! Em chinh phục thử thách như một tuyển thủ thực thụ!' : (pct >= 50 ? '🎯 👏 Rất tốt! Em đang tăng tốc đều và rất tự tin!' : '🚀 👏 Khởi động tốt! Cứ luyện thêm vài lượt là tốc độ sẽ bùng nổ!');
+    if (noteEl) noteEl.textContent = add > 0 ? ('✨ +' + add + ' Ngôi sao đã được ghi nhận vào Hồ sơ học viên của bạn! · Tổng: ⭐ ' + total) : '💪 Hãy thử lại ngay để nhận ⭐ Ngôi sao đầu tiên nhé!';
+    if (card) { card.classList.remove('hidden'); try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+    renderXpBar(add > 0 ? ('✨ +' + add + ' ⭐ Ngôi sao đã được ghi nhận vào Hồ sơ học viên!') : '⏱ Hết giờ! Đúng ' + chRight + ' · Sai ' + chWrong);
+    try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'henry:score-stars-awarded', studentName: name, starsAwarded: add, totalStars: total, correct: chRight, wrong: chWrong, pct: pct, module: 'Flashcard' }, '*'); } catch (e) {}
+    return total;
   }
   function awardXp(n, msg) { touchStreak(false); xpState.xp = (xpState.xp | 0) + n; saveXpState(); renderXpBar(msg || ('+ ' + n + ' XP — tuyệt lắm!')); }
   function awardFlipXp(w) {
@@ -1442,6 +1499,7 @@
     stopChallenge60(true);
     chRight = 0; chWrong = 0; chLeft = 60; chCurrent = null;
     var p = $('challengePanel'); if (p) p.classList.remove('hidden');
+    var win0 = $('challengeWinCard'); if (win0) win0.classList.add('hidden');
     var sc0 = $('challengeScore'); if (sc0) sc0.textContent = 'Đúng: 0 · Sai: 0';
     var tm = $('challengeTimer'); if (tm) tm.textContent = '60';
     nextChallengeQuestion();
@@ -1450,9 +1508,12 @@
       var t = $('challengeTimer'); if (t) t.textContent = String(Math.max(0, chLeft));
       if (chLeft <= 0) {
         stopChallenge60(true);
-        renderXpBar('⏱ Hết giờ! Đúng ' + chRight + ' · Sai ' + chWrong + ' — tuyển thủ 60 giây!');
-        pushSubmission(null, 'Challenge60s Unit ' + (u.badge || u.key) + ': đúng ' + chRight + ', sai ' + chWrong);
-        setStatus('Thử thách 60 giây kết thúc — Đúng: ' + chRight + ' · Sai: ' + chWrong, '');
+        var chTotal = chRight + chWrong;
+        var chPct = chTotal ? Math.round(chRight * 100 / chTotal) : 0;
+        var chStars = chTotal > 0 ? (chPct >= 85 ? 2 : 1) : 0;
+        awardStars60(chStars, chPct);
+        pushSubmission(chPct, 'Challenge60s Unit ' + (u.badge || u.key) + ': đúng ' + chRight + ', sai ' + chWrong + ' (' + chPct + '%) · +' + chStars + ' ⭐');
+        setStatus('Thử thách 60 giây kết thúc — Đúng: ' + chRight + ' · Sai: ' + chWrong + ' (' + chPct + '%)', '');
       }
     }, 1000);
     if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1919,6 +1980,7 @@
     window.addEventListener('storage', function (e) {
       if (e.key === API_KEY || e.key === VOICE_KEY) syncTtsFromStorage();
       if (e.key === 'henry_ui_lang') { refreshUnitLockLanguage(); renderPills(); renderGrid(); }
+      if (e.key === 'henry_student_stars' || e.key === 'henry_users_db') renderStarBadge();
     });
     $('cardGrid').addEventListener('keydown', function (e) {
       var card = e.target.closest ? e.target.closest('.vcard') : null;
