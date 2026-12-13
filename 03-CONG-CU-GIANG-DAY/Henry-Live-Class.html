@@ -121,9 +121,14 @@ html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--bran
 .role-switch button{border:0;border-radius:999px;padding:7px 14px;font-size:11px;font-weight:800;background:transparent;color:#475569;cursor:pointer}
 .role-switch button.active{background:var(--brand-main);color:#fff}
 .role-note{font-size:11px;color:#64748b;font-weight:700}
-body.student-mode .hero,body.student-mode #recordCard,body.student-mode #sessionsCard,body.student-mode #breakoutCard,body.student-mode .timer-controls,body.student-mode #relayBtnWrap,body.student-mode #relayHint{display:none!important}
+body.student-mode .hero,body.student-mode #recordCard,body.student-mode #sessionsCard,body.student-mode #breakoutCard,body.student-mode .timer-controls,body.student-mode #relayBtnWrap,body.student-mode #relayHint,body.student-mode .role-bar,body.student-mode #joinLiveBtn,body.student-mode #preOpenNextBtn,body.student-mode #alert10{display:none!important}
 body.student-mode .grid{grid-template-columns:1fr}
 body.student-mode .timer-card{grid-column:span 12}
+/* Live Connection Spotlight (hoc vien): the diem nhan sang trong — den LIVE + countdown + 1 nut ket noi duy nhat */
+body.student-mode .timer-card{border:2px solid var(--brand-main)!important;box-shadow:0 18px 44px rgba(5,150,105,.18);text-align:center;padding:28px 22px}
+body.student-mode .timer-card .card-title,body.student-mode .timer-card .timer-sub{text-align:center}
+body.student-mode .timer-display{font-size:clamp(44px,9vw,72px);font-weight:900;color:var(--brand-deep);font-variant-numeric:tabular-nums;line-height:1.05}
+body.student-mode .student-join{background:linear-gradient(90deg,var(--brand-main),var(--brand-bright))!important;color:#fff!important;border:0;box-shadow:0 10px 26px rgba(5,150,105,.35)}
 .live-student-head{display:none}
 body.student-mode .live-student-head{display:block;text-align:center;margin-bottom:10px}
 .live-dot{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-weight:900;font-size:12px;letter-spacing:.08em}

@@ -127,6 +127,7 @@
   .role-note{font-size:11px;color:#64748b;font-weight:700}
   body.student-mode main{grid-template-columns:1fr}
   body.student-mode .controls{display:none!important}
+  body.student-mode .role-bar{display:none!important}
   body.student-mode .preview-head p{display:none}
   .student-shell{max-width:860px;margin:0 auto}
   .student-wait,.student-result{padding:26px;border:1px dashed #cbd5e1;border-radius:14px;background:#f8fafc;text-align:center}
@@ -829,7 +830,7 @@ Rewrite: “I last saw him two years ago.” (for) | Đáp án: I have not seen 
         + "<p>" + (studentIsEn()
           ? "Duration: " + duration + " minutes · Code " + (generatedPapers[0] ? generatedPapers[0].code : "101") + ". Press Start when your teacher says go. The countdown starts immediately."
           : "Thời gian làm bài: " + duration + " phút · Mã đề " + (generatedPapers[0] ? generatedPapers[0].code : "101") + ". Bấm Bắt đầu khi giáo viên ra hiệu. Đồng hồ đếm ngược chạy ngay.") + "</p>"
-        + '<button type="button" class="student-start" id="studentStartBtn">' + (studentIsEn() ? "Start Exam" : "Bắt Đầu Thi · Start Exam") + "</button>"
+        + '<button type="button" class="student-start" id="studentStartBtn">' + (studentIsEn() ? "Start Exam" : "Bắt Đầu Thi") + "</button>"
         + "</div></div>";
       const btn = document.getElementById("studentStartBtn");
       if (btn) btn.addEventListener("click", startStudentExam);

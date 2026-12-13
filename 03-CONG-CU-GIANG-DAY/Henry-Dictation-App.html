@@ -176,6 +176,14 @@
     footer{display:none!important}
     #exportDataBtn{display:none!important}
     #ttsSettingsBtn{display:none!important}
+    /* ===== 2-in-1: don trong toi da phia tren — an thanh cau hinh API key/giong doc (van giu DOM de TTS doc key localStorage), chi giu nut VI | EN ===== */
+    .tts-bar label[for="elevenApikeyInput"],#elevenApikeyInput,#clearApiKeyBtn,#elevenVoiceselect,.tts-bar label[for="elevenVoiceselect"],#ttsSettingsPanel{display:none!important}
+    .tts-bar{gap:6px}
+    /* Hang nut cot loi 1 hang gon: Nghe mau | Record | Input | Save-Submit (CSS thuan, khong doi handler) */
+    .play-buttons{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto}
+    .play-buttons .btn-play-big{flex:1 1 0;min-width:0;white-space:nowrap}
+    .action-bar{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto}
+    .action-bar .btn{flex:0 0 auto;white-space:nowrap}
     /* ===== Instant Dictionary popover ===== */
     #dictPopover{position:fixed;z-index:90;width:min(320px,calc(100vw - 16px));max-height:70vh;overflow:auto;padding:12px 14px;border:2px solid var(--brand-main);border-radius:14px;background:#fff;box-shadow:0 16px 40px rgba(15,23,42,.25);font-size:14px;line-height:1.5;color:#1e293b}
     #dictPopover[hidden]{display:none!important}
@@ -1820,7 +1828,7 @@
 
     renderTabs();
     renderSentence();
-    // ===== Instant Dictionary: dblclick/tap word in answer/hint/script/result -> popover (data-vocab.js) =====
+    // ===== Instant Dictionary: CHAM-1-LAN vao tu trong dap an/goi y/full-script/ket qua -> popover IPA + POS + nghia VI + phat am (data-vocab.js) =====
     (function initInstantDictionary() {
       const dict = {};
       function addEntry(e) {
@@ -1934,22 +1942,32 @@
         } catch (e) {}
         return '';
       }
-      let lastTapAt = 0, lastTapWord = '';
+      function wordAtPoint(zone, clientX, clientY) {
+        try {
+          let pos = null;
+          if (document.caretPositionFromPoint) pos = document.caretPositionFromPoint(clientX, clientY);
+          else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(clientX, clientY); if (r) pos = { offsetNode: r.startContainer, offset: r.startOffset }; }
+          if (pos && pos.offsetNode && zone.contains(pos.offsetNode)) {
+            const text = String(pos.offsetNode.textContent || '');
+            let i = Math.min(pos.offset, text.length);
+            const isWordChar = (ch) => /[A-Za-z0-9'-]/.test(ch);
+            if (i >= text.length || !isWordChar(text[i] || '')) { let j = i - 1; while (j >= 0 && !isWordChar(text[j])) j--; i = j + 1; }
+            let a = i; while (a > 0 && isWordChar(text[a - 1])) a--;
+            let b = i; while (b < text.length && isWordChar(text[b])) b++;
+            if (b > a) return text.slice(a, b);
+          }
+        } catch (e) {}
+        return '';
+      }
       const zones = ['correctText', 'hintBox', 'fullScriptBox', 'diffOutput', 'coachPanel']
         .map((id) => document.getElementById(id)).filter(Boolean);
       zones.forEach((zone) => {
-        zone.addEventListener('dblclick', (ev) => {
-          ev.preventDefault();
-          const selText = selectedTextIn(zone);
-          const tail = String((ev.target && ev.target.textContent) || '').trim().split(/\s+/).pop() || '';
-          const w = selText || tail;
-          if (w) handleWord(w, zone);
-        });
         zone.addEventListener('click', (ev) => {
-          const now = Date.now();
-          const w = String((ev.target && ev.target.textContent) || '').trim().split(/\s+/).pop() || '';
-          if (w && w === lastTapWord && now - lastTapAt < 450) { handleWord(w, zone); lastTapAt = 0; lastTapWord = ''; }
-          else { lastTapAt = now; lastTapWord = w; }
+          if (ev.target && (ev.target.closest && ev.target.closest('button,a,input,textarea,select'))) return;
+          const selText = selectedTextIn(zone);
+          const tapped = wordAtPoint(zone, ev.clientX, ev.clientY);
+          const w = selText || tapped;
+          if (w) handleWord(w, zone);
         });
       });
       document.addEventListener('click', (ev) => {

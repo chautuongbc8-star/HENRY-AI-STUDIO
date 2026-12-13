@@ -144,6 +144,7 @@
   .coach-btn:disabled{opacity:.45;cursor:not-allowed}
   .vcard.hide-mode:not(.open) .concealable{filter:blur(7px);opacity:.3;pointer-events:none;user-select:none}
   /* Declutter: Pronunciation & Grammar micro-tabs removed — flip-card thi tu vung thuan tuy */
+  .micro-panel,.micro-tabs{display:none!important}
   .flip-inner{transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-style:preserve-3d;position:relative}
   .vcard.open .flip-inner{transform:rotateY(180deg)}
   .flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -1641,15 +1642,7 @@
         + '<button type="button" class="slow-btn" data-speak-slow="word" title="Nghe chậm 0.65x">' + SVG_SLOW + '<span>0.65x</span></button>'
         + '<button type="button" class="speaker" data-speak="word" title="Play Native" aria-label="Nghe phát âm ' + escAttr(w.word) + '">' + SVG_SPEAKER + '</button></div>'
         + '<div class="coach-panel hidden" data-coach="word" aria-live="polite"></div></div>';
-      var gNote = autoGrammar(w, u);
-      var gParts = gNote.split(/\s+(?=Ví dụ:|— lưu ý:)/);
-      var gRule = gParts[0] || gNote;
-      var gEx = (gNote.match(/Ví dụ:\s*"[^"]*"/) || ['Ví dụ: "' + (w.example || '') + '"'])[0];
-      var gTip = (gNote.match(/— lưu ý:.*$/) || ['— lưu ý: giữ đúng cấu trúc, không thêm “the” khi không cần.'])[0];
-      inner += '<div class="micro-panel hidden" data-micro-panel="gram">'
-        + '<div class="gram-row"><span class="gram-lbl">Cấu trúc / Pattern</span><div class="gram-pattern">' + escHtml(gRule) + '</div></div>'
-        + '<div class="gram-row"><span class="gram-lbl">Ví dụ chuẩn / Example</span>' + escHtml(gEx) + '</div>'
-        + '<div class="gram-row"><span class="gram-lbl">Mẹo tránh lỗi sai / Quick Tip</span><div class="gram-tip">' + escHtml(gTip) + '</div></div></div>';
+      /* Declutter: bo panel Grammar/Pronunciation khoi mat sau the — Flashcard chi con lat the tu vung sieu toc */
       inner += '<div class="card-actions">'
         + '<button type="button" class="rec-btn" data-record="sentence" title="Record câu ví dụ — Ghi âm đọc cả câu ví dụ" aria-label="Ghi âm câu ví dụ">' + SVG_MIC + '<span>Record câu ví dụ</span></button>'
         + '<button type="button" class="mark-btn mastered' + (m === 'known' ? ' is-active' : '') + '" data-mark="known" aria-pressed="' + (m === 'known' ? 'true' : 'false') + '">✓ Mastered</button>'
