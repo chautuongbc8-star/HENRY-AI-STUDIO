@@ -590,10 +590,10 @@
       .vault-field-file, .vault-field-url, .vault-field-title, .vault-field-grade, .vault-field-audience, .vault-field-category, .vault-field-note, .vault-field-submit { grid-column: span 12; }
       .vault-tools { grid-template-columns: 1fr; }
     }
-  /* Complementary Contrast Pairing: amber UI (Internal) -> Emerald logo #059669 | emerald UI (External) -> Warm Amber logo #f97316 */
-:root{--logo-fill:#f97316;--brand-deep:#064e3b;--brand-main:#059669;--brand-bright:#10b981;--brand-hover:#047857;--brand-tint:#ecfdf5;--brand-soft:#d1fae5;--brand-text:#065f46}
-html[data-theme="amber"],body[data-theme="amber"]{--logo-fill:#059669;--brand-deep:#9a3412;--brand-main:#ea580c;--brand-bright:#f97316;--brand-hover:#c2410c;--brand-tint:#fff7ed;--brand-soft:#ffedd5;--brand-text:#9a3412}
-html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#f97316;--brand-deep:#064e3b;--brand-main:#059669;--brand-bright:#10b981;--brand-hover:#047857;--brand-tint:#ecfdf5;--brand-soft:#d1fae5;--brand-text:#065f46}
+  /* Unified Brand-Tone Sync: amber UI (Internal) -> Warm Amber logo #f97316 | emerald UI (External) -> Emerald logo #059669 */
+:root{--logo-fill:#059669;--brand-deep:#064e3b;--brand-main:#059669;--brand-bright:#10b981;--brand-hover:#047857;--brand-tint:#ecfdf5;--brand-soft:#d1fae5;--brand-text:#065f46}
+html[data-theme="amber"],body[data-theme="amber"]{--logo-fill:#f97316;--brand-deep:#9a3412;--brand-main:#ea580c;--brand-bright:#f97316;--brand-hover:#c2410c;--brand-tint:#fff7ed;--brand-soft:#ffedd5;--brand-text:#9a3412}
+html[data-theme="emerald"],body[data-theme="emerald"]{--logo-fill:#059669;--brand-deep:#064e3b;--brand-main:#059669;--brand-bright:#10b981;--brand-hover:#047857;--brand-tint:#ecfdf5;--brand-soft:#d1fae5;--brand-text:#065f46}
 .brand-name{color:var(--brand-bright)!important}
 .hero-luxury{border-color:var(--brand-main)!important}
 .hero-luxury-badge{border-color:var(--brand-bright)!important;background:var(--brand-main)!important;color:#fff!important}
