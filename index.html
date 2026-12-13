@@ -2015,7 +2015,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function shortNavLabel(name) {
       const raw = String(name || "").trim();
       const map = [
-        [/flashcard/i, "Flashcard"], [/dictation/i, "Dictation"], [/student|tracker|personal/i, "Student"],
+        [/flashcard/i, "Flashcard"], [/dictation/i, document.documentElement.lang === "en" ? "Speaking" : "Luyện nói"], [/student|tracker|personal/i, "Student"],
         [/exam/i, "Exam"], [/kahoot|arena/i, "Arena"], [/steam/i, "STEAM"], [/live/i, "Live"],
         [/resource|vault/i, "Vault"], [/overview|home|tổng quan/i, "Overview"]
       ];
@@ -3072,7 +3072,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     }
 
     function bespokeOrderEntries(state) {
-      const shortLabels = { flashcard: "Flashcard", dictation: "Dictation", student: "Student", exam: "Exam Generator", arena: "Arena", steam: "STEAM Lab", live: "Live Class" };
+      const henryDockIsEn = document.documentElement.lang === "en";
+      const shortLabels = { flashcard: henryDockIsEn ? "Flashcard" : "Thẻ từ", dictation: henryDockIsEn ? "Speaking" : "Luyện nói", student: "Student", exam: henryDockIsEn ? "Exam Generator" : "Kiểm tra", arena: "Arena", steam: "STEAM Lab", live: henryDockIsEn ? "Live Class" : "Lớp học" };
       return bespokeAllMods.filter(key => bespokeModFiles[key] && state.mods.includes(key)).map(key => {
         const file = bespokeModFiles[key];
         const mod = availableModules.find(m => m.file.toLowerCase() === file.toLowerCase()) || {};
@@ -5020,7 +5021,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const entries = henryDockEntries();
       if (gated || !entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show"); return; }
       const isEn = document.documentElement.lang === "en";
-      const mobileShortLabels = { flashcard: "Flashcard", dictation: "Dictation", steam: "STEAM", live: "Live Class", arena: "Arena", exam: "Exam", resources: "Vault", student: "Students" };
+      const mobileShortLabels = { flashcard: isEn ? "Flashcard" : "Thẻ từ", dictation: isEn ? "Speaking" : "Luyện nói", steam: "STEAM", live: isEn ? "Live Class" : "Lớp học", arena: "Arena", exam: isEn ? "Exam" : "Kiểm tra", resources: "Vault", student: "Students" };
       const isMobileDock = window.matchMedia("(max-width:768px)").matches;
       const dockLabel = (e) => isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge;
       dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file ? " active" : ""}" data-pd-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}">${escapeHtml(dockLabel(e))}</button>`).join("");
