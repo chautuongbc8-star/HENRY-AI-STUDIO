@@ -4614,7 +4614,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         } catch (e) {}
         return `&mode=${role}`;
       })();
-      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${/dictation/i.test(String(file || "")) ? "20261213-dict2" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
+      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${/dictation/i.test(String(file || "")) ? "20261213-rebuild4" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
       const clientBar = isClientSandboxActive() ? (() => {
         const sb2 = readBespokeState();
         const entries2 = bespokeOrderEntries(sb2);
