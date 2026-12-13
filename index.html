@@ -941,6 +941,10 @@ html[data-theme="emerald"] #client-mobile-dock{border-color:rgba(5,150,105,0.18)
 #client-mobile-dock .pd-btn:not(.active){background:transparent!important;color:#334155!important}
 html[data-theme="amber"] #client-mobile-dock .pd-btn.active{background:#f97316!important;border-color:#f97316!important;color:#ffffff!important}
 html[data-theme="emerald"] #client-mobile-dock .pd-btn.active{background:#059669!important;border-color:#059669!important;color:#ffffff!important}
+/* ===== Balanced bottom dock: moi o nut bang nhau tuyet doi, nhan Live Class day du ===== */
+body.client-unlocked #client-mobile-dock,body.unlocked #client-mobile-dock,#client-mobile-dock.show{box-sizing:border-box!important;width:calc(100% - 24px)!important;max-width:520px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;gap:6px!important;overflow-x:hidden!important;overflow-y:hidden!important}
+body.client-unlocked #client-mobile-dock .pd-btn,body.unlocked #client-mobile-dock .pd-btn,#client-mobile-dock.show .pd-btn{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-size:12px!important;font-weight:600!important;white-space:nowrap!important;padding:0 4px!important;height:40px!important;min-height:40px!important;border-radius:11px!important;min-width:0!important;width:auto!important;max-width:none!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #client-mobile-dock.dock-overflow .pd-btn,#client-mobile-dock.show.dock-overflow .pd-btn{flex:none!important;width:auto!important;min-width:0!important;max-width:none!important}
 
 </style>
 </head>
@@ -4878,11 +4882,11 @@ html[data-theme="emerald"] #client-mobile-dock .pd-btn.active{background:#059669
       const entries = henryDockEntries();
       if (gated || !entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show"); return; }
       const isEn = document.documentElement.lang === "en";
-      const mobileShortLabels = { flashcard: "Flashcard", dictation: "Dictation", steam: "STEAM", live: "Live", arena: "Arena", exam: "Exam", resources: "Vault", student: "Students" };
+      const mobileShortLabels = { flashcard: "Flashcard", dictation: "Dictation", steam: "STEAM", live: "Live Class", arena: "Arena", exam: "Exam", resources: "Vault", student: "Students" };
       const isMobileDock = window.matchMedia("(max-width:768px)").matches;
       const dockLabel = (e) => isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge;
       dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file ? " active" : ""}" data-pd-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}">${escapeHtml(dockLabel(e))}</button>`).join("");
-      /* 100% dong theo don hang (entries da loc theo state.mods): <=4 flex:1 can doi, >4 cuon ngang */
+      /* Grid auto-fit: moi o nut bang nhau tuyet doi theo don hang; nhan Live Class day du ca mobile lan PC */
       dock.dataset.dockCount = String(entries.length);
       dock.classList.toggle("dock-overflow", entries.length > 4);
       dock.classList.add("show");

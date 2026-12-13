@@ -264,6 +264,14 @@
   .instant-result-card li{margin:6px 0;font-size:14px;line-height:1.55;color:#1e293b}
   .instant-result-card li b{color:var(--brand-text)}
   @media(max-width:640px){.learn-toolbar .btn-challenge60{margin-left:0}.bottom-save-send .btn-save-progress,.bottom-save-send .btn-submit-teacher{flex:1 1 100%;max-width:none}}
+  /* ===== Bottom actions: 3 nut cuoi bai cung 1 hang ngang (60s / Luu / Gui bai) ===== */
+  .bottom-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 0}
+  .bottom-actions .btn-challenge60,.bottom-actions .btn-save-progress,.bottom-actions .btn-submit-teacher{display:inline-flex;align-items:center;justify-content:center;width:100%;min-width:0;height:44px;min-height:44px;border-radius:12px;padding:0 6px;margin:0;font-size:13px;font-weight:600;white-space:nowrap}
+  .bottom-actions .btn-challenge60{background:#fff7ed;border:1px solid #fdba74;color:#ea580c;box-shadow:none}
+  .bottom-actions .btn-save-progress{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155}
+  .bottom-actions .btn-submit-teacher{background:#059669;border:1px solid #059669;color:#ffffff;box-shadow:none}
+  html[data-theme="amber"] .bottom-actions .btn-submit-teacher{background:#f97316;border-color:#f97316}
+  .bottom-actions-msg{display:block;text-align:center;margin-top:8px;font-size:13px;font-weight:700;color:#047857}
 
 </style>
 </head>
@@ -375,9 +383,6 @@
       <button type="button" id="approveUnlockBtn" class="btn-approve-unlock">✓ Approve &amp; Unlock Next Unit</button>
     </details>
   </section>
-  <div class="bottom-challenge60">
-    <button type="button" id="startChallenge60Btn" class="btn-challenge60">⚡ Thử thách 60s</button>
-  </div>
   <section id="challengePanel" class="challenge-panel hidden" aria-live="polite">
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between">
       <h3 style="margin:0">⏱ Thử thách 60 giây — Chọn nghĩa đúng</h3>
@@ -396,11 +401,12 @@
     <p id="challengeWinPraise"></p>
     <div><span class="win-star-note" id="challengeWinStarNote"></span></div>
   </section>
-  <section class="bottom-save-send" aria-label="Lưu tiến độ và gửi bài">
-    <button type="button" id="saveProgressBtn" class="btn-save-progress" title="Lưu tiến độ thuộc bài & điểm ghi âm">💾 Lưu tiến độ</button>
-    <span id="saveProgressMsg" role="status" aria-live="polite"></span>
+  <section class="bottom-actions" aria-label="Thử thách 60s, lưu tiến độ và gửi bài">
+    <button type="button" id="startChallenge60Btn" class="btn-challenge60" title="Thử thách 60s">⚡ 60s</button>
+    <button type="button" id="saveProgressBtn" class="btn-save-progress" title="Lưu tiến độ thuộc bài & điểm ghi âm">💾 Lưu</button>
     <button type="button" id="submitTeacherBtn" class="btn-submit-teacher" title="Gửi bài cho Thầy">🚀 Gửi bài</button>
   </section>
+  <span id="saveProgressMsg" class="bottom-actions-msg" role="status" aria-live="polite"></span>
 </main>
 <div id="unitLockModal" class="admin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unitLockTitle">
   <div class="admin-modal">
@@ -488,8 +494,8 @@
   function refreshHappyLabels() {
     var en = isUiEnglish();
     var saveBtn = $('saveProgressBtn'), sendBtn = $('submitTeacherBtn');
-    if (saveBtn) saveBtn.textContent = en ? '💾 Save progress' : '💾 Lưu tiến độ';
-    if (sendBtn) sendBtn.textContent = en ? '🚀 Send work' : '🚀 Gửi bài';
+    if (saveBtn) saveBtn.textContent = en ? '💾 Save' : '💾 Lưu';
+    if (sendBtn) sendBtn.textContent = en ? '🚀 Send' : '🚀 Gửi bài';
     var fAll = $('filterAllBtn');
     if (fAll) fAll.textContent = en ? 'All Words' : 'Tất cả';
     var good = $('instantGoodLabel'), grow = $('instantGrowLabel'), title = $('instantResultTitle');
