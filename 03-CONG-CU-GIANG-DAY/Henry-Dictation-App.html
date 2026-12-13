@@ -278,7 +278,7 @@
     @keyframes waveDance{from{height:14%}to{height:88%}}
     .speaking-text{font-size:clamp(19px,5vw,26px);line-height:1.75;font-weight:700;color:#0f172a;overflow-wrap:anywhere}
     .speaking-text .wave-word{cursor:pointer}
-    .speaking-text .wave-word.wave-active{outline:2px solid #f97316}
+    .speaking-text .wave-word.wave-active{background:transparent!important;color:#f97316!important;font-weight:700;border-bottom:2px solid #f97316;outline:none}
     .voice-bar{display:flex;align-items:center;gap:6px;margin-top:8px;padding:6px 8px;border:1px solid var(--brand-bright);border-radius:12px;background:var(--brand-tint)}
     .voice-bar button{flex:0 0 auto;min-height:34px;padding:5px 10px;border:0;border-radius:9px;background:var(--brand-main);color:#fff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
     .voice-panel{display:none;flex-direction:column;gap:8px;width:100%;padding:10px;border:1px solid var(--brand-bright);border-radius:12px;background:#fff}
@@ -304,8 +304,8 @@
     #goldenDictationBtn[aria-pressed="false"]{background:#ecfdf5!important;color:#065f46!important;border-color:#a7f3d0!important}
     #compactListenBtn{background:#f59e0b!important;color:#ffffff!important;border-color:#f59e0b!important}
     #compactFullBtn{background:#047857!important;color:#ffffff!important;border-color:#047857!important}
-    .karaoke-word{display:inline-block;padding:1px 4px;margin:0 1px;border-radius:6px;transition:background .15s,color .15s,transform .15s}
-    .speaking-text .karaoke-word.karaoke-active,.speaking-text .karaoke-word.active{background:#f97316!important;color:#ffffff!important;transform:translateY(-3px) scale(1.06);box-shadow:0 3px 8px rgba(249,115,22,.45)}
+    .karaoke-word{display:inline-block;padding:1px 4px;margin:0 1px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+    .speaking-text .karaoke-word.karaoke-active,.speaking-text .karaoke-word.active{background:transparent!important;color:#f97316!important;font-weight:700;border-bottom:2px solid #f97316}
     /* Final layout: Save/Delete 50-50, title+mode 1 row, Listen bar above content box */
     #inputModal .golden-save-delete{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
     #inputModal .golden-save-delete .btn{width:auto;margin:0;min-width:0;padding:9px 4px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -317,7 +317,7 @@
     .golden-title-switch button{min-width:0;padding:7px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
     #goldenSpeakingBtn[aria-pressed="true"]{background:#f97316!important;color:#fff!important;border-color:#f97316!important}
     #goldenDictationBtn[aria-pressed="true"]{background:#00b14f!important;color:#fff!important;border-color:#00b14f!important}
-    .listen-bar{display:grid;grid-template-columns:40px 1fr 1fr 40px;gap:8px;width:100%;margin:12px 0 10px}
+    .listen-bar{display:grid;grid-template-columns:40px 1fr 40px 1fr;gap:8px;width:100%;margin:12px 0 10px}
     .listen-bar .listen-nav{width:40px;height:40px;padding:0;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font-size:15px;font-weight:800}
     .listen-bar button{height:40px;border:0;border-radius:10px;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
     .listen-bar .listen-play{background:#f59e0b!important;color:#ffffff!important}
@@ -338,6 +338,16 @@
     #diffOutput .word-ok{background:transparent!important;border-color:transparent!important;color:#059669!important;font-weight:700}
     #diffOutput .word-err{background:transparent!important;border-color:transparent!important;color:#dc2626!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px}
     .golden-controls{margin-top:8px!important}
+    /* ===== 2-in-1 Practice Box: Speaking text / Dictation input trong 1 khung duy nhat + Record goc duoi-phai ===== */
+    #practiceBox{position:relative;margin-top:12px;padding:14px;border:2px solid var(--brand-bright);border-radius:16px;background:linear-gradient(180deg,#fff,var(--brand-tint))}
+    #practiceBox .speaking-reading{margin-top:0;padding:0 0 46px;border:0;background:transparent}
+    #practiceBox #dictationInputLabel{margin-top:0}
+    #practiceBox #userInput{padding-right:118px}
+    #recordSentenceBtn.in-practice-box{position:absolute;right:10px;bottom:10px;z-index:3;padding:8px 14px!important;font-size:12.5px!important;min-height:36px}
+    #recordSentenceBtn.in-practice-box svg{display:none}
+    #recordSentenceBtn.in-practice-box.recording{background:#e11d48!important;border-color:#e11d48!important;color:#fff!important}
+    .play-zone.slim-zone{margin:0;padding:0;border:0;background:transparent;text-align:left}
+    .play-zone.slim-zone:empty{display:none}
 
   </style>
 </head>
@@ -451,8 +461,8 @@
       <div class="listen-bar" id="goldenModeSwitch" data-no-translate role="group" aria-label="Playback controls">
         <button id="compactPrevBtn" class="listen-nav listen-prev" type="button" aria-label="Previous" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('prev')}catch(e){}">◀</button>
         <button id="compactListenBtn" class="listen-play" type="button" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('listen')}catch(e){}">🔊 Listen</button>
-        <button id="compactFullBtn" class="listen-full" type="button" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('full')}catch(e){}">📖 Full</button>
         <button id="compactNextBtn" class="listen-nav listen-next" type="button" aria-label="Next" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('next')}catch(e){}">▶</button>
+        <button id="compactFullBtn" class="listen-full" type="button" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('full')}catch(e){}">📖 Full</button>
       </div>
       <div class="voice-bar">
         <button id="voiceToggleBtn" type="button" aria-expanded="false" aria-controls="voicePanel">🎙️ Voice</button>
@@ -483,18 +493,22 @@
         </div>
       </div>
 
-      <div id="speakingReadingPanel" class="speaking-reading hidden">
-        <span id="contentCounter" class="content-counter" aria-label="Sentence progress">1 / 1</span>
-        <div id="speakingText" class="speaking-text"></div>
+      <div id="practiceBox">
+        <div id="speakingReadingPanel" class="speaking-reading hidden">
+          <span id="contentCounter" class="content-counter" aria-label="Sentence progress">1 / 1</span>
+          <div id="speakingText" class="speaking-text"></div>
+        </div>
+        <label id="dictationInputLabel" class="field-label" for="userInput">GÕ LẠI CHÍNH XÁC CÂU BẠN VỪA NGHE:</label>
+        <textarea id="userInput" rows="3" placeholder="Nhập câu tiếng Anh vào đây..."></textarea>
+        <button id="recordSentenceBtn" class="rec-btn in-practice-box" type="button" title="Record Your Voice — Ghi âm đọc cả câu để chấm phát âm" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('record')}catch(e){}"><svg class="sharp-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg><span>🎙️ Record</span></button>
       </div>
 
-      <div class="play-zone">
+      <div class="play-zone slim-zone">
         <div class="play-buttons" style="display:none!important">
           <button id="playBtn" class="btn-play-big" type="button">🔊 Nghe câu</button>
           <button id="playWholeLessonBtn" class="btn-play-big btn-play-all" type="button">📖 Toàn bài</button>
         </div>
-        <div class="play-buttons" style="margin-top:12px">
-          <button id="recordSentenceBtn" class="rec-btn" type="button" title="Record Your Voice — Ghi âm đọc cả câu để chấm phát âm" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('record')}catch(e){}"><svg class="sharp-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg><span>Record Sentence</span></button>
+        <div class="play-buttons" style="margin-top:0">
 <script>/* early bridge so inline onclick is callable before main script finishes */
 window.__henryDictationEarly = {};
 window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnclickAt=Date.now();window.__henryDictationLastByAction=window.__henryDictationLastByAction||{};var _now=Date.now();if(window.__henryDictationLastByAction[action]&&(_now-window.__henryDictationLastByAction[action])<450)return;window.__henryDictationLastByAction[action]=_now;}catch(e){}try{if(window.__henryDictationEarly&&typeof window.__henryDictationEarly[action]==='function'){window.__henryDictationEarly[action]();return;}}catch(e){}try{(window.__henryDictationQueue=window.__henryDictationQueue||[]).push(action);}catch(e){}try{window.dispatchEvent(new CustomEvent('henry-dictation-tap',{detail:{action:action}}));}catch(e){}};
@@ -506,9 +520,6 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
         </div>
         <div id="coachPanel" class="coach-panel hidden" aria-live="polite"></div>
       </div>
-
-      <label id="dictationInputLabel" class="field-label" for="userInput">GÕ LẠI CHÍNH XÁC CÂU BẠN VỪA NGHE:</label>
-      <textarea id="userInput" rows="3" placeholder="Nhập câu tiếng Anh vào đây..."></textarea>
 
       <div class="golden-bottom-bar" id="goldenBottomBar" data-no-translate role="group" aria-label="End-of-lesson actions">
         <button id="goldenCheckBtn" class="btn-check" type="button" data-no-translate onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('check')}catch(e){}">✅ Check</button>
