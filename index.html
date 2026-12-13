@@ -949,6 +949,12 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 #client-mobile-dock,#pearlDock{pointer-events:none!important}
 #client-mobile-dock .pd-btn,#pearlDock .pd-btn{pointer-events:auto!important}
 .module-frame,.module-shell iframe{pointer-events:auto!important}
+/* Dictation mobile unblocked live5: iframe luon mo rong day du, khong lop phu nao chan cuon/chan cham tren Student View */
+body.clean-client-view:not(.commander-mode) div.module-shell>iframe.module-frame,body.bespoke-preview div.module-shell>iframe.module-frame{min-height:calc(100dvh - 150px)!important;height:calc(100dvh - 150px)!important;pointer-events:auto!important;touch-action:manipulation!important}
+body.clean-client-view:not(.commander-mode) .module-shell,body.bespoke-preview .module-shell{min-height:calc(100dvh - 150px)!important;height:auto!important;pointer-events:auto!important}
+body.clean-client-view:not(.commander-mode) .content .view .module-toolbar,body.bespoke-preview .content .view .module-toolbar{pointer-events:none!important}
+body.clean-client-view:not(.commander-mode) #client-mobile-dock,body.clean-client-view:not(.commander-mode) #pearlDock,body.bespoke-preview #client-mobile-dock,body.bespoke-preview #pearlDock{pointer-events:none!important}
+body.clean-client-view:not(.commander-mode) #client-mobile-dock .pd-btn,body.clean-client-view:not(.commander-mode) #pearlDock .pd-btn,body.bespoke-preview #client-mobile-dock .pd-btn,body.bespoke-preview #pearlDock .pd-btn{pointer-events:auto!important;touch-action:manipulation!important}
 
 </style>
 </head>
@@ -4614,7 +4620,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         } catch (e) {}
         return `&mode=${role}`;
       })();
-      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${/dictation/i.test(String(file || "")) ? "20261213-rebuild4" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
+      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${/dictation/i.test(String(file || "")) ? "20261213-live5" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
       const clientBar = isClientSandboxActive() ? (() => {
         const sb2 = readBespokeState();
         const entries2 = bespokeOrderEntries(sb2);
