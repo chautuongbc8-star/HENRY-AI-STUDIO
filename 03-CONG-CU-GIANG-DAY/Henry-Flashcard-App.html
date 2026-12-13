@@ -275,6 +275,8 @@
   html[data-theme="amber"] .bottom-actions .btn-submit-teacher.is-completed{background:#047857;border-color:#047857;color:#ffffff}
   html[data-theme="amber"] .bottom-actions .btn-submit-teacher.is-ready{background:#00b14f;border-color:#00b14f;color:#ffffff}
   .bottom-actions-msg{display:block;text-align:center;margin-top:8px;font-size:13px;font-weight:700;color:#047857}
+  .bottom-actions .btn-save-progress.is-suggested{animation:henrySaveSuggest 1s ease-in-out 2}
+  @keyframes henrySaveSuggest{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 0 0 5px rgba(245,158,11,.5)}}
 
 </style>
 </head>
@@ -1870,19 +1872,42 @@
   }
   function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function escAttr(s) { return escHtml(s).replace(/"/g, '&quot;'); }
+  var saveSuggestTimer = null;
   function confirmSendWork() {
     var u = currentUnit();
     if (!u) { setStatus('Chưa có Unit nào để nộp bài', 'error'); return; }
     var en = isUiEnglish();
-    var c = marksCountInUnit(u);
-    var remaining = Math.max(0, u.words.length - c.mastered - c.review);
-    var text = en
-      ? 'Submit this lesson now?\nMastered: ' + c.mastered + '/' + u.words.length + ' · Needs review: ' + c.review + (remaining ? '\n' + remaining + ' card(s) not marked yet.' : '\nAll cards marked — ready!')
-      : 'Gửi bài ngay bây giờ?\nĐã thuộc: ' + c.mastered + '/' + u.words.length + ' · Cần ôn: ' + c.review + (remaining ? '\nCòn ' + remaining + ' thẻ chưa đánh dấu.' : '\nĐã đánh dấu đủ thẻ — sẵn sàng!');
-    if (!confirm(text)) { setStatus(en ? 'Send cancelled.' : 'Đã hủy gửi bài.', ''); return; }
+    var totalCards = u.words.length;
+    var flippedCount = 0, recordedCount = 0;
+    u.words.forEach(function (w) {
+      var fk = u.key + '|' + (w.id ? w.id : (w.word || ''));
+      if (xpState.flipped && xpState.flipped[fk]) flippedCount++;
+      if (pronScoreFor(u.key, w)) recordedCount++;
+    });
+    var completionRate = totalCards > 0 ? Math.round((flippedCount / totalCards) * 100) : 0;
+    var msg = $('saveProgressMsg');
+    if (completionRate < 80) {
+      submitConfirmedKey = '';
+      syncSubmitReady();
+      if (msg) msg.textContent = en
+        ? 'Only ' + flippedCount + '/' + totalCards + ' cards (' + completionRate + '%) covered — Without persistence today, your success tomorrow remains so far, so far away...'
+        : 'Mới chạm ' + flippedCount + '/' + totalCards + ' thẻ (' + completionRate + '%) — Nếu hôm nay bạn không đủ kiên trì, thì ngày mai thành công của bạn còn rất xa, rất xa...';
+      var saveBtn = $('saveProgressBtn');
+      if (saveBtn) {
+        if (saveSuggestTimer) clearTimeout(saveSuggestTimer);
+        saveBtn.classList.remove('is-suggested');
+        void saveBtn.offsetWidth;
+        saveBtn.classList.add('is-suggested');
+        saveSuggestTimer = setTimeout(function () { saveBtn.classList.remove('is-suggested'); saveSuggestTimer = null; }, 2000);
+      }
+      return;
+    }
     submitConfirmedKey = unitKeyProgress(u);
     syncSubmitReady();
     sendStudentWork();
+    if (msg) msg.textContent = en
+      ? "Mastery in motion (" + flippedCount + "/" + totalCards + " cards · " + recordedCount + " recordings) — Today's discipline builds tomorrow's success!"
+      : 'Bản lĩnh (' + flippedCount + '/' + totalCards + ' thẻ · ' + recordedCount + ' thu âm) — Kỷ luật hôm nay chính là nền móng cho thành công rực rỡ ngày mai!';
   }
   function sendStudentWork() {
     saveGaps(); saveHistory(); savePronScores();
