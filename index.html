@@ -1246,6 +1246,44 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const raw = String((state && (state.recipientName || state.recipient || state.name)) || "").trim();
       return bespokeNameLooksLikeProgram(raw) ? sanitizeBespokeProgram(raw) : "";
     }
+    /* Triet de xoa ten chuong trinh (CHALLENGE...) khoi truong ten hoc vien: khi tai trang,
+       neu localStorage/URL chua ten dung tu khoa chuong trinh thi ghi de localStorage
+       (xoa khoa ten nguoi dung, chuyen ten chuong trinh sang program_title)
+       -> Header hien "Hello, Learner" (hoac ten that neu da nhap) va o Full name de trong. */
+    function purgeProgramTitleFromStoredName() {
+      let changed = false;
+      try {
+        const nameKeys = [bespokeKeys.recipient, bespokeKeys.name, "henry_student_name"];
+        let programTitle = sanitizeBespokeProgram(localStorage.getItem(bespokeKeys.program) || "");
+        nameKeys.forEach(key => {
+          const v = String(localStorage.getItem(key) || "").trim();
+          if (v && bespokeNameLooksLikeProgram(v)) {
+            if (!programTitle) programTitle = sanitizeBespokeProgram(v);
+            localStorage.removeItem(key);
+            changed = true;
+          }
+        });
+        if (changed && programTitle) localStorage.setItem(bespokeKeys.program, programTitle);
+        try {
+          const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null");
+          if (rec && rec.name && bespokeNameLooksLikeProgram(String(rec.name))) {
+            rec.name = ""; rec.recipientName = "";
+            sessionStorage.setItem("henry_unlocked_user", JSON.stringify(rec));
+          }
+        } catch (e) {}
+        try {
+          const p = new URLSearchParams(window.location.search);
+          const urlName = String(p.get("recipient") || p.get("recipientName") || p.get("name") || "").trim();
+          if (urlName && bespokeNameLooksLikeProgram(urlName)) {
+            if (!localStorage.getItem(bespokeKeys.program)) localStorage.setItem(bespokeKeys.program, sanitizeBespokeProgram(urlName));
+            ["recipient", "recipientName", "name"].forEach(k => p.delete(k));
+            const qs = p.toString();
+            window.history.replaceState({}, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+      } catch (e) {}
+      return changed;
+    }
     function bespokeGenericHelloName(mode, isEn) { return bespokeAudienceGroup(mode) === "enterprise" ? (isEn ? "Partner" : "Đ\u1ED1i t\u00E1c") : (isEn ? "Learner" : "H\u1ECDc vi\u00EAn"); }
     function bespokeHelloWho(state, isEn) { return bespokeRecipientName(state) || bespokeGenericHelloName(state && state.mode, isEn); }
     function bespokeBadgeLabel(state) { return bespokeProgramTitleOf(state) || bespokeTierLabel(state && state.tier); }
@@ -4643,6 +4681,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       updateNavigation();
     }
 
+    try { purgeProgramTitleFromStoredName(); } catch (e) {}
     initBespokeFromUrl();
     try { henrySyncDocumentTheme(); } catch (e) {}
     const bespokeShareBtn = document.getElementById("bespokeCopyShare");
