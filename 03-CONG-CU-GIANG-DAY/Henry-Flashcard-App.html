@@ -267,10 +267,11 @@
   /* ===== Bottom actions: 3 nut cuoi bai cung 1 hang ngang (60s / Luu / Gui bai) ===== */
   .bottom-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 0}
   .bottom-actions .btn-challenge60,.bottom-actions .btn-save-progress,.bottom-actions .btn-submit-teacher{display:inline-flex;align-items:center;justify-content:center;width:100%;min-width:0;height:44px;min-height:44px;border-radius:12px;padding:0 6px;margin:0;font-size:13px;font-weight:600;white-space:nowrap}
-  .bottom-actions .btn-challenge60{background:#fff7ed;border:1px solid #fdba74;color:#ea580c;box-shadow:none}
-  .bottom-actions .btn-save-progress{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155}
-  .bottom-actions .btn-submit-teacher{background:#059669;border:1px solid #059669;color:#ffffff;box-shadow:none}
-  html[data-theme="amber"] .bottom-actions .btn-submit-teacher{background:#f97316;border-color:#f97316}
+  .bottom-actions .btn-challenge60{background:linear-gradient(135deg, #f97316 0%, #f59e0b 100%);border:1px solid #f97316;color:#ffffff;box-shadow:0 4px 12px rgba(249, 115, 22, 0.28)}
+  .bottom-actions .btn-save-progress{background:#e0f2fe;border:1px solid #bae6fd;color:#0369a1;font-weight:600}
+  .bottom-actions .btn-submit-teacher{background:#f8fafc;border:1px solid #94a3b8;color:#1e293b;font-weight:600;box-shadow:none}
+  .bottom-actions .btn-submit-teacher.is-ready{background:#059669;border-color:#059669;color:#ffffff}
+  html[data-theme="amber"] .bottom-actions .btn-submit-teacher.is-ready{background:#059669;border-color:#059669;color:#ffffff}
   .bottom-actions-msg{display:block;text-align:center;margin-top:8px;font-size:13px;font-weight:700;color:#047857}
 
 </style>
@@ -973,6 +974,21 @@
   // ====== Karaoke Wave: highlight từng từ theo thời gian thực ======
   // Spec chuan (dong bo voi Dictation): 430ms/tu o 1.0x + 160ms (tu >=7 ky tu) + 260ms (dau phay/cham), chia cho toc do doc thuc te.
   var waveTimer=null, waveEls=[], waveRaf=null, waveGen=0, waveKeepAlive=null;
+  var ttsWarmed=false;
+  function warmUpSpeechSynthesis(){
+    if(ttsWarmed||!('speechSynthesis' in window)) return;
+    ttsWarmed=true;
+    try{
+      window.speechSynthesis.getVoices();
+      if(window.speechSynthesis.resume) window.speechSynthesis.resume();
+      var u=new SpeechSynthesisUtterance(' ');
+      u.volume=0; u.rate=1;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  ['pointerdown','touchstart','click','keydown'].forEach(function(ev){
+    document.addEventListener(ev,warmUpSpeechSynthesis,{passive:true,once:false});
+  });
   function stopWaveKeepAlive(){ if(waveKeepAlive){clearInterval(waveKeepAlive);waveKeepAlive=null;} }
   function startWaveKeepAlive(){
     stopWaveKeepAlive();
@@ -981,8 +997,15 @@
     try{ synthesis.resume(); }catch(e){}
     waveKeepAlive=setInterval(function(){ try{ if(synthesis.speaking||synthesis.pending) synthesis.resume(); }catch(e){} },5000);
   }
+  function countSyllables(word){
+    var w=String(word||'').toLowerCase().replace(/[^a-z]/g,'');
+    if(!w||w.length<=3) return 1;
+    w=w.replace(/(?:[^laeiouy]e|ed)$/,'').replace(/^y/,'');
+    var m=w.match(/[aeiouy]{1,2}/g);
+    return m&&m.length?m.length:1;
+  }
   function waveWordDurationMs(word,rateVal){
-    var w=String(word||''), ms=430;
+    var w=String(word||''), ms=300*countSyllables(w);
     if(w.length>=7) ms+=160;
     if(/[,.\uFF0C\u3002]/.test(w)) ms+=260;
     var r=Number(rateVal);
@@ -1046,6 +1069,7 @@
     u.onstart=function(){ startedAt=Date.now(); currentIdx=0; waveActivate(0); if(waveRaf) cancelAnimationFrame(waveRaf); waveRaf=requestAnimationFrame(fallbackTick); };
     u.onend=function(){ finishWave(); };
     u.onerror=function(){ finishWave(); };
+    waveTimer=setTimeout(function(){ if(gen===waveGen) finishWave(); }, cumMs+800);
     startWaveKeepAlive();
     window.speechSynthesis.speak(u);
   }
@@ -1436,10 +1460,28 @@
   function updateStudentProgressSummary() {
     var el = $('studentProgressSummary'); if (!el) return;
     var u = currentUnit();
-    if (!u) { el.textContent = '✓ Mastered: 0 · ⚑ Needs Review: 0'; return; }
+    if (!u) { el.textContent = '✓ Mastered: 0 · ⚑ Needs Review: 0'; syncSubmitReady(); return; }
     var c = marksCountInUnit(u), rec = 0;
     u.words.forEach(function (w) { if (pronScoreFor(u.key, w)) rec++; });
     el.textContent = '✓ Mastered: ' + c.mastered + ' · ⚑ Needs Review: ' + c.review + ' · 🎙️ Đã ghi âm: ' + rec + '/' + u.words.length;
+    syncSubmitReady();
+  }
+  // ====== Nut Gui bai: dam tinh xam ngoc -> xanh ngoc khi du the hoac da xac nhan gui ======
+  var submitConfirmedKey = '';
+  function unitKeyProgress(u) {
+    if (!u) return '';
+    var c = marksCountInUnit(u);
+    return [u.key, c.mastered, c.review, u.words.length].join('|');
+  }
+  function unitAllCardsMarked(u) {
+    return !!(u && u.words.length && marksCountInUnit(u).mastered + marksCountInUnit(u).review >= u.words.length);
+  }
+  function syncSubmitReady() {
+    var btn = $('submitTeacherBtn'); if (!btn) return;
+    var u = currentUnit();
+    var ready = unitAllCardsMarked(u) || (!!submitConfirmedKey && submitConfirmedKey === unitKeyProgress(u));
+    btn.classList.toggle('is-ready', ready);
+    btn.setAttribute('aria-pressed', ready ? 'true' : 'false');
   }
   // ====== XP + Streak + Thu thach 60 giay (declutter) ======
   var XP_KEY = 'henry_flashcard_xp_state', xpState = { xp: 0, streak: 0, lastDay: '', flipped: {} };
@@ -1812,6 +1854,20 @@
   }
   function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function escAttr(s) { return escHtml(s).replace(/"/g, '&quot;'); }
+  function confirmSendWork() {
+    var u = currentUnit();
+    if (!u) { setStatus('Chưa có Unit nào để nộp bài', 'error'); return; }
+    var en = isUiEnglish();
+    var c = marksCountInUnit(u);
+    var remaining = Math.max(0, u.words.length - c.mastered - c.review);
+    var text = en
+      ? 'Submit this lesson now?\nMastered: ' + c.mastered + '/' + u.words.length + ' · Needs review: ' + c.review + (remaining ? '\n' + remaining + ' card(s) not marked yet.' : '\nAll cards marked — ready!')
+      : 'Gửi bài ngay bây giờ?\nĐã thuộc: ' + c.mastered + '/' + u.words.length + ' · Cần ôn: ' + c.review + (remaining ? '\nCòn ' + remaining + ' thẻ chưa đánh dấu.' : '\nĐã đánh dấu đủ thẻ — sẵn sàng!');
+    if (!confirm(text)) { setStatus(en ? 'Send cancelled.' : 'Đã hủy gửi bài.', ''); return; }
+    submitConfirmedKey = unitKeyProgress(u);
+    syncSubmitReady();
+    sendStudentWork();
+  }
   function sendStudentWork() {
     saveGaps(); saveHistory(); savePronScores();
     var fb = buildEmpatheticFeedback();
@@ -1969,7 +2025,7 @@
     if (lockCloseBtn) lockCloseBtn.addEventListener('click', closeUnitLockDialog);
     if (unlockInput) unlockInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlockUnit(); });
     var saveBtn = $('saveProgressBtn'); if (saveBtn) saveBtn.addEventListener('click', saveStudentProgress);
-    var submitBtn = $('submitTeacherBtn'); if (submitBtn) submitBtn.addEventListener('click', sendStudentWork);
+    var submitBtn = $('submitTeacherBtn'); if (submitBtn) submitBtn.addEventListener('click', confirmSendWork);
     var approveBtn = $('approveUnlockBtn'); if (approveBtn) approveBtn.addEventListener('click', approveUnlockNext);
     var teacherPinEl = $('teacherPinInput');
     if (teacherPinEl) teacherPinEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); approveUnlockNext(); } });
