@@ -287,6 +287,23 @@
     .voice-panel .voice-actions button{flex:1}
     .voice-panel .voice-actions button.secondary{background:#fff;color:var(--brand-text);border:1px solid var(--brand-main)}
     @media (max-width:768px){.golden-controls .golden-tab,.golden-controls .golden-add-btn{font-size:10.5px!important;padding:7px 1px!important;min-height:38px}.golden-switch button{font-size:10.5px!important}}
+    /* === Final cleanup: title full, no dup nav, no voice bar, no fake waveform, tri-color, karaoke === */
+    .lesson-title-row{flex-wrap:nowrap!important}
+    .lesson-title-row h2{flex:1 1 auto;min-width:0;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;line-height:1.25}
+    #progressText{white-space:nowrap}
+    .nav-mini{width:32px!important;min-width:32px;padding:5px 0!important;text-align:center}
+    #prevBtn,#nextBtn{display:none!important}
+    .voice-bar,#voicePanel,.live-waveform,#liveWaveform{display:none!important}
+    .speaking-reading{overflow:visible}
+    .speaking-text{max-height:none!important;height:auto!important;overflow:visible!important}
+    #goldenSpeakingBtn[aria-pressed="true"]{background:#f97316!important;color:#ffffff!important;border-color:#f97316!important}
+    #goldenSpeakingBtn[aria-pressed="false"]{background:#fff7ed!important;color:#c2410c!important;border-color:#fed7aa!important}
+    #goldenDictationBtn[aria-pressed="true"]{background:#00b14f!important;color:#ffffff!important;border-color:#00b14f!important}
+    #goldenDictationBtn[aria-pressed="false"]{background:#ecfdf5!important;color:#065f46!important;border-color:#a7f3d0!important}
+    #compactListenBtn{background:#f59e0b!important;color:#ffffff!important;border-color:#f59e0b!important}
+    #compactFullBtn{background:#047857!important;color:#ffffff!important;border-color:#047857!important}
+    .karaoke-word{display:inline-block;padding:1px 4px;margin:0 1px;border-radius:6px;transition:background .15s,color .15s,transform .15s}
+    .speaking-text .karaoke-word.karaoke-active,.speaking-text .karaoke-word.active{background:#f97316!important;color:#ffffff!important;transform:translateY(-3px) scale(1.06);box-shadow:0 3px 8px rgba(249,115,22,.45)}
 
   </style>
 </head>
@@ -382,8 +399,8 @@
           <div class="lesson-title-row">
             <h2 id="unitTitle">Bài luyện nghe</h2>
             <span id="progressText" style="flex:0 0 auto">Câu 1 / 1</span>
-            <button id="compactPrevBtn" class="nav-mini" type="button" aria-label="Previous" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('prev')}catch(e){}">◀ Prev</button>
-            <button id="compactNextBtn" class="nav-mini" type="button" aria-label="Next" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('next')}catch(e){}">Next ▶</button>
+            <button id="compactPrevBtn" class="nav-mini" type="button" aria-label="Previous" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('prev')}catch(e){}">◀</button>
+            <button id="compactNextBtn" class="nav-mini" type="button" aria-label="Next" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('next')}catch(e){}">▶</button>
           </div>
         </div>
         <div class="toolbar">
@@ -391,8 +408,6 @@
           <button id="addSentenceBtn" class="btn btn-primary hidden" type="button">+ Add Sentence</button>
           <button id="exportAdminBtn" class="btn btn-light hidden" type="button" title="Xuất file data-dictation.js cập nhật">Export .js</button>
           <button id="adminLockBtn" class="btn btn-light" type="button" title="Admin Edit Mode — PIN mặc định 8888"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="adminLockLabel">Admin Edit</span></button>
-          <button id="prevBtn" class="btn btn-light" type="button">◀ Câu trước</button>
-          <button id="nextBtn" class="btn btn-light" type="button">Câu tiếp ▶</button>
         </div>
       </div>
       <div id="appendixBox" class="appendix-box hidden" role="region" aria-label="Phụ lục mở rộng"></div>
@@ -433,7 +448,6 @@
       </div>
 
       <div id="speakingReadingPanel" class="speaking-reading hidden">
-        <div id="liveWaveform" class="live-waveform" aria-hidden="true"></div>
         <div id="speakingText" class="speaking-text"></div>
       </div>
 
@@ -790,14 +804,14 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       elements.appendixBox.textContent = appendix.join('\n\n');
       if (elements.mode.value === 'paragraph') {
         elements.progress.textContent = `Paragraph ${sentenceIndex + 1} / ${units.length} (Câu ${unit.startIndex + 1}–${unit.endIndex + 1} / ${lesson.sentences.length})`;
-        elements.prevBtn.textContent = '◀ Đoạn trước';
-        elements.nextBtn.textContent = 'Đoạn tiếp ▶';
+        if (elements.prevBtn) elements.prevBtn.textContent = '◀ Đoạn trước';
+        if (elements.nextBtn) elements.nextBtn.textContent = 'Đoạn tiếp ▶';
         elements.playBtn.textContent = '🔊 Nghe đoạn';
         elements.dictationInputLabel.textContent = 'GÕ LẠI CHÍNH XÁC ĐOẠN BẠN VỪA NGHE:';
       } else {
         elements.progress.textContent = `Câu ${sentenceIndex + 1} / ${lesson.sentences.length}`;
-        elements.prevBtn.textContent = '◀ Câu trước';
-        elements.nextBtn.textContent = 'Câu tiếp ▶';
+        if (elements.prevBtn) elements.prevBtn.textContent = '◀ Câu trước';
+        if (elements.nextBtn) elements.nextBtn.textContent = 'Câu tiếp ▶';
         elements.playBtn.textContent = '🔊 Nghe câu';
         elements.dictationInputLabel.textContent = 'GÕ LẠI CHÍNH XÁC CÂU BẠN VỪA NGHE:';
       }
@@ -833,8 +847,14 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       if (!unit) { box.textContent = ''; return; }
       // Word spans (touch/click zones reuse dictionary via parent click delegation)
       box.classList.add('speaking-text');
-      buildWaveWords(box, unit.text);
+      // Sentence: hien tron cau hien tai. Paragraph: hien tron ca bai, khung tu gian chieu cao.
+      const _lessonKar = currentLesson();
+      const _fullKar = elements.mode.value === 'paragraph' && _lessonKar && _lessonKar.sentences && _lessonKar.sentences.length
+        ? _lessonKar.sentences.map((s) => s.text).join(' ')
+        : unit.text;
+      buildWaveWords(box, _fullKar);
       waveEls = Array.from(box.querySelectorAll('.wave-word'));
+      waveEls.forEach((el) => el.classList.add('karaoke-word'));
     }
     function setLiveWaveform(on) {
       const w = document.getElementById('liveWaveform');
@@ -853,6 +873,47 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       bars.forEach((b, i) => { b.style.height = Math.max(14, Math.min(92, 18 + level * 70 * (0.55 + 0.45 * Math.sin(i * 1.7 + level * 6)))) + '%'; });
     }
 
+    // ===== Karaoke tu-ngo: sang cam #f97316 nhip theo do dai tu / rate (0.65x-1.2x), onboundary dong bo =====
+    let karaokeTimers = [], karaokeCursorPos = 0;
+    function karaokeEls() { const b = document.getElementById('speakingText'); return b ? Array.from(b.querySelectorAll('.karaoke-word')) : []; }
+    function karaokeClear() { karaokeTimers.forEach((t) => clearTimeout(t)); karaokeTimers = []; karaokeCursorPos = 0; karaokeEls().forEach((el) => el.classList.remove('karaoke-active')); }
+    function karaokeHighlight(idx) {
+      const els = karaokeEls(); if (!els.length || idx < 0 || idx >= els.length) return;
+      els.forEach((el, i) => el.classList.toggle('karaoke-active', i === idx));
+      try { els[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+    }
+    function karaokeRun(text, startIdx, generation) {
+      karaokeTimers.forEach((t) => clearTimeout(t)); karaokeTimers = [];
+      const clean = String(text || '').trim().replace(/\s+/g, ' ');
+      if (!clean) return;
+      const rate = Number(elements.rate.value) || 1;
+      let delay = 60;
+      clean.split(' ').filter(Boolean).forEach((w, i) => {
+        const idx = startIdx + i;
+        karaokeTimers.push(setTimeout(() => { if (generation === playbackGeneration) karaokeHighlight(idx); }, delay));
+        delay += waveWordDurationMs(w, rate);
+      });
+    }
+    function karaokeWordOffsetForUnit() {
+      if (!elements || elements.mode.value !== 'paragraph') return 0;
+      const lesson = currentLesson(), unit = currentPracticeUnit();
+      if (!lesson || !unit) return 0;
+      let n = 0;
+      for (let i = 0; i < unit.startIndex && i < lesson.sentences.length; i++) n += String(lesson.sentences[i].text || '').trim().split(/\s+/).filter(Boolean).length;
+      return n;
+    }
+    function karaokeBaseForSpeech(text) {
+      const box = document.getElementById('speakingText'); if (!box) return 0;
+      const hay = String(box.textContent || '').replace(/\s+/g, ' ').trim();
+      const needle = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!hay || !needle) return 0;
+      let pos = hay.indexOf(needle, karaokeCursorPos);
+      if (pos < 0) pos = hay.indexOf(needle);
+      if (pos < 0) return 0;
+      karaokeCursorPos = pos + needle.length;
+      const before = hay.slice(0, pos).trim();
+      return before ? before.split(/\s+/).filter(Boolean).length : 0;
+    }
     function normalizeWord(word) {
       return word.toLowerCase().replace(/[^a-z0-9']/g, '');
     }
@@ -1486,7 +1547,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
     function cancelPlayback() {
       playbackGeneration += 1;
       isReadingAll = false;
-      try { setLiveWaveform(false); } catch (e) {}
+      try { karaokeClear(); window.__henryKaraokeText = ''; } catch (e) {}
       elements.playWholeLessonBtn.innerHTML = '<svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18a2 2 0 0 0 2 2h3a4 4 0 0 1 4 2 4 4 0 0 1 4-2h3a2 2 0 0 0 2-2z"/></svg> Đọc cả bài';
       window.speechSynthesis?.cancel();
       clearWave();
@@ -1527,6 +1588,8 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
           resolve(false);
         };
         cancelActivePlayback = cancel;
+        audio.addEventListener('play', () => { try { if (generation === playbackGeneration && window.__henryKaraokeText) karaokeRun(window.__henryKaraokeText, window.__henryKaraokeBase || 0, generation); } catch (e) {} });
+        audio.addEventListener('timeupdate', () => { try { if (generation !== playbackGeneration || !audio.duration) return; const els = karaokeEls(); if (!els.length || !window.__henryKaraokeText) return; const words = window.__henryKaraokeText.trim().split(/\s+/).filter(Boolean); let acc = 0; for (let i = 0; i < words.length; i++) { acc += waveWordDurationMs(words[i], 1); } const total = acc || 1; const at = Math.min(total - 1, (audio.currentTime / audio.duration) * total); let c = 0, idx = 0; for (let i = 0; i < words.length; i++) { c += waveWordDurationMs(words[i], 1); if (c > at) { idx = i; break; } idx = i; } karaokeHighlight((window.__henryKaraokeBase || 0) + idx); } catch (e) {} });
         audio.onended = () => {
           cleanup();
           if (generation === playbackGeneration) setStatus(cached ? 'ElevenLabs • Đã lưu cache' : 'ElevenLabs • Đang hoạt động', cached ? 'cached' : '');
@@ -1724,6 +1787,8 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
           resolve(false);
         };
         cancelActivePlayback = cancel;
+        utterance.onboundary = (ev) => { try { if (generation !== playbackGeneration || !window.__henryKaraokeText) return; const base = karaokeBaseForSpeech(window.__henryKaraokeText); const words = window.__henryKaraokeText.trim().split(/\s+/); const chars = window.__henryKaraokeText.trim().replace(/\s+/g, ' '); let pos = 0, idx = 0; for (let i = 0; i < words.length; i++) { if (pos <= (ev.charIndex || 0)) idx = i; else break; pos += words[i].length + 1; } karaokeHighlight(base + idx); } catch (e) {} };
+        utterance.onstart = () => { try { if (generation === playbackGeneration && window.__henryKaraokeText) karaokeRun(window.__henryKaraokeText, window.__henryKaraokeBase || 0, generation); } catch (e) {} };
         utterance.onend = () => {
           cleanup();
           resolve(true);
@@ -1891,9 +1956,9 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       if (!unit) return;
       cancelPlayback();
       const generation = playbackGeneration;
-      try { buildLiveWaveform(); setLiveWaveform(true); } catch (e) {}
+      try { karaokeClear(); karaokeCursorPos = 0; window.__henryKaraokeText = unit.text; window.__henryKaraokeBase = karaokeWordOffsetForUnit(); } catch (e) {}
       const finished = await playTextWithChunking(unit.text, generation);
-      try { setLiveWaveform(false); } catch (e) {}
+      try { window.__henryKaraokeText = ''; } catch (e) {}
       if (finished && generation === playbackGeneration) setStatus('Sẵn sàng', '');
     }
 
@@ -1908,9 +1973,9 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       cancelPlayback();
       isReadingAll = true;
       elements.playWholeLessonBtn.textContent = document.documentElement.lang === 'en' ? '⏹ Stop' : '⏹ Dừng';
-      try { buildLiveWaveform(); setLiveWaveform(true); } catch (e) {}
       const generation = playbackGeneration;
       let completed = true;
+      try { karaokeClear(); karaokeCursorPos = 0; window.__henryKaraokeText = lesson.sentences.map((s) => s.text).join(' '); window.__henryKaraokeBase = 0; } catch (e) {}
       for (const sentence of lesson.sentences) {
         if (generation !== playbackGeneration) {
           completed = false;
@@ -1922,7 +1987,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
           break;
         }
       }
-      try { setLiveWaveform(false); } catch (e) {}
+      try { karaokeClear(); window.__henryKaraokeText = ''; } catch (e) {}
       if (generation === playbackGeneration) {
         isReadingAll = false;
         elements.playWholeLessonBtn.textContent = document.documentElement.lang === 'en' ? '📖 Full audio' : '📖 Toàn bài';
@@ -2003,8 +2068,8 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
     document.getElementById('saveLessonBtn').addEventListener('click', saveDirectLesson);
     document.getElementById('clearCustomBtn').addEventListener('click', clearCustomLessons);
     document.getElementById('exportDataBtn').addEventListener('click', exportDataFile);
-    document.getElementById('prevBtn').addEventListener('click', () => moveSentence(-1));
-    document.getElementById('nextBtn').addEventListener('click', () => moveSentence(1));
+    if (document.getElementById('prevBtn')) document.getElementById('prevBtn').addEventListener('click', () => moveSentence(-1));
+    if (document.getElementById('nextBtn')) document.getElementById('nextBtn').addEventListener('click', () => moveSentence(1));
     document.getElementById('playBtn').addEventListener('click', playCurrentSentence);
     document.getElementById('playWholeLessonBtn').addEventListener('click', playWholeLesson);
     elements.mode.addEventListener('change', () => {
@@ -2269,7 +2334,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       if (elements.userInput) elements.userInput.classList.toggle('hidden', speaking);
       if (goldenEls.bottomBar) goldenEls.bottomBar.classList.toggle('hidden', speaking);
       if (speaking) { try { buildLiveWaveform(); syncSpeakingText(); } catch (e) {} }
-      else { const p = document.getElementById('speakingReadingPanel'); if (p) p.classList.add('hidden'); try { setLiveWaveform(false); } catch (e) {} }
+      else { const p = document.getElementById('speakingReadingPanel'); if (p) p.classList.add('hidden'); try { karaokeClear(); } catch (e) {} }
       syncGoldenLabels();
     }
     window.HenryGoldenSync = syncGoldenLabels;
