@@ -1055,10 +1055,10 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
             <div class="bespoke-panel-body">
               <div class="bespoke-mod-grid" id="bespokeModGrid"></div>
               <label class="flabel" for="bespokePanelName"><span class="lang-vi">Tên học viên / Đối tác</span><span class="lang-en">Learner / Partner Name</span></label>
-              <input class="bespoke-name" id="bespokePanelName" type="text" maxlength="120" autocomplete="off" placeholder="Nguyễn Văn A / Trường XYZ">
+              <input class="bespoke-name" id="bespokePanelName" type="text" maxlength="120" autocomplete="off" placeholder="VD: Tony Tran — để trống nếu tạo link chung cho cả khóa">
               <p class="helper"><span class="lang-vi">Để trống nếu tạo link chung cho một khóa học — học viên sẽ tự nhập họ và tên thật khi mở khóa.</span><span class="lang-en">Leave empty for a shared course link — the learner enters their own full name at unlock.</span></p>
               <label class="flabel" for="bespokeProgramTitle"><span class="lang-vi">Tên chương trình / Khóa học</span><span class="lang-en">Program / Course Name</span></label>
-              <input class="bespoke-name" id="bespokeProgramTitle" type="text" maxlength="120" autocomplete="off" placeholder="CHALLENGE 21 DAYS / Tiếng Anh 8 / Úc A0">
+              <input class="bespoke-name" id="bespokeProgramTitle" type="text" maxlength="120" autocomplete="off" placeholder="VD: CHALLENGE 21 DAYS">
               <label class="flabel" for="bespokeNote"><span class="lang-vi">Mục tiêu / Ghi chú đánh giá</span><span class="lang-en">Goal / Assessment note</span></label>
               <input class="bespoke-name bespoke-note" id="bespokeNote" type="text" maxlength="240" autocomplete="off" placeholder="VD: Mất gốc → nền tảng A1 trong 3 tháng">
               <div class="bespoke-grid2">
@@ -1142,7 +1142,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
   </div>
   <nav id="client-mobile-dock" class="mobile-order-dock" aria-label="Frosted Pearl Dock"></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <dialog id="onboardingModal" class="recall-modal" hidden aria-label="Onboarding"><h3><span class="lang-vi">Chào mừng bạn đến với HENRY EDUTECH</span><span class="lang-en">Welcome to HENRY EDUTECH</span></h3><p><span class="lang-vi">Vui lòng điền thông tin để tiếp tục:</span><span class="lang-en">Please fill in the information to continue:</span></p><form id="onboardingForm" class="bespoke-form"><div class="ob-row"><label class="ob-label"><span class="lang-vi">Họ và tên</span><span class="lang-en">Full name</span></label><input class="ob-input" type="text" id="onboardingName" required aria-required="true" placeholder="Nhập họ và tên..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Vai trò</span><span class="lang-en">Role</span></label><select class="ob-select" id="onboardingRole"><option value="student"><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></option><option value="parent"><span class="lang-vi">Phụ huynh</span><span class="lang-en">Parent</span></option><option value="partner"><span class="lang-vi">Đối tác</span><span class="lang-en">Partner</span></option><option value="investor"><span class="lang-vi">Nhà đầu tư</span><span class="lang-en">Investor</span></option></select></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Zalo / Số điện thoại</span><span class="lang-en">Zalo / Phone</span></label><input class="ob-input" type="tel" id="onboardingContact" placeholder="Nhập Zalo ID hoặc số điện thoại..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Mã truy cập / Mã lớp</span><span class="lang-en">Access code / Class code</span></label><input class="ob-input" type="text" id="onboardingClassCode" placeholder="(Tùy chọn)"></div><div class="ob-actions"><button type="button" class="ob-cancel"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button><button type="submit" class="ob-apply"><span class="lang-vi">Tiếp tục</span><span class="lang-en">Continue</span></button></div></dialog>
+  <dialog id="onboardingModal" class="recall-modal" hidden aria-label="Onboarding"><h3><span class="lang-vi">Chào mừng bạn đến với HENRY EDUTECH</span><span class="lang-en">Welcome to HENRY EDUTECH</span></h3><p><span class="lang-vi">Vui lòng điền thông tin để tiếp tục:</span><span class="lang-en">Please fill in the information to continue:</span></p><form id="onboardingForm" class="bespoke-form"><div class="ob-row"><label class="ob-label"><span class="lang-vi">Họ và tên</span><span class="lang-en">Full name</span></label><input class="ob-input" type="text" id="onboardingName" required aria-required="true" placeholder="VD: Tony Tran"></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Vai trò</span><span class="lang-en">Role</span></label><select class="ob-select" id="onboardingRole"><option value="student"><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></option><option value="parent"><span class="lang-vi">Phụ huynh</span><span class="lang-en">Parent</span></option><option value="partner"><span class="lang-vi">Đối tác</span><span class="lang-en">Partner</span></option><option value="investor"><span class="lang-vi">Nhà đầu tư</span><span class="lang-en">Investor</span></option></select></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Zalo / Số điện thoại</span><span class="lang-en">Zalo / Phone</span></label><input class="ob-input" type="tel" id="onboardingContact" placeholder="Nhập Zalo ID hoặc số điện thoại..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Mã truy cập / Mã lớp</span><span class="lang-en">Access code / Class code</span></label><input class="ob-input" type="text" id="onboardingClassCode" placeholder="(Tùy chọn)"></div><div class="ob-actions"><button type="button" class="ob-cancel"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button><button type="submit" class="ob-apply"><span class="lang-vi">Tiếp tục</span><span class="lang-en">Continue</span></button></div></dialog>
   <script src="henry-i18n.js"></script>
   <script src="03-CONG-CU-GIANG-DAY/data-vocab.js"></script>
   <script src="00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
@@ -1213,8 +1213,39 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     /* Recipient/Partner Name vs Program Title: 2 truong doc lap. recipientName = ten nguoi nhan cu the (co the trong);
        programTitle = ten goi/chuong trinh dao tao. state.name van la khoa luu recipient tuong thich nguoc. */
     function sanitizeBespokeProgram(v) { return String(v || "").trim().slice(0, 120); }
-    function bespokeRecipientName(state) { return String((state && (state.recipientName || state.recipient || state.name)) || "").trim(); }
-    function bespokeProgramTitleOf(state) { return sanitizeBespokeProgram(state && (state.programTitle || state.program)); }
+    /* Legacy guard: link cu chi co ?name=CHALLENGE 21 DAYS (ten khoa hoc nam trong name) ->
+       tu dong tach thanh programTitle, recipientName rong de khong bao gio chao "Hello, CHALLENGE...". */
+    function bespokeNameLooksLikeProgram(v) {
+      const raw = String(v || "").trim();
+      if (!raw) return false;
+      const norm = raw.toLocaleLowerCase("vi").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+      if (!norm) return false;
+      if (norm.indexOf("tieng anh") !== -1) return true;
+      const keywords = ["challenge", "days", "unit", "english", "global", "uc", "a0", "course", "class", "demo", "showcase"];
+      return norm.split(/\s+/).some(token => keywords.indexOf(token) !== -1);
+    }
+    function splitBespokeNameProgram(nameVal, programVal) {
+      let recipientName = String(nameVal || "").trim();
+      let programTitle = sanitizeBespokeProgram(programVal);
+      if (recipientName && bespokeNameLooksLikeProgram(recipientName)) {
+        if (!programTitle) programTitle = sanitizeBespokeProgram(recipientName);
+        recipientName = "";
+      }
+      if (recipientName && programTitle && recipientName.toLocaleLowerCase("vi") === programTitle.toLocaleLowerCase("vi")) recipientName = "";
+      return { recipientName, programTitle };
+    }
+    function bespokeRecipientName(state) {
+      const raw = String((state && (state.recipientName || state.recipient || state.name)) || "").trim();
+      if (!raw || bespokeNameLooksLikeProgram(raw)) return "";
+      const prog = bespokeProgramTitleOf(state);
+      return prog && raw.toLocaleLowerCase("vi") === prog.toLocaleLowerCase("vi") ? "" : raw;
+    }
+    function bespokeProgramTitleOf(state) {
+      const explicit = sanitizeBespokeProgram(state && (state.programTitle || state.program));
+      if (explicit) return explicit;
+      const raw = String((state && (state.recipientName || state.recipient || state.name)) || "").trim();
+      return bespokeNameLooksLikeProgram(raw) ? sanitizeBespokeProgram(raw) : "";
+    }
     function bespokeGenericHelloName(mode, isEn) { return bespokeAudienceGroup(mode) === "enterprise" ? (isEn ? "Partner" : "Đ\u1ED1i t\u00E1c") : (isEn ? "Learner" : "H\u1ECDc vi\u00EAn"); }
     function bespokeHelloWho(state, isEn) { return bespokeRecipientName(state) || bespokeGenericHelloName(state && state.mode, isEn); }
     function bespokeBadgeLabel(state) { return bespokeProgramTitleOf(state) || bespokeTierLabel(state && state.tier); }
@@ -1269,6 +1300,9 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       if (!bespokeModes.includes(mode)) mode = "commander";
       /* Stored/URL mods la "don hang" cua khach: ton trong [] thay vi fallback preset/toan bo. Chi khi chua co mods nao (null) moi dung preset cua persona. */
       if (!mods) mods = (bespokePresets[mode] || bespokeAllMods).slice();
+      /* localStorage cu co the chua ten khoa hoc trong client_name -> tach sang programTitle, recipient rong. */
+      const splitStored = splitBespokeNameProgram(name, programTitle);
+      name = splitStored.recipientName; programTitle = splitStored.programTitle;
       return { mode, name, recipientName: name, recipient: name, programTitle, program: programTitle, note, mods, units, customUnits, exp, tier, code };
     }
     function isBespokeExpired(state) {
@@ -1299,12 +1333,13 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       });
     }
     function persistUnlockedClientUser(state, enteredName, openedModule) {
-      const fullName = (enteredName || state.name || "").trim() || state.name || "";
+      const enteredClean = bespokeNameLooksLikeProgram(enteredName || "") ? "" : String(enteredName || "").trim();
+      const fullName = enteredClean || bespokeRecipientName(state) || "";
       const modules = (state.mods || []).slice();
       const nowIso = new Date().toISOString();
       const moduleLabel = (() => { try { const hit = (typeof availableModules !== "undefined" ? availableModules : []).find(m => String(m.file).toLowerCase() === String(openedModule || "").toLowerCase()); return hit ? hit.name : String(openedModule || "").replace(/\.html?$/i, ""); } catch (e) { return String(openedModule || ""); } })();
       const deviceLabel = (() => { const ua = navigator.userAgent || ""; if (/Zalo/i.test(ua)) return "Zalo"; if (/Android/i.test(ua)) return "Android"; if (/iPhone|iPad|iPod/i.test(ua)) return "iOS"; if (/Windows/i.test(ua)) return "Windows PC"; if (/Macintosh|Mac OS/i.test(ua)) return "macOS"; if (/Linux/i.test(ua)) return "Linux"; return "Web"; })();
-      const record = { name: fullName, recipientName: bespokeRecipientName(state) || fullName, programTitle: bespokeProgramTitleOf(state), role: state.mode || "student", persona: bespokePersonaLabels[state.mode] || state.mode || "", modules, openedModule: moduleLabel, openedAt: nowIso, lastOpenedAt: nowIso, device: deviceLabel, activatedAt: nowIso, tier: sanitizeBespokeTier(state.tier) };
+      const record = { name: fullName, recipientName: fullName, programTitle: bespokeProgramTitleOf(state), role: state.mode || "student", persona: bespokePersonaLabels[state.mode] || state.mode || "", modules, openedModule: moduleLabel, openedAt: nowIso, lastOpenedAt: nowIso, device: deviceLabel, activatedAt: nowIso, tier: sanitizeBespokeTier(state.tier) };
       try {
         const raw = localStorage.getItem("henry_users_db");
         const db = raw ? JSON.parse(raw) : {};
@@ -1348,6 +1383,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         const external = st.mode !== "commander";
         let unlockedStarName = "";
         try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); unlockedStarName = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
+        if (unlockedStarName && bespokeNameLooksLikeProgram(unlockedStarName)) unlockedStarName = "";
         const who = unlockedStarName || bespokeRecipientName(st) || bespokePersonaLabels[st.mode] || st.mode || "";
         const total = henryStudentStarTotal(who);
         const chip = document.getElementById("clientGlassbarStars");
@@ -1373,6 +1409,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
          tuyet doi khong dua programTitle vao sau Hello. Badge = programTitle (fallback tier cu). */
       let unlockedName = "";
       try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); unlockedName = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
+      if (unlockedName && bespokeNameLooksLikeProgram(unlockedName)) unlockedName = "";
       const who = unlockedName || bespokeRecipientName(state) || bespokeGenericHelloName(state.mode, isEn);
       const helloEl = document.getElementById("clientGlassbarHello");
       const badgeEl = document.getElementById("clientGlassbarBadge");
@@ -1797,10 +1834,11 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       // ?mode=...&name=...&units=...&exp=...&tier=...&mods=...
       const url = new URL(window.location.pathname, window.location.origin);
       url.searchParams.set("mode", state.mode);
-      const recipientName = bespokeRecipientName(state);
-      if (recipientName) { url.searchParams.set("recipient", recipientName); url.searchParams.set("name", recipientName); }
-      const programTitle = bespokeProgramTitleOf(state);
-      if (programTitle) url.searchParams.set("program", programTitle);
+      const splitBuild = splitBespokeNameProgram(bespokeRecipientName(state), bespokeProgramTitleOf(state));
+      const recipientName = splitBuild.recipientName;
+      if (recipientName) { url.searchParams.set("recipient", recipientName); url.searchParams.set("recipientName", recipientName); url.searchParams.set("name", recipientName); }
+      const programTitle = splitBuild.programTitle;
+      if (programTitle) { url.searchParams.set("program", programTitle); url.searchParams.set("programTitle", programTitle); }
       url.searchParams.set("units", bespokeUnitsValue(state));
       const exp = sanitizeBespokeExp(state.exp);
       if (exp) url.searchParams.set("exp", exp);
@@ -1814,10 +1852,11 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function persistBespoke(state) {
       try {
         localStorage.setItem(bespokeKeys.mode, state.mode);
-        const recipientName = bespokeRecipientName(state);
+        const splitPersist = splitBespokeNameProgram(bespokeRecipientName(state), bespokeProgramTitleOf(state));
+        const recipientName = splitPersist.recipientName;
         if (recipientName) { localStorage.setItem(bespokeKeys.recipient, recipientName); localStorage.setItem(bespokeKeys.name, recipientName); }
         else { localStorage.removeItem(bespokeKeys.recipient); localStorage.removeItem(bespokeKeys.name); }
-        const programTitle = bespokeProgramTitleOf(state);
+        const programTitle = splitPersist.programTitle;
         if (programTitle) localStorage.setItem(bespokeKeys.program, programTitle); else localStorage.removeItem(bespokeKeys.program);
         localStorage.setItem(bespokeKeys.mods, sanitizeBespokeMods(state.mods).join(","));
         if (state.note) localStorage.setItem(bespokeKeys.note, state.note); else localStorage.removeItem(bespokeKeys.note);
@@ -1834,8 +1873,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function initBespokeFromUrl() {
       try {
         const p = new URLSearchParams(window.location.search);
-        const isClientLink = p.get("client") === "1" || p.has("modules") || p.has("recipient") || p.has("program") || (p.get("mode") && p.get("mode") !== "commander");
-        if (!p.has("mode") && !p.has("name") && !p.has("recipient") && !p.has("program") && !p.has("mods") && !p.has("modules") && !p.has("client") && !p.has("units") && !p.has("exp") && !p.has("tier") && !p.has("code")) return;
+        const isClientLink = p.get("client") === "1" || p.has("modules") || p.has("recipient") || p.has("recipientName") || p.has("program") || p.has("programTitle") || (p.get("mode") && p.get("mode") !== "commander");
+        if (!p.has("mode") && !p.has("name") && !p.has("recipient") && !p.has("recipientName") && !p.has("program") && !p.has("programTitle") && !p.has("mods") && !p.has("modules") && !p.has("client") && !p.has("units") && !p.has("exp") && !p.has("tier") && !p.has("code")) return;
         let mode = p.get("mode") || "commander";
         if (mode === "vip") mode = "a2b1";
         if (!bespokeModes.includes(mode)) mode = "commander";
@@ -1843,8 +1882,11 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         const modsRaw = p.has("mods") ? p.get("mods") : (p.has("modules") ? p.get("modules") : null);
         const mods = modsRaw !== null ? sanitizeBespokeMods(modsRaw) : (bespokePresets[mode] || bespokeAllMods).slice();
         const prev = readBespokeState();
+        const urlRecipientRaw = ((p.get("recipientName") || p.get("recipient") || p.get("name")) || "").trim();
+        const urlProgramRaw = p.has("programTitle") ? sanitizeBespokeProgram(p.get("programTitle")) : (p.has("program") ? sanitizeBespokeProgram(p.get("program")) : prev.programTitle);
+        const splitUrl = splitBespokeNameProgram(urlRecipientRaw, urlProgramRaw);
         persistBespoke({
-          mode, name: ((p.get("recipient") || p.get("name")) || "").trim(), recipientName: ((p.get("recipient") || p.get("name")) || "").trim(), programTitle: p.has("program") ? sanitizeBespokeProgram(p.get("program")) : prev.programTitle, program: p.has("program") ? sanitizeBespokeProgram(p.get("program")) : prev.programTitle, note: (p.get("note") || "").trim(), mods,
+          mode, name: splitUrl.recipientName, recipientName: splitUrl.recipientName, recipient: splitUrl.recipientName, programTitle: splitUrl.programTitle, program: splitUrl.programTitle, note: (p.get("note") || "").trim(), mods,
           units: p.has("units") ? sanitizeBespokeUnits(p.get("units")) : prev.units,
           customUnits: p.has("units") ? sanitizeBespokeCustomUnits(p.get("units")) : prev.customUnits,
           exp: p.has("exp") ? sanitizeBespokeExp(p.get("exp")) : prev.exp,
@@ -2676,8 +2718,11 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const preview = document.getElementById("bespokeShareLink");
       if (!preview) return;
       const mode = (document.getElementById("bespokeMode") || {}).value || "commander";
-      const name = ((document.getElementById("bespokePanelName") || document.getElementById("bespokeClientName") || {}).value || "").trim();
-      const programTitle = sanitizeBespokeProgram(((document.getElementById("bespokeProgramTitle") || {}).value || "").trim());
+      const nameRaw = ((document.getElementById("bespokePanelName") || document.getElementById("bespokeClientName") || {}).value || "").trim();
+      const programRaw = sanitizeBespokeProgram(((document.getElementById("bespokeProgramTitle") || {}).value || "").trim());
+      const splitPreview = splitBespokeNameProgram(nameRaw, programRaw);
+      const name = splitPreview.recipientName;
+      const programTitle = splitPreview.programTitle;
       const note = ((document.getElementById("bespokeNote") || {}).value || "").trim();
       const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
       const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods);
@@ -2759,13 +2804,14 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const frame = document.getElementById("moduleFrame");
       if (!frame || !frame.contentWindow) return;
       const state = bespokePreviewActive ? readBespokePanelState() : readBespokeState();
-      if (state.mode === "commander" || !state.name) return;
+      const cleanRecipient = bespokeRecipientName(state);
+      if (state.mode === "commander" || !cleanRecipient) return;
       try {
         const doc = frame.contentWindow.document;
         const bespokeInput = doc.getElementById("bespokeName");
-        if (bespokeInput && (force || !bespokeInput.value)) bespokeInput.value = state.name;
+        if (bespokeInput && (force || !bespokeInput.value)) bespokeInput.value = cleanRecipient;
         const studentInput = doc.getElementById("studentName");
-        if (studentInput && (force || !studentInput.value)) studentInput.value = state.name;
+        if (studentInput && (force || !studentInput.value)) studentInput.value = cleanRecipient;
       } catch (error) { /* cross-origin guard */ }
     }
     async function copyBespokeLink(url) {
@@ -2792,8 +2838,11 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const programInput = document.getElementById("bespokeProgramTitle");
       const noteInput = document.getElementById("bespokeNote");
       const mode = select ? select.value : "commander";
-      const name = ((panelName && panelName.value.trim()) || (topName ? topName.value.trim() : ""));
-      const programTitle = sanitizeBespokeProgram(programInput ? programInput.value : "");
+      const nameRaw = ((panelName && panelName.value.trim()) || (topName ? topName.value.trim() : ""));
+      const programRaw = sanitizeBespokeProgram(programInput ? programInput.value : "");
+      const splitPanel = splitBespokeNameProgram(nameRaw, programRaw);
+      const name = splitPanel.recipientName;
+      const programTitle = splitPanel.programTitle;
       const note = noteInput ? noteInput.value.trim() : "";
       const hasBoxes = document.querySelectorAll("#bespokeModGrid input[type=checkbox]").length > 0;
       const mods = hasBoxes ? readBespokePanelMods() : (bespokePresets[mode] || bespokeAllMods).slice();
@@ -2894,11 +2943,12 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     }
     function renderExpiryGate() {
       const state = readBespokeState();
+      const cleanName = bespokeRecipientName(state);
       const deviceId = bindHenryDeviceToLink(state);
       content.innerHTML = `<section class="view"><div class="gate-card">
         <p class="eyebrow">${localizedText("Truy cập đã hết hạn", "Access Expired")}</p>
         <h2>${localizedText("Liên kết truy cập đã hết thời hạn sử dụng", "This access link has expired")}</h2>
-        <p>${localizedText(`Gói ${bespokeTierLabel(state.tier)}${state.name ? " dành riêng cho " + state.name : ""} có thời hạn đến ${state.exp || "—"}. Vui lòng liên hệ Admin để gia hạn, hoặc nhập mã mở khóa bên dưới.`, `The ${bespokeTierLabel(state.tier)} plan${state.name ? " prepared for " + state.name : ""} expired on ${state.exp || "—"}. Please contact Admin to renew, or enter your unlock code below.`)}</p>
+        <p>${localizedText(`Gói ${bespokeTierLabel(state.tier)}${cleanName ? " dành riêng cho " + cleanName : ""} có thời hạn đến ${state.exp || "—"}. Vui lòng liên hệ Admin để gia hạn, hoặc nhập mã mở khóa bên dưới.`, `The ${bespokeTierLabel(state.tier)} plan${cleanName ? " prepared for " + cleanName : ""} expired on ${state.exp || "—"}. Please contact Admin to renew, or enter your unlock code below.`)}</p>
         <div class="gate-tiers">
           <div class="gate-tier"><b>Basic Free Trial</b><span>${localizedText("Dùng thử giới hạn, không gia hạn tự động.", "Limited trial, no auto-renewal.")}</span></div>
           <div class="gate-tier"><b>Standard</b><span>${localizedText("Truy cập học tập đầy đủ theo kỳ đã đăng ký.", "Full learning access for the enrolled term.")}</span></div>
@@ -2930,23 +2980,23 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         const msg = document.getElementById("gateMsg");
         const payload = {
           type: "henry:renewal-request",
-          studentName: state.name || "",
+          studentName: cleanName,
           persona: bespokePersonaLabels[state.mode] || state.mode || "",
           tier: sanitizeBespokeTier(state.tier),
           exp: state.exp || "",
           deviceId,
-          message: (isEn ? "Renewal request" : "Yêu cầu gia hạn") + " · " + (state.name || "") + " · " + deviceId,
+          message: (isEn ? "Renewal request" : "Yêu cầu gia hạn") + " · " + cleanName + " · " + deviceId,
           requestedAt: new Date().toISOString()
         };
         try {
           const raw = localStorage.getItem("henry_recall_tickets");
           const list = raw ? JSON.parse(raw) : [];
           const arr = Array.isArray(list) ? list : [];
-          arr.push({ id: "R-" + Date.now(), message: payload.message, module: "Renewal Request", name: state.name || "", role: state.mode || "", persona: payload.persona, device: deviceId, createdAt: payload.requestedAt, status: "renewal" });
+          arr.push({ id: "R-" + Date.now(), message: payload.message, module: "Renewal Request", name: cleanName, role: state.mode || "", persona: payload.persona, device: deviceId, createdAt: payload.requestedAt, status: "renewal" });
           localStorage.setItem("henry_recall_tickets", JSON.stringify(arr.slice(-200)));
         } catch (e) {}
         try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, "*"); } catch (e) {}
-        const text = `HENRY EDUTECH — ${isEn ? "Renewal Request" : "Yêu cầu gia hạn"}\n${isEn ? "Learner" : "Học viên"}: ${state.name || "-"}\n${isEn ? "Plan" : "Gói"}: ${bespokeTierLabel(state.tier)} · ${isEn ? "Expired" : "Hết hạn"}: ${state.exp || "-"}\nDevice ID: ${deviceId}`;
+        const text = `HENRY EDUTECH — ${isEn ? "Renewal Request" : "Yêu cầu gia hạn"}\n${isEn ? "Learner" : "Học viên"}: ${cleanName || "-"}\n${isEn ? "Plan" : "Gói"}: ${bespokeTierLabel(state.tier)} · ${isEn ? "Expired" : "Hết hạn"}: ${state.exp || "-"}\nDevice ID: ${deviceId}`;
         let copied = false;
         try { await navigator.clipboard.writeText(text); copied = true; } catch (e) {}
         if (msg) msg.textContent = copied
@@ -2965,8 +3015,9 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const activeModules = availableModules.filter(m => !m.comingSoon).length;
       const m1 = count(sharedDataKeys.vocabulary), m2 = count(sharedDataKeys.dictation), m3 = count(sharedDataKeys.exams);
       const synced = cloudSyncStorageKeys.filter(k => { try { return localStorage.getItem(k) != null; } catch (e) { return false; } }).length;
+      const investorWho = bespokeRecipientName(state) || bespokeGenericHelloName(state.mode, document.documentElement.lang === "en");
       return `<section class="card span-12 investor-card" aria-labelledby="investorTitle">
-        <div class="card-title"><div><h2 class="icon-heading" id="investorTitle">${iconSvg("trophy")} ${localizedText("Thẻ Năng Lực — Investor Showcase", "Capability Card — Investor Showcase")}</h2><p>${localizedText(`Dành riêng cho: ${state.name}`, `Prepared exclusively for: ${state.name}`)}</p></div></div>
+        <div class="card-title"><div><h2 class="icon-heading" id="investorTitle">${iconSvg("trophy")} ${localizedText("Thẻ Năng Lực — Investor Showcase", "Capability Card — Investor Showcase")}</h2><p>${localizedText(`Dành riêng cho: ${investorWho}`, `Prepared exclusively for: ${investorWho}`)}</p></div></div>
         <div class="investor-metrics">
           <div class="investor-metric"><b>${activeModules}</b><span>${localizedText("Module chuyên dụng đang hoạt động", "Active specialized modules")}</span></div>
           <div class="investor-metric"><b>${m1}/${m2}/${m3}</b><span>${localizedText("Unit Từ vựng / Nghe chép / Đề thi đã nạp", "Vocabulary / Dictation / Exam units loaded")}</span></div>
@@ -3033,7 +3084,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         ${needsPassword ? `<form class="order-ready-form" id="orderUnlockForm" novalidate>
           <div class="order-field">
             <label for="orderUnlockName">${isEn ? "Full name" : "Họ và tên"}</label>
-            <input class="order-input" id="orderUnlockName" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(recipientName)}" placeholder="${isEn ? "Enter your full name..." : "Nhập họ và tên của bạn..."}">
+            <input class="order-input" id="orderUnlockName" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(recipientName)}" placeholder="${isEn ? "VD: Tony Tran" : "VD: Tony Tran"}">
           </div>
           <div class="order-field">
             <label for="orderUnlockCode">${isEn ? "Password / Activation code" : "Mật khẩu / Mã kích hoạt học phần"}</label>
@@ -3055,9 +3106,10 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         const target = entries.find(e => e.file === file) || (file ? null : first);
         if (!target) return;
         const enteredNameEl = document.getElementById("orderUnlockName");
-        const enteredName = enteredNameEl ? enteredNameEl.value.trim() : "";
+        const enteredRaw = enteredNameEl ? enteredNameEl.value.trim() : "";
+        const enteredName = bespokeNameLooksLikeProgram(enteredRaw) ? "" : enteredRaw;
         persistUnlockedClientUser(state, enteredName, target.file);
-        if (enteredName && enteredName !== state.name) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
+        if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         openModule(target.file);
       };
@@ -3075,7 +3127,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         event.preventDefault();
         if (!first) return;
         const entered = (document.getElementById("orderUnlockCode").value || "").trim();
-        const enteredName = (document.getElementById("orderUnlockName").value || "").trim();
+        const enteredRaw = (document.getElementById("orderUnlockName").value || "").trim();
+        const enteredName = bespokeNameLooksLikeProgram(enteredRaw) ? "" : enteredRaw;
         const msg = document.getElementById("orderUnlockMsg");
         const codeOk = !hasCode || expectedUnlockCodes(state).includes(entered);
         if (!codeOk) {
@@ -3085,7 +3138,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
           return;
         }
         persistUnlockedClientUser(state, enteredName, first.file);
-        if (enteredName && enteredName !== state.name) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
+        if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
         showToast(isEn ? "Workspace unlocked." : "Đã mở khóa học phần.");
@@ -4432,7 +4485,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
               p.set("mode", /student_/i.test(sm) ? sm : "student_" + sm);
               p.set("units", bespokeUnitsValue(sb));
               p.set("tier", sanitizeBespokeTier(sb.tier));
-              if (sb.name) p.set("name", sb.name);
+              const sbCleanName = bespokeRecipientName(sb);
+              if (sbCleanName) p.set("name", sbCleanName);
               p.set("lang", langNow);
               const sbExp = sanitizeBespokeExp(sb.exp);
               if (sbExp) p.set("exp", sbExp);
@@ -4446,7 +4500,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const params = new URLSearchParams();
       params.set("mode", state.mode || "commander");
       params.set("units", bespokeUnitsValue(state));
-      if (state.name) params.set("name", state.name);
+      const cleanDripName = bespokeRecipientName(state);
+      if (cleanDripName) params.set("name", cleanDripName);
       params.set("tier", sanitizeBespokeTier(state.tier));
       params.set("lang", langNow);
       const exp = sanitizeBespokeExp(state.exp);
@@ -4776,7 +4831,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         const modal = document.getElementById("recallModal");
         const meta = document.getElementById("recallMeta");
         const state = readBespokeState();
-        const who = state.name || bespokePersonaLabels[state.mode] || state.mode || "";
+        const who = bespokeRecipientName(state) || bespokePersonaLabels[state.mode] || state.mode || "";
         if (meta) meta.textContent = (isEnUi() ? "Module: " : "Học phần: ") + currentModuleLabel() + (who ? " · " + who : "") + " · " + deviceOf();
         const ta = document.getElementById("recallText");
         if (ta) { ta.value = ""; ta.placeholder = isEnUi() ? "Describe the issue or feature request..." : "Mô tả lỗi hoặc yêu cầu nâng cấp..."; }
@@ -4791,7 +4846,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         const message = ta ? ta.value.trim() : "";
         if (!message) { if (ta) ta.focus(); return; }
         const state = readBespokeState();
-        const ticket = { id: "T-" + Date.now(), message, module: currentModuleLabel(), name: state.name || "", role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", device: deviceOf(), createdAt: new Date().toISOString(), status: "open" };
+        const ticket = { id: "T-" + Date.now(), message, module: currentModuleLabel(), name: bespokeRecipientName(state), role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", device: deviceOf(), createdAt: new Date().toISOString(), status: "open" };
         const list = readTickets(); list.push(ticket); writeTickets(list);
         closeRecallModal();
         showToast(isEnUi() ? "Feedback sent to Commander." : "Đã gửi phản hồi cho Commander.");
@@ -4829,12 +4884,12 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
           const type = String(d.type || d.event || "");
           if (!/progress|submit|complete|score|result/i.test(type)) return;
           const state = readBespokeState();
-          const record = { name: state.name || "", role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", module: d.module || currentModuleLabel(), event: type, score: (d.score !== undefined ? d.score : null), detail: d.detail || d.summary || "", at: new Date().toISOString(), device: deviceOf() };
+          const record = { name: bespokeRecipientName(state), role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", module: d.module || currentModuleLabel(), event: type, score: (d.score !== undefined ? d.score : null), detail: d.detail || d.summary || "", at: new Date().toISOString(), device: deviceOf() };
           upsertProgressUser(record);
           try {
             const subs = JSON.parse(localStorage.getItem("henry_submissions_db") || "[]");
             const arr = Array.isArray(subs) ? subs : [];
-            arr.push({ studentName: d.studentName || record.name || "", module: d.module || record.module, unit: d.unit || "", score: record.score, timestamp: record.at });
+            arr.push({ studentName: (d.studentName && !bespokeNameLooksLikeProgram(d.studentName) ? String(d.studentName).trim() : record.name) || "", module: d.module || record.module, unit: d.unit || "", score: record.score, timestamp: record.at });
             localStorage.setItem("henry_submissions_db", JSON.stringify(arr.slice(-500)));
           } catch (e) {}
           const shown = readTickets();
@@ -4848,7 +4903,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
           if (event.key === TICKETS_KEY) { syncCommanderBadge(); const m = document.getElementById("recallModal"); if (m && m.classList.contains("open")) renderCommanderTickets(); return; }
           if (!event.key || !/(flashcard|dictation|progress|submit|mistake|history)/i.test(event.key)) return;
           const state = readBespokeState();
-          upsertProgressUser({ name: state.name || "", role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", module: currentModuleLabel(), event: "storage:" + event.key, score: null, detail: "", at: new Date().toISOString(), device: deviceOf() });
+          upsertProgressUser({ name: bespokeRecipientName(state), role: state.mode || "", persona: bespokePersonaLabels[state.mode] || state.mode || "", module: currentModuleLabel(), event: "storage:" + event.key, score: null, detail: "", at: new Date().toISOString(), device: deviceOf() });
         } catch (e) {}
       });
       bindBeacon();
