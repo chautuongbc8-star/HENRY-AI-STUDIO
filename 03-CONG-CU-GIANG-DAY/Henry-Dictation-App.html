@@ -76,7 +76,7 @@
     .hint-box { border-color: #6ee7b7; background: #ecfdf5; color: #047857; font-size: 14px; font-weight: 700; }
     .word-ok, .word-err { display: inline-block; margin: 3px 2px; padding: 4px 8px; border: 1px solid; border-radius: 6px; font-weight: 600; }
     .word-ok { border-color: #6ee7b7; background: #d1fae5; color: #065f46; }
-    .word-err { border-color: #fda4af; background: #ffe4e6; color: #9f1239; }
+    .word-err { border-color: #fda4af; background: #ffe4e6; color: #9f1239; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
     .answer-label { color: #b45309; font-size: 11px; font-weight: 800; }
     .answer-text { margin-top: 4px; color: #0f172a; font-size: 16px; font-weight: 700; line-height: 1.5; }
     .wave-word { display: inline-block; border-radius: 6px; padding: 1px 4px; margin: 0 1px; border-bottom: 2px solid transparent; transition: all 0.16s ease; }
@@ -225,7 +225,7 @@
     .hidden,[hidden],#dictPopover[hidden],.admin-modal-backdrop.hidden,#ttsSettingsPanel.hidden{pointer-events:none!important;display:none!important}
     #adminModal.hidden{display:none!important;pointer-events:none!important}
     button::before,button::after,.golden-tab::before,.golden-tab::after,.golden-switch button::before,.golden-switch button::after,.golden-bottom-bar button::before,.golden-bottom-bar button::after{pointer-events:none!important;content:none!important}
-    #goldenChunkBtn,#goldenModeBtn,#goldenPunctBtn,#goldenAddBtn,#compactPrevBtn,#compactNextBtn,#goldenSpeakingBtn,#goldenDictationBtn,#compactListenBtn,#compactFullBtn,#recordSentenceBtn,#goldenCheckBtn,#goldenShowBtn,#goldenFullBtn{pointer-events:auto!important;touch-action:manipulation;position:relative;z-index:2}
+    #goldenChunkBtn,#goldenModeBtn,#goldenPunctBtn,#goldenAddBtn,#compactPrevBtn,#compactNextBtn,#goldenSpeakingBtn,#goldenDictationBtn,#compactListenBtn,#compactFullBtn,#recordSentenceBtn,#goldenCheckBtn,#goldenResultBtn,#goldenFullBtn{pointer-events:auto!important;touch-action:manipulation;position:relative;z-index:2}
     .play-buttons .btn-play-big{flex:1 1 0;min-width:0;padding:10px 8px;font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
     .sr-only-control{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap!important;padding:0!important;margin:-1px!important;border:0!important}
     .golden-add-row{margin-top:10px;display:flex}
@@ -245,9 +245,12 @@
     .golden-bottom-bar{display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;margin-top:14px}
     .golden-bottom-bar button{min-height:48px;padding:10px 4px;border:0;border-radius:12px;color:#ffffff;font-size:13px;font-weight:900;line-height:1.2;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .golden-bottom-bar .btn-check{background:#00b14f}
-    .golden-bottom-bar .btn-show{background:#f59e0b}
+    .golden-bottom-bar .btn-result{background:#f59e0b}
     .golden-bottom-bar .btn-full{background:#f97316}
     .golden-bottom-bar button:active{transform:scale(.98)}
+    .result-anchor-card{margin-top:8px;padding:10px 12px;border:2px solid #f59e0b;border-radius:12px;background:#fffbeb;color:#92400e;text-align:center}
+    .result-anchor-stats{font-size:15px;font-weight:900;line-height:1.35}
+    .result-anchor-msg{margin-top:4px;font-size:13px;font-weight:700;line-height:1.4}
     @media (max-width:768px){
       .golden-tab{font-size:11px;padding:8px 2px;min-height:40px}
       .golden-switch button{font-size:14px;min-height:48px}
@@ -485,7 +488,7 @@
 <script>/* early bridge so inline onclick is callable before main script finishes */
 window.__henryDictationEarly = {};
 window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnclickAt=Date.now();window.__henryDictationLastByAction=window.__henryDictationLastByAction||{};var _now=Date.now();if(window.__henryDictationLastByAction[action]&&(_now-window.__henryDictationLastByAction[action])<450)return;window.__henryDictationLastByAction[action]=_now;}catch(e){}try{if(window.__henryDictationEarly&&typeof window.__henryDictationEarly[action]==='function'){window.__henryDictationEarly[action]();return;}}catch(e){}try{(window.__henryDictationQueue=window.__henryDictationQueue||[]).push(action);}catch(e){}try{window.dispatchEvent(new CustomEvent('henry-dictation-tap',{detail:{action:action}}));}catch(e){}};
-(function(){try{var map=[['goldenChunkBtn','chunk'],['goldenModeBtn','mode'],['goldenPunctBtn','punct'],['goldenAddBtn','add'],['compactPrevBtn','prev'],['compactNextBtn','next'],['goldenSpeakingBtn','speaking'],['goldenDictationBtn','dictation'],['compactListenBtn','listen'],['compactFullBtn','full'],['recordSentenceBtn','record'],['goldenCheckBtn','check'],['goldenShowBtn','show'],['goldenFullBtn','fulllesson']];map.forEach(function(p){try{var el=document.getElementById(p[0]);if(el)el.addEventListener('touchend',function(){try{window.HenryDictationGuarantee&&window.HenryDictationGuarantee(p[1]);}catch(e){}},{passive:true});}catch(e){}});}catch(e){}})();
+(function(){try{var map=[['goldenChunkBtn','chunk'],['goldenModeBtn','mode'],['goldenPunctBtn','punct'],['goldenAddBtn','add'],['compactPrevBtn','prev'],['compactNextBtn','next'],['goldenSpeakingBtn','speaking'],['goldenDictationBtn','dictation'],['compactListenBtn','listen'],['compactFullBtn','full'],['recordSentenceBtn','record'],['goldenCheckBtn','check'],['goldenResultBtn','result'],['goldenFullBtn','fulllesson']];map.forEach(function(p){try{var el=document.getElementById(p[0]);if(el)el.addEventListener('touchend',function(){try{window.HenryDictationGuarantee&&window.HenryDictationGuarantee(p[1]);}catch(e){}},{passive:true});}catch(e){}});}catch(e){}})();
 </script>
           <button id="playMyVoiceBtn" class="btn-play-big play-mine-btn hidden" type="button" title="Play My Voice — Nghe lại giọng mình, đối chiếu A/B với giọng mẫu"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play My Voice</button>
           <button id="editSentenceBtn" class="btn btn-primary hidden" type="button">Edit / Sửa câu này</button>
@@ -499,8 +502,12 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
 
       <div class="golden-bottom-bar" id="goldenBottomBar" data-no-translate role="group" aria-label="End-of-lesson actions">
         <button id="goldenCheckBtn" class="btn-check" type="button" data-no-translate onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('check')}catch(e){}">✅ Check</button>
-        <button id="goldenShowBtn" class="btn-show" type="button" data-no-translate onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('show')}catch(e){}">💡 Show</button>
+        <button id="goldenResultBtn" class="btn-result" type="button" data-no-translate aria-expanded="false" aria-controls="resultAnchorCard" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('result')}catch(e){}">🏆 Result</button>
         <button id="goldenFullBtn" class="btn-full" type="button" data-no-translate onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('fulllesson')}catch(e){}">📜 Full Lesson</button>
+      </div>
+      <div id="resultAnchorCard" class="result-anchor-card hidden" data-no-translate role="status" aria-live="polite">
+        <div class="result-anchor-stats" id="resultAnchorStats"></div>
+        <div class="result-anchor-msg" id="resultAnchorMsg"></div>
       </div>
 
       <div class="action-bar hidden">
@@ -602,6 +609,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
     let editingSentenceIndex = null;
     let activeRec = null;
     const dictationRecordings = {}; // lessonId|mode|sentenceIndex -> {url, blob}
+    const dictationScores = {}; // lessonId|mode|startIndex -> latest check % (Result anchor, in-memory)
     function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
     const API_KEY_STORAGE_KEY = 'elevenlabs_api_key';
     const VOICE_STORAGE_KEY = 'elevenlabs_voice_id';
@@ -654,6 +662,12 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       exportAdminBtn: document.getElementById('exportAdminBtn'),
       editSentenceBtn: document.getElementById('editSentenceBtn'),
       deleteSentenceBtn: document.getElementById('deleteSentenceBtn'),
+      goldenCheckBtn: document.getElementById('goldenCheckBtn'),
+      goldenResultBtn: document.getElementById('goldenResultBtn'),
+      goldenFullBtn: document.getElementById('goldenFullBtn'),
+      resultAnchorCard: document.getElementById('resultAnchorCard'),
+      resultAnchorStats: document.getElementById('resultAnchorStats'),
+      resultAnchorMsg: document.getElementById('resultAnchorMsg'),
       fullScriptBtn: document.getElementById('fullScriptBtn'),
       fullScriptBox: document.getElementById('fullScriptBox'),
       fullScriptList: document.getElementById('fullScriptList'),
@@ -996,14 +1010,17 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
         if (isCorrect) correct += 1;
         const word = document.createElement('span');
         word.className = isCorrect ? 'word-ok' : 'word-err';
-        word.textContent = actualWord === undefined ? expectedWord : actualWord;
+        word.textContent = expectedWord === undefined ? actualWord : expectedWord;
         word.title = isCorrect ? 'Đúng' : expectedWord === undefined ? 'Từ thừa' : `Đáp án: ${expectedWord}`;
         elements.diffOutput.append(word);
       }
 
       const pct = total ? Math.round((correct / total) * 100) : 0;
+      const lessonNow = currentLesson();
+      if (lessonNow && lessonNow.id) dictationScores[lessonNow.id + '|' + elements.mode.value + '|' + sentenceIndex] = pct;
       elements.score.textContent = `${pct}%`;
       elements.resultBox.classList.remove('hidden');
+      if (elements.resultAnchorCard && !elements.resultAnchorCard.classList.contains('hidden')) renderResultAnchor();
       saveDictationMistake(unit, pct);
       pushDictationSubmission(pct, unit);
     }
@@ -1041,6 +1058,46 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
         console.error('Không thể lưu lịch sử lỗi chính tả:', error);
         setStatus('Không lưu được lịch sử lỗi', 'error');
       }
+    }
+
+    function henryResultAnchorStats() {
+      const lesson = currentLesson();
+      const units = practiceUnits();
+      const totalUnits = units.length;
+      const prefix = lesson && lesson.id ? (lesson.id + '|' + elements.mode.value + '|') : '';
+      const scores = [];
+      units.forEach((u, idx) => {
+        const key = prefix + idx;
+        if (Object.prototype.hasOwnProperty.call(dictationScores, key)) scores.push(dictationScores[key]);
+      });
+      const done = scores.length;
+      const avg = done ? Math.round(scores.reduce((a, b) => a + b, 0) / done) : 0;
+      return { done, totalUnits, avg };
+    }
+    function renderResultAnchor() {
+      const card = elements.resultAnchorCard;
+      if (!card || !elements.resultAnchorStats || !elements.resultAnchorMsg) return;
+      const en = (document.documentElement.lang || 'vi').toLowerCase() === 'en';
+      const st = henryResultAnchorStats();
+      if (en) {
+        elements.resultAnchorStats.textContent = st.done + '/' + st.totalUnits + ' sentences · ' + st.avg + '% accuracy';
+        elements.resultAnchorMsg.textContent = st.done === 0
+          ? 'Press Check on a sentence first — your anchor will grow from there.'
+          : (st.avg >= 80 ? 'Discipline on track — keep moving forward, champion!' : 'Keep going — every check makes your ear sharper. Try again!');
+      } else {
+        elements.resultAnchorStats.textContent = st.done + '/' + st.totalUnits + ' câu · Độ chuẩn ' + st.avg + '%';
+        elements.resultAnchorMsg.textContent = st.done === 0
+          ? 'Hãy bấm Kiểm tra ít nhất một câu — mỏ neo của em sẽ lớn dần từ đó.'
+          : (st.avg >= 80 ? 'Kỷ luật vững vàng — tiến về phía trước, nhà vô địch!' : 'Kiên trì lên — mỗi lần kiểm tra tai em lại bén hơn. Làm lại nhé!');
+      }
+    }
+    function toggleResultAnchor() {
+      const card = elements.resultAnchorCard;
+      if (!card) return;
+      const opening = card.classList.contains('hidden');
+      if (opening) renderResultAnchor();
+      card.classList.toggle('hidden', !opening);
+      if (elements.goldenResultBtn) elements.goldenResultBtn.setAttribute('aria-expanded', String(opening));
     }
 
     function showAnswer() {
@@ -1121,6 +1178,8 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       elements.answerBox.classList.add('hidden');
       if (elements.fullScriptBox) elements.fullScriptBox.classList.add('hidden');
       if (elements.fullScriptBtn) elements.fullScriptBtn.setAttribute('aria-expanded', 'false');
+      if (elements.resultAnchorCard) elements.resultAnchorCard.classList.add('hidden');
+      if (elements.goldenResultBtn) elements.goldenResultBtn.setAttribute('aria-expanded', 'false');
       elements.hintBox.classList.add('hidden');
       elements.diffOutput.replaceChildren();
       clearWave();
@@ -2321,7 +2380,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       goDict: document.getElementById('goldenGoDictationBtn'),
       bottomBar: document.getElementById('goldenBottomBar'),
       check: document.getElementById('goldenCheckBtn'),
-      show: document.getElementById('goldenShowBtn'),
+      result: document.getElementById('goldenResultBtn'),
       full: document.getElementById('goldenFullBtn')
     };
     function goldenLang() { return (document.documentElement.lang || 'vi').toLowerCase(); }
@@ -2344,7 +2403,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       if (goldenEls.goSpeak) goldenEls.goSpeak.textContent = en ? '🎙️ Practice Speaking now' : '🎙️ Luyện Speaking ngay';
       if (goldenEls.goDict) goldenEls.goDict.textContent = en ? '✍️ Practice Dictation now' : '✍️ Luyện Dictation ngay';
       if (goldenEls.check) goldenEls.check.textContent = en ? '✅ Check' : '✅ Kiểm tra';
-      if (goldenEls.show) goldenEls.show.textContent = en ? '💡 Show' : '💡 Đáp án';
+      if (goldenEls.result) goldenEls.result.textContent = en ? '🏆 Result' : '🏆 Kết quả';
       if (goldenEls.full) goldenEls.full.textContent = en ? '📜 Full Lesson' : '📜 Toàn bài';
       syncGoldenPlayLabels(en);
     }
@@ -2361,6 +2420,8 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       if (goldenEls.inputLabel) goldenEls.inputLabel.classList.toggle('hidden', speaking);
       if (elements.userInput) elements.userInput.classList.toggle('hidden', speaking);
       if (goldenEls.bottomBar) goldenEls.bottomBar.classList.toggle('hidden', speaking);
+      if (elements.resultAnchorCard) elements.resultAnchorCard.classList.toggle('hidden', speaking || elements.resultAnchorCard.classList.contains('hidden'));
+      if (speaking && elements.goldenResultBtn) elements.goldenResultBtn.setAttribute('aria-expanded', 'false');
       if (speaking) { try { buildLiveWaveform(); syncSpeakingText(); } catch (e) {} }
       else { const p = document.getElementById('speakingReadingPanel'); if (p) p.classList.add('hidden'); try { karaokeClear(); } catch (e) {} }
       syncGoldenLabels();
@@ -2376,7 +2437,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
     if (goldenEls.goSpeak) goldenEls.goSpeak.addEventListener('click', () => { if (goldenEls.afterSave) goldenEls.afterSave.classList.add('hidden'); setGoldenPracticeMode('speaking'); const card = document.getElementById('goldenModeSwitch'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     if (goldenEls.goDict) goldenEls.goDict.addEventListener('click', () => { if (goldenEls.afterSave) goldenEls.afterSave.classList.add('hidden'); setGoldenPracticeMode('dictation'); if (elements.userInput) elements.userInput.focus(); });
     if (goldenEls.check) goldenEls.check.addEventListener('click', () => { if (window.__henryDictationOnclickAt && (Date.now() - window.__henryDictationOnclickAt) < 500) return; const b = document.getElementById('checkBtn'); if (b) b.click(); });
-    if (goldenEls.show) goldenEls.show.addEventListener('click', () => { if (window.__henryDictationOnclickAt && (Date.now() - window.__henryDictationOnclickAt) < 500) return; const b = document.getElementById('revealBtn'); if (b) b.click(); });
+    if (goldenEls.result) goldenEls.result.addEventListener('click', () => { if (window.__henryDictationOnclickAt && (Date.now() - window.__henryDictationOnclickAt) < 500) return; toggleResultAnchor(); });
     if (goldenEls.full) goldenEls.full.addEventListener('click', () => { if (window.__henryDictationOnclickAt && (Date.now() - window.__henryDictationOnclickAt) < 500) return; const b = document.getElementById('fullScriptBtn'); if (b) b.click(); });
     document.getElementById('saveLessonBtn').addEventListener('click', () => {
       window.setTimeout(() => {
@@ -2475,12 +2536,13 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
           if (action === 'full') { playWholeLesson(); return; }
           if (action === 'record') { startSentenceRecording(elements.recordBtn); return; }
           if (action === 'check') { const b1 = document.getElementById('checkBtn'); if (b1) b1.click(); else checkAnswer(); return; }
+          if (action === 'result') { toggleResultAnchor(); return; }
           if (action === 'show') { const b2 = document.getElementById('revealBtn'); if (b2) b2.click(); else showAnswer(); return; }
           if (action === 'fulllesson') { toggleFullScript(); return; }
         } catch (e) { console.warn('HenryDictationGuarantee', action, e); }
       };
       window.HenryDictationGuarantee = _guarantee;
-      try { window.__henryDictationEarly = window.__henryDictationEarly || {}; Object.assign(window.__henryDictationEarly, { chunk: () => _guarantee('chunk'), punct: () => _guarantee('punct'), mode: () => _guarantee('mode'), add: () => _guarantee('add'), prev: () => _guarantee('prev'), next: () => _guarantee('next'), speaking: () => _guarantee('speaking'), dictation: () => _guarantee('dictation'), listen: () => _guarantee('listen'), full: () => _guarantee('full'), record: () => _guarantee('record'), check: () => _guarantee('check'), show: () => _guarantee('show'), fulllesson: () => _guarantee('fulllesson') }); } catch (e) {}
+      try { window.__henryDictationEarly = window.__henryDictationEarly || {}; Object.assign(window.__henryDictationEarly, { chunk: () => _guarantee('chunk'), punct: () => _guarantee('punct'), mode: () => _guarantee('mode'), add: () => _guarantee('add'), prev: () => _guarantee('prev'), next: () => _guarantee('next'), speaking: () => _guarantee('speaking'), dictation: () => _guarantee('dictation'), listen: () => _guarantee('listen'), full: () => _guarantee('full'), record: () => _guarantee('record'), check: () => _guarantee('check'), result: () => _guarantee('result'), show: () => _guarantee('show'), fulllesson: () => _guarantee('fulllesson') }); } catch (e) {}
       try { window.addEventListener('henry-dictation-tap', function (ev) { try { _guarantee(ev && ev.detail && ev.detail.action); } catch (e) {} }); } catch (e) {}
       try { const _q = window.__henryDictationQueue || []; window.__henryDictationQueue = []; _q.forEach(function (a) { try { if (window.__henryDictationLastByAction) delete window.__henryDictationLastByAction[a]; _guarantee(a); } catch (e) {} }); } catch (e) {}
     } catch (e) { console.warn('Guarantee bridge:', e); }
@@ -2490,7 +2552,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
         ['goldenChunkBtn', 'chunk'], ['goldenModeBtn', 'mode'], ['goldenPunctBtn', 'punct'], ['goldenAddBtn', 'add'],
         ['compactPrevBtn', 'prev'], ['compactNextBtn', 'next'], ['goldenSpeakingBtn', 'speaking'], ['goldenDictationBtn', 'dictation'],
         ['compactListenBtn', 'listen'], ['compactFullBtn', 'full'], ['recordSentenceBtn', 'record'],
-        ['goldenCheckBtn', 'check'], ['goldenShowBtn', 'show'], ['goldenFullBtn', 'fulllesson']
+        ['goldenCheckBtn', 'check'], ['goldenResultBtn', 'result'], ['goldenFullBtn', 'fulllesson']
       ];
       _touchMap.forEach(function (pair) {
         try {
