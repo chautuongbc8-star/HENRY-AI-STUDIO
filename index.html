@@ -4567,9 +4567,9 @@ body.clean-client-view:not(.commander-mode) #client-mobile-dock .pd-btn,body.cle
         const want = new URLSearchParams(bespokeDripParams(file).replace(/^&/, ""));
         const sameParam = (key) => (cur.searchParams.get(key) || "") === (want.get(key) || "");
         const isDict = /dictation/i.test(file);
-        const dictOk = !isDict || (cur.searchParams.get("v") || "") === "20261213-final6";
+        const dictOk = !isDict || (cur.searchParams.get("v") || "") === "20261213-clean8";
         if (dictOk && sameParam("mode") && sameParam("units") && sameParam("name") && sameParam("tier") && sameParam("exp")) return;
-        frame.src = `${moduleDirectory}${encodeURIComponent(file)}?v=${isDict ? "20261213-final6" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}`;
+        frame.src = `${moduleDirectory}${encodeURIComponent(file)}?v=${isDict ? "20261213-clean8" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}`;
       } catch (e) { /* ignore */ }
     }
 
@@ -4620,7 +4620,7 @@ body.clean-client-view:not(.commander-mode) #client-mobile-dock .pd-btn,body.cle
         } catch (e) {}
         return `&mode=${role}`;
       })();
-      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${/dictation/i.test(String(file || "")) ? "20261213-final6" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
+      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${/dictation/i.test(String(file || "")) ? "20261213-clean8" : Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
       const clientBar = isClientSandboxActive() ? (() => {
         const sb2 = readBespokeState();
         const entries2 = bespokeOrderEntries(sb2);
