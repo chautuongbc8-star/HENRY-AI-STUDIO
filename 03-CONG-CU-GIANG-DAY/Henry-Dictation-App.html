@@ -304,6 +304,27 @@
     #compactFullBtn{background:#047857!important;color:#ffffff!important;border-color:#047857!important}
     .karaoke-word{display:inline-block;padding:1px 4px;margin:0 1px;border-radius:6px;transition:background .15s,color .15s,transform .15s}
     .speaking-text .karaoke-word.karaoke-active,.speaking-text .karaoke-word.active{background:#f97316!important;color:#ffffff!important;transform:translateY(-3px) scale(1.06);box-shadow:0 3px 8px rgba(249,115,22,.45)}
+    /* Final layout: Save/Delete 50-50, title+mode 1 row, Listen bar above content box */
+    #inputModal .golden-save-delete{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+    #inputModal .golden-save-delete .btn{width:auto;margin:0;min-width:0;padding:9px 4px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #saveLessonBtn{background:#00b14f!important;color:#ffffff!important}
+    #clearCustomBtn{background:#ef4444!important;color:#ffffff!important}
+    .lesson-title-row{gap:8px}
+    .lesson-title-row h2{font-size:15px!important;font-weight:700}
+    .golden-title-switch{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+    .golden-title-switch button{min-width:0;padding:7px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+    #goldenSpeakingBtn[aria-pressed="true"]{background:#f97316!important;color:#fff!important;border-color:#f97316!important}
+    #goldenDictationBtn[aria-pressed="true"]{background:#00b14f!important;color:#fff!important;border-color:#00b14f!important}
+    .listen-bar{display:grid;grid-template-columns:40px 1fr 1fr 40px;gap:8px;width:100%;margin:12px 0 10px}
+    .listen-bar .listen-nav{width:40px;height:40px;padding:0;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font-size:15px;font-weight:800}
+    .listen-bar button{height:40px;border:0;border-radius:10px;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+    .listen-bar .listen-play{background:#f59e0b!important;color:#ffffff!important}
+    .listen-bar .listen-full{background:#00b14f!important;color:#ffffff!important}
+    .content-counter{display:inline-block;float:right;font-size:12px;font-weight:700;color:var(--brand-text);background:var(--brand-tint);border:1px solid var(--brand-soft);border-radius:99px;padding:2px 9px;line-height:1.4}
+    .speaking-reading{position:relative;clear:both}
+    @media (max-width:480px){.golden-title-switch button{padding:6px 7px;font-size:11px}}
+    #compactFullBtn{background:#00b14f!important;border-color:#00b14f!important}
+    #progressText{display:none!important}
 
   </style>
 </head>
@@ -383,9 +404,9 @@
       <label class="field-label" for="rawSentencesInput">2. Nội dung bài nghe tiếng Anh:</label>
       <textarea id="rawSentencesInput" rows="6" placeholder="Leisure time is important. It helps us relax.&#10;&#10;My friend enjoys reading books."></textarea>
       <p class="form-help">Dùng dòng trống để phân tách các đoạn; nếu không có dòng trống, mỗi dòng là một đoạn. Câu trong đoạn được tách theo dấu . ? !. Nội dung sau dấu | sẽ tự động được bỏ.</p>
-      <div class="action-bar">
-        <button id="saveLessonBtn" class="btn btn-success" type="button"><svg style="display:inline-block;vertical-align:-3px;margin-right:4px" class="sharp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Lưu & Tạo bài nghe ngay</button>
-        <button id="clearCustomBtn" class="btn btn-danger push-right" type="button">Xóa bài tự nhập</button>
+      <div class="golden-save-delete" data-no-translate role="group" aria-label="Save or delete lesson">
+        <button id="saveLessonBtn" class="btn btn-success" type="button" data-no-translate>✓ Lưu bài</button>
+        <button id="clearCustomBtn" class="btn btn-danger" type="button" data-no-translate>🗑️ Xóa bài</button>
       </div>
       <div class="golden-after-save hidden" id="goldenAfterSave" data-no-translate>
         <button id="goldenGoSpeakingBtn" class="btn-speak" type="button">🎙️ Speaking</button>
@@ -399,8 +420,10 @@
           <div class="lesson-title-row">
             <h2 id="unitTitle">Bài luyện nghe</h2>
             <span id="progressText" style="flex:0 0 auto">Câu 1 / 1</span>
-            <button id="compactPrevBtn" class="nav-mini" type="button" aria-label="Previous" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('prev')}catch(e){}">◀</button>
-            <button id="compactNextBtn" class="nav-mini" type="button" aria-label="Next" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('next')}catch(e){}">▶</button>
+            <div class="golden-title-switch" id="goldenModeSwitchTitle" data-no-translate role="group" aria-label="Practice mode">
+              <button id="goldenSpeakingBtn" type="button" aria-pressed="false" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('speaking')}catch(e){}">🎙️ Speaking</button>
+              <button id="goldenDictationBtn" type="button" aria-pressed="true" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('dictation')}catch(e){}">✍️ Dictation</button>
+            </div>
           </div>
         </div>
         <div class="toolbar">
@@ -412,11 +435,11 @@
       </div>
       <div id="appendixBox" class="appendix-box hidden" role="region" aria-label="Phụ lục mở rộng"></div>
 
-      <div class="golden-switch" id="goldenModeSwitch" data-no-translate role="group" aria-label="Practice mode">
-        <button id="goldenSpeakingBtn" type="button" aria-pressed="false" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('speaking')}catch(e){}">🎙️ Speaking</button>
-        <button id="goldenDictationBtn" type="button" aria-pressed="true" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('dictation')}catch(e){}">✍️ Dictation</button>
-        <button id="compactListenBtn" class="mini-play" type="button" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('listen')}catch(e){}">🔊 Listen</button>
-        <button id="compactFullBtn" class="mini-full" type="button" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('full')}catch(e){}">📖 Full</button>
+      <div class="listen-bar" id="goldenModeSwitch" data-no-translate role="group" aria-label="Playback controls">
+        <button id="compactPrevBtn" class="listen-nav" type="button" aria-label="Previous" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('prev')}catch(e){}">◀</button>
+        <button id="compactListenBtn" class="listen-play" type="button" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('listen')}catch(e){}">🔊 Listen</button>
+        <button id="compactFullBtn" class="listen-full" type="button" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('full')}catch(e){}">📖 Full</button>
+        <button id="compactNextBtn" class="listen-nav" type="button" aria-label="Next" onclick="try{window.HenryDictationGuarantee&amp;&amp;window.HenryDictationGuarantee('next')}catch(e){}">▶</button>
       </div>
       <div class="voice-bar">
         <button id="voiceToggleBtn" type="button" aria-expanded="false" aria-controls="voicePanel">🎙️ Voice</button>
@@ -448,6 +471,7 @@
       </div>
 
       <div id="speakingReadingPanel" class="speaking-reading hidden">
+        <span id="contentCounter" class="content-counter" aria-label="Sentence progress">1 / 1</span>
         <div id="speakingText" class="speaking-text"></div>
       </div>
 
@@ -534,6 +558,7 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
         id: 'unit1-leisure-time',
         title: 'Unit 1: Leisure Time',
         sentences: [
+          { text: 'In my free time, I like playing badminton and listening to music.' },
           { text: 'My brother spends most of his free time, playing computer games.' },
           { text: 'Do you fancy joining our book club, this weekend?' },
           { text: 'Skateboarding is quite dangerous, so you should wear a helmet.' },
@@ -802,6 +827,8 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       if (!appendix.length) elements.appendixBox.classList.add('hidden');
       elements.appendixToggle.setAttribute('aria-expanded', String(!elements.appendixBox.classList.contains('hidden')));
       elements.appendixBox.textContent = appendix.join('\n\n');
+      const _counter = document.getElementById('contentCounter');
+      if (_counter) _counter.textContent = elements.mode.value === 'paragraph' ? `${unit.startIndex + 1}–${unit.endIndex + 1} / ${lesson.sentences.length}` : `${sentenceIndex + 1} / ${lesson.sentences.length}`;
       if (elements.mode.value === 'paragraph') {
         elements.progress.textContent = `Paragraph ${sentenceIndex + 1} / ${units.length} (Câu ${unit.startIndex + 1}–${unit.endIndex + 1} / ${lesson.sentences.length})`;
         if (elements.prevBtn) elements.prevBtn.textContent = '◀ Đoạn trước';
@@ -847,12 +874,13 @@ window.HenryDictationGuarantee = function(action){try{window.__henryDictationOnc
       if (!unit) { box.textContent = ''; return; }
       // Word spans (touch/click zones reuse dictionary via parent click delegation)
       box.classList.add('speaking-text');
-      // Sentence: hien tron cau hien tai. Paragraph: hien tron ca bai, khung tu gian chieu cao.
+      // Speaking: hien chinh xac 100% van ban cau/bai dang chon — chi chuan hoa khoang trang, tuyet doi khong bien doi chu.
       const _lessonKar = currentLesson();
       const _fullKar = elements.mode.value === 'paragraph' && _lessonKar && _lessonKar.sentences && _lessonKar.sentences.length
         ? _lessonKar.sentences.map((s) => s.text).join(' ')
         : unit.text;
-      buildWaveWords(box, _fullKar);
+      const _exactText = String(_fullKar || '').trim().replace(/\s+/g, ' ');
+      buildWaveWords(box, _exactText);
       waveEls = Array.from(box.querySelectorAll('.wave-word'));
       waveEls.forEach((el) => el.classList.add('karaoke-word'));
     }
