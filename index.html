@@ -955,6 +955,29 @@ body.client-unlocked #client-mobile-dock .pd-btn,body.unlocked #client-mobile-do
 body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #client-mobile-dock.dock-overflow .pd-btn,#client-mobile-dock.show.dock-overflow .pd-btn{flex:none!important;width:auto!important;min-width:0!important;max-width:none!important}
 
 </style>
+<style id="henry-session-back-dock-note-css">
+/* ===== Persistent session Back + tinted 4-tab dock + floating Note ===== */
+.henry-student-back-btn{flex:0 0 auto;min-height:30px;padding:5px 10px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap}
+.henry-student-back-btn:hover{background:#059669;color:#fff}
+#client-mobile-dock .pd-btn[data-key="flashcard"]:not(.active),#pearlDock .pd-btn[data-key="flashcard"]:not(.active){background:#fff7ed;border:1px solid #fed7aa}
+#client-mobile-dock .pd-btn[data-key="dictation"]:not(.active),#pearlDock .pd-btn[data-key="dictation"]:not(.active){background:#ecfdf5;border:1px solid #a7f3d0}
+#client-mobile-dock .pd-btn[data-key="exam"]:not(.active),#pearlDock .pd-btn[data-key="exam"]:not(.active){background:#fffbeb;border:1px solid #fde68a}
+#client-mobile-dock .pd-btn[data-key="live"]:not(.active),#pearlDock .pd-btn[data-key="live"]:not(.active){background:#f0fdf4;border:1px solid #bbf7d0}
+#client-mobile-dock .pd-btn[data-key="flashcard"].active,#pearlDock .pd-btn[data-key="flashcard"].active{background:#f97316;border-color:#f97316;color:#ffffff}
+#client-mobile-dock .pd-btn[data-key="dictation"].active,#pearlDock .pd-btn[data-key="dictation"].active{background:#00b14f;border-color:#00b14f;color:#ffffff}
+#client-mobile-dock .pd-btn[data-key="exam"].active,#pearlDock .pd-btn[data-key="exam"].active{background:#f59e0b;border-color:#f59e0b;color:#ffffff}
+#client-mobile-dock .pd-btn[data-key="live"].active,#pearlDock .pd-btn[data-key="live"].active{background:#047857;border-color:#047857;color:#ffffff}
+#henryNoteFab{position:fixed;right:16px;bottom:84px;z-index:950;padding:8px 12px;border-radius:999px;background:#ffffff;border:1px solid #f59e0b;color:#b45309;font-size:13px;font-weight:800;box-shadow:0 6px 18px rgba(15,23,42,.16);cursor:pointer}
+#henryNoteFab:hover{background:#fffbeb}
+#henryNoteDrawer{position:fixed;right:16px;bottom:128px;z-index:951;width:min(340px,calc(100vw - 32px));padding:12px;border:1px solid #f59e0b;border-radius:14px;background:#ffffff;box-shadow:0 16px 40px rgba(15,23,42,.24)}
+#henryNoteDrawer[hidden]{display:none!important}
+#henryNoteDrawer .henry-note-title{margin:0 0 8px;font-size:13px;font-weight:850;color:#92400e}
+#henryNoteTitle,#henryNoteBody{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;font:inherit;font-size:13px;color:#0f172a;background:#fff}
+#henryNoteBody{min-height:96px;margin-top:8px;resize:vertical}
+.henry-note-actions{display:flex;gap:8px;margin-top:10px}
+#henryNoteSave{flex:1;min-height:38px;border:1px solid #00b14f;border-radius:10px;background:#00b14f;color:#fff;font-weight:850;cursor:pointer}
+#henryNoteDelete{flex:1;min-height:38px;border:1px solid #ef4444;border-radius:10px;background:#ef4444;color:#fff;font-weight:850;cursor:pointer}
+</style>
 </head>
 <body>
   <div class="app">
@@ -1033,7 +1056,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
-        <div class="client-glassbar-left"><span class="client-glassbar-hello" id="clientGlassbarHello"></span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
+        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Quay lại</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-hello" id="clientGlassbarHello"></span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
       <header class="topbar">
@@ -1395,9 +1418,42 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         localStorage.setItem("henry_users_db", JSON.stringify({ users: filtered }));
       } catch (e) { try { localStorage.setItem("henry_users_db", JSON.stringify({ users: [record] })); } catch (err) {} }
       try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); sessionStorage.setItem("henry_unlocked_user", JSON.stringify(record)); } catch (e) {}
+      try { localStorage.setItem("henry_active_session", JSON.stringify({ unlocked: true, mode: state.mode || "", name: record.name || "", recipientName: record.recipientName || record.name || "", modules: modules, openedModule: record.openedModule || "", unlockedAt: nowIso })); } catch (e) {}
       return record;
     }
-    function isClientUnlocked() { try { return sessionStorage.getItem("henry_bespoke_unlocked") === "1"; } catch (e) { return false; } }
+    function henryReadActiveSession() {
+      try {
+        const raw = localStorage.getItem("henry_active_session");
+        if (!raw) return null;
+        const rec = JSON.parse(raw);
+        return rec && typeof rec === "object" && !Array.isArray(rec) && rec.unlocked === true ? rec : null;
+      } catch (e) { return null; }
+    }
+    function henrySaveActiveSession(extra) {
+      try {
+        const base = henryReadActiveSession() || {};
+        const rec = { ...base, ...(extra || {}), unlocked: true };
+        if (!rec.unlockedAt) rec.unlockedAt = new Date().toISOString();
+        localStorage.setItem("henry_active_session", JSON.stringify(rec));
+        return rec;
+      } catch (e) { return null; }
+    }
+    function henryClearActiveSession() {
+      try { localStorage.removeItem("henry_active_session"); } catch (e) {}
+    }
+    function isClientUnlocked() {
+      try { if (sessionStorage.getItem("henry_bespoke_unlocked") === "1") return true; } catch (e) {}
+      try {
+        const rec = henryReadActiveSession();
+        if (!rec) return false;
+        const st = readBespokeState();
+        if (!st || st.mode === "commander") return false;
+        if (isBespokeExpired()) return false;
+        if (rec.mode && rec.mode !== st.mode) return false;
+        try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); } catch (e) {}
+        return true;
+      } catch (e) { return false; }
+    }
     function isBespokeExternal() {
       const state = readBespokeState();
       return state.mode !== "commander" && Boolean(bespokeRecipientName(state) || bespokeProgramTitleOf(state));
@@ -1626,6 +1682,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function restoreCommanderMode() {
       try { sessionStorage.setItem(COMMANDER_ADMIN_KEY, "1"); } catch (e) {}
       try { sessionStorage.removeItem("henry_bespoke_unlocked"); } catch (e) {}
+      henryClearActiveSession();
       try {
         Object.values(bespokeKeys).forEach(key => localStorage.removeItem(key));
         localStorage.removeItem("henry_bespoke_config");
@@ -3014,6 +3071,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         const msg = document.getElementById("gateMsg");
         if (expectedUnlockCodes(state).includes(entered)) {
           try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); } catch (e) {}
+          try { henrySaveActiveSession({ mode: state.mode || "", name: cleanName || "", recipientName: cleanName || "" }); } catch (e) {}
           showToast(document.documentElement.lang === "en" ? "Access unlocked." : "Đã mở khóa truy cập.");
           if (activeView === "resources") renderResources(); else renderHome();
         } else {
@@ -3166,7 +3224,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       if (directLaunchBtn && !needsPassword) {
         bindInstantTap(directLaunchBtn, () => launchDirect(""));
       }
-      if (!needsPassword && first) {
+      if (!needsPassword && first && !window.__henrySuppressAutoLaunch) {
         window.setTimeout(() => { try { launchDirect(first.file); } catch (e) {} }, 0);
       }
       if (form) form.addEventListener("submit", (event) => {
@@ -3583,7 +3641,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       frame.className = "embed-frame";
       frame.title = "Bài trình chiếu Canva";
       frame.loading = "lazy";
-      frame.allow = "microphone *; speech-recognition *; autoplay *; camera *";
+      frame.allow = "microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *";
       frame.src = toCanvaEmbedUrl(value);
       const target = document.getElementById("canvaEmbed");
       target.replaceChildren(frame);
@@ -3610,7 +3668,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const frame = document.createElement("iframe");
       frame.className = "embed-frame";
       frame.title = title;
-      frame.allow = "microphone *; speech-recognition *; autoplay *; camera *";
+      frame.allow = "microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *";
       frame.referrerPolicy = "strict-origin-when-cross-origin";
       frame.src = toCanvaEmbedUrl(value);
       return frame;
@@ -3621,7 +3679,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       if (!isHttpUrl(safe)) { showToast("Liên kết chưa hợp lệ."); return; }
       setActive("__external__");
       const frameTitle = title || safe;
-      content.innerHTML = `<section class="view client-workspace-view"><div class="module-shell" style="height:calc(100dvh - 24px)"><iframe class="module-frame" id="externalStudioFrame" title="${escapeHtml(frameTitle)}" src="${escapeHtml(safe)}" allow="microphone *; speech-recognition *; autoplay *; camera *"></iframe></div></section>`;
+      content.innerHTML = `<section class="view client-workspace-view"><div class="module-shell" style="height:calc(100dvh - 24px)"><iframe class="module-frame" id="externalStudioFrame" title="${escapeHtml(frameTitle)}" src="${escapeHtml(safe)}" allow="microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *"></iframe></div></section>`;
       window.scrollTo(0, 0);
     }
     function bindInStudioOpen(el, url, title) {
@@ -4184,7 +4242,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
             const frame = document.createElement("iframe");
             frame.className = "embed-frame";
             frame.title = item.title;
-            frame.allow = "microphone *; speech-recognition *; autoplay *; camera *";
+            frame.allow = "microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *";
             frame.src = item.url;
             host.appendChild(frame);
             openTab.hidden = false;
@@ -4206,7 +4264,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
             const frame = document.createElement("iframe");
             frame.className = "embed-frame";
             frame.title = item.title;
-            frame.allow = "microphone *; speech-recognition *; autoplay *; camera *";
+            frame.allow = "microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *";
             frame.src = vaultObjectUrl(item);
             host.appendChild(frame);
             downloadBtn.hidden = false;
@@ -4626,7 +4684,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${bustSrc()}" allowfullscreen allow="microphone *; speech-recognition *; autoplay *; camera *"></iframe></div>
+          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${bustSrc()}" allowfullscreen allow="microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *"></iframe></div>
         </section>`;
       content.querySelectorAll("[data-client-open]").forEach(b => bindInstantTap(b, () => openModule(b.dataset.clientOpen)));
       document.getElementById("reloadModule").addEventListener("click", () => {
@@ -5065,5 +5123,104 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       </div>
     </div>
   </div>
+  <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false">📝 Note</button>
+  <div id="henryNoteDrawer" hidden role="dialog" aria-label="Sổ ghi chú cá nhân">
+    <p class="henry-note-title"><span class="lang-vi">📝 Sổ ghi chú cá nhân</span><span class="lang-en">📝 Personal notebook</span></p>
+    <input id="henryNoteTitle" type="text" maxlength="120" autocomplete="off" placeholder="Tiêu đề">
+    <textarea id="henryNoteBody" maxlength="4000" placeholder="Nội dung ghi chú..."></textarea>
+    <div class="henry-note-actions">
+      <button id="henryNoteSave" type="button">✓ Lưu</button>
+      <button id="henryNoteDelete" type="button">🗑️ Xóa</button>
+    </div>
+  </div>
+  <script>
+    (function henrySessionBackDockNoteInit() {
+      var FRAME_ALLOW = "microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *";
+      function enforceFrameAllow(root) {
+        try {
+          (root || document).querySelectorAll("iframe").forEach(function (fr) {
+            try { fr.setAttribute("allow", FRAME_ALLOW); } catch (e) {}
+          });
+        } catch (e) {}
+      }
+      enforceFrameAllow(document);
+      try {
+        new MutationObserver(function (muts) {
+          muts.forEach(function (m) {
+            m.addedNodes.forEach(function (n) {
+              if (n.nodeType !== 1) return;
+              if (String(n.tagName).toLowerCase() === "iframe") {
+                try { n.setAttribute("allow", FRAME_ALLOW); } catch (e) {}
+              }
+              enforceFrameAllow(n);
+            });
+          });
+        }).observe(document.documentElement, { childList: true, subtree: true });
+      } catch (e) {}
+      var backBtn = document.getElementById("henryStudentBackBtn");
+      if (backBtn && backBtn.dataset.bound !== "1") {
+        backBtn.dataset.bound = "1";
+        backBtn.addEventListener("click", function () {
+          window.__henrySuppressAutoLaunch = true;
+          try { if (typeof renderHome === "function") renderHome(); } catch (e) {}
+          try { window.scrollTo(0, 0); } catch (e) {}
+          window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; }, 0);
+        });
+      }
+      var NOTE_KEY = "henry_personal_note";
+      var fab = document.getElementById("henryNoteFab");
+      var drawer = document.getElementById("henryNoteDrawer");
+      var titleEl = document.getElementById("henryNoteTitle");
+      var bodyEl = document.getElementById("henryNoteBody");
+      var saveBtn = document.getElementById("henryNoteSave");
+      var delBtn = document.getElementById("henryNoteDelete");
+      function loadNote() {
+        try {
+          var raw = localStorage.getItem(NOTE_KEY);
+          if (!raw) return { title: "", body: "" };
+          var rec = JSON.parse(raw);
+          return {
+            title: rec && typeof rec.title === "string" ? rec.title : "",
+            body: rec && typeof rec.body === "string" ? rec.body : ""
+          };
+        } catch (e) { return { title: "", body: "" }; }
+      }
+      function fillNote() {
+        var rec = loadNote();
+        if (titleEl) titleEl.value = rec.title;
+        if (bodyEl) bodyEl.value = rec.body;
+      }
+      if (fab && drawer) {
+        fab.addEventListener("click", function () {
+          var willOpen = drawer.hidden;
+          if (willOpen) fillNote();
+          drawer.hidden = !willOpen;
+          fab.setAttribute("aria-expanded", String(willOpen));
+          if (willOpen && titleEl) { try { titleEl.focus(); } catch (e) {} }
+        });
+      }
+      if (saveBtn) {
+        saveBtn.addEventListener("click", function () {
+          var rec = {
+            title: titleEl ? titleEl.value.slice(0, 120) : "",
+            body: bodyEl ? bodyEl.value.slice(0, 4000) : "",
+            updatedAt: new Date().toISOString()
+          };
+          try { localStorage.setItem(NOTE_KEY, JSON.stringify(rec)); } catch (e) {}
+          try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note saved." : "Đã lưu ghi chú."); } catch (e) {}
+          if (drawer) { drawer.hidden = true; if (fab) fab.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      if (delBtn) {
+        delBtn.addEventListener("click", function () {
+          try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
+          if (titleEl) titleEl.value = "";
+          if (bodyEl) bodyEl.value = "";
+          try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note deleted." : "Đã xóa ghi chú."); } catch (e) {}
+          if (titleEl) { try { titleEl.focus(); } catch (e) {} }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
