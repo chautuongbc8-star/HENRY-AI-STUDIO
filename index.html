@@ -764,6 +764,14 @@ body.client-gated .content{padding-top:16px!important}
 #pearlDock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;display:none;align-items:stretch;gap:6px;max-width:calc(100vw - 16px);padding:6px;border-radius:18px;background:rgba(255,255,255,0.95);border:1px solid #e2e8f0;box-shadow:0 14px 36px rgba(15,23,42,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto}
 #pearlDock.show{display:flex}
 #pearlDock .pd-btn{pointer-events:auto;flex:1 1 0;min-width:0;min-height:44px;padding:6px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;color:#475569;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== Tinted 4-tab dock: unselected background colors, selected brand color ===== */
+#client-mobile-dock .pd-btn[data-key="flashcard"]:not(.active),#pearlDock .pd-btn[data-key="flashcard"]:not(.active){background:#fff7ed;border-color:#ffe4e6;color:#4a5568}
+#client-mobile-dock .pd-btn[data-key="dictation"]:not(.active),#pearlDock .pd-btn[data-key="dictation"]:not(.active){background:#ecfdf5;border-color:#a5f3fc;color:#0f172a}
+#client-mobile-dock .pd-btn[data-key="exam"]:not(.active),#pearlDock .pd-btn[data-key="exam"]:not(.active){background:#fffbeb;border-color:#fecfaf;color:#4a5568}
+#client-mobile-dock .pd-btn[data-key="live"]:not(.active),#pearlDock .pd-btn[data-key="live"]:not(.active){background:#f0fdf4;border-color:#6ee7b7;color:#0f172a}
+#client-mobile-dock .pd-btn.active,#pearlDock .pd-btn.active{background:#059669;border-color:#059669;color:#ffffff}
+#pearlDock .pd-btn.active{background:#059669;border-color:#059669;color:#ffffff}
 /* ===== Smart Mobile Order Dock — pinned permanently after unlock (mobile) ===== */
 @media (max-width:768px){
   body:not(.client-unlocked):not(.unlocked) #pearlDock,body:not(.client-unlocked):not(.unlocked) #client-mobile-dock,body:not(.client-unlocked):not(.unlocked) .mobile-order-dock{display:none !important}
@@ -1290,7 +1298,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     const bespokeModes = ["commander", "a0a1", "a2b1", "b2c1", "school", "investor"];
     const bespokeAllMods = ["home", "resources", "flashcard", "dictation", "student", "exam", "arena", "steam", "live"];
     const bespokeModFiles = { flashcard: "Henry-Flashcard-App.html", dictation: "Henry-Dictation-App.html", student: "Henry-Student-Tracker.html", exam: "Henry-Exam-Generator.html", arena: "Henry-Kahoot-Arena.html", steam: "Henry-Steam-Lab.html", live: "Henry-Live-Class.html" };
-    const bespokeModLabels = { home: "Overview", resources: "Digital Resource Vault", flashcard: "Flashcard", dictation: "Dictation", student: "Student & Personalization", exam: "Exam Generator", arena: "Edutainment Arena", steam: "STEAM English Lab", live: "Live Class" };
+    const bespokeModLabels = { home: "Overview", resources: "Digital Resource Vault", flashcard: "Flashcard", dictation: "Speaking", student: "Student & Personalization", exam: "Exam Generator", arena: "Edutainment Arena", steam: "STEAM English Lab", live: "Live Class" };
     const bespokePresets = {
       commander: bespokeAllMods.slice(),
       a0a1: ["home", "flashcard", "dictation", "arena", "live"],
@@ -3068,7 +3076,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     }
 
     function bespokeOrderEntries(state) {
-      const shortLabels = { flashcard: "Flashcard", dictation: "Dictation", student: "Student", exam: "Exam Generator", arena: "Arena", steam: "STEAM Lab", live: "Live Class" };
+      const shortLabels = { flashcard: "Flashcard", dictation: "Speaking", student: "Student", exam: "Exam Generator", arena: "Arena", steam: "STEAM Lab", live: "Live Class" };
       return bespokeAllMods.filter(key => bespokeModFiles[key] && state.mods.includes(key)).map(key => {
         const file = bespokeModFiles[key];
         const mod = availableModules.find(m => m.file.toLowerCase() === file.toLowerCase()) || {};
@@ -3240,7 +3248,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
               <div class="card-title"><div><h2 class="icon-heading" id="directInputTitle">${iconSvg("inbox")} Trạm Nạp Nguyên Liệu Thô · Chuẩn hóa &amp; Phân tầng</h2><p>Nhận nhiều kiểu văn bản thô, lọc nhiễu, tách Appendix và xem trước dữ liệu theo schema chuẩn trước khi đồng bộ.</p></div></div>
               <div class="ingest-tabs" role="tablist" aria-label="Loại dữ liệu cần nạp">
                 <button class="ingest-tab active" type="button" role="tab" aria-selected="true" data-ingest-tab="vocabulary">Từ vựng (tu-vung)</button>
-                <button class="ingest-tab" type="button" role="tab" aria-selected="false" data-ingest-tab="dictation">Luyện nghe (luyen-nghe)</button>
+                <button class="ingest-tab" type="button" role="tab" aria-selected="false" data-ingest-tab="dictation">Luyện nói (luyen-noi)</button>
                 <button class="ingest-tab" type="button" role="tab" aria-selected="false" data-ingest-tab="exams">Ngữ pháp &amp; Đề thi (ngu-phap-de-thi)</button>
               </div>
               <div class="ingest-standard-banner">
@@ -4598,7 +4606,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       try { if (isClientSandboxActive()) persistUnlockedClientUser(readBespokeState(), "", file); } catch (e) {}
       const henryRoleModeParam = (() => {
         const f = String(file || "").toLowerCase();
-        if (f !== "henry-exam-generator.html" && f !== "henry-live-class.html") return "";
+        if (f !== "henry-exam-generator.html" && f !== "henry-live-class.html" && f !== "henry-dictation-app.html") return "";
         let role = "student";
         try {
           const st = readBespokeState();
@@ -5011,13 +5019,13 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const dock = document.getElementById("client-mobile-dock") || document.getElementById("pearlDock");
       if (!dock) return;
       const gated = henryClientGateNeeded();
-      const entries = henryDockEntries();
+      const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
       if (gated || !entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show"); return; }
       const isEn = document.documentElement.lang === "en";
-      const mobileShortLabels = { flashcard: "Flashcard", dictation: "Dictation", steam: "STEAM", live: "Live Class", arena: "Arena", exam: "Exam", resources: "Vault", student: "Students" };
+      const mobileShortLabels = { flashcard: "Flashcard", dictation: "Speaking", steam: "STEAM", live: "Live Class", arena: "Arena", exam: "Exam", resources: "Vault", student: "Students" };
       const isMobileDock = window.matchMedia("(max-width:768px)").matches;
-      const dockLabel = (e) => isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge;
-      dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file ? " active" : ""}" data-pd-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}">${escapeHtml(dockLabel(e))}</button>`).join("");
+      const dockLabel = (e) => { let l = isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge; if(!isEn && l==='Speaking') return 'Luyện nói'; return l; };
+      dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file ? " active" : ""}" data-pd-open="${escapeHtml(e.file)}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.name)}">${escapeHtml(dockLabel(e))}</button>`).join("");
       /* Grid auto-fit: moi o nut bang nhau tuyet doi theo don hang; nhan Live Class day du ca mobile lan PC */
       dock.dataset.dockCount = String(entries.length);
       dock.classList.toggle("dock-overflow", entries.length > 4);
