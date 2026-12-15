@@ -977,10 +977,6 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 .henry-note-actions{display:flex;gap:8px;margin-top:10px}
 #henryNoteSave{flex:1;min-height:38px;border:1px solid #00b14f;border-radius:10px;background:#00b14f;color:#fff;font-weight:850;cursor:pointer}
 #henryNoteDelete{flex:1;min-height:38px;border:1px solid #ef4444;border-radius:10px;background:#ef4444;color:#fff;font-weight:850;cursor:pointer}
-.henry-student-enter{flex:0 0 auto;min-height:32px;padding:6px 12px;border:1px solid #00b14f;border-radius:999px;background:#00b14f;color:#fff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
-.henry-student-enter:hover{background:#008d3e;border-color:#008d3e}
-.henry-gate-return{flex:0 0 auto;min-height:32px;padding:6px 10px;border:1px solid #f59e0b;border-radius:999px;background:#fffbeb;color:#92400e;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
-.henry-gate-return:hover{background:#f59e0b;color:#fff;border-color:#f59e0b}
 </style>
 </head>
 <body>
@@ -1151,9 +1147,6 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
           <span class="audience-group-badge" id="audienceGroupBadge" hidden role="status" aria-live="polite"><span class="aud-ind"><span class="lang-vi">Học phần Cá nhân hóa</span><span class="lang-en">Personal Learning</span></span><span class="aud-ent"><span class="lang-vi">Không gian Đối tác &amp; Trình diễn</span><span class="lang-en">Enterprise &amp; Partner Showcase</span></span></span>
           <button class="commander-quick-lock" id="commanderQuickLockBtn" type="button" title="Khóa Nhanh — Alt + L"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg><span class="lang-vi">Khóa Nhanh</span><span class="lang-en">Quick Lock</span><span class="lock-hint">Alt + L</span></button>
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
-<!-- Student View: 1-tap vào phòng học & quay về Cổng Enter -->
-<button class="henry-student-enter" type="button" title="Vào phòng học ngay" aria-label="Vào phòng học ngay"><span class="sharp-icon" style="display:inline-block;vertical-align:-2px;margin-right:4px"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="lang-vi">Vào phòng học ngay</span><span class="lang-en">Enter class now</span></button>
-<button class="henry-gate-return" type="button" title="↩ Cổng Enter" aria-label="↩ Cổng Enter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span class="lang-vi">↩ Cổng Enter</span><span class="lang-en">↩ Entrance Gate</span></button>
         </div>
       </header>
       <section class="bespoke-banner" id="bespokeBanner" hidden aria-live="polite"></section>
@@ -1256,7 +1249,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function bespokeNameLooksLikeProgram(v) {
       const raw = String(v || "").trim();
       if (!raw) return false;
-      const norm = raw.toLocaleLowerCase("vi").normalize("NFD").replace(/\u0300-\u036f/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+      const norm = raw.toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
       if (!norm) return false;
       if (norm.indexOf("tieng anh") !== -1) return true;
       const keywords = ["challenge", "days", "unit", "english", "global", "uc", "a0", "course", "class", "demo", "showcase"];
@@ -1523,18 +1516,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const helloEl = document.getElementById("clientGlassbarHello");
       const badgeEl = document.getElementById("clientGlassbarBadge");
       bar.hidden = !external;
-      if (helloEl) {
-        const hour = new Date().getHours();
-        const tod = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
-        const greet = isEn
-          ? (tod === "morning" ? "Good morning" : tod === "afternoon" ? "Good afternoon" : "Good evening")
-          : (tod === "morning" ? "Chào buổi sáng" : tod === "afternoon" ? "Chào buổi chiều" : "Chào buổi tối");
-        const returning = (() => { try { return !!(henryReadActiveSession() && henryReadActiveSession().name); } catch (e) { return false; } })();
-        const retMsg = isEn
-          ? "Take your time — this space belongs to you, and you are the master here."
-          : "Cứ thong thả — không gian này là của bạn, bạn là chủ nhân nơi đây.";
-        helloEl.textContent = external ? ((greet + ", " + who) + (returning ? " · " + retMsg : "")) : "";
-      }
+      if (helloEl) helloEl.textContent = external ? ((isEn ? "Hello, " : "Xin chào, ") + who) : "";
       if (badgeEl) badgeEl.textContent = external ? bespokeBadgeLabel(state) : "";
       if (badgeEl) badgeEl.hidden = !external || !bespokeBadgeLabel(state);
       try { henrySyncClientStars(0); } catch (e) {}
@@ -5241,112 +5223,226 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     })();
   </script>
   <script>
-  /* ===== HenryVault IndexedDB engine (batch 1) — HenryEduTechDB v2 ===== */
-  window.HenryVault = {
-    dbName: "HenryEduTechDB",
-    version: 2,
-    stores: ["session","notes","lessons","recordings","curriculum_packs"],
-    db: null,
-    ready: null,
-    init: function() {
-      this.ready = new Promise((resolve, reject) => {
-        if (!window.indexedDB) return reject(new Error("indexedDB-unavailable"));
-        const request = window.indexedDB.open(this.dbName, this.version);
-        request.onupgradeneeded = e => {
-          const db = request.result;
-          this.stores.forEach(k => { if (!db.objectStoreNames.contains(k)) db.createObjectStore(k); });
-          try { const lsSession = localStorage.getItem("henry_active_session"); if (lsSession) { const rec = JSON.parse(lsSession); if (rec) db.transaction("session","readwrite").objectStore("session").put(rec); } } catch(e){}
-          try { const lsNotes = localStorage.getItem("henry_student_notes_v1"); if (lsNotes) { const rec = JSON.parse(lsNotes); if (rec && typeof rec === "object") Object.entries(rec).forEach(([k,v]) => db.transaction("notes","readwrite").objectStore("notes").put({id:k,v:v}, k)); } } catch(e){}
-        };
-        request.onsuccess = e => { this.db = e.target.result; resolve(this.db); };
-        request.onerror = e => reject(e.target.error);
-      });
-      return this.ready;
-    },
-    _tx: function(store, mode) { return this.db.transaction(store, mode).objectStore(store); },
-    get: function(store, key) {
-      return new Promise((resolve) => { if (!this.db) return resolve(null); const req = this._tx(store,"readonly").get(key); req.onsuccess = () => resolve(req.result); req.onerror = () => resolve(null); });
-    },
-    set: function(store, key, value) {
-      return new Promise((resolve) => { if (!this.db) return resolve(false); const tx = this.db.transaction(store,"readwrite"); tx.objectStore(store).put(value, key); tx.oncomplete = () => resolve(true); tx.onerror = () => resolve(false); });
-    },
-    getAll: function(store) {
-      return new Promise((resolve) => { if (!this.db) return resolve([]); const req = this._tx(store,"readonly").getAll(); req.onsuccess = () => resolve(req.result); req.onerror = () => resolve([]); });
-    },
-    delete: function(store, key) {
-      return new Promise((resolve) => { if (!this.db) return resolve(false); const tx = this.db.transaction(store,"readwrite"); tx.objectStore(store).delete(key); tx.oncomplete = () => resolve(true); tx.onerror = () => resolve(false); });
-    },
-    exportVault: function() {
-      return new Promise((resolve) => { if (!this.db) return resolve(null); const tx = this.db.transaction(this.stores, "readonly"); const out = {}; Promise.all(this.stores.map(k => new Promise(r => { const q = this._tx(k,"readonly").getAll(); q.onsuccess = () => { out[k] = q.result; r(); } }))).then(() => resolve(JSON.stringify(out))).catch(() => resolve(null)); });
-    },
-    importVault: function(jsonStr) {
-      return new Promise((resolve, reject) => { if (!this.db) return reject(new Error("no-db")); try { const data = JSON.parse(jsonStr); const tx = this.db.transaction(this.stores, "readwrite"); this.stores.forEach(k => { const items = data[k] || []; if (k === "session") { items.forEach(v => { if (v) tx.objectStore(k).put(v, v.key || "active") }); } else { items.forEach(v => { if (v) tx.objectStore(k).put(v, v.id || String(Date.now())) }); } }); tx.oncomplete = () => resolve(true); tx.onerror = () => reject(tx.error); } catch(e) { reject(e); } });
+  /* ===== HenryVault IndexedDB engine (headless core only) - HenryEduTechDB v2 =====
+     Background only: creates window.HenryVault and silently copies localStorage
+     data into IndexedDB. It does not read or write any visible UI element. */
+  (function () {
+    "use strict";
+    if (window.HenryVault) return;
+    var STORES = ["session", "notes", "lessons", "recordings", "curriculum_packs"];
+    var ready = null;
+    var db = null;
+    function safeParse(raw) {
+      if (typeof raw !== "string" || !raw) return null;
+      try { return JSON.parse(raw); } catch (e) { return null; }
     }
-  };
-</script>
-  <script>
-  /* ===== Vault init + glassbar return greeting ===== */
-  document.addEventListener("DOMContentLoaded", () => {
-    HenryVault.init().then(() => {
-      try {
-        const raw = localStorage.getItem("henry_active_session");
-        const sess = raw ? JSON.parse(raw) : null;
-        const name = (sess && sess.name) || "";
-        if (name) {
-          const helloEl = document.getElementById("clientGlassbarHello");
-          if (helloEl && helloEl.textContent && helloEl.textContent.indexOf("Take your time") === -1 && helloEl.textContent.indexOf("Cứ thong thả") === -1) {
-            const retMsg = document.documentElement.lang === "en"
-              ? "Take your time — this space belongs to you, and you are the master here."
-              : "Cứ thong thả — không gian này là của bạn, bạn là chủ nhân nơi đây.";
-            helloEl.textContent = helloEl.textContent + " · " + retMsg;
+    function lsGet(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function storeNames() {
+      var names = [];
+      for (var i = 0; i < STORES.length; i++) {
+        if (db && db.objectStoreNames.contains(STORES[i])) names.push(STORES[i]);
+      }
+      return names;
+    }
+    var Vault = {
+      dbName: "HenryEduTechDB",
+      version: 2,
+      stores: STORES.slice(),
+      db: null,
+      ready: null,
+      init: function () {
+        if (db) return Promise.resolve(db);
+        if (ready) return ready;
+        ready = new Promise(function (resolve, reject) {
+          if (!window.indexedDB) { reject(new Error("indexedDB-unavailable")); return; }
+          var request;
+          try { request = window.indexedDB.open(Vault.dbName, Vault.version); }
+          catch (e) { reject(e); return; }
+          request.onupgradeneeded = function () {
+            var upDb = request.result;
+            STORES.forEach(function (name) {
+              if (!upDb.objectStoreNames.contains(name)) upDb.createObjectStore(name);
+            });
+          };
+          request.onsuccess = function () {
+            db = request.result;
+            Vault.db = db;
+            try {
+              db.onversionchange = function () {
+                try { db.close(); } catch (e) {}
+                db = null; Vault.db = null; ready = null;
+              };
+            } catch (e) {}
+            resolve(db);
+          };
+          request.onerror = function () { reject(request.error || new Error("indexedDB-open-failed")); };
+          request.onblocked = function () { reject(new Error("indexedDB-blocked")); };
+        });
+        Vault.ready = ready;
+        ready.then(function () { copyLocalStorageToVault(); }).catch(function () {});
+        return ready;
+      },
+      get: function (store, key) {
+        return Vault.init().then(function () {
+          return new Promise(function (resolve) {
+            if (!db || STORES.indexOf(store) === -1) { resolve(null); return; }
+            try {
+              var req = db.transaction(store, "readonly").objectStore(store).get(key);
+              req.onsuccess = function () { resolve(req.result === undefined ? null : req.result); };
+              req.onerror = function () { resolve(null); };
+            } catch (e) { resolve(null); }
+          });
+        }).catch(function () { return null; });
+      },
+      set: function (store, key, value) {
+        return Vault.init().then(function () {
+          return new Promise(function (resolve) {
+            if (!db || STORES.indexOf(store) === -1) { resolve(false); return; }
+            try {
+              var tx = db.transaction(store, "readwrite");
+              tx.objectStore(store).put(value, key);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+              tx.onabort = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        }).catch(function () { return false; });
+      },
+      getAll: function (store) {
+        return Vault.init().then(function () {
+          return new Promise(function (resolve) {
+            if (!db || STORES.indexOf(store) === -1) { resolve([]); return; }
+            try {
+              var req = db.transaction(store, "readonly").objectStore(store).getAll();
+              req.onsuccess = function () { resolve(req.result || []); };
+              req.onerror = function () { resolve([]); };
+            } catch (e) { resolve([]); }
+          });
+        }).catch(function () { return []; });
+      },
+      delete: function (store, key) {
+        return Vault.init().then(function () {
+          return new Promise(function (resolve) {
+            if (!db || STORES.indexOf(store) === -1) { resolve(false); return; }
+            try {
+              var tx = db.transaction(store, "readwrite");
+              tx.objectStore(store).delete(key);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+              tx.onabort = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        }).catch(function () { return false; });
+      }
+    };
+    Vault.exportVault = function () {
+      return Vault.init().then(function () {
+        return new Promise(function (resolve) {
+          if (!db) { resolve(null); return; }
+          var names = storeNames();
+          if (!names.length) { resolve("{}"); return; }
+          var out = {};
+          var pending = names.length;
+          var settled = false;
+          function finish() {
+            if (settled) return;
+            settled = true;
+            names.forEach(function (name) { if (!Array.isArray(out[name])) out[name] = []; });
+            try { resolve(JSON.stringify(out)); } catch (e) { resolve(null); }
           }
+          try {
+            var tx = db.transaction(names, "readonly");
+            names.forEach(function (name) {
+              var req = tx.objectStore(name).getAll();
+              req.onsuccess = function () { out[name] = req.result || []; if (--pending === 0) finish(); };
+              req.onerror = function () { out[name] = []; if (--pending === 0) finish(); };
+            });
+            tx.onerror = finish;
+            tx.onabort = finish;
+          } catch (e) { resolve(null); }
+        });
+      }).catch(function () { return null; });
+    };
+    Vault.importVault = function (jsonStr) {
+      return Vault.init().then(function () {
+        return new Promise(function (resolve, reject) {
+          if (!db) { reject(new Error("no-db")); return; }
+          var data = (typeof jsonStr === "string") ? safeParse(jsonStr) : jsonStr;
+          if (!data || typeof data !== "object") { reject(new Error("invalid-vault-json")); return; }
+          var names = storeNames();
+          if (!names.length) { reject(new Error("no-object-stores")); return; }
+          var putCount = 0;
+          try {
+            var tx = db.transaction(names, "readwrite");
+            names.forEach(function (name) {
+              var items = data[name];
+              if (!Array.isArray(items)) return;
+              var os = tx.objectStore(name);
+              items.forEach(function (item, idx) {
+                if (item === undefined || item === null) return;
+                var key = "imported-" + idx;
+                if (name === "session") key = (item && typeof item === "object" && item.key) || "active";
+                else if (item && typeof item === "object" && item.id !== undefined && item.id !== null) key = String(item.id);
+                try { os.put(item, key); putCount++; } catch (e) {}
+              });
+            });
+            tx.oncomplete = function () { resolve(putCount > 0); };
+            tx.onerror = function () { reject(tx.error || new Error("import-failed")); };
+            tx.onabort = function () { reject(tx.error || new Error("import-aborted")); };
+          } catch (e) { reject(e); }
+        });
+      });
+    };
+    function putCopy(store, key, value) {
+      return new Promise(function (resolve) {
+        if (!db) { resolve(false); return; }
+        try {
+          var tx = db.transaction(store, "readwrite");
+          tx.objectStore(store).put(value, key);
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { resolve(false); };
+          tx.onabort = function () { resolve(false); };
+        } catch (e) { resolve(false); }
+      });
+    }
+    function copyOne(jobs, store, key, raw) {
+      if (raw === null || raw === undefined) return;
+      var value = safeParse(raw);
+      if (value === null) value = raw;
+      jobs.push(putCopy(store, key, value));
+    }
+    function copyLocalStorageToVault() {
+      if (!db) return Promise.resolve(false);
+      var jobs = [];
+      copyOne(jobs, "session", "active", lsGet("henry_active_session"));
+      copyOne(jobs, "notes", "student", lsGet("henry_personal_note"));
+      var notesRaw = lsGet("henry_student_notes_v1");
+      var notesObj = safeParse(notesRaw);
+      if (notesObj && typeof notesObj === "object" && !Array.isArray(notesObj)) {
+        Object.keys(notesObj).forEach(function (k) { jobs.push(putCopy("notes", k, notesObj[k])); });
+      } else if (notesRaw) copyOne(jobs, "notes", "student", notesRaw);
+      copyOne(jobs, "lessons", "dictation-custom-lessons-v1", lsGet("henry_dictation_custom_lessons"));
+      copyOne(jobs, "lessons", "henry_studio_flashcard_data", lsGet("henry_studio_flashcard_data"));
+      copyOne(jobs, "lessons", "henry_studio_dictation_data", lsGet("henry_studio_dictation_data"));
+      copyOne(jobs, "lessons", "henry_studio_exam_data", lsGet("henry_studio_exam_data"));
+      var handled = { "henry_active_session": 1, "henry_personal_note": 1, "henry_student_notes_v1": 1, "henry_dictation_custom_lessons": 1, "henry_studio_flashcard_data": 1, "henry_studio_dictation_data": 1, "henry_studio_exam_data": 1 };
+      try {
+        for (var i = 0; i < window.localStorage.length; i++) {
+          var k = window.localStorage.key(i);
+          if (!k || k.indexOf("henry_") !== 0 || handled[k]) continue;
+          var dest = "curriculum_packs";
+          if (k.indexOf("henry_commander") === 0 || k.indexOf("henry_bespoke") === 0) dest = "session";
+          copyOne(jobs, dest, k, lsGet(k));
         }
-      } catch(e){}
-    }).catch(console.error);
-  });
-
-  /* ===== Note drawer uses HenryVault notes store ===== */
-  (function() {
-    var fab = document.getElementById("henryNoteFab");
-    var drawer = document.getElementById("henryNoteDrawer");
-    var titleEl = document.getElementById("henryNoteTitle");
-    var bodyEl = document.getElementById("henryNoteBody");
-    var saveBtn = document.getElementById("henryNoteSave");
-    var delBtn = document.getElementById("henryNoteDelete");
-    var restoreBtn = document.getElementById("henryRestoreBtn");
-    var restoreFile = document.getElementById("henryRestoreFile");
-    var backupBtn = document.getElementById("henryBackupBtn");
-    function loadNote() {
-      HenryVault.get("notes","student").then(note => {
-        titleEl.value = note ? note.title || "" : "";
-        bodyEl.value = note ? note.content || "" : "";
-      });
+      } catch (e) {}
+      return Promise.all(jobs).then(function () { return true; }).catch(function () { return false; });
     }
-    function saveNote() {
-      var title = titleEl.value.trim();
-      var content = bodyEl.value.trim();
-      if (!title && !content) { return; }
-      HenryVault.set("notes","student", {title: title, content: content}).then(() => { drawer.hidden = true; });
-    }
-    function deleteNote() {
-      HenryVault.delete("notes","student").then(() => { titleEl.value = ""; bodyEl.value = ""; drawer.hidden = true; });
-    }
-    if (fab) fab.addEventListener("click", function(e) { e.stopPropagation(); drawer.hidden = !drawer.hidden; if (!drawer.hidden) loadNote(); });
-    if (saveBtn) saveBtn.addEventListener("click", saveNote);
-    if (delBtn) delBtn.addEventListener("click", deleteNote);
-    if (restoreBtn) restoreBtn.addEventListener("click", function(){ if (restoreFile) restoreFile.click(); });
-    if (restoreFile) restoreFile.addEventListener("change", function(e) {
-      var f = e.target.files && e.target.files[0]; if (!f) return;
-      var r = new FileReader(); r.onload = function(ev) { HenryVault.importVault(ev.target.result).then(() => { loadNote(); }); }; r.readAsText(f);
-    });
-    if (backupBtn) backupBtn.addEventListener("click", function() {
-      HenryVault.exportVault().then(function(blob) {
-        var url = URL.createObjectURL(new Blob([blob], {type:"application/json"}));
-        var a = document.createElement("a"); a.href = url; a.download = "HenryVault-Backup.json"; a.click();
-        URL.revokeObjectURL(url);
-      });
-    });
+    Vault.copyLocalStorageToVault = copyLocalStorageToVault;
+    window.HenryVault = Vault;
+    try { Vault.init().catch(function () {}); } catch (e) {}
   })();
-</script>
+  </script>
 </body>
 </html>
