@@ -1256,7 +1256,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
     function bespokeNameLooksLikeProgram(v) {
       const raw = String(v || "").trim();
       if (!raw) return false;
-      const norm = raw.toLocaleLowerCase("vi").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+      const norm = raw.toLocaleLowerCase("vi").normalize("NFD").replace(/\u0300-\u036f/g, "").replace(/[^a-z0-9]+/g, " ").trim();
       if (!norm) return false;
       if (norm.indexOf("tieng anh") !== -1) return true;
       const keywords = ["challenge", "days", "unit", "english", "global", "uc", "a0", "course", "class", "demo", "showcase"];
