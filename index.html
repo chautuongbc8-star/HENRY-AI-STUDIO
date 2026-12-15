@@ -981,7 +981,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 #client-mobile-dock .pd-btn[data-key="dictation"].active,#pearlDock .pd-btn[data-key="dictation"].active{background:#00b14f;border-color:#00b14f;color:#ffffff}
 #client-mobile-dock .pd-btn[data-key="exam"].active,#pearlDock .pd-btn[data-key="exam"].active{background:#f59e0b;border-color:#f59e0b;color:#ffffff}
 #client-mobile-dock .pd-btn[data-key="live"].active,#pearlDock .pd-btn[data-key="live"].active{background:#047857;border-color:#047857;color:#ffffff}
-#henryNoteFab{position:fixed;right:16px;bottom:84px;z-index:950;padding:8px 12px;border-radius:999px;background:#ffffff;border:1px solid #f59e0b;color:#b45309;font-size:13px;font-weight:800;box-shadow:0 6px 18px rgba(15,23,42,.16);cursor:pointer}
+#henryNoteFab{position:fixed;right:16px;bottom:132px;z-index:950;padding:6px 12px;border-radius:999px;background:#ffffff;border:1px solid #f59e0b;color:#b45309;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(15,23,42,.16);cursor:pointer}
 #henryNoteFab:hover{background:#fffbeb}
 #henryNoteDrawer{position:fixed;right:16px;bottom:128px;z-index:951;width:min(340px,calc(100vw - 32px));padding:12px;border:1px solid #f59e0b;border-radius:14px;background:#ffffff;box-shadow:0 16px 40px rgba(15,23,42,.24)}
 #henryNoteDrawer[hidden]{display:none!important}
@@ -996,8 +996,8 @@ body.clean-client-view .content,body.client-unlocked .content,body.unlocked .con
 .order-ready-body{padding-bottom:26px}
 #client-mobile-dock,#pearlDock{background:linear-gradient(135deg,rgba(5,150,105,.20),rgba(255,251,235,.78) 52%,rgba(255,255,255,.88))!important;backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);border:1px solid rgba(5,150,105,.38)!important;box-shadow:0 10px 28px rgba(6,78,59,.18),inset 0 1px 0 rgba(255,255,255,.75)!important}
 html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock{background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(255,251,235,.80) 52%,rgba(255,255,255,.88))!important;border-color:rgba(249,115,22,.38)!important}
-#henryNoteFab{bottom:calc(84px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,rgba(5,150,105,.16),rgba(255,251,235,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(128px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 150px);overflow-y:auto;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
+#henryNoteFab{bottom:calc(132px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,rgba(5,150,105,.16),rgba(255,251,235,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(176px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 198px);overflow-y:auto;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
 #henryNoteDrawer[data-space-palette="gold"]{--ys-accent:#b45309;--ys-accent2:#f59e0b;--ys-bg:linear-gradient(160deg,rgba(255,251,235,.97),rgba(255,255,255,.95));--ys-border:rgba(245,158,11,.55)}
 #henryNoteDrawer[data-space-palette="sky"]{--ys-accent:#0369a1;--ys-accent2:#38bdf8;--ys-bg:linear-gradient(160deg,rgba(240,249,255,.97),rgba(255,255,255,.95));--ys-border:rgba(56,189,248,.55)}
 .henry-space-tabs{display:flex;gap:6px;margin:0 0 10px}
@@ -1013,6 +1013,9 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
 .henry-space-palette[aria-pressed="true"]{border-color:var(--ys-accent);box-shadow:0 0 0 2px var(--ys-accent2)}
 .henry-space-swatches{display:inline-flex;gap:4px}
 .henry-space-swatches i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(15,23,42,.12)}
+/* ===== Sharp 4-tab dock contrast (override cuoi) ===== */
+#client-mobile-dock .pd-btn:not(.active),#pearlDock .pd-btn:not(.active){background:#ecfdf5!important;border:1px solid #a7f3d0!important;color:#065f46!important;font-weight:700!important}
+#client-mobile-dock .pd-btn.active,#pearlDock .pd-btn.active{background:#047857!important;border:1px solid #047857!important;color:#ffffff!important}
 </style>
 </head>
 <body>
@@ -5197,7 +5200,7 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
       </div>
     </div>
   </div>
-  <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false"><span class="lang-vi">✨ Góc Riêng</span><span class="lang-en">✨ Your Space</span></button>
+  <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false"><span class="lang-vi">Góc Riêng</span><span class="lang-en">Your Space</span></button>
   <div id="henryNoteDrawer" hidden role="dialog" aria-label="Your Space">
     <p class="henry-note-title"><span class="lang-vi">✨ Góc Riêng của bạn</span><span class="lang-en">✨ Your Space</span></p>
     <div class="henry-space-tabs" role="tablist" aria-label="Your Space">
