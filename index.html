@@ -977,6 +977,10 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 .henry-note-actions{display:flex;gap:8px;margin-top:10px}
 #henryNoteSave{flex:1;min-height:38px;border:1px solid #00b14f;border-radius:10px;background:#00b14f;color:#fff;font-weight:850;cursor:pointer}
 #henryNoteDelete{flex:1;min-height:38px;border:1px solid #ef4444;border-radius:10px;background:#ef4444;color:#fff;font-weight:850;cursor:pointer}
+.henry-student-enter{flex:0 0 auto;min-height:32px;padding:6px 12px;border:1px solid #00b14f;border-radius:999px;background:#00b14f;color:#fff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.henry-student-enter:hover{background:#008d3e;border-color:#008d3e}
+.henry-gate-return{flex:0 0 auto;min-height:32px;padding:6px 10px;border:1px solid #f59e0b;border-radius:999px;background:#fffbeb;color:#92400e;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.henry-gate-return:hover{background:#f59e0b;color:#fff;border-color:#f59e0b}
 </style>
 </head>
 <body>
@@ -1147,6 +1151,9 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
           <span class="audience-group-badge" id="audienceGroupBadge" hidden role="status" aria-live="polite"><span class="aud-ind"><span class="lang-vi">Học phần Cá nhân hóa</span><span class="lang-en">Personal Learning</span></span><span class="aud-ent"><span class="lang-vi">Không gian Đối tác &amp; Trình diễn</span><span class="lang-en">Enterprise &amp; Partner Showcase</span></span></span>
           <button class="commander-quick-lock" id="commanderQuickLockBtn" type="button" title="Khóa Nhanh — Alt + L"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg><span class="lang-vi">Khóa Nhanh</span><span class="lang-en">Quick Lock</span><span class="lock-hint">Alt + L</span></button>
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
+<!-- Student View: 1-tap vào phòng học & quay về Cổng Enter -->
+<button class="henry-student-enter" type="button" title="Vào phòng học ngay" aria-label="Vào phòng học ngay"><span class="sharp-icon" style="display:inline-block;vertical-align:-2px;margin-right:4px"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="lang-vi">Vào phòng học ngay</span><span class="lang-en">Enter class now</span></button>
+<button class="henry-gate-return" type="button" title="↩ Cổng Enter" aria-label="↩ Cổng Enter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span class="lang-vi">↩ Cổng Enter</span><span class="lang-en">↩ Entrance Gate</span></button>
         </div>
       </header>
       <section class="bespoke-banner" id="bespokeBanner" hidden aria-live="polite"></section>
@@ -1516,7 +1523,18 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       const helloEl = document.getElementById("clientGlassbarHello");
       const badgeEl = document.getElementById("clientGlassbarBadge");
       bar.hidden = !external;
-      if (helloEl) helloEl.textContent = external ? ((isEn ? "Hello, " : "Xin chào, ") + who) : "";
+      if (helloEl) {
+        const hour = new Date().getHours();
+        const tod = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+        const greet = isEn
+          ? (tod === "morning" ? "Good morning" : tod === "afternoon" ? "Good afternoon" : "Good evening")
+          : (tod === "morning" ? "Chào buổi sáng" : tod === "afternoon" ? "Chào buổi chiều" : "Chào buổi tối");
+        const returning = (() => { try { return !!(henryReadActiveSession() && henryReadActiveSession().name); } catch (e) { return false; } })();
+        const retMsg = isEn
+          ? "Take your time — this space belongs to you, and you are the master here."
+          : "Cứ thong thả — không gian này là của bạn, bạn là chủ nhân nơi đây.";
+        helloEl.textContent = external ? ((greet + ", " + who) + (returning ? " · " + retMsg : "")) : "";
+      }
       if (badgeEl) badgeEl.textContent = external ? bespokeBadgeLabel(state) : "";
       if (badgeEl) badgeEl.hidden = !external || !bespokeBadgeLabel(state);
       try { henrySyncClientStars(0); } catch (e) {}
