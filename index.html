@@ -981,9 +981,9 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 #client-mobile-dock .pd-btn[data-key="dictation"].active,#pearlDock .pd-btn[data-key="dictation"].active{background:#00b14f;border-color:#00b14f;color:#ffffff}
 #client-mobile-dock .pd-btn[data-key="exam"].active,#pearlDock .pd-btn[data-key="exam"].active{background:#f59e0b;border-color:#f59e0b;color:#ffffff}
 #client-mobile-dock .pd-btn[data-key="live"].active,#pearlDock .pd-btn[data-key="live"].active{background:#047857;border-color:#047857;color:#ffffff}
-#henryNoteFab{position:fixed;right:16px;bottom:132px;z-index:950;padding:6px 12px;border-radius:999px;background:#ffffff;border:1px solid #f59e0b;color:#b45309;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(15,23,42,.16);cursor:pointer}
+#henryNoteFab{position:fixed;right:12px;bottom:66px;z-index:950;padding:4px 10px;border-radius:999px;background:#ffffff;border:1px solid #f59e0b;color:#b45309;font-size:11px;font-weight:800;line-height:1.35;box-shadow:0 6px 18px rgba(15,23,42,.16);cursor:pointer}
 #henryNoteFab:hover{background:#fffbeb}
-#henryNoteDrawer{position:fixed;right:16px;bottom:128px;z-index:951;width:min(340px,calc(100vw - 32px));padding:12px;border:1px solid #f59e0b;border-radius:14px;background:#ffffff;box-shadow:0 16px 40px rgba(15,23,42,.24)}
+#henryNoteDrawer{position:fixed;right:12px;bottom:104px;z-index:951;width:min(340px,calc(100vw - 32px));padding:12px;border:1px solid #f59e0b;border-radius:14px;background:#ffffff;box-shadow:0 16px 40px rgba(15,23,42,.24)}
 #henryNoteDrawer[hidden]{display:none!important}
 #henryNoteDrawer .henry-note-title{margin:0 0 8px;font-size:13px;font-weight:850;color:#92400e}
 #henryNoteTitle,#henryNoteBody{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;font:inherit;font-size:13px;color:#0f172a;background:#fff}
@@ -996,8 +996,13 @@ body.clean-client-view .content,body.client-unlocked .content,body.unlocked .con
 .order-ready-body{padding-bottom:26px}
 #client-mobile-dock,#pearlDock{background:linear-gradient(135deg,rgba(5,150,105,.20),rgba(255,251,235,.78) 52%,rgba(255,255,255,.88))!important;backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);border:1px solid rgba(5,150,105,.38)!important;box-shadow:0 10px 28px rgba(6,78,59,.18),inset 0 1px 0 rgba(255,255,255,.75)!important}
 html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock{background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(255,251,235,.80) 52%,rgba(255,255,255,.88))!important;border-color:rgba(249,115,22,.38)!important}
-#henryNoteFab{bottom:calc(132px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,rgba(5,150,105,.16),rgba(255,251,235,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(176px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 198px);overflow-y:auto;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
+#henryNoteFab{right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));padding:4px 10px;font-size:11px;border-radius:999px;background:linear-gradient(135deg,rgba(5,150,105,.16),rgba(255,251,235,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* ===== Welcome Gate: hide 4-tab dock + floating Note until entry ===== */
+body.henry-welcome-gate-active #client-mobile-dock,body.henry-welcome-gate-active #pearlDock{display:none!important}
+body.henry-welcome-gate-active #henryNoteFab{display:none!important}
+body.henry-welcome-gate-active #henryNoteDrawer{display:none!important}
+body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gate-active.client-unlocked .content,body.henry-welcome-gate-active.unlocked .content{padding-bottom:24px!important}
+#henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(104px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 126px);overflow-y:auto;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
 #henryNoteDrawer[data-space-palette="gold"]{--ys-accent:#b45309;--ys-accent2:#f59e0b;--ys-bg:linear-gradient(160deg,rgba(255,251,235,.97),rgba(255,255,255,.95));--ys-border:rgba(245,158,11,.55)}
 #henryNoteDrawer[data-space-palette="sky"]{--ys-accent:#0369a1;--ys-accent2:#38bdf8;--ys-bg:linear-gradient(160deg,rgba(240,249,255,.97),rgba(255,255,255,.95));--ys-border:rgba(56,189,248,.55)}
 .henry-space-tabs{display:flex;gap:6px;margin:0 0 10px}
@@ -3229,6 +3234,7 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
       const needsPassword = hasCode && !alreadyUnlocked;
       const welcomeGateActive = needsPassword || Boolean(window.__henryShowWelcomeGate);
       const showWelcomeGate = welcomeGateActive && Boolean(first);
+      document.body.classList.toggle("henry-welcome-gate-active", showWelcomeGate);
       const savedWelcomeName = henrySavedWelcomeName(state);
       const iconForMod = (e) => {
         const k = e.key;
@@ -3289,6 +3295,7 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
         persistUnlockedClientUser(state, enteredName, target.file);
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
+        document.body.classList.remove("henry-welcome-gate-active");
         if (speakWelcome) henryVoiceReceptionist(enteredName);
         openModule(target.file);
       };
@@ -3316,17 +3323,23 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
           codeInput.focus(); codeInput.select();
           return;
         }
-        persistUnlockedClientUser(state, enteredName, first.file);
+        persistUnlockedClientUser(state, enteredName, "");
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
         window.__henryShowWelcomeGate = false;
+        document.body.classList.remove("henry-welcome-gate-active");
         henryVoiceReceptionist(enteredName);
         showToast(isEn ? "Welcome home." : "Chào mừng về nhà.");
-        openModule(first.file);
+        window.__henrySuppressAutoLaunch = true;
+        renderHome();
+        try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
+        try { window.scrollTo(0, 0); } catch (e) {}
+        window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0);
       });
     }
     function renderHome() {
+      document.body.classList.remove("henry-welcome-gate-active");
       if (window.__henrySyncClientGate) try { window.__henrySyncClientGate(); } catch (e) {}
       if (isBespokeExpired()) { renderExpiryGate(); return; }
       if (document.body.classList.contains("clean-client-view") || readBespokeState().mode !== "commander") { renderBespokeOrderReadyCard(); return; }
@@ -5153,7 +5166,7 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
     function henrySyncPearlDock() {
       const dock = document.getElementById("client-mobile-dock") || document.getElementById("pearlDock");
       if (!dock) return;
-      const gated = henryClientGateNeeded();
+      const gated = henryClientGateNeeded() || Boolean(window.__henryShowWelcomeGate) || document.body.classList.contains("henry-welcome-gate-active");
       const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
       if (gated || !entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show"); return; }
       const isEn = document.documentElement.lang === "en";
@@ -5200,7 +5213,7 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
       </div>
     </div>
   </div>
-  <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false"><span class="lang-vi">Góc Riêng</span><span class="lang-en">Your Space</span></button>
+  <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false"><span class="lang-vi">Note</span><span class="lang-en">Note</span></button>
   <div id="henryNoteDrawer" hidden role="dialog" aria-label="Your Space">
     <p class="henry-note-title"><span class="lang-vi">✨ Góc Riêng của bạn</span><span class="lang-en">✨ Your Space</span></p>
     <div class="henry-space-tabs" role="tablist" aria-label="Your Space">
