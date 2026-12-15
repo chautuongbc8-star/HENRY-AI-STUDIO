@@ -1479,8 +1479,9 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
     }
     function persistUnlockedClientUser(state, enteredName, openedModule, welcomeRole, roleDetail) {
       const enteredClean = bespokeNameLooksLikeProgram(enteredName || "") ? "" : String(enteredName || "").trim();
-      const welcomeRoleKey = welcomeRole === "guest" || welcomeRole === "partner" ? welcomeRole : "student";
-      const welcomeRoleDetail = String(roleDetail || "").trim().slice(0, 160);
+      const prevWelcomeSession = (() => { try { const r = JSON.parse(localStorage.getItem("henry_active_session") || "null"); if (r && r.welcomeRole) return r; } catch (e) {} try { const r2 = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); if (r2 && r2.welcomeRole) return r2; } catch (e) {} return null; })();
+      const welcomeRoleKey = welcomeRole === "guest" || welcomeRole === "partner" || welcomeRole === "student" ? welcomeRole : (prevWelcomeSession && (prevWelcomeSession.welcomeRole === "guest" || prevWelcomeSession.welcomeRole === "partner") ? prevWelcomeSession.welcomeRole : "student");
+      const welcomeRoleDetail = String(roleDetail === undefined || roleDetail === null ? (prevWelcomeSession ? prevWelcomeSession.roleDetail || "" : "") : roleDetail).trim().slice(0, 160);
       const fullName = enteredClean || bespokeRecipientName(state) || "";
       const modules = (state.mods || []).slice();
       const nowIso = new Date().toISOString();
@@ -3335,7 +3336,10 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         guest: isEn ? { label: "Invited by / Purpose", placeholder: "E.g. Invited by Ms. Lan to try the Studio" } : { label: "Người giới thiệu / Mục đích trải nghiệm", placeholder: "VD: Được chị Lan giới thiệu để trải nghiệm" },
         partner: isEn ? { label: "Organization / Company", placeholder: "E.g. ABC School - Training Dept." } : { label: "Đơn vị / Tổ chức", placeholder: "VD: Trường ABC - Ban đào tạo" }
       };
+      const savedWelcomeSession = (() => { try { return henryReadActiveSession(); } catch (e) { return null; } })();
+      const savedWelcomeRole = savedWelcomeSession && (savedWelcomeSession.welcomeRole === "guest" || savedWelcomeSession.welcomeRole === "partner") ? savedWelcomeSession.welcomeRole : "student";
       const welcomeRoleDetailValues = { student: "", guest: "", partner: "" };
+      welcomeRoleDetailValues[savedWelcomeRole] = String((savedWelcomeSession && savedWelcomeSession.roleDetail) || "").slice(0, 160);
       const syncWelcomeRoleDetail = () => {
         const roleKey = getWelcomeRole();
         const labelEl = document.getElementById("orderWelcomeRoleDetailLabel");
@@ -3351,6 +3355,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
           syncWelcomeRoleDetail();
         });
       });
+      content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((p) => { const on = p.dataset.welcomeRole === savedWelcomeRole; p.classList.toggle("is-selected", on); p.setAttribute("aria-pressed", String(on)); });
       syncWelcomeRoleDetail();
       const launchDirect = (file, speakWelcome) => {
         const target = entries.find(e => e.file === file) || (file ? null : first);
@@ -5600,7 +5605,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         try {
           if (!e || !e.key) return;
           if (e.key === "henry_student_stars" || e.key === "henry_users_db") fillSpaceStars();
-          if (e.key === PALETTE_KEY) applyPalette(String(e.newValue || ""));
+          if (e.key === PALETTE_KEY) { applyPalette(String(e.newValue || "")); applySpaceColor(String(e.newValue || "")); }
         } catch (err) {}
       });
       try { renderNotesList(); } catch (e) {}
