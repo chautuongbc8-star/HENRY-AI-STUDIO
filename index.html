@@ -488,8 +488,8 @@
     .henry-welcome-brand { display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:4px; }
     .henry-welcome-logo { width:64px; height:64px; }
     .henry-welcome-brandname { font-size:13px; font-weight:800; letter-spacing:.14em; color:#064e3b; text-transform:uppercase; }
-    .henry-welcome-title { margin:10px 0 6px; color:#064e3b; font-size:21px; line-height:1.35; }
-    .henry-welcome-sub { margin:0 0 6px; color:#047857; font-size:13px; font-style:italic; line-height:1.6; }
+    .henry-welcome-title { margin:12px 0 2px; color:#064e3b; font-size:21px; font-weight:800; line-height:1.35; }
+    .henry-welcome-studio { margin:2px 0 0; font-size:14px; font-weight:700; letter-spacing:0.04em; color:#d97706; line-height:1.4; }
     .henry-welcome-form { text-align:left; }
     .henry-welcome-form .order-field { margin-bottom:12px; }
     .henry-welcome-form label { display:block; margin-bottom:6px; color:#064e3b; font-size:12px; font-weight:700; }
@@ -3257,17 +3257,16 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
           <div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>
         </div>
         <div class="order-ready-body">
-        ${showWelcomeGate ? `<h1 class="henry-welcome-title">${isEn ? "Welcome to Henry EduTech | Studio Workspace" : "Chào mừng bạn đến với Henry EduTech | Studio Workspace"}</h1>
-        <p class="henry-welcome-sub">${isEn ? "A calm sanctuary opening a private space tailored for your journey." : "Ngôi nhà tri thức mở ra cánh cửa riêng dành cho hành trình của bạn."}</p>
-        <p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>` : `<p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>
+        ${showWelcomeGate ? `<h1 class="henry-welcome-title">${isEn ? "Welcome to Henry EduTech" : "Chào mừng đến với Henry EduTech"}</h1>
+        <p class="henry-welcome-studio" style="font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: #d97706;">Your Workspace Studio</p>` : `<p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>
         <h1 class="order-ready-title">${isEn ? "Hello, " : "Xin chào, "}${escapeHtml(who)}</h1>`}
-        <p class="order-ready-badge">${escapeHtml(meta)}</p>
-        ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}
+        ${showWelcomeGate ? "" : `<p class="order-ready-badge">${escapeHtml(meta)}</p>
+        ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}`}
         ${welcomeGateActive ? "" : `<p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
         <div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
           <div class="order-field">
-            <label for="orderUnlockName">${isEn ? "Your name" : "Tên gọi định danh của bạn"}</label>
+            <label for="orderUnlockName">${isEn ? "Your name" : "Tên của bạn"}</label>
             <input class="order-input" id="orderUnlockName" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "VD: Tony Tran" : "VD: Tony Tran"}">
           </div>
           <div class="order-field">
