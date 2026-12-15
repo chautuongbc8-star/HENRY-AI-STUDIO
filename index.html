@@ -977,6 +977,28 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 .henry-note-actions{display:flex;gap:8px;margin-top:10px}
 #henryNoteSave{flex:1;min-height:38px;border:1px solid #00b14f;border-radius:10px;background:#00b14f;color:#fff;font-weight:850;cursor:pointer}
 #henryNoteDelete{flex:1;min-height:38px;border:1px solid #ef4444;border-radius:10px;background:#ef4444;color:#fff;font-weight:850;cursor:pointer}
+/* ===== Buoc A: bottom clearance + luminous dock + Your Space ===== */
+body.clean-client-view .content,body.client-unlocked .content,body.unlocked .content{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
+.order-ready-body{padding-bottom:26px}
+#client-mobile-dock,#pearlDock{background:linear-gradient(135deg,rgba(5,150,105,.20),rgba(255,251,235,.78) 52%,rgba(255,255,255,.88))!important;backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);border:1px solid rgba(5,150,105,.38)!important;box-shadow:0 10px 28px rgba(6,78,59,.18),inset 0 1px 0 rgba(255,255,255,.75)!important}
+html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock{background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(255,251,235,.80) 52%,rgba(255,255,255,.88))!important;border-color:rgba(249,115,22,.38)!important}
+#henryNoteFab{bottom:calc(84px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,rgba(5,150,105,.16),rgba(255,251,235,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(128px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 150px);overflow-y:auto;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
+#henryNoteDrawer[data-space-palette="gold"]{--ys-accent:#b45309;--ys-accent2:#f59e0b;--ys-bg:linear-gradient(160deg,rgba(255,251,235,.97),rgba(255,255,255,.95));--ys-border:rgba(245,158,11,.55)}
+#henryNoteDrawer[data-space-palette="sky"]{--ys-accent:#0369a1;--ys-accent2:#38bdf8;--ys-bg:linear-gradient(160deg,rgba(240,249,255,.97),rgba(255,255,255,.95));--ys-border:rgba(56,189,248,.55)}
+.henry-space-tabs{display:flex;gap:6px;margin:0 0 10px}
+.henry-space-tab{flex:1;min-height:34px;padding:6px 4px;border:1px solid var(--ys-border);border-radius:10px;background:rgba(255,255,255,.75);color:#334155;font-size:11px;font-weight:800;cursor:pointer}
+.henry-space-tab[aria-selected="true"]{background:var(--ys-accent);border-color:var(--ys-accent);color:#fff}
+.henry-space-panel[hidden]{display:none!important}
+.henry-space-note{margin:0 0 8px;font-size:12px;line-height:1.55;color:#475569}
+.henry-space-stars{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--ys-border);border-radius:12px;background:rgba(255,255,255,.85)}
+.henry-space-stars b{font-size:22px;color:var(--ys-accent)}
+.henry-space-badge{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:var(--ys-accent);color:#fff;font-size:11px;font-weight:800}
+.henry-space-palettes{display:grid;gap:8px}
+.henry-space-palette{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:12px;background:rgba(255,255,255,.9);font:inherit;font-size:12px;font-weight:800;color:#334155;cursor:pointer;text-align:left}
+.henry-space-palette[aria-pressed="true"]{border-color:var(--ys-accent);box-shadow:0 0 0 2px var(--ys-accent2)}
+.henry-space-swatches{display:inline-flex;gap:4px}
+.henry-space-swatches i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(15,23,42,.12)}
 </style>
 </head>
 <body>
@@ -5123,14 +5145,34 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       </div>
     </div>
   </div>
-  <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false">📝 Note</button>
-  <div id="henryNoteDrawer" hidden role="dialog" aria-label="Sổ ghi chú cá nhân">
-    <p class="henry-note-title"><span class="lang-vi">📝 Sổ ghi chú cá nhân</span><span class="lang-en">📝 Personal notebook</span></p>
-    <input id="henryNoteTitle" type="text" maxlength="120" autocomplete="off" placeholder="Tiêu đề">
-    <textarea id="henryNoteBody" maxlength="4000" placeholder="Nội dung ghi chú..."></textarea>
-    <div class="henry-note-actions">
-      <button id="henryNoteSave" type="button">✓ Lưu</button>
-      <button id="henryNoteDelete" type="button">🗑️ Xóa</button>
+  <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false"><span class="lang-vi">✨ Góc Riêng</span><span class="lang-en">✨ Your Space</span></button>
+  <div id="henryNoteDrawer" hidden role="dialog" aria-label="Your Space">
+    <p class="henry-note-title"><span class="lang-vi">✨ Góc Riêng của bạn</span><span class="lang-en">✨ Your Space</span></p>
+    <div class="henry-space-tabs" role="tablist" aria-label="Your Space">
+      <button type="button" class="henry-space-tab" role="tab" data-space-tab="notes" aria-selected="true" aria-controls="henrySpaceNotes"><span class="lang-vi">Học liệu &amp; Ghi chú</span><span class="lang-en">Notes &amp; Materials</span></button>
+      <button type="button" class="henry-space-tab" role="tab" data-space-tab="stars" aria-selected="false" aria-controls="henrySpaceStars"><span class="lang-vi">Thành tích &amp; Lời nhắn</span><span class="lang-en">Achievements</span></button>
+      <button type="button" class="henry-space-tab" role="tab" data-space-tab="colors" aria-selected="false" aria-controls="henrySpaceColors"><span class="lang-vi">Sắc màu góc riêng</span><span class="lang-en">Space Colors</span></button>
+    </div>
+    <div class="henry-space-panel" id="henrySpaceNotes" role="tabpanel">
+      <p class="henry-space-note"><span class="lang-vi">Lưu ghi chú và tài liệu cá nhân của bạn ngay tại đây.</span><span class="lang-en">Save your personal notes and materials right here.</span></p>
+      <input id="henryNoteTitle" type="text" maxlength="120" autocomplete="off" placeholder="Tiêu đề">
+      <textarea id="henryNoteBody" maxlength="4000" placeholder="Nội dung ghi chú..."></textarea>
+      <div class="henry-note-actions">
+        <button id="henryNoteSave" type="button"><span class="lang-vi">✓ Lưu</span><span class="lang-en">✓ Save</span></button>
+        <button id="henryNoteDelete" type="button"><span class="lang-vi">🗑️ Xóa</span><span class="lang-en">🗑️ Delete</span></button>
+      </div>
+    </div>
+    <div class="henry-space-panel" id="henrySpaceStars" role="tabpanel" hidden>
+      <div class="henry-space-stars"><span aria-hidden="true" style="font-size:26px">⭐</span><div><b id="henrySpaceStarTotal">0</b><div class="henry-space-note" id="henrySpaceStarLabel" style="margin:0"><span class="lang-vi">Ngôi sao nỗ lực hằng ngày</span><span class="lang-en">Stars from daily effort</span></div><span class="henry-space-badge" id="henrySpaceBadge"></span></div></div>
+      <p class="henry-space-note" id="henrySpaceMessage" style="margin-top:10px"></p>
+    </div>
+    <div class="henry-space-panel" id="henrySpaceColors" role="tabpanel" hidden>
+      <p class="henry-space-note"><span class="lang-vi">Chọn 1 trong 3 bảng màu dịu mắt cho góc riêng của bạn.</span><span class="lang-en">Pick one of 3 gentle palettes for your space.</span></p>
+      <div class="henry-space-palettes">
+        <button type="button" class="henry-space-palette" data-space-palette="emerald" aria-pressed="true"><span class="henry-space-swatches"><i style="background:#059669"></i><i style="background:#10b981"></i><i style="background:#fffbeb"></i></span><span><span class="lang-vi">Ngọc Bích</span><span class="lang-en">Emerald</span></span></button>
+        <button type="button" class="henry-space-palette" data-space-palette="gold" aria-pressed="false"><span class="henry-space-swatches"><i style="background:#f59e0b"></i><i style="background:#b45309"></i><i style="background:#fffbeb"></i></span><span><span class="lang-vi">Vàng Nắng</span><span class="lang-en">Golden</span></span></button>
+        <button type="button" class="henry-space-palette" data-space-palette="sky" aria-pressed="false"><span class="henry-space-swatches"><i style="background:#38bdf8"></i><i style="background:#0369a1"></i><i style="background:#f0f9ff"></i></span><span><span class="lang-vi">Biển Xanh</span><span class="lang-en">Sky</span></span></button>
+      </div>
     </div>
   </div>
   <script>
@@ -5214,12 +5256,88 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       if (delBtn) {
         delBtn.addEventListener("click", function () {
           try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
+          try { if (window.HenryVault && HenryVault.delete) HenryVault.delete("notes", NOTE_KEY).catch(function () {}); } catch (e) {}
           if (titleEl) titleEl.value = "";
           if (bodyEl) bodyEl.value = "";
           try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note deleted." : "Đã xóa ghi chú."); } catch (e) {}
           if (titleEl) { try { titleEl.focus(); } catch (e) {} }
         });
       }
+      var PALETTE_KEY = "henry_space_palette";
+      var PALETTES = ["emerald", "gold", "sky"];
+      function vaultSet(store, key, value) {
+        try { if (window.HenryVault && HenryVault.set) HenryVault.set(store, key, value).catch(function () {}); } catch (e) {}
+      }
+      function applyPalette(name) {
+        var p = PALETTES.indexOf(name) !== -1 ? name : "emerald";
+        if (drawer) { if (p === "emerald") drawer.removeAttribute("data-space-palette"); else drawer.setAttribute("data-space-palette", p); }
+        document.querySelectorAll("[data-space-palette]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space-palette") === p)); });
+        return p;
+      }
+      function loadPalette() {
+        var p = "";
+        try { p = String(localStorage.getItem(PALETTE_KEY) || ""); } catch (e) {}
+        applyPalette(p);
+        try { if (window.HenryVault && HenryVault.get) HenryVault.get("session", PALETTE_KEY).then(function (v) { if (v) applyPalette(String(v)); }).catch(function () {}); } catch (e) {}
+      }
+      document.querySelectorAll("[data-space-palette]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var p = applyPalette(btn.getAttribute("data-space-palette"));
+          try { localStorage.setItem(PALETTE_KEY, p); } catch (e) {}
+          vaultSet("session", PALETTE_KEY, p);
+          try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Space color saved." : "Đã lưu màu góc riêng."); } catch (e) {}
+        });
+      });
+      loadPalette();
+      var TAB_PANELS = { notes: "henrySpaceNotes", stars: "henrySpaceStars", colors: "henrySpaceColors" };
+      function selectSpaceTab(name) {
+        var key = TAB_PANELS[name] ? name : "notes";
+        document.querySelectorAll("[data-space-tab]").forEach(function (t) { t.setAttribute("aria-selected", String(t.getAttribute("data-space-tab") === key)); });
+        Object.keys(TAB_PANELS).forEach(function (k) { var el = document.getElementById(TAB_PANELS[k]); if (el) el.hidden = k !== key; });
+        if (key === "stars") fillSpaceStars();
+      }
+      document.querySelectorAll("[data-space-tab]").forEach(function (tab) {
+        tab.addEventListener("click", function () { selectSpaceTab(tab.getAttribute("data-space-tab")); });
+      });
+      function spaceStarTotal() {
+        var total = 0, who = "";
+        try { var rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); who = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
+        try { if (!who) who = String(localStorage.getItem("henry_bespoke_recipient_name") || localStorage.getItem("henry_bespoke_client_name") || "").trim(); } catch (e) {}
+        try {
+          var map = JSON.parse(localStorage.getItem("henry_student_stars") || "{}");
+          if (map && typeof map === "object") {
+            if (who && map[who] !== undefined) total = parseInt(map[who], 10) || 0;
+            else Object.keys(map).forEach(function (k) { total += parseInt(map[k], 10) || 0; });
+          }
+        } catch (e) {}
+        if (!total) { try { total = parseInt(String(document.getElementById("clientGlassbarStarTotal").textContent || "0"), 10) || 0; } catch (e) {} }
+        return total;
+      }
+      function fillSpaceStars() {
+        var total = spaceStarTotal();
+        var totalEl = document.getElementById("henrySpaceStarTotal");
+        var badgeEl = document.getElementById("henrySpaceBadge");
+        var msgEl = document.getElementById("henrySpaceMessage");
+        if (totalEl) totalEl.textContent = String(total);
+        var isEn = document.documentElement.lang === "en";
+        var badge = total >= 100 ? (isEn ? "🏆 Legend" : "🏆 Huyền thoại") : total >= 50 ? (isEn ? "🌟 Star Learner" : "🌟 Ngôi sao học tập") : total >= 20 ? (isEn ? "🚀 Rising Star" : "🚀 Ngôi sao đang lên") : total >= 1 ? (isEn ? "✨ First Steps" : "✨ Bước đầu tiên") : (isEn ? "💪 Start today" : "💪 Bắt đầu hôm nay");
+        if (badgeEl) badgeEl.textContent = badge;
+        if (msgEl) msgEl.textContent = total > 0
+          ? (isEn ? "Commander: Every star is proof of your daily effort. Keep going — small steps win big goals!" : "Commander: Mỗi ngôi sao là minh chứng cho nỗ lực hằng ngày của em. Cứ tiến lên nhé — từng bước nhỏ sẽ chạm tới mục tiêu lớn!")
+          : (isEn ? "Commander: Your first star is waiting. Open a lesson and give it your best today!" : "Commander: Ngôi sao đầu tiên đang chờ em. Hãy mở một bài học và cố gắng hết mình hôm nay nhé!");
+      }
+      if (fab && drawer && fab.getAttribute("data-space-bound") !== "1") {
+        fab.setAttribute("data-space-bound", "1");
+        fab.addEventListener("click", function () { if (drawer.hidden) { loadPalette(); fillSpaceStars(); } }, true);
+      }
+      window.addEventListener("storage", function (e) {
+        try {
+          if (!e || !e.key) return;
+          if (e.key === "henry_student_stars" || e.key === "henry_users_db") fillSpaceStars();
+          if (e.key === PALETTE_KEY) applyPalette(String(e.newValue || ""));
+        } catch (err) {}
+      });
+      try { if (saveBtn) saveBtn.addEventListener("click", function () { vaultSet("notes", NOTE_KEY, loadNote()); }); } catch (e) {}
     })();
   </script>
   <script>
