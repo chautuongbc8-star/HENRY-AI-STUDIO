@@ -1,0 +1,11 @@
+{
+  "app": "HENRY EDUTECH — Studio Workspace",
+  "schemaVersion": 1,
+  "kind": "henry-full-backup",
+  "exportedAt": "2026-12-12T23:55:08.722Z",
+  "storage": {
+    "henry_commander_pin": "8888",
+    "henry_commander_recovery_code": "A1600",
+    "henry_ui_lang": "vi"
+  }
+}
