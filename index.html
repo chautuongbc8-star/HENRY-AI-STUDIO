@@ -484,8 +484,8 @@
     .gate-form input { flex:1 1 220px; max-width:320px; }
     .gate-msg { min-height:18px; margin-top:10px; font-size:11px; color:#be123c; }
     /* ===== Welcome Gate — Thẻ Vào Nhà (Bước B) ===== */
-    .henry-welcome-card { width:100%; max-width:100%; min-height:min(520px,calc(100dvh - 92px)); background:#f9fbf9 !important; border:1px solid rgba(6,95,70,0.14) !important; box-shadow:0 20px 45px -12px rgba(6,95,70,0.18) !important; }
-    .henry-welcome-card .henry-welcome-brand { min-height:84px; height:auto; padding:14px 18px; box-sizing:border-box; justify-content:flex-start; background:linear-gradient(135deg, #065f46 0%, #059669 60%, #00b14f 100%) !important; border-bottom:1.5px solid rgba(245,158,11,0.55); flex:38.2 1 auto; flex-direction:row !important; align-items:center; text-align:left; }
+    .henry-welcome-card { display:flex; flex-direction:column; justify-content:space-between; width:100%; max-width:100%; min-height:calc(100dvh - 84px); background:#f9fbf9 !important; border:1px solid rgba(6,95,70,0.14) !important; box-shadow:0 20px 45px -12px rgba(6,95,70,0.18) !important; }
+    .henry-welcome-card .henry-welcome-brand { min-height:84px; height:auto; padding:14px 18px; box-sizing:border-box; justify-content:flex-start; background:linear-gradient(135deg, #065f46 0%, #059669 60%, #00b14f 100%) !important; border-bottom:2px solid #f59e0b; flex:38.2 1 auto; flex-direction:row !important; align-items:center; text-align:left; }
     .henry-welcome-brand { display:flex; flex-direction:row; align-items:center; gap:12px; margin-bottom:0; }
     .henry-welcome-card .henry-welcome-logo { width:56px; height:56px; flex:0 0 auto; }
     .henry-welcome-logo { width:56px; height:56px; }
@@ -493,18 +493,20 @@
     .henry-welcome-banner-text { display:flex; flex-direction:column; gap:2px; min-width:0; }
     .henry-welcome-banner-name { color:#ffffff; font-size:16px; font-weight:800; letter-spacing:.04em; line-height:1.25; }
     .henry-welcome-banner-sub { color:#d1fae5; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; line-height:1.3; }
-    .henry-welcome-card .order-ready-body { flex:61.8 1 auto; padding:22px 18px 22px; }
-    .henry-welcome-title { margin:0 0 4px; color:#064e3b; font-size:22px; font-weight:800; line-height:1.3; }
-    .henry-welcome-studio { display:flex; align-items:center; justify-content:center; gap:10px; margin:4px 0 0; font-size:13.5px; font-weight:700; letter-spacing:0.06em; color:#d97706; line-height:1.4; }
-    .henry-welcome-studio::before,.henry-welcome-studio::after { content:""; flex:0 0 auto; width:20px; height:1px; background:rgba(245,158,11,0.55); }
-    .henry-welcome-form { text-align:left; margin-top:18px; padding-top:18px; border-top:1px solid rgba(6,95,70,0.12); }
+    .henry-welcome-card .order-ready-body { display:flex; flex-direction:column; flex:61.8 1 auto; padding:22px 18px 22px; }
+    .henry-welcome-title { margin:0 0 4px; color:#065f46; font-size:22px; font-weight:800; line-height:1.3; }
+    .henry-welcome-studio { display:flex; align-items:center; justify-content:center; gap:10px; margin:4px 0 0; font-size:13.5px; font-weight:800; letter-spacing:0.06em; color:#f59e0b; line-height:1.4; }
+    .henry-welcome-studio::before,.henry-welcome-studio::after { content:""; flex:0 0 auto; width:20px; height:1px; background:#f59e0b; }
+    .henry-welcome-form { text-align:left; margin-top:auto; padding-top:18px; border-top:1px solid rgba(6,95,70,0.12); }
     .henry-welcome-form .order-field { margin-bottom:16px; }
     .henry-welcome-form label { display:block; margin-bottom:6px; color:#064e3b; font-size:12px; font-weight:700; }
     .henry-welcome-form .order-input { background:#ffffff; border:1px solid #d1fae5; }
-    .henry-welcome-form .order-input:focus { border-color:#059669; }
+    .henry-welcome-form .order-input:focus { border-color:#f97316; outline:3px solid rgba(249,115,22,.28); box-shadow:0 0 0 4px rgba(249,115,22,.12); }
+    .henry-welcome-form .order-field:focus-within label { color:#f97316; }
     .henry-welcome-enter { background:#00b14f; color:#ffffff; transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
-    .henry-welcome-enter.is-ready { opacity:1; background:#00b14f !important; color:#fff !important; box-shadow:0 0 0 4px #05966930, 0 10px 26px #05966955; animation:henryWelcomeGlow 2.2s ease-in-out infinite; }
-    @keyframes henryWelcomeGlow { 0%,100% { box-shadow:0 0 0 4px #05966930, 0 10px 26px #05966955; } 50% { box-shadow:0 0 0 7px #05966945, 0 12px 32px #05966980; } }
+    body[data-audience-group="enterprise"] .henry-welcome-card .henry-welcome-enter { background:#00b14f !important; color:#ffffff !important; }
+    .henry-welcome-enter.is-ready { opacity:1; background:#00b14f !important; color:#fff !important; box-shadow:0 0 0 4px #00b14f30, 0 10px 26px #00b14f55; animation:henryWelcomeGlow 2.2s ease-in-out infinite; }
+    @keyframes henryWelcomeGlow { 0%,100% { box-shadow:0 0 0 4px #00b14f30, 0 10px 26px #00b14f55; } 50% { box-shadow:0 0 0 7px #00b14f45, 0 12px 32px #00b14f80; } }
     @media (prefers-reduced-motion: reduce) { .henry-welcome-enter.is-ready { animation:none; } }
     .bespoke-meta { display:inline-flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; }
     .bespoke-meta span { padding:3px 9px; border-radius:999px; background:#059669; color:#fff; font-size:9px; font-weight:800; }
@@ -3266,7 +3268,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">YOUR WORKSPACE STUDIO</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? `<h1 class="henry-welcome-title">${isEn ? "Welcome to Henry EduTech" : "Chào mừng đến với Henry EduTech"}</h1>
