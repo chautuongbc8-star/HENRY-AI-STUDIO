@@ -5521,7 +5521,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
       function applySpaceColor(name) {
         var p = PALETTES.indexOf(name) !== -1 ? name : "emerald";
         var node = document.getElementById("content") || document.querySelector(".content");
-        if (node) { node.style.background = SPACE_BG[p]; node.setAttribute("data-henry-space-palette", p); }
+        if (node) { node.style.setProperty("background", SPACE_BG[p], "important"); node.setAttribute("data-henry-space-palette", p); }
         return p;
       }
       function applyPalette(name) {
