@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#064e3b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
   <title>HENRY EDUTECH</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='20' fill='%23f97316'/><g stroke='%23000000' stroke-width='2.5' fill='none'><path d='M132 50V36l-8-8'/><path d='M141 48V26'/><path d='M147 48V26'/><path d='M156 50V36l8-8'/><path d='M132 78v16l-8 8'/><path d='M141 80v24'/><path d='M147 80v24'/><path d='M156 78v16l8 8'/><path d='M128 54H114l-8-8'/><path d='M124 61H112'/><path d='M124 67H112'/><path d='M128 74H114l-8 8'/><path d='M160 54h16l8-8'/><path d='M164 61h22'/><path d='M164 67h22'/><path d='M160 74h16l8 8'/></g><g fill='%23000000'><circle cx='122' cy='26' r='3.2'/><circle cx='141' cy='22' r='3.2'/><circle cx='147' cy='22' r='3.2'/><circle cx='166' cy='26' r='3.2'/><circle cx='122' cy='104' r='3.2'/><circle cx='141' cy='108' r='3.2'/><circle cx='147' cy='108' r='3.2'/><circle cx='166' cy='104' r='3.2'/><circle cx='104' cy='44' r='3.2'/><circle cx='108' cy='61' r='3.2'/><circle cx='108' cy='67' r='3.2'/><circle cx='104' cy='84' r='3.2'/><circle cx='186' cy='44' r='3.2'/><circle cx='190' cy='61' r='3.2'/><circle cx='190' cy='67' r='3.2'/><circle cx='186' cy='84' r='3.2'/><circle cx='144' cy='64' r='24'/></g><g fill='%23f97316'><path d='M144 52 163 62 144 72 125 62Z'/><path d='M133 67v8c0 4 22 4 22 0v-8l-11 5Z'/></g><path d='M163 62v9' stroke='%23f97316' stroke-width='2.5' stroke-linecap='round'/><circle cx='163' cy='74' r='2.6' fill='%23f97316'/><g fill='%23ffffff' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='38'><text x='24' y='84'>EDU</text><text x='24' y='134'>TECH</text></g><text x='100' y='176' text-anchor='middle' fill='%23ffffff' font-family='Arial,Helvetica,sans-serif' font-size='9.5' letter-spacing='1.6'>BEST CHOICE - BEST SUCCESS</text></svg>">
   <style>
@@ -494,7 +497,7 @@
     .henry-welcome-banner-name { color:#ffffff; font-size:16px; font-weight:800; letter-spacing:0.08em; text-shadow:0 2px 8px rgba(0, 0, 0, 0.18); line-height:1.25; }
     .henry-welcome-banner-sub { color:#fef3c7; font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; line-height:1.3; }
     .henry-welcome-card .order-ready-body { display:flex; flex-direction:column; flex:61.8 1 auto; padding:22px 18px 22px; }
-    .henry-welcome-title { margin:0 0 4px; color:#065f46; font-size:22px; font-weight:800; line-height:1.3; }
+    .henry-welcome-title { margin:0 0 4px; font-family:'Playfair Display', Georgia, 'Times New Roman', serif; font-size:25px; font-weight:800; line-height:1.25; background:linear-gradient(135deg, #064e3b 0%, #b45309 48%, #d97706 75%, #065f46 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#064e3b; }
     .henry-welcome-studio { display:flex; align-items:center; justify-content:center; gap:10px; margin:4px 0 0; font-size:13.5px; font-weight:800; letter-spacing:0.06em; color:#f59e0b; line-height:1.4; }
     .henry-welcome-studio::before,.henry-welcome-studio::after { content:""; flex:0 0 auto; width:20px; height:1px; background:#f59e0b; }
     .henry-welcome-form { text-align:left; margin-top:auto; padding-top:18px; border-top:1px solid rgba(6,95,70,0.12); }
@@ -1038,6 +1041,15 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-space-palette[aria-pressed="true"]{border-color:var(--ys-accent);box-shadow:0 0 0 2px var(--ys-accent2)}
 .henry-space-swatches{display:inline-flex;gap:4px}
 .henry-space-swatches i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(15,23,42,.12)}
+#henrySpaceSaveColor{width:100%;min-height:40px;margin-top:10px;border:1px solid var(--ys-accent);border-radius:10px;background:var(--ys-accent);color:#fff;font-weight:850;cursor:pointer}
+.henry-note-list{display:grid;gap:8px;margin-top:10px}
+.henry-note-card{padding:10px;border:1px solid var(--ys-border);border-radius:12px;background:rgba(255,255,255,.92)}
+.henry-note-card h4{margin:0 0 4px;font-size:12px;font-weight:850;color:#0f172a;overflow-wrap:anywhere}
+.henry-note-card p{margin:0 0 6px;font-size:12px;line-height:1.55;color:#334155;white-space:pre-wrap;overflow-wrap:anywhere}
+.henry-note-meta{font-size:10px;line-height:1.5;color:#64748b;margin-bottom:8px}
+.henry-note-card-actions{display:flex;gap:6px;flex-wrap:wrap}
+.henry-note-card-actions button{min-height:30px;padding:5px 9px;border:1px solid var(--ys-border);border-radius:999px;background:#ffffff;color:#065f46;font-size:11px;font-weight:800;cursor:pointer}
+#henryNoteExport{width:100%;min-height:36px;margin-top:8px;border:1px solid #f59e0b;border-radius:10px;background:#fffbeb;color:#92400e;font-weight:850;cursor:pointer}
 /* ===== Sharp 4-tab dock contrast (override cuoi) ===== */
 #client-mobile-dock .pd-btn:not(.active),#pearlDock .pd-btn:not(.active){background:#ecfdf5!important;border:1px solid #a7f3d0!important;color:#065f46!important;font-weight:700!important}
 #client-mobile-dock .pd-btn.active,#pearlDock .pd-btn.active{background:#047857!important;border:1px solid #047857!important;color:#ffffff!important}
@@ -1465,14 +1477,16 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         });
       });
     }
-    function persistUnlockedClientUser(state, enteredName, openedModule) {
+    function persistUnlockedClientUser(state, enteredName, openedModule, welcomeRole, roleDetail) {
       const enteredClean = bespokeNameLooksLikeProgram(enteredName || "") ? "" : String(enteredName || "").trim();
+      const welcomeRoleKey = welcomeRole === "guest" || welcomeRole === "partner" ? welcomeRole : "student";
+      const welcomeRoleDetail = String(roleDetail || "").trim().slice(0, 160);
       const fullName = enteredClean || bespokeRecipientName(state) || "";
       const modules = (state.mods || []).slice();
       const nowIso = new Date().toISOString();
       const moduleLabel = (() => { try { const hit = (typeof availableModules !== "undefined" ? availableModules : []).find(m => String(m.file).toLowerCase() === String(openedModule || "").toLowerCase()); return hit ? hit.name : String(openedModule || "").replace(/\.html?$/i, ""); } catch (e) { return String(openedModule || ""); } })();
       const deviceLabel = (() => { const ua = navigator.userAgent || ""; if (/Zalo/i.test(ua)) return "Zalo"; if (/Android/i.test(ua)) return "Android"; if (/iPhone|iPad|iPod/i.test(ua)) return "iOS"; if (/Windows/i.test(ua)) return "Windows PC"; if (/Macintosh|Mac OS/i.test(ua)) return "macOS"; if (/Linux/i.test(ua)) return "Linux"; return "Web"; })();
-      const record = { name: fullName, recipientName: fullName, programTitle: bespokeProgramTitleOf(state), role: state.mode || "student", persona: bespokePersonaLabels[state.mode] || state.mode || "", modules, openedModule: moduleLabel, openedAt: nowIso, lastOpenedAt: nowIso, device: deviceLabel, activatedAt: nowIso, tier: sanitizeBespokeTier(state.tier) };
+      const record = { name: fullName, recipientName: fullName, programTitle: bespokeProgramTitleOf(state), role: state.mode || "student", persona: bespokePersonaLabels[state.mode] || state.mode || "", welcomeRole: welcomeRoleKey, roleDetail: welcomeRoleDetail, modules, openedModule: moduleLabel, openedAt: nowIso, lastOpenedAt: nowIso, device: deviceLabel, activatedAt: nowIso, tier: sanitizeBespokeTier(state.tier) };
       try {
         const raw = localStorage.getItem("henry_users_db");
         const db = raw ? JSON.parse(raw) : {};
@@ -1482,7 +1496,8 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         localStorage.setItem("henry_users_db", JSON.stringify({ users: filtered }));
       } catch (e) { try { localStorage.setItem("henry_users_db", JSON.stringify({ users: [record] })); } catch (err) {} }
       try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); sessionStorage.setItem("henry_unlocked_user", JSON.stringify(record)); } catch (e) {}
-      try { localStorage.setItem("henry_active_session", JSON.stringify({ unlocked: true, mode: state.mode || "", name: record.name || "", recipientName: record.recipientName || record.name || "", modules: modules, openedModule: record.openedModule || "", unlockedAt: nowIso })); } catch (e) {}
+      try { localStorage.setItem("henry_active_session", JSON.stringify({ unlocked: true, mode: state.mode || "", name: record.name || "", recipientName: record.recipientName || record.name || "", welcomeRole: welcomeRoleKey, roleDetail: welcomeRoleDetail, modules: modules, openedModule: record.openedModule || "", unlockedAt: nowIso })); } catch (e) {}
+      try { if (window.HenryVault && HenryVault.set) { HenryVault.set("session", "henry_active_session", { unlocked: true, mode: state.mode || "", name: record.name || "", recipientName: record.recipientName || record.name || "", welcomeRole: welcomeRoleKey, roleDetail: welcomeRoleDetail, modules: modules, openedModule: record.openedModule || "", unlockedAt: nowIso }).catch(function () {}); HenryVault.set("session", "henry_welcome_role", welcomeRoleKey).catch(function () {}); HenryVault.set("session", "henry_welcome_role_detail", welcomeRoleDetail).catch(function () {}); } } catch (e) {}
       return record;
     }
     function henryReadActiveSession() {
@@ -3222,13 +3237,9 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         if (!("speechSynthesis" in window)) return;
         const isEn = document.documentElement.lang === "en";
         const who = String(name || "").trim() || (isEn ? "friend" : "bạn");
-        const roleKey = role === "guest" || role === "partner" ? role : "student";
-        const roleWord = isEn
-          ? (roleKey === "guest" ? "guest" : roleKey === "partner" ? "partner" : "student")
-          : (roleKey === "guest" ? "quý khách" : roleKey === "partner" ? "đối tác" : "học viên");
         const text = isEn
-          ? "Welcome " + roleWord + " " + who + " to Henry EduTech Studio Workspace. Take your time, this place belongs to you — wishing you a calm and inspiring journey."
-          : "Chào mừng " + roleWord + " " + who + " đến với Henry EduTech Studio Workspace. Cứ thong thả, nơi này thuộc về bạn — chúc bạn một hành trình thật nhẹ nhàng và nhiều cảm hứng.";
+          ? "Welcome " + who + " to your private space. Feel free to customize your room colors and keep all your valuable notes inside the Note button at the corner."
+          : "Chào mừng " + who + " đến với không gian riêng tư của mình. Bạn có thể tự chọn sắc màu và lưu giữ mọi ghi chú quý giá trong thẻ Note ngay góc màn hình.";
         const u = new SpeechSynthesisUtterance(text);
         u.lang = isEn ? "en-US" : "vi-VN"; u.rate = 0.94; u.pitch = 1.02;
         try {
@@ -3298,6 +3309,10 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
             <label for="orderUnlockName">${isEn ? "Your name" : "Tên của bạn"}</label>
             <input class="order-input" id="orderUnlockName" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "VD: Tony Tran" : "VD: Tony Tran"}">
           </div>
+          <div class="order-field" id="orderWelcomeRoleDetailField">
+            <label for="orderWelcomeRoleDetail" id="orderWelcomeRoleDetailLabel">${isEn ? "Class / Course" : "Lớp / Khóa học của bạn"}</label>
+            <input class="order-input" id="orderWelcomeRoleDetail" type="text" maxlength="160" autocomplete="off" placeholder="${isEn ? "E.g. English 8 - Class 8A" : "VD: Tiếng Anh 8 - Lớp 8A"}">
+          </div>
           <div class="order-field">
             <label for="orderUnlockCode">${isEn ? "Check-in code" : "Mã khóa Check-in"}</label>
             <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockCode" type="password" maxlength="40" autocomplete="off" value="" placeholder="••••••••"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockCode" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eye-on-line" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="eye-on-line" cx="12" cy="12" r="3"/><path class="eye-off-line" d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path class="eye-off-line" d="M6.61 6.61A13.15 13.15 0 0 0 2 12s3.6 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line class="eye-off-line" x1="2" y1="2" x2="22" y2="22"/><path class="eye-off-line" d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></div>
@@ -3314,18 +3329,36 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
       const codeInputEl = document.getElementById("orderUnlockCode");
       if (codeInputEl) codeInputEl.addEventListener("input", () => { const m = document.getElementById("orderUnlockMsg"); if (m) m.textContent = ""; const lb = document.getElementById("orderReadyLaunch"); if (lb) lb.classList.toggle("is-ready", alreadyUnlocked || expectedUnlockCodes(state).includes((codeInputEl.value || "").trim())); });
       const getWelcomeRole = () => { const sel = content.querySelector(".henry-welcome-role.is-selected[data-welcome-role]"); const v = sel ? sel.dataset.welcomeRole : ""; return v === "guest" || v === "partner" ? v : "student"; };
+      const getWelcomeRoleDetail = () => { const el = document.getElementById("orderWelcomeRoleDetail"); return el ? el.value.trim().slice(0, 160) : ""; };
+      const welcomeRoleDetailMeta = {
+        student: isEn ? { label: "Class / Course", placeholder: "E.g. English 8 - Class 8A" } : { label: "Lớp / Khóa học của bạn", placeholder: "VD: Tiếng Anh 8 - Lớp 8A" },
+        guest: isEn ? { label: "Invited by / Purpose", placeholder: "E.g. Invited by Ms. Lan to try the Studio" } : { label: "Người giới thiệu / Mục đích trải nghiệm", placeholder: "VD: Được chị Lan giới thiệu để trải nghiệm" },
+        partner: isEn ? { label: "Organization / Company", placeholder: "E.g. ABC School - Training Dept." } : { label: "Đơn vị / Tổ chức", placeholder: "VD: Trường ABC - Ban đào tạo" }
+      };
+      const welcomeRoleDetailValues = { student: "", guest: "", partner: "" };
+      const syncWelcomeRoleDetail = () => {
+        const roleKey = getWelcomeRole();
+        const labelEl = document.getElementById("orderWelcomeRoleDetailLabel");
+        const inputEl = document.getElementById("orderWelcomeRoleDetail");
+        if (labelEl && welcomeRoleDetailMeta[roleKey]) labelEl.textContent = welcomeRoleDetailMeta[roleKey].label;
+        if (inputEl) { inputEl.value = welcomeRoleDetailValues[roleKey] || ""; inputEl.placeholder = welcomeRoleDetailMeta[roleKey] ? welcomeRoleDetailMeta[roleKey].placeholder : ""; }
+      };
+      const roleDetailInputEl = document.getElementById("orderWelcomeRoleDetail");
+      if (roleDetailInputEl) roleDetailInputEl.addEventListener("input", () => { welcomeRoleDetailValues[getWelcomeRole()] = roleDetailInputEl.value; });
       content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((pill) => {
         pill.addEventListener("click", () => {
           content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((p) => { const on = p === pill; p.classList.toggle("is-selected", on); p.setAttribute("aria-pressed", String(on)); });
+          syncWelcomeRoleDetail();
         });
       });
+      syncWelcomeRoleDetail();
       const launchDirect = (file, speakWelcome) => {
         const target = entries.find(e => e.file === file) || (file ? null : first);
         if (!target) return;
         const enteredNameEl = document.getElementById("orderUnlockName");
         const enteredRaw = enteredNameEl ? enteredNameEl.value.trim() : "";
         const enteredName = bespokeNameLooksLikeProgram(enteredRaw) ? "" : enteredRaw;
-        persistUnlockedClientUser(state, enteredName, target.file);
+        persistUnlockedClientUser(state, enteredName, target.file, getWelcomeRole(), getWelcomeRoleDetail());
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         document.body.classList.remove("henry-welcome-gate-active");
@@ -3356,7 +3389,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
           codeInput.focus(); codeInput.select();
           return;
         }
-        persistUnlockedClientUser(state, enteredName, "");
+        persistUnlockedClientUser(state, enteredName, "", getWelcomeRole(), getWelcomeRoleDetail());
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
@@ -5259,9 +5292,11 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
       <input id="henryNoteTitle" type="text" maxlength="120" autocomplete="off" placeholder="Tiêu đề">
       <textarea id="henryNoteBody" maxlength="4000" placeholder="Nội dung ghi chú..."></textarea>
       <div class="henry-note-actions">
-        <button id="henryNoteSave" type="button"><span class="lang-vi">✓ Lưu</span><span class="lang-en">✓ Save</span></button>
+        <button id="henryNoteSave" type="button"><span class="lang-vi">✓ Lưu ghi chú</span><span class="lang-en">✓ Save Note</span></button>
         <button id="henryNoteDelete" type="button"><span class="lang-vi">🗑️ Xóa</span><span class="lang-en">🗑️ Delete</span></button>
       </div>
+      <div class="henry-note-list" id="henryNoteList"></div>
+      <button id="henryNoteExport" type="button"><span class="lang-vi">⬇ Xuất sao lưu ghi chú (.json)</span><span class="lang-en">⬇ Export notes backup (.json)</span></button>
     </div>
     <div class="henry-space-panel" id="henrySpaceStars" role="tabpanel" hidden>
       <div class="henry-space-stars"><span aria-hidden="true" style="font-size:26px">⭐</span><div><b id="henrySpaceStarTotal">0</b><div class="henry-space-note" id="henrySpaceStarLabel" style="margin:0"><span class="lang-vi">Ngôi sao nỗ lực hằng ngày</span><span class="lang-en">Stars from daily effort</span></div><span class="henry-space-badge" id="henrySpaceBadge"></span></div></div>
@@ -5274,6 +5309,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         <button type="button" class="henry-space-palette" data-space-palette="gold" aria-pressed="false"><span class="henry-space-swatches"><i style="background:#f59e0b"></i><i style="background:#b45309"></i><i style="background:#fffbeb"></i></span><span><span class="lang-vi">Vàng Nắng</span><span class="lang-en">Golden</span></span></button>
         <button type="button" class="henry-space-palette" data-space-palette="sky" aria-pressed="false"><span class="henry-space-swatches"><i style="background:#38bdf8"></i><i style="background:#0369a1"></i><i style="background:#f0f9ff"></i></span><span><span class="lang-vi">Biển Xanh</span><span class="lang-en">Sky</span></span></button>
       </div>
+      <button id="henrySpaceSaveColor" type="button"><span class="lang-vi">✓ Lưu sắc màu</span><span class="lang-en">✓ Save Color</span></button>
     </div>
   </div>
   <script>
@@ -5312,6 +5348,8 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         });
       }
       var NOTE_KEY = "henry_personal_note";
+      var NOTES_LIST_KEY = "henry_personal_notes_list";
+      var editingNoteId = "";
       var fab = document.getElementById("henryNoteFab");
       var drawer = document.getElementById("henryNoteDrawer");
       var titleEl = document.getElementById("henryNoteTitle");
@@ -5334,10 +5372,91 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         if (titleEl) titleEl.value = rec.title;
         if (bodyEl) bodyEl.value = rec.body;
       }
+      function loadNotesList() {
+        try {
+          var raw = localStorage.getItem(NOTES_LIST_KEY);
+          if (!raw) return [];
+          var arr = JSON.parse(raw);
+          return Array.isArray(arr) ? arr.filter(function (n) { return n && typeof n === "object"; }) : [];
+        } catch (e) { return []; }
+      }
+      function saveNotesList(list, latest) {
+        var safe = (Array.isArray(list) ? list : []).slice(0, 200);
+        try { localStorage.setItem(NOTES_LIST_KEY, JSON.stringify(safe)); } catch (e) {}
+        if (latest) { try { localStorage.setItem(NOTE_KEY, JSON.stringify(latest)); } catch (e) {} }
+        vaultSet("notes", NOTES_LIST_KEY, safe);
+        if (latest) vaultSet("notes", NOTE_KEY, latest);
+        return safe;
+      }
+      function migrateNotesList() {
+        var list = loadNotesList();
+        if (list.length) return list;
+        try {
+          var rec = loadNote();
+          if (rec.title.trim() || rec.body.trim()) { list = [{ id: "note-" + Date.now(), title: rec.title, body: rec.body, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }]; saveNotesList(list); }
+        } catch (e) {}
+        return list;
+      }
+      function fmtNoteTime(iso) {
+        try { var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleString(document.documentElement.lang === "en" ? "en-US" : "vi-VN"); } catch (e) { return ""; }
+      }
+      function renderNotesList() {
+        var wrap = document.getElementById("henryNoteList");
+        if (!wrap) return;
+        var isEn = document.documentElement.lang === "en";
+        var list = migrateNotesList();
+        wrap.innerHTML = "";
+        if (!list.length) {
+          var empty = document.createElement("p");
+          empty.className = "henry-space-note";
+          empty.textContent = isEn ? "No saved notes yet. Write above and tap Save Note." : "Chưa có ghi chú nào. Viết nội dung phía trên rồi bấm Lưu ghi chú.";
+          wrap.appendChild(empty);
+          return;
+        }
+        list.forEach(function (n) {
+          var card = document.createElement("article");
+          card.className = "henry-note-card";
+          var h = document.createElement("h4");
+          h.textContent = String(n.title || "").trim() || (isEn ? "Untitled note" : "Ghi chú không tiêu đề");
+          var p = document.createElement("p");
+          p.textContent = String(n.body || "");
+          var meta = document.createElement("div");
+          meta.className = "henry-note-meta";
+          meta.textContent = fmtNoteTime(n.updatedAt || n.createdAt || "");
+          var acts = document.createElement("div");
+          acts.className = "henry-note-card-actions";
+          var viewBtn = document.createElement("button");
+          viewBtn.type = "button";
+          viewBtn.textContent = isEn ? "👁 View / Edit" : "👁 Xem / Sửa";
+          viewBtn.addEventListener("click", function () {
+            editingNoteId = String(n.id || "");
+            if (titleEl) titleEl.value = String(n.title || "");
+            if (bodyEl) bodyEl.value = String(n.body || "");
+            if (titleEl) { try { titleEl.focus(); } catch (e) {} }
+          });
+          var delOneBtn = document.createElement("button");
+          delOneBtn.type = "button";
+          delOneBtn.textContent = isEn ? "Delete" : "Xóa";
+          delOneBtn.addEventListener("click", function () {
+            var next = loadNotesList().filter(function (x) { return String(x.id) !== String(n.id); });
+            var latest = next.length ? next[0] : { title: "", body: "", updatedAt: new Date().toISOString() };
+            saveNotesList(next, latest);
+            if (editingNoteId === String(n.id)) { editingNoteId = ""; if (titleEl) titleEl.value = ""; if (bodyEl) bodyEl.value = ""; }
+            renderNotesList();
+          });
+          acts.appendChild(viewBtn);
+          acts.appendChild(delOneBtn);
+          card.appendChild(h);
+          card.appendChild(p);
+          card.appendChild(meta);
+          card.appendChild(acts);
+          wrap.appendChild(card);
+        });
+      }
       if (fab && drawer) {
         fab.addEventListener("click", function () {
           var willOpen = drawer.hidden;
-          if (willOpen) fillNote();
+          if (willOpen) { renderNotesList(); if (!editingNoteId) fillNote(); }
           drawer.hidden = !willOpen;
           fab.setAttribute("aria-expanded", String(willOpen));
           if (willOpen && titleEl) { try { titleEl.focus(); } catch (e) {} }
@@ -5345,30 +5464,65 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
       }
       if (saveBtn) {
         saveBtn.addEventListener("click", function () {
+          var nowIso = new Date().toISOString();
           var rec = {
             title: titleEl ? titleEl.value.slice(0, 120) : "",
             body: bodyEl ? bodyEl.value.slice(0, 4000) : "",
-            updatedAt: new Date().toISOString()
+            updatedAt: nowIso
           };
-          try { localStorage.setItem(NOTE_KEY, JSON.stringify(rec)); } catch (e) {}
+          var list = loadNotesList();
+          var idx = editingNoteId ? list.findIndex(function (x) { return String(x.id) === String(editingNoteId); }) : -1;
+          var item;
+          if (idx >= 0) { item = { id: list[idx].id, title: rec.title, body: rec.body, createdAt: list[idx].createdAt || nowIso, updatedAt: nowIso }; list[idx] = item; }
+          else { item = { id: "note-" + Date.now(), title: rec.title, body: rec.body, createdAt: nowIso, updatedAt: nowIso }; list.unshift(item); }
+          editingNoteId = "";
+          saveNotesList(list, rec);
+          renderNotesList();
           try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note saved." : "Đã lưu ghi chú."); } catch (e) {}
-          if (drawer) { drawer.hidden = true; if (fab) fab.setAttribute("aria-expanded", "false"); }
         });
       }
       if (delBtn) {
         delBtn.addEventListener("click", function () {
+          editingNoteId = "";
           try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
-          try { if (window.HenryVault && HenryVault.delete) HenryVault.delete("notes", NOTE_KEY).catch(function () {}); } catch (e) {}
+          try { localStorage.removeItem(NOTES_LIST_KEY); } catch (e) {}
+          try { if (window.HenryVault && HenryVault.delete) { HenryVault.delete("notes", NOTE_KEY).catch(function () {}); HenryVault.delete("notes", NOTES_LIST_KEY).catch(function () {}); } } catch (e) {}
           if (titleEl) titleEl.value = "";
           if (bodyEl) bodyEl.value = "";
+          renderNotesList();
           try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note deleted." : "Đã xóa ghi chú."); } catch (e) {}
           if (titleEl) { try { titleEl.focus(); } catch (e) {} }
+        });
+      }
+      var exportNoteBtn = document.getElementById("henryNoteExport");
+      if (exportNoteBtn) {
+        exportNoteBtn.addEventListener("click", function () {
+          var list = migrateNotesList();
+          var bundle = { app: "HENRY EDUTECH - Personal Notes", exportedAt: new Date().toISOString(), notes: list };
+          try {
+            var blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json;charset=utf-8" });
+            var url = URL.createObjectURL(blob), a = document.createElement("a");
+            a.href = url; a.download = "henry-notes-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".json";
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          } catch (e) {}
         });
       }
       var PALETTE_KEY = "henry_space_palette";
       var PALETTES = ["emerald", "gold", "sky"];
       function vaultSet(store, key, value) {
         try { if (window.HenryVault && HenryVault.set) HenryVault.set(store, key, value).catch(function () {}); } catch (e) {}
+      }
+      var SPACE_BG = {
+        emerald: "linear-gradient(180deg,#ecfdf5 0%,#f4f7fb 55%,#ffffff 100%)",
+        gold: "linear-gradient(180deg,#fffbeb 0%,#f7f5ef 55%,#ffffff 100%)",
+        sky: "linear-gradient(180deg,#e0f2fe 0%,#f4f7fb 55%,#ffffff 100%)"
+      };
+      function applySpaceColor(name) {
+        var p = PALETTES.indexOf(name) !== -1 ? name : "emerald";
+        var node = document.getElementById("content") || document.querySelector(".content");
+        if (node) { node.style.background = SPACE_BG[p]; node.setAttribute("data-henry-space-palette", p); }
+        return p;
       }
       function applyPalette(name) {
         var p = PALETTES.indexOf(name) !== -1 ? name : "emerald";
@@ -5380,16 +5534,26 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         var p = "";
         try { p = String(localStorage.getItem(PALETTE_KEY) || ""); } catch (e) {}
         applyPalette(p);
-        try { if (window.HenryVault && HenryVault.get) HenryVault.get("session", PALETTE_KEY).then(function (v) { if (v) applyPalette(String(v)); }).catch(function () {}); } catch (e) {}
+        applySpaceColor(p);
+        try { if (window.HenryVault && HenryVault.get) HenryVault.get("session", PALETTE_KEY).then(function (v) { if (v) { applyPalette(String(v)); applySpaceColor(String(v)); } }).catch(function () {}); } catch (e) {}
       }
       document.querySelectorAll("[data-space-palette]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var p = applyPalette(btn.getAttribute("data-space-palette"));
+          applyPalette(btn.getAttribute("data-space-palette"));
+        });
+      });
+      var saveColorBtn = document.getElementById("henrySpaceSaveColor");
+      if (saveColorBtn) {
+        saveColorBtn.addEventListener("click", function () {
+          var sel = drawer ? drawer.getAttribute("data-space-palette") : "";
+          var pressed = document.querySelector("[data-space-palette=\"gold\"][aria-pressed=\"true\"], [data-space-palette=\"sky\"][aria-pressed=\"true\"], [data-space-palette=\"emerald\"][aria-pressed=\"true\"]");
+          var p = applyPalette(sel || (pressed ? pressed.getAttribute("data-space-palette") : "emerald"));
+          applySpaceColor(p);
           try { localStorage.setItem(PALETTE_KEY, p); } catch (e) {}
           vaultSet("session", PALETTE_KEY, p);
           try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Space color saved." : "Đã lưu màu góc riêng."); } catch (e) {}
         });
-      });
+      }
       loadPalette();
       var TAB_PANELS = { notes: "henrySpaceNotes", stars: "henrySpaceStars", colors: "henrySpaceColors" };
       function selectSpaceTab(name) {
@@ -5439,7 +5603,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
           if (e.key === PALETTE_KEY) applyPalette(String(e.newValue || ""));
         } catch (err) {}
       });
-      try { if (saveBtn) saveBtn.addEventListener("click", function () { vaultSet("notes", NOTE_KEY, loadNote()); }); } catch (e) {}
+      try { renderNotesList(); } catch (e) {}
     })();
   </script>
   <script>
@@ -5534,7 +5698,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
       }
       /* Silent mirror: localStorage session/notes -> IndexedDB (initial + storage/focus). */
       var SESSION_KEYS = ["henry_active_session", "henry_bespoke_mode", "henry_bespoke_client_name", "henry_bespoke_recipient_name", "henry_bespoke_program_title", "henry_bespoke_mods", "henry_bespoke_units", "henry_bespoke_custom_units", "henry_bespoke_exp", "henry_bespoke_tier", "henry_bespoke_code", "henry_bespoke_config", "henry_commander_admin", "henry_ui_lang", "henry_ui_theme", "henry_commander_pin", "henry_commander_recovery_code", "henry_device_id", "henry_device_bind", "henry_users_db", "henry_member_stories", "henry_recall_tickets", "henry_recall_seen_count", "henry_student_stars", "henry_submissions_db"];
-      var NOTE_KEYS = ["henry_personal_note", "henry_bespoke_note"];
+      var NOTE_KEYS = ["henry_personal_note", "henry_personal_notes_list", "henry_bespoke_note"];
       function mirrorKey(storageName, keys) {
         var jobs = [];
         keys.forEach(function (k) {
