@@ -5222,5 +5222,127 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       }
     })();
   </script>
+  <script>
+    /* HenryVault Batch 1: headless IndexedDB core. Zero UI changes; failures are silent. */
+    (function () {
+      "use strict";
+      var DB_NAME = "HenryEduTechDB", DB_VERSION = 2;
+      var STORES = ["session", "notes", "lessons", "recordings", "curriculum_packs"];
+      var dbPromise = null;
+      function openDB() {
+        if (!dbPromise) dbPromise = new Promise(function (resolve, reject) {
+          if (!window.indexedDB) { reject(new Error("IndexedDB unavailable")); return; }
+          var req = window.indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = function () {
+            var db = req.result;
+            STORES.forEach(function (name) { if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, { keyPath: "key" }); });
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+        return dbPromise;
+      }
+      function tx(store, mode) {
+        return openDB().then(function (db) {
+          if (STORES.indexOf(store) === -1) throw new Error("Unknown store: " + store);
+          return db.transaction(store, mode).objectStore(store);
+        });
+      }
+      function reqToPromise(req) {
+        return new Promise(function (resolve, reject) {
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+      function get(store, key) {
+        return tx(store, "readonly").then(function (os) { return reqToPromise(os.get(key)); })
+          .then(function (rec) { return rec ? rec.value : undefined; });
+      }
+      function set(store, key, value) {
+        return tx(store, "readwrite").then(function (os) {
+          return reqToPromise(os.put({ key: String(key), value: value, updatedAt: new Date().toISOString() }));
+        }).then(function () { return true; });
+      }
+      function getAll(store) {
+        return tx(store, "readonly").then(function (os) { return reqToPromise(os.getAll()); });
+      }
+      function del(store, key) {
+        return tx(store, "readwrite").then(function (os) { return reqToPromise(os.delete(key)); })
+          .then(function () { return true; });
+      }
+      function collectVault() {
+        var bundle = { app: "HENRY EDUTECH - HenryVault", dbName: DB_NAME, version: DB_VERSION, exportedAt: new Date().toISOString(), stores: {} };
+        return Promise.all(STORES.map(function (name) {
+          return getAll(name).then(function (rows) { bundle.stores[name] = rows; }, function () { bundle.stores[name] = []; });
+        })).then(function () { return bundle; });
+      }
+      function exportVault(download) {
+        return collectVault().then(function (bundle) {
+          if (download) {
+            try {
+              var blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json;charset=utf-8" });
+              var url = URL.createObjectURL(blob), a = document.createElement("a");
+              a.href = url; a.download = "henry-vault-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".json";
+              document.body.appendChild(a); a.click(); a.remove();
+              setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            } catch (e) {}
+          }
+          return bundle;
+        });
+      }
+      function parseImportInput(input) {
+        if (input && typeof input === "object" && typeof input.text === "function") return input.text().then(function (t) { return JSON.parse(t); });
+        if (typeof input === "string") return Promise.resolve(JSON.parse(input));
+        return Promise.resolve(input);
+      }
+      function importVault(file) {
+        return parseImportInput(file).then(function (bundle) {
+          if (!bundle || typeof bundle !== "object" || !bundle.stores) throw new Error("Invalid HenryVault file");
+          var jobs = [], counts = {};
+          STORES.forEach(function (name) {
+            var rows = Array.isArray(bundle.stores[name]) ? bundle.stores[name] : [];
+            counts[name] = rows.length;
+            rows.forEach(function (row) { if (row && typeof row === "object" && "key" in row) jobs.push(set(name, row.key, row.value)); });
+          });
+          return Promise.all(jobs).then(function () { return counts; });
+        });
+      }
+      /* Silent mirror: localStorage session/notes -> IndexedDB (initial + storage/focus). */
+      var SESSION_KEYS = ["henry_active_session", "henry_bespoke_mode", "henry_bespoke_client_name", "henry_bespoke_recipient_name", "henry_bespoke_program_title", "henry_bespoke_mods", "henry_bespoke_units", "henry_bespoke_custom_units", "henry_bespoke_exp", "henry_bespoke_tier", "henry_bespoke_code", "henry_bespoke_config", "henry_commander_admin", "henry_ui_lang", "henry_ui_theme"];
+      var NOTE_KEYS = ["henry_personal_note", "henry_bespoke_note"];
+      function mirrorKey(storageName, keys) {
+        var jobs = [];
+        keys.forEach(function (k) {
+          try {
+            var raw = window.localStorage.getItem(k);
+            if (raw === null) jobs.push(del(storageName, k).catch(function () {}));
+            else {
+              var val = raw;
+              try { val = JSON.parse(raw); } catch (e) {}
+              jobs.push(set(storageName, k, val).catch(function () {}));
+            }
+          } catch (e) {}
+        });
+        return Promise.all(jobs);
+      }
+      function syncLocalStorageMirror() {
+        return openDB().then(function () {
+          return Promise.all([mirrorKey("session", SESSION_KEYS), mirrorKey("notes", NOTE_KEYS)]);
+        }).catch(function () {});
+      }
+      window.HenryVault = {
+        dbName: DB_NAME, version: DB_VERSION, stores: STORES.slice(),
+        ready: openDB().then(function () { return syncLocalStorageMirror(); }).catch(function () {}),
+        get: get, set: set, getAll: getAll, delete: del,
+        exportVault: exportVault, importVault: importVault,
+        syncLocalStorageMirror: syncLocalStorageMirror
+      };
+      window.addEventListener("storage", function (e) {
+        if (!e || !e.key) return;
+        if (SESSION_KEYS.indexOf(e.key) !== -1 || NOTE_KEYS.indexOf(e.key) !== -1) syncLocalStorageMirror();
+      });
+      window.addEventListener("focus", function () { syncLocalStorageMirror(); });
+    })();
+  </script>
 </body>
 </html>
