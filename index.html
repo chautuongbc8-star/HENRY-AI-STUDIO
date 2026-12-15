@@ -483,6 +483,20 @@
     .gate-form { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
     .gate-form input { flex:1 1 220px; max-width:320px; }
     .gate-msg { min-height:18px; margin-top:10px; font-size:11px; color:#be123c; }
+    /* ===== Welcome Gate — Thẻ Vào Nhà (Bước B) ===== */
+    .henry-welcome-card { background:linear-gradient(160deg,#fdfbf7 0%,#ffffff 55%,#ecfdf5 100%); border:1px solid #a7f3d0; }
+    .henry-welcome-brand { display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:4px; }
+    .henry-welcome-logo { width:64px; height:64px; }
+    .henry-welcome-brandname { font-size:13px; font-weight:800; letter-spacing:.14em; color:#064e3b; text-transform:uppercase; }
+    .henry-welcome-title { margin:10px 0 6px; color:#064e3b; font-size:21px; line-height:1.35; }
+    .henry-welcome-sub { margin:0 0 6px; color:#047857; font-size:13px; font-style:italic; line-height:1.6; }
+    .henry-welcome-form { text-align:left; }
+    .henry-welcome-form .order-field { margin-bottom:12px; }
+    .henry-welcome-form label { display:block; margin-bottom:6px; color:#064e3b; font-size:12px; font-weight:700; }
+    .henry-welcome-enter { transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
+    .henry-welcome-enter.is-ready { opacity:1; background:#059669 !important; color:#fff !important; box-shadow:0 0 0 4px #05966930, 0 10px 26px #05966955; animation:henryWelcomeGlow 2.2s ease-in-out infinite; }
+    @keyframes henryWelcomeGlow { 0%,100% { box-shadow:0 0 0 4px #05966930, 0 10px 26px #05966955; } 50% { box-shadow:0 0 0 7px #05966945, 0 12px 32px #05966980; } }
+    @media (prefers-reduced-motion: reduce) { .henry-welcome-enter.is-ready { animation:none; } }
     .bespoke-meta { display:inline-flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; }
     .bespoke-meta span { padding:3px 9px; border-radius:999px; background:#059669; color:#fff; font-size:9px; font-weight:800; }
     /* Dual audience themes — Individual (#f4f7fb/#059669/#f59e0b) vs Enterprise Executive (#064e3b/#ffffff/#f59e0b). Commander giữ nguyên. */
@@ -1078,7 +1092,7 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
 
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
-        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Quay lại</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-hello" id="clientGlassbarHello"></span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
+        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-hello" id="clientGlassbarHello"></span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
       <header class="topbar">
@@ -3163,6 +3177,36 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
         return { key, file, name: shortLabels[key] || bespokeModLabels[key] || mod.name || key, icon: mod.icon || "grid", badge: shortLabels[key] || bespokeModLabels[key] || key };
       });
     }
+    /* ===== Welcome Gate helpers (Bước B) ===== */
+    function henrySavedWelcomeName(state) {
+      const clean = (v) => { const s = String(v || "").trim(); return (s && !bespokeNameLooksLikeProgram(s)) ? s : ""; };
+      try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); const n = clean(rec && rec.name); if (n) return n; } catch (e) {}
+      try { const rec = henryReadActiveSession(); const n = clean(rec && (rec.name || rec.recipientName)); if (n) return n; } catch (e) {}
+      try {
+        const raw = localStorage.getItem("henry_users_db"); const db = raw ? JSON.parse(raw) : {};
+        const list = db && !Array.isArray(db) ? (Array.isArray(db.users) ? db.users : Object.values(db)) : (Array.isArray(db) ? db : []);
+        for (let i = list.length - 1; i >= 0; i--) { const n = clean(list[i] && list[i].name); if (n) return n; }
+      } catch (e) {}
+      return clean(bespokeRecipientName(state)) || "";
+    }
+    function henryVoiceReceptionist(name) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        const isEn = document.documentElement.lang === "en";
+        const who = String(name || "").trim() || (isEn ? "friend" : "bạn");
+        const text = isEn
+          ? "Welcome " + who + " to your private space. Take your time, this place belongs to you — wishing you a calm and inspiring journey."
+          : "Chào mừng " + who + " đến với không gian riêng của mình. Cứ thong thả, nơi này thuộc về bạn — chúc bạn một hành trình thật nhẹ nhàng và nhiều cảm hứng.";
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = isEn ? "en-US" : "vi-VN"; u.rate = 0.94; u.pitch = 1.02;
+        try {
+          const v = window.speechSynthesis.getVoices().find(x => isEn ? /^en(-|_)/i.test(x.lang || "") : /^vi(-|_)/i.test(x.lang || ""));
+          if (v) u.voice = v;
+        } catch (e) {}
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
     function renderBespokeOrderReadyCard() {
       const state = readBespokeState();
       setActive("home");
@@ -3180,6 +3224,9 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
       const hasCode = Boolean((state.code || "").trim());
       const alreadyUnlocked = isClientUnlocked();
       const needsPassword = hasCode && !alreadyUnlocked;
+      const welcomeGateActive = needsPassword || Boolean(window.__henryShowWelcomeGate);
+      const showWelcomeGate = welcomeGateActive && Boolean(first);
+      const savedWelcomeName = henrySavedWelcomeName(state);
       const iconForMod = (e) => {
         const k = e.key;
         if (k === "flashcard") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M7 5v14M16 8h3a2 2 0 0 1 2 2v9"/><path d="M8 9h5M8 13h5"/></svg>`;
@@ -3195,30 +3242,32 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
         ? entries.map(e => `<button type="button" class="order-module-row feed-order" data-order-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}" ${needsPassword ? "disabled" : ""}><span class="order-module-icon">${iconForMod(e)}</span><span class="order-module-name">${escapeHtml(e.badge)}</span><span class="order-module-arrow" aria-hidden="true">→</span></button>`).join("")
         : `<p class="order-ready-meta">${isEn ? "No module is licensed in this package yet. Please contact Admin." : "Gói này chưa được cấp học phần nào. Vui lòng liên hệ Admin."}</p>`;
       const lockedChipsHtml = needsPassword ? "" : chipsHtml;
-      content.innerHTML = `<section class="view"><div class="order-ready-card">
-        <div class="order-brand">
-          <svg class="order-brand-logo" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
+      content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}">
+        <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
+          <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
           <div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>
         </div>
         <div class="order-ready-body">
-        <p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>
-        <h1 class="order-ready-title">${isEn ? "Hello, " : "Xin chào, "}${escapeHtml(who)}</h1>
+        ${showWelcomeGate ? `<h1 class="henry-welcome-title">${isEn ? "Welcome to Henry EduTech | Studio Workspace" : "Chào mừng bạn đến với Henry EduTech | Studio Workspace"}</h1>
+        <p class="henry-welcome-sub">${isEn ? "A calm sanctuary opening a private space tailored for your journey." : "Ngôi nhà tri thức mở ra cánh cửa riêng dành cho hành trình của bạn."}</p>
+        <p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>` : `<p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>
+        <h1 class="order-ready-title">${isEn ? "Hello, " : "Xin chào, "}${escapeHtml(who)}</h1>`}
         <p class="order-ready-badge">${escapeHtml(meta)}</p>
         ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}
-        ${needsPassword ? "" : `<p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
+        ${welcomeGateActive ? "" : `<p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
         <div class="order-ready-chips">${lockedChipsHtml}</div>`}
-        ${needsPassword ? `<form class="order-ready-form" id="orderUnlockForm" novalidate>
+        ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
           <div class="order-field">
-            <label for="orderUnlockName">${isEn ? "Full name" : "Họ và tên"}</label>
-            <input class="order-input" id="orderUnlockName" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(recipientName)}" placeholder="${isEn ? "VD: Tony Tran" : "VD: Tony Tran"}">
+            <label for="orderUnlockName">${isEn ? "Your name" : "Tên gọi định danh của bạn"}</label>
+            <input class="order-input" id="orderUnlockName" type="text" maxlength="120" autocomplete="name" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "VD: Tony Tran" : "VD: Tony Tran"}">
           </div>
           <div class="order-field">
-            <label for="orderUnlockCode">${isEn ? "Password / Activation code" : "Mật khẩu / Mã kích hoạt học phần"}</label>
+            <label for="orderUnlockCode">${isEn ? "Check-in code" : "Mã khóa Check-in"}</label>
             <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockCode" type="password" maxlength="40" autocomplete="off" value="" placeholder="••••••••"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockCode" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eye-on-line" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="eye-on-line" cx="12" cy="12" r="3"/><path class="eye-off-line" d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path class="eye-off-line" d="M6.61 6.61A13.15 13.15 0 0 0 2 12s3.6 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line class="eye-off-line" x1="2" y1="2" x2="22" y2="22"/><path class="eye-off-line" d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></div>
             <p class="order-ready-msg is-error" id="orderUnlockMsg" role="alert" aria-live="polite"></p>
           </div>
-          <button type="submit" class="order-ready-launch" id="orderReadyLaunch" ${first ? "" : "disabled"}>${isEn ? "Unlock & Enter" : "Mở Khóa & Vào Học"}</button>
-          <p class="order-ready-hint">${isEn ? "Enter the password provided by your teacher to open your first module." : "Nhập mật khẩu do giảng viên cấp để mở học phần đầu tiên."}</p>
+          <button type="submit" class="order-ready-launch henry-welcome-enter${alreadyUnlocked ? " is-ready" : ""}" id="orderReadyLaunch"${first ? "" : " disabled"}>${isEn ? "Enter" : "Mời vào"}</button>
+          <p class="order-ready-hint">${isEn ? "Enter your check-in code to come in — we'll greet you by name." : "Nhập mã khóa Check-in để vào nhà — Lễ tân sẽ chào bạn theo tên."}</p>
         </form>` : `<div class="order-ready-form"><button type="button" class="order-ready-launch" id="orderReadyLaunch" ${first ? "" : "disabled"}>${isEn ? "Enter your module now" : "Vào Học Phần Ngay"}</button><p class="order-ready-hint">${isEn ? "Tap any module above to open it directly." : "Chạm vào bất kỳ học phần nào ở trên để mở trực tiếp."}</p></div>`}
         </div>
       </div></section>`;
@@ -3227,8 +3276,8 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
       const form = document.getElementById("orderUnlockForm");
       bindPasswordEyeToggles(content);
       const codeInputEl = document.getElementById("orderUnlockCode");
-      if (codeInputEl) codeInputEl.addEventListener("input", () => { const m = document.getElementById("orderUnlockMsg"); if (m) m.textContent = ""; });
-      const launchDirect = (file) => {
+      if (codeInputEl) codeInputEl.addEventListener("input", () => { const m = document.getElementById("orderUnlockMsg"); if (m) m.textContent = ""; const lb = document.getElementById("orderReadyLaunch"); if (lb) lb.classList.toggle("is-ready", alreadyUnlocked || expectedUnlockCodes(state).includes((codeInputEl.value || "").trim())); });
+      const launchDirect = (file, speakWelcome) => {
         const target = entries.find(e => e.file === file) || (file ? null : first);
         if (!target) return;
         const enteredNameEl = document.getElementById("orderUnlockName");
@@ -3237,16 +3286,17 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
         persistUnlockedClientUser(state, enteredName, target.file);
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
+        if (speakWelcome) henryVoiceReceptionist(enteredName);
         openModule(target.file);
       };
       content.querySelectorAll("[data-order-open]").forEach(chip => {
-        bindInstantTap(chip, () => { if (!needsPassword) launchDirect(chip.dataset.orderOpen); });
+        bindInstantTap(chip, () => { if (!needsPassword) launchDirect(chip.dataset.orderOpen, true); });
       });
       const directLaunchBtn = document.getElementById("orderReadyLaunch");
-      if (directLaunchBtn && !needsPassword) {
-        bindInstantTap(directLaunchBtn, () => launchDirect(""));
+      if (directLaunchBtn && !needsPassword && !welcomeGateActive) {
+        bindInstantTap(directLaunchBtn, () => launchDirect("", true));
       }
-      if (!needsPassword && first && !window.__henrySuppressAutoLaunch) {
+      if (!needsPassword && !welcomeGateActive && first && !window.__henrySuppressAutoLaunch) {
         window.setTimeout(() => { try { launchDirect(first.file); } catch (e) {} }, 0);
       }
       if (form) form.addEventListener("submit", (event) => {
@@ -3256,9 +3306,9 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
         const enteredRaw = (document.getElementById("orderUnlockName").value || "").trim();
         const enteredName = bespokeNameLooksLikeProgram(enteredRaw) ? "" : enteredRaw;
         const msg = document.getElementById("orderUnlockMsg");
-        const codeOk = !hasCode || expectedUnlockCodes(state).includes(entered);
+        const codeOk = alreadyUnlocked || !hasCode || expectedUnlockCodes(state).includes(entered);
         if (!codeOk) {
-          msg.textContent = isEn ? "Incorrect unlock code. Please check again or contact Admin." : "Mã mở khóa chưa đúng. Vui lòng kiểm tra lại hoặc liên hệ Admin.";
+          msg.textContent = !entered ? (isEn ? "Please enter your check-in code." : "Bạn chưa nhập mã khóa Check-in.") : (isEn ? "That code doesn't seem right yet — please check it again." : "Mã khóa chưa đúng — bạn kiểm tra lại giúp mình nhé.");
           const codeInput = document.getElementById("orderUnlockCode");
           codeInput.focus(); codeInput.select();
           return;
@@ -3267,7 +3317,9 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
-        showToast(isEn ? "Workspace unlocked." : "Đã mở khóa học phần.");
+        window.__henryShowWelcomeGate = false;
+        henryVoiceReceptionist(enteredName);
+        showToast(isEn ? "Welcome home." : "Chào mừng về nhà.");
         openModule(first.file);
       });
     }
@@ -5204,6 +5256,7 @@ html[data-theme="amber"] #client-mobile-dock,html[data-theme="amber"] #pearlDock
         backBtn.dataset.bound = "1";
         backBtn.addEventListener("click", function () {
           window.__henrySuppressAutoLaunch = true;
+          try { var rec = JSON.parse(localStorage.getItem("henry_active_session") || "null"); var sess = false; try { sess = sessionStorage.getItem("henry_bespoke_unlocked") === "1"; } catch (e) {} if ((sess || (rec && rec.unlocked === true)) && !(rec && rec.mode === "commander")) window.__henryShowWelcomeGate = true; } catch (e) {}
           try { if (typeof renderHome === "function") renderHome(); } catch (e) {}
           try { window.scrollTo(0, 0); } catch (e) {}
           window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; }, 0);
