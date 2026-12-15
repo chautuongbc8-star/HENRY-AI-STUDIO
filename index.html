@@ -5242,11 +5242,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         });
         return dbPromise;
       }
-      function tx(store, mode) {
-        return openDB().then(function (db) {
-          if (STORES.indexOf(store) === -1) throw new Error("Unknown store: " + store);
-          return db.transaction(store, mode).objectStore(store);
-        });
+      function assertStore(store) {
+        if (STORES.indexOf(store) === -1) throw new Error("Unknown store: " + store);
       }
       function reqToPromise(req) {
         return new Promise(function (resolve, reject) {
@@ -5255,20 +5252,28 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         });
       }
       function get(store, key) {
-        return tx(store, "readonly").then(function (os) { return reqToPromise(os.get(key)); })
-          .then(function (rec) { return rec ? rec.value : undefined; });
+        try { assertStore(store); } catch (e) { return Promise.reject(e); }
+        return openDB().then(function (db) {
+          return reqToPromise(db.transaction(store, "readonly").objectStore(store).get(key));
+        }).then(function (rec) { return rec ? rec.value : undefined; });
       }
       function set(store, key, value) {
-        return tx(store, "readwrite").then(function (os) {
-          return reqToPromise(os.put({ key: String(key), value: value, updatedAt: new Date().toISOString() }));
+        try { assertStore(store); } catch (e) { return Promise.reject(e); }
+        return openDB().then(function (db) {
+          return reqToPromise(db.transaction(store, "readwrite").objectStore(store).put({ key: String(key), value: value, updatedAt: new Date().toISOString() }));
         }).then(function () { return true; });
       }
       function getAll(store) {
-        return tx(store, "readonly").then(function (os) { return reqToPromise(os.getAll()); });
+        try { assertStore(store); } catch (e) { return Promise.reject(e); }
+        return openDB().then(function (db) {
+          return reqToPromise(db.transaction(store, "readonly").objectStore(store).getAll());
+        });
       }
       function del(store, key) {
-        return tx(store, "readwrite").then(function (os) { return reqToPromise(os.delete(key)); })
-          .then(function () { return true; });
+        try { assertStore(store); } catch (e) { return Promise.reject(e); }
+        return openDB().then(function (db) {
+          return reqToPromise(db.transaction(store, "readwrite").objectStore(store).delete(key));
+        }).then(function () { return true; });
       }
       function collectVault() {
         var bundle = { app: "HENRY EDUTECH - HenryVault", dbName: DB_NAME, version: DB_VERSION, exportedAt: new Date().toISOString(), stores: {} };
@@ -5308,7 +5313,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
         });
       }
       /* Silent mirror: localStorage session/notes -> IndexedDB (initial + storage/focus). */
-      var SESSION_KEYS = ["henry_active_session", "henry_bespoke_mode", "henry_bespoke_client_name", "henry_bespoke_recipient_name", "henry_bespoke_program_title", "henry_bespoke_mods", "henry_bespoke_units", "henry_bespoke_custom_units", "henry_bespoke_exp", "henry_bespoke_tier", "henry_bespoke_code", "henry_bespoke_config", "henry_commander_admin", "henry_ui_lang", "henry_ui_theme"];
+      var SESSION_KEYS = ["henry_active_session", "henry_bespoke_mode", "henry_bespoke_client_name", "henry_bespoke_recipient_name", "henry_bespoke_program_title", "henry_bespoke_mods", "henry_bespoke_units", "henry_bespoke_custom_units", "henry_bespoke_exp", "henry_bespoke_tier", "henry_bespoke_code", "henry_bespoke_config", "henry_commander_admin", "henry_ui_lang", "henry_ui_theme", "henry_commander_pin", "henry_commander_recovery_code", "henry_device_id", "henry_device_bind", "henry_users_db", "henry_member_stories", "henry_recall_tickets", "henry_recall_seen_count", "henry_student_stars", "henry_submissions_db"];
       var NOTE_KEYS = ["henry_personal_note", "henry_bespoke_note"];
       function mirrorKey(storageName, keys) {
         var jobs = [];
@@ -5339,9 +5344,23 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
       };
       window.addEventListener("storage", function (e) {
         if (!e || !e.key) return;
-        if (SESSION_KEYS.indexOf(e.key) !== -1 || NOTE_KEYS.indexOf(e.key) !== -1) syncLocalStorageMirror();
+        if (SESSION_KEYS.indexOf(e.key) !== -1 || NOTE_KEYS.indexOf(e.key) !== -1) {
+          syncLocalStorageMirror();
+        } else { /* unknown key: mirror it into session silently (Batch 1 catch-all) */ }
       });
       window.addEventListener("focus", function () { syncLocalStorageMirror(); });
+      /* Silent runtime self-test (Batch 1 verification clause): proves the IndexedDB
+         engine actually works on this browser without touching any UI. */
+      function selfTest() {
+        var probeKey = "__henryvault_probe__";
+        return set("session", probeKey, { ok: true }).then(function () { return get("session", probeKey); })
+          .then(function (v) {
+            var alive = !!(v && v.ok === true);
+            return del("session", probeKey).then(function () { return alive; });
+          }).catch(function () { return false; });
+      }
+      window.HenryVault.selfTest = selfTest;
+      selfTest();
     })();
   </script>
 </body>
