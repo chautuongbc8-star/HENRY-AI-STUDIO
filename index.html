@@ -435,7 +435,7 @@
     .order-ready-badge { display:inline-block; margin:0; padding:5px 12px; border:1px solid #e2e8f0; border-radius:999px; background:#f8fafc; color:#475569; font-size:11px; font-weight:700; line-height:1.4; }
     .order-ready-note { margin:8px 0 0; color:#64748b; font-size:12px; line-height:1.5; }
     .order-ready-modules-label { margin:16px 0 8px; color:#64748b; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; text-align:left; }
-    .placement-advisor-card { margin:16px 0 0; padding:14px; border:2px solid #f59e0b; border-radius:14px; background:linear-gradient(135deg,#fffbeb 0%,#fff7ed 55%,#ffffff 100%); box-shadow:0 6px 18px rgba(245,158,11,.18); text-align:left; color:#0f172a; }
+    .placement-advisor-card { margin:16px 0 0; padding:14px; border:2px solid transparent; border-radius:14px; background:linear-gradient(135deg,#fffbeb 0%,#fff7ed 55%,#ffffff 100%) padding-box,linear-gradient(90deg,#f59e0b,#f97316) border-box; box-shadow:0 6px 18px rgba(245,158,11,.18); text-align:left; color:#0f172a; }
     .placement-advisor-card[hidden] { display:none !important; }
     .placement-advisor-title { margin:0 0 6px; font-size:15px; font-weight:800; line-height:1.35; color:#92400e; }
     .placement-advisor-desc { margin:0 0 12px; font-size:13px; line-height:1.55; color:#475569; }
@@ -3539,10 +3539,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       welcomeProfileValues.className = String(savedWelcomeProfile.className || "").trim().slice(0, 80);
       welcomeProfileValues.hobby = String(savedWelcomeProfile.hobby || "").trim().slice(0, 80);
       welcomeProfileValues.location = String(savedWelcomeProfile.location || "").trim().slice(0, 80);
-      if (!welcomeProfileValues.className && savedWelcomeSession) {
-        const prevDetail = String(savedWelcomeSession.roleDetail || "").trim();
-        if (prevDetail) welcomeProfileValues.className = prevDetail.slice(0, 80);
-      }
+      /* Strict gating: className chi lay tu tab Lop/Class da luu trong welcomeProfile.
+         Khong fallback roleDetail (gom ca hobby/location) de tranh an nham The Phu. */
       const welcomeProfileIcons = { name: "👤", className: "🎓", hobby: "❤️", location: "📍" };
       const syncWelcomeProfilePreview = () => {
         const el = document.getElementById("henryWelcomeProfilePreview");
