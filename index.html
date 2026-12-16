@@ -1102,6 +1102,41 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 .placement-combo-opt input{flex:0 0 auto;margin-top:2px;accent-color:#f97316}
 .placement-combo-opt b{display:block;color:#0f172a}
 .placement-combo-opt span{color:#64748b;font-size:12px}
+    /* ===== MY SPACE (the thu 5, khong gioi han) ===== */
+    .order-ready-title.my-space-only-welcome{margin:2px 0 14px}
+    .my-space-card{display:flex;flex-direction:column;max-width:560px;max-height:calc(100dvh - 28px);margin:0 auto;border:1px solid #e2e8f0;border-radius:20px;background:#ffffff;box-shadow:0 20px 50px rgba(15,23,42,.12);overflow:hidden;color:#0f172a;text-align:left}
+    body.clean-client-view .my-space-card,body.clean-client-view .my-space-card *{pointer-events:auto!important}
+    .my-space-head{flex:0 0 auto;padding:14px 16px;background:#064e3b;color:#fff}
+    .my-space-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 12px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(255,255,255,.10);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .my-space-title{margin:10px 0 2px;font-size:20px;font-weight:800;line-height:1.25}
+    .my-space-sub{margin:0;color:#d1fae5;font-size:12px;line-height:1.5}
+    .my-space-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 16px 96px}
+    .my-space-sec{margin:0 0 14px;padding:14px;border:1px solid #e2e8f0;border-radius:16px;background:#fff}
+    .my-space-sec h3{margin:0 0 8px;font-size:14px;color:#064e3b}
+    .my-space-sec p{margin:0 0 10px;font-size:12px;line-height:1.55;color:#64748b}
+    .my-space-palettes{display:flex;flex-wrap:wrap;gap:8px}
+    .my-space-swatches{display:flex;gap:5px;margin-bottom:6px}
+    .my-space-swatches i{width:22px;height:22px;border-radius:8px;border:1px solid rgba(15,23,42,.12)}
+    .my-space-palette{display:flex;flex-direction:column;align-items:flex-start;flex:1 1 86px;min-height:64px;padding:9px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font:inherit;font-size:12px;font-weight:700;color:#0f172a;cursor:pointer}
+    .my-space-palette[aria-pressed="true"]{border-color:#059669;box-shadow:0 0 0 2px rgba(5,150,105,.22)}
+    .my-space-tabs{display:flex;gap:8px;margin:0 0 12px}
+    .my-space-tab{flex:1 1 0;min-height:48px;padding:10px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;font:inherit;font-size:13px;font-weight:800;color:#065f46;cursor:pointer}
+    .my-space-tab[aria-selected="true"]{background:#059669;border-color:#059669;color:#fff}
+    .my-space-field{margin-bottom:10px}
+    .my-space-field label{display:block;margin-bottom:5px;font-size:12px;font-weight:700;color:#334155}
+    .my-space-input{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font:inherit;font-size:16px}
+    textarea.my-space-input{min-height:86px;resize:vertical;line-height:1.5}
+    .my-space-input:focus{outline:3px solid rgba(5,150,105,.25);border-color:#059669}
+    .my-space-add{width:100%;min-height:48px;padding:12px;border:0;border-radius:12px;background:#059669;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+    .my-space-add:active{transform:scale(.99)}
+    .my-space-item{padding:12px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;margin-bottom:10px}
+    .my-space-item h4{margin:0 0 4px;font-size:14px;color:#0f172a}
+    .my-space-item p{margin:0 0 8px;font-size:13px;line-height:1.6;color:#475569;white-space:pre-wrap;word-break:break-word}
+    .my-space-meta{font-size:11px;color:#94a3b8}
+    .my-space-del{min-height:38px;padding:7px 12px;border:1px solid #fecdd3;border-radius:999px;background:#fff;color:#be123c;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+    .my-space-empty{margin:0;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;color:#64748b;font-size:12px;line-height:1.55;text-align:center}
+    .my-space-count{display:inline-block;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800}
+    @media (max-width:620px){.my-space-card{max-width:none}.my-space-body{padding:14px 14px 96px}}
 
 </style>
 </head>
@@ -2869,6 +2904,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 
     function titleFor(key) {
       if (key === "home") return "Tổng quan";
+      if (key === "__henryMySpace__") return "MY SPACE";
       if (key === "resources") return "Digital Resource Vault";
       const module = availableModules.find(item => item.file === key);
       return module ? module.name : "Module";
@@ -3387,6 +3423,109 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         window.speechSynthesis.speak(u);
       } catch (e) {}
     }
+    function renderMySpace() {
+      const isEn2 = document.documentElement.lang === "en";
+      const MS_KEYS = { academic: "henry_my_space_academic", extracurricular: "henry_my_space_extracurricular" };
+      const loadList = (k) => { try { const v = JSON.parse(localStorage.getItem(MS_KEYS[k]) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+      const data = { academic: loadList("academic"), extracurricular: loadList("extracurricular") };
+      const saveList = (k) => { try { localStorage.setItem(MS_KEYS[k], JSON.stringify(data[k])); } catch (e) {} try { if (window.HenryVault && HenryVault.set) HenryVault.set("lessons", MS_KEYS[k], data[k]).catch(function () {}); } catch (e) {} };
+      let starTotal = 0, starWho = "";
+      try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); starWho = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
+      try { if (!starWho) starWho = String(localStorage.getItem("henry_bespoke_recipient_name") || localStorage.getItem("henry_bespoke_client_name") || "").trim(); } catch (e) {}
+      try { const map = JSON.parse(localStorage.getItem("henry_student_stars") || "{}"); if (map && typeof map === "object") { if (starWho && map[starWho] !== undefined) starTotal = parseInt(map[starWho], 10) || 0; else Object.keys(map).forEach(k => { starTotal += parseInt(map[k], 10) || 0; }); } } catch (e) {}
+      const starBadge = starTotal >= 100 ? (isEn2 ? "🏆 Legend" : "🏆 Huyền thoại") : starTotal >= 50 ? (isEn2 ? "🌟 Star Learner" : "🌟 Ngôi sao học tập") : starTotal >= 20 ? (isEn2 ? "🚀 Rising Star" : "🚀 Ngôi sao đang lên") : starTotal >= 1 ? (isEn2 ? "✨ First Steps" : "✨ Bước đầu tiên") : (isEn2 ? "💪 Start today" : "💪 Bắt đầu hôm nay");
+      try { setActive("__henryMySpace__"); setBreadcrumb("__henryMySpace__"); document.body.classList.remove("henry-welcome-gate-active"); } catch (e) {}
+      content.innerHTML = `<section class="view"><div class="my-space-card" id="mySpaceCard">
+        <div class="my-space-head">
+          <button type="button" class="my-space-back" id="msBack"><span class="lang-vi">← Quay lại</span><span class="lang-en">← Back</span></button>
+          <h1 class="my-space-title">MY SPACE — <span class="lang-vi">Khung Trời Riêng Của Bạn</span><span class="lang-en">Your Own Sky</span></h1>
+          <p class="my-space-sub"><span class="lang-vi">Góc riêng không giới hạn: môn học trong khóa, trải nghiệm ngoại khóa, sắc màu và thành tích của riêng bạn.</span><span class="lang-en">Your unlimited personal corner: in-course subjects, extracurricular experiences, colors and achievements.</span></p>
+        </div>
+        <div class="my-space-body">
+          <section class="my-space-sec">
+            <h3><span class="lang-vi">🎨 Sắc màu góc riêng của bạn</span><span class="lang-en">🎨 Your space colors</span></h3>
+            <p><span class="lang-vi">Chọn 1 trong 3 bảng màu dịu mắt — đồng bộ với nút Note.</span><span class="lang-en">Pick one of 3 gentle palettes — synced with the Note button.</span></p>
+            <div class="my-space-palettes" role="group" aria-label="Space palette">
+              <button type="button" class="my-space-palette" data-ms-palette="emerald" aria-pressed="true"><span class="my-space-swatches"><i style="background:#059669"></i><i style="background:#10b981"></i><i style="background:#fffbeb"></i></span><span><span class="lang-vi">Ngọc Bích</span><span class="lang-en">Emerald</span></span></button>
+              <button type="button" class="my-space-palette" data-ms-palette="gold" aria-pressed="false"><span class="my-space-swatches"><i style="background:#f59e0b"></i><i style="background:#b45309"></i><i style="background:#fffbeb"></i></span><span><span class="lang-vi">Vàng Nắng</span><span class="lang-en">Golden</span></span></button>
+              <button type="button" class="my-space-palette" data-ms-palette="sky" aria-pressed="false"><span class="my-space-swatches"><i style="background:#38bdf8"></i><i style="background:#0369a1"></i><i style="background:#f0f9ff"></i></span><span><span class="lang-vi">Biển Xanh</span><span class="lang-en">Sky</span></span></button>
+            </div>
+          </section>
+          <section class="my-space-sec">
+            <h3><span class="lang-vi">⭐ Thành tích &amp; Mục tiêu</span><span class="lang-en">⭐ Achievements &amp; Goals</span></h3>
+            <p style="display:flex;align-items:center;gap:10px;margin:0"><span aria-hidden="true" style="font-size:26px">⭐</span><span><b id="msStarTotal">${starTotal}</b> <span style="color:#64748b;font-size:12px"><span class="lang-vi">ngôi sao nỗ lực</span><span class="lang-en">effort stars</span></span><br><span class="my-space-count">${escapeHtml(starBadge)}</span></span></p>
+          </section>
+          <div class="my-space-tabs" role="tablist" aria-label="MY SPACE">
+            <button type="button" class="my-space-tab" role="tab" data-ms-tab="academic" aria-selected="true" aria-controls="msPanelAcademic"><span class="lang-vi">📚 Nội khóa (Các môn học)</span><span class="lang-en">📚 Academic (Subjects)</span></button>
+            <button type="button" class="my-space-tab" role="tab" data-ms-tab="extracurricular" aria-selected="false" aria-controls="msPanelExtracurricular"><span class="lang-vi">🌟 Ngoại khóa (Trải nghiệm thực tế)</span><span class="lang-en">🌟 Extracurricular (Real-life)</span></button>
+          </div>
+          <section class="my-space-sec" id="msPanelAcademic" role="tabpanel">
+            <h3><span class="lang-vi">📚 Các môn học của bạn</span><span class="lang-en">📚 Your subjects</span> <span class="my-space-count" id="msAcCount">0</span></h3>
+            <p><span class="lang-vi">Thêm môn học bất kỳ, ghi chú công thức &amp; kiến thức trọng tâm — không giới hạn số lượng.</span><span class="lang-en">Add any subject with notes, formulas &amp; key knowledge — unlimited.</span></p>
+            <div class="my-space-field"><label for="msAcTitle"><span class="lang-vi">Tên môn học</span><span class="lang-en">Subject name</span></label><input class="my-space-input" id="msAcTitle" type="text" maxlength="120" autocomplete="off" placeholder="${isEn2 ? "e.g. English — Unit 4" : "VD: Tiếng Anh — Unit 4"}"></div>
+            <div class="my-space-field"><label for="msAcBody"><span class="lang-vi">Ghi chú / Công thức / Kiến thức trọng tâm</span><span class="lang-en">Notes / Formulas / Key knowledge</span></label><textarea class="my-space-input" id="msAcBody" maxlength="4000" placeholder="${isEn2 ? "Write your notes, formulas..." : "Viết ghi chú, công thức..."}"></textarea></div>
+            <button type="button" class="my-space-add" id="msAcAdd"><span class="lang-vi">+ Thêm môn học</span><span class="lang-en">+ Add subject</span></button>
+            <div id="msAcList" style="margin-top:12px"></div>
+          </section>
+          <section class="my-space-sec" id="msPanelExtracurricular" role="tabpanel" hidden>
+            <h3><span class="lang-vi">🌟 Trải nghiệm thực tế của bạn</span><span class="lang-en">🌟 Your real-life experiences</span> <span class="my-space-count" id="msExCount">0</span></h3>
+            <p><span class="lang-vi">Nhật ký câu lạc bộ, chuyến đi, kỹ năng sống — thêm bao nhiêu cũng được.</span><span class="lang-en">Journal for clubs, trips and life skills — add as many as you like.</span></p>
+            <div class="my-space-field"><label for="msExTitle"><span class="lang-vi">Tên hoạt động / trải nghiệm</span><span class="lang-en">Activity / experience name</span></label><input class="my-space-input" id="msExTitle" type="text" maxlength="120" autocomplete="off" placeholder="${isEn2 ? "e.g. Football club — weekend match" : "VD: CLB bóng đá — trận đấu cuối tuần"}"></div>
+            <div class="my-space-field"><label for="msExBody"><span class="lang-vi">Nhật ký trải nghiệm</span><span class="lang-en">Experience journal</span></label><textarea class="my-space-input" id="msExBody" maxlength="4000" placeholder="${isEn2 ? "What did you learn today..." : "Hôm nay bạn đã học được gì..."}"></textarea></div>
+            <button type="button" class="my-space-add" id="msExAdd"><span class="lang-vi">+ Thêm trải nghiệm</span><span class="lang-en">+ Add experience</span></button>
+            <div id="msExList" style="margin-top:12px"></div>
+          </section>
+        </div>
+      </div></section>`;
+      const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString(document.documentElement.lang === "en" ? "en-GB" : "vi-VN"); } catch (e) { return ""; } };
+      const itemHtml = (it) => `<div class="my-space-item"><h4>${escapeHtml(it.title || "")}</h4>${it.body ? `<p>${escapeHtml(it.body)}</p>` : ""}<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="my-space-meta">${escapeHtml(fmtDate(it.createdAt))}</span><button type="button" class="my-space-del" data-ms-del="${escapeHtml(it.id)}"><span class="lang-vi">Xóa</span><span class="lang-en">Delete</span></button></div></div>`;
+      const renderList = (k) => {
+        const listEl = document.getElementById(k === "academic" ? "msAcList" : "msExList");
+        const countEl = document.getElementById(k === "academic" ? "msAcCount" : "msExCount");
+        if (countEl) countEl.textContent = String(data[k].length);
+        if (!listEl) return;
+        if (!data[k].length) { listEl.innerHTML = `<p class="my-space-empty">${isEn2 ? "Nothing here yet — add your first " + (k === "academic" ? "subject" : "experience") + " above." : "Chưa có gì — hãy thêm " + (k === "academic" ? "môn học" : "trải nghiệm") + " đầu tiên ở trên."}</p>`; return; }
+        listEl.innerHTML = data[k].map(itemHtml).join("");
+      };
+      const addItem = (k, titleId, bodyId) => {
+        const tEl = document.getElementById(titleId), bEl = document.getElementById(bodyId);
+        const title = String((tEl && tEl.value) || "").trim().slice(0, 120);
+        const body = String((bEl && bEl.value) || "").trim().slice(0, 4000);
+        if (!title && !body) { try { (tEl || bEl).focus(); } catch (e) {} return; }
+        data[k].unshift({ id: "ms-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), title: title || (isEn2 ? "Untitled" : "Chưa đặt tên"), body: body, createdAt: new Date().toISOString() });
+        saveList(k); renderList(k);
+        if (tEl) tEl.value = ""; if (bEl) bEl.value = "";
+        try { if (tEl) tEl.focus({ preventScroll: true }); } catch (e) {}
+      };
+      renderList("academic"); renderList("extracurricular");
+      const delHandler = (e) => { const btn = e.target.closest && e.target.closest("[data-ms-del]"); if (!btn) return; const id = btn.dataset.msDel; const k = btn.closest("#msPanelExtracurricular") ? "extracurricular" : "academic"; data[k] = data[k].filter(x => String(x.id) !== String(id)); saveList(k); renderList(k); };
+      const acListEl = document.getElementById("msAcList"), exListEl = document.getElementById("msExList");
+      if (acListEl) acListEl.addEventListener("click", delHandler);
+      if (exListEl) exListEl.addEventListener("click", delHandler);
+      ["msAcAdd", "msExAdd"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", () => { if (id === "msAcAdd") addItem("academic", "msAcTitle", "msAcBody"); else addItem("extracurricular", "msExTitle", "msExBody"); }); });
+      ["msAcTitle", "msAcBody", "msExTitle", "msExBody"].forEach((id, i) => { const el = document.getElementById(id); if (el) el.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); addItem(i < 2 ? "academic" : "extracurricular", i % 2 ? id.replace("Body", "Title") : id, i % 2 ? id : id.replace("Title", "Body")); } }); });
+      content.querySelectorAll("[data-ms-tab]").forEach(tab => tab.addEventListener("click", () => {
+        const key = tab.dataset.msTab;
+        content.querySelectorAll("[data-ms-tab]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.msTab === key)));
+        const pA = document.getElementById("msPanelAcademic"), pE = document.getElementById("msPanelExtracurricular");
+        if (pA) pA.hidden = key !== "academic"; if (pE) pE.hidden = key !== "extracurricular";
+      }));
+      const PALETTE_KEY = "henry_space_palette";
+      const applyMsPalette = (name) => { const p = ["emerald", "gold", "sky"].indexOf(name) !== -1 ? name : "emerald"; content.querySelectorAll("[data-ms-palette]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.msPalette === p))); return p; };
+      let curPalette = ""; try { curPalette = String(localStorage.getItem(PALETTE_KEY) || ""); } catch (e) {}
+      applyMsPalette(curPalette);
+      try { if (window.HenryVault && HenryVault.get) HenryVault.get("session", PALETTE_KEY).then(function (v) { if (v) applyMsPalette(String(v)); }).catch(function () {}); } catch (e) {}
+      content.querySelectorAll("[data-ms-palette]").forEach(b => b.addEventListener("click", () => {
+        const p = applyMsPalette(b.dataset.msPalette);
+        try { localStorage.setItem(PALETTE_KEY, p); } catch (e) {}
+        try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", PALETTE_KEY, p).catch(function () {}); } catch (e) {}
+        try { document.querySelectorAll("[data-space-palette]").forEach(nb => nb.setAttribute("aria-pressed", String(nb.getAttribute("data-space-palette") === p))); const dr = document.getElementById("henryNoteDrawer"); if (dr) { if (p === "emerald") dr.removeAttribute("data-space-palette"); else dr.setAttribute("data-space-palette", p); } } catch (e) {}
+        try { showToast(isEn2 ? "Space color saved." : "Đã lưu màu góc riêng."); } catch (e) {}
+      }));
+      const backBtn = document.getElementById("msBack");
+      if (backBtn) bindInstantTap(backBtn, () => { window.__henrySuppressAutoLaunch = true; try { renderHome(); } catch (e) {} try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0); });
+      try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
+    }
     function renderBespokeOrderReadyCard() {
       const state = readBespokeState();
       setActive("home");
@@ -3430,8 +3569,10 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>`;
       };
       const lockedUnplaced = !needsPassword && !liveWelcomeProfile.className;
+      const mySpaceIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/><path d="M5 16l.7 1.8L7.5 18.5l-1.8.7L5 21l-.7-1.8L2.5 18.5l1.8-.7Z"/></svg>`;
+      const mySpaceBtnHtml = `<button type="button" class="order-module-row feed-order${lockedUnplaced ? " is-locked-unplaced" : ""}" data-order-open="__henryMySpace__" title="MY SPACE" ${needsPassword ? "disabled" : ""}${lockedUnplaced ? ` aria-disabled="true"` : ""}><span class="order-module-icon">${mySpaceIcon}</span><span class="order-module-name">MY SPACE</span>${lockedUnplaced ? `<span class="order-module-lock" aria-hidden="true">🔒</span>` : ""}<span class="order-module-arrow" aria-hidden="true">→</span></button>`;
       const chipsHtml = entries.length
-        ? entries.map(e => `<button type="button" class="order-module-row feed-order${lockedUnplaced ? " is-locked-unplaced" : ""}" data-order-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}" ${needsPassword ? "disabled" : ""}${lockedUnplaced ? ` aria-disabled="true"` : ""}><span class="order-module-icon">${iconForMod(e)}</span><span class="order-module-name">${escapeHtml(e.badge)}</span>${lockedUnplaced ? `<span class="order-module-lock" aria-hidden="true">🔒</span>` : ""}<span class="order-module-arrow" aria-hidden="true">→</span></button>`).join("")
+        ? entries.map(e => `<button type="button" class="order-module-row feed-order${lockedUnplaced ? " is-locked-unplaced" : ""}" data-order-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}" ${needsPassword ? "disabled" : ""}${lockedUnplaced ? ` aria-disabled="true"` : ""}><span class="order-module-icon">${iconForMod(e)}</span><span class="order-module-name">${escapeHtml(e.badge)}</span>${lockedUnplaced ? `<span class="order-module-lock" aria-hidden="true">🔒</span>` : ""}<span class="order-module-arrow" aria-hidden="true">→</span></button>`).join("") + mySpaceBtnHtml
         : `<p class="order-ready-meta">${isEn ? "No module is licensed in this package yet. Please contact Admin." : "Gói này chưa được cấp học phần nào. Vui lòng liên hệ Admin."}</p>`;
       const lockedChipsHtml = needsPassword ? "" : chipsHtml;
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}">
@@ -3441,17 +3582,17 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? `<h1 class="henry-welcome-title">${isEn ? "Welcome to Henry EduTech" : "Chào mừng đến với Henry EduTech"}</h1>
-        <p class="henry-welcome-studio">Your Workspace Studio</p>` : `<p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "PERSONAL LEARNING SANCTUARY" : "KHÔNG GIAN HỌC TẬP RIÊNG")}</p>
-        <h1 class="order-ready-title">${hasLiveWelcome ? escapeHtml(isEn ? "Welcome back, " + liveWelcomeName : "Chào mừng trở về, " + liveWelcomeName) : escapeHtml((isEn ? "Hello, " : "Xin chào, ") + who)}</h1>`}
-        ${showWelcomeGate ? "" : `<p class="order-ready-badge">${escapeHtml([liveWelcomeProfile.className ? "🎓 " + liveWelcomeProfile.className : "", liveWelcomeProfile.hobby ? "❤️ " + liveWelcomeProfile.hobby : "", liveWelcomeProfile.location ? "📍 " + liveWelcomeProfile.location : ""].filter(Boolean).join(" · ") || "✨ Survival 21 · Speak is King")}</p>
-        ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}`}
+        <p class="henry-welcome-studio">Your Workspace Studio</p>` : `
+        <h1 class="order-ready-title my-space-only-welcome">${hasLiveWelcome ? escapeHtml(isEn ? "Welcome back, " + liveWelcomeName : "Chào mừng trở về, " + liveWelcomeName) : escapeHtml((isEn ? "Hello, " : "Xin chào, ") + who)}</h1>`}
+        ${showWelcomeGate ? "" : `
+        `}
         ${welcomeGateActive ? "" : `<div class="placement-advisor-card" id="placementAdvisorCard"${liveWelcomeProfile.className ? " hidden" : ""}>
           <h2 class="placement-advisor-title">${isEn ? "🎯 Placement Test & Combo Advisor" : "🎯 Kiểm Tra Đầu Vào & Tư Vấn Lộ Trình"}</h2>
           <p class="placement-advisor-desc">${isEn ? "No class assigned yet — take a quick 3-minute placement check to get your tailored study combo." : "Bạn chưa có lớp xếp sẵn — hoàn thành bài test nhanh 3 phút để nhận tư vấn và chọn Combo học phù hợp nhất."}</p>
           <p class="placement-lock-hint" id="placementLockHint" hidden>${isEn ? "Please complete the Placement Test and select your class above to unlock modules!" : "Vui lòng hoàn thành bài Test đầu vào và nhận lớp để mở khóa học phần!"}</p>
           <button type="button" class="placement-advisor-btn" id="placementAdvisorBtn">${isEn ? "Start Placement Test →" : "Bắt đầu Test Đầu Vào →"}</button>
         </div>
-        <p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
+        
         <div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
           <div class="henry-welcome-roles" role="group" aria-label="${isEn ? "Your profile" : "Hồ sơ của bạn"}">
@@ -3619,6 +3760,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       syncWelcomeIdentity();
       const launchDirect = (file, speakWelcome) => {
         if (lockedUnplaced) { try { henryGuideUnplacedToPlacement(); } catch (e) {} return; }
+        if (file === "__henryMySpace__") { document.body.classList.remove("henry-welcome-gate-active"); renderMySpace(); return; }
         const target = entries.find(e => e.file === file) || (file ? null : first);
         if (!target) return;
         const enteredName = getWelcomeEnteredName();
