@@ -508,11 +508,7 @@
     .henry-welcome-form .order-input { min-height:46px; padding:10px 14px; background:#ffffff; border:1px solid #d1fae5; }
     .henry-welcome-form .order-input:focus { border-color:#f97316; outline:3px solid rgba(249,115,22,.28); box-shadow:0 0 0 4px rgba(249,115,22,.12); }
     .henry-welcome-form .order-field:focus-within label { color:#f97316; }
-    .henry-welcome-label-row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px; }
-    .henry-welcome-form .henry-welcome-label-row label { margin-bottom:0; }
-    .henry-welcome-entry-toggle { flex:0 0 auto; font-size:11px; font-weight:700; line-height:1; padding:3px 9px; border-radius:999px; border:1px solid rgba(6,95,70,0.35); background:#ecfdf5; color:#065f46; cursor:pointer; white-space:nowrap; transition:background-color .2s ease,border-color .2s ease,color .2s ease; }
-    .henry-welcome-entry-toggle:hover { border-color:#f59e0b; }
-    .henry-welcome-entry-toggle[data-entry-mode="guest"] { background:#fffbeb; border-color:#f59e0b; color:#92400e; }
+    .henry-welcome-form > .henry-welcome-roles + .order-field { margin-top:2px; }
     .henry-welcome-roles { display:flex; flex-wrap:nowrap; gap:3px; height:36px; padding:3px; margin:14px 0 12px; border:1px solid rgba(6,95,70,0.18); border-radius:999px; background:rgba(255,255,255,0.72); }
     .henry-welcome-roles .henry-welcome-role { flex:1 1 0; min-width:0; height:28px; min-height:28px; padding:0 6px; border:1px solid transparent; border-radius:999px; background:transparent; color:#065f46; font-size:12px; font-weight:800; letter-spacing:0.02em; line-height:28px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; transition:border-color .3s ease, background-color .3s ease, color .3s ease, box-shadow .3s ease; }
     .henry-welcome-roles .henry-welcome-role:hover:not(:disabled) { border-color:rgba(245,158,11,0.55); }
@@ -3409,11 +3405,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
             <button type="button" class="henry-welcome-role" data-welcome-role="location" aria-pressed="false">${isEn ? "Location" : "Nơi ở"}</button>
           </div>
           <div class="order-field">
-            <div class="henry-welcome-label-row">
-              <label for="orderUnlockName" id="orderUnlockNameLabel">${isEn ? "Your Name" : "Tên của bạn"}</label>
-              <button type="button" class="henry-welcome-entry-toggle" id="henryWelcomeEntryToggle" data-entry-mode="student" aria-pressed="false" aria-label="${isEn ? "Entry mode: Student. Tap to switch to Guest / Partner" : "Chế độ vào nhà: Học viên. Chạm để chuyển sang Khách mời"}">${isEn ? "Student" : "Học viên"}</button>
-            </div>
-            <input class="order-input" id="orderUnlockName" type="text" maxlength="80" autocomplete="name" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "Misa" : "Misa"}">
+            <input class="order-input" id="orderUnlockName" type="text" maxlength="80" autocomplete="name" aria-label="${isEn ? "Your name" : "Tên của bạn"}" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "Enter your name..." : "Nhập tên của bạn..."}">
           </div>
           <p class="henry-welcome-profile-preview" id="henryWelcomeProfilePreview" hidden aria-live="polite"></p>
           <div class="order-field">
@@ -3442,15 +3434,15 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const getWelcomeEnteredName = () => { const n = getWelcomeProfile().name; return bespokeNameLooksLikeProgram(n) ? "" : n; };
       const getWelcomeRoleDetail = () => { const p = getWelcomeProfile(); return [p.className, p.hobby, p.location].filter(Boolean).join(" · ").slice(0, 160); };
       const welcomeProfileMeta = isEn ? {
-        name: { label: "Your Name", placeholder: "Misa", auto: "name" },
-        className: { label: "Class / Course", placeholder: "Survival 21 · Lớp giao tiếp", auto: "off" },
-        hobby: { label: "Your Hobby", placeholder: "Du lịch, Âm nhạc, Cà phê", auto: "off" },
-        location: { label: "Your Location", placeholder: "Nha Trang, Việt Nam", auto: "off" }
+        name: { placeholder: "Enter your name...", auto: "name" },
+        className: { placeholder: "Enter class or course (optional)...", auto: "off" },
+        hobby: { placeholder: "Enter your hobby (optional)...", auto: "off" },
+        location: { placeholder: "Enter your location (optional)...", auto: "off" }
       } : {
-        name: { label: "Tên của bạn", placeholder: "Misa", auto: "name" },
-        className: { label: "Lớp / Khóa học", placeholder: "Survival 21 · Lớp giao tiếp", auto: "off" },
-        hobby: { label: "Sở thích của bạn", placeholder: "Du lịch, Âm nhạc, Cà phê", auto: "off" },
-        location: { label: "Nơi ở / Thành phố", placeholder: "Nha Trang, Việt Nam", auto: "off" }
+        name: { placeholder: "Nhập tên của bạn...", auto: "name" },
+        className: { placeholder: "Nhập lớp hoặc khóa học (tùy chọn)...", auto: "off" },
+        hobby: { placeholder: "Nhập sở thích của bạn (tùy chọn)...", auto: "off" },
+        location: { placeholder: "Nhập nơi ở của bạn (tùy chọn)...", auto: "off" }
       };
       const savedWelcomeSession = (() => { try { return henryReadActiveSession(); } catch (e) { return null; } })();
       const savedWelcomeProfile = (savedWelcomeSession && savedWelcomeSession.welcomeProfile && typeof savedWelcomeSession.welcomeProfile === "object") ? savedWelcomeSession.welcomeProfile : {};
@@ -3474,10 +3466,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       };
       const syncWelcomeIdentity = () => {
         const roleKey = getWelcomeRole();
-        const labelEl = document.getElementById("orderUnlockNameLabel");
         const inputEl = document.getElementById("orderUnlockName");
         const meta = welcomeProfileMeta[roleKey] || welcomeProfileMeta.name;
-        if (labelEl) labelEl.textContent = meta.label;
         if (inputEl) { inputEl.value = welcomeProfileValues[roleKey] || ""; inputEl.placeholder = meta.placeholder; inputEl.setAttribute("autocomplete", meta.auto); inputEl.setAttribute("maxlength", "80"); }
         syncWelcomeProfilePreview();
       };
@@ -3491,19 +3481,6 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         return fieldKey;
       };
       window.__henrySelectWelcomeProfileTab = selectWelcomeProfileTab;
-      let welcomeEntryMode = "student";
-      const welcomeEntryToggleEl = document.getElementById("henryWelcomeEntryToggle");
-      const syncWelcomeEntryMode = () => {
-        const guest = welcomeEntryMode === "guest";
-        if (welcomeEntryToggleEl) {
-          welcomeEntryToggleEl.dataset.entryMode = welcomeEntryMode;
-          welcomeEntryToggleEl.setAttribute("aria-pressed", String(guest));
-          welcomeEntryToggleEl.setAttribute("aria-label", isEn ? (guest ? "Entry mode: Guest / Partner. Tap to switch to Student" : "Entry mode: Student. Tap to switch to Guest / Partner") : (guest ? "Chế độ vào nhà: Khách mời. Chạm để chuyển sang Học viên" : "Chế độ vào nhà: Học viên. Chạm để chuyển sang Khách mời"));
-          welcomeEntryToggleEl.textContent = isEn ? (guest ? "Guest / Partner" : "Student") : (guest ? "Khách mời" : "Học viên");
-        }
-      };
-      if (welcomeEntryToggleEl) welcomeEntryToggleEl.addEventListener("click", () => { welcomeEntryMode = welcomeEntryMode === "guest" ? "student" : "guest"; syncWelcomeEntryMode(); });
-      syncWelcomeEntryMode();
       const identityInputEl = document.getElementById("orderUnlockName");
       if (identityInputEl) identityInputEl.addEventListener("input", () => { welcomeProfileValues[getWelcomeRole()] = identityInputEl.value; syncWelcomeProfilePreview(); });
       content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((pill) => {
@@ -3538,15 +3515,6 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         const entered = (document.getElementById("orderUnlockCode").value || "").trim();
         const msg = document.getElementById("orderUnlockMsg");
         const profile = getWelcomeProfile();
-        const requiredProfileKeys = welcomeEntryMode === "guest" ? ["name"] : welcomeProfileKeys;
-        const missingProfileKey = requiredProfileKeys.find(k => !profile[k]);
-        if (missingProfileKey) {
-          msg.textContent = welcomeEntryMode === "guest"
-            ? (isEn ? "Please enter your name to continue." : "Vui lòng nhập tên của bạn để mở khóa vào phòng.")
-            : (isEn ? "Students please complete Name, Class, Hobby, and Location!" : "Học viên vui lòng nhập đủ Tên, Lớp, Sở thích và Nơi ở!");
-          selectWelcomeProfileTab(missingProfileKey, true);
-          return;
-        }
         const enteredName = getWelcomeEnteredName();
         if (!enteredName) {
           msg.textContent = isEn ? "Please enter your name to continue." : "Vui lòng nhập tên của bạn để mở khóa vào phòng.";
