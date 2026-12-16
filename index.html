@@ -1088,6 +1088,22 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 .order-input.henry-teaser-focus-glow{box-shadow:0 0 0 3px rgba(0,177,79,.55),0 0 14px rgba(245,158,11,.65)!important;border-color:#00b14f!important;outline:3px solid rgba(245,158,11,.35)!important;transition:box-shadow 1.5s ease,border-color 1.5s ease}
 .henry-teaser-hint{margin:8px 0 0;font-size:12px;line-height:1.5;color:#047857;text-align:center;font-weight:600}
 .henry-teaser-hint[hidden]{display:none!important}
+/* ===== Locked-unplaced: chua nhan lop -> khoa the hoc phan + tab day ===== */
+.order-module-row.is-locked-unplaced{opacity:.68;cursor:not-allowed}
+.order-module-row.is-locked-unplaced:hover{border-color:#e2e8f0;background:#ffffff;box-shadow:none}
+.order-module-lock{flex:0 0 auto;font-size:13px;line-height:1}
+#client-mobile-dock.locked-unplaced .pd-btn,#pearlDock.locked-unplaced .pd-btn{opacity:.68}
+#client-mobile-dock.locked-unplaced .pd-btn .pd-lock{font-size:10px;margin-right:3px}
+.placement-lock-hint{margin:0 0 10px;padding:9px 12px;border:1px solid #fed7aa;border-radius:10px;background:#fff7ed;color:#9a3412;font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
+.placement-lock-hint[hidden]{display:none!important}
+.placement-advisor-card.henry-placement-glow{outline:3px solid #f97316;outline-offset:2px;box-shadow:0 0 0 6px rgba(249,115,22,.28),0 8px 22px rgba(249,115,22,.30)!important;transition:box-shadow 1.5s ease,outline-color 1.5s ease}
+.placement-combo-list{margin:0 0 12px;text-align:left}
+.placement-combo-list-title{margin:0 0 8px;font-size:13px;font-weight:800;color:#92400e}
+.placement-combo-opt{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;padding:10px 12px;border:1px solid #fde68a;border-radius:12px;background:#ffffff;font-size:13px;line-height:1.45;cursor:pointer}
+.placement-combo-opt input{flex:0 0 auto;margin-top:2px;accent-color:#f97316}
+.placement-combo-opt b{display:block;color:#0f172a}
+.placement-combo-opt span{color:#64748b;font-size:12px}
+.client-glassbar-hello:empty{display:none!important}
 
 </style>
 </head>
@@ -1168,7 +1184,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
-        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-hello" id="clientGlassbarHello"></span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
+        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
       <header class="topbar">
@@ -1666,9 +1682,10 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const helloEl = document.getElementById("clientGlassbarHello");
       const badgeEl = document.getElementById("clientGlassbarBadge");
       bar.hidden = !external;
-      if (helloEl) helloEl.textContent = external ? (hasRealName ? ((isEn ? "Hello, " : "Chào, ") + who) : (isEn ? "Welcome..." : "Xin chào...")) : "";
-      if (badgeEl) badgeEl.textContent = external ? bespokeBadgeLabel(state) : "";
-      if (badgeEl) badgeEl.hidden = !external || !bespokeBadgeLabel(state);
+      if (helloEl) helloEl.textContent = "";
+      const classBadgeText = external && welcomeClass ? "🎓 " + welcomeClass : "";
+      if (badgeEl) badgeEl.textContent = classBadgeText;
+      if (badgeEl) badgeEl.hidden = !classBadgeText;
       try { henrySyncClientStars(0); } catch (e) {}
     }
     window.addEventListener("storage", (event) => {
@@ -3412,8 +3429,9 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         if (k === "student") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>`;
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>`;
       };
+      const lockedUnplaced = !needsPassword && !liveWelcomeProfile.className;
       const chipsHtml = entries.length
-        ? entries.map(e => `<button type="button" class="order-module-row feed-order" data-order-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}" ${needsPassword ? "disabled" : ""}><span class="order-module-icon">${iconForMod(e)}</span><span class="order-module-name">${escapeHtml(e.badge)}</span><span class="order-module-arrow" aria-hidden="true">→</span></button>`).join("")
+        ? entries.map(e => `<button type="button" class="order-module-row feed-order${lockedUnplaced ? " is-locked-unplaced" : ""}" data-order-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}" ${needsPassword ? "disabled" : ""}${lockedUnplaced ? ` aria-disabled="true"` : ""}><span class="order-module-icon">${iconForMod(e)}</span><span class="order-module-name">${escapeHtml(e.badge)}</span>${lockedUnplaced ? `<span class="order-module-lock" aria-hidden="true">🔒</span>` : ""}<span class="order-module-arrow" aria-hidden="true">→</span></button>`).join("")
         : `<p class="order-ready-meta">${isEn ? "No module is licensed in this package yet. Please contact Admin." : "Gói này chưa được cấp học phần nào. Vui lòng liên hệ Admin."}</p>`;
       const lockedChipsHtml = needsPassword ? "" : chipsHtml;
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}">
@@ -3425,11 +3443,12 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         ${showWelcomeGate ? `<h1 class="henry-welcome-title">${isEn ? "Welcome to Henry EduTech" : "Chào mừng đến với Henry EduTech"}</h1>
         <p class="henry-welcome-studio">Your Workspace Studio</p>` : `<p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>
         <h1 class="order-ready-title">${hasLiveWelcome ? escapeHtml(isEn ? "Welcome back, " + liveWelcomeName : "Chào mừng trở về, " + liveWelcomeName) : escapeHtml((isEn ? "Hello, " : "Xin chào, ") + who)}</h1>`}
-        ${showWelcomeGate ? "" : `<p class="order-ready-badge">${escapeHtml(hasLiveWelcome ? [liveWelcomeProfile.className ? "🎓 " + liveWelcomeProfile.className : "", liveWelcomeProfile.location ? "📍 " + liveWelcomeProfile.location : "", liveWelcomeProfile.hobby ? "❤️ " + liveWelcomeProfile.hobby : "", meta].filter(Boolean).join(" · ") : meta)}</p>
+        ${showWelcomeGate ? "" : `<p class="order-ready-badge">${escapeHtml([liveWelcomeProfile.className ? "🎓 " + liveWelcomeProfile.className : "", liveWelcomeProfile.location ? "📍 " + liveWelcomeProfile.location : ""].filter(Boolean).join(" · "))}</p>
         ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}`}
         ${welcomeGateActive ? "" : `<div class="placement-advisor-card" id="placementAdvisorCard"${liveWelcomeProfile.className ? " hidden" : ""}>
           <h2 class="placement-advisor-title">${isEn ? "🎯 Placement Test & Combo Advisor" : "🎯 Kiểm Tra Đầu Vào & Tư Vấn Lộ Trình"}</h2>
           <p class="placement-advisor-desc">${isEn ? "No class assigned yet — take a quick 3-minute placement check to get your tailored study combo." : "Bạn chưa có lớp xếp sẵn — hoàn thành bài test nhanh 3 phút để nhận tư vấn và chọn Combo học phù hợp nhất."}</p>
+          <p class="placement-lock-hint" id="placementLockHint" hidden>${isEn ? "Please complete the Placement Test and select your class above to unlock modules!" : "Vui lòng hoàn thành bài Test đầu vào và nhận lớp để mở khóa học phần!"}</p>
           <button type="button" class="placement-advisor-btn" id="placementAdvisorBtn">${isEn ? "Start Placement Test →" : "Bắt đầu Test Đầu Vào →"}</button>
         </div>
         <p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
@@ -3504,10 +3523,29 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           const result = { answers, comboKey, comboName: combo.name, className: liveWelcomeProfile.className || "", savedAt: new Date().toISOString() };
           try { localStorage.setItem("henry_placement_result", JSON.stringify(result)); henrySaveActiveSession({ placementResult: result }); } catch (e) {}
           try { if (window.HenryVault && HenryVault.set) { HenryVault.set("session", "henry_placement_result", result).catch(function () {}); HenryVault.set("session", "henry_placement_combo", comboKey).catch(function () {}); } } catch (e) {}
-          placementFormEl.innerHTML = `<div class="placement-result"><p class="placement-result-name">${escapeHtml(combo.name)}</p><p class="placement-result-desc">${escapeHtml(combo.desc)}</p><div class="placement-actions"><button type="button" class="button" id="placementRetakeBtn">${isEn ? "Retake" : "Làm lại"}</button><button type="button" class="button button-primary" id="placementCloseBtn">${isEn ? "Got it!" : "Đã hiểu!"}</button></div></div>`;
-          placementFormEl.querySelector("#placementCloseBtn").addEventListener("click", () => { try { placementDialogEl.close(); } catch (e) {} });
+          placementFormEl.innerHTML = `<div class="placement-result"><p class="placement-result-name">${escapeHtml(combo.name)}</p><p class="placement-result-desc">${escapeHtml(combo.desc)}</p><div class="placement-combo-list"><p class="placement-combo-list-title">${isEn ? "Choose your Combo / Class" : "Chọn Combo / Lớp học của bạn"}</p>` + Object.keys(placementCombos).map(k => { const c = placementCombos[k]; return `<label class="placement-combo-opt"><input type="radio" name="placementComboPick" value="${escapeHtml(k)}"${k === comboKey ? " checked" : ""}><span><b>${escapeHtml(c.name)}</b><span>${escapeHtml(c.desc)}</span></span></label>`; }).join("") + `</div><div class="placement-actions"><button type="button" class="button" id="placementRetakeBtn">${isEn ? "Retake" : "Làm lại"}</button><button type="button" class="button button-primary" id="placementConfirmBtn">${isEn ? "Confirm Class & Unlock Workspace →" : "Xác nhận Nhận Lớp & Vào Học →"}</button></div></div>`;
+          placementFormEl.querySelector("#placementConfirmBtn").addEventListener("click", () => {
+            const pickedEl = placementFormEl.querySelector(`input[name="placementComboPick"]:checked`);
+            const selectedKey = pickedEl ? pickedEl.value : comboKey;
+            const selectedCombo = placementCombos[selectedKey] || combo;
+            const selectedClassName = selectedCombo.name;
+            const newProfile = henryNormalizeWelcomeProfile({ name: liveWelcomeProfile.name, className: selectedClassName, hobby: liveWelcomeProfile.hobby, location: liveWelcomeProfile.location });
+            const finalResult = { answers, comboKey: selectedKey, comboName: selectedCombo.name, className: selectedClassName, savedAt: new Date().toISOString() };
+            try { persistUnlockedClientUser(state, liveWelcomeName, "", "name", [selectedClassName, newProfile.hobby, newProfile.location].filter(Boolean).join(" · "), newProfile); } catch (e) {}
+            try { localStorage.setItem("henry_placement_result", JSON.stringify(finalResult)); } catch (e) {}
+            let savedSession = null;
+            try { savedSession = henrySaveActiveSession({ placementResult: finalResult, comboKey: selectedKey, className: selectedClassName, welcomeProfile: newProfile }); } catch (e) {}
+            try { if (window.HenryVault && HenryVault.set) { HenryVault.set("session", "henry_placement_result", finalResult).catch(function () {}); HenryVault.set("session", "henry_placement_combo", selectedKey).catch(function () {}); HenryVault.set("session", "henry_welcome_profile", newProfile).catch(function () {}); if (savedSession) HenryVault.set("session", "henry_active_session", savedSession).catch(function () {}); } } catch (e) {}
+            if (placementCardEl) placementCardEl.hidden = true;
+            try { placementDialogEl.close(); } catch (e) {}
+            try { syncClientGlassbar(readBespokeState()); } catch (e) {}
+            showToast(isEn ? "Class " + selectedClassName + " confirmed! All modules unlocked." : "Đã nhận lớp " + selectedClassName + "! Mở khóa toàn bộ học phần.");
+            window.__henrySuppressAutoLaunch = true;
+            try { renderHome(); } catch (e) {}
+            try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
+            window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0);
+          });
           placementFormEl.querySelector("#placementRetakeBtn").addEventListener("click", () => renderPlacementAdvisor());
-          showToast(isEn ? "Your combo recommendation has been saved." : "Đã lưu gợi ý Combo học của bạn.");
         };
         const cancelBtn = placementFormEl.querySelector("#placementCancelBtn");
         if (cancelBtn) cancelBtn.addEventListener("click", () => { try { placementDialogEl.close(); } catch (e) {} });
@@ -3580,6 +3618,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((p) => { const on = p.dataset.welcomeRole === "name"; p.classList.toggle("is-selected", on); p.setAttribute("aria-pressed", String(on)); });
       syncWelcomeIdentity();
       const launchDirect = (file, speakWelcome) => {
+        if (lockedUnplaced) { try { henryGuideUnplacedToPlacement(); } catch (e) {} return; }
         const target = entries.find(e => e.file === file) || (file ? null : first);
         if (!target) return;
         const enteredName = getWelcomeEnteredName();
@@ -5037,6 +5076,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     }
     ["pointerdown", "touchstart"].forEach(type => document.addEventListener(type, henryUnlockAudio, { passive: true, once: false }));
     function openModule(file) {
+      if (typeof henryIsUnplacedClient === "function" && henryIsUnplacedClient()) { try { henryGuideUnplacedToPlacement(); } catch (e) {} return; }
       if (typeof henryClientGateNeeded === "function" && henryClientGateNeeded()) { renderHome(); return; }
       if (isClientSandboxActive()) {
         const sb = readBespokeState();
@@ -5471,6 +5511,43 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       window.setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} } if (window.innerWidth <= 768) { try { input.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} } }, 350);
       window.setTimeout(() => { input.classList.remove("henry-teaser-focus-glow"); }, 1500);
     }
+    function henrySessionWelcomeProfile() {
+      try {
+        const sess = henryReadActiveSession();
+        if (sess && sess.welcomeProfile && typeof sess.welcomeProfile === "object") return henryNormalizeWelcomeProfile(sess.welcomeProfile);
+      } catch (e) {}
+      try {
+        const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null");
+        if (rec && rec.welcomeProfile && typeof rec.welcomeProfile === "object") return henryNormalizeWelcomeProfile(rec.welcomeProfile);
+      } catch (e) {}
+      return henryNormalizeWelcomeProfile({});
+    }
+    function henrySessionClassName() {
+      const prof = henrySessionWelcomeProfile();
+      if (prof.className) return prof.className;
+      try { const sess = henryReadActiveSession(); if (sess) return String(sess.className || "").trim(); } catch (e) {}
+      try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); if (rec) return String(rec.className || "").trim(); } catch (e) {}
+      return "";
+    }
+    function henryIsUnplacedClient() {
+      try {
+        const st = readBespokeState();
+        if (!st || (st.mode === "commander" && !bespokePreviewActive)) return false;
+        return !henrySessionClassName();
+      } catch (e) { return false; }
+    }
+    function henryGuideUnplacedToPlacement() {
+      const card = document.getElementById("placementAdvisorCard");
+      if (!card) { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {} return; }
+      const hint = document.getElementById("placementLockHint");
+      if (hint) hint.hidden = false;
+      try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+      card.classList.remove("henry-placement-glow");
+      void card.offsetWidth;
+      card.classList.add("henry-placement-glow");
+      if (window.__henryPlacementGlowTimer) window.clearTimeout(window.__henryPlacementGlowTimer);
+      window.__henryPlacementGlowTimer = window.setTimeout(() => { try { card.classList.remove("henry-placement-glow"); } catch (e) {} }, 1500);
+    }
     function henrySyncPearlDock() {
       const dock = document.getElementById("client-mobile-dock") || document.getElementById("pearlDock");
       if (!dock) return;
@@ -5492,24 +5569,27 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
             }).filter(e => e.file);
           } catch (e) { entries = []; }
         }
-        if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview"); return; }
+        if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview", "locked-unplaced"); return; }
         dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn is-locked-preview" data-key="${escapeHtml(e.key)}" data-teaser-locked="1" aria-disabled="true" title="${escapeHtml(e.name)}"><span class="pd-lock" aria-hidden="true">🔒</span>${escapeHtml(dockLabel(e))}</button>`).join("");
         dock.dataset.dockCount = String(entries.length);
         dock.classList.remove("dock-overflow");
         dock.classList.add("locked-preview");
+        dock.classList.toggle("locked-unplaced", henryIsUnplacedClient());
         dock.classList.add("show");
         dock.querySelectorAll("[data-teaser-locked]").forEach(b => bindInstantTap(b, henryGuideTeaserToNameInput));
         return;
       }
       const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
-      if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview"); return; }
+      if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview", "locked-unplaced"); return; }
+      const lockedUnplacedDock = henryIsUnplacedClient();
       dock.classList.remove("locked-preview");
-      dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file ? " active" : ""}" data-pd-open="${escapeHtml(e.file)}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.name)}">${escapeHtml(dockLabel(e))}</button>`).join("");
+      dock.classList.toggle("locked-unplaced", lockedUnplacedDock);
+      dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file && !lockedUnplacedDock ? " active" : ""}${lockedUnplacedDock ? " is-locked-unplaced" : ""}" data-pd-open="${escapeHtml(e.file)}" data-key="${escapeHtml(e.key)}"${lockedUnplacedDock ? ` data-unplaced-locked="1" aria-disabled="true"` : ""} title="${escapeHtml(e.name)}">${lockedUnplacedDock ? `<span class="pd-lock" aria-hidden="true">🔒</span>` : ""}${escapeHtml(dockLabel(e))}</button>`).join("");
       /* Grid auto-fit: moi o nut bang nhau tuyet doi theo don hang; nhan Live Class day du ca mobile lan PC */
       dock.dataset.dockCount = String(entries.length);
       dock.classList.toggle("dock-overflow", entries.length > 4);
       dock.classList.add("show");
-      dock.querySelectorAll("[data-pd-open]").forEach(b => bindInstantTap(b, () => openModule(b.dataset.pdOpen)));
+      dock.querySelectorAll("[data-pd-open]").forEach(b => bindInstantTap(b, () => { if (lockedUnplacedDock || henryIsUnplacedClient()) { henryGuideUnplacedToPlacement(); return; } openModule(b.dataset.pdOpen); }));
     }
     window.__henrySyncPearlDock = henrySyncPearlDock;
     window.__henrySyncClientGate = henrySyncClientGate;
