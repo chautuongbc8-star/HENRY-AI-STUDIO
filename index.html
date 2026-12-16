@@ -1038,7 +1038,7 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 .henry-note-actions{display:flex;gap:8px;margin-top:10px}
 #henryNoteSave{flex:1;height:40px;border:1px solid #00b14f;border-radius:12px;background:#00b14f;color:#fff;font-family:inherit;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(0,177,79,.18);cursor:pointer}
 #henryNoteDelete{flex:1;height:40px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#64748b;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .18s ease,color .18s ease,background-color .18s ease}
-#henryNoteDelete:hover,#henryNoteDelete:active{border-color:#dc2626;color:#dc2626}
+#henryNoteDelete:hover,#henryNoteDelete:active{border-color:#94a3b8;color:#475569;background:#ffffff}
 /* ===== Buoc A: bottom clearance + luminous dock + Your Space ===== */
 body.clean-client-view .content,body.client-unlocked .content,body.unlocked .content{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
 .order-ready-body{padding-bottom:26px}
@@ -3447,7 +3447,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         } catch (e) {}
         /* Hủy câu cũ đang kẹt/chồng tiếng trước khi đọc lời chào mới. */
         try { window.speechSynthesis.cancel(); } catch (e) {}
-        const rate = isEn ? 0.96 : 0.94;
+        const rate = 0.94;
         const pitch = isEn ? 1.03 : 1.04;
         /* 2 câu nối tiếp: speak() lần lượt vào queue nên ngắt hơi tự nhiên sau dấu chấm. */
         sentences.forEach((sentence) => {
