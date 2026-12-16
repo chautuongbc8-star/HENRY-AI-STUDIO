@@ -868,7 +868,7 @@ body.client-unlocked .app{padding-bottom:calc(74px + env(safe-area-inset-bottom,
 .wv-actions .button{min-height:46px}
 #rootCommanderBtn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9997;min-height:28px;padding:4px 6px;border:0;border-radius:0;background:none;color:#94a3b8;font-size:11px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;box-shadow:none}
 #rootCommanderBtn:hover{color:#059669}
-body:not(.client-gated) #rootCommanderBtn{display:none!important}
+body:not(.client-gated) #rootCommanderBtn,body.henry-welcome-gate-active #rootCommanderBtn{display:none!important}
 /* ===== Emerald Luxury Edition — Overview + Client Showcase (#059669/#10b981 trên #f4f7fb, Hero đêm #0f172a→#064e3b). Commander giữ nguyên; logo EDU TECH & VI | EN không đổi. ===== */
 :root{--emerald:#059669;--emerald-bright:#10b981;--emerald-deep:#064e3b;--pearl:#f4f7fb;--night:#0f172a}
 body,body .workspace,body .content{background:var(--pearl) !important}
@@ -1627,6 +1627,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     /* Welcome Gate mandatory on every page load: in-memory boot lock only (never persisted).
        HenryVault/localStorage stay intact for profile prefill, but are ignored for unlock until a fresh Check-in in this load. */
     window.__henryBootGateLocked = false;
+    window.isSessionAuthenticated = false;
+    window.hasPlayedWelcomeGreeting = false;
     function henryBootGateActive() {
       if (!window.__henryBootGateLocked) return false;
       try {
@@ -3380,27 +3382,26 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         const cls = cleanV(prof.className);
         const closing = isEn ? "Welcome to Henry EduTech!" : "Chào mừng bạn, đến với Henry EduTech!";
         if (!who) return [closing];
-        let first;
         if (isEn) {
           if (loc && cls) {
-            first = "Welcome, " + who + ", from " + loc + ", to class " + cls + ".";
+            return ["Welcome aboard, " + who + ", all the way from " + loc + "! It is truly wonderful to have you in " + cls + " today.", closing];
           } else if (cls) {
-            first = "Welcome, " + who + ", to class " + cls + ".";
+            return ["Welcome aboard, " + who + "! It is truly wonderful to have you in " + cls + " today.", closing];
           } else if (loc) {
-            first = "Welcome, " + who + ", from " + loc + ".";
+            return ["Welcome aboard, " + who + ", all the way from " + loc + "!", closing];
           } else {
-            first = "Welcome, " + who + ".";
+            return ["Welcome aboard, " + who + "! It is wonderful to have you with us today.", closing];
           }
+        }
+        let first;
+        if (loc && cls) {
+          first = "Chào mừng, " + who + ", đến từ, " + loc + ", đã đến với lớp, " + cls + ".";
+        } else if (cls) {
+          first = "Chào mừng, " + who + ", đã đến với lớp, " + cls + ".";
+        } else if (loc) {
+          first = "Chào mừng, " + who + ", đến từ, " + loc + ".";
         } else {
-          if (loc && cls) {
-            first = "Chào mừng, " + who + ", đến từ, " + loc + ", đã đến với lớp, " + cls + ".";
-          } else if (cls) {
-            first = "Chào mừng, " + who + ", đã đến với lớp, " + cls + ".";
-          } else if (loc) {
-            first = "Chào mừng, " + who + ", đến từ, " + loc + ".";
-          } else {
-            first = "Chào mừng, " + who + ".";
-          }
+          first = "Chào mừng, " + who + ".";
         }
         return [first, closing];
       } catch (e) {
@@ -3412,25 +3413,29 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     }
     function henryVoiceReceptionist(name, profileArg) {
       try {
+        if (window.hasPlayedWelcomeGreeting) return;
         if (!("speechSynthesis" in window)) return;
         const isEn = document.documentElement.lang === "en";
         const sentences = henryWelcomeGreetingSentences(name, profileArg).filter(Boolean);
         if (!sentences.length) return;
+        window.hasPlayedWelcomeGreeting = true;
         const wantLang = isEn ? "en-US" : "vi-VN";
         const wantPrefix = isEn ? "en" : "vi";
-        /* Ưu tiên giọng nữ tự nhiên đúng locale (Google/Microsoft/Samsung, Natural/Neural). */
+        /* Ưu tiên giọng tự nhiên chất lượng cao (Natural/Neural/Jenny/Aria/Samantha/Google US English/Microsoft). */
         let pickedVoice = null;
         try {
-          const femaleNames = ["female", "google ti\u1ebfng vi\u1ec7t", "google tieng viet", "hoai my", "ho\u00e0i my", "linh", "chi", "jenny", "aria", "samantha", "joanna", "t\u1ea5m", "tam"];
+          const femaleNames = isEn
+            ? ["natural", "neural", "jenny", "aria", "samantha", "google us english", "microsoft", "female"]
+            : ["female", "google ti\u1ebfng vi\u1ec7t", "google tieng viet", "hoai my", "ho\u00e0i my", "linh", "chi", "t\u1ea5m", "tam"];
           const scoreVoice = (x) => {
             const loc = String(x.lang || "").replace("_", "-").toLowerCase();
             if (loc.indexOf(wantPrefix + "-") !== 0 && loc !== wantPrefix) return -1;
             const label = ((x.name || "") + " " + (x.voiceURI || "")).toLowerCase();
-            let score = loc === wantLang.toLowerCase() ? 40 : 20;
-            if (label.indexOf("google") !== -1) score += 25;
+            let score = loc === "en-us" || loc === "en-gb" || loc === wantLang.toLowerCase() ? 40 : 20;
+            if (label.indexOf("natural") !== -1 || label.indexOf("neural") !== -1) score += 30;
+            if (label.indexOf("google us english") !== -1 || label.indexOf("google") !== -1) score += 25;
             if (label.indexOf("microsoft") !== -1) score += 25;
             if (label.indexOf("samsung") !== -1) score += 20;
-            if (label.indexOf("natural") !== -1 || label.indexOf("neural") !== -1) score += 20;
             if (x.localService) score += 5;
             for (let i = 0; i < femaleNames.length; i++) {
               if (label.indexOf(femaleNames[i]) !== -1) { score += 15; break; }
@@ -3447,8 +3452,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         } catch (e) {}
         /* Hủy câu cũ đang kẹt/chồng tiếng trước khi đọc lời chào mới. */
         try { window.speechSynthesis.cancel(); } catch (e) {}
-        const rate = 0.94;
-        const pitch = isEn ? 1.03 : 1.04;
+        const rate = isEn ? 0.92 : 0.94;
+        const pitch = isEn ? 1.06 : 1.04;
         /* 2 câu nối tiếp: speak() lần lượt vào queue nên ngắt hơi tự nhiên sau dấu chấm. */
         sentences.forEach((sentence) => {
           const u = new SpeechSynthesisUtterance(sentence);
@@ -3839,6 +3844,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
+        window.isSessionAuthenticated = true;
+        window.__henryBootGateLocked = false;
         window.__henryShowWelcomeGate = false;
         document.body.classList.remove("henry-welcome-gate-active");
         henryVoiceReceptionist(enteredName, getWelcomeProfile());
@@ -5849,8 +5856,24 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         backBtn.dataset.bound = "1";
         backBtn.addEventListener("click", function () {
           window.__henrySuppressAutoLaunch = true;
+          var isWelcomeGate = document.body.classList.contains("henry-welcome-gate-active") || Boolean(window.__henryShowWelcomeGate);
+          if (isWelcomeGate) {
+            if (window.history.length > 1) window.history.back();
+            window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; }, 0);
+            return;
+          }
+          var inModule = (typeof activeView !== "undefined" && activeView === "module");
+          if (inModule) {
+            window.__henryShowWelcomeGate = false;
+            try { if (typeof renderHome === "function") renderHome(); } catch (e) {}
+            try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
+            try { window.scrollTo(0, 0); } catch (e) {}
+            window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; }, 0);
+            return;
+          }
           try { var rec = JSON.parse(localStorage.getItem("henry_active_session") || "null"); var sess = false; try { sess = sessionStorage.getItem("henry_bespoke_unlocked") === "1"; } catch (e) {} if ((sess || (rec && rec.unlocked === true)) && !(rec && rec.mode === "commander")) window.__henryShowWelcomeGate = true; } catch (e) {}
           try { if (typeof renderHome === "function") renderHome(); } catch (e) {}
+          try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
           try { window.scrollTo(0, 0); } catch (e) {}
           window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; }, 0);
         });
