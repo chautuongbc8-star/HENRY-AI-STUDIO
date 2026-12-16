@@ -3353,10 +3353,19 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       } catch (e) {}
       return clean(bespokeRecipientName(state)) || "";
     }
-    function henryWelcomeGreetingText(name, profileArg) {
+    function henryWelcomeGreetingSentences(name, profileArg) {
       try {
         const isEn = document.documentElement.lang === "en";
-        const cleanV = (v) => String(v || "").trim().slice(0, 80);
+        /* Chuẩn hóa khoảng trắng + dấu phẩy quanh name/location/className để
+           không bao giờ dính chữ (vd "Nha Trang,Việt Nam" -> "Nha Trang, Việt Nam")
+           và không dính dấu câu thừa ở đầu/cuối trị khi ghép câu. */
+        const cleanV = (v) => String(v || "")
+          .replace(/\s+/g, " ")
+          .replace(/\s*,\s*/g, ", ")
+          .trim()
+          .slice(0, 80)
+          .replace(/^[\s,;:.]+|[\s,;:.]+$/g, "")
+          .trim();
         let prof = (profileArg && typeof profileArg === "object") ? profileArg : null;
         if (!prof) {
           try { const sess = henryReadActiveSession(); if (sess && sess.welcomeProfile) prof = sess.welcomeProfile; } catch (e) {}
@@ -3368,51 +3377,86 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         const who = cleanV(name) || cleanV(prof.name) || "";
         const loc = cleanV(prof.location);
         const cls = cleanV(prof.className);
-        let text;
+        const closing = isEn ? "Welcome to Henry EduTech!" : "Chào mừng bạn, đến với Henry EduTech!";
+        if (!who) return [closing];
+        let first;
         if (isEn) {
-          if (who && loc && cls) {
-            text = "Welcome " + who + " from " + loc + " to class " + cls + ". Welcome to Henry EduTech.";
-          } else if (who && cls) {
-            text = "Welcome " + who + " to class " + cls + ". Welcome to Henry EduTech.";
-          } else if (who && loc) {
-            text = "Welcome " + who + " from " + loc + ". Welcome to Henry EduTech.";
-          } else if (who) {
-            text = "Welcome " + who + ". Welcome to Henry EduTech.";
+          if (loc && cls) {
+            first = "Welcome, " + who + ", from " + loc + ", to class " + cls + ".";
+          } else if (cls) {
+            first = "Welcome, " + who + ", to class " + cls + ".";
+          } else if (loc) {
+            first = "Welcome, " + who + ", from " + loc + ".";
           } else {
-            text = "Welcome to Henry EduTech.";
+            first = "Welcome, " + who + ".";
           }
         } else {
-          if (who && loc && cls) {
-            text = "Chào mừng " + who + " đến từ " + loc + " đã đến lớp " + cls + ". Chào mừng bạn đến với Henry EduTech.";
-          } else if (who && cls) {
-            text = "Chào mừng " + who + " đã đến lớp " + cls + ". Chào mừng bạn đến với Henry EduTech.";
-          } else if (who && loc) {
-            text = "Chào mừng " + who + " đến từ " + loc + ". Chào mừng bạn đến với Henry EduTech.";
-          } else if (who) {
-            text = "Chào mừng " + who + ". Chào mừng bạn đến với Henry EduTech.";
+          if (loc && cls) {
+            first = "Chào mừng, " + who + ", đến từ, " + loc + ", đã đến với lớp, " + cls + ".";
+          } else if (cls) {
+            first = "Chào mừng, " + who + ", đã đến với lớp, " + cls + ".";
+          } else if (loc) {
+            first = "Chào mừng, " + who + ", đến từ, " + loc + ".";
           } else {
-            text = "Chào mừng bạn đến với Henry EduTech.";
+            first = "Chào mừng, " + who + ".";
           }
         }
-        return text;
+        return [first, closing];
       } catch (e) {
-        try { return document.documentElement.lang === "en" ? "Welcome to Henry EduTech." : "Chào mừng bạn đến với Henry EduTech."; } catch (e2) { return "Chào mừng bạn đến với Henry EduTech."; }
+        try { return [document.documentElement.lang === "en" ? "Welcome to Henry EduTech!" : "Chào mừng bạn, đến với Henry EduTech!"]; } catch (e2) { return ["Chào mừng bạn, đến với Henry EduTech!"]; }
       }
+    }
+    function henryWelcomeGreetingText(name, profileArg) {
+      return henryWelcomeGreetingSentences(name, profileArg).join(" ");
     }
     function henryVoiceReceptionist(name, profileArg) {
       try {
         if (!("speechSynthesis" in window)) return;
         const isEn = document.documentElement.lang === "en";
-        const text = henryWelcomeGreetingText(name, profileArg);
-        if (!text) return;
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = isEn ? "en-US" : "vi-VN"; u.rate = 0.94; u.pitch = 1.02;
+        const sentences = henryWelcomeGreetingSentences(name, profileArg).filter(Boolean);
+        if (!sentences.length) return;
+        const wantLang = isEn ? "en-US" : "vi-VN";
+        const wantPrefix = isEn ? "en" : "vi";
+        /* Ưu tiên giọng nữ tự nhiên đúng locale (Google/Microsoft/Samsung, Natural/Neural). */
+        let pickedVoice = null;
         try {
-          const v = window.speechSynthesis.getVoices().find(x => isEn ? /^en(-|_)/i.test(x.lang || "") : /^vi(-|_)/i.test(x.lang || ""));
-          if (v) u.voice = v;
+          const femaleNames = ["female", "google ti\u1ebfng vi\u1ec7t", "google tieng viet", "hoai my", "ho\u00e0i my", "linh", "chi", "jenny", "aria", "samantha", "joanna", "t\u1ea5m", "tam"];
+          const scoreVoice = (x) => {
+            const loc = String(x.lang || "").replace("_", "-").toLowerCase();
+            if (loc.indexOf(wantPrefix + "-") !== 0 && loc !== wantPrefix) return -1;
+            const label = ((x.name || "") + " " + (x.voiceURI || "")).toLowerCase();
+            let score = loc === wantLang.toLowerCase() ? 40 : 20;
+            if (label.indexOf("google") !== -1) score += 25;
+            if (label.indexOf("microsoft") !== -1) score += 25;
+            if (label.indexOf("samsung") !== -1) score += 20;
+            if (label.indexOf("natural") !== -1 || label.indexOf("neural") !== -1) score += 20;
+            if (x.localService) score += 5;
+            for (let i = 0; i < femaleNames.length; i++) {
+              if (label.indexOf(femaleNames[i]) !== -1) { score += 15; break; }
+            }
+            return score;
+          };
+          let bestScore = -1;
+          const voices = window.speechSynthesis.getVoices() || [];
+          for (let i = 0; i < voices.length; i++) {
+            const s = scoreVoice(voices[i]);
+            if (s > bestScore) { bestScore = s; pickedVoice = voices[i]; }
+          }
+          if (bestScore < 0) pickedVoice = null;
         } catch (e) {}
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(u);
+        /* Hủy câu cũ đang kẹt/chồng tiếng trước khi đọc lời chào mới. */
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const rate = isEn ? 0.96 : 0.94;
+        const pitch = isEn ? 1.03 : 1.04;
+        /* 2 câu nối tiếp: speak() lần lượt vào queue nên ngắt hơi tự nhiên sau dấu chấm. */
+        sentences.forEach((sentence) => {
+          const u = new SpeechSynthesisUtterance(sentence);
+          u.lang = pickedVoice && pickedVoice.lang ? pickedVoice.lang : wantLang;
+          if (pickedVoice) u.voice = pickedVoice;
+          u.rate = rate;
+          u.pitch = pitch;
+          window.speechSynthesis.speak(u);
+        });
       } catch (e) {}
     }
     function renderMySpace() {
