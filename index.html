@@ -1055,6 +1055,17 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 /* ===== Sharp 4-tab dock contrast (override cuoi) ===== */
 #client-mobile-dock .pd-btn:not(.active),#pearlDock .pd-btn:not(.active){background:#ecfdf5!important;border:1px solid #a7f3d0!important;color:#065f46!important;font-weight:700!important}
 #client-mobile-dock .pd-btn.active,#pearlDock .pd-btn.active{background:#047857!important;border:1px solid #047857!important;color:#ffffff!important}
+/* ===== Locked teaser bottom dock on Welcome Gate (Teaser Preview) ===== */
+body.henry-welcome-gate-active #client-mobile-dock.locked-preview,body:not(.client-unlocked):not(.unlocked) #client-mobile-dock.locked-preview{display:grid!important;position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;width:calc(100% - 24px)!important;max-width:520px!important;z-index:9998!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:6px!important;border-radius:16px!important;opacity:.72!important;border:1px solid rgba(5,150,105,.28)!important;box-shadow:0 8px 24px rgba(15,23,42,.10)!important;background:linear-gradient(135deg,rgba(5,150,105,.14),rgba(255,251,235,.82) 52%,rgba(255,255,255,.9))!important;backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05);pointer-events:auto!important}
+html[data-theme="amber"] body.henry-welcome-gate-active #client-mobile-dock.locked-preview{border-color:rgba(249,115,22,.28)!important}
+#client-mobile-dock.locked-preview .pd-btn{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;height:40px!important;min-height:40px!important;border-radius:11px!important;font-size:12px!important;font-weight:600!important;white-space:nowrap!important;padding:0 4px!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important;width:auto!important;max-width:none!important;cursor:pointer!important}
+#client-mobile-dock.locked-preview .pd-btn .pd-lock{flex:0 0 auto;font-size:10px!important;line-height:1;margin-right:3px}
+body.henry-welcome-gate-active .content{padding-bottom:86px!important}
+@media (max-width:768px){body.henry-welcome-gate-active #client-mobile-dock.locked-preview{display:grid!important;width:calc(100% - 24px)!important;max-width:520px!important;left:50%!important;transform:translateX(-50%)!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}}
+.order-input.henry-teaser-focus-glow{box-shadow:0 0 0 3px rgba(0,177,79,.55),0 0 14px rgba(245,158,11,.65)!important;border-color:#00b14f!important;outline:3px solid rgba(245,158,11,.35)!important;transition:box-shadow 1.5s ease,border-color 1.5s ease}
+.henry-teaser-hint{margin:8px 0 0;font-size:12px;line-height:1.5;color:#047857;text-align:center;font-weight:600}
+.henry-teaser-hint[hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -3317,6 +3328,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
             <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockCode" type="password" maxlength="40" autocomplete="off" value="" placeholder="••••••••"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockCode" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eye-on-line" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="eye-on-line" cx="12" cy="12" r="3"/><path class="eye-off-line" d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path class="eye-off-line" d="M6.61 6.61A13.15 13.15 0 0 0 2 12s3.6 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line class="eye-off-line" x1="2" y1="2" x2="22" y2="22"/><path class="eye-off-line" d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></div>
             <p class="order-ready-msg is-error" id="orderUnlockMsg" role="alert" aria-live="polite"></p>
           </div>
+          <p class="henry-teaser-hint" id="henryTeaserHint" hidden><span class="lang-vi">Vui lòng nhập tên của bạn ở trên để mở khóa 4 khu vực học tập!</span><span class="lang-en">Please enter your details above to unlock all 4 learning modules!</span></p>
           <button type="submit" class="order-ready-launch henry-welcome-enter${alreadyUnlocked ? " is-ready" : ""}" id="orderReadyLaunch"${first ? "" : " disabled"}>${isEn ? "Enter" : "Mời vào"}<span class="henry-welcome-enter-arrow" aria-hidden="true">→</span></button>
           </form>` : `<div class="order-ready-form"><button type="button" class="order-ready-launch" id="orderReadyLaunch" ${first ? "" : "disabled"}>${isEn ? "Enter your module now" : "Vào Học Phần Ngay"}</button><p class="order-ready-hint">${isEn ? "Tap any module above to open it directly." : "Chạm vào bất kỳ học phần nào ở trên để mở trực tiếp."}</p></div>`}
         </div>
@@ -3411,6 +3423,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         try { window.scrollTo(0, 0); } catch (e) {}
         window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0);
       });
+      try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
     }
     function renderHome() {
       document.body.classList.remove("henry-welcome-gate-active");
@@ -5237,16 +5250,49 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
         return bespokeOrderEntries(st);
       } catch (e) { return []; }
     }
+    function henryGuideTeaserToNameInput() {
+      const input = document.getElementById("orderUnlockName") || document.getElementById("studentNameInput");
+      const hint = document.getElementById("henryTeaserHint");
+      if (hint) hint.hidden = false;
+      if (!input) return;
+      try { input.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { try { input.scrollIntoView(); } catch (e2) {} }
+      input.classList.add("henry-teaser-focus-glow");
+      window.setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} } if (window.innerWidth <= 768) { try { input.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} } }, 350);
+      window.setTimeout(() => { input.classList.remove("henry-teaser-focus-glow"); }, 1500);
+    }
     function henrySyncPearlDock() {
       const dock = document.getElementById("client-mobile-dock") || document.getElementById("pearlDock");
       if (!dock) return;
       const gated = henryClientGateNeeded() || Boolean(window.__henryShowWelcomeGate) || document.body.classList.contains("henry-welcome-gate-active");
-      const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
-      if (gated || !entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show"); return; }
       const isEn = document.documentElement.lang === "en";
       const mobileShortLabels = { flashcard: "Flashcard", dictation: "Speaking", steam: "STEAM", live: "Live Class", arena: "Arena", exam: "Exam", resources: "Vault", student: "Students" };
       const isMobileDock = window.matchMedia("(max-width:768px)").matches;
       const dockLabel = (e) => { let l = isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge; if(!isEn && l==='Speaking') return 'Luyện nói'; return l; };
+      if (gated) {
+        let entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
+        if (!entries.length) {
+          try {
+            const st = readBespokeState();
+            const wanted = ['flashcard','dictation','exam','live'];
+            entries = wanted.map(k => {
+              const file = bespokeModFiles[k];
+              const hit = (availableModules || []).find(m => String(m.file).toLowerCase() === String(file).toLowerCase());
+              return { key: k, file: file, name: hit ? hit.name : (bespokeModLabels[k] || k), badge: bespokeModLabels[k] || k };
+            }).filter(e => e.file);
+          } catch (e) { entries = []; }
+        }
+        if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview"); return; }
+        dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn is-locked-preview" data-key="${escapeHtml(e.key)}" data-teaser-locked="1" aria-disabled="true" title="${escapeHtml(e.name)}"><span class="pd-lock" aria-hidden="true">🔒</span>${escapeHtml(dockLabel(e))}</button>`).join("");
+        dock.dataset.dockCount = String(entries.length);
+        dock.classList.remove("dock-overflow");
+        dock.classList.add("locked-preview");
+        dock.classList.add("show");
+        dock.querySelectorAll("[data-teaser-locked]").forEach(b => bindInstantTap(b, henryGuideTeaserToNameInput));
+        return;
+      }
+      const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
+      if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview"); return; }
+      dock.classList.remove("locked-preview");
       dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file ? " active" : ""}" data-pd-open="${escapeHtml(e.file)}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.name)}">${escapeHtml(dockLabel(e))}</button>`).join("");
       /* Grid auto-fit: moi o nut bang nhau tuyet doi theo don hang; nhan Live Class day du ca mobile lan PC */
       dock.dataset.dockCount = String(entries.length);
