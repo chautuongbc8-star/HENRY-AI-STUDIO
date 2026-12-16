@@ -791,7 +791,6 @@ body.clean-client-view:not(.commander-mode) .client-module-bar .order-ready-chip
     body.clean-client-view:not(.commander-mode) .topbar,body.clean-client-view:not(.commander-mode) .bespoke-banner,body.clean-client-view:not(.commander-mode) #recallFab,body.clean-client-view:not(.commander-mode) #recallModal{display:none!important}
     body.clean-client-view:not(.commander-mode) .client-glassbar{display:flex!important;height:52px;min-height:52px;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(255,255,255,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;color:#064e3b;position:sticky;top:0;z-index:1200;flex:0 0 52px}
     .client-glassbar-left{display:flex;align-items:center;gap:10px;min-width:0}
-    .client-glassbar-hello{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:135px;min-width:0;flex:0 1 auto}
     .client-glassbar-badge{display:inline-flex;align-items:center;min-height:22px;padding:3px 10px;border:1px solid #f59e0b;border-radius:999px;background:rgba(245,158,11,.14);color:#92400e;font-size:10px;font-weight:850;white-space:nowrap}
     .client-glassbar-lang{flex:0 0 auto}
     body.clean-client-view:not(.commander-mode) .sidebar{display:flex!important;overflow-y:auto;scrollbar-width:none}
@@ -1103,7 +1102,6 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 .placement-combo-opt input{flex:0 0 auto;margin-top:2px;accent-color:#f97316}
 .placement-combo-opt b{display:block;color:#0f172a}
 .placement-combo-opt span{color:#64748b;font-size:12px}
-.client-glassbar-hello:empty{display:none!important}
 
 </style>
 </head>
@@ -1663,11 +1661,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       if (!bar) return;
       const isEn = document.documentElement.lang === "en";
       const external = state.mode !== "commander";
-      /* Header Hello: chi dung ten nguoi nhan that (hoac ten nguoi dung tu nhap sau unlock qua henry_unlocked_user),
-         tuyet doi khong dua programTitle vao sau Hello. Badge = programTitle (fallback tier cu). */
-      let unlockedName = "";
-      try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); unlockedName = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
-      if (unlockedName && bespokeNameLooksLikeProgram(unlockedName)) unlockedName = "";
+      /* Top bar chi gom 3 phan can doi: nut Back / The Vao Nha | vien thuoc lop (welcomeClass) | toggle VI|EN.
+         Khong con phan tu Hello nao nam giua nut Back va badge. */
       let welcomeClass = "";
       try {
         const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null");
@@ -1675,14 +1670,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         welcomeClass = String(prof.className || (rec && rec.className) || "").trim();
         if (!welcomeClass) { const sess = henryReadActiveSession(); const sp = (sess && sess.welcomeProfile && typeof sess.welcomeProfile === "object") ? sess.welcomeProfile : {}; welcomeClass = String(sp.className || (sess && sess.className) || "").trim(); }
       } catch (e) {}
-      const realName = unlockedName || bespokeRecipientName(state) || "";
-      const hasRealName = Boolean(realName);
-      const whoBase = realName || bespokeGenericHelloName(state.mode, isEn);
-      const who = welcomeClass && hasRealName ? (whoBase + " · " + welcomeClass) : whoBase;
-      const helloEl = document.getElementById("clientGlassbarHello");
       const badgeEl = document.getElementById("clientGlassbarBadge");
       bar.hidden = !external;
-      if (helloEl) helloEl.textContent = "";
       const classBadgeText = external && welcomeClass ? "🎓 " + welcomeClass : "";
       if (badgeEl) badgeEl.textContent = classBadgeText;
       if (badgeEl) badgeEl.hidden = !classBadgeText;
@@ -3387,15 +3376,10 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       setActive("home");
       setBreadcrumb("home");
       const isEn = document.documentElement.lang === "en";
-      const persona = String(bespokePersonaLabels[state.mode] || state.mode).replace(/\s*\(.*\)\s*$/, "").trim();
       const recipientName = bespokeRecipientName(state);
-      const programTitle = bespokeProgramTitleOf(state);
       const who = recipientName || bespokeGenericHelloName(state.mode, isEn);
       const entries = bespokeOrderEntries(state);
       const first = entries[0] || null;
-      const tierShort = { basic: "Basic", standard: "Standard", pro: "Commercial Pro" }[sanitizeBespokeTier(state.tier)];
-      const badgeLabel = programTitle || tierShort;
-      const meta = [badgeLabel, persona, bespokeUnitsLabel(state.units, state.customUnits)].filter(Boolean).join(" · ");
       const hasCode = Boolean((state.code || "").trim());
       const alreadyUnlocked = isClientUnlocked();
       const needsPassword = hasCode && !alreadyUnlocked;
@@ -3441,9 +3425,9 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? `<h1 class="henry-welcome-title">${isEn ? "Welcome to Henry EduTech" : "Chào mừng đến với Henry EduTech"}</h1>
-        <p class="henry-welcome-studio">Your Workspace Studio</p>` : `<p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>
+        <p class="henry-welcome-studio">Your Workspace Studio</p>` : `<p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "PERSONAL LEARNING SANCTUARY" : "KHÔNG GIAN HỌC TẬP RIÊNG")}</p>
         <h1 class="order-ready-title">${hasLiveWelcome ? escapeHtml(isEn ? "Welcome back, " + liveWelcomeName : "Chào mừng trở về, " + liveWelcomeName) : escapeHtml((isEn ? "Hello, " : "Xin chào, ") + who)}</h1>`}
-        ${showWelcomeGate ? "" : `<p class="order-ready-badge">${escapeHtml([liveWelcomeProfile.className ? "🎓 " + liveWelcomeProfile.className : "", liveWelcomeProfile.location ? "📍 " + liveWelcomeProfile.location : ""].filter(Boolean).join(" · "))}</p>
+        ${showWelcomeGate ? "" : `<p class="order-ready-badge">${escapeHtml([liveWelcomeProfile.className ? "🎓 " + liveWelcomeProfile.className : "", liveWelcomeProfile.hobby ? "❤️ " + liveWelcomeProfile.hobby : "", liveWelcomeProfile.location ? "📍 " + liveWelcomeProfile.location : ""].filter(Boolean).join(" · ") || "✨ Survival 21 · Speak is King")}</p>
         ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}`}
         ${welcomeGateActive ? "" : `<div class="placement-advisor-card" id="placementAdvisorCard"${liveWelcomeProfile.className ? " hidden" : ""}>
           <h2 class="placement-advisor-title">${isEn ? "🎯 Placement Test & Combo Advisor" : "🎯 Kiểm Tra Đầu Vào & Tư Vấn Lộ Trình"}</h2>
