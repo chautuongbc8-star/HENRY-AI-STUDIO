@@ -1037,8 +1037,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 #henryNoteBody{min-height:96px;margin-top:8px;resize:vertical}
 .henry-note-actions{display:flex;gap:6px;align-items:center}
 #henryNoteSave{height:28px;padding:0 12px;border:1px solid #00b14f;border-radius:999px;background:#00b14f;color:#ffffff;font-family:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap}
-#henryNoteDelete{height:28px;padding:0 12px;border:1px solid #cbd5e1;border-radius:999px;background:#f8fafc;color:#64748b;font-family:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;transition:border-color .18s ease,color .18s ease,background-color .18s ease}
-#henryNoteDelete:hover,#henryNoteDelete:active{border-color:#94a3b8;color:#475569;background:#ffffff}
+#henryNoteClear{height:28px;padding:0 12px;border:1px solid #cbd5e1;border-radius:999px;background:#f8fafc;color:#64748b;font-family:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;transition:border-color .18s ease,color .18s ease,background-color .18s ease}
+#henryNoteClear:hover,#henryNoteClear:active{border-color:#94a3b8;color:#475569;background:#ffffff}
 /* ===== Buoc A: bottom clearance + luminous dock + Your Space ===== */
 body.clean-client-view .content,body.client-unlocked .content,body.unlocked .content{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
 .order-ready-body{padding-bottom:26px}
@@ -5812,7 +5812,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       <p class="henry-note-title"><span class="lang-vi">📝 Ghi chú nhanh</span><span class="lang-en">📝 Quick Note</span></p>
       <div class="henry-note-actions">
         <button id="henryNoteSave" type="button"><span class="lang-vi">Lưu</span><span class="lang-en">Save</span></button>
-        <button id="henryNoteDelete" type="button"><span class="lang-vi">Xóa</span><span class="lang-en">Del</span></button>
+        <button id="henryNoteClear" type="button"><span class="lang-vi">Làm mới</span><span class="lang-en">Clear</span></button>
         <button id="henryNoteClose" type="button" aria-label="Đóng"><span aria-hidden="true">✕</span></button>
       </div>
     </div>
@@ -5863,7 +5863,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       var titleEl = document.getElementById("henryNoteTitle");
       var bodyEl = document.getElementById("henryNoteBody");
       var saveBtn = document.getElementById("henryNoteSave");
-      var delBtn = document.getElementById("henryNoteDelete");
+      var clearBtn = document.getElementById("henryNoteClear");
       function loadNote() {
         try {
           var raw = localStorage.getItem(NOTE_KEY);
@@ -5990,16 +5990,19 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note saved." : "Đã lưu ghi chú."); } catch (e) {}
         });
       }
-      if (delBtn) {
-        delBtn.addEventListener("click", function () {
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          /* Clear / Lam moi (nut tren thanh tieu de): chi lam sach 2 o dang go
+             (Tieu de + Noi dung) va ban nhap NOTE_KEY de viet ghi chu moi.
+             KHONG xoa danh sach ghi chu da luu (NOTES_LIST_KEY / HenryVault notes list);
+             xoa tung ghi chu da luu dung nut Delete/Xoa tren tung the ben duoi. */
           editingNoteId = "";
+          if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
           try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
-          try { localStorage.removeItem(NOTES_LIST_KEY); } catch (e) {}
-          try { if (window.HenryVault && HenryVault.delete) { HenryVault.delete("notes", NOTE_KEY).catch(function () {}); HenryVault.delete("notes", NOTES_LIST_KEY).catch(function () {}); } } catch (e) {}
+          try { if (window.HenryVault && HenryVault.delete) HenryVault.delete("notes", NOTE_KEY).catch(function () {}); } catch (e) {}
           if (titleEl) titleEl.value = "";
           if (bodyEl) bodyEl.value = "";
-          renderNotesList();
-          try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note deleted." : "Đã xóa ghi chú."); } catch (e) {}
+          try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Editor cleared." : "Đã làm mới ô soạn."); } catch (e) {}
           if (titleEl) { try { titleEl.focus(); } catch (e) {} }
         });
       }
