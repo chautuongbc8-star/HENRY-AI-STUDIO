@@ -3303,9 +3303,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       } catch (e) {}
       return clean(bespokeRecipientName(state)) || "";
     }
-    function henryVoiceReceptionist(name, profileArg) {
+    function henryWelcomeGreetingText(name, profileArg) {
       try {
-        if (!("speechSynthesis" in window)) return;
         const isEn = document.documentElement.lang === "en";
         const cleanV = (v) => String(v || "").trim().slice(0, 80);
         let prof = (profileArg && typeof profileArg === "object") ? profileArg : null;
@@ -3319,37 +3318,43 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         const who = cleanV(name) || cleanV(prof.name) || "";
         const loc = cleanV(prof.location);
         const cls = cleanV(prof.className);
-        const hob = cleanV(prof.hobby);
         let text;
         if (isEn) {
-          if (who && loc && cls && hob) {
-            text = "Welcome home, " + who + " from " + loc + "! So wonderful to have you back in " + cls + " with your love for " + hob + ".";
+          if (who && loc && cls) {
+            text = "Welcome " + who + " from " + loc + " to class " + cls + ". Welcome to Henry EduTech.";
+          } else if (who && cls) {
+            text = "Welcome " + who + " to class " + cls + ". Welcome to Henry EduTech.";
+          } else if (who && loc) {
+            text = "Welcome " + who + " from " + loc + ". Welcome to Henry EduTech.";
           } else if (who) {
-            const first = "Welcome home, " + who + (loc ? " from " + loc : "") + "!";
-            let second;
-            if (cls && hob) second = "So wonderful to have you back in " + cls + " with your love for " + hob + ".";
-            else if (cls) second = "So wonderful to have you back in " + cls + ".";
-            else if (hob) second = "So glad to have you back with your love for " + hob + ".";
-            else second = "So glad to have you back with us today.";
-            text = first + " " + second;
+            text = "Welcome " + who + ". Welcome to Henry EduTech.";
           } else {
-            text = "Welcome home! So glad to have you back with us today.";
+            text = "Welcome to Henry EduTech.";
           }
         } else {
-          if (who && loc && cls && hob) {
-            text = "Chào mừng " + who + " từ " + loc + " đã trở về nhà! Chúc bạn có những phút giây trải nghiệm thật vui cùng lớp " + cls + " và niềm đam mê " + hob + " nhé!";
+          if (who && loc && cls) {
+            text = "Chào mừng " + who + " đến từ " + loc + " đã đến lớp " + cls + ". Chào mừng bạn đến với Henry EduTech.";
+          } else if (who && cls) {
+            text = "Chào mừng " + who + " đã đến lớp " + cls + ". Chào mừng bạn đến với Henry EduTech.";
+          } else if (who && loc) {
+            text = "Chào mừng " + who + " đến từ " + loc + ". Chào mừng bạn đến với Henry EduTech.";
           } else if (who) {
-            const first = "Chào mừng " + who + (loc ? " từ " + loc : "") + " đã trở về nhà!";
-            let second;
-            if (cls && hob) second = "Chúc bạn có những phút giây trải nghiệm thật vui cùng lớp " + cls + " và niềm đam mê " + hob + " nhé!";
-            else if (cls) second = "Chúc bạn có những phút giây trải nghiệm thật vui cùng lớp " + cls + " nhé!";
-            else if (hob) second = "Chúc bạn có những phút giây trải nghiệm thật vui cùng niềm đam mê " + hob + " nhé!";
-            else second = "Rất vui được đồng hành cùng bạn hôm nay.";
-            text = first + " " + second;
+            text = "Chào mừng " + who + ". Chào mừng bạn đến với Henry EduTech.";
           } else {
-            text = "Chào mừng bạn đã trở về nhà! Rất vui được đồng hành cùng bạn hôm nay.";
+            text = "Chào mừng bạn đến với Henry EduTech.";
           }
         }
+        return text;
+      } catch (e) {
+        try { return document.documentElement.lang === "en" ? "Welcome to Henry EduTech." : "Chào mừng bạn đến với Henry EduTech."; } catch (e2) { return "Chào mừng bạn đến với Henry EduTech."; }
+      }
+    }
+    function henryVoiceReceptionist(name, profileArg) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        const isEn = document.documentElement.lang === "en";
+        const text = henryWelcomeGreetingText(name, profileArg);
+        if (!text) return;
         const u = new SpeechSynthesisUtterance(text);
         u.lang = isEn ? "en-US" : "vi-VN"; u.rate = 0.94; u.pitch = 1.02;
         try {
@@ -3621,7 +3626,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         window.__henryShowWelcomeGate = false;
         document.body.classList.remove("henry-welcome-gate-active");
         henryVoiceReceptionist(enteredName, getWelcomeProfile());
-        showToast(isEn ? "Welcome home." : "Chào mừng về nhà.");
+        showToast(henryWelcomeGreetingText(enteredName, profile));
         window.__henrySuppressAutoLaunch = true;
         renderHome();
         try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
