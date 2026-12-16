@@ -1050,22 +1050,11 @@ body.henry-welcome-gate-active #henryNoteFab{display:none!important}
 body.henry-welcome-gate-active #henryNoteDrawer{display:none!important}
 body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gate-active.client-unlocked .content,body.henry-welcome-gate-active.unlocked .content{padding-bottom:24px!important}
 #henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(120px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 142px);overflow-y:auto;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
-#henryNoteDrawer[data-space-palette="gold"]{--ys-accent:#b45309;--ys-accent2:#f59e0b;--ys-bg:linear-gradient(160deg,rgba(255,251,235,.97),rgba(255,255,255,.95));--ys-border:rgba(245,158,11,.55)}
-#henryNoteDrawer[data-space-palette="sky"]{--ys-accent:#0369a1;--ys-accent2:#38bdf8;--ys-bg:linear-gradient(160deg,rgba(240,249,255,.97),rgba(255,255,255,.95));--ys-border:rgba(56,189,248,.55)}
-.henry-space-tabs{display:flex;gap:6px;margin:0 0 10px}
-.henry-space-tab{flex:1;min-height:34px;padding:6px 4px;border:1px solid var(--ys-border);border-radius:10px;background:rgba(255,255,255,.75);color:#334155;font-size:11px;font-weight:800;cursor:pointer}
-.henry-space-tab[aria-selected="true"]{background:var(--ys-accent);border-color:var(--ys-accent);color:#fff}
-.henry-space-panel[hidden]{display:none!important}
 .henry-space-note{margin:0 0 8px;font-size:12px;line-height:1.55;color:#475569}
-.henry-space-stars{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--ys-border);border-radius:12px;background:rgba(255,255,255,.85)}
-.henry-space-stars b{font-size:22px;color:var(--ys-accent)}
-.henry-space-badge{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:var(--ys-accent);color:#fff;font-size:11px;font-weight:800}
-.henry-space-palettes{display:grid;gap:8px}
-.henry-space-palette{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:12px;background:rgba(255,255,255,.9);font:inherit;font-size:12px;font-weight:800;color:#334155;cursor:pointer;text-align:left}
-.henry-space-palette[aria-pressed="true"]{border-color:var(--ys-accent);box-shadow:0 0 0 2px var(--ys-accent2)}
-.henry-space-swatches{display:inline-flex;gap:4px}
-.henry-space-swatches i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(15,23,42,.12)}
-#henrySpaceSaveColor{width:100%;min-height:40px;margin-top:10px;border:1px solid var(--ys-accent);border-radius:10px;background:var(--ys-accent);color:#fff;font-weight:850;cursor:pointer}
+.henry-note-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.henry-note-head .henry-note-title{margin:0}
+#henryNoteClose{flex:0 0 auto;width:32px;height:32px;border:1px solid #e2e8f0;border-radius:999px;background:#ffffff;color:#475569;font-size:14px;font-weight:800;line-height:1;cursor:pointer}
+#henryNoteClose:hover{background:#f1f5f9}
 .henry-note-list{display:grid;gap:8px;margin-top:10px}
 .henry-note-card{padding:10px;border:1px solid var(--ys-border);border-radius:12px;background:rgba(255,255,255,.92)}
 .henry-note-card h4{margin:0 0 4px;font-size:12px;font-weight:850;color:#0f172a;overflow-wrap:anywhere}
@@ -1073,7 +1062,6 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-note-meta{font-size:10px;line-height:1.5;color:#64748b;margin-bottom:8px}
 .henry-note-card-actions{display:flex;gap:6px;flex-wrap:wrap}
 .henry-note-card-actions button{min-height:30px;padding:5px 9px;border:1px solid var(--ys-border);border-radius:999px;background:#ffffff;color:#065f46;font-size:11px;font-weight:800;cursor:pointer}
-#henryNoteExport{width:100%;min-height:36px;margin-top:8px;border:1px solid #f59e0b;border-radius:10px;background:#fffbeb;color:#92400e;font-weight:850;cursor:pointer}
 /* ===== Sharp 4-tab dock contrast (override cuoi) ===== */
 #client-mobile-dock .pd-btn:not(.active),#pearlDock .pd-btn:not(.active){background:#ecfdf5!important;border:1px solid #a7f3d0!important;color:#065f46!important;font-weight:700!important}
 #client-mobile-dock .pd-btn.active,#pearlDock .pd-btn.active{background:#047857!important;border:1px solid #047857!important;color:#ffffff!important}
@@ -3519,7 +3507,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         const p = applyMsPalette(b.dataset.msPalette);
         try { localStorage.setItem(PALETTE_KEY, p); } catch (e) {}
         try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", PALETTE_KEY, p).catch(function () {}); } catch (e) {}
-        try { document.querySelectorAll("[data-space-palette]").forEach(nb => nb.setAttribute("aria-pressed", String(nb.getAttribute("data-space-palette") === p))); const dr = document.getElementById("henryNoteDrawer"); if (dr) { if (p === "emerald") dr.removeAttribute("data-space-palette"); else dr.setAttribute("data-space-palette", p); } } catch (e) {}
+
         try { showToast(isEn2 ? "Space color saved." : "Đã lưu màu góc riêng."); } catch (e) {}
       }));
       const backBtn = document.getElementById("msBack");
@@ -5772,37 +5760,18 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </div>
   <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false"><span class="lang-vi">Note</span><span class="lang-en">Note</span></button>
-  <div id="henryNoteDrawer" hidden role="dialog" aria-label="Your Space">
-    <p class="henry-note-title"><span class="lang-vi">✨ Góc Riêng của bạn</span><span class="lang-en">✨ Your Space</span></p>
-    <div class="henry-space-tabs" role="tablist" aria-label="Your Space">
-      <button type="button" class="henry-space-tab" role="tab" data-space-tab="notes" aria-selected="true" aria-controls="henrySpaceNotes"><span class="lang-vi">Học liệu &amp; Ghi chú</span><span class="lang-en">Notes &amp; Materials</span></button>
-      <button type="button" class="henry-space-tab" role="tab" data-space-tab="stars" aria-selected="false" aria-controls="henrySpaceStars"><span class="lang-vi">Thành tích &amp; Lời nhắn</span><span class="lang-en">Achievements</span></button>
-      <button type="button" class="henry-space-tab" role="tab" data-space-tab="colors" aria-selected="false" aria-controls="henrySpaceColors"><span class="lang-vi">Sắc màu góc riêng</span><span class="lang-en">Space Colors</span></button>
+  <div id="henryNoteDrawer" hidden role="dialog" aria-label="Quick Note">
+    <div class="henry-note-head">
+      <p class="henry-note-title"><span class="lang-vi">📝 Ghi chú nhanh</span><span class="lang-en">📝 Quick Note</span></p>
+      <button id="henryNoteClose" type="button" aria-label="Đóng"><span aria-hidden="true">✕</span></button>
     </div>
-    <div class="henry-space-panel" id="henrySpaceNotes" role="tabpanel">
-      <p class="henry-space-note"><span class="lang-vi">Lưu ghi chú và tài liệu cá nhân của bạn ngay tại đây.</span><span class="lang-en">Save your personal notes and materials right here.</span></p>
-      <input id="henryNoteTitle" type="text" maxlength="120" autocomplete="off" placeholder="Tiêu đề">
-      <textarea id="henryNoteBody" maxlength="4000" placeholder="Nội dung ghi chú..."></textarea>
-      <div class="henry-note-actions">
-        <button id="henryNoteSave" type="button"><span class="lang-vi">✓ Lưu ghi chú</span><span class="lang-en">✓ Save Note</span></button>
-        <button id="henryNoteDelete" type="button"><span class="lang-vi">🗑️ Xóa</span><span class="lang-en">🗑️ Delete</span></button>
-      </div>
-      <div class="henry-note-list" id="henryNoteList"></div>
-      <button id="henryNoteExport" type="button"><span class="lang-vi">⬇ Xuất sao lưu ghi chú (.json)</span><span class="lang-en">⬇ Export notes backup (.json)</span></button>
+    <input id="henryNoteTitle" type="text" maxlength="120" autocomplete="off" placeholder="Tiêu đề">
+    <textarea id="henryNoteBody" maxlength="4000" placeholder="Nội dung ghi chú..."></textarea>
+    <div class="henry-note-actions">
+      <button id="henryNoteSave" type="button"><span class="lang-vi">✓ Lưu ghi chú</span><span class="lang-en">✓ Save Note</span></button>
+      <button id="henryNoteDelete" type="button"><span class="lang-vi">🗑️ Xóa nháp</span><span class="lang-en">🗑️ Clear Draft</span></button>
     </div>
-    <div class="henry-space-panel" id="henrySpaceStars" role="tabpanel" hidden>
-      <div class="henry-space-stars"><span aria-hidden="true" style="font-size:26px">⭐</span><div><b id="henrySpaceStarTotal">0</b><div class="henry-space-note" id="henrySpaceStarLabel" style="margin:0"><span class="lang-vi">Ngôi sao nỗ lực hằng ngày</span><span class="lang-en">Stars from daily effort</span></div><span class="henry-space-badge" id="henrySpaceBadge"></span></div></div>
-      <p class="henry-space-note" id="henrySpaceMessage" style="margin-top:10px"></p>
-    </div>
-    <div class="henry-space-panel" id="henrySpaceColors" role="tabpanel" hidden>
-      <p class="henry-space-note"><span class="lang-vi">Chọn 1 trong 3 bảng màu dịu mắt cho góc riêng của bạn.</span><span class="lang-en">Pick one of 3 gentle palettes for your space.</span></p>
-      <div class="henry-space-palettes">
-        <button type="button" class="henry-space-palette" data-space-palette="emerald" aria-pressed="true"><span class="henry-space-swatches"><i style="background:#059669"></i><i style="background:#10b981"></i><i style="background:#fffbeb"></i></span><span><span class="lang-vi">Ngọc Bích</span><span class="lang-en">Emerald</span></span></button>
-        <button type="button" class="henry-space-palette" data-space-palette="gold" aria-pressed="false"><span class="henry-space-swatches"><i style="background:#f59e0b"></i><i style="background:#b45309"></i><i style="background:#fffbeb"></i></span><span><span class="lang-vi">Vàng Nắng</span><span class="lang-en">Golden</span></span></button>
-        <button type="button" class="henry-space-palette" data-space-palette="sky" aria-pressed="false"><span class="henry-space-swatches"><i style="background:#38bdf8"></i><i style="background:#0369a1"></i><i style="background:#f0f9ff"></i></span><span><span class="lang-vi">Biển Xanh</span><span class="lang-en">Sky</span></span></button>
-      </div>
-      <button id="henrySpaceSaveColor" type="button"><span class="lang-vi">✓ Lưu sắc màu</span><span class="lang-en">✓ Save Color</span></button>
-    </div>
+    <div class="henry-note-list" id="henryNoteList"></div>
   </div>
   <script>
     (function henrySessionBackDockNoteInit() {
@@ -5956,6 +5925,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       }
       if (saveBtn) {
         saveBtn.addEventListener("click", function () {
+          if (!((titleEl && titleEl.value.trim()) || (bodyEl && bodyEl.value.trim()))) { try { if (bodyEl) bodyEl.focus(); } catch (e) {} return; }
           var nowIso = new Date().toISOString();
           var rec = {
             title: titleEl ? titleEl.value.slice(0, 120) : "",
@@ -5986,115 +5956,37 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           if (titleEl) { try { titleEl.focus(); } catch (e) {} }
         });
       }
-      var exportNoteBtn = document.getElementById("henryNoteExport");
-      if (exportNoteBtn) {
-        exportNoteBtn.addEventListener("click", function () {
-          var list = migrateNotesList();
-          var bundle = { app: "HENRY EDUTECH - Personal Notes", exportedAt: new Date().toISOString(), notes: list };
-          try {
-            var blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json;charset=utf-8" });
-            var url = URL.createObjectURL(blob), a = document.createElement("a");
-            a.href = url; a.download = "henry-notes-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".json";
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          } catch (e) {}
-        });
-      }
-      var PALETTE_KEY = "henry_space_palette";
-      var PALETTES = ["emerald", "gold", "sky"];
       function vaultSet(store, key, value) {
         try { if (window.HenryVault && HenryVault.set) HenryVault.set(store, key, value).catch(function () {}); } catch (e) {}
       }
-      var SPACE_BG = {
-        emerald: "linear-gradient(180deg,#ecfdf5 0%,#f4f7fb 55%,#ffffff 100%)",
-        gold: "linear-gradient(180deg,#fffbeb 0%,#f7f5ef 55%,#ffffff 100%)",
-        sky: "linear-gradient(180deg,#e0f2fe 0%,#f4f7fb 55%,#ffffff 100%)"
-      };
-      function applySpaceColor(name) {
-        var p = PALETTES.indexOf(name) !== -1 ? name : "emerald";
-        var node = document.getElementById("content") || document.querySelector(".content");
-        if (node) { node.style.setProperty("background", SPACE_BG[p], "important"); node.setAttribute("data-henry-space-palette", p); }
-        return p;
-      }
-      function applyPalette(name) {
-        var p = PALETTES.indexOf(name) !== -1 ? name : "emerald";
-        if (drawer) { if (p === "emerald") drawer.removeAttribute("data-space-palette"); else drawer.setAttribute("data-space-palette", p); }
-        document.querySelectorAll("[data-space-palette]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space-palette") === p)); });
-        return p;
-      }
-      function loadPalette() {
-        var p = "";
-        try { p = String(localStorage.getItem(PALETTE_KEY) || ""); } catch (e) {}
-        applyPalette(p);
-        applySpaceColor(p);
-        try { if (window.HenryVault && HenryVault.get) HenryVault.get("session", PALETTE_KEY).then(function (v) { if (v) { applyPalette(String(v)); applySpaceColor(String(v)); } }).catch(function () {}); } catch (e) {}
-      }
-      document.querySelectorAll("[data-space-palette]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyPalette(btn.getAttribute("data-space-palette"));
-        });
-      });
-      var saveColorBtn = document.getElementById("henrySpaceSaveColor");
-      if (saveColorBtn) {
-        saveColorBtn.addEventListener("click", function () {
-          var sel = drawer ? drawer.getAttribute("data-space-palette") : "";
-          var pressed = document.querySelector("[data-space-palette=\"gold\"][aria-pressed=\"true\"], [data-space-palette=\"sky\"][aria-pressed=\"true\"], [data-space-palette=\"emerald\"][aria-pressed=\"true\"]");
-          var p = applyPalette(sel || (pressed ? pressed.getAttribute("data-space-palette") : "emerald"));
-          applySpaceColor(p);
-          try { localStorage.setItem(PALETTE_KEY, p); } catch (e) {}
-          vaultSet("session", PALETTE_KEY, p);
-          try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Space color saved." : "Đã lưu màu góc riêng."); } catch (e) {}
+      /* Quick Note: nut dong + tu dong luu nhap vao kho notes (HenryVault) */
+      var closeBtn = document.getElementById("henryNoteClose");
+      if (closeBtn && drawer) {
+        closeBtn.addEventListener("click", function () {
+          drawer.hidden = true;
+          if (fab) fab.setAttribute("aria-expanded", "false");
         });
       }
-      loadPalette();
-      var TAB_PANELS = { notes: "henrySpaceNotes", stars: "henrySpaceStars", colors: "henrySpaceColors" };
-      function selectSpaceTab(name) {
-        var key = TAB_PANELS[name] ? name : "notes";
-        document.querySelectorAll("[data-space-tab]").forEach(function (t) { t.setAttribute("aria-selected", String(t.getAttribute("data-space-tab") === key)); });
-        Object.keys(TAB_PANELS).forEach(function (k) { var el = document.getElementById(TAB_PANELS[k]); if (el) el.hidden = k !== key; });
-        if (key === "stars") fillSpaceStars();
-      }
-      document.querySelectorAll("[data-space-tab]").forEach(function (tab) {
-        tab.addEventListener("click", function () { selectSpaceTab(tab.getAttribute("data-space-tab")); });
-      });
-      function spaceStarTotal() {
-        var total = 0, who = "";
-        try { var rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); who = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
-        try { if (!who) who = String(localStorage.getItem("henry_bespoke_recipient_name") || localStorage.getItem("henry_bespoke_client_name") || "").trim(); } catch (e) {}
+      var draftTimer = null;
+      function autosaveDraft() {
         try {
-          var map = JSON.parse(localStorage.getItem("henry_student_stars") || "{}");
-          if (map && typeof map === "object") {
-            if (who && map[who] !== undefined) total = parseInt(map[who], 10) || 0;
-            else Object.keys(map).forEach(function (k) { total += parseInt(map[k], 10) || 0; });
-          }
+          var rec = {
+            title: titleEl ? titleEl.value.slice(0, 120) : "",
+            body: bodyEl ? bodyEl.value.slice(0, 4000) : "",
+            updatedAt: new Date().toISOString()
+          };
+          try { localStorage.setItem(NOTE_KEY, JSON.stringify(rec)); } catch (e) {}
+          vaultSet("notes", NOTE_KEY, rec);
         } catch (e) {}
-        if (!total) { try { total = parseInt(String(document.getElementById("clientGlassbarStarTotal").textContent || "0"), 10) || 0; } catch (e) {} }
-        return total;
       }
-      function fillSpaceStars() {
-        var total = spaceStarTotal();
-        var totalEl = document.getElementById("henrySpaceStarTotal");
-        var badgeEl = document.getElementById("henrySpaceBadge");
-        var msgEl = document.getElementById("henrySpaceMessage");
-        if (totalEl) totalEl.textContent = String(total);
-        var isEn = document.documentElement.lang === "en";
-        var badge = total >= 100 ? (isEn ? "🏆 Legend" : "🏆 Huyền thoại") : total >= 50 ? (isEn ? "🌟 Star Learner" : "🌟 Ngôi sao học tập") : total >= 20 ? (isEn ? "🚀 Rising Star" : "🚀 Ngôi sao đang lên") : total >= 1 ? (isEn ? "✨ First Steps" : "✨ Bước đầu tiên") : (isEn ? "💪 Start today" : "💪 Bắt đầu hôm nay");
-        if (badgeEl) badgeEl.textContent = badge;
-        if (msgEl) msgEl.textContent = total > 0
-          ? (isEn ? "Commander: Every star is proof of your daily effort. Keep going — small steps win big goals!" : "Commander: Mỗi ngôi sao là minh chứng cho nỗ lực hằng ngày của em. Cứ tiến lên nhé — từng bước nhỏ sẽ chạm tới mục tiêu lớn!")
-          : (isEn ? "Commander: Your first star is waiting. Open a lesson and give it your best today!" : "Commander: Ngôi sao đầu tiên đang chờ em. Hãy mở một bài học và cố gắng hết mình hôm nay nhé!");
+      function scheduleAutosave() {
+        if (draftTimer) clearTimeout(draftTimer);
+        draftTimer = setTimeout(autosaveDraft, 400);
       }
-      if (fab && drawer && fab.getAttribute("data-space-bound") !== "1") {
-        fab.setAttribute("data-space-bound", "1");
-        fab.addEventListener("click", function () { if (drawer.hidden) { loadPalette(); fillSpaceStars(); } }, true);
-      }
-      window.addEventListener("storage", function (e) {
-        try {
-          if (!e || !e.key) return;
-          if (e.key === "henry_student_stars" || e.key === "henry_users_db") fillSpaceStars();
-          if (e.key === PALETTE_KEY) { applyPalette(String(e.newValue || "")); applySpaceColor(String(e.newValue || "")); }
-        } catch (err) {}
-      });
+      [titleEl, bodyEl].forEach(function (el) { if (el) el.addEventListener("input", scheduleAutosave); });
+      /* Palette/tabs/stars cu da chuyen sang MY SPACE --- */
+
+
       try { renderNotesList(); } catch (e) {}
     })();
   </script>
