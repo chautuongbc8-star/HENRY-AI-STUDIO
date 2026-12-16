@@ -775,7 +775,7 @@ body.clean-client-view:not(.commander-mode) .client-module-bar .order-ready-chip
     body.clean-client-view:not(.commander-mode) .topbar,body.clean-client-view:not(.commander-mode) .bespoke-banner,body.clean-client-view:not(.commander-mode) #recallFab,body.clean-client-view:not(.commander-mode) #recallModal{display:none!important}
     body.clean-client-view:not(.commander-mode) .client-glassbar{display:flex!important;height:52px;min-height:52px;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(255,255,255,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;color:#064e3b;position:sticky;top:0;z-index:1200;flex:0 0 52px}
     .client-glassbar-left{display:flex;align-items:center;gap:10px;min-width:0}
-    .client-glassbar-hello{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .client-glassbar-hello{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:135px;min-width:0;flex:0 1 auto}
     .client-glassbar-badge{display:inline-flex;align-items:center;min-height:22px;padding:3px 10px;border:1px solid #f59e0b;border-radius:999px;background:rgba(245,158,11,.14);color:#92400e;font-size:10px;font-weight:850;white-space:nowrap}
     .client-glassbar-lang{flex:0 0 auto}
     body.clean-client-view:not(.commander-mode) .sidebar{display:flex!important;overflow-y:auto;scrollbar-width:none}
@@ -1508,12 +1508,14 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const prevProfile = henryNormalizeWelcomeProfile(prevWelcomeSession && prevWelcomeSession.welcomeProfile ? prevWelcomeSession.welcomeProfile : {});
       const incomingProfile = henryNormalizeWelcomeProfile(welcomeProfile && typeof welcomeProfile === "object" ? welcomeProfile : {});
       const hasIncomingProfile = Boolean(welcomeProfile && typeof welcomeProfile === "object");
-      const mergedProfile = {
-        name: hasIncomingProfile ? (incomingProfile.name || prevProfile.name || "") : (prevProfile.name || ""),
-        className: hasIncomingProfile ? (incomingProfile.className || prevProfile.className || "") : (prevProfile.className || ""),
-        hobby: hasIncomingProfile ? (incomingProfile.hobby || prevProfile.hobby || "") : (prevProfile.hobby || ""),
-        location: hasIncomingProfile ? (incomingProfile.location || prevProfile.location || "") : (prevProfile.location || "")
-      };
+      /* Live profile must win 100%: neu form da truyen welcomeProfile (ke ca o dang de trong),
+         dung dung gia tri moi nhat, khong fallback prevProfile -> khong giu lai du lieu cu. */
+      const mergedProfile = hasIncomingProfile ? {
+        name: incomingProfile.name || "",
+        className: incomingProfile.className || "",
+        hobby: incomingProfile.hobby || "",
+        location: incomingProfile.location || ""
+      } : prevProfile;
       if (enteredClean) mergedProfile.name = enteredClean.slice(0, 80);
       const welcomeRoleKey = "name";
       const welcomeRoleDetail = hasIncomingProfile ? [mergedProfile.className, mergedProfile.hobby, mergedProfile.location].filter(Boolean).join(" · ").slice(0, 160) : String(roleDetail === undefined || roleDetail === null ? (prevWelcomeSession ? prevWelcomeSession.roleDetail || "" : "") : roleDetail).trim().slice(0, 160);
@@ -1634,12 +1636,14 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         welcomeClass = String(prof.className || (rec && rec.className) || "").trim();
         if (!welcomeClass) { const sess = henryReadActiveSession(); const sp = (sess && sess.welcomeProfile && typeof sess.welcomeProfile === "object") ? sess.welcomeProfile : {}; welcomeClass = String(sp.className || (sess && sess.className) || "").trim(); }
       } catch (e) {}
-      const whoBase = unlockedName || bespokeRecipientName(state) || bespokeGenericHelloName(state.mode, isEn);
-      const who = welcomeClass ? (whoBase + " · " + welcomeClass) : whoBase;
+      const realName = unlockedName || bespokeRecipientName(state) || "";
+      const hasRealName = Boolean(realName);
+      const whoBase = realName || bespokeGenericHelloName(state.mode, isEn);
+      const who = welcomeClass && hasRealName ? (whoBase + " · " + welcomeClass) : whoBase;
       const helloEl = document.getElementById("clientGlassbarHello");
       const badgeEl = document.getElementById("clientGlassbarBadge");
       bar.hidden = !external;
-      if (helloEl) helloEl.textContent = external ? ((isEn ? "Hello, " : "Xin chào, ") + who) : "";
+      if (helloEl) helloEl.textContent = external ? (hasRealName ? ((isEn ? "Hello, " : "Chào, ") + who) : (isEn ? "Welcome..." : "Xin chào...")) : "";
       if (badgeEl) badgeEl.textContent = external ? bespokeBadgeLabel(state) : "";
       if (badgeEl) badgeEl.hidden = !external || !bespokeBadgeLabel(state);
       try { henrySyncClientStars(0); } catch (e) {}
@@ -3276,14 +3280,53 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       } catch (e) {}
       return clean(bespokeRecipientName(state)) || "";
     }
-    function henryVoiceReceptionist(name, role) {
+    function henryVoiceReceptionist(name, profileArg) {
       try {
         if (!("speechSynthesis" in window)) return;
         const isEn = document.documentElement.lang === "en";
-        const who = String(name || "").trim() || (isEn ? "friend" : "bạn");
-        const text = isEn
-          ? "Welcome " + who + " to your private space. Feel free to customize your room colors and keep all your valuable notes inside the Note button at the corner."
-          : "Chào mừng " + who + " đến với không gian riêng tư của mình. Bạn có thể tự chọn sắc màu và lưu giữ mọi ghi chú quý giá trong thẻ Note ngay góc màn hình.";
+        const cleanV = (v) => String(v || "").trim().slice(0, 80);
+        let prof = (profileArg && typeof profileArg === "object") ? profileArg : null;
+        if (!prof) {
+          try { const sess = henryReadActiveSession(); if (sess && sess.welcomeProfile) prof = sess.welcomeProfile; } catch (e) {}
+        }
+        if (!prof) {
+          try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); if (rec && rec.welcomeProfile) prof = rec.welcomeProfile; } catch (e) {}
+        }
+        prof = prof || {};
+        const who = cleanV(name) || cleanV(prof.name) || "";
+        const loc = cleanV(prof.location);
+        const cls = cleanV(prof.className);
+        const hob = cleanV(prof.hobby);
+        let text;
+        if (isEn) {
+          if (who && loc && cls && hob) {
+            text = "Welcome home, " + who + " from " + loc + "! So wonderful to have you back in " + cls + " with your love for " + hob + ".";
+          } else if (who) {
+            const first = "Welcome home, " + who + (loc ? " from " + loc : "") + "!";
+            let second;
+            if (cls && hob) second = "So wonderful to have you back in " + cls + " with your love for " + hob + ".";
+            else if (cls) second = "So wonderful to have you back in " + cls + ".";
+            else if (hob) second = "So glad to have you back with your love for " + hob + ".";
+            else second = "So glad to have you back with us today.";
+            text = first + " " + second;
+          } else {
+            text = "Welcome home! So glad to have you back with us today.";
+          }
+        } else {
+          if (who && loc && cls && hob) {
+            text = "Chào mừng " + who + " từ " + loc + " đã trở về nhà! Chúc bạn có những phút giây trải nghiệm thật vui cùng lớp " + cls + " và niềm đam mê " + hob + " nhé!";
+          } else if (who) {
+            const first = "Chào mừng " + who + (loc ? " từ " + loc : "") + " đã trở về nhà!";
+            let second;
+            if (cls && hob) second = "Chúc bạn có những phút giây trải nghiệm thật vui cùng lớp " + cls + " và niềm đam mê " + hob + " nhé!";
+            else if (cls) second = "Chúc bạn có những phút giây trải nghiệm thật vui cùng lớp " + cls + " nhé!";
+            else if (hob) second = "Chúc bạn có những phút giây trải nghiệm thật vui cùng niềm đam mê " + hob + " nhé!";
+            else second = "Rất vui được đồng hành cùng bạn hôm nay.";
+            text = first + " " + second;
+          } else {
+            text = "Chào mừng bạn đã trở về nhà! Rất vui được đồng hành cùng bạn hôm nay.";
+          }
+        }
         const u = new SpeechSynthesisUtterance(text);
         u.lang = isEn ? "en-US" : "vi-VN"; u.rate = 0.94; u.pitch = 1.02;
         try {
@@ -3311,6 +3354,21 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const hasCode = Boolean((state.code || "").trim());
       const alreadyUnlocked = isClientUnlocked();
       const needsPassword = hasCode && !alreadyUnlocked;
+      /* Live welcome profile (just entered at gate) > saved bespoke recipient.
+         So the in-room title/badges always reflect the newest 4-tab input. */
+      const liveWelcomeProfile = (() => {
+        try {
+          const sess = henryReadActiveSession();
+          if (sess && sess.welcomeProfile && typeof sess.welcomeProfile === "object") return henryNormalizeWelcomeProfile(sess.welcomeProfile);
+        } catch (e) {}
+        try {
+          const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null");
+          if (rec && rec.welcomeProfile && typeof rec.welcomeProfile === "object") return henryNormalizeWelcomeProfile(rec.welcomeProfile);
+        } catch (e) {}
+        return henryNormalizeWelcomeProfile({});
+      })();
+      const liveWelcomeName = liveWelcomeProfile.name && !bespokeNameLooksLikeProgram(liveWelcomeProfile.name) ? liveWelcomeProfile.name : "";
+      const hasLiveWelcome = Boolean(liveWelcomeName);
       const welcomeGateActive = needsPassword || Boolean(window.__henryShowWelcomeGate);
       const showWelcomeGate = welcomeGateActive && Boolean(first);
       document.body.classList.toggle("henry-welcome-gate-active", showWelcomeGate);
@@ -3338,8 +3396,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         <div class="order-ready-body">
         ${showWelcomeGate ? `<h1 class="henry-welcome-title">${isEn ? "Welcome to Henry EduTech" : "Chào mừng đến với Henry EduTech"}</h1>
         <p class="henry-welcome-studio">Your Workspace Studio</p>` : `<p class="order-ready-eyebrow">${bespokeAudienceGroup(state.mode) === "enterprise" ? (isEn ? "Enterprise & Partner Showcase" : "Không gian Đối tác & Trình diễn") : (isEn ? "Personal Learning" : "Học phần Cá nhân hóa")}</p>
-        <h1 class="order-ready-title">${isEn ? "Hello, " : "Xin chào, "}${escapeHtml(who)}</h1>`}
-        ${showWelcomeGate ? "" : `<p class="order-ready-badge">${escapeHtml(meta)}</p>
+        <h1 class="order-ready-title">${hasLiveWelcome ? escapeHtml(isEn ? "Welcome back, " + liveWelcomeName : "Chào mừng trở về, " + liveWelcomeName) : escapeHtml((isEn ? "Hello, " : "Xin chào, ") + who)}</h1>`}
+        ${showWelcomeGate ? "" : `<p class="order-ready-badge">${escapeHtml(hasLiveWelcome ? [liveWelcomeProfile.className ? "🎓 " + liveWelcomeProfile.className : "", liveWelcomeProfile.location ? "📍 " + liveWelcomeProfile.location : "", liveWelcomeProfile.hobby ? "❤️ " + liveWelcomeProfile.hobby : "", meta].filter(Boolean).join(" · ") : meta)}</p>
         ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}`}
         ${welcomeGateActive ? "" : `<p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
         <div class="order-ready-chips">${lockedChipsHtml}</div>`}
@@ -3461,7 +3519,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         document.body.classList.remove("henry-welcome-gate-active");
-        if (speakWelcome) henryVoiceReceptionist(enteredName, getWelcomeRole());
+        if (speakWelcome) henryVoiceReceptionist(enteredName, getWelcomeProfile());
         openModule(target.file);
       };
       content.querySelectorAll("[data-order-open]").forEach(chip => {
@@ -3508,7 +3566,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
         window.__henryShowWelcomeGate = false;
         document.body.classList.remove("henry-welcome-gate-active");
-        henryVoiceReceptionist(enteredName, getWelcomeRole());
+        henryVoiceReceptionist(enteredName, getWelcomeProfile());
         showToast(isEn ? "Welcome home." : "Chào mừng về nhà.");
         window.__henrySuppressAutoLaunch = true;
         renderHome();
