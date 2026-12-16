@@ -1033,11 +1033,12 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 #henryNoteDrawer{position:fixed;right:12px;bottom:120px;z-index:951;width:min(340px,calc(100vw - 32px));padding:12px;border:1px solid #f59e0b;border-radius:14px;background:#ffffff;box-shadow:0 16px 40px rgba(15,23,42,.24)}
 #henryNoteDrawer[hidden]{display:none!important}
 #henryNoteDrawer .henry-note-title{margin:0 0 8px;font-size:13px;font-weight:850;color:#92400e}
-#henryNoteTitle,#henryNoteBody{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;font:inherit;font-size:13px;color:#0f172a;background:#fff}
+#henryNoteTitle,#henryNoteBody{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;font-size:13px;color:#0f172a;background:#fff;transition:border-color .18s ease}#henryNoteTitle:focus,#henryNoteBody:focus{border-color:#00b14f;outline:none}
 #henryNoteBody{min-height:96px;margin-top:8px;resize:vertical}
 .henry-note-actions{display:flex;gap:8px;margin-top:10px}
-#henryNoteSave{flex:1;min-height:38px;border:1px solid #00b14f;border-radius:10px;background:#00b14f;color:#fff;font-weight:850;cursor:pointer}
-#henryNoteDelete{flex:1;min-height:38px;border:1px solid #ef4444;border-radius:10px;background:#ef4444;color:#fff;font-weight:850;cursor:pointer}
+#henryNoteSave{flex:1;height:40px;border:1px solid #00b14f;border-radius:12px;background:#00b14f;color:#fff;font-family:inherit;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(0,177,79,.18);cursor:pointer}
+#henryNoteDelete{flex:1;height:40px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#64748b;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .18s ease,color .18s ease,background-color .18s ease}
+#henryNoteDelete:hover,#henryNoteDelete:active{border-color:#dc2626;color:#dc2626}
 /* ===== Buoc A: bottom clearance + luminous dock + Your Space ===== */
 body.clean-client-view .content,body.client-unlocked .content,body.unlocked .content{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
 .order-ready-body{padding-bottom:26px}
@@ -5814,8 +5815,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     <input id="henryNoteTitle" type="text" maxlength="120" autocomplete="off" placeholder="Tiêu đề">
     <textarea id="henryNoteBody" maxlength="4000" placeholder="Nội dung ghi chú..."></textarea>
     <div class="henry-note-actions">
-      <button id="henryNoteSave" type="button"><span class="lang-vi">✓ Lưu ghi chú</span><span class="lang-en">✓ Save Note</span></button>
-      <button id="henryNoteDelete" type="button"><span class="lang-vi">🗑️ Xóa nháp</span><span class="lang-en">🗑️ Clear Draft</span></button>
+      <button id="henryNoteSave" type="button"><span class="lang-vi">Lưu</span><span class="lang-en">Save</span></button>
+      <button id="henryNoteDelete" type="button"><span class="lang-vi">Xóa</span><span class="lang-en">Del</span></button>
     </div>
     <div class="henry-note-list" id="henryNoteList"></div>
   </div>
@@ -5916,7 +5917,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         if (!list.length) {
           var empty = document.createElement("p");
           empty.className = "henry-space-note";
-          empty.textContent = isEn ? "No saved notes yet. Write above and tap Save Note." : "Chưa có ghi chú nào. Viết nội dung phía trên rồi bấm Lưu ghi chú.";
+          empty.textContent = isEn ? "No saved notes yet. Write above and tap Save." : "Chưa có ghi chú nào. Viết nội dung phía trên rồi bấm Lưu.";
           wrap.appendChild(empty);
           return;
         }
