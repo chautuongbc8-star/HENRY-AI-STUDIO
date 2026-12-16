@@ -435,6 +435,26 @@
     .order-ready-badge { display:inline-block; margin:0; padding:5px 12px; border:1px solid #e2e8f0; border-radius:999px; background:#f8fafc; color:#475569; font-size:11px; font-weight:700; line-height:1.4; }
     .order-ready-note { margin:8px 0 0; color:#64748b; font-size:12px; line-height:1.5; }
     .order-ready-modules-label { margin:16px 0 8px; color:#64748b; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; text-align:left; }
+    .placement-advisor-card { margin:16px 0 0; padding:14px; border:2px solid #f59e0b; border-radius:14px; background:linear-gradient(135deg,#fffbeb 0%,#fff7ed 55%,#ffffff 100%); box-shadow:0 6px 18px rgba(245,158,11,.18); text-align:left; color:#0f172a; }
+    .placement-advisor-card[hidden] { display:none !important; }
+    .placement-advisor-title { margin:0 0 6px; font-size:15px; font-weight:800; line-height:1.35; color:#92400e; }
+    .placement-advisor-desc { margin:0 0 12px; font-size:13px; line-height:1.55; color:#475569; }
+    .placement-advisor-btn { width:100%; min-height:48px; padding:12px 18px; border:0; border-radius:12px; background:linear-gradient(90deg,#f59e0b,#f97316); color:#ffffff; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(249,115,22,.28); }
+    .placement-advisor-btn:active { transform:scale(.99); }
+    .placement-dialog { width:min(480px,calc(100vw - 24px)); max-height:calc(100dvh - 32px); margin:auto; padding:0; border:1px solid #f59e0b; border-radius:16px; background:#ffffff; color:#0f172a; box-shadow:0 24px 60px rgba(15,23,42,.28); overflow:hidden; }
+    .placement-dialog::backdrop { background:rgba(15,23,42,.55); }
+    .placement-dialog-panel { max-height:calc(100dvh - 32px); overflow-y:auto; padding:18px; }
+    .placement-dialog-title { margin:0 0 4px; font-size:17px; font-weight:800; line-height:1.35; color:#92400e; }
+    .placement-dialog-sub { margin:0 0 14px; font-size:13px; line-height:1.55; color:#64748b; }
+    .placement-q { margin:0 0 14px; }
+    .placement-q legend { margin-bottom:8px; font-size:13px; font-weight:800; color:#0f172a; }
+    .placement-opt { display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; padding:10px 12px; border:1px solid #e2e8f0; border-radius:12px; background:#ffffff; font-size:13px; line-height:1.45; cursor:pointer; }
+    .placement-opt input { flex:0 0 auto; margin-top:2px; accent-color:#f97316; }
+    .placement-actions { display:flex; gap:8px; margin-top:16px; }
+    .placement-actions .button { flex:1; justify-content:center; }
+    .placement-result { margin-top:4px; padding:14px; border:2px solid #f59e0b; border-radius:14px; background:#fffbeb; text-align:center; }
+    .placement-result-name { margin:0 0 6px; font-size:16px; font-weight:800; color:#92400e; }
+    .placement-result-desc { margin:0 0 12px; font-size:13px; line-height:1.55; color:#475569; }
     .order-ready-chips { display:flex; flex-direction:column; gap:8px; }
     .order-module-row { display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:10px 14px; border:1px solid #e2e8f0; border-radius:14px; background:#ffffff; color:#0f172a; font:inherit; font-size:14px; font-weight:700; text-align:left; cursor:pointer; }
     .order-module-row:hover:not(:disabled) { border-color:#a7f3d0; background:#f8faff; box-shadow:0 4px 14px rgba(5,150,105,0.10); }
@@ -1297,6 +1317,13 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         </div>
       </div>
       <div class="presentation-frame vault-preview-frame" id="vaultPreviewFrame"></div>
+    </div>
+  </dialog>
+  <dialog class="placement-dialog" id="placementAdvisorDialog" aria-labelledby="placementAdvisorTitle">
+    <div class="placement-dialog-panel">
+      <h2 class="placement-dialog-title" id="placementAdvisorTitle"></h2>
+      <p class="placement-dialog-sub" id="placementAdvisorSub"></p>
+      <form id="placementAdvisorForm" novalidate></form>
     </div>
   </dialog>
   <script>
@@ -3395,7 +3422,12 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         <h1 class="order-ready-title">${hasLiveWelcome ? escapeHtml(isEn ? "Welcome back, " + liveWelcomeName : "Chào mừng trở về, " + liveWelcomeName) : escapeHtml((isEn ? "Hello, " : "Xin chào, ") + who)}</h1>`}
         ${showWelcomeGate ? "" : `<p class="order-ready-badge">${escapeHtml(hasLiveWelcome ? [liveWelcomeProfile.className ? "🎓 " + liveWelcomeProfile.className : "", liveWelcomeProfile.location ? "📍 " + liveWelcomeProfile.location : "", liveWelcomeProfile.hobby ? "❤️ " + liveWelcomeProfile.hobby : "", meta].filter(Boolean).join(" · ") : meta)}</p>
         ${state.note ? `<p class="order-ready-note">${escapeHtml(state.note)}</p>` : ""}`}
-        ${welcomeGateActive ? "" : `<p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
+        ${welcomeGateActive ? "" : `<div class="placement-advisor-card" id="placementAdvisorCard"${liveWelcomeProfile.className ? " hidden" : ""}>
+          <h2 class="placement-advisor-title">${isEn ? "🎯 Placement Test & Combo Advisor" : "🎯 Kiểm Tra Đầu Vào & Tư Vấn Lộ Trình"}</h2>
+          <p class="placement-advisor-desc">${isEn ? "No class assigned yet — take a quick 3-minute placement check to get your tailored study combo." : "Bạn chưa có lớp xếp sẵn — hoàn thành bài test nhanh 3 phút để nhận tư vấn và chọn Combo học phù hợp nhất."}</p>
+          <button type="button" class="placement-advisor-btn" id="placementAdvisorBtn">${isEn ? "Start Placement Test →" : "Bắt đầu Test Đầu Vào →"}</button>
+        </div>
+        <p class="order-ready-modules-label">${isEn ? "Included modules" : "Học phần được cấp"}</p>
         <div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
           <div class="henry-welcome-roles" role="group" aria-label="${isEn ? "Your profile" : "Hồ sơ của bạn"}">
@@ -3422,6 +3454,62 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       if (glassbarEl) glassbarEl.hidden = true;
       const form = document.getElementById("orderUnlockForm");
       bindPasswordEyeToggles(content);
+      /* Placement Test & Combo Advisor Card: chỉ hiện khi chưa xếp lớp (className trống).
+         Đã có lớp (vd SIM ENGLISH 01) -> hidden tuyệt đối, vào thẳng 4 thẻ Tứ Quý sạch sẽ. */
+      const placementCardEl = document.getElementById("placementAdvisorCard");
+      if (placementCardEl) placementCardEl.hidden = Boolean(liveWelcomeProfile.className);
+      const placementDialogEl = document.getElementById("placementAdvisorDialog");
+      const placementFormEl = document.getElementById("placementAdvisorForm");
+      const placementQuestions = [
+        { key: "goal", vi: "1 · Mục tiêu chính của bạn là gì?", en: "1 · What is your main goal?", options: [
+          { value: "survival", vi: "Giao tiếp sinh tồn hằng ngày (đi lại, mua sắm, hỏi đường)", en: "Everyday survival communication (travel, shopping, directions)" },
+          { value: "speaking", vi: "Nói tự nhiên, phản xạ nhanh như người bản xứ", en: "Speak naturally with fast, fluent reflexes" },
+          { value: "foundation", vi: "Xây nền tảng vững từ đầu (phát âm, từ vựng, ngữ pháp cốt lõi)", en: "Build a solid foundation from scratch (pronunciation, vocabulary, core grammar)" } ] },
+        { key: "speaking", vi: "2 · Khi nói tiếng Anh, bạn thường thế nào?", en: "2 · When you speak English, how do you usually feel?", options: [
+          { value: "low", vi: "Còn ngập ngừng, phải dịch trong đầu mới dám nói", en: "I hesitate and translate in my head before speaking" },
+          { value: "mid", vi: "Nói được câu đơn giản, hay khựng khi đổi ý", en: "I can say simple sentences but pause when switching ideas" },
+          { value: "high", vi: "Nói khá trôi chảy, muốn nâng chuẩn & tốc độ", en: "I speak fairly fluently and want higher precision & speed" } ] },
+        { key: "pace", vi: "3 · Nhịp học bạn muốn duy trì?", en: "3 · What study pace fits you best?", options: [
+          { value: "daily21", vi: "15–20 phút mỗi ngày — đều đặn trong 21 ngày", en: "15–20 minutes a day — consistent for 21 days" },
+          { value: "intensive", vi: "Học sâu mỗi tuần, ưu tiên tốc độ phản xạ", en: "Deep weekly sessions focused on speaking reflex" },
+          { value: "stepbystep", vi: "Chậm rãi theo lộ trình, chắc từng bước", en: "A calm step-by-step roadmap, mastering each level" } ] }
+      ];
+      const placementCombos = {
+        survival21: { name: isEn ? "Survival 21 Combo — 21-Day Survival" : "Combo Survival 21 — Sinh Tồn 21 Ngày", desc: isEn ? "21 days, 15–20 minutes a day: instant survival phrases with fast-paced flashcards and chunk dictation for natural listening–speaking reflexes." : "21 ngày, mỗi ngày 15–20 phút: cụm sinh tồn dùng ngay kèm Flashcard nhịp nhanh và Dictation theo cụm để phản xạ nghe–nói tự nhiên." },
+        speakisking: { name: isEn ? "Speak is King Combo" : "Combo Speak is King — Nói Là Vua", desc: isEn ? "Speaking-first intensive training: shadowing, instant dictation and live reflex drills to make your English fast, accurate and confident." : "Luyện phản xạ chuyên sâu: shadowing, dictation tức thì và luyện nói trực tiếp để tiếng Anh nhanh, chuẩn và tự tin." },
+        foundation: { name: isEn ? "Foundation Roadmap — Solid Core Path" : "Lộ trình nền tảng — Foundation Roadmap", desc: isEn ? "A step-by-step core roadmap: pronunciation, high-frequency vocabulary and essential grammar — steady progress, level by level." : "Lộ trình cốt lõi từng bước: phát âm, từ vựng tần suất cao và ngữ pháp thiết yếu — tiến bộ vững chắc, chắc từng cấp độ." }
+      };
+      const renderPlacementAdvisor = () => {
+        if (!placementDialogEl || !placementFormEl) return;
+        const titleEl = document.getElementById("placementAdvisorTitle");
+        const subEl = document.getElementById("placementAdvisorSub");
+        if (titleEl) titleEl.textContent = isEn ? "🎯 Placement Test & Combo Advisor" : "🎯 Đánh Giá Năng Lực & Gợi Ý Combo Học";
+        if (subEl) subEl.textContent = isEn ? "Answer 3 quick questions about your goals & speaking reflex — your best-fit combo appears instantly." : "Trả lời nhanh 3 câu hỏi về mục tiêu & phản xạ giao tiếp — Combo phù hợp nhất sẽ hiện ngay.";
+        placementFormEl.innerHTML = placementQuestions.map(q => `<fieldset class="placement-q"><legend>${isEn ? q.en : q.vi}</legend>` + q.options.map(o => `<label class="placement-opt"><input type="radio" name="placement-${q.key}" value="${o.value}"><span>${isEn ? o.en : o.vi}</span></label>`).join("") + `</fieldset>`).join("") + `<p class="placement-advisor-desc" id="placementAdvisorMsg" role="alert"></p><div class="placement-actions"><button type="button" class="button" id="placementCancelBtn">${isEn ? "Cancel" : "Hủy"}</button><button type="submit" class="button button-primary">${isEn ? "See My Combo →" : "Xem Combo Của Tôi →"}</button></div>`;
+        placementFormEl.onsubmit = (event) => {
+          event.preventDefault();
+          const pick = (key) => { const el = placementFormEl.querySelector(`input[name="placement-${key}"]:checked`); return el ? el.value : ""; };
+          const answers = { goal: pick("goal"), speaking: pick("speaking"), pace: pick("pace") };
+          const msgEl = placementFormEl.querySelector("#placementAdvisorMsg");
+          if (!answers.goal || !answers.speaking || !answers.pace) { if (msgEl) msgEl.textContent = isEn ? "Please answer all 3 questions." : "Vui lòng trả lời đủ 3 câu hỏi."; return; }
+          let comboKey = "foundation";
+          if (answers.goal === "speaking" || answers.speaking === "high" || answers.pace === "intensive") comboKey = "speakisking";
+          else if (answers.goal === "survival" || answers.pace === "daily21") comboKey = "survival21";
+          const combo = placementCombos[comboKey];
+          const result = { answers, comboKey, comboName: combo.name, className: liveWelcomeProfile.className || "", savedAt: new Date().toISOString() };
+          try { localStorage.setItem("henry_placement_result", JSON.stringify(result)); henrySaveActiveSession({ placementResult: result }); } catch (e) {}
+          try { if (window.HenryVault && HenryVault.set) { HenryVault.set("session", "henry_placement_result", result).catch(function () {}); HenryVault.set("session", "henry_placement_combo", comboKey).catch(function () {}); } } catch (e) {}
+          placementFormEl.innerHTML = `<div class="placement-result"><p class="placement-result-name">${escapeHtml(combo.name)}</p><p class="placement-result-desc">${escapeHtml(combo.desc)}</p><div class="placement-actions"><button type="button" class="button" id="placementRetakeBtn">${isEn ? "Retake" : "Làm lại"}</button><button type="button" class="button button-primary" id="placementCloseBtn">${isEn ? "Got it!" : "Đã hiểu!"}</button></div></div>`;
+          placementFormEl.querySelector("#placementCloseBtn").addEventListener("click", () => { try { placementDialogEl.close(); } catch (e) {} });
+          placementFormEl.querySelector("#placementRetakeBtn").addEventListener("click", () => renderPlacementAdvisor());
+          showToast(isEn ? "Your combo recommendation has been saved." : "Đã lưu gợi ý Combo học của bạn.");
+        };
+        const cancelBtn = placementFormEl.querySelector("#placementCancelBtn");
+        if (cancelBtn) cancelBtn.addEventListener("click", () => { try { placementDialogEl.close(); } catch (e) {} });
+      };
+      const placementBtnEl = document.getElementById("placementAdvisorBtn");
+      if (placementBtnEl) bindInstantTap(placementBtnEl, () => { renderPlacementAdvisor(); if (placementDialogEl && !placementDialogEl.open) { try { placementDialogEl.showModal(); } catch (e) { placementDialogEl.setAttribute("open", ""); } } });
+      if (placementDialogEl) placementDialogEl.addEventListener("click", (event) => { if (event.target === event.currentTarget) { try { placementDialogEl.close(); } catch (e) {} } });
       const codeInputEl = document.getElementById("orderUnlockCode");
       if (codeInputEl) codeInputEl.addEventListener("input", () => { const m = document.getElementById("orderUnlockMsg"); if (m) m.textContent = ""; const lb = document.getElementById("orderReadyLaunch"); if (lb) lb.classList.toggle("is-ready", expectedUnlockCodes(state).includes((codeInputEl.value || "").trim())); });
       const welcomeProfileKeys = ["name", "className", "hobby", "location"];
