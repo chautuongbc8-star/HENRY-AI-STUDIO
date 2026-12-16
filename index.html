@@ -1135,6 +1135,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
         <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-hello" id="clientGlassbarHello"></span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
+        <button type="button" id="henryCheckInOutBtn" class="henry-check-in-out" style="height:38px; min-height:38px; font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px; background:#f97316; color:#fff; border:none; margin-left:8px;">Check-in</button>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
       <header class="topbar">
@@ -5755,5 +5756,91 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
       selfTest();
     })();
   </script>
+<script>
+(function () {
+  const checkBtn = document.getElementById('henryCheckInOutBtn');
+  if (!checkBtn) return;
+
+  function readSession() {
+    try {
+      const rec = henryReadActiveSession();
+      return rec || {};
+    } catch (e) { return {}; }
+  }
+
+  function writeSession(patch) {
+    try {
+      const base = readSession();
+      const rec = Object.assign({}, base, patch);
+      localStorage.setItem('henry_active_session', JSON.stringify(rec));
+      if (window.HenryVault && HenryVault.set) {
+        HenryVault.set('session', 'henry_active_session', rec).catch(function(){});
+      }
+      return rec;
+    } catch (e) {}
+  }
+
+  function renderCheckBtn(session) {
+    const checked = session && session.checkedIn === true;
+    if (checked) {
+      checkBtn.textContent = 'Check-out';
+      checkBtn.style.background = '#f59e0b';
+      checkBtn.style.borderColor = '#f97316';
+    } else {
+      checkBtn.textContent = 'Check-in';
+      checkBtn.style.background = '#f97316';
+      checkBtn.style.borderColor = '#f97316';
+    }
+  }
+
+  function focusWelcomeName() {
+    const input = document.getElementById('orderUnlockName');
+    if (input) input.focus();
+  }
+
+  function goToWelcomeGate() {
+    document.body.classList.add('henry-welcome-gate-active');
+    const note = document.getElementById('henryNoteFab');
+    if (note) note.style.display = 'none';
+    renderCheckBtn(readSession());
+  }
+
+  checkBtn.addEventListener('click', function () {
+    const session = readSession();
+    if (session.checkedIn === true) {
+      session.checkedIn = false;
+      session.lastCheckOut = new Date().toISOString();
+      const rec = writeSession(session);
+      const name = rec.name || rec.recipientName || 'bạn';
+      const isEn = document.documentElement.lang === 'en';
+      try {
+        if ('speechSynthesis' in window) {
+          const who = String(name || '').trim() || (isEn ? 'friend' : 'bạn');
+          const text = isEn
+            ? 'Thank you for visiting Henry EduTech, ' + who + '. See you again soon!'
+            : 'Cảm ơn ' + who + ' đã đồng hành cùng Henry EduTech. Hẹn sớm gặp lại bạn!';
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = isEn ? 'en-US' : 'vi-VN';
+          u.rate = 0.94;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+      goToWelcomeGate();
+    } else {
+      session.checkedIn = true;
+      delete session.lastCheckOut;
+      const rec = writeSession(session);
+      renderCheckBtn(session);
+      focusWelcomeName();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const s = readSession();
+    renderCheckBtn(s);
+  });
+})();
+</script>
 </body>
 </html>
