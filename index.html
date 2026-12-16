@@ -1540,6 +1540,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       return { name: clean(p.name), className: clean(p.className), hobby: clean(p.hobby), location: clean(p.location) };
     }
     function persistUnlockedClientUser(state, enteredName, openedModule, welcomeRole, roleDetail, welcomeProfile) {
+      window.__henryBootGateLocked = false; /* reached only after a fresh successful Check-in in this load */
       const enteredClean = bespokeNameLooksLikeProgram(enteredName || "") ? "" : String(enteredName || "").trim();
       const prevWelcomeSession = (() => { try { const r = JSON.parse(localStorage.getItem("henry_active_session") || "null"); if (r && (r.welcomeProfile || r.welcomeRole)) return r; } catch (e) {} try { const r2 = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); if (r2 && (r2.welcomeProfile || r2.welcomeRole)) return r2; } catch (e) {} return null; })();
       const prevProfile = henryNormalizeWelcomeProfile(prevWelcomeSession && prevWelcomeSession.welcomeProfile ? prevWelcomeSession.welcomeProfile : {});
@@ -1595,7 +1596,21 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     function henryClearActiveSession() {
       try { localStorage.removeItem("henry_active_session"); } catch (e) {}
     }
+    /* Welcome Gate mandatory on every page load: in-memory boot lock only (never persisted).
+       HenryVault/localStorage stay intact for profile prefill, but are ignored for unlock until a fresh Check-in in this load. */
+    window.__henryBootGateLocked = false;
+    function henryBootGateActive() {
+      if (!window.__henryBootGateLocked) return false;
+      try {
+        if (isCommanderAdmin() || bespokePreviewActive) return false;
+        const st = readBespokeState();
+        if (!st || st.mode === "commander") return false;
+      } catch (e) { return false; }
+      return true;
+    }
+    function henryClearBootGateLock() { window.__henryBootGateLocked = false; }
     function isClientUnlocked() {
+      if (henryBootGateActive()) return false;
       try { if (sessionStorage.getItem("henry_bespoke_unlocked") === "1") return true; } catch (e) {}
       try {
         const rec = henryReadActiveSession();
@@ -3226,6 +3241,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         const entered = (document.getElementById("gateUnlockCode").value || "").trim();
         const msg = document.getElementById("gateMsg");
         if (expectedUnlockCodes(state).includes(entered)) {
+          window.__henryBootGateLocked = false;
           try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); } catch (e) {}
           try { henrySaveActiveSession({ mode: state.mode || "", name: cleanName || "", recipientName: cleanName || "" }); } catch (e) {}
           showToast(document.documentElement.lang === "en" ? "Access unlocked." : "Đã mở khóa truy cập.");
@@ -3382,7 +3398,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const first = entries[0] || null;
       const hasCode = Boolean((state.code || "").trim());
       const alreadyUnlocked = isClientUnlocked();
-      const needsPassword = hasCode && !alreadyUnlocked;
+      const needsPassword = (hasCode || henryBootGateActive()) && !alreadyUnlocked;
       /* Live welcome profile (just entered at gate) > saved bespoke recipient.
          So the in-room title/badges always reflect the newest 4-tab input. */
       const liveWelcomeProfile = (() => {
@@ -5580,6 +5596,11 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     const rootCommanderBtn = document.getElementById("rootCommanderBtn");
     if (rootCommanderBtn) rootCommanderBtn.addEventListener("click", requestCommanderReturn);
     henryInitWebViewEscape();
+    try {
+      const bootState = readBespokeState();
+      window.__henryBootGateLocked = Boolean(bootState && bootState.mode !== "commander" && !bespokePreviewActive && !isCommanderAdmin());
+      if (window.__henryBootGateLocked) window.__henryShowWelcomeGate = true;
+    } catch (e) { window.__henryBootGateLocked = false; }
     henrySyncClientGate();
     try { henrySyncPearlDock(); } catch (e) {}
     try {
