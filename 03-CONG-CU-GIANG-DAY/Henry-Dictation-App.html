@@ -84,6 +84,8 @@ header .header-inner{padding:6px 12px!important;gap:8px!important;flex-wrap:nowr
 #lessonTitle{min-width:0}
 #lessonSelect{max-width:min(170px,38vw)}
 </style>
+<script>(function(){try{if(window.self!==window.top||new URLSearchParams(location.search).get('embed')==='1'){document.documentElement.classList.add('is-embedded');}}catch(e){document.documentElement.classList.add('is-embedded');}})();</script>
+<style>html.is-embedded header,html.is-embedded .header-inner{display:none!important;}html.is-embedded body{padding-top:6px!important;}</style>
 </head><body>
 <header><div class="header-inner">
 <div class="title-group">
@@ -205,5 +207,66 @@ try{const sm=localStorage.getItem(MODEL_KEY);if(sm)console.info('ElevenLabs mode
 renderSelect();render();document.addEventListener('DOMContentLoaded',function(){try{renderSelect();render();}catch(e){}});if(document.readyState!=='loading'){try{renderSelect();render();}catch(e){}}applyStaticLang();setStatus(T.ready(),'');
 const mo=new MutationObserver(()=>{if(document.documentElement.lang!==applyStaticLang._l){applyStaticLang._l=document.documentElement.lang;applyStaticLang();}});mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 </script>
+<script>(function(){
+  function pickDignifiedVoice(isVi){
+    var voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : new Array();
+    if(!voices || !voices.length) return null;
+    var langPrefix = isVi ? 'vi' : 'en';
+    var pool = voices.filter(function(v){ return (v.lang || '').toLowerCase().indexOf(langPrefix) === 0; });
+    if(!pool.length) return null;
+    var preferred = pool.find(function(v){ return /natural|online|google|enhanced|daniel|arthur|david|guy|aria|jenny|hoaimy|namminh/i.test(v.name); });
+    return preferred || pool.at(0);
+  }
+  function speakWelcomeDignified(){
+    if(!('speechSynthesis' in window)) return;
+    var el = document.getElementById('speakingText');
+    if(!el) return;
+    var raw = (el.innerText || el.textContent || '').replace(/\s+/g,' ').trim();
+    if(!raw) return;
+    var isVi = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(raw);
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    var utter = new SpeechSynthesisUtterance(raw);
+    utter.lang = isVi ? 'vi-VN' : 'en-US';
+    var v = pickDignifiedVoice(isVi);
+    if(v) utter.voice = v;
+    utter.rate = 0.92;
+    utter.pitch = 1.02;
+    utter.volume = 1.0;
+    window.speechSynthesis.speak(utter);
+  }
+  function wireWelcomeVoice(){
+    var btn = document.getElementById('playVoiceBtn');
+    var box = document.getElementById('speakingText');
+    if(btn){
+      btn.classList.remove('hidden');
+      btn.textContent = '🔊 Listen';
+      btn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); speakWelcomeDignified(); };
+    }
+    if(box){
+      box.style.cursor = 'pointer';
+      box.title = 'Tap to listen';
+      box.addEventListener('click', function(){ speakWelcomeDignified(); });
+    }
+    var greeted = false;
+    function greetOnce(){
+      if(greeted) return;
+      greeted = true;
+      setTimeout(speakWelcomeDignified, 220);
+    }
+    if(window.speechSynthesis){
+      window.speechSynthesis.onvoiceschanged = function(){};
+    }
+    greetOnce();
+    document.addEventListener('pointerdown', function unlock(){
+      speakWelcomeDignified();
+      document.removeEventListener('pointerdown', unlock);
+    }, { once: true });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', wireWelcomeVoice);
+  } else {
+    wireWelcomeVoice();
+  }
+})();</script>
 </body>
 </html>
