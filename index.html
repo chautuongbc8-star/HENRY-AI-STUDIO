@@ -3357,63 +3357,36 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       return clean(bespokeRecipientName(state)) || "";
     }
     function henryWelcomeGreetingSentences(name, profileArg) {
-      try {
-        const isEn = document.documentElement.lang === "en";
-        /* Chuẩn hóa khoảng trắng + dấu phẩy quanh name/location/className để
-           không bao giờ dính chữ (vd "Nha Trang,Việt Nam" -> "Nha Trang, Việt Nam")
-           và không dính dấu câu thừa ở đầu/cuối trị khi ghép câu. */
-        const cleanV = (v) => String(v || "")
-          .replace(/\s+/g, " ")
-          .replace(/\s*,\s*/g, ", ")
-          .trim()
-          .slice(0, 80)
-          .replace(/^[\s,;:.]+|[\s,;:.]+$/g, "")
-          .trim();
-        let prof = (profileArg && typeof profileArg === "object") ? profileArg : null;
-        if (!prof) {
-          try { const sess = henryReadActiveSession(); if (sess && sess.welcomeProfile) prof = sess.welcomeProfile; } catch (e) {}
-        }
-        if (!prof) {
-          try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); if (rec && rec.welcomeProfile) prof = rec.welcomeProfile; } catch (e) {}
-        }
-        prof = prof || {};
-        const who = cleanV(name) || cleanV(prof.name) || "";
-        const loc = cleanV(prof.location);
-        const cls = cleanV(prof.className);
-        const closing = isEn ? "Welcome to Henry EduTech!" : "Chào mừng bạn, đến với Henry EduTech!";
-        if (!who) return [closing];
-        if (isEn) {
-          if (loc && cls) {
-            return ["Welcome aboard, " + who + ", all the way from " + loc + "! It is truly wonderful to have you in " + cls + " today.", closing];
-          } else if (cls) {
-            return ["Welcome aboard, " + who + "! It is truly wonderful to have you in " + cls + " today.", closing];
-          } else if (loc) {
-            return ["Welcome aboard, " + who + ", all the way from " + loc + "!", closing];
-          } else {
-            return ["Welcome aboard, " + who + "! It is wonderful to have you with us today.", closing];
-          }
-        }
-        let first;
-        if (loc && cls) {
-          first = "Chào mừng, " + who + ", đến từ, " + loc + ", đã đến với lớp, " + cls + ".";
-        } else if (cls) {
-          first = "Chào mừng, " + who + ", đã đến với lớp, " + cls + ".";
-        } else if (loc) {
-          first = "Chào mừng, " + who + ", đến từ, " + loc + ".";
-        } else {
-          first = "Chào mừng, " + who + ".";
-        }
-        return [first, closing];
-      } catch (e) {
-        try { return [document.documentElement.lang === "en" ? "Welcome to Henry EduTech!" : "Chào mừng bạn, đến với Henry EduTech!"]; } catch (e2) { return ["Chào mừng bạn, đến với Henry EduTech!"]; }
-      }
+  try {
+    const isEn = document.documentElement.lang === "en";
+    const prof = profileArg || (typeof window.henryGetProfile === "function" ? window.henryGetProfile() : {}) || {};
+    const who = String(name || prof.name || prof.fullName || "").trim();
+    const loc = String(prof.location || prof.province || prof.city || "").trim();
+    const cls = String(prof.className || prof.grade || prof.role || "").trim();
+    if (!who) return [isEn ? "Welcome to Henry EduTech." : "Ch?o m?ng b?n ??n v?i Henry EduTech."];
+    if (isEn) {
+      if (loc && cls) return ["Welcome " + who + " from " + loc + " to class " + cls + "."];
+      if (cls) return ["Welcome " + who + " to class " + cls + "."];
+      if (loc) return ["Welcome " + who + " from " + loc + " to Henry EduTech."];
+      return ["Welcome " + who + " to Henry EduTech."];
+    } else {
+      if (loc && cls) return ["Ch?o m?ng " + who + " ??n t? " + loc + ", m?i b?n v?o l?p " + cls + "."];
+      if (cls) return ["Ch?o m?ng " + who + ", m?i b?n v?o l?p " + cls + "."];
+      if (loc) return ["Ch?o m?ng " + who + " ??n t? " + loc + " ??n v?i Henry EduTech."];
+      return ["Ch?o m?ng " + who + " ??n v?i Henry EduTech."];
     }
-    function henryWelcomeGreetingText(name, profileArg) {
+  } catch (e) {
+    return [document.documentElement.lang === "en" ? "Welcome to Henry EduTech." : "Ch?o m?ng b?n ??n v?i Henry EduTech."];
+  }
+}
+function henryWelcomeGreetingText(name, profileArg) {
       return henryWelcomeGreetingSentences(name, profileArg).join(" ");
     }
     function henryVoiceReceptionist(name, profileArg) {
       try {
-        if (window.hasPlayedWelcomeGreeting) return;
+        if (window.hasPlayedWelcomeGreeting || sessionStorage.getItem("henry_welcomed_once") === "1") return;
+    window.hasPlayedWelcomeGreeting = true;
+    try { sessionStorage.setItem("henry_welcomed_once", "1"); } catch (e) {}
         if (!("speechSynthesis" in window)) return;
         const isEn = document.documentElement.lang === "en";
         const sentences = henryWelcomeGreetingSentences(name, profileArg).filter(Boolean);
@@ -3452,8 +3425,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         } catch (e) {}
         /* Hủy câu cũ đang kẹt/chồng tiếng trước khi đọc lời chào mới. */
         try { window.speechSynthesis.cancel(); } catch (e) {}
-        const rate = isEn ? 0.92 : 0.94;
-        const pitch = isEn ? 1.06 : 1.04;
+        const rate = 0.92;
+        const pitch = 1.02;
         /* 2 câu nối tiếp: speak() lần lượt vào queue nên ngắt hơi tự nhiên sau dấu chấm. */
         sentences.forEach((sentence) => {
           const u = new SpeechSynthesisUtterance(sentence);
@@ -5829,239 +5802,33 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
   </div>
   <script>
     (function henrySessionBackDockNoteInit() {
-      var FRAME_ALLOW = "microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *";
-      function enforceFrameAllow(root) {
-        try {
-          (root || document).querySelectorAll("iframe").forEach(function (fr) {
-            try { fr.setAttribute("allow", FRAME_ALLOW); } catch (e) {}
-          });
-        } catch (e) {}
+  var backBtn = document.getElementById("henryStudioBackBtn") || document.querySelector("[data-henry-back], .henry-back-btn");
+  if (backBtn && backBtn.dataset.bound3Step !== "1") {
+    backBtn.dataset.bound3Step = "1";
+    var clone = backBtn.cloneNode(true);
+    backBtn.parentNode.replaceChild(clone, backBtn);
+    clone.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var activeModule = document.querySelector(".henry-module-overlay.active, .henry-pillar-view.active, #henryModuleFrameWrap:not(.hidden), [data-henry-active-module='1']");
+      var gateEl = document.getElementById("henryWelcomeGate") || document.querySelector(".henry-welcome-gate");
+      var isGateVisible = gateEl && !gateEl.classList.contains("hidden") && gateEl.style.display !== "none";
+      if (activeModule) {
+        try { if (typeof window.henryCloseActiveModule === "function") window.henryCloseActiveModule(); } catch (e) {}
+        activeModule.classList.remove("active");
+        if (activeModule.id === "henryModuleFrameWrap") activeModule.classList.add("hidden");
+        if (typeof renderHome === "function") renderHome();
+        return;
       }
-      enforceFrameAllow(document);
-      try {
-        new MutationObserver(function (muts) {
-          muts.forEach(function (m) {
-            m.addedNodes.forEach(function (n) {
-              if (n.nodeType !== 1) return;
-              if (String(n.tagName).toLowerCase() === "iframe") {
-                try { n.setAttribute("allow", FRAME_ALLOW); } catch (e) {}
-              }
-              enforceFrameAllow(n);
-            });
-          });
-        }).observe(document.documentElement, { childList: true, subtree: true });
-      } catch (e) {}
-      var backBtn = document.getElementById("henryStudentBackBtn");
-      if (backBtn && backBtn.dataset.bound !== "1") {
-        backBtn.dataset.bound = "1";
-        backBtn.addEventListener("click", function () {
-          window.__henrySuppressAutoLaunch = true;
-          var isWelcomeGate = document.body.classList.contains("henry-welcome-gate-active") || Boolean(window.__henryShowWelcomeGate);
-          if (isWelcomeGate) {
-            if (window.history.length > 1) window.history.back();
-            window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; }, 0);
-            return;
-          }
-          var inModule = (typeof activeView !== "undefined" && activeView === "module");
-          if (inModule) {
-            window.__henryShowWelcomeGate = false;
-            try { if (typeof renderHome === "function") renderHome(); } catch (e) {}
-            try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
-            try { window.scrollTo(0, 0); } catch (e) {}
-            window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; }, 0);
-            return;
-          }
-          try { var rec = JSON.parse(localStorage.getItem("henry_active_session") || "null"); var sess = false; try { sess = sessionStorage.getItem("henry_bespoke_unlocked") === "1"; } catch (e) {} if ((sess || (rec && rec.unlocked === true)) && !(rec && rec.mode === "commander")) window.__henryShowWelcomeGate = true; } catch (e) {}
-          try { if (typeof renderHome === "function") renderHome(); } catch (e) {}
-          try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
-          try { window.scrollTo(0, 0); } catch (e) {}
-          window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; }, 0);
-        });
+      if (!isGateVisible) {
+        window.__henryShowWelcomeGate = true;
+        if (typeof renderHome === "function") renderHome();
+        return;
       }
-      var NOTE_KEY = "henry_personal_note";
-      var NOTES_LIST_KEY = "henry_personal_notes_list";
-      var editingNoteId = "";
-      var fab = document.getElementById("henryNoteFab");
-      var drawer = document.getElementById("henryNoteDrawer");
-      var titleEl = document.getElementById("henryNoteTitle");
-      var bodyEl = document.getElementById("henryNoteBody");
-      var saveBtn = document.getElementById("henryNoteSave");
-      var clearBtn = document.getElementById("henryNoteClear");
-      function loadNote() {
-        try {
-          var raw = localStorage.getItem(NOTE_KEY);
-          if (!raw) return { title: "", body: "" };
-          var rec = JSON.parse(raw);
-          return {
-            title: rec && typeof rec.title === "string" ? rec.title : "",
-            body: rec && typeof rec.body === "string" ? rec.body : ""
-          };
-        } catch (e) { return { title: "", body: "" }; }
-      }
-      function fillNote() {
-        var rec = loadNote();
-        if (titleEl) titleEl.value = rec.title;
-        if (bodyEl) bodyEl.value = rec.body;
-      }
-      function loadNotesList() {
-        try {
-          var raw = localStorage.getItem(NOTES_LIST_KEY);
-          if (!raw) return [];
-          var arr = JSON.parse(raw);
-          return Array.isArray(arr) ? arr.filter(function (n) { return n && typeof n === "object"; }) : [];
-        } catch (e) { return []; }
-      }
-      function saveNotesList(list, latest) {
-        var safe = (Array.isArray(list) ? list : []).slice(0, 200);
-        try { localStorage.setItem(NOTES_LIST_KEY, JSON.stringify(safe)); } catch (e) {}
-        if (latest) { try { localStorage.setItem(NOTE_KEY, JSON.stringify(latest)); } catch (e) {} }
-        vaultSet("notes", NOTES_LIST_KEY, safe);
-        if (latest) vaultSet("notes", NOTE_KEY, latest);
-        return safe;
-      }
-      function migrateNotesList() {
-        var list = loadNotesList();
-        if (list.length) return list;
-        try {
-          var rec = loadNote();
-          if (rec.title.trim() || rec.body.trim()) { list = [{ id: "note-" + Date.now(), title: rec.title, body: rec.body, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }]; saveNotesList(list); }
-        } catch (e) {}
-        return list;
-      }
-      function fmtNoteTime(iso) {
-        try { var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleString(document.documentElement.lang === "en" ? "en-US" : "vi-VN"); } catch (e) { return ""; }
-      }
-      function renderNotesList() {
-        var wrap = document.getElementById("henryNoteList");
-        if (!wrap) return;
-        var isEn = document.documentElement.lang === "en";
-        var list = migrateNotesList();
-        wrap.innerHTML = "";
-        if (!list.length) {
-          var empty = document.createElement("p");
-          empty.className = "henry-space-note";
-          empty.textContent = isEn ? "No saved notes yet. Write above and tap Save." : "Chưa có ghi chú nào. Viết nội dung phía trên rồi bấm Lưu.";
-          wrap.appendChild(empty);
-          return;
-        }
-        list.forEach(function (n) {
-          var card = document.createElement("article");
-          card.className = "henry-note-card";
-          var h = document.createElement("h4");
-          h.textContent = String(n.title || "").trim() || (isEn ? "Untitled note" : "Ghi chú không tiêu đề");
-          var p = document.createElement("p");
-          p.textContent = String(n.body || "");
-          var meta = document.createElement("div");
-          meta.className = "henry-note-meta";
-          meta.textContent = fmtNoteTime(n.updatedAt || n.createdAt || "");
-          var acts = document.createElement("div");
-          acts.className = "henry-note-card-actions";
-          var viewBtn = document.createElement("button");
-          viewBtn.type = "button";
-          viewBtn.textContent = isEn ? "👁 View / Edit" : "👁 Xem / Sửa";
-          viewBtn.addEventListener("click", function () {
-            editingNoteId = String(n.id || "");
-            if (titleEl) titleEl.value = String(n.title || "");
-            if (bodyEl) bodyEl.value = String(n.body || "");
-            if (titleEl) { try { titleEl.focus(); } catch (e) {} }
-          });
-          var delOneBtn = document.createElement("button");
-          delOneBtn.type = "button";
-          delOneBtn.textContent = isEn ? "Delete" : "Xóa";
-          delOneBtn.addEventListener("click", function () {
-            var next = loadNotesList().filter(function (x) { return String(x.id) !== String(n.id); });
-            var latest = next.length ? next[0] : { title: "", body: "", updatedAt: new Date().toISOString() };
-            saveNotesList(next, latest);
-            if (editingNoteId === String(n.id)) { editingNoteId = ""; if (titleEl) titleEl.value = ""; if (bodyEl) bodyEl.value = ""; }
-            renderNotesList();
-          });
-          acts.appendChild(viewBtn);
-          acts.appendChild(delOneBtn);
-          card.appendChild(h);
-          card.appendChild(p);
-          card.appendChild(meta);
-          card.appendChild(acts);
-          wrap.appendChild(card);
-        });
-      }
-      if (fab && drawer) {
-        fab.addEventListener("click", function () {
-          var willOpen = drawer.hidden;
-          if (willOpen) { renderNotesList(); if (!editingNoteId) fillNote(); }
-          drawer.hidden = !willOpen;
-          fab.setAttribute("aria-expanded", String(willOpen));
-          if (willOpen && titleEl) { try { titleEl.focus(); } catch (e) {} }
-        });
-      }
-      if (saveBtn) {
-        saveBtn.addEventListener("click", function () {
-          if (!((titleEl && titleEl.value.trim()) || (bodyEl && bodyEl.value.trim()))) { try { if (bodyEl) bodyEl.focus(); } catch (e) {} return; }
-          var nowIso = new Date().toISOString();
-          var rec = {
-            title: titleEl ? titleEl.value.slice(0, 120) : "",
-            body: bodyEl ? bodyEl.value.slice(0, 4000) : "",
-            updatedAt: nowIso
-          };
-          var list = loadNotesList();
-          var idx = editingNoteId ? list.findIndex(function (x) { return String(x.id) === String(editingNoteId); }) : -1;
-          var item;
-          if (idx >= 0) { item = { id: list[idx].id, title: rec.title, body: rec.body, createdAt: list[idx].createdAt || nowIso, updatedAt: nowIso }; list[idx] = item; }
-          else { item = { id: "note-" + Date.now(), title: rec.title, body: rec.body, createdAt: nowIso, updatedAt: nowIso }; list.unshift(item); }
-          editingNoteId = "";
-          saveNotesList(list, rec);
-          renderNotesList();
-          try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note saved." : "Đã lưu ghi chú."); } catch (e) {}
-        });
-      }
-      if (clearBtn) {
-        clearBtn.addEventListener("click", function () {
-          /* Clear / Lam moi (nut tren thanh tieu de): chi lam sach 2 o dang go
-             (Tieu de + Noi dung) va ban nhap NOTE_KEY de viet ghi chu moi.
-             KHONG xoa danh sach ghi chu da luu (NOTES_LIST_KEY / HenryVault notes list);
-             xoa tung ghi chu da luu dung nut Delete/Xoa tren tung the ben duoi. */
-          editingNoteId = "";
-          if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
-          try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
-          try { if (window.HenryVault && HenryVault.delete) HenryVault.delete("notes", NOTE_KEY).catch(function () {}); } catch (e) {}
-          if (titleEl) titleEl.value = "";
-          if (bodyEl) bodyEl.value = "";
-          try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Editor cleared." : "Đã làm mới ô soạn."); } catch (e) {}
-          if (titleEl) { try { titleEl.focus(); } catch (e) {} }
-        });
-      }
-      function vaultSet(store, key, value) {
-        try { if (window.HenryVault && HenryVault.set) HenryVault.set(store, key, value).catch(function () {}); } catch (e) {}
-      }
-      /* Quick Note: nut dong + tu dong luu nhap vao kho notes (HenryVault) */
-      var closeBtn = document.getElementById("henryNoteClose");
-      if (closeBtn && drawer) {
-        closeBtn.addEventListener("click", function () {
-          drawer.hidden = true;
-          if (fab) fab.setAttribute("aria-expanded", "false");
-        });
-      }
-      var draftTimer = null;
-      function autosaveDraft() {
-        try {
-          var rec = {
-            title: titleEl ? titleEl.value.slice(0, 120) : "",
-            body: bodyEl ? bodyEl.value.slice(0, 4000) : "",
-            updatedAt: new Date().toISOString()
-          };
-          try { localStorage.setItem(NOTE_KEY, JSON.stringify(rec)); } catch (e) {}
-          vaultSet("notes", NOTE_KEY, rec);
-        } catch (e) {}
-      }
-      function scheduleAutosave() {
-        if (draftTimer) clearTimeout(draftTimer);
-        draftTimer = setTimeout(autosaveDraft, 400);
-      }
-      [titleEl, bodyEl].forEach(function (el) { if (el) el.addEventListener("input", scheduleAutosave); });
-      /* Palette/tabs/stars cu da chuyen sang MY SPACE --- */
-
-
-      try { renderNotesList(); } catch (e) {}
-    })();
+      if (window.history.length > 1) window.history.back();
+    });
+  }
+})();
   </script>
   <script>
     /* HenryVault Batch 1: headless IndexedDB core. Zero UI changes; failures are silent. */
