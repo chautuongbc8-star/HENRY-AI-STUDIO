@@ -35,9 +35,10 @@ main{width:min(960px,100%);margin:16px auto;padding:0 12px 28px}
 #listenBtn{background:#f59e0b;color:#fff;border:1px solid #f59e0b}
 #nextBtn{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46}
 #fullBtn{background:#00b14f;color:#fff;border:1px solid #00b14f}
-#addPanel{margin-top:12px;padding:12px;border:2px solid #a7f3d0;border-radius:14px;background:#ecfdf5}
+#addPanel{margin-top:12px;padding:12px;border:2px solid #a7f3d0;border-radius:14px;background:#ecfdf5;width:100%;min-height:55vh}
 #addPanel input[type="text"],#addPanel textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-size:14px}
-#addPanel textarea{resize:vertical;line-height:1.55;margin-top:8px;min-height:110px}
+#addPanel textarea{resize:vertical;line-height:1.55;margin-top:8px;min-height:55vh}
+#prevBtn, #listenBtn, #nextBtn, #fullBtn { display: none; }
 .add-actions{display:grid;grid-template-columns:repeat(4, 1fr);gap:6px;margin-top:10px}
 #saveLessonBtn{background:#00b14f;color:#fff;min-height:42px;border:0;border-radius:10px;font-size:13px;font-weight:700}
 #deleteLessonBtn{background:#ef4444;color:#fff;min-height:42px;border:0;border-radius:10px;font-size:13px;font-weight:700}
@@ -86,6 +87,8 @@ header .header-inner{padding:6px 12px!important;gap:8px!important;flex-wrap:nowr
 </style>
 <style>#chunkBtn,#punctBtn{display:none!important;}</style>
 <script>(function(){try{var u=new URLSearchParams(location.search);var e=u.get('embed');var s=!!window.self&&window.self!==window.top;if(e==='1'||s){var h=document.querySelector('.header-inner');if(h){h.style.display='none';}}}catch(err){}})();</script>
+<style>html.is-embedded header, body.is-embedded header, html.is-embedded .header-inner { display: none !important; }</style>
+<script>if (window.self !== window.top || location.search.includes('embed=1')) document.documentElement.classList.add('is-embedded');</script>
 </head><body>
 <header><div class="header-inner">
 <div class="title-group">

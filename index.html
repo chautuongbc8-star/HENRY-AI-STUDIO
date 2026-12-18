@@ -3797,7 +3797,29 @@ function henryWelcomeGreetingText(name, profileArg) {
       });
       const directLaunchBtn = document.getElementById("orderReadyLaunch");
       if (directLaunchBtn && !needsPassword && !welcomeGateActive) {
-        bindInstantTap(directLaunchBtn, () => launchDirect("", true));
+        bindInstantTap(directLaunchBtn, () => {
+  // Synchronous speech synthesis with opposite‑gender voice so mobile browsers never block audio
+  const enteredName = getWelcomeEnteredName();
+  const profile = getWelcomeProfile();
+  const userGender = (profile && profile.gender) ? profile.gender.toLowerCase() : '';
+  const wantFemale = (userGender === 'nam'); // male user → female voice
+  const wantMale   = (userGender === 'nữ') || (userGender === 'nu'); // female user → male voice
+  const text = `${enteredName}, you are in ${profile ? profile.location : ''}. ${profile ? profile.className : ''}.`;
+  const voices = window.speechSynthesis.getVoices() || [];
+  let oppositeVoice = null;
+  if (wantFemale) {
+    oppositeVoice = voices.find(v => /female|samantha|jenny|ari/a.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
+  } else if (wantMale) {
+    oppositeVoice = voices.find(v => /male|dave|daniel|microsoft|male/a.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
+  }
+  if (window.speechSynthesis && oppositeVoice) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = oppositeVoice;
+    u.lang = oppositeVoice.lang || 'en-US';
+    window.speechSynthesis.speak(u);
+  }
+  launchDirect("", true);
+});
       }
       if (!needsPassword && !welcomeGateActive && first && !window.__henrySuppressAutoLaunch) {
         window.setTimeout(() => { try { launchDirect(first.file); } catch (e) {} }, 0);
@@ -5276,7 +5298,14 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          <div class="module-shell"><iframe class="module-frame" id="moduleFrame" title="${escapeHtml(module ? module.name : "Module")}" src="${bustSrc()}" allowfullscreen allow="microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *"></iframe></div>
+          <div class="module-shell">
+  <iframe class="module-frame" id="moduleFrame"
+    title="${escapeHtml(module ? module.name : "Module")}"
+    src="${(file && file.toLowerCase().includes('henry-dictation-app'))
+      ? bustSrc() + '&embed=1&v=1812_ok'
+      : bustSrc()}"
+    allowfullscreen allow="microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *"></iframe>
+</div>
         </section>`;
       content.querySelectorAll("[data-client-open]").forEach(b => bindInstantTap(b, () => openModule(b.dataset.clientOpen)));
       document.getElementById("reloadModule").addEventListener("click", () => {
