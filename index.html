@@ -5792,7 +5792,8 @@ function henryWelcomeGreetingText(name, profileArg) {
     henryInitWebViewEscape();
     try {
       const bootState = readBespokeState();
-      window.__henryBootGateLocked = Boolean(bootState && bootState.mode !== "commander" && !bespokePreviewActive && !isCommanderAdmin());
+      const hasSavedSession = !!(bootState && (bootState.mode !== "commander" || (bootState.name && bootState.name.trim())));
+      window.__henryBootGateLocked = Boolean(!hasSavedSession && !bespokePreviewActive && !isCommanderAdmin());
       if (window.__henryBootGateLocked) window.__henryShowWelcomeGate = true;
     } catch (e) { window.__henryBootGateLocked = false; }
     henrySyncClientGate();
