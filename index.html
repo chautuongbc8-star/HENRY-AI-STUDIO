@@ -535,11 +535,11 @@
     .henry-welcome-roles .henry-welcome-role.is-selected { background:linear-gradient(135deg, #047857 0%, #00b14f 68%, #f59e0b 135%); border-color:rgba(254,243,199,0.65); color:#ffffff; box-shadow:0 10px 24px -6px rgba(0,177,79,0.38), 0 4px 12px -2px rgba(249,115,22,0.18); }
     .henry-welcome-profile-preview { margin:-2px 0 10px; padding:5px 10px; border:1px solid rgba(6,95,70,0.14); border-radius:999px; background:rgba(236,253,245,0.85); color:#065f46; font-size:12px; font-weight:700; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .henry-welcome-profile-preview[hidden] { display:none !important; }
-    .henry-welcome-enter { background:linear-gradient(135deg, #047857 0%, #00b14f 68%, #f59e0b 135%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; letter-spacing:0.06em; box-shadow:0 10px 24px -6px rgba(0, 177, 79, 0.38), 0 4px 12px -2px rgba(249, 115, 22, 0.18); transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
-    .henry-welcome-enter .henry-welcome-enter-arrow { display:inline-block; margin-left:8px; font-weight:800; }
-    body[data-audience-group="enterprise"] .henry-welcome-card .henry-welcome-enter { background:linear-gradient(135deg, #047857 0%, #00b14f 68%, #f59e0b 135%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; }
-    body[data-audience-group="individual"] .henry-welcome-card .henry-welcome-enter, body[data-audience-group="enterprise"] .button-primary.henry-welcome-enter { background:linear-gradient(135deg, #047857 0%, #00b14f 68%, #f59e0b 135%) !important; border-color:rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; }
-    .henry-welcome-form .henry-welcome-enter.is-ready { opacity:1; background:linear-gradient(135deg, #047857 0%, #00b14f 68%, #f59e0b 135%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; letter-spacing:0.06em; box-shadow:0 10px 24px -6px rgba(0, 177, 79, 0.38), 0 4px 12px -2px rgba(249, 115, 22, 0.18); animation:henryWelcomeGlow 2.2s ease-in-out infinite; }
+    .henry-welcome-enter { background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; letter-spacing:0.06em; font-weight:900; box-shadow:0 14px 34px -8px rgba(0, 184, 147, 0.55), 0 4px 14px -4px rgba(0, 184, 147, 0.35); transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
+    .henry-welcome-enter .henry-welcome-enter-arrow { display:inline-block; margin-left:8px; font-weight:900; }
+    body[data-audience-group="enterprise"] .henry-welcome-card .henry-welcome-enter { background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; }
+    body[data-audience-group="individual"] .henry-welcome-card .henry-welcome-enter, body[data-audience-group="enterprise"] .button-primary.henry-welcome-enter { background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border-color:rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; }
+    .henry-welcome-form .henry-welcome-enter.is-ready { opacity:1; background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; letter-spacing:0.06em; box-shadow:0 14px 34px -8px rgba(0, 184, 147, 0.55), 0 4px 14px -4px rgba(0, 184, 147, 0.35); animation:henryWelcomeGlow 2.2s ease-in-out infinite; }
     @keyframes henryWelcomeGlow { 0%,100% { box-shadow:0 0 0 4px rgba(0,177,79,0.19), 0 10px 24px -6px rgba(0,177,79,0.38), 0 4px 12px -2px rgba(249,115,22,0.18); } 50% { box-shadow:0 0 0 7px rgba(0,177,79,0.27), 0 12px 30px -6px rgba(0,177,79,0.5), 0 6px 16px -2px rgba(249,115,22,0.24); } }
     @media (prefers-reduced-motion: reduce) { .henry-welcome-enter.is-ready { animation:none; } }
     .bespoke-meta { display:inline-flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; }
@@ -720,7 +720,7 @@ body .order-module-row:hover:not(:disabled){border-color:var(--brand-main)!impor
 @media (max-width:768px){#client-mobile-dock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}body.client-unlocked #client-mobile-dock .pd-btn.active,body.unlocked #client-mobile-dock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}body.clean-client-view .sidebar{background:linear-gradient(180deg,var(--brand-deep),var(--brand-main))!important}}
 /* Welcome Gate banner nguyen ban Flashcard + Enter #00b14f (override cuoi) */
 body .order-ready-card.henry-welcome-card .order-brand.henry-welcome-brand{background:linear-gradient(135deg, #065f46 0%, #059669 60%, #00b14f 100%) !important}
-body .order-ready-card.henry-welcome-card .henry-welcome-enter,body .order-ready-card.henry-welcome-card .henry-welcome-enter:hover:not(:disabled),body .order-ready-card.henry-welcome-card .henry-welcome-enter.is-ready{background:#00b14f !important;border-color:#00b14f !important}
+body .order-ready-card.henry-welcome-card .henry-welcome-enter,body .order-ready-card.henry-welcome-card .henry-welcome-enter:hover:not(:disabled),body .order-ready-card.henry-welcome-card .henry-welcome-enter.is-ready{background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important;border-color:#009944 !important}
 </style>
 <style id="smart-onboarding-css">
 #onboardingModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:#11182799;backdrop-filter:blur(3px)}
@@ -3384,9 +3384,8 @@ function henryWelcomeGreetingText(name, profileArg) {
     }
     function henryVoiceReceptionist(name, profileArg) {
       try {
-        if (window.hasPlayedWelcomeGreeting || sessionStorage.getItem("henry_welcomed_once") === "1") return;
-    window.hasPlayedWelcomeGreeting = true;
-    try { sessionStorage.setItem("henry_welcomed_once", "1"); } catch (e) {}
+        window.hasPlayedWelcomeGreeting = true;
+        try { sessionStorage.setItem("henry_welcomed_once", "1"); } catch (e) {}
         if (!("speechSynthesis" in window)) return;
         const isEn = document.documentElement.lang === "en";
         const sentences = henryWelcomeGreetingSentences(name, profileArg).filter(Boolean);
@@ -3397,9 +3396,16 @@ function henryWelcomeGreetingText(name, profileArg) {
         /* Ưu tiên giọng tự nhiên chất lượng cao (Natural/Neural/Jenny/Aria/Samantha/Google US English/Microsoft). */
         let pickedVoice = null;
         try {
+          const userGender = String((profileArg && profileArg.gender) || "").toLowerCase();
+          const wantFemale = (userGender === "nam"); // male user -> female voice
+          const wantMale   = (userGender === "n\u1ee7") || (userGender === "nu"); // female user -> male voice
           const femaleNames = isEn
             ? ["natural", "neural", "jenny", "aria", "samantha", "google us english", "microsoft", "female"]
             : ["female", "google ti\u1ebfng vi\u1ec7t", "google tieng viet", "hoai my", "ho\u00e0i my", "linh", "chi", "t\u1ea5m", "tam"];
+          const maleNames = isEn
+            ? ["natural", "neural", "guy", "daniel", "christopher", "microsoft", "male"]
+            : ["male", "google ti\u1ebfng vi\u1ec7t", "google tieng viet", "nam minh", "nam\u1eef minh", "nam minh", "linh", "chi"];
+          const genderNames = wantFemale ? femaleNames : wantMale ? maleNames : femaleNames;
           const scoreVoice = (x) => {
             const loc = String(x.lang || "").replace("_", "-").toLowerCase();
             if (loc.indexOf(wantPrefix + "-") !== 0 && loc !== wantPrefix) return -1;
@@ -3410,8 +3416,8 @@ function henryWelcomeGreetingText(name, profileArg) {
             if (label.indexOf("microsoft") !== -1) score += 25;
             if (label.indexOf("samsung") !== -1) score += 20;
             if (x.localService) score += 5;
-            for (let i = 0; i < femaleNames.length; i++) {
-              if (label.indexOf(femaleNames[i]) !== -1) { score += 15; break; }
+            for (let i = 0; i < genderNames.length; i++) {
+              if (label.indexOf(genderNames[i]) !== -1) { score += 15; break; }
             }
             return score;
           };
@@ -3425,8 +3431,10 @@ function henryWelcomeGreetingText(name, profileArg) {
         } catch (e) {}
         /* Hủy câu cũ đang kẹt/chồng tiếng trước khi đọc lời chào mới. */
         try { window.speechSynthesis.cancel(); } catch (e) {}
-        const rate = 0.92;
+        const rate = (wantFemale ? 0.96 : wantMale ? 0.95 : 0.92);
         const pitch = 1.02;
+        /* Store preferred gender voice setting into HenryVault */
+        try { if (window.HenryVault && HenryVault.set) { HenryVault.set("session", "henry_welcome_gender", userGender).catch(function(){}); HenryVault.set("session", "henry_welcome_voice_rate", rate).catch(function(){}); } } catch(e){}
         /* 2 câu nối tiếp: speak() lần lượt vào queue nên ngắt hơi tự nhiên sau dấu chấm. */
         sentences.forEach((sentence) => {
           const u = new SpeechSynthesisUtterance(sentence);
@@ -3611,7 +3619,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           <div class="henry-welcome-roles" role="group" aria-label="${isEn ? "Your profile" : "Hồ sơ của bạn"}">
             <button type="button" class="henry-welcome-role is-selected" data-welcome-role="name" aria-pressed="true">${isEn ? "Name" : "Tên"}</button>
             <button type="button" class="henry-welcome-role" data-welcome-role="className" aria-pressed="false">${isEn ? "Class" : "Lớp"}</button>
-            <button type="button" class="henry-welcome-role" data-welcome-role="hobby" aria-pressed="false">${isEn ? "Hobby" : "Sở thích"}</button>
+            <button type="button" class="henry-welcome-role" data-welcome-role="gender" aria-pressed="false">${isEn ? "Gender" : "Giới tính"}</button>
             <button type="button" class="henry-welcome-role" data-welcome-role="location" aria-pressed="false">${isEn ? "Location" : "Nơi ở"}</button>
           </div>
           <div class="order-field">
@@ -3709,36 +3717,36 @@ function henryWelcomeGreetingText(name, profileArg) {
       if (placementDialogEl) placementDialogEl.addEventListener("click", (event) => { if (event.target === event.currentTarget) { try { placementDialogEl.close(); } catch (e) {} } });
       const codeInputEl = document.getElementById("orderUnlockCode");
       if (codeInputEl) codeInputEl.addEventListener("input", () => { const m = document.getElementById("orderUnlockMsg"); if (m) m.textContent = ""; const lb = document.getElementById("orderReadyLaunch"); if (lb) lb.classList.toggle("is-ready", expectedUnlockCodes(state).includes((codeInputEl.value || "").trim())); });
-      const welcomeProfileKeys = ["name", "className", "hobby", "location"];
+      const welcomeProfileKeys = ["name", "className", "gender", "location"];
       const getWelcomeRole = () => { const sel = content.querySelector(".henry-welcome-role.is-selected[data-welcome-role]"); const v = sel ? sel.dataset.welcomeRole : ""; return welcomeProfileKeys.includes(v) ? v : "name"; };
       const getWelcomeProfile = () => {
         const cleanField = (v, max) => String(v || "").trim().slice(0, max);
         try { const el = document.getElementById("orderUnlockName"); if (el) welcomeProfileValues[getWelcomeRole()] = el.value; } catch (e) {}
-        return { name: cleanField(welcomeProfileValues.name, 80), className: cleanField(welcomeProfileValues.className, 80), hobby: cleanField(welcomeProfileValues.hobby, 80), location: cleanField(welcomeProfileValues.location, 80) };
+        return { name: cleanField(welcomeProfileValues.name, 80), className: cleanField(welcomeProfileValues.className, 80), gender: cleanField(welcomeProfileValues.gender, 80), location: cleanField(welcomeProfileValues.location, 80) };
       };
       const getWelcomeEnteredName = () => { const n = getWelcomeProfile().name; return bespokeNameLooksLikeProgram(n) ? "" : n; };
-      const getWelcomeRoleDetail = () => { const p = getWelcomeProfile(); return [p.className, p.hobby, p.location].filter(Boolean).join(" · ").slice(0, 160); };
+      const getWelcomeRoleDetail = () => { const p = getWelcomeProfile(); return [p.className, p.gender, p.location].filter(Boolean).join(" · ").slice(0, 160); };
       const welcomeProfileMeta = isEn ? {
         name: { placeholder: "Enter your name...", auto: "name" },
         className: { placeholder: "Enter class or course (optional)...", auto: "off" },
-        hobby: { placeholder: "Enter your hobby (optional)...", auto: "off" },
+        gender: { placeholder: "Enter your gender (Nam/Nữ)...", auto: "off" },
         location: { placeholder: "Enter your location (optional)...", auto: "off" }
       } : {
         name: { placeholder: "Nhập tên của bạn...", auto: "name" },
         className: { placeholder: "Nhập lớp hoặc khóa học (tùy chọn)...", auto: "off" },
-        hobby: { placeholder: "Nhập sở thích của bạn (tùy chọn)...", auto: "off" },
+        gender: { placeholder: "Nhập giới tính (Nam/Nữ)...", auto: "off" },
         location: { placeholder: "Nhập nơi ở của bạn (tùy chọn)...", auto: "off" }
       };
       const savedWelcomeSession = (() => { try { return henryReadActiveSession(); } catch (e) { return null; } })();
       const savedWelcomeProfile = (savedWelcomeSession && savedWelcomeSession.welcomeProfile && typeof savedWelcomeSession.welcomeProfile === "object") ? savedWelcomeSession.welcomeProfile : {};
-      const welcomeProfileValues = { name: "", className: "", hobby: "", location: "" };
+      const welcomeProfileValues = { name: "", className: "", gender: "", location: "" };
       welcomeProfileValues.name = String(savedWelcomeName || "").trim().slice(0, 80);
       welcomeProfileValues.className = String(savedWelcomeProfile.className || "").trim().slice(0, 80);
-      welcomeProfileValues.hobby = String(savedWelcomeProfile.hobby || "").trim().slice(0, 80);
+      welcomeProfileValues.gender = String(savedWelcomeProfile.gender || "").trim().slice(0, 80);
       welcomeProfileValues.location = String(savedWelcomeProfile.location || "").trim().slice(0, 80);
       /* Strict gating: className chi lay tu tab Lop/Class da luu trong welcomeProfile.
          Khong fallback roleDetail (gom ca hobby/location) de tranh an nham The Phu. */
-      const welcomeProfileIcons = { name: "👤", className: "🎓", hobby: "❤️", location: "📍" };
+      const welcomeProfileIcons = { name: "👤", className: "🎓", gender: "♀♂", location: "📍" };
       const syncWelcomeProfilePreview = () => {
         const el = document.getElementById("henryWelcomeProfilePreview");
         if (!el) return;
@@ -5825,8 +5833,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         }).observe(document.documentElement, { childList: true, subtree: true });
       } catch (e) {}
       var backBtn = document.getElementById("henryStudentBackBtn");
-      if (backBtn && backBtn.dataset.bound !== "1") {
-        backBtn.dataset.bound = "1";
+      if (backBtn) {
         backBtn.addEventListener("click", function () {
           window.__henrySuppressAutoLaunch = true;
           var isWelcomeGate = document.body.classList.contains("henry-welcome-gate-active") || Boolean(window.__henryShowWelcomeGate);
