@@ -6223,5 +6223,13 @@ function henryWelcomeGreetingText(name, profileArg) {
     })();
   </script>
 
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (!location.search.includes('mode=commander')) {
+    const btn = Array.from(document.querySelectorAll('button, a')).find(el => /Preview Student View|Student View/i.test(el.textContent));
+    if (btn) btn.click();
+  }
+});
+</script>
 </body>
 </html>
