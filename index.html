@@ -1133,6 +1133,12 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 
 </style>
 </head>
+
+<script>
+  if (!window.location.search.includes('mode=commander')) {
+    window.__henryShowWelcomeGate = true;
+  }
+</script>
 <body>
   <div class="app">
     <aside class="sidebar">
@@ -3796,7 +3802,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         bindInstantTap(chip, () => { if (!needsPassword) launchDirect(chip.dataset.orderOpen, true); });
       });
       const directLaunchBtn = document.getElementById("orderReadyLaunch");
-      if (directLaunchBtn && !needsPassword && !welcomeGateActive) {
+      if (directLaunchBtn && !needsPassword) {
         bindInstantTap(directLaunchBtn, () => {
   // Synchronous speech synthesis with opposite‑gender voice so mobile browsers never block audio
   const enteredName = getWelcomeEnteredName();
