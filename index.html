@@ -3816,9 +3816,9 @@ function henryWelcomeGreetingText(name, profileArg) {
   const voices = window.speechSynthesis.getVoices() || [];
   let oppositeVoice = null;
   if (wantFemale) {
-    oppositeVoice = voices.find(v => /female|samantha|jenny|ari/a.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
+    oppositeVoice = voices.find(v => /female|samantha|jenny|ari/.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
   } else if (wantMale) {
-    oppositeVoice = voices.find(v => /male|dave|daniel|microsoft|male/a.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
+    oppositeVoice = voices.find(v => /male|dave|daniel|microsoft|male/.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
   }
   if (window.speechSynthesis && oppositeVoice) {
     const u = new SpeechSynthesisUtterance(text);
