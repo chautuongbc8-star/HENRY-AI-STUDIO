@@ -3365,28 +3365,15 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       return clean(bespokeRecipientName(state)) || "";
     }
     function henryWelcomeGreetingSentences(name, profileArg) {
-  try {
-    const isEn = document.documentElement.lang === "en";
-    const prof = profileArg || (typeof window.henryGetProfile === "function" ? window.henryGetProfile() : {}) || {};
-    const who = String(name || prof.name || prof.fullName || "").trim();
-    const loc = String(prof.location || prof.province || prof.city || "").trim();
-    const cls = String(prof.className || prof.grade || prof.role || "").trim();
-    if (!who) return [isEn ? "Welcome to Henry EduTech." : "Ch?o m?ng b?n ??n v?i Henry EduTech."];
-    if (isEn) {
-      if (loc && cls) return ["Welcome " + who + " from " + loc + " to class " + cls + "."];
-      if (cls) return ["Welcome " + who + " to class " + cls + "."];
-      if (loc) return ["Welcome " + who + " from " + loc + " to Henry EduTech."];
-      return ["Welcome " + who + " to Henry EduTech."];
-    } else {
-      if (loc && cls) return ["Ch?o m?ng " + who + " ??n t? " + loc + ", m?i b?n v?o l?p " + cls + "."];
-      if (cls) return ["Ch?o m?ng " + who + ", m?i b?n v?o l?p " + cls + "."];
-      if (loc) return ["Ch?o m?ng " + who + " ??n t? " + loc + " ??n v?i Henry EduTech."];
-      return ["Ch?o m?ng " + who + " ??n v?i Henry EduTech."];
+      try {
+        const isEn = document.documentElement.lang === "en";
+        return [isEn ? "Welcome to Henry EduTech." : "Chào mừng bạn đến với Henry EduTech."];
+      } catch (e) {
+        return [document.documentElement.lang === "en" ? "Welcome to Henry EduTech." : "Chào mừng bạn đến với Henry EduTech."];
+      }
     }
-  } catch (e) {
-    return [document.documentElement.lang === "en" ? "Welcome to Henry EduTech." : "Ch?o m?ng b?n ??n v?i Henry EduTech."];
-  }
-}
+
+
 function henryWelcomeGreetingText(name, profileArg) {
       return henryWelcomeGreetingSentences(name, profileArg).join(" ");
     }
@@ -3401,19 +3388,9 @@ function henryWelcomeGreetingText(name, profileArg) {
         window.hasPlayedWelcomeGreeting = true;
         const wantLang = isEn ? "en-US" : "vi-VN";
         const wantPrefix = isEn ? "en" : "vi";
-        /* Ưu tiên giọng tự nhiên chất lượng cao (Natural/Neural/Jenny/Aria/Samantha/Google US English/Microsoft). */
+        /* Giọng đọc không ép giới tính; chỉ lọc theo mã ngôn ngữ và chọn giọng tự nhiên có sẵn. */
         let pickedVoice = null;
         try {
-          const userGender = String((profileArg && profileArg.gender) || "").toLowerCase();
-          const wantFemale = (userGender === "nam"); // male user -> female voice
-          const wantMale   = (userGender === "n\u1ee7") || (userGender === "nu"); // female user -> male voice
-          const femaleNames = isEn
-            ? ["natural", "neural", "jenny", "aria", "samantha", "google us english", "microsoft", "female"]
-            : ["female", "google ti\u1ebfng vi\u1ec7t", "google tieng viet", "hoai my", "ho\u00e0i my", "linh", "chi", "t\u1ea5m", "tam"];
-          const maleNames = isEn
-            ? ["natural", "neural", "guy", "daniel", "christopher", "microsoft", "male"]
-            : ["male", "google ti\u1ebfng vi\u1ec7t", "google tieng viet", "nam minh", "nam\u1eef minh", "nam minh", "linh", "chi"];
-          const genderNames = wantFemale ? femaleNames : wantMale ? maleNames : femaleNames;
           const scoreVoice = (x) => {
             const loc = String(x.lang || "").replace("_", "-").toLowerCase();
             if (loc.indexOf(wantPrefix + "-") !== 0 && loc !== wantPrefix) return -1;
@@ -3424,9 +3401,6 @@ function henryWelcomeGreetingText(name, profileArg) {
             if (label.indexOf("microsoft") !== -1) score += 25;
             if (label.indexOf("samsung") !== -1) score += 20;
             if (x.localService) score += 5;
-            for (let i = 0; i < genderNames.length; i++) {
-              if (label.indexOf(genderNames[i]) !== -1) { score += 15; break; }
-            }
             return score;
           };
           let bestScore = -1;
@@ -3439,11 +3413,8 @@ function henryWelcomeGreetingText(name, profileArg) {
         } catch (e) {}
         /* Hủy câu cũ đang kẹt/chồng tiếng trước khi đọc lời chào mới. */
         try { window.speechSynthesis.cancel(); } catch (e) {}
-        const rate = (wantFemale ? 0.96 : wantMale ? 0.95 : 0.92);
+        const rate = 0.92;
         const pitch = 1.02;
-        /* Store preferred gender voice setting into HenryVault */
-        try { if (window.HenryVault && HenryVault.set) { HenryVault.set("session", "henry_welcome_gender", userGender).catch(function(){}); HenryVault.set("session", "henry_welcome_voice_rate", rate).catch(function(){}); } } catch(e){}
-        /* 2 câu nối tiếp: speak() lần lượt vào queue nên ngắt hơi tự nhiên sau dấu chấm. */
         sentences.forEach((sentence) => {
           const u = new SpeechSynthesisUtterance(sentence);
           u.lang = pickedVoice && pickedVoice.lang ? pickedVoice.lang : wantLang;
@@ -3454,6 +3425,8 @@ function henryWelcomeGreetingText(name, profileArg) {
         });
       } catch (e) {}
     }
+
+
     function renderMySpace() {
       const isEn2 = document.documentElement.lang === "en";
       const MS_KEYS = { academic: "henry_my_space_academic", extracurricular: "henry_my_space_extracurricular" };
@@ -5755,15 +5728,15 @@ function henryWelcomeGreetingText(name, profileArg) {
       if (!dock) return;
       const gated = henryClientGateNeeded() || Boolean(window.__henryShowWelcomeGate) || document.body.classList.contains("henry-welcome-gate-active");
       const isEn = document.documentElement.lang === "en";
-      const mobileShortLabels = { flashcard: "Flashcard", dictation: "Speaking", steam: "STEAM", live: "Live Class", arena: "Arena", exam: "Exam", resources: "Vault", student: "Students" };
+      const mobileShortLabels = { flashcard: "Flashcard", dictation: "Speaking", steam: "STEAM", live: "Live Class", arena: "Arena", exam: "Exam", resources: "Vault", student: "My Space" };
       const isMobileDock = window.matchMedia("(max-width:768px)").matches;
       const dockLabel = (e) => { let l = isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge; if(!isEn && l==='Speaking') return 'Luyện nói'; return l; };
       if (gated) {
-        let entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
+        let entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live','student'].includes(e.key));
         if (!entries.length) {
           try {
             const st = readBespokeState();
-            const wanted = ['flashcard','dictation','exam','live'];
+            const wanted = ['flashcard','dictation','exam','live','student'];
             entries = wanted.map(k => {
               const file = bespokeModFiles[k];
               const hit = (availableModules || []).find(m => String(m.file).toLowerCase() === String(file).toLowerCase());
@@ -5781,7 +5754,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         dock.querySelectorAll("[data-teaser-locked]").forEach(b => bindInstantTap(b, henryGuideTeaserToNameInput));
         return;
       }
-      const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
+      const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live','student'].includes(e.key));
       if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview", "locked-unplaced"); return; }
       const lockedUnplacedDock = henryIsUnplacedClient();
       dock.classList.remove("locked-preview");
