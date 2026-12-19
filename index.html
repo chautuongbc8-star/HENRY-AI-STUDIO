@@ -2186,9 +2186,9 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       try {
         const p = new URLSearchParams(window.location.search);
         const isClientLink = p.get("client") === "1" || p.has("modules") || p.has("recipient") || p.has("recipientName") || p.has("program") || p.has("programTitle") || (p.get("mode") && p.get("mode") !== "commander");
-        if (!p.has("mode") && !p.has("name") && !p.has("recipient") && !p.has("recipientName") && !p.has("program") && !p.has("programTitle") && !p.has("mods") && !p.has("modules") && !p.has("client") && !p.has("units") && !p.has("exp") && !p.has("tier") && !p.has("code")) return;
-        let mode = p.get("mode") || "commander";
-        if (mode === "vip") mode = "a2b1";
+        let mode = p.get("mode");
+        if (mode === undefined) mode = "a2b1";
+        else if (mode === "vip") mode = "a2b1";
         if (!bespokeModes.includes(mode)) mode = "commander";
         if (isClientLink && mode === "commander") mode = "a2b1";
         const modsRaw = p.has("mods") ? p.get("mods") : (p.has("modules") ? p.get("modules") : null);
@@ -3816,9 +3816,9 @@ function henryWelcomeGreetingText(name, profileArg) {
   const voices = window.speechSynthesis.getVoices() || [];
   let oppositeVoice = null;
   if (wantFemale) {
-    oppositeVoice = voices.find(v => /female|samantha|jenny|ari/a.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
+    oppositeVoice = voices.find(v => /female|samantha|jenny|ari/.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
   } else if (wantMale) {
-    oppositeVoice = voices.find(v => /male|dave|daniel|microsoft|male/a.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
+    oppositeVoice = voices.find(v => /male|dave|daniel|microsoft|male/.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
   }
   if (window.speechSynthesis && oppositeVoice) {
     const u = new SpeechSynthesisUtterance(text);
@@ -5800,7 +5800,7 @@ function henryWelcomeGreetingText(name, profileArg) {
     henryInitWebViewEscape();
     try {
       const bootState = readBespokeState();
-      const hasSavedSession = !!(bootState && (bootState.mode !== "commander" || (bootState.name && bootState.name.trim())));
+      const hasSavedSession = !!(bootState && bootState.name && bootState.name.trim());
       window.__henryBootGateLocked = Boolean(!hasSavedSession && !bespokePreviewActive && !isCommanderAdmin());
       if (window.__henryBootGateLocked) window.__henryShowWelcomeGate = true;
     } catch (e) { window.__henryBootGateLocked = false; }
@@ -6227,7 +6227,7 @@ function henryWelcomeGreetingText(name, profileArg) {
 window.addEventListener('DOMContentLoaded', function() {
   if (!location.search.includes('mode=commander')) {
     const btn = Array.from(document.querySelectorAll('button, a')).find(el => /Preview Student View|Student View/i.test(el.textContent));
-    if (btn) btn.click();
+    // intentionally skip auto-click; Welcome Gate opens on check-in instead
   }
 });
 </script>
