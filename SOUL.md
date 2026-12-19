@@ -19,3 +19,12 @@
 - **Lớp dữ liệu (`HenryVault` — IndexedDB v2):** 5 kho dữ liệu chuyên biệt + sao lưu/khôi phục `.json` (dự phòng mở rộng Supabase khi vượt 500 người dùng).
 - **Định hướng sản phẩm (Mục tiêu Q1/2027):** *Survival 21 (`3 · 1 · 0`)*, *"Speak is King"*, *White-label* (Q1/2027), **Tour Toán Học**, cửa hàng cá nhân **VietQR**, và chiếc cặp số (**Digital Satchel**).
 - **Bảo toàn giao diện chuẩn:** Giữ nguyên bản `Commander` trên PC (`?mode=commander`), khung vàng `Flashcard`, nút `Note` nổi (`Save Color` / `Save Note`), quyền `microphone` & `camera` trong `iframe`, chuẩn **UTF-8**, và song ngữ **`VI | EN`**.
+
+## 4. 6 LUẬT VẬN HÀNH BẤT BIẾN (LOCKED 19/12)
+
+1. **Luôn đọc `SOUL.md` và `MEMORY.md` trước khi sửa code.**
+2. **Giữ kiến trúc Module Độc Lập:** không nhồi thêm giao diện mới vào tệp lớn đang chạy ổn; không tự ý thêm nút bấm hay huy hiệu ngoài yêu cầu.
+3. **Luôn sao lưu tệp đích sang `.backup.html` trước khi sửa code.**
+4. **Tuyệt đối không đọc toàn bộ tệp lớn trên 500 dòng;** chỉ đọc và sửa đúng phạm vi dưới 150 dòng được chỉ định.
+5. **Mọi tệp HTML/JS phải lưu chuẩn UTF-8 không BOM**, không dùng PowerShell ghi đè thô lên HTML, không chạy Playwright.
+6. **Trước khi kết thúc, kiểm tra 0 lỗi cú pháp JS bằng `node`**, chạy PowerShell (dùng dấu chấm phẩy `;`): `git add <tệp>; git commit -m "<thông điệp>"; git push origin main` rồi dừng lại hoàn toàn.
