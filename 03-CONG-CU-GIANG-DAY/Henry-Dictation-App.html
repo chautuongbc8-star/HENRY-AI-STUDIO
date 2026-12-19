@@ -5,13 +5,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#059669" />
-<title>HENRY EDUTECH | Dictation Studio Pro</title>
+<title>HENRY EDUTECH | WELCOME</title>
 <style>
 :root{color-scheme:light;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#1e293b;background:#f4f7fb;--logo-fill:#059669;--brand-main:#059669;--brand-dark:#064e3b;--brand-tint:#ecfdf5}
 [data-theme="amber"]{--logo-fill:#f97316;--brand-main:#f97316;--brand-dark:#9a3412;--brand-tint:#fff7ed}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f4f7fb}button,input,select,textarea{font:inherit}button{cursor:pointer}
 .hidden{display:none!important}
-header{position:sticky;top:0;z-index:20;color:#fff;background:linear-gradient(90deg,#064e3b,#059669);border-radius:0 0 16px 16px;box-shadow:0 5px 22px rgba(30,41,59,.18)}
+header{position:sticky;top:0;z-index:20;color:#fff;background:#00b14f;border-radius:0 0 16px 16px;box-shadow:0 5px 22px rgba(30,41,59,.18)}
 .header-inner{max-width:1120px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .title-group{display:flex;align-items:center;gap:10px;min-width:0}.title-group h1{margin:0;font-size:18px;letter-spacing:.35px}.title-group p{margin:3px 0 0;color:#d1fae5;font-size:12px}
 .henry-brand-logo{display:inline-flex;flex:0 0 auto}.henry-brand-logo svg{width:44px;height:44px;display:block}
@@ -134,6 +134,17 @@ els.select=$('lessonSelect')||(()=>{const select=document.createElement('select'
 (function(){try{var g=new URLSearchParams(location.search).get('gender');if(g==='Nam')els.voice.value='EXAVITQu4vr4xnSDxMaL';else if(g==='Nữ')els.voice.value='JBFqnCBsd6RMkjVDRZzb';}catch(e){}})();
 const isEn=()=>document.documentElement.lang==='en';
 const isStudentView = () => { try { return new URLSearchParams(location.search).get('mode') !== 'commander'; } catch(e){ return true; } };
+// Student mode: hide dictation and check answers, keep speaking only
+if (isStudentView()) {
+  try {
+    const dictPopover = document.getElementById('dictPopover');
+    if (dictPopover) dictPopover.hidden = true;
+    const coachBox = document.getElementById('coachBox');
+    if (coachBox) coachBox.classList.add('hidden');
+    const recordBtn = document.getElementById('recordBtn');
+    if (recordBtn) recordBtn.textContent = '🎙️ Record';
+  } catch (e) {}
+}
 const T={ready:()=>isEn()?'Ready':'Sẵn sàng',stopped:()=>isEn()?'Playback stopped':'Đã dừng phát',gen:()=>isEn()?'Generating voice...':'Đang tạo giọng đọc...',browser:()=>isEn()?'Browser voice fallback (ElevenLabs unavailable)':'Dự phòng giọng trình duyệt (11Labs hết hạn/lỗi)',enterTitle:()=>isEn()?'Please enter a lesson title.':'Vui lòng nhập tên đoạn văn.',enterText:()=>isEn()?'Please enter the English text.':'Vui lòng nhập nội dung đoạn văn tiếng Anh.',noSent:()=>isEn()?'No English sentence found in the text.':'Không tìm thấy câu tiếng Anh trong nội dung đã nhập.',saved:()=>isEn()?'Lesson saved on this device.':'Đã lưu đoạn văn trên thiết bị này.',noCustom:()=>isEn()?'There are no custom lessons to delete.':'Chưa có đoạn văn tự nhập để xóa.',confirmDel:()=>isEn()?'Delete all custom lessons from this device?':'Xóa tất cả đoạn văn tự nhập khỏi thiết bị này?',micErr:()=>isEn()?'Microphone access denied. Please allow microphone permission and try again.':'Không truy cập được micro. Hãy cấp quyền micro rồi thử lại.',recUnsupported:()=>isEn()?'This browser does not support recording (needs Chrome/Edge + HTTPS/localhost).':'Trình duyệt không hỗ trợ ghi âm (cần Chrome/Edge + HTTPS/localhost)',recording:()=>isEn()?'Recording... read the current sentence, then tap Stop.':'Đang ghi âm… hãy đọc câu hiện tại rồi bấm Stop.',sentence:()=>isEn()?'Sentence':'Câu',paragraph:()=>isEn()?'Paragraph':'Đoạn',playMy:()=>isEn()?'Play my recording':'Nghe lại bản ghi'};
 function elKey(){try{const q=new URLSearchParams(location.search).get('el_key');if(q&&q.trim())return q.trim();}catch(e){}const ik=els.key&&els.key.value?els.key.value.trim():'';if(ik)return ik;for(const k of ['henry_elevenlabs_key','elevenLabsApiKey',API_KEY]){try{const v=localStorage.getItem(k);if(v&&v.trim())return v.trim();}catch(e){}}return '';}
 function elSave(v){const t=String(v||'').trim();try{if(t){localStorage.setItem('henry_elevenlabs_key',t);localStorage.setItem('elevenLabsApiKey',t);localStorage.setItem(API_KEY,t);}else{['henry_elevenlabs_key','elevenLabsApiKey',API_KEY].forEach(k=>localStorage.removeItem(k));}}catch(e){}try{els.key.value=t;}catch(e){}return t;}
