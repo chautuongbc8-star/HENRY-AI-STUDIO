@@ -1137,7 +1137,9 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 <body>
 
 <script>
-  if (!window.location.search.includes('mode=commander')) {
+  /* Strict mode gate: General Commander only when URL contains ?mode=commander. All other cases default to Student Welcome Gate (Cổng Chào Học Viên). */
+  const search = (window.location.search || '');
+  if (!/^[?&]mode=commander(&|$)/i.test(search)) {
     window.__henryShowWelcomeGate = true;
   }
 </script>
@@ -6198,7 +6200,8 @@ function henryWelcomeGreetingText(name, profileArg) {
 
 <script>
 window.addEventListener('DOMContentLoaded', function() {
-  if (!location.search.includes('mode=commander')) {
+  const search = (location.search || '');
+  if (!/^[?&]mode=commander(&|$)/i.test(search)) {
     const btn = Array.from(document.querySelectorAll('button, a')).find(el => /Preview Student View|Student View/i.test(el.textContent));
     // intentionally skip auto-click; Welcome Gate opens on check-in instead
   }
