@@ -197,7 +197,7 @@ try{(function(){const dict={};const add=e=>{if(!e||!e.word)return;const k=String
 els.chunk.addEventListener('click',()=>{els.chunk.dataset.on=els.chunk.dataset.on==='1'?'0':'1';els.chunk.setAttribute('aria-pressed',String(els.chunk.dataset.on==='1'));render();});
 els.punct.addEventListener('click',()=>{els.punct.dataset.on=els.punct.dataset.on==='1'?'0':'1';els.punct.setAttribute('aria-pressed',String(els.punct.dataset.on==='1'));});
 els.modeBtn.addEventListener('click',()=>{mode=(mode==='paragraph')?'sentence':(mode==='sentence')?'lesson':'paragraph';si=0;cancelPlayback();render();});
-els.addBtn.addEventListener('click',()=>{const open=els.addPanel.classList.contains('hidden');els.addPanel.classList.toggle('hidden',!open);els.addBtn.setAttribute('aria-expanded',String(open));if(open){const L=lesson();els.titleInput.value=L?L.title:'';els.textInput.value=L?L.text:'';els.titleInput.focus();}else{els.titleInput.value='';els.textInput.value='';}});
+els.addBtn.addEventListener('click',(e)=>{e.preventDefault();const open=els.addPanel.classList.contains('hidden');els.addPanel.classList.toggle('hidden',!open);els.addBtn.setAttribute('aria-expanded',String(open));if(open){const L=lesson();els.titleInput.value=L?L.title:'';els.textInput.value=L?L.text:'';els.titleInput.focus();}else{els.titleInput.value='';els.textInput.value='';}});
 $('newLessonBtn').addEventListener('click',()=>{els.titleInput.value='';els.textInput.value='';els.titleInput.focus();});els.prev.addEventListener('click',()=>step(-1));
 els.next.addEventListener('click',()=>step(1));
 els.listen.addEventListener('click',listenCurrent);
