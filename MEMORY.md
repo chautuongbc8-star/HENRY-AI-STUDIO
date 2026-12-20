@@ -35,3 +35,27 @@
 | **2** | 23–25/12 | Nốt thẻ `Exam` 80%, `Live Class` (Day 0 & Join Class), `My Space` Self-Commander sinh tồn/mưu sinh. |
 | **3** | 26–28/12 | Triển khai chuyển đổi **3-mặt-1-lời**: `Parent (A/Pro H) ↔ Student (a/H) ↔ Self-Commander` qua `My Space`, 3 nút quyền `Update / Recall / Hủy`. |
 | **4** | 29–31/12 | Mở rộng nền tảng: **White-label Q1/2027**, **Tour Toán Học**, **VietQR**, **Digital Satchel**, chuẩn UTF-8, song ngữ `VI | EN`. |
+
+## 5. Luật Vận Hành Giao Ban 20/12 (Governance Rules)
+
+### Luật 7 — Idea Parking Lot
+- Ý tưởng chợt lóe lưu vào sổ bảo lưu (`MEMORY.md`) ngay lập tức; không làm gián đoạn mũi nhọn đang thi công.
+- Không từ chối ý tưởng, chỉ hoãn xử lý; sau khi ghi sổ, quay lại tiếp tục thi công mũi nhọn hiện tại.
+
+### Luật 8 — Pre-Edit Impact Audit
+- Trước khi sửa code, kiểm tra tác động **3 lớp**: (1) Read — đọc đúng 10–30 dòng liên quan; (2) Edit — sửa đúng phạm vi < 150 dòng; (3) Save — `node --check` 0 lỗi và sao lưu `.backup.html`.
+- Khóa chuẩn Mobile-First: `@media (min-width: 768px)` cho PC; giữ nguyên bản `index.html` và `?mode=commander`.
+
+### Radar ngầm `HenryRadar` (5 chốt giám sát)
+| # | Chốt | Mô tả |
+|---|------|-------|
+| 1 | Version Heartbeat | Chống lệch cache (heartbeat phiên bản mỗi lần reload). |
+| 2 | Audio Blob Quota Guard | Cảnh báo khi Audio Blob đạt **80% quota**. |
+| 3 | Iframe & Speech Watchdog | Cấp quyền microphone & đánh thức giọng đọc khi vào trang trồng. |
+| 4 | Remote Control Check | Đối chiếu `Pair ID` trước khi thực thi `Update / Recall / Hủy`. |
+| 5 | `S | P` Write Lock | Tách tiền tố `S_{pairId}_` và `P_{pairId}_` cho write lock. |
+
+### Kiến trúc đã chốt
+- **One Unified Shell**: Student (`S`) ↔ Parent (`P`); gạt từ `S` sang `P` khóa bằng **Tổng Huy PIN**; Tab 5 đổi `My Space` ↔ `My Store`.
+- **Lộ trình 4 nấc**: Pre-IELTS → 21-Day Survival → STEAM Lab (ẩn danh Toán) → Live Venture.
+- **3 hạng Bạch Kim**: Original, Royal, Imperial.

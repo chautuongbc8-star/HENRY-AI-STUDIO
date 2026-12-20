@@ -28,3 +28,21 @@
 4. **Tuyệt đối không đọc toàn bộ tệp lớn trên 500 dòng;** chỉ đọc và sửa đúng phạm vi dưới 150 dòng được chỉ định.
 5. **Mọi tệp HTML/JS phải lưu chuẩn UTF-8 không BOM**, không dùng PowerShell ghi đè thô lên HTML, không chạy Playwright.
 6. **Trước khi kết thúc, kiểm tra 0 lỗi cú pháp JS bằng `node`**, chạy PowerShell (dùng dấu chấm phẩy `;`): `git add <tệp>; git commit -m "<thông điệp>"; git push origin main` rồi dừng lại hoàn toàn.
+
+### Luật 7 (Giao Ban 20/12): Idea Parking Lot
+- Ý tưởng chợt lóe lưu vào sổ bảo lưu (`MEMORY.md`), không làm gián đoạn mũi nhọn đang thi công.
+
+### Luật 8 (Giao Ban 20/12): Pre-Edit Impact Audit
+- Kiểm tra tác động 3 lớp trước khi sửa code; khóa Mobile-First (`@media (min-width: 768px)` cho PC); giữ nguyên `index.html` và `?mode=commander`.
+
+### Hệ thống Radar ngầm `HenryRadar` — 5 chốt
+1. Version Heartbeat chống lệch cache.
+2. Audio Blob Quota Guard cảnh báo ở 80%.
+3. Iframe & Speech Watchdog cấp quyền micro & đánh thức giọng đọc.
+4. Remote Control Check đối chiếu `Pair ID` thực thi `Update/Recall/Hủy`.
+5. `S | P` Write Lock tách tiền tố `S_{pairId}_` và `P_{pairId}_`.
+
+### Kiến trúc đã chốt
+- One Unified Shell: Student (`S`) ↔ Parent (`P`, tone Tổng Hành Dinh + PIN khi gạt `S` → `P`); Tab 5 đổi `My Space` ↔ `My Store`.
+- Lộ trình 4 nấc: Pre-IELTS → 21-Day Survival → STEAM Lab ẩn danh Toán → Live Venture.
+- 3 hạng Bạch Kim: Original, Royal, Imperial.
