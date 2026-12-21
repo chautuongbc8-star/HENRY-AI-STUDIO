@@ -112,7 +112,7 @@ const $=id=>document.getElementById(id);
 const els={add:$("addBtn"),panel:$("addPanel"),title:$("newLessonTitle"),text:$("newLessonText"),voice:$("addVoiceSelect"),generate:$("generateBtn"),counter:$("counterText"),select:$("lessonSelect"),speaking:$("speakingText"),prev:$("prevBtn"),listen:$("listenBtn"),next:$("nextBtn"),scope:$("scopeBtn"),record:$("recordBtn"),wave:$("waveCanvas"),recordStatus:$("recordStatus"),recordStatusText:$("recordStatusText"),recordingAudio:$("recordingAudio"),speed:$("speedBtn"),save:$("saveLessonBtn"),delete:$("deleteLessonBtn"),key:$("elKeyInput"),rate:$("rateSelect"),status:$("ttsStatus")};
 const DEFAULT={id:"welcome-default",title:"WELCOME",paragraphs:["Welcome to Henry EduTech. Speaking here. Speak is King."],sentences:["Welcome to Henry EduTech.","Speaking here.","Speak is King."]};
 const VI_DEFAULT={id:"welcome-default",title:"CHÀO MỪNG",paragraphs:["Chào mừng đến với Henry EduTech. Không gian luyện nói. Nói là Vua."],sentences:["Chào mừng đến với Henry EduTech.","Không gian luyện nói.","Nói là Vua."]};
-let custom=[],lessons=[],li=0,si=0,scopeMode="only",playing=false,activeStream=null,activeRecorder=null,audioChunks=[],recordUrl="",activeAudio=null;
+let custom=[],lessons=[],li=0,si=0,scopeMode="only",playing=false,activeStream=null,activeRecorder=null,audioChunks=[],recordUrl="",activeAudio=null,fullStartedAt=0,listenRun=0;
 function isVi(){return document.documentElement.lang!=="en"}
 const SPEEDS=[1,.85,.7,1.2];
 function getSpeed(){try{const v=Number(localStorage.getItem(SPEED_KEY)||1);return SPEEDS.indexOf(v)>=0?v:1}catch(e){return 1}}
@@ -139,6 +139,32 @@ els.scope.setAttribute("aria-pressed",String(scopeMode==="full"));els.scope.quer
 }
 function openVault(store,key,value){if(window.HenryVault&&typeof window.HenryVault.set==="function")return window.HenryVault.set(store,key,value);return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(store))db.createObjectStore(store,{keyPath:"key"})};req.onsuccess=()=>{const db=req.result;const tx=db.transaction(store,"readwrite");tx.objectStore(store).put(store==="lessons"?{key:String(key),value,updatedAt:new Date().toISOString()}:{key:String(key),value,updatedAt:new Date().toISOString()});tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)};req.onerror=()=>reject(req.error)})}
 function deleteVault(store,key){if(window.HenryVault&&typeof window.HenryVault.delete==="function")return window.HenryVault.delete(store,key);return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(store)){db.close();resolve(true);return}const tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(key);tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error)}};req.onerror=()=>reject(req.error)})}
+function ensureSpeakingVault(){
+return new Promise((resolve,reject)=>{
+if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return}
+const req=indexedDB.open(DB_NAME,3);
+req.onupgradeneeded=()=>{const db=req.result;["session","notes","lessons","recordings","progress"].forEach(name=>{if(!db.objectStoreNames.contains(name))db.createObjectStore(name,{keyPath:"key"})})};
+req.onsuccess=()=>resolve(req.result);
+req.onerror=()=>reject(req.error);
+});
+}
+async function syncSpeakingProgress(completed){
+const l=lesson();if(!l)return;
+const now=Date.now();
+const payload={module:"speaking",lessonId:l.id,title:l.title,durationSec:Math.max(0,Math.round(((fullStartedAt?now-fullStartedAt:0)/1000))),completedAt:now,completed:!!completed};
+let stats={completedLessons:0,totalDurationSec:0,lastLessonId:"",lastTitle:"",completedAt:null};
+try{stats=Object.assign(stats,JSON.parse(localStorage.getItem("henry_speaking_stats")||"{}"))}catch(e){}
+if(completed){stats.completedLessons=(Number(stats.completedLessons)||0)+1;stats.totalDurationSec=(Number(stats.totalDurationSec)||0)+payload.durationSec}
+stats.lastLessonId=l.id;stats.lastTitle=l.title;stats.completedAt=now;
+try{localStorage.setItem("henry_speaking_stats",JSON.stringify(stats))}catch(e){}
+try{
+const db=await ensureSpeakingVault();
+await new Promise((resolve,reject)=>{const tx=db.transaction("progress","readwrite");tx.objectStore("progress").put({key:"speaking-"+payload.lessonId+"-"+payload.completedAt,value:payload,updatedAt:new Date(payload.completedAt).toISOString()});tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)});
+db.close();
+}catch(e){}
+try{window.parent&&window.parent.postMessage({type:"HENRY_SYNC_PROGRESS",module:"speaking",payload}, "*")}catch(e){}
+fullStartedAt=0;
+}
 async function cleanLessonsVaultOnce(){
 try{
 if(localStorage.getItem("v_clean_welcome_1")==="1")return;
@@ -165,9 +191,9 @@ function setStatus(text,error){els.status.textContent=text||"";els.status.classN
 function chunks(text){return text.match(/[^,;:.!?]+[,;:.!?]?/g)||[text]}
 function clearKaraoke(){[...els.speaking.querySelectorAll(".k-sentence")].forEach(s=>s.classList.remove("k-sentence-active"));[...els.speaking.querySelectorAll(".speak-sentence")].forEach(s=>s.classList.remove("playing","karaoke-current"))}
 function highlightSentence(index){clearKaraoke();const sentence=els.speaking.querySelector('.speak-sentence[data-i="'+index+'"]');if(!sentence)return;const active=sentence.querySelector(".k-sentence");if(active)active.classList.add("k-sentence-active");sentence.classList.add("playing","karaoke-current");try{active&&active.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
-function cancelSpeech(){playing=false;clearKaraoke();try{if(activeAudio){activeAudio.pause();activeAudio=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}} 
+function cancelSpeech(){playing=false;listenRun++;clearKaraoke();try{if(activeAudio){activeAudio.pause();activeAudio=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}} 
 function speakText(text,index){return new Promise(resolve=>{if(!text){resolve(false);return}highlightSentence(index);playing=true;const key=elKey(),voiceId=els.voice.value,lang=isVi()?"vi-VN":"en-US";let finished=false;const done=()=>{if(finished)return;finished=true;playing=false;resolve(true)};if(key&&voiceId){fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId),{method:"POST",headers:{Accept:"audio/mpeg","Content-Type":"application/json","xi-api-key":key},body:JSON.stringify({text,model_id:"eleven_turbo_v2_5",voice_settings:{stability:.5,similarity_boost:.75}})}).then(res=>res.ok?res.blob():Promise.reject(new Error("11Labs"))).then(blob=>{const url=URL.createObjectURL(blob),audio=new Audio(url);activeAudio=audio;audio.playbackRate=getSpeed();audio.onended=()=>{clearKaraoke();activeAudio=null;URL.revokeObjectURL(url);done()};audio.onerror=()=>{clearKaraoke();activeAudio=null;URL.revokeObjectURL(url);done()};return audio.play()}).catch(()=>fallbackSpeech());return}fallbackSpeech();function fallbackSpeech(){const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=getSpeed();const voices=speechSynthesis.getVoices().filter(v=>String(v.lang||"").toLowerCase().startsWith(lang.slice(0,2)));if(voices.length)u.voice=voices[0];u.onend=done;u.onerror=done;speechSynthesis.speak(u)}})}
-async function listen(){if(playing){cancelSpeech();setStatus(isVi()?"Đã dừng":"Stopped");return}const l=lesson();if(!l)return;cancelSpeech();if(scopeMode==="full"){for(let i=0;i<l.sentences.length;i++){if(!playing&&!i)playing=true;si=i;render();highlightSentence(i);await speakText(l.sentences[i],i);if(!playing&&i<l.sentences.length-1)break}clearKaraoke();playing=false}else{await speakText(l.sentences[si]||l.sentences[0],si)}clearKaraoke();playing=false}
+async function listen(){if(playing){cancelSpeech();setStatus(isVi()?"Đã dừng":"Stopped");return}const l=lesson();if(!l)return;cancelSpeech();const run=++listenRun;cancelSpeech();listenRun=run;if(scopeMode==="full"){fullStartedAt=Date.now();for(let i=0;i<l.sentences.length;i++){if(listenRun!==run)return;si=i;render();highlightSentence(i);await speakText(l.sentences[i],i);if(listenRun!==run)return}clearKaraoke();playing=false;if(listenRun===run)syncSpeakingProgress(true)}else{fullStartedAt=0;await speakText(l.sentences[si]||l.sentences[0],si)}clearKaraoke();playing=false}
 function step(delta){cancelSpeech();const l=lesson();if(!l)return;si=Math.min(l.sentences.length-1,Math.max(0,si+delta));render();if(activeRecorder&&activeRecorder.state==="recording")highlightSentence(si)}
 function startWave(stream){const ctx=new AudioContext(),source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();analyser.fftSize=256;source.connect(analyser);const data=new Uint8Array(analyser.frequencyBinCount),canvas=els.wave,c=canvas.getContext("2d");function draw(){if(!activeStream)return;const rect=canvas.getBoundingClientRect();canvas.width=Math.max(1,rect.width);canvas.height=Math.max(1,rect.height);analyser.getByteTimeDomainData(data);c.fillStyle="#fff7ed";c.fillRect(0,0,canvas.width,canvas.height);c.strokeStyle="#f97316";c.lineWidth=2;c.beginPath();for(let i=0;i<data.length;i++){const x=i/canvas.width*canvas.width,y=data[i]/255*canvas.height;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke();requestAnimationFrame(draw)}draw()}
 async function toggleRecord(){if(activeRecorder&&activeRecorder.state==="recording"){activeRecorder.stop();return}if(!navigator.mediaDevices||typeof MediaRecorder==="undefined"){setStatus(isVi()?"Trình duyệt không hỗ trợ ghi âm":"Recording unsupported",true);return}let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){setStatus(isVi()?"Cần cấp quyền micro":"Microphone permission required",true);return}activeStream=stream;audioChunks=[];try{activeRecorder=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());activeStream=null;return}els.record.classList.add("recording");els.recordStatus.classList.add("recording");els.recordStatusText.textContent=isVi()?"Đang ghi âm":"Recording";highlightSentence(si);startWave(stream);activeRecorder.ondataavailable=e=>{if(e.data&&e.data.size)audioChunks.push(e.data)};activeRecorder.onstop=()=>{const blob=new Blob(audioChunks,{type:activeRecorder.mimeType||"audio/webm"});stream.getTracks().forEach(t=>t.stop());activeStream=null;clearKaraoke();els.record.classList.remove("recording");els.recordStatus.classList.remove("recording");els.recordStatusText.textContent=isVi()?"Đã lưu bản ghi":"Recording saved";if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(blob);els.recordingAudio.src=recordUrl;els.recordingAudio.classList.remove("hidden");try{openVault("recordings","lesson-"+li+"-"+Date.now(),{lessonId:lesson()?.id||"",blob}).catch(()=>{})}catch(e){}};activeRecorder.start()}
@@ -178,7 +204,7 @@ els.prev.addEventListener("click",()=>step(-1));els.next.addEventListener("click
 els.scope.addEventListener("click",()=>{scopeMode=scopeMode==="only"?"full":"only";si=0;cancelSpeech();render()});
 els.listen.addEventListener("click",listen);
 els.record.addEventListener("click",toggleRecord);
-els.save.addEventListener("click",async()=>{const l=lesson();if(!l)return;if(l.id==="welcome-default"){setStatus(isVi()?"Bài mặc định đã sẵn sàng":"Default lesson ready");return}const ix=custom.findIndex(x=>x.id===l.id);if(ix>=0)custom[ix]=l;else custom.push(l);saveLocal();try{await openVault("lessons",l.id,l)}catch(e){}setStatus(isVi()?"Đã lưu":"Saved")});
+els.save.addEventListener("click",async()=>{const l=lesson();if(!l)return;if(l.id==="welcome-default"){syncSpeakingProgress(true);setStatus(isVi()?"Bài mặc định đã sẵn sàng":"Default lesson ready");return}const ix=custom.findIndex(x=>x.id===l.id);if(ix>=0)custom[ix]=l;else custom.push(l);saveLocal();try{await openVault("lessons",l.id,l)}catch(e){}syncSpeakingProgress(true);setStatus(isVi()?"Đã lưu":"Saved")});
 els.delete.addEventListener("click",async()=>{const l=lesson();if(!l)return;if(l.id==="welcome-default"){setStatus(isVi()?"Không thể xóa bài WELCOME":"WELCOME cannot be deleted");return}if(!confirm(isVi()?"Xóa bài học này?":"Delete this lesson?"))return;custom=custom.filter(x=>x.id!==l.id);saveLocal();try{await deleteVault("lessons",l.id)}catch(e){}lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];li=0;si=0;render();setStatus(isVi()?"Đã xóa. Đã trở về WELCOME":"Deleted. Returned to WELCOME")});
 els.key.addEventListener("change",()=>{try{localStorage.setItem(API_KEY,els.key.value.trim())}catch(e){}})
 $("elKeySave").addEventListener("click",()=>{try{localStorage.setItem(API_KEY,els.key.value.trim())}catch(e){}$("elKeyBox").classList.add("hidden")});
@@ -197,7 +223,41 @@ setStatus(isVi()?"Sẵn sàng":"Ready");
 if(window.HenryVault&&typeof window.HenryVault.ready==="object")window.HenryVault.ready.catch(()=>{})
 try{const sv=localStorage.getItem(VOICE_KEY);if(sv&&[...els.voice.options].some(o=>o.value===sv))els.voice.value=sv}catch(e){}
 try{els.key.value=elKey()}catch(e){}
-window.addEventListener("storage",()=>{loadLocal();lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];render()});
+async function assignSpeakingLesson(payload){
+if(!payload||typeof payload!=="object")return;
+const content=String(payload.content||payload.text||"").replace(/\r\n?/g,"\n").trim();
+if(!content)return;
+const rawTitle=String(payload.title||"").trim();
+const firstLine=content.split("\n").map(v=>v.trim()).find(Boolean)||content;
+const title=rawTitle||firstLine.split(/\s+/).slice(0,8).join(" ");
+const paragraphs=content.split(/\n\s*\n/).map(p=>p.replace(/\n/g," ").replace(/\s+/g," ").trim()).filter(Boolean);
+const sentences=paragraphs.flatMap(splitSentences);
+const nl=normLesson({id:"assigned-"+slug(title)+"-"+Date.now(),title:"[Giao bài] "+title,content,voiceId:String(payload.voiceId||els.voice.value||""),paragraphs,sentences});
+if(!nl)return;
+const duplicate=custom.findIndex(x=>x.content===nl.content&&x.title===nl.title);
+if(duplicate<0)custom.push(nl);else custom[duplicate]=nl;
+saveLocal();
+try{await openVault("lessons",nl.id,nl)}catch(e){}
+lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];
+li=lessons.findIndex(x=>x.id===nl.id);
+if(li<0)li=lessons.length-1;
+si=0;
+cancelSpeech();
+render();
+setStatus(isVi()?"Đã nhận bài giao":"Assigned lesson received");
+}
+window.addEventListener("message",event=>{
+if(!event||event.data&&event.data.type==="HENRY_ASSIGN_LESSON"){
+const data=event&&event.data&&event.data.payload?event.data.payload:(event&&event.data?event.data:{});
+assignSpeakingLesson(data);
+}
+});
+window.addEventListener("storage",event=>{
+if(event&&event.key!=="henry_assigned_speaking_lesson"&&event&&event.key!=="HENRY_ASSIGN_LESSON")return;
+let payload=null;
+try{payload=JSON.parse(event&&event.newValue?event.newValue:"null")}catch(e){payload=null}
+if(payload)assignSpeakingLesson(payload);
+});
 </script>
 </body>
 </html>
