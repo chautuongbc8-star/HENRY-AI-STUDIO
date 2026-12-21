@@ -106,8 +106,8 @@ const DB_NAME="HenryEduTechDB",CUSTOM_KEY="henry_dictation_custom_lessons";
 const API_KEY="elevenlabs_api_key",VOICE_KEY="elevenlabs_voice_id";
 const $=id=>document.getElementById(id);
 const els={add:$("addBtn"),panel:$("addPanel"),title:$("newLessonTitle"),text:$("newLessonText"),voice:$("addVoiceSelect"),generate:$("generateBtn"),counter:$("counterText"),select:$("lessonSelect"),speaking:$("speakingText"),prev:$("prevBtn"),listen:$("listenBtn"),next:$("nextBtn"),scope:$("scopeBtn"),record:$("recordBtn"),wave:$("waveCanvas"),recordStatus:$("recordStatus"),recordStatusText:$("recordStatusText"),recordingAudio:$("recordingAudio"),save:$("saveLessonBtn"),delete:$("deleteLessonBtn"),key:$("elKeyInput"),rate:$("rateSelect"),status:$("ttsStatus")};
-const DEFAULT={id:"welcome",title:"WELCOME",paragraphs:["Welcome to Henry EduTech. Speaking here. Speak is King."],sentences:["Welcome to Henry EduTech.","Speaking here.","Speak is King."]};
-const VI_DEFAULT={id:"welcome-vi",title:"CHÀO MỪNG",paragraphs:["Chào mừng đến với Henry EduTech. Không gian luyện nói. Nói là Vua."],sentences:["Chào mừng đến với Henry EduTech.","Không gian luyện nói.","Nói là Vua."]};
+const DEFAULT={id:"welcome-default",title:"WELCOME",paragraphs:["Welcome to Henry EduTech. Speaking here. Speak is King."],sentences:["Welcome to Henry EduTech.","Speaking here.","Speak is King."]};
+const VI_DEFAULT={id:"welcome-default",title:"CHÀO MỪNG",paragraphs:["Chào mừng đến với Henry EduTech. Không gian luyện nói. Nói là Vua."],sentences:["Chào mừng đến với Henry EduTech.","Không gian luyện nói.","Nói là Vua."]};
 let custom=[],lessons=[],li=0,si=0,scopeMode="only",playing=false,activeStream=null,activeRecorder=null,audioChunks=[],recordUrl="",recordKaraoke=null;
 function isVi(){return document.documentElement.lang!=="en"}
 function loadLocal(){try{const v=JSON.parse(localStorage.getItem(CUSTOM_KEY)||"[]");custom=Array.isArray(v)?v:[]}catch(e){custom=[]}}
@@ -132,7 +132,28 @@ if(scopeMode==="only"){[...els.speaking.querySelectorAll(".speak-sentence")].for
 els.scope.setAttribute("aria-pressed",String(scopeMode==="full"));els.scope.querySelector("span").textContent=scopeMode==="full"?"Full":"Only";
 }
 function openVault(store,key,value){if(window.HenryVault&&typeof window.HenryVault.set==="function")return window.HenryVault.set(store,key,value);return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(store))db.createObjectStore(store,{keyPath:"key"})};req.onsuccess=()=>{const db=req.result;const tx=db.transaction(store,"readwrite");tx.objectStore(store).put(store==="lessons"?{key:String(key),value,updatedAt:new Date().toISOString()}:{key:String(key),value,updatedAt:new Date().toISOString()});tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)};req.onerror=()=>reject(req.error)})}
-function deleteVault(store,key){if(window.HenryVault&&typeof window.HenryVault.delete==="function")return window.HenryVault.delete(store,key);return Promise.resolve()}
+function deleteVault(store,key){if(window.HenryVault&&typeof window.HenryVault.delete==="function")return window.HenryVault.delete(store,key);return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(store)){db.close();resolve(true);return}const tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(key);tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error)}};req.onerror=()=>reject(req.error)})}
+async function cleanLessonsVaultOnce(){
+try{
+if(localStorage.getItem("v_clean_welcome_1")==="1")return;
+if(window.HenryVault&&typeof window.HenryVault.ready==="object")await window.HenryVault.ready.catch(()=>{});
+if(window.HenryVault&&typeof window.HenryVault.getAll==="function"&&typeof window.HenryVault.delete==="function"){
+const rows=await window.HenryVault.getAll("lessons").catch(()=>[]);
+for(const row of (rows||[]))await window.HenryVault.delete("lessons",row&&row.key!=null?row.key:"").catch(()=>{});
+}else if(window.indexedDB){
+await new Promise(resolve=>{
+const req=indexedDB.open(DB_NAME,2);
+req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("lessons"))db.createObjectStore("lessons",{keyPath:"key"})};
+req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains("lessons")){db.close();resolve();return}const tx=db.transaction("lessons","readwrite"),store=tx.objectStore("lessons");store.clear();tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();resolve()}};
+req.onerror=()=>resolve();
+});
+}
+custom=[];
+for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&(/dictation|studio_dictation|dictation_custom|lesson/i.test(key)&&key!=="elevenlabs_api_key"&&key!=="henry_elevenlabs_key"&&key!=="elevenLabsApiKey")){try{localStorage.removeItem(key);i--}catch(e){}}}
+try{localStorage.setItem(CUSTOM_KEY,"[]");localStorage.setItem("v_clean_welcome_1","1")}catch(e){}
+try{await openVault("lessons","welcome-default",isVi()?VI_DEFAULT:DEFAULT)}catch(e){}
+}catch(e){}
+}
 function elKey(){try{const q=new URLSearchParams(location.search).get("el_key");if(q&&q.trim())return q.trim()}catch(e){}try{const v=localStorage.getItem(API_KEY);if(v&&v.trim())return v.trim()}catch(e){}return els.key.value.trim()}
 function setStatus(text,error){els.status.textContent=text||"";els.status.className="status"+(error?" error":"")}
 function chunks(text){return text.match(/[^,;:.!?]+[,;:.!?]?/g)||[text]}
@@ -150,12 +171,13 @@ els.prev.addEventListener("click",()=>step(-1));els.next.addEventListener("click
 els.scope.addEventListener("click",()=>{scopeMode=scopeMode==="only"?"full":"only";si=0;cancelSpeech();render()});
 els.listen.addEventListener("click",listen);
 els.record.addEventListener("click",toggleRecord);
-els.save.addEventListener("click",async()=>{const l=lesson();if(!l)return;if(l.id==="welcome"||l.id==="welcome-vi"){setStatus(isVi()?"Bài mặc định đã sẵn sàng":"Default lesson ready");return}const ix=custom.findIndex(x=>x.id===l.id);if(ix>=0)custom[ix]=l;else custom.push(l);saveLocal();try{await openVault("lessons",l.id,l)}catch(e){}setStatus(isVi()?"Đã lưu":"Saved")});
-els.delete.addEventListener("click",async()=>{const l=lesson();if(!l||l.id==="welcome"||l.id==="welcome-vi")return;custom=custom.filter(x=>x.id!==l.id);saveLocal();try{await deleteVault("lessons",l.id)}catch(e){}lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];li=0;si=0;render();setStatus(isVi()?"Đã xóa":"Deleted")});
+els.save.addEventListener("click",async()=>{const l=lesson();if(!l)return;if(l.id==="welcome-default"){setStatus(isVi()?"Bài mặc định đã sẵn sàng":"Default lesson ready");return}const ix=custom.findIndex(x=>x.id===l.id);if(ix>=0)custom[ix]=l;else custom.push(l);saveLocal();try{await openVault("lessons",l.id,l)}catch(e){}setStatus(isVi()?"Đã lưu":"Saved")});
+els.delete.addEventListener("click",async()=>{const l=lesson();if(!l)return;if(l.id==="welcome-default"){setStatus(isVi()?"Không thể xóa bài WELCOME":"WELCOME cannot be deleted");return}if(!confirm(isVi()?"Xóa bài học này?":"Delete this lesson?"))return;custom=custom.filter(x=>x.id!==l.id);saveLocal();try{await deleteVault("lessons",l.id)}catch(e){}lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];li=0;si=0;render();setStatus(isVi()?"Đã xóa. Đã trở về WELCOME":"Deleted. Returned to WELCOME")});
 els.key.addEventListener("change",()=>{try{localStorage.setItem(API_KEY,els.key.value.trim())}catch(e){}})
 $("elKeySave").addEventListener("click",()=>{try{localStorage.setItem(API_KEY,els.key.value.trim())}catch(e){}$("elKeyBox").classList.add("hidden")});
 $("elKeyClear").addEventListener("click",()=>{els.key.value="";try{localStorage.removeItem(API_KEY)}catch(e){}$("elKeyBox").classList.add("hidden")});
 els.voice.addEventListener("change",()=>{try{localStorage.setItem(VOICE_KEY,els.voice.value)}catch(e){}})
+cleanLessonsVaultOnce().finally(()=>{loadLocal();lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];li=0;si=0;render();setStatus(isVi()?"Sẵn sàng":"Ready")});
 loadLocal();
 const baseLesson=isVi()?VI_DEFAULT:DEFAULT;
 lessons=[baseLesson,...custom];
