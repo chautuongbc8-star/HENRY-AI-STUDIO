@@ -112,7 +112,7 @@ const $=id=>document.getElementById(id);
 const els={add:$("addBtn"),panel:$("addPanel"),title:$("newLessonTitle"),text:$("newLessonText"),voice:$("addVoiceSelect"),generate:$("generateBtn"),counter:$("counterText"),select:$("lessonSelect"),speaking:$("speakingText"),prev:$("prevBtn"),listen:$("listenBtn"),next:$("nextBtn"),scope:$("scopeBtn"),record:$("recordBtn"),wave:$("waveCanvas"),recordStatus:$("recordStatus"),recordStatusText:$("recordStatusText"),recordingAudio:$("recordingAudio"),speed:$("speedBtn"),save:$("saveLessonBtn"),delete:$("deleteLessonBtn"),key:$("elKeyInput"),rate:$("rateSelect"),status:$("ttsStatus")};
 const DEFAULT={id:"welcome-default",title:"WELCOME",paragraphs:["Welcome to Henry EduTech. Speaking here. Speak is King."],sentences:["Welcome to Henry EduTech.","Speaking here.","Speak is King."]};
 const VI_DEFAULT={id:"welcome-default",title:"CHÀO MỪNG",paragraphs:["Chào mừng đến với Henry EduTech. Không gian luyện nói. Nói là Vua."],sentences:["Chào mừng đến với Henry EduTech.","Không gian luyện nói.","Nói là Vua."]};
-let custom=[],lessons=[],li=0,si=0,scopeMode="only",playing=false,activeStream=null,activeRecorder=null,audioChunks=[],recordUrl="",activeAudio=null,fullStartedAt=0,listenRun=0,fullWatchdog=null,fullRun=0;
+let custom=[],lessons=[],li=0,si=0,scopeMode="only",playing=false,activeStream=null,activeRecorder=null,audioChunks=[],recordUrl="",activeAudio=null,fullStartedAt=0,listenRun=0,fullWatchdog=null,fullRun=0,teleprompterTimer=null,teleprompterRun=0;
 function isVi(){return document.documentElement.lang!=="en"}
 const SPEEDS=[1,.85,.7,1.2];
 function getSpeed(){try{const v=Number(localStorage.getItem(SPEED_KEY)||1);return SPEEDS.indexOf(v)>=0?v:1}catch(e){return 1}}
@@ -192,7 +192,7 @@ function chunks(text){return text.match(/[^,;:.!?]+[,;:.!?]?/g)||[text]}
 function clearKaraoke(){[...els.speaking.querySelectorAll(".k-sentence")].forEach(s=>s.classList.remove("k-sentence-active"));[...els.speaking.querySelectorAll(".speak-sentence")].forEach(s=>s.classList.remove("playing","karaoke-current"))}
 function highlightSentence(index){clearKaraoke();const sentence=els.speaking.querySelector('.speak-sentence[data-i="'+index+'"]');if(!sentence)return;const active=sentence.querySelector(".k-sentence");if(active)active.classList.add("k-sentence-active");sentence.classList.add("playing","karaoke-current");try{active&&active.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
 function clearFullQueue(){if(fullWatchdog){clearTimeout(fullWatchdog);fullWatchdog=null}fullRun++}
-function cancelSpeech(){playing=false;listenRun++;clearFullQueue();clearKaraoke();try{if(activeAudio){activeAudio.pause();activeAudio=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}} 
+function cancelSpeech(){playing=false;listenRun++;clearFullQueue();if(typeof stopTeleprompter==="function")stopTeleprompter();else clearKaraoke();try{if(activeAudio){activeAudio.pause();activeAudio=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}} 
 function playSentenceAtIndex(index,runId,isFull){
 const l=lesson();if(!l||index>=l.sentences.length){clearFullQueue();clearKaraoke();playing=false;if(isFull&&runId===fullRun)syncSpeakingProgress(true);return}
 if(isFull&&runId!==fullRun)return;
@@ -231,9 +231,51 @@ u.onend=advance;u.onerror=advance;speechSynthesis.speak(u);
 }
 }
 async function listen(){if(playing){cancelSpeech();setStatus(isVi()?"Đã dừng":"Stopped");return}const l=lesson();if(!l)return;cancelSpeech();if(scopeMode==="full"){fullStartedAt=Date.now();const run=++fullRun;fullRun=run;playSentenceAtIndex(0,run,true)}else{fullStartedAt=0;playSentenceAtIndex(si,fullRun,false)}}
-function step(delta){cancelSpeech();const l=lesson();if(!l)return;si=Math.min(l.sentences.length-1,Math.max(0,si+delta));render();if(activeRecorder&&activeRecorder.state==="recording")highlightSentence(si)}
+function step(delta){cancelSpeech();const l=lesson();if(!l)return;si=Math.min(l.sentences.length-1,Math.max(0,si+delta));render();if(activeRecorder&&activeRecorder.state==="recording"){startTeleprompter(si)}}
 function startWave(stream){const ctx=new AudioContext(),source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();analyser.fftSize=256;source.connect(analyser);const data=new Uint8Array(analyser.frequencyBinCount),canvas=els.wave,c=canvas.getContext("2d");function draw(){if(!activeStream)return;const rect=canvas.getBoundingClientRect();canvas.width=Math.max(1,rect.width);canvas.height=Math.max(1,rect.height);analyser.getByteTimeDomainData(data);c.fillStyle="#fff7ed";c.fillRect(0,0,canvas.width,canvas.height);c.strokeStyle="#f97316";c.lineWidth=2;c.beginPath();for(let i=0;i<data.length;i++){const x=i/canvas.width*canvas.width,y=data[i]/255*canvas.height;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke();requestAnimationFrame(draw)}draw()}
-async function toggleRecord(){if(activeRecorder&&activeRecorder.state==="recording"){activeRecorder.stop();return}if(!navigator.mediaDevices||typeof MediaRecorder==="undefined"){setStatus(isVi()?"Trình duyệt không hỗ trợ ghi âm":"Recording unsupported",true);return}let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){setStatus(isVi()?"Cần cấp quyền micro":"Microphone permission required",true);return}activeStream=stream;audioChunks=[];try{activeRecorder=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());activeStream=null;return}els.record.classList.add("recording");els.recordStatus.classList.add("recording");els.recordStatusText.textContent=isVi()?"Đang ghi âm":"Recording";highlightSentence(si);startWave(stream);activeRecorder.ondataavailable=e=>{if(e.data&&e.data.size)audioChunks.push(e.data)};activeRecorder.onstop=()=>{const blob=new Blob(audioChunks,{type:activeRecorder.mimeType||"audio/webm"});stream.getTracks().forEach(t=>t.stop());activeStream=null;clearKaraoke();els.record.classList.remove("recording");els.recordStatus.classList.remove("recording");els.recordStatusText.textContent=isVi()?"Đã lưu bản ghi":"Recording saved";if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(blob);els.recordingAudio.src=recordUrl;els.recordingAudio.classList.remove("hidden");try{openVault("recordings","lesson-"+li+"-"+Date.now(),{lessonId:lesson()?.id||"",blob}).catch(()=>{})}catch(e){}};activeRecorder.start()}
+async function toggleRecord(){if(activeRecorder&&activeRecorder.state==="recording"){activeRecorder.stop();return}if(!navigator.mediaDevices||typeof MediaRecorder==="undefined"){setStatus(isVi()?"Trình duyệt không hỗ trợ ghi âm":"Recording unsupported",true);return}let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){setStatus(isVi()?"Cần cấp quyền micro":"Microphone permission required",true);return}activeStream=stream;audioChunks=[];try{activeRecorder=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());activeStream=null;return}els.record.classList.add("recording");els.recordStatus.classList.add("recording");els.recordStatusText.textContent=isVi()?"Đang ghi âm":"Recording";startTeleprompter(scopeMode==="full"?0:si);startWave(stream);activeRecorder.ondataavailable=e=>{if(e.data&&e.data.size)audioChunks.push(e.data)};activeRecorder.onstop=()=>{const blob=new Blob(audioChunks,{type:activeRecorder.mimeType||"audio/webm"});stream.getTracks().forEach(t=>t.stop());activeStream=null;stopTeleprompter();els.record.classList.remove("recording");els.recordStatus.classList.remove("recording");els.recordStatusText.textContent=isVi()?"Đã lưu bản ghi":"Recording saved";if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(blob);els.recordingAudio.src=recordUrl;els.recordingAudio.playbackRate=getSpeed();els.recordingAudio.classList.remove("hidden");try{openVault("recordings","lesson-"+li+"-"+Date.now(),{lessonId:lesson()?.id||"",blob}).catch(()=>{})}catch(e){}};activeRecorder.start()}
+function stopTeleprompter(){if(teleprompterTimer){clearTimeout(teleprompterTimer);teleprompterTimer=null}teleprompterRun++;clearKaraoke()}
+function startTeleprompter(startIndex){
+stopTeleprompter();
+teleprompterRun++;
+const run=teleprompterRun;
+const l=lesson();
+if(!l||!l.sentences.length)return;
+if(scopeMode==="only"){highlightSentence(si);return}
+const first=Math.max(0,Math.min(Number(startIndex)||0,l.sentences.length-1));
+si=first;
+function schedule(index){
+if(run!==teleprompterRun)return;
+if(index>=l.sentences.length){highlightSentence(l.sentences.length-1);return}
+si=index;highlightSentence(index);
+const text=l.sentences[index]||"",wordCount=(text.match(/[^\s]+/g)||[]).length;
+const speed=Math.max(.7,Math.min(1.2,getSpeed()));
+const duration=Math.max(2000,Math.round(((wordCount*420)+600)/speed));
+teleprompterTimer=setTimeout(()=>{
+if(run!==teleprompterRun)return;
+if(index>=l.sentences.length-1){highlightSentence(l.sentences.length-1);return}
+schedule(index+1);
+},duration);
+}
+schedule(first);
+}
+els.recordingAudio.playbackRate=getSpeed();
+els.recordingAudio.addEventListener("loadedmetadata",()=>{els.recordingAudio.playbackRate=getSpeed()});
+els.recordingAudio.addEventListener("timeupdate",()=>{
+const l=lesson();if(!l||!l.sentences.length)return;
+if(scopeMode==="only"){highlightSentence(si);return}
+const duration=Number(els.recordingAudio.duration);if(!Number.isFinite(duration)||duration<=0)return;
+const elapsed=Number(els.recordingAudio.currentTime)*1000*getSpeed();
+let cumulative=0;
+for(let i=0;i<l.sentences.length;i++){
+const text=l.sentences[i]||"",wordCount=(text.match(/[^\s]+/g)||[]).length;
+const speed=Math.max(.7,Math.min(1.2,getSpeed()));
+cumulative+=Math.max(2000,Math.round(((wordCount*420)+600)/speed));
+if(elapsed<=cumulative){if(si!==i){si=i;highlightSentence(i)}return}
+}
+highlightSentence(l.sentences.length-1);
+});
+els.recordingAudio.addEventListener("ended",()=>{clearKaraoke()});
 els.add.addEventListener("click",()=>{const open=els.panel.classList.contains("hidden");els.panel.classList.toggle("hidden",!open);els.panel.style.display=open?"block":"none";els.add.setAttribute("aria-expanded",String(open));if(open){els.title.value="";els.text.value="";els.title.focus()}});
 els.generate.addEventListener("click",async()=>{const raw=els.text.value.replace(/\r\n?/g,"\n").trim();if(!raw){els.text.focus();return}const inputTitle=els.title.value.trim();const firstLine=raw.split("\n").map(v=>v.trim()).find(Boolean)||raw;const title=inputTitle||firstLine.split(/\s+/).slice(0,8).join(" ");const paragraphs=raw.split(/\n\s*\n/).map(p=>p.replace(/\n/g," ").replace(/\s+/g," ").trim()).filter(Boolean);const sentences=paragraphs.flatMap(splitSentences);const nl=normLesson({id:"custom-"+slug(title)+"-"+Date.now(),title,content:raw,voiceId:els.voice.value,paragraphs,sentences});if(!nl)return;const ix=custom.findIndex(x=>x.title===nl.title);if(ix>=0)custom[ix]=nl;else custom.push(nl);if(!saveLocal())return;try{await openVault("lessons",nl.id,nl)}catch(e){}lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];li=lessons.findIndex(l=>l.id===nl.id);if(li<0)li=lessons.length-1;si=0;scopeMode="only";els.panel.classList.add("hidden");els.panel.style.display="none";els.add.setAttribute("aria-expanded","false");try{localStorage.setItem(VOICE_KEY,els.voice.value)}catch(e){}els.title.value="";els.text.value="";render();els.speaking.innerHTML=nl.sentences.map((text,i)=>'<span class="speak-sentence '+(i===0?"current":"")+'" data-i="'+i+'"><span class="k-sentence">'+wordHtml(text)+"</span></span>").join("");[...els.speaking.querySelectorAll(".speak-sentence")].forEach((el,i)=>{el.style.display=i===0?"block":"none"});setStatus(isVi()?"Đã tạo bài học":"Lesson generated")});
 els.select.addEventListener("change",()=>{li=Number(els.select.value)||0;si=0;cancelSpeech();render()});
