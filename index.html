@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="theme-color" content="#064e3b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5285,7 +5288,7 @@ function henryWelcomeGreetingText(name, profileArg) {
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
     src="${(file && file.toLowerCase().includes('henry-dictation-app'))
-      ? bustSrc() + '&embed=1&v=1812_ok'
+      ? bustSrc() + '&embed=1'
       : bustSrc()}"
     allowfullscreen allow="microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *"></iframe>
 </div>
@@ -6206,6 +6209,26 @@ window.addEventListener('DOMContentLoaded', function() {
     // intentionally skip auto-click; Welcome Gate opens on check-in instead
   }
 });
+</script>
+<div class="build-label">Build: 21.12-LIVE</div>
+<script>
+(function(){
+  var el = document.createElement('style');
+  el.textContent = '.build-label{position:fixed;bottom:10px;right:12px;z-index:10000;font-size:10px;color:#6b7280;background:#fff;padding:5px 10px;border-radius:6px;border:1px solid #e5e7eb;box-shadow:0 2px 10px rgba(0,0,0,.08);font-family:Inter,"Segoe UI",Arial,sans-serif;}';
+  document.documentElement.appendChild(el);
+  function tryReload(){
+    fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(html){
+      var d = document.createElement('div');
+      d.innerHTML = html;
+      var b = d.querySelector('.build-label');
+      var cur = document.querySelector('.build-label');
+      if (!b || !cur || b.textContent.trim() !== cur.textContent.trim()) {
+        location.reload();
+      }
+    }).catch(function(){});
+  }
+  setInterval(tryReload, 15000);
+})();
 </script>
 </body>
 </html>
