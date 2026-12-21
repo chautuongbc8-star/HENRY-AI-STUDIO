@@ -476,7 +476,7 @@
     .order-field { margin-bottom:12px; }
     .order-field label { display:block; margin-bottom:6px; color:#334155; font-size:12px; font-weight:700; }
     .order-input { width:100%; box-sizing:border-box; min-height:48px; padding:12px 14px; border:1px solid #cbd5e1; border-radius:10px; background:#ffffff; color:#0f172a; font-size:16px; }
-    .order-input.has-eye { padding-right:82px; }
+    .order-input.has-eye { padding-right:44px; }
     .order-input:focus { outline:3px solid rgba(5,150,105,.25); border-color:#059669; }
     .order-ready-launch { width:100%; min-height:52px; padding:14px 20px; border:0; border-radius:12px; color:#ffffff; background:#059669; font-size:15px; font-weight:800; cursor:pointer; }
     .order-ready-launch:hover:not(:disabled) { background:#059669; }
@@ -492,9 +492,6 @@
     .pwd-eye .eye-off-line { display:none; }
     .pwd-eye.is-visible .eye-off-line { display:block; }
     .pwd-eye.is-visible .eye-on-line { display:none; }
-    .pwd-biometric { position:absolute; top:50%; right:44px; transform:translateY(-50%); display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; padding:0; border:0; border-radius:8px; color:#00b14f; background:transparent; cursor:pointer; }
-    .pwd-biometric:hover { color:#047857; background:#ecfdf5; }
-    .pwd-biometric svg { width:22px; height:22px; }
     .client-module-bar { position:relative; z-index:9999; pointer-events:auto !important; display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; padding:10px 12px; border-radius:12px; background:linear-gradient(180deg,#064e3b 0%,#064e3b 100%); -webkit-tap-highlight-color:transparent; }
     .client-module-bar .order-ready-chip { position:relative; z-index:9999; pointer-events:auto !important; min-height:44px; touch-action:manipulation; cursor:pointer; -webkit-tap-highlight-color:transparent; }
     .client-module-bar .order-ready-chip.is-active { background:#f59e0b; color:#064e3b; }
@@ -1599,85 +1596,6 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       try { localStorage.setItem("henry_profile", JSON.stringify(safe)); } catch (e) {}
       try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_profile", safe).catch(function () {}); } catch (e) {}
       return safe;
-    }
-    function henryToBase64Url(value) {
-      const bytes = value instanceof ArrayBuffer ? new Uint8Array(value) : new Uint8Array(value);
-      let binary = "";
-      bytes.forEach(function (byte) { binary += String.fromCharCode(byte); });
-      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
-    function henryFromBase64Url(value) {
-      const base64 = String(value || "").replace(/-/g, "+").replace(/_/g, "/");
-      const pad = "=".repeat((4 - base64.length % 4) % 4);
-      const binary = atob(base64 + pad);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return bytes;
-    }
-    function henrySaveBiometricProfile(profile, credentialId) {
-      const safe = {
-        name: String(profile.name || "").trim(),
-        className: String(profile.className || "").trim(),
-        gender: String(profile.gender || "").trim(),
-        location: String(profile.location || "").trim(),
-        code: String(profile.code || "").trim(),
-        credentialId: String(credentialId || ""),
-        activeTab: (() => { try { return String(localStorage.getItem("henry_active_tab") || ""); } catch (e) { return ""; } })(),
-        savedAt: new Date().toISOString()
-      };
-      try { localStorage.setItem("henry_biometric_profile", JSON.stringify(safe)); } catch (e) {}
-      try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_biometric_profile", safe).catch(function () {}); } catch (e) {}
-      return safe;
-    }
-    function henryReadBiometricProfile() {
-      try { const rec = JSON.parse(localStorage.getItem("henry_biometric_profile") || "null"); return rec && typeof rec === "object" ? rec : null; } catch (e) { return null; }
-    }
-    async function henryRegisterPlatformPasskey(profile) {
-      try {
-        if (!window.isSecureContext || !window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) return null;
-        const rpId = window.location.hostname;
-        if (!rpId) return null;
-        const challenge = crypto.getRandomValues(new Uint8Array(32));
-        const userId = crypto.getRandomValues(new Uint8Array(16));
-        const credential = await navigator.credentials.create({
-          publicKey: {
-            challenge: challenge,
-            rp: { name: "HENRY EDUTECH", id: rpId },
-            user: { id: userId, name: String(profile.name || "HENRY Learner"), displayName: String(profile.name || "HENRY Learner") },
-            pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
-            authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "preferred", userVerification: "required" },
-            timeout: 60000,
-            attestation: "none"
-          }
-        });
-        if (!credential) return null;
-        const credentialId = henryToBase64Url(credential.rawId);
-        henrySaveBiometricProfile({ ...profile, credentialId: credentialId }, credentialId);
-        return credentialId;
-      } catch (e) { return null; }
-    }
-    async function henryAuthenticatePlatformPasskey() {
-      const saved = henryReadBiometricProfile();
-      if (!saved) return null;
-      let credential = null;
-      try {
-        if (!window.isSecureContext || !window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.get) throw new Error("WebAuthn unavailable");
-        const options = {
-          publicKey: {
-            challenge: crypto.getRandomValues(new Uint8Array(32)),
-            timeout: 60000,
-            userVerification: "required"
-          }
-        };
-        if (saved.credentialId) options.publicKey.allowCredentials = [{ type: "public-key", id: henryFromBase64Url(saved.credentialId), transports: ["internal"] }];
-        credential = await navigator.credentials.get(options);
-      } catch (e) {}
-      if (!credential) {
-        const isEn = document.documentElement.lang === "en";
-        const confirmed = window.confirm(isEn ? "Confirm this saved local session to continue?" : "Xác nhận phiên cục bộ đã lưu để tiếp tục?");
-        if (!confirmed) return null;
-      }
-      return saved;
     }
     function henryPersonalGreetingText(profile) {
       const p = henryNormalizeWelcomeProfile(profile);
@@ -3746,7 +3664,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           <p class="henry-welcome-profile-preview" id="henryWelcomeProfilePreview" hidden aria-live="polite"></p>
           <div class="order-field">
             <label for="orderUnlockCode">${isEn ? "Check-in code" : "Mã khóa Check-in"}</label>
-            <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockCode" type="password" maxlength="40" autocomplete="off" value="" placeholder="••••••••"><button type="button" class="pwd-biometric" id="henryBiometricBtn" aria-label="${isEn ? "Sign in with fingerprint or Face ID" : "Đăng nhập bằng Vân tay hoặc Face ID"}" title="${isEn ? "Fingerprint / Face ID" : "Vân tay / Face ID"}"><svg viewBox="0 0 24 24" fill="none" stroke="#00b14f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 1 2 2c0 3-.8 5.8-2.2 8"/><path d="M8.8 20c1.1-2.1 1.7-4.8 1.7-8a1.5 1.5 0 0 1 3 0c0 2.8-.5 5.2-1.4 7.2"/><path d="M5.8 17.8A9.8 9.8 0 0 1 5 12a7 7 0 0 1 14 0c0 1.2-.2 2.3-.5 3.4"/><path d="M3.2 14.2A11.2 11.2 0 0 1 3 12a9 9 0 0 1 18 0c0 1.5-.2 3-.7 4.3"/></svg></button><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockCode" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eye-on-line" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="eye-on-line" cx="12" cy="12" r="3"/><path class="eye-off-line" d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path class="eye-off-line" d="M6.61 6.61A13.15 13.15 0 0 0 2 12s3.6 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line class="eye-off-line" x1="2" y1="2" x2="22" y2="22"/><path class="eye-off-line" d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></div>
+            <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockCode" type="password" maxlength="40" autocomplete="off" value="" placeholder="••••••••"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockCode" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eye-on-line" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="eye-on-line" cx="12" cy="12" r="3"/><path class="eye-off-line" d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path class="eye-off-line" d="M6.61 6.61A13.15 13.15 0 0 0 2 12s3.6 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line class="eye-off-line" x1="2" y1="2" x2="22" y2="22"/><path class="eye-off-line" d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></div>
             <p class="order-ready-msg is-error" id="orderUnlockMsg" role="alert" aria-live="polite"></p>
           </div>
           <p class="henry-teaser-hint" id="henryTeaserHint" hidden><span class="lang-vi">Vui lòng nhập tên của bạn ở trên để mở khóa 4 khu vực học tập!</span><span class="lang-en">Please enter your details above to unlock all 4 learning modules!</span></p>
@@ -3902,29 +3820,6 @@ function henryWelcomeGreetingText(name, profileArg) {
       });
       content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((p) => { const on = p.dataset.welcomeRole === "name"; p.classList.toggle("is-selected", on); p.setAttribute("aria-pressed", String(on)); });
       syncWelcomeIdentity();
-      const biometricBtn = document.getElementById("henryBiometricBtn");
-      if (biometricBtn) {
-        bindInstantTap(biometricBtn, async () => {
-          const saved = await henryAuthenticatePlatformPasskey();
-          if (!saved) return;
-          welcomeProfileValues.name = saved.name || "";
-          welcomeProfileValues.className = saved.className || "";
-          welcomeProfileValues.gender = saved.gender || "";
-          welcomeProfileValues.location = saved.location || "";
-          syncWelcomeIdentity();
-          const codeInput = document.getElementById("orderUnlockCode");
-          if (codeInput) codeInput.value = saved.code || "";
-          persistUnlockedClientUser(state, saved.name || "", saved.activeTab || "", "name", [saved.className, saved.gender, saved.location].filter(Boolean).join(" · "), { name: saved.name || "", className: saved.className || "", gender: saved.gender || "", location: saved.location || "" });
-          try { henrySavePersonalProfile({ name: saved.name || "", className: saved.className || "", gender: saved.gender || "", location: saved.location || "" }); } catch (e) {}
-          window.isSessionAuthenticated = true;
-          window.__henryBootGateLocked = false;
-          window.__henryShowWelcomeGate = false;
-          document.body.classList.remove("henry-welcome-gate-active");
-          if (saved.activeTab && typeof openModule === "function") openModule(saved.activeTab);
-          else if (typeof renderHome === "function") renderHome();
-          try { if (typeof henrySyncPersonalGreeting === "function") henrySyncPersonalGreeting(); } catch (e) {}
-        });
-      }
       const launchDirect = (file, speakWelcome) => {
         if (lockedUnplaced) { try { henryGuideUnplacedToPlacement(); } catch (e) {} return; }
         if (file === "__henryMySpace__") { document.body.classList.remove("henry-welcome-gate-active"); try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {} renderMySpace(); if (typeof henrySyncPersonalGreeting === "function") henrySyncPersonalGreeting(); return; }
@@ -3990,9 +3885,6 @@ function henryWelcomeGreetingText(name, profileArg) {
           return;
         }
         persistUnlockedClientUser(state, enteredName, "", getWelcomeRole(), getWelcomeRoleDetail(), getWelcomeProfile());
-        const biometricProfile = { ...getWelcomeProfile(), code: entered };
-        henrySaveBiometricProfile(biometricProfile, henryReadBiometricProfile() ? henryReadBiometricProfile().credentialId : "");
-        henryRegisterPlatformPasskey(biometricProfile).catch(function () {});
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
