@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Space - HENRY EDUTECH STUDIO</title>
+  <style>
+    :root{--canvas:#f8fafc;--white:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--orange:#f97316;--gold:#f59e0b;--green:#00b14f}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:18px 16px 36px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.brand{font-weight:850}.brand small{display:block;color:var(--muted);font-size:12px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.04)}
+    .journey{padding:14px 16px;margin:10px 0 16px}.journey-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .journey-head b{font-size:14px}.ready{color:var(--green);font-size:12px;font-weight:800}
+    .steps{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center}.step{text-align:center;padding:9px 5px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:800;color:var(--muted);background:#fff}
+    .step.active{border-color:var(--gold);color:#92400e;background:#fffbeb}.step.done{border-color:#86efac;color:var(--green)}.arrow{text-align:center;color:#94a3b8}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:#eef2f7;margin:18px 0}.tab{border:0;background:transparent;border-radius:999px;padding:11px 8px;color:var(--muted);font-weight:850;font-size:13px}
+    .tab.active{background:#fff;color:var(--text);box-shadow:0 2px 10px rgba(15,23,42,.08)}
+    .hide{display:none!important}.showroom-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 16px}
+    .title-input{width:min(520px,70%);border:1px solid transparent;border-radius:10px;padding:10px 12px;font-size:22px;font-weight:850;color:var(--text);background:transparent}
+    .title-input:focus{outline:none;border-color:var(--line);background:#fff}.primary,.outline,.danger{border-radius:10px;border:0;padding:10px 14px;font-weight:850}
+    .primary{background:var(--orange);color:#fff}.outline{background:#fff;border:1px solid var(--line);color:var(--text)}.danger{background:#fff1f2;color:#dc2626;border:1px solid #fecdd3}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product{padding:18px;min-height:210px;display:flex;flex-direction:column}
+    .gold-frame{position:relative;border-top:3px solid var(--gold)}.product-tag{font-size:11px;color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+    .product h3{margin:10px 0 8px;font-size:17px}.benefit{color:var(--muted);line-height:1.55;flex:1;font-size:14px}
+    .price{font-size:20px;font-weight:900;margin:14px 0}.product .primary{width:100%}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.metric{padding:16px}.metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.metric strong{font-size:20px}
+    .metric.revenue strong{color:var(--green)}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:16px}.panel h3{margin:0 0 12px;font-size:15px}
+    .form{display:grid;gap:9px}.form input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.order-list{margin-top:14px}.order{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:11px 0;font-size:13px}.order small{display:block;color:var(--muted);margin-top:3px}
+    .modal{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.38);display:grid;place-items:center;padding:16px}.dialog{width:min(430px,100%);padding:18px}.qr{display:block;width:280px;height:280px;max-width:100%;margin:14px auto;border:1px solid var(--line);border-radius:12px}
+    .dialog h3{text-align:center;margin:4px 0}.dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dialog-actions button{width:100%}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 16px;border-radius:999px;font-size:13px;z-index:80}
+    @media(max-width:760px){.wrap{padding:10px 12px 28px}.grid{grid-template-columns:1fr}.metrics,.admin-grid{grid-template-columns:1fr}.showroom-head{align-items:stretch}.title-input{width:70%;font-size:18px}.tab{font-size:11px}.journey{padding:12px}.step{font-size:10px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar"><div class="brand">HENRY EDUTECH <small>My Space • Cánh cửa cha mẹ</small></div></header>
+    <section class="journey card" aria-label="Hành trình con">
+      <div class="journey-head"><b>Hành trình lifelong của con</b><span class="ready">✓ Sẵn sàng tiến bước</span></div>
+      <div class="steps">
+        <div class="step done">1. Pre-IELTS</div><div class="arrow">→</div><div class="step active" id="active-stage">2. Full IELTS</div><div class="arrow">→</div><div class="step">3. Lab STEAM</div>
+      </div>
+    </section>
+    <nav class="tabs" aria-label="Chuyển khu vực"><button class="tab active" data-tab="showroom">GIAN HÀNG TRƯNG BÀY</button><button class="tab" data-tab="manage">QUẢN LÝ CỬA HÀNG</button></nav>
+    <section id="showroom">
+      <div class="showroom-head"><input id="store-title" class="title-input" aria-label="Tên gian hàng"><button id="share" class="outline">Chia Sẻ Showroom</button></div>
+      <div id="product-grid" class="grid"></div>
+    </section>
+    <section id="manage" class="hide">
+      <div class="metrics">
+        <div class="metric card revenue"><span>Doanh Thu</span><strong id="revenue">0 VNĐ</strong></div>
+        <div class="metric card"><span>Đơn Hàng</span><strong id="order-count">0</strong></div>
+        <div class="metric card"><span>Nhịp Học Của Con</span><strong id="learning-rhythm">Pre-IELTS</strong></div>
+      </div>
+      <div class="admin-grid">
+        <section class="panel card"><h3>Cấu hình VietQR</h3><div class="form">
+          <input id="bank-store" placeholder="Store Name"><div class="form-row"><input id="bank-id" placeholder="Bank ID"><input id="bank-account" placeholder="Account No"></div><input id="bank-name" placeholder="Account Name">
+          <button id="save-bank" class="primary">Lưu Cấu Hình</button>
+        </div></section>
+        <section class="panel card"><h3>Thêm Sản Phẩm Gia Đình</h3><div class="form">
+          <input id="new-name" placeholder="Tên nhịp học / sản phẩm"><input id="new-benefit" placeholder="Lợi ích ngắn gọn"><input id="new-price" type="number" min="0" placeholder="Giá VND">
+          <button id="add-product" class="primary">+ Thêm Sản Phẩm Gia Đình</button>
+        </div></section>
+        <section class="panel card"><h3>Quản lý sản phẩm</h3><div id="manage-products"></div></section>
+        <section class="panel card"><h3>Đơn hàng gần đây</h3><div id="orders" class="order-list"></div></section>
+      </div>
+      <div class="tools"><button id="backup" class="outline">Sao lưu máy</button><button id="restore" class="outline">Khôi phục tệp</button><input id="restore-file" type="file" accept=".json,application/json" hidden></div>
+    </section>
+  </main>
+  <div id="modal" class="modal hide" role="dialog" aria-modal="true"><div class="dialog card"><h3 id="qr-title"></h3><img id="qr-image" class="qr" alt="Mã VietQR thanh toán"><div class="dialog-actions"><button id="close-modal" class="outline">Đóng</button><button id="confirm-payment" class="primary">Xác Nhận Đã Chuyển Khoản</button></div></div></div>
+  <script src="vault-guard.js"></script>
+  <script>
+    (()=>{'use strict';
+      const DB='HenryVault_ParentStore', STORES=['products','orders','config']; let db, selected=null;
+      const $=id=>document.getElementById(id);
+      function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{const x=r.result;STORES.forEach(n=>{if(!x.objectStoreNames.contains(n))x.createObjectStore(n,{keyPath:n==='orders'?'id':'id',autoIncrement:n==='orders'})});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+      function tx(name,mode='readonly'){return db.transaction(name,mode).objectStore(name)}
+      function all(name){return new Promise((ok,no)=>{const r=tx(name).getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error);})}
+      function put(name,value){return new Promise((ok,no)=>{const r=tx(name,'readwrite').put(value);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);})}
+      function del(name,key){return new Promise((ok,no)=>{const r=tx(name,'readwrite').delete(key);r.onsuccess=()=>ok();r.onerror=()=>no(r.error);})}
+      function seedProducts(){return all('products').then(items=>{if(items.length)return;const seeds=[
+        {id:'pre',name:'Nhịp 1: Pre-IELTS',benefit:'Khởi đầu nền tảng vững chắc, tự tin từng bước',price:990000,deleted:false},
+        {id:'ielts',name:'Nhịp 2: Full IELTS',benefit:'Bứt phá toàn diện & Nghệ thuật giao tiếp tự tin thực chiến',price:2990000,deleted:false},
+        {id:'steam',name:'Nhịp 3: Lab STEAM',benefit:'Làm chủ công nghệ, toán học & thực nghiệm để tạo sinh kế',price:3990000,deleted:false}];
+        return Promise.all(seeds.map(p=>put('products',p)));});}
+      function toast(message){const el=document.createElement('div');el.className='toast';el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),2200)}
+      function format(n){return new Intl.NumberFormat('vi-VN').format(Number(n)||0)+' VNĐ'}
+      function renderProducts(items){$('product-grid').innerHTML=items.filter(p=>!p.deleted).map(p=>`<article class="product card gold-frame"><span class="product-tag">Nhịp phát triển</span><h3>${escape(p.name)}</h3><p class="benefit">${escape(p.benefit||'')}</p><div class="price">${format(p.price)}</div><button class="primary buy" data-id="${escape(p.id)}">Đặt Mua (VietQR)</button></article>`).join('');
+        document.querySelectorAll('.buy').forEach(b=>b.onclick=()=>openQR(items.find(p=>p.id===b.dataset.id)));
+        $('manage-products').innerHTML=items.map(p=>`<div class="order"><div><b>${escape(p.name)}</b><small>${format(p.price)}</small></div><button class="danger toggle" data-id="${escape(p.id)}">${p.deleted?'Hiện lại':'Ẩn'}</button></div>`).join('');
+        document.querySelectorAll('.toggle').forEach(b=>b.onclick=async()=>{const p=items.find(x=>x.id===b.dataset.id);p.deleted=!p.deleted;await put('products',p);refresh();});
+      }
+      function escape(v){return String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))}
+      async function refresh(){const [products,orders,configs]=await Promise.all([all('products'),all('orders'),all('config')]);renderProducts(products);
+        const config=configs.find(c=>c.id==='bank')||{};$('store-title').value=config.storeName||'Showroom Hành Trình Học Tập';$('bank-store').value=config.storeName||'';$('bank-id').value=config.bankId||'';$('bank-account').value=config.accountNo||'';$('bank-name').value=config.accountName||'';
+        const revenue=orders.filter(o=>o.status==='paid').reduce((sum,o)=>sum+Number(o.amount||0),0);$('revenue').textContent=format(revenue);$('order-count').textContent=orders.length;
+        $('learning-rhythm').textContent=products.find(p=>!p.deleted&&p.id==='ielts')?'Full IELTS':'Pre-IELTS';
+        $('orders').innerHTML=orders.slice().reverse().slice(0,8).map(o=>`<div class="order"><div><b>${escape(o.code)}</b><small>${escape(o.name)} • ${format(o.amount)}</small></div><span>${o.status==='paid'?'Đã xác nhận':'Chờ xác nhận'}</span></div>`).join('')||'<small style="color:#64748b">Chưa có đơn hàng</small>';
+      }
+      async function openQR(product){selected=product;const configs=await all('config');const c=configs.find(x=>x.id==='bank')||{};const code='HENRY-'+Date.now().toString().slice(-8);selected.orderCode=code;
+        const bank=c.bankId||'VCB',account=c.accountNo||'0000000000',info=encodeURIComponent(code);$('qr-title').textContent=code;$('qr-image').src=`https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(account)}-compact2.png?amount=${Number(product.price)||0}&addInfo=${info}`;$('modal').classList.remove('hide');
+      }
+      $('close-modal').onclick=()=>$('modal').classList.add('hide');
+      $('confirm-payment').onclick=async()=>{if(!selected)return;await put('orders',{code:selected.orderCode,name:selected.name,amount:selected.price,status:'paid',created:new Date().toISOString()});$('modal').classList.add('hide');await VaultGuard.verifyGateAndSync(DB,STORES);await refresh();toast('Đơn hàng đã lưu an toàn');};
+      document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');$('showroom').classList.toggle('hide',tab.dataset.tab!== 'showroom');$('manage').classList.toggle('hide',tab.dataset.tab!== 'manage');});
+      $('save-bank').onclick=async()=>{const value={id:'bank',storeName:$('bank-store').value.trim(),bankId:$('bank-id').value.trim(),accountNo:$('bank-account').value.trim(),accountName:$('bank-name').value.trim()};await put('config',value);await refresh();toast('Đã lưu cấu hình VietQR');};
+      $('store-title').onchange=async()=>{await put('config',{id:'bank',storeName:$('store-title').value.trim(),bankId:$('bank-id').value.trim(),accountNo:$('bank-account').value.trim(),accountName:$('bank-name').value.trim()});toast('Đã cập nhật tên gian hàng');};
+      $('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Đã sao chép link Showroom')}catch(e){toast(location.href)}};
+      $('add-product').onclick=async()=>{const name=$('new-name').value.trim(),benefit=$('new-benefit').value.trim(),price=Number($('new-price').value);if(!name||price<0||!Number.isFinite(price)){toast('Vui lòng nhập tên và giá hợp lệ');return}await put('products',{id:'p'+Date.now(),name,benefit,price,deleted:false});$('new-name').value='';$('new-benefit').value='';$('new-price').value='';await refresh();toast('Đã thêm sản phẩm');};
+      $('backup').onclick=()=>VaultGuard.backupToDevice(DB,STORES).then(()=>toast('Đã tải bản sao an toàn')).catch(e=>toast(e.message||'Không thể sao lưu'));
+      $('restore').onclick=()=>$('restore-file').click();$('restore-file').onchange=e=>{const file=e.target.files[0];if(file)VaultGuard.restoreFromFile(file,DB,err=>{if(err)toast(err.message||'Khôi phục thất bại');else{refresh();toast('Đã khôi phục dữ liệu')}});};
+      window.addEventListener('henry:backup-request',()=>$('backup').click());
+      openDB().then(async x=>{db=x;await seedProducts();await refresh();}).catch(e=>toast('Không thể mở kho dữ liệu'));
+    })();
+  </script>
+</body>
+</html>
