@@ -3591,7 +3591,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view henry-parent-space" style="background:#fff;padding:18px"><style>
         .henry-parent-space{max-width:none}.henry-parent-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:16px}.henry-parent-card{background:#fff;border:1.5px solid #fdba74;border-radius:18px;box-shadow:0 12px 30px rgba(6,95,70,.08);padding:18px}.henry-parent-card.store{border-color:#86efac}.henry-parent-card h2{margin:0 0 12px;color:#065f46;font-size:17px}.henry-parent-pair{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-weight:900}.henry-parent-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.henry-parent-stat{border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;padding:12px 8px;text-align:center}.henry-parent-stat b{display:block;color:#059669;font-size:20px}.henry-parent-stat span{display:block;margin-top:4px;color:#64748b;font-size:11px}.henry-store-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.henry-store-fields label{color:#475569;font-size:11px;font-weight:800}.henry-store-fields input,.henry-store-fields select{width:100%;margin-top:5px;padding:10px;border:1px solid #d1fae5;border-radius:10px;box-sizing:border-box;color:#064e3b}.henry-store-qr{display:grid;place-items:center;min-height:220px;margin-top:12px;border-radius:14px;border:1px dashed #86efac;background:#f8fafc}.henry-store-qr img{width:min(280px,100%);height:auto;border-radius:10px}.henry-store-empty{color:#64748b;text-align:center;font-size:12px}@media(max-width:760px){.henry-parent-grid{grid-template-columns:1fr}.henry-store-fields{grid-template-columns:1fr}.henry-parent-stats{grid-template-columns:1fr}.henry-parent-card{padding:14px}}
       </style>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div><div style="color:#059669;font-size:11px;font-weight:900;letter-spacing:.12em">MY SPACE · PARENT</div><h1 style="margin:4px 0 0;color:#064e3b;font-size:22px">${profile.name ? "Xin chào, " + String(profile.name).replace(/[&<>"']/g, "") : "Không gian Phụ huynh"} <span style="color:#94a3b8;font-size:12px">VI | EN</span></h1></div></div>
+      <h1 style="margin:0 0 14px;color:#064e3b;font-size:22px">My Space</h1>
       <div class="henry-parent-grid">
         <article class="henry-parent-card"><h2>Kết nối gia đình <span style="float:right">Family Link</span></h2><div class="henry-parent-pair">PAIR ID · ${pairId}</div>
           <div class="henry-parent-stats"><div class="henry-parent-stat"><b id="henryParentSpeakingCount">${count}</b><span>Bài Speaking<br>Speaking lessons</span></div><div class="henry-parent-stat"><b id="henryParentSpeakingDuration">${durationText}</b><span>Thời lượng nói<br>Speaking time</span></div><div class="henry-parent-stat"><b id="henryParentExamScore">${examScore || "—"}<small>${examScore ? "%" : ""}</small></b><span>Điểm Exam đọc<br>Reading exam score</span></div></div>
@@ -3726,19 +3726,10 @@ function henryWelcomeGreetingText(name, profileArg) {
           ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
-        ${showWelcomeGate ? `<h1 class="henry-welcome-title">${isEn ? "Welcome to Henry EduTech" : "Chào mừng đến với Henry EduTech"}</h1>
-        <p class="henry-welcome-studio">Your Workspace Studio</p>` : `
-        <h1 class="order-ready-title my-space-only-welcome">${hasLiveWelcome ? escapeHtml(isEn ? "Welcome back, " + liveWelcomeName : "Chào mừng trở về, " + liveWelcomeName) : escapeHtml((isEn ? "Hello, " : "Xin chào, ") + who)}</h1>`}
+        ${showWelcomeGate ? "" : ``}
         ${showWelcomeGate ? "" : `
         `}
-        ${welcomeGateActive ? "" : `<div class="placement-advisor-card" id="placementAdvisorCard"${liveWelcomeProfile.className ? " hidden" : ""}>
-          <h2 class="placement-advisor-title">${isEn ? "🎯 Placement Test & Combo Advisor" : "🎯 Kiểm Tra Đầu Vào & Tư Vấn Lộ Trình"}</h2>
-          <p class="placement-advisor-desc">${isEn ? "No class assigned yet — take a quick 3-minute placement check to get your tailored study combo." : "Bạn chưa có lớp xếp sẵn — hoàn thành bài test nhanh 3 phút để nhận tư vấn và chọn Combo học phù hợp nhất."}</p>
-          <p class="placement-lock-hint" id="placementLockHint" hidden>${isEn ? "Please complete the Placement Test and select your class above to unlock modules!" : "Vui lòng hoàn thành bài Test đầu vào và nhận lớp để mở khóa học phần!"}</p>
-          <button type="button" class="placement-advisor-btn" id="placementAdvisorBtn">${isEn ? "Start Placement Test →" : "Bắt đầu Test Đầu Vào →"}</button>
-        </div>
-        
-        <div class="order-ready-chips">${lockedChipsHtml}</div>`}
+        ${welcomeGateActive ? "" : `<div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
           <div class="henry-welcome-roles" role="group" aria-label="${isEn ? "Your profile" : "Hồ sơ của bạn"}">
             <button type="button" class="henry-welcome-role is-selected" data-welcome-role="name" aria-pressed="true">${isEn ? "Name" : "Tên"}</button>
@@ -4139,11 +4130,10 @@ function henryWelcomeGreetingText(name, profileArg) {
         const isOrdered = bespokeState.mode !== "commander" && Boolean(key && bespokeState.mods.includes(key));
         const title = copy ? copy[0] : module.name;
         const iconName = copy ? copy[1] : module.icon;
-        const detail = copy ? copy[2] : (module.detail || module.file);
-        return `<button type="button" class="luxury-card${isOrdered ? " is-ordered" : ""}" data-open-module="${escapeHtml(module.file)}" title="${escapeHtml(title)}"><span class="luxury-card-icon">${iconSvg(iconName)}</span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail)}</small><span class="luxury-card-cta">${localizedText("Mở không gian", "Open workspace")} →</span></button>`;
+        return `<button type="button" class="luxury-card${isOrdered ? " is-ordered" : ""}" data-open-module="${escapeHtml(module.file)}" title="${escapeHtml(title)}"><span class="luxury-card-icon">${iconSvg(iconName)}</span><strong>${escapeHtml(title)}</strong></button>`;
       });
       const vaultAllowed = bespokeState.mode === "commander" || bespokeState.mods.includes("resources");
-      const vaultCard = vaultAllowed ? `<button type="button" class="luxury-card" data-open-vault="1" title="Digital Resource Vault"><span class="luxury-card-icon">${iconSvg("book-open")}</span><strong>Digital Resource Vault</strong><small>${localizedText("Kho học liệu số đã chuẩn hóa — tệp, link Canva/Drive và ghi chú.", "Standardized digital resource vault — files, Canva/Drive links and notes.")}</small><span class="luxury-card-cta">${localizedText("Mở kho lưu trữ", "Open vault")} →</span></button>` : "";
+      const vaultCard = vaultAllowed ? `<button type="button" class="luxury-card" data-open-vault="1" title="Digital Resource Vault"><span class="luxury-card-icon">${iconSvg("book-open")}</span><strong>Digital Resource Vault</strong></button>` : "";
       target.innerHTML = cards.join("") + vaultCard;
       target.querySelectorAll("[data-open-module]").forEach(button => bindInstantTap(button, () => openModule(button.dataset.openModule)));
       const vaultBtn = target.querySelector("[data-open-vault]");
@@ -6466,26 +6456,6 @@ window.addEventListener('DOMContentLoaded', function() {
     } catch (e) {}
   }
 });
-</script>
-<div class="build-label">Build: 21.12-LIVE</div>
-<script>
-(function(){
-  var el = document.createElement('style');
-  el.textContent = '.build-label{position:fixed;bottom:10px;right:12px;z-index:10000;font-size:10px;color:#6b7280;background:#fff;padding:5px 10px;border-radius:6px;border:1px solid #e5e7eb;box-shadow:0 2px 10px rgba(0,0,0,.08);font-family:Inter,"Segoe UI",Arial,sans-serif;}';
-  document.documentElement.appendChild(el);
-  function tryReload(){
-    fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(html){
-      var d = document.createElement('div');
-      d.innerHTML = html;
-      var b = d.querySelector('.build-label');
-      var cur = document.querySelector('.build-label');
-      if (!b || !cur || b.textContent.trim() !== cur.textContent.trim()) {
-        location.reload();
-      }
-    }).catch(function(){});
-  }
-  setInterval(tryReload, 15000);
-})();
 </script>
 </body>
 </html>
