@@ -3479,9 +3479,132 @@ function henryWelcomeGreetingText(name, profileArg) {
     }
 
 
+    function henryParsePairRouting(code, className) {
+      const sources = [String(code || "").trim(), String(className || "").trim()].filter(Boolean);
+      for (const source of sources) {
+        let role = "";
+        if (/^PRO(?:[\s_-]*)H/i.test(source) || /^A/.test(source)) role = "parent";
+        else if (/^H/.test(source) || /^a/.test(source)) role = "student";
+        if (!role) continue;
+        const pairMatch = source.match(/(\d{1,12})/);
+        if (pairMatch) return { role: role, pairId: pairMatch[1].replace(/^0+(?=\d)/, "") };
+      }
+      for (const source of sources) {
+        const pairMatch = source.match(/(\d{1,12})/);
+        if (pairMatch) return { role: /^A/i.test(source) ? "parent" : "student", pairId: pairMatch[1].replace(/^0+(?=\d)/, "") };
+      }
+      return { role: "", pairId: "" };
+    }
+
     function renderMySpace() {
       try { setActive("__henryMySpace__"); setBreadcrumb("__henryMySpace__"); document.body.classList.remove("henry-welcome-gate-active"); } catch (e) {}
-      content.innerHTML = `<section class="view" style="padding:0"><iframe src="parent-space.html" style="width:100%;height:100%;border:none;display:block;"></iframe></section>`;
+      let profile = {};
+      try { profile = JSON.parse(localStorage.getItem("henry_profile") || "null") || {}; } catch (e) {}
+      const pairId = String(profile.pairId || "").replace(/^0+(?=\d)/, "") || "—";
+      let stats = {};
+      try { stats = JSON.parse(localStorage.getItem("henry_speaking_stats") || "{}") || {}; } catch (e) {}
+      const firstNumber = (obj, keys) => {
+        for (const key of keys) {
+          const value = Number(obj && obj[key]);
+          if (Number.isFinite(value) && value >= 0) return value;
+        }
+        return 0;
+      };
+      const count = firstNumber(stats, ["speakingCount", "sessions", "count", "lessonCount", "practiceCount"]);
+      const seconds = firstNumber(stats, ["durationSeconds", "totalSeconds", "duration", "totalDuration"]);
+      let examScore = firstNumber(stats, ["examScore", "score", "bestScore", "exam"]);
+      if (!examScore) {
+        try {
+          const examStats = JSON.parse(localStorage.getItem("henry_exam_stats") || "{}") || {};
+          examScore = firstNumber(examStats, ["score", "bestScore", "examScore", "percent"]);
+        } catch (e) {}
+      }
+      const durationText = seconds >= 3600
+        ? Math.floor(seconds / 3600) + ":" + String(Math.floor((seconds % 3600) / 60)).padStart(2, "0")
+        : Math.floor(seconds / 60) + "m";
+      let store = {};
+      try { store = JSON.parse(localStorage.getItem("henry_parent_store") || "{}") || {}; } catch (e) {}
+      const qrUrl = () => {
+        const bank = String(store.bank || "VCB").trim();
+        const account = String(store.account || "").replace(/\s+/g, "");
+        if (!account) return "";
+        const amount = String(store.amount || "").replace(/[^\d]/g, "");
+        const info = "PAIR-" + (String(profile.pairId || "").replace(/^0+(?=\d)/, "") || "");
+        return "https://img.vietqr.io/image/" + encodeURIComponent(bank) + "-" + encodeURIComponent(account) + "-compact2.png?" + (amount ? "amount=" + encodeURIComponent(amount) + "&" : "") + "addInfo=" + encodeURIComponent(info);
+      };
+      content.innerHTML = `<section class="view henry-parent-space" style="background:#fff;padding:18px"><style>
+        .henry-parent-space{max-width:none}.henry-parent-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:16px}.henry-parent-card{background:#fff;border:1.5px solid #fdba74;border-radius:18px;box-shadow:0 12px 30px rgba(6,95,70,.08);padding:18px}.henry-parent-card.store{border-color:#86efac}.henry-parent-card h2{margin:0 0 12px;color:#065f46;font-size:17px}.henry-parent-pair{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-weight:900}.henry-parent-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.henry-parent-stat{border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;padding:12px 8px;text-align:center}.henry-parent-stat b{display:block;color:#059669;font-size:20px}.henry-parent-stat span{display:block;margin-top:4px;color:#64748b;font-size:11px}.henry-store-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.henry-store-fields label{color:#475569;font-size:11px;font-weight:800}.henry-store-fields input,.henry-store-fields select{width:100%;margin-top:5px;padding:10px;border:1px solid #d1fae5;border-radius:10px;box-sizing:border-box;color:#064e3b}.henry-store-qr{display:grid;place-items:center;min-height:220px;margin-top:12px;border-radius:14px;border:1px dashed #86efac;background:#f8fafc}.henry-store-qr img{width:min(280px,100%);height:auto;border-radius:10px}.henry-store-empty{color:#64748b;text-align:center;font-size:12px}@media(max-width:760px){.henry-parent-grid{grid-template-columns:1fr}.henry-store-fields{grid-template-columns:1fr}.henry-parent-stats{grid-template-columns:1fr}.henry-parent-card{padding:14px}}
+      </style>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div><div style="color:#059669;font-size:11px;font-weight:900;letter-spacing:.12em">MY SPACE · PARENT</div><h1 style="margin:4px 0 0;color:#064e3b;font-size:22px">${profile.name ? "Xin chào, " + String(profile.name).replace(/[&<>"']/g, "") : "Không gian Phụ huynh"} <span style="color:#94a3b8;font-size:12px">VI | EN</span></h1></div></div>
+      <div class="henry-parent-grid">
+        <article class="henry-parent-card"><h2>Kết nối gia đình <span style="float:right">Family Link</span></h2><div class="henry-parent-pair">PAIR ID · ${pairId}</div>
+          <div class="henry-parent-stats"><div class="henry-parent-stat"><b id="henryParentSpeakingCount">${count}</b><span>Bài Speaking<br>Speaking lessons</span></div><div class="henry-parent-stat"><b id="henryParentSpeakingDuration">${durationText}</b><span>Thời lượng nói<br>Speaking time</span></div><div class="henry-parent-stat"><b id="henryParentExamScore">${examScore || "—"}<small>${examScore ? "%" : ""}</small></b><span>Điểm Exam đọc<br>Reading exam score</span></div></div>
+        </article>
+        <article class="henry-parent-card store"><h2>Cửa hàng Tinh gọn <span style="float:right">VietQR Store</span></h2>
+          <div class="henry-store-fields">
+            <label>Tên cửa hàng / Dịch vụ · Store name<input id="henryStoreName" type="text" maxlength="80" value="${String(store.name || "").replace(/"/g, "&quot;")}" placeholder="Ví dụ: Henry English Shop"></label>
+            <label>Ngân hàng · Bank<select id="henryStoreBank"><option value="VCB">Vietcombank · VCB</option><option value="TCB">Techcombank · TCB</option><option value="MBB">MB Bank · MBB</option><option value="ACB">ACB · ACB</option><option value="BIDV">BIDV · BIDV</option><option value="VPB">VPBank · VPB</option></select></label>
+            <label>Số tài khoản · Account<input id="henryStoreAccount" type="text" inputmode="numeric" maxlength="30" value="${String(store.account || "").replace(/[^0-9]/g, "")}" placeholder="0123456789"></label>
+            <label>Số tiền mặc định · Amount (VND)<input id="henryStoreAmount" type="text" inputmode="numeric" maxlength="12" value="${String(store.amount || "").replace(/[^0-9]/g, "")}" placeholder="200000"></label>
+          </div>
+          <div class="henry-store-qr" id="henryStoreQr"></div>
+        </article>
+      </div></section>`;
+      try { const bankSelect = document.getElementById("henryStoreBank"); if (bankSelect) bankSelect.value = String(store.bank || "VCB"); } catch (e) {}
+      const saveStore = () => {
+        const next = {
+          name: (document.getElementById("henryStoreName") || {}).value || "",
+          bank: (document.getElementById("henryStoreBank") || {}).value || "VCB",
+          account: (document.getElementById("henryStoreAccount") || {}).value || "",
+          amount: (document.getElementById("henryStoreAmount") || {}).value || ""
+        };
+        store = next;
+        try { localStorage.setItem("henry_parent_store", JSON.stringify(next)); } catch (e) {}
+        try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_parent_store", next).catch(function () {}); } catch (e) {}
+        const host = document.getElementById("henryStoreQr");
+        if (!host) return;
+        const account = String(next.account || "").replace(/\s+/g, "");
+        if (!account) { host.innerHTML = `<div class="henry-store-empty">Nhập số tài khoản để sinh mã VietQR tự động<br>Enter account number to generate VietQR</div>`; return; }
+        const amount = String(next.amount || "").replace(/[^\d]/g, "");
+        const pair = String(profile.pairId || "");
+        const info = "PAIR-" + pair;
+        const url = "https://img.vietqr.io/image/" + encodeURIComponent(next.bank) + "-" + encodeURIComponent(account) + "-compact2.png?" + (amount ? "amount=" + encodeURIComponent(amount) + "&" : "") + "addInfo=" + encodeURIComponent(info);
+        host.innerHTML = `<img src="${url}" alt="VietQR PAIR ${pair}" referrerpolicy="no-referrer">`;
+      };
+      ["henryStoreName","henryStoreBank","henryStoreAccount","henryStoreAmount"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", saveStore);
+        if (el && el.tagName === "SELECT") el.addEventListener("change", saveStore);
+      });
+      saveStore();
+      if (window.HenryVault && HenryVault.getAll) {
+        Promise.all([HenryVault.getAll("recordings").catch(function () { return []; }), HenryVault.getAll("curriculum_packs").catch(function () { return []; }), HenryVault.getAll("session").catch(function () { return []; })]).then(function (bundles) {
+          let recordingCount = count, speakingSeconds = seconds;
+          const recordings = bundles[0] || [];
+          if (Array.isArray(recordings) && recordings.length) {
+            recordingCount = Math.max(recordingCount, recordings.length);
+            recordings.forEach(function (row) {
+              const value = row && row.value ? row.value : row;
+              const recordingSeconds = firstNumber(value || {}, ["durationSeconds", "duration", "seconds"]);
+              speakingSeconds += recordingSeconds;
+            });
+          }
+          const vaultSession = bundles[2] || [];
+          let vaultExamScore = 0;
+          vaultSession.forEach(function (row) {
+            const value = row && row.value ? row.value : row;
+            vaultExamScore = Math.max(vaultExamScore, firstNumber(value || {}, ["examScore", "score", "bestScore", "exam"]));
+          });
+          if (vaultExamScore) {
+            const examEl = document.getElementById("henryParentExamScore");
+            if (examEl) examEl.innerHTML = String(vaultExamScore) + "<small>%</small>";
+          }
+          const durationEl = document.getElementById("henryParentSpeakingDuration");
+          const countEl = document.getElementById("henryParentSpeakingCount");
+          if (countEl) countEl.textContent = String(recordingCount);
+          if (durationEl) durationEl.textContent = speakingSeconds >= 3600 ? Math.floor(speakingSeconds / 3600) + ":" + String(Math.floor((speakingSeconds % 3600) / 60)).padStart(2, "0") : Math.floor(speakingSeconds / 60) + "m";
+        }).catch(function () {});
+      }
       try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
     }
     function renderBespokeOrderReadyCard() {
@@ -3792,6 +3915,11 @@ function henryWelcomeGreetingText(name, profileArg) {
         }
         persistUnlockedClientUser(state, enteredName, "", getWelcomeRole(), getWelcomeRoleDetail(), getWelcomeProfile());
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
+        const pairRouting = henryParsePairRouting(entered, profile.className);
+        const routedProfile = { ...profile, name: enteredName, role: pairRouting.role || "student", pairId: pairRouting.pairId || "" };
+        try { localStorage.setItem("henry_profile", JSON.stringify(routedProfile)); } catch (e) {}
+        try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_profile", routedProfile).catch(function () {}); } catch (e) {}
+        try { henrySaveActiveSession({ unlocked: true, name: enteredName, recipientName: enteredName, welcomeProfile: routedProfile, role: routedProfile.role, pairId: routedProfile.pairId }); } catch (e) {}
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
         window.isSessionAuthenticated = true;
@@ -3801,7 +3929,9 @@ function henryWelcomeGreetingText(name, profileArg) {
         henryVoiceReceptionist(enteredName, getWelcomeProfile());
         showToast(henryWelcomeGreetingText(enteredName, profile));
         window.__henrySuppressAutoLaunch = true;
-        renderHome();
+        const commanderMode = /^[?&]mode=commander(?:&|$)/i.test(location.search || "");
+        if (routedProfile.role === "parent" && !commanderMode) renderMySpace();
+        else renderHome();
         if (typeof henrySyncPersonalGreeting === "function") henrySyncPersonalGreeting();
         try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
         try { window.scrollTo(0, 0); } catch (e) {}
@@ -6253,7 +6383,9 @@ window.addEventListener('DOMContentLoaded', function() {
         className: clean(profile.className),
         gender: clean(profile.gender),
         hobby: clean(profile.hobby),
-        location: clean(profile.location)
+        location: clean(profile.location),
+        role: clean(profile.role),
+        pairId: clean(profile.pairId)
       };
       if (!profile.name) return;
       try { localStorage.setItem('henry_profile', JSON.stringify(profile)); } catch (e) {}
@@ -6265,6 +6397,10 @@ window.addEventListener('DOMContentLoaded', function() {
       document.body.classList.remove('henry-welcome-gate-active');
       try { if (typeof henrySyncClientGate === 'function') henrySyncClientGate(); } catch (e) {}
       try { if (typeof henrySyncPearlDock === 'function') henrySyncPearlDock(); } catch (e) {}
+      if (profile.role === 'parent' && !/^[?&]mode=commander(?:&|$)/i.test(location.search || '')) {
+        window.setTimeout(function () { try { if (typeof renderMySpace === 'function') renderMySpace(); } catch (e) {} }, 60);
+        return;
+      }
       const tab = (() => { try { return String(localStorage.getItem('henry_active_tab') || '').trim(); } catch (e) { return ''; } })();
       const restoreTab = function(savedTab) {
         window.setTimeout(function () {
