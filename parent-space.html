@@ -2,116 +2,87 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>My Space - HENRY EDUTECH STUDIO</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>My Space - HENRY EDUTECH</title>
   <style>
-    :root{--canvas:#f8fafc;--white:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--orange:#f97316;--gold:#f59e0b;--green:#00b14f}
-    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
-    button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:18px 16px 36px}
-    .topbar{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.brand{font-weight:850}.brand small{display:block;color:var(--muted);font-size:12px}
-    .card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.04)}
-    .journey{padding:14px 16px;margin:10px 0 16px}.journey-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-    .journey-head b{font-size:14px}.ready{color:var(--green);font-size:12px;font-weight:800}
-    .steps{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center}.step{text-align:center;padding:9px 5px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:800;color:var(--muted);background:#fff}
-    .step.active{border-color:var(--gold);color:#92400e;background:#fffbeb}.step.done{border-color:#86efac;color:var(--green)}.arrow{text-align:center;color:#94a3b8}
-    .tabs{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:#eef2f7;margin:18px 0}.tab{border:0;background:transparent;border-radius:999px;padding:11px 8px;color:var(--muted);font-weight:850;font-size:13px}
-    .tab.active{background:#fff;color:var(--text);box-shadow:0 2px 10px rgba(15,23,42,.08)}
-    .hide{display:none!important}.showroom-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 16px}
-    .title-input{width:min(520px,70%);border:1px solid transparent;border-radius:10px;padding:10px 12px;font-size:22px;font-weight:850;color:var(--text);background:transparent}
-    .title-input:focus{outline:none;border-color:var(--line);background:#fff}.primary,.outline,.danger{border-radius:10px;border:0;padding:10px 14px;font-weight:850}
-    .primary{background:var(--orange);color:#fff}.outline{background:#fff;border:1px solid var(--line);color:var(--text)}.danger{background:#fff1f2;color:#dc2626;border:1px solid #fecdd3}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product{padding:18px;min-height:210px;display:flex;flex-direction:column}
-    .gold-frame{position:relative;border-top:3px solid var(--gold)}.product-tag{font-size:11px;color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
-    .product h3{margin:10px 0 8px;font-size:17px}.benefit{color:var(--muted);line-height:1.55;flex:1;font-size:14px}
-    .price{font-size:20px;font-weight:900;margin:14px 0}.product .primary{width:100%}
-    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.metric{padding:16px}.metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.metric strong{font-size:20px}
-    .metric.revenue strong{color:var(--green)}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:16px}.panel h3{margin:0 0 12px;font-size:15px}
-    .form{display:grid;gap:9px}.form input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-    .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.order-list{margin-top:14px}.order{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:11px 0;font-size:13px}.order small{display:block;color:var(--muted);margin-top:3px}
-    .modal{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.38);display:grid;place-items:center;padding:16px}.dialog{width:min(430px,100%);padding:18px}.qr{display:block;width:280px;height:280px;max-width:100%;margin:14px auto;border:1px solid var(--line);border-radius:12px}
-    .dialog h3{text-align:center;margin:4px 0}.dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dialog-actions button{width:100%}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 16px;border-radius:999px;font-size:13px;z-index:80}
-    @media(max-width:760px){.wrap{padding:10px 12px 28px}.grid{grid-template-columns:1fr}.metrics,.admin-grid{grid-template-columns:1fr}.showroom-head{align-items:stretch}.title-input{width:70%;font-size:18px}.tab{font-size:11px}.journey{padding:12px}.step{font-size:10px}}
+    :root{--bg:#f8fafc;--white:#fff;--gold:#f59e0b;--orange:#f97316;--green:#00b14f;--ink:#172033;--muted:#7a8497;--line:#f59e0b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+    button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:1050px;margin:auto;padding:14px 14px 32px}.card{background:var(--white);border:1.5px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+    .family-head{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:10px}.mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fff7d6,#ecfdf5);border:1px solid #fde68a;font-size:22px}
+    .family-copy{flex:1}.family-copy input{display:block;width:100%;border:0;outline:0;background:transparent;color:var(--ink)}#title{font-size:18px;font-weight:900}#motto{margin-top:3px;font-size:12px;color:var(--muted)}
+    .moods{display:flex;gap:5px}.mood{border:1px solid #fde68a;background:#fff;border-radius:999px;padding:7px 9px;font-size:11px;font-weight:800;color:#92702a}.mood.active{background:var(--orange);border-color:var(--orange);color:#fff}
+    .glance{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px 16px;margin:10px 0}.growth-ring{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ecfdf5;color:var(--green);border:1.5px solid #bbf7d0;font-weight:900}
+    .glance b{display:block;font-size:13px}.glance small{color:var(--muted)}.peace{color:var(--green);font-size:12px;font-weight:850}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:#eef2f7;margin:12px 0}.tabs button{border:0;border-radius:999px;padding:10px 5px;background:transparent;color:var(--muted);font-weight:900;font-size:12px}.tabs button.active{background:var(--orange);color:#fff;box-shadow:0 5px 14px rgba(249,115,22,.18)}
+    .hide{display:none!important}.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:14px 2px 10px}.section-head h2{margin:0;font-size:15px}.section-head span{font-size:11px;color:var(--muted)}
+    .gallery{display:grid;gap:10px}.showcase{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:12px}.visual{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fff7d6,#ecfdf5);border:1px solid #fde68a;color:#b45309;font-size:20px;font-weight:900}
+    .showcase h3{margin:0 0 4px;font-size:14px}.showcase p{margin:0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.showcase strong{display:block;margin-top:6px;color:var(--green);font-size:15px}
+    .buy{border:0;border-radius:999px;background:var(--orange);color:#fff;padding:9px 12px;font-size:12px;font-weight:900}.buy:active{transform:scale(.98)}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:16px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;margin-top:7px;color:var(--green);font-size:21px}.stat:last-child strong{color:var(--ink)}
+    .command-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.panel{padding:14px}.panel h3{margin:0 0 10px;font-size:14px}.panel details{padding:0}.panel summary{list-style:none;cursor:pointer}.panel summary::-webkit-details-marker{display:none}
+    .form{display:grid;gap:8px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.form input{width:100%;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;background:#fff;outline:none}.form input:focus{border-color:var(--gold)}
+    .primary,.vault{border:0;border-radius:999px;padding:9px 12px;background:var(--orange);color:#fff;font-weight:900;font-size:12px}.vault{background:#fff;color:var(--ink);border:1px solid #e2e8f0}.danger{border:1px solid #fecaca;border-radius:999px;background:#fff;color:#dc2626;padding:6px 8px;font-size:11px}
+    .shelf-item,.order{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #f1e8c8;padding:9px 0}.shelf-item b,.order b{font-size:12px}.sub{display:block;margin-top:3px;color:var(--muted);font-size:11px}.actions{display:flex;gap:6px}.full{width:100%}
+    .modal{position:fixed;z-index:50;inset:0;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.38)}.dialog{width:min(430px,100%);padding:16px;border:1.5px solid var(--gold);border-radius:18px}.dialog h3{text-align:center;margin:2px 0 10px}.dialog img{display:block;width:min(280px,100%);aspect-ratio:1;object-fit:contain;margin:auto;border:1px solid #f1e8c8;border-radius:14px;background:#fff}
+    .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.modal-actions button{border-radius:999px;padding:10px}.close{border:1px solid #e2e8f0;background:#fff}.confirm{border:0;background:var(--green);color:#fff;font-weight:900}.toast{position:fixed;z-index:80;left:50%;bottom:18px;transform:translateX(-50%);background:#172033;color:#fff;border-radius:999px;padding:10px 14px;font-size:12px}
+    @media(max-width:700px){.app{padding:8px 10px 24px}.family-head{align-items:flex-start}.moods{flex-wrap:wrap;justify-content:flex-end}.glance{grid-template-columns:auto 1fr}.peace{grid-column:2}.command-grid{grid-template-columns:1fr}.showcase{grid-template-columns:52px 1fr}.showcase .buy{grid-column:1/-1;width:100%}.section-head span{display:none}}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="topbar"><div class="brand">HENRY EDUTECH <small>My Space • Cánh cửa cha mẹ</small></div></header>
-    <section class="journey card" aria-label="Hành trình con">
-      <div class="journey-head"><b>Hành trình lifelong của con</b><span class="ready">✓ Sẵn sàng tiến bước</span></div>
-      <div class="steps">
-        <div class="step done">1. Pre-IELTS</div><div class="arrow">→</div><div class="step active" id="active-stage">2. Full IELTS</div><div class="arrow">→</div><div class="step">3. Lab STEAM</div>
-      </div>
-    </section>
-    <nav class="tabs" aria-label="Chuyển khu vực"><button class="tab active" data-tab="showroom">GIAN HÀNG TRƯNG BÀY</button><button class="tab" data-tab="manage">QUẢN LÝ CỬA HÀNG</button></nav>
+  <main class="app">
+    <header class="family-head card">
+      <div class="mark">⌂</div><div class="family-copy"><input id="title" value="Không Gian Gia Đình" aria-label="Tên không gian gia đình"><input id="motto" value="Tài lộc — hạnh phúc — trưởng thành" aria-label="Khẩu hiệu gia đình"></div>
+      <div class="moods" role="group" aria-label="Mood Stick"><button class="mood active" data-mood="Bạch Kim">Bạch Kim</button><button class="mood" data-mood="Tài Lộc">Tài Lộc</button><button class="mood" data-mood="Hưng Thịnh">Hưng Thịnh</button></div>
+    </header>
+    <section class="glance card"><div class="growth-ring">✓</div><div><b>Nhịp Trưởng Thành Của Con</b><small id="growthText">Pre-IELTS · nền tảng vững vàng</small></div><span class="peace">Đang tiến lên</span></section>
+    <nav class="tabs"><button class="active" data-tab="showroom">GIAN HÀNG TRƯNG BÀY</button><button data-tab="manage">QUẢN LÝ CỬA HÀNG</button></nav>
     <section id="showroom">
-      <div class="showroom-head"><input id="store-title" class="title-input" aria-label="Tên gian hàng"><button id="share" class="outline">Chia Sẻ Showroom</button></div>
-      <div id="product-grid" class="grid"></div>
+      <div class="section-head"><h2>Gian hàng gia đình</h2><span>Tinh tuyển cho hành trình lâu dài</span></div><div id="gallery" class="gallery"></div>
     </section>
     <section id="manage" class="hide">
-      <div class="metrics">
-        <div class="metric card revenue"><span>Doanh Thu</span><strong id="revenue">0 VNĐ</strong></div>
-        <div class="metric card"><span>Đơn Hàng</span><strong id="order-count">0</strong></div>
-        <div class="metric card"><span>Nhịp Học Của Con</span><strong id="learning-rhythm">Pre-IELTS</strong></div>
+      <div class="stats"><article class="stat card"><span>Tài Lộc Đã Đón</span><strong id="revenue">0 VNĐ</strong></article><article class="stat card"><span>Lượt Đón Lộc</span><strong id="orderCount">0</strong></article></div>
+      <div class="command-grid">
+        <details class="panel card" open><summary><h3>Cấu hình VietQR</h3></summary><div class="form"><input id="storeName" placeholder="Tên cửa hàng"><div class="form-row"><input id="bankId" placeholder="Bank ID"><input id="accountNo" placeholder="Số tài khoản"></div><input id="accountName" placeholder="Tên chủ tài khoản"><button id="saveBank" class="primary full">Lưu Cấu Hình</button></div></details>
+        <details class="panel card" open><summary><h3>+ Đăng Lên Kệ</h3></summary><div class="form"><input id="newName" placeholder="Tên sản phẩm / gia đình"><input id="newBenefit" placeholder="Mô tả một dòng"><input id="newPrice" type="number" min="0" placeholder="Giá VND"><button id="addProduct" class="primary full">+ Đăng Lên Kệ</button></div></details>
+        <details class="panel card" open><summary><h3>Kệ Sản Phẩm</h3></summary><div id="shelf"></div></details>
+        <details class="panel card" open><summary><h3>Nhật ký đơn hàng</h3></summary><div id="orders"></div></details>
       </div>
-      <div class="admin-grid">
-        <section class="panel card"><h3>Cấu hình VietQR</h3><div class="form">
-          <input id="bank-store" placeholder="Store Name"><div class="form-row"><input id="bank-id" placeholder="Bank ID"><input id="bank-account" placeholder="Account No"></div><input id="bank-name" placeholder="Account Name">
-          <button id="save-bank" class="primary">Lưu Cấu Hình</button>
-        </div></section>
-        <section class="panel card"><h3>Thêm Sản Phẩm Gia Đình</h3><div class="form">
-          <input id="new-name" placeholder="Tên nhịp học / sản phẩm"><input id="new-benefit" placeholder="Lợi ích ngắn gọn"><input id="new-price" type="number" min="0" placeholder="Giá VND">
-          <button id="add-product" class="primary">+ Thêm Sản Phẩm Gia Đình</button>
-        </div></section>
-        <section class="panel card"><h3>Quản lý sản phẩm</h3><div id="manage-products"></div></section>
-        <section class="panel card"><h3>Đơn hàng gần đây</h3><div id="orders" class="order-list"></div></section>
-      </div>
-      <div class="tools"><button id="backup" class="outline">Sao lưu máy</button><button id="restore" class="outline">Khôi phục tệp</button><input id="restore-file" type="file" accept=".json,application/json" hidden></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button id="backup" class="vault">Sao lưu máy</button><button id="restore" class="vault">Khôi phục tệp</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div>
     </section>
   </main>
-  <div id="modal" class="modal hide" role="dialog" aria-modal="true"><div class="dialog card"><h3 id="qr-title"></h3><img id="qr-image" class="qr" alt="Mã VietQR thanh toán"><div class="dialog-actions"><button id="close-modal" class="outline">Đóng</button><button id="confirm-payment" class="primary">Xác Nhận Đã Chuyển Khoản</button></div></div></div>
+  <div id="modal" class="modal hide" role="dialog" aria-modal="true"><div class="dialog card"><h3 id="qrTitle"></h3><img id="qr" alt="VietQR thanh toán"><div class="modal-actions"><button class="close" id="closeModal">Đóng</button><button class="confirm" id="confirmPayment">Xác Nhận Đã Chuyển Khoản</button></div></div></div>
   <script src="vault-guard.js"></script>
   <script>
-    (()=>{'use strict';
-      const DB='HenryVault_ParentStore', STORES=['products','orders','config']; let db, selected=null;
-      const $=id=>document.getElementById(id);
-      function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{const x=r.result;STORES.forEach(n=>{if(!x.objectStoreNames.contains(n))x.createObjectStore(n,{keyPath:n==='orders'?'id':'id',autoIncrement:n==='orders'})});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
-      function tx(name,mode='readonly'){return db.transaction(name,mode).objectStore(name)}
-      function all(name){return new Promise((ok,no)=>{const r=tx(name).getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error);})}
-      function put(name,value){return new Promise((ok,no)=>{const r=tx(name,'readwrite').put(value);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);})}
-      function del(name,key){return new Promise((ok,no)=>{const r=tx(name,'readwrite').delete(key);r.onsuccess=()=>ok();r.onerror=()=>no(r.error);})}
-      function seedProducts(){return all('products').then(items=>{if(items.length)return;const seeds=[
-        {id:'pre',name:'Nhịp 1: Pre-IELTS',benefit:'Khởi đầu nền tảng vững chắc, tự tin từng bước',price:990000,deleted:false},
-        {id:'ielts',name:'Nhịp 2: Full IELTS',benefit:'Bứt phá toàn diện & Nghệ thuật giao tiếp tự tin thực chiến',price:2990000,deleted:false},
-        {id:'steam',name:'Nhịp 3: Lab STEAM',benefit:'Làm chủ công nghệ, toán học & thực nghiệm để tạo sinh kế',price:3990000,deleted:false}];
-        return Promise.all(seeds.map(p=>put('products',p)));});}
-      function toast(message){const el=document.createElement('div');el.className='toast';el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),2200)}
-      function format(n){return new Intl.NumberFormat('vi-VN').format(Number(n)||0)+' VNĐ'}
-      function renderProducts(items){$('product-grid').innerHTML=items.filter(p=>!p.deleted).map(p=>`<article class="product card gold-frame"><span class="product-tag">Nhịp phát triển</span><h3>${escape(p.name)}</h3><p class="benefit">${escape(p.benefit||'')}</p><div class="price">${format(p.price)}</div><button class="primary buy" data-id="${escape(p.id)}">Đặt Mua (VietQR)</button></article>`).join('');
-        document.querySelectorAll('.buy').forEach(b=>b.onclick=()=>openQR(items.find(p=>p.id===b.dataset.id)));
-        $('manage-products').innerHTML=items.map(p=>`<div class="order"><div><b>${escape(p.name)}</b><small>${format(p.price)}</small></div><button class="danger toggle" data-id="${escape(p.id)}">${p.deleted?'Hiện lại':'Ẩn'}</button></div>`).join('');
-        document.querySelectorAll('.toggle').forEach(b=>b.onclick=async()=>{const p=items.find(x=>x.id===b.dataset.id);p.deleted=!p.deleted;await put('products',p);refresh();});
+    (()=>{'use strict';const DB='HenryVault_ParentStore',STORES=['products','orders','config'];let db,selected=null;const $=x=>document.getElementById(x);
+      function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{const d=r.result;STORES.forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:n==='orders'?'id':'id',autoIncrement:n==='orders'})})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+      function store(n,m='readonly'){return db.transaction(n,m).objectStore(n)}function all(n){return new Promise((ok,no)=>{const r=store(n).getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error)})}
+      function put(n,v){return new Promise((ok,no)=>{const r=store(n,'readwrite').put(v);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}function del(n,k){return new Promise(ok=>{store(n,'readwrite').delete(k).onsuccess=ok})}
+      const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+      const money=n=>new Intl.NumberFormat('vi-VN').format(Number(n)||0)+' VNĐ';const toast=m=>{const x=document.createElement('div');x.className='toast';x.textContent=m;document.body.append(x);setTimeout(()=>x.remove(),2200)};
+      async function seed(){const items=await all('products');if(items.length)return;const seeds=[
+        {id:'pre',name:'Nhịp 1: Pre-IELTS',benefit:'Nền tảng vững chắc, tự tin từng bước',price:990000,deleted:false,icon:'Ⅰ'},
+        {id:'ielts',name:'Nhịp 2: Full IELTS',benefit:'Bứt phá giao tiếp tự tin, thực chiến',price:2990000,deleted:false,icon:'Ⅱ'},
+        {id:'steam',name:'Nhịp 3: Lab STEAM',benefit:'Công nghệ & thực nghiệm tạo sinh kế',price:3990000,deleted:false,icon:'Ⅲ'}];await Promise.all(seeds.map(x=>put('products',x)))}
+      async function render(){const[items,orders,cfgs]=await Promise.all([all('products'),all('orders'),all('config')]);const active=items.filter(x=>!x.deleted);
+        $('gallery').innerHTML=active.length?active.map(x=>`<article class="showcase card"><div class="visual">${esc(x.icon||x.name.charAt(0))}</div><div><h3>${esc(x.name)}</h3><p>${esc(x.benefit||'Gia đình đồng hành bền bỉ')}</p><strong>${money(x.price)}</strong></div><button class="buy" data-buy="${esc(x.id)}">Đặt Mua</button></article>`).join(''):'<article class="card" style="padding:18px;color:#7a8497;text-align:center">Kệ đang được chăm chút</article>';
+        document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>openQR(items.find(x=>x.id===b.dataset.buy)));
+        $('shelf').innerHTML=items.map(x=>`<div class="shelf-item"><div><b>${esc(x.name)}</b><span class="sub">${money(x.price)} · ${x.deleted?'Đang tạm ẩn':'Đang hiện'}</span></div><div class="actions"><button class="danger" data-toggle="${esc(x.id)}">${x.deleted?'Hiện':'Ẩn'}</button><button class="danger" data-delete="${esc(x.id)}">Xóa</button></div></div>`).join('');
+        document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=async()=>{const x=items.find(v=>v.id===b.dataset.toggle);x.deleted=!x.deleted;await put('products',x);render()});
+        document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{await del('products',b.dataset.delete);render()});
+        const paid=orders.filter(x=>x.status==='paid'),cfg=cfgs.find(x=>x.id==='bank')||{};$('revenue').textContent=money(paid.reduce((n,x)=>n+Number(x.amount||0),0));$('orderCount').textContent=paid.length;
+        $('storeName').value=cfg.storeName||'';$('bankId').value=cfg.bankId||'';$('accountNo').value=cfg.accountNo||'';$('accountName').value=cfg.accountName||'';$('title').value=cfg.title||$('title').value;$('motto').value=cfg.motto||$('motto').value;
+        $('orders').innerHTML=orders.slice().reverse().slice(0,10).map(x=>`<div class="order"><div><b>${esc(x.code)}</b><span class="sub">${esc(x.name)} · ${money(x.amount)}</span></div><span style="color:#00b14f;font-size:11px;font-weight:800">Đã dọn</span></div>`).join('')||'<p class="sub" style="padding:10px 0">Chưa có đơn hàng</p>';
       }
-      function escape(v){return String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))}
-      async function refresh(){const [products,orders,configs]=await Promise.all([all('products'),all('orders'),all('config')]);renderProducts(products);
-        const config=configs.find(c=>c.id==='bank')||{};$('store-title').value=config.storeName||'Showroom Hành Trình Học Tập';$('bank-store').value=config.storeName||'';$('bank-id').value=config.bankId||'';$('bank-account').value=config.accountNo||'';$('bank-name').value=config.accountName||'';
-        const revenue=orders.filter(o=>o.status==='paid').reduce((sum,o)=>sum+Number(o.amount||0),0);$('revenue').textContent=format(revenue);$('order-count').textContent=orders.length;
-        $('learning-rhythm').textContent=products.find(p=>!p.deleted&&p.id==='ielts')?'Full IELTS':'Pre-IELTS';
-        $('orders').innerHTML=orders.slice().reverse().slice(0,8).map(o=>`<div class="order"><div><b>${escape(o.code)}</b><small>${escape(o.name)} • ${format(o.amount)}</small></div><span>${o.status==='paid'?'Đã xác nhận':'Chờ xác nhận'}</span></div>`).join('')||'<small style="color:#64748b">Chưa có đơn hàng</small>';
-      }
-      async function openQR(product){selected=product;const configs=await all('config');const c=configs.find(x=>x.id==='bank')||{};const code='HENRY-'+Date.now().toString().slice(-8);selected.orderCode=code;
-        const bank=c.bankId||'VCB',account=c.accountNo||'0000000000',info=encodeURIComponent(code);$('qr-title').textContent=code;$('qr-image').src=`https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(account)}-compact2.png?amount=${Number(product.price)||0}&addInfo=${info}`;$('modal').classList.remove('hide');
-      }
-      $('close-modal').onclick=()=>$('modal').classList.add('hide');
-      $('confirm-payment').onclick=async()=>{if(!selected)return;await put('orders',{code:selected.orderCode,name:selected.name,amount:selected.price,status:'paid',created:new Date().toISOString()});$('modal').classList.add('hide');await VaultGuard.verifyGateAndSync(DB,STORES);await refresh();toast('Đơn hàng đã lưu an toàn');};
-      document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');$('showroom').classList.toggle('hide',tab.dataset.tab!== 'showroom');$('manage').classList.toggle('hide',tab.dataset.tab!== 'manage');});
-      $('save-bank').onclick=async()=>{const value={id:'bank',storeName:$('bank-store').value.trim(),bankId:$('bank-id').value.trim(),accountNo:$('bank-account').value.trim(),accountName:$('bank-name').value.trim()};await put('config',value);await refresh();toast('Đã lưu cấu hình VietQR');};
-      $('store-title').onchange=async()=>{await put('config',{id:'bank',storeName:$('store-title').value.trim(),bankId:$('bank-id').value.trim(),accountNo:$('bank-account').value.trim(),accountName:$('bank-name').value.trim()});toast('Đã cập nhật tên gian hàng');};
-      $('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Đã sao chép link Showroom')}catch(e){toast(location.href)}};
-      $('add-product').onclick=async()=>{const name=$('new-name').value.trim(),benefit=$('new-benefit').value.trim(),price=Number($('new-price').value);if(!name||price<0||!Number.isFinite(price)){toast('Vui lòng nhập tên và giá hợp lệ');return}await put('products',{id:'p'+Date.now(),name,benefit,price,deleted:false});$('new-name').value='';$('new-benefit').value='';$('new-price').value='';await refresh();toast('Đã thêm sản phẩm');};
-      $('backup').onclick=()=>VaultGuard.backupToDevice(DB,STORES).then(()=>toast('Đã tải bản sao an toàn')).catch(e=>toast(e.message||'Không thể sao lưu'));
-      $('restore').onclick=()=>$('restore-file').click();$('restore-file').onchange=e=>{const file=e.target.files[0];if(file)VaultGuard.restoreFromFile(file,DB,err=>{if(err)toast(err.message||'Khôi phục thất bại');else{refresh();toast('Đã khôi phục dữ liệu')}});};
-      window.addEventListener('henry:backup-request',()=>$('backup').click());
-      openDB().then(async x=>{db=x;await seedProducts();await refresh();}).catch(e=>toast('Không thể mở kho dữ liệu'));
+      async function openQR(x){selected=x;const cfg=(await all('config')).find(v=>v.id==='bank')||{},code='HENRY-'+Date.now().toString().slice(-8);selected.orderCode=code;$('qrTitle').textContent=code;$('qr').src=`https://img.vietqr.io/image/${encodeURIComponent(cfg.bankId||'VCB')}-${encodeURIComponent(cfg.accountNo||'0000000000')}-compact2.png?amount=${Number(x.price)||0}&addInfo=${encodeURIComponent(code)}`;$('modal').classList.remove('hide')}
+      document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(v=>v.classList.toggle('active',v===b));$('showroom').classList.toggle('hide',b.dataset.tab!=='showroom');$('manage').classList.toggle('hide',b.dataset.tab!=='manage')});
+      document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mood]').forEach(v=>v.classList.toggle('active',v===b));localStorage.setItem('henry_parent_mood',b.dataset.mood);});
+      $('closeModal').onclick=()=>$('modal').classList.add('hide');$('confirmPayment').onclick=async()=>{if(!selected)return;await put('orders',{code:selected.orderCode,name:selected.name,amount:selected.price,status:'paid',created:new Date().toISOString()});$('modal').classList.add('hide');await VaultGuard.verifyGateAndSync(DB,STORES);render();toast('Đơn lộc đã được ghi nhận')};
+      $('saveBank').onclick=async()=>{await put('config',{id:'bank',storeName:$('storeName').value.trim(),bankId:$('bankId').value.trim(),accountNo:$('accountNo').value.trim(),accountName:$('accountName').value.trim(),title:$('title').value.trim(),motto:$('motto').value.trim()});toast('Cấu hình VietQR đã lưu')};
+      $('title').onchange=$('motto').onchange=()=>put('config',{id:'bank',storeName:$('storeName').value.trim(),bankId:$('bankId').value.trim(),accountNo:$('accountNo').value.trim(),accountName:$('accountName').value.trim(),title:$('title').value.trim(),motto:$('motto').value.trim()});
+      $('addProduct').onclick=async()=>{const name=$('newName').value.trim(),benefit=$('newBenefit').value.trim(),price=Number($('newPrice').value);if(!name||price<0||!Number.isFinite(price))return toast('Nhập đủ tên và giá');await put('products',{id:'p'+Date.now(),name,benefit,price,deleted:false,icon:name.charAt(0).toUpperCase()});$('newName').value='';$('newBenefit').value='';$('newPrice').value='';render();toast('Sản phẩm đã lên kệ')};
+      $('backup').onclick=()=>VaultGuard.backupToDevice(DB,STORES).then(()=>toast('Đã sao lưu ra máy')).catch(e=>toast(e.message||'Không thể sao lưu'));
+      $('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=e=>{const f=e.target.files[0];if(f)VaultGuard.restoreFromFile(f,DB,err=>{if(err)toast(err.message||'Không thể khôi phục');else{render();toast('Khôi phục hoàn tất')}})};
+      openDB().then(async x=>{db=x;await seed();const mood=localStorage.getItem('henry_parent_mood');if(mood)document.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('active',b.dataset.mood===mood));await render()}).catch(()=>toast('Không thể mở kho dữ liệu'));
     })();
   </script>
 </body>
