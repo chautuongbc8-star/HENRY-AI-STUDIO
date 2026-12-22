@@ -1022,8 +1022,8 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 </style>
 <style id="henry-session-back-dock-note-css">
 /* ===== Persistent session Back + tinted 4-tab dock + floating Note ===== */
-.henry-personal-greeting{margin:0 0 14px;padding:11px 14px;border:1px solid rgba(5,150,105,.24);border-radius:12px;background:linear-gradient(90deg,rgba(236,253,245,.96),rgba(255,251,235,.72));color:#065f46;font-size:13px;font-weight:800;line-height:1.45;box-shadow:0 8px 22px rgba(6,95,70,.08)}
-.henry-personal-greeting[hidden]{display:none!important}
+.henry-live-version{position:fixed;right:10px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:10001;color:#94a3b8;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1;opacity:.72;pointer-events:none;user-select:none}
+@media(max-width:768px){.henry-live-version{bottom:calc(54px + env(safe-area-inset-bottom,0px));right:8px}}
 .henry-student-back-btn{flex:0 0 auto;min-height:30px;padding:5px 10px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap}
 .henry-student-back-btn:hover{background:#059669;color:#fff}
 #client-mobile-dock .pd-btn[data-key="flashcard"]:not(.active),#pearlDock .pd-btn[data-key="flashcard"]:not(.active){background:#fff7ed;border:1px solid #fed7aa}
@@ -1597,32 +1597,6 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       try { localStorage.setItem("henry_profile", JSON.stringify(safe)); } catch (e) {}
       try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_profile", safe).catch(function () {}); } catch (e) {}
       return safe;
-    }
-    function henryPersonalGreetingText(profile) {
-      const p = henryNormalizeWelcomeProfile(profile);
-      if (!p.name) return "";
-      return document.documentElement.lang === "en"
-        ? `Welcome ${p.name}${p.location ? " from " + p.location : ""}${p.className ? " • " + p.className : ""}`
-        : `Chào mừng ${p.name}${p.location ? " đến từ " + p.location : ""}${p.className ? " • Lớp " + p.className : ""}`;
-    }
-    function henrySyncPersonalGreeting() {
-      const contentEl = document.getElementById("content");
-      if (!contentEl || document.querySelector('body[mode="commander"]') || new URLSearchParams(window.location.search).get("mode") === "commander") return;
-      if (document.body.classList.contains("henry-welcome-gate-active")) {
-        const old = document.getElementById("henryPersonalGreeting"); if (old) old.remove();
-        return;
-      }
-      const profile = henryReadPersonalProfile();
-      const text = henryPersonalGreetingText(profile);
-      if (!text) { const old = document.getElementById("henryPersonalGreeting"); if (old) old.remove(); return; }
-      let card = document.getElementById("henryPersonalGreeting");
-      if (!card) {
-        card = document.createElement("div");
-        card.id = "henryPersonalGreeting";
-        card.className = "henry-personal-greeting";
-        contentEl.insertBefore(card, contentEl.firstChild);
-      }
-      card.textContent = text;
     }
     function persistUnlockedClientUser(state, enteredName, openedModule, welcomeRole, roleDetail, welcomeProfile) {
       window.__henryBootGateLocked = false; /* reached only after a fresh successful Check-in in this load */
@@ -3901,7 +3875,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       syncWelcomeIdentity();
       const launchDirect = (file, speakWelcome) => {
         if (lockedUnplaced) { try { henryGuideUnplacedToPlacement(); } catch (e) {} return; }
-        if (file === "__henryMySpace__") { document.body.classList.remove("henry-welcome-gate-active"); try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {} try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {} try { if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__", openedAt: new Date().toISOString() }); } catch (e) {} renderMySpace(); if (typeof henrySyncPersonalGreeting === "function") henrySyncPersonalGreeting(); return; }
+        if (file === "__henryMySpace__") { document.body.classList.remove("henry-welcome-gate-active"); try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {} try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {} try { if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__", openedAt: new Date().toISOString() }); } catch (e) {} renderMySpace(); return; }
         const target = entries.find(e => e.file === file) || (file ? null : first);
         if (!target) return;
         const enteredName = getWelcomeEnteredName();
@@ -3959,7 +3933,6 @@ function henryWelcomeGreetingText(name, profileArg) {
         const commanderMode = /^[?&]mode=commander(?:&|$)/i.test(location.search || "");
         if (routedProfile.role === "parent" && !commanderMode) renderMySpace();
         else renderHome();
-        if (typeof henrySyncPersonalGreeting === "function") henrySyncPersonalGreeting();
         try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
         try { window.scrollTo(0, 0); } catch (e) {}
         window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0);
@@ -5425,7 +5398,6 @@ function henryWelcomeGreetingText(name, profileArg) {
       const frame = document.getElementById("moduleFrame");
       if (frame) frame.addEventListener("load", syncBespokeToOpenModule);
       if (window.__henrySyncPearlDock) try { window.__henrySyncPearlDock(); } catch (e) {}
-      if (typeof henrySyncPersonalGreeting === "function") henrySyncPersonalGreeting();
     }
 
     function syncOpenModuleLanguage() {
@@ -6435,7 +6407,6 @@ window.addEventListener('DOMContentLoaded', function() {
           else if (savedTab && typeof openModule === 'function') openModule(savedTab);
           else if (typeof renderHome === 'function') renderHome();
         } catch (e) {}
-        try { if (typeof henrySyncPersonalGreeting === 'function') henrySyncPersonalGreeting(); } catch (e) {}
         }, 60);
       };
       if (tab) restoreTab(tab);
@@ -6448,14 +6419,33 @@ window.addEventListener('DOMContentLoaded', function() {
     else if (window.HenryVault && HenryVault.get) {
       HenryVault.get('session', 'henry_profile').then(function (profile) { if (profile) restorePersonalSession(profile); }).catch(function () {});
     }
-    try {
-      new MutationObserver(function () { if (typeof henrySyncPersonalGreeting === 'function') henrySyncPersonalGreeting(); })
-        .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-      new MutationObserver(function () { if (typeof henrySyncPersonalGreeting === 'function') henrySyncPersonalGreeting(); })
-        .observe(document.getElementById('content') || document.body, { childList: true, subtree: false });
-    } catch (e) {}
   }
 });
+</script>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">v22.12-LIVE</div>
+<script>
+(function () {
+  "use strict";
+  var cacheVersion = "v22.12-LIVE-" + Date.now();
+  try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (registrations) {
+      registrations.forEach(function (registration) { try { registration.unregister(); } catch (e) {} });
+    }).catch(function () {});
+  }
+  if (window.caches && caches.keys) {
+    caches.keys().then(function (names) {
+      names.forEach(function (name) { try { caches.delete(name); } catch (e) {} });
+    }).catch(function () {});
+  }
+  try {
+    var frame = document.getElementById("moduleFrame");
+    if (frame && /henry-dictation-app/i.test(frame.getAttribute("src") || "")) {
+      var src = frame.getAttribute("src") || "";
+      frame.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "live=" + encodeURIComponent(cacheVersion);
+    }
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
