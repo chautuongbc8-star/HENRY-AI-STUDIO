@@ -3416,65 +3416,121 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       } catch (e) {}
       return clean(bespokeRecipientName(state)) || "";
     }
+    function henryTitleCase(value) {
+      return String(value || "").trim().replace(/\s+/g, " ").toLowerCase()
+        .replace(/(^|[\s-])([a-z\u00c0-\u024f])/g, function (_, separator, letter) { return separator + letter.toUpperCase(); });
+    }
     function henryWelcomeGreetingSentences(name, profileArg) {
-      try {
-        const isEn = document.documentElement.lang === "en";
-        return [isEn ? "Welcome to Henry EduTech." : "Chào mừng bạn đến với Henry EduTech."];
-      } catch (e) {
-        return [document.documentElement.lang === "en" ? "Welcome to Henry EduTech." : "Chào mừng bạn đến với Henry EduTech."];
-      }
+      const profile = profileArg && typeof profileArg === "object" ? profileArg : {};
+      const firstName = henryTitleCase(String(name || profile.name || "").trim().split(/\s+/)[0]);
+      const city = henryTitleCase(String(profile.location || "").split(",")[0].trim());
+      const isEn = document.documentElement.lang === "en";
+      if (!firstName) return [isEn ? "Welcome to Henry EduTech." : "Chào mừng đến với Henry EduTech."];
+      if (isEn) return [city ? "Welcome " + firstName + " from " + city + " to Henry EduTech." : "Welcome " + firstName + " to Henry EduTech."];
+      return [city ? "Chào mừng " + firstName + " đến từ " + city + " đến với Henry EduTech." : "Chào mừng " + firstName + " đến với Henry EduTech."];
     }
 
 
 function henryWelcomeGreetingText(name, profileArg) {
       return henryWelcomeGreetingSentences(name, profileArg).join(" ");
     }
+    function playWelcomeChime() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = window.__henryWelcomeChimeContext || new AC();
+        window.__henryWelcomeChimeContext = ctx;
+        if (ctx.state === "suspended") ctx.resume();
+        const now = ctx.currentTime;
+        [659.25, 880].forEach(function (frequency, index) {
+          const oscillator = ctx.createOscillator();
+          const gain = ctx.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          gain.gain.setValueAtTime(0.0001, now + index * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + index * 0.08 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.08 + 0.16);
+          oscillator.connect(gain);
+          gain.connect(ctx.destination);
+          oscillator.start(now + index * 0.08);
+          oscillator.stop(now + index * 0.08 + 0.17);
+        });
+      } catch (e) {}
+    }
     function henryVoiceReceptionist(name, profileArg) {
       try {
         window.hasPlayedWelcomeGreeting = true;
         try { sessionStorage.setItem("henry_welcomed_once", "1"); } catch (e) {}
-        if (!("speechSynthesis" in window)) return;
         const isEn = document.documentElement.lang === "en";
         const sentences = henryWelcomeGreetingSentences(name, profileArg).filter(Boolean);
         if (!sentences.length) return;
-        window.hasPlayedWelcomeGreeting = true;
-        const wantLang = isEn ? "en-US" : "vi-VN";
-        const wantPrefix = isEn ? "en" : "vi";
-        /* Giọng đọc không ép giới tính; chỉ lọc theo mã ngôn ngữ và chọn giọng tự nhiên có sẵn. */
-        let pickedVoice = null;
-        try {
-          const scoreVoice = (x) => {
-            const loc = String(x.lang || "").replace("_", "-").toLowerCase();
-            if (loc.indexOf(wantPrefix + "-") !== 0 && loc !== wantPrefix) return -1;
-            const label = ((x.name || "") + " " + (x.voiceURI || "")).toLowerCase();
-            let score = loc === "en-us" || loc === "en-gb" || loc === wantLang.toLowerCase() ? 40 : 20;
-            if (label.indexOf("natural") !== -1 || label.indexOf("neural") !== -1) score += 30;
-            if (label.indexOf("google us english") !== -1 || label.indexOf("google") !== -1) score += 25;
-            if (label.indexOf("microsoft") !== -1) score += 25;
-            if (label.indexOf("samsung") !== -1) score += 20;
-            if (x.localService) score += 5;
-            return score;
-          };
-          let bestScore = -1;
-          const voices = window.speechSynthesis.getVoices() || [];
-          for (let i = 0; i < voices.length; i++) {
-            const s = scoreVoice(voices[i]);
-            if (s > bestScore) { bestScore = s; pickedVoice = voices[i]; }
-          }
-          if (bestScore < 0) pickedVoice = null;
-        } catch (e) {}
-        /* Hủy câu cũ đang kẹt/chồng tiếng trước khi đọc lời chào mới. */
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-        const rate = 0.92;
-        const pitch = 1.02;
-        sentences.forEach((sentence) => {
-          const u = new SpeechSynthesisUtterance(sentence);
-          u.lang = pickedVoice && pickedVoice.lang ? pickedVoice.lang : wantLang;
-          if (pickedVoice) u.voice = pickedVoice;
-          u.rate = rate;
-          u.pitch = pitch;
-          window.speechSynthesis.speak(u);
-        });
+        const text = sentences.join(" ");
+        playWelcomeChime();
+        const cacheKey = "welcome_voice_" + encodeURIComponent(isEn ? "en" : "vi") + "_" + encodeURIComponent(text);
+        const fallbackSpeech = function () {
+          if (!("speechSynthesis" in window)) return;
+          const wantLang = isEn ? "en-US" : "vi-VN";
+          const wantPrefix = isEn ? "en" : "vi";
+          let pickedVoice = null;
+          try {
+            const voices = window.speechSynthesis.getVoices() || [];
+            let bestScore = -1;
+            for (let i = 0; i < voices.length; i++) {
+              const voice = voices[i];
+              const loc = String(voice.lang || "").replace("_", "-").toLowerCase();
+              if (loc.indexOf(wantPrefix + "-") !== 0 && loc !== wantPrefix) continue;
+              const label = ((voice.name || "") + " " + (voice.voiceURI || "")).toLowerCase();
+              let score = loc === "en-us" || loc === "en-gb" || loc === wantLang.toLowerCase() ? 40 : 20;
+              if (label.indexOf("natural") !== -1 || label.indexOf("neural") !== -1) score += 30;
+              if (label.indexOf("google") !== -1) score += 25;
+              if (label.indexOf("microsoft") !== -1) score += 25;
+              if (voice.localService) score += 5;
+              if (score > bestScore) { bestScore = score; pickedVoice = voice; }
+            }
+          } catch (e) {}
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = pickedVoice && pickedVoice.lang ? pickedVoice.lang : wantLang;
+          if (pickedVoice) utterance.voice = pickedVoice;
+          utterance.rate = 0.92;
+          utterance.pitch = 1.02;
+          window.speechSynthesis.speak(utterance);
+        };
+        const playBlob = function (blob) {
+          if (!blob) return false;
+          try {
+            const url = URL.createObjectURL(blob);
+            const audio = new Audio(url);
+            audio.onended = function () { URL.revokeObjectURL(url); };
+            audio.onerror = function () { URL.revokeObjectURL(url); fallbackSpeech(); };
+            audio.play().catch(function () { URL.revokeObjectURL(url); fallbackSpeech(); });
+            return true;
+          } catch (e) { return false; }
+        };
+        if (window.HenryVault && HenryVault.get) {
+          HenryVault.get("recordings", cacheKey).then(function (cached) {
+            if (cached && cached.blob && playBlob(cached.blob)) return;
+            let apiKey = "";
+            try { apiKey = String(localStorage.getItem("henry_elevenlabs_api_key") || "").trim(); } catch (e) {}
+            if (!apiKey) { fallbackSpeech(); return; }
+            const voiceId = (() => {
+              try { return String(localStorage.getItem("henry_elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM").trim(); } catch (e) { return "21m00Tcm4TlvDq8ikWAM"; }
+            })();
+            fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId), {
+              method: "POST",
+              headers: { "Accept": "audio/mpeg", "Content-Type": "application/json", "xi-api-key": apiKey },
+              body: JSON.stringify({ text: text, model_id: "eleven_multilingual_v2", output_format: "mp3_44100_128" })
+            }).then(function (response) {
+              if (!response.ok) throw new Error("ElevenLabs voice unavailable");
+              return response.blob();
+            }).then(function (blob) {
+              if (HenryVault.set) HenryVault.set("recordings", cacheKey, { blob: blob, text: text, createdAt: new Date().toISOString() }).catch(function () {});
+              if (!playBlob(blob)) fallbackSpeech();
+            }).catch(fallbackSpeech);
+          }).catch(fallbackSpeech);
+        } else {
+          fallbackSpeech();
+        }
       } catch (e) {}
     }
 
@@ -3871,27 +3927,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       const directLaunchBtn = document.getElementById("orderReadyLaunch");
       if (directLaunchBtn && !needsPassword) {
         bindInstantTap(directLaunchBtn, () => {
-  // Synchronous speech synthesis with opposite‑gender voice so mobile browsers never block audio
-  const enteredName = getWelcomeEnteredName();
-  const profile = getWelcomeProfile();
-  const userGender = (profile && profile.gender) ? profile.gender.toLowerCase() : '';
-  const wantFemale = (userGender === 'nam'); // male user → female voice
-  const wantMale   = (userGender === 'nữ') || (userGender === 'nu'); // female user → male voice
-  const text = `${enteredName}, you are in ${profile ? profile.location : ''}. ${profile ? profile.className : ''}.`;
-  const voices = window.speechSynthesis.getVoices() || [];
-  let oppositeVoice = null;
-  if (wantFemale) {
-    oppositeVoice = voices.find(v => /female|samantha|jenny|ari/.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
-  } else if (wantMale) {
-    oppositeVoice = voices.find(v => /male|dave|daniel|microsoft|male/.test((v.name||'')+(v.lang||'')).toLowerCase()) || null;
-  }
-  if (window.speechSynthesis && oppositeVoice) {
-    const u = new SpeechSynthesisUtterance(text);
-    u.voice = oppositeVoice;
-    u.lang = oppositeVoice.lang || 'en-US';
-    window.speechSynthesis.speak(u);
-  }
-  launchDirect("", true);
+          launchDirect("", true);
 });
       }
       if (form) form.addEventListener("submit", (event) => {
