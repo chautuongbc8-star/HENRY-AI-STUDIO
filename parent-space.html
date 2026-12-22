@@ -1,277 +1,126 @@
-<!doctype>
+<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8fafc">
-<title>My Space - HENRY EDUTECH</title>
+<title>Không Gian Gia Đình - HENRY EDUTECH</title>
 <style>
-:root{--canvas:#f8fafc;--white:#fff;--gold:#f59e0b;--orange:#f97316;--green:#00b14f;--ink:#172033;--muted:#738095;--soft1:#fff7dc;--soft2:#ecfdf4}
+:root{
+--canvas:#f8fafc;--white:#fff;--gold:#f59e0b;--orange:#f97316;--green:#00b14f;
+--ink:#172033;--muted:#738095;--line:#f59e0b;--gold-soft:#fff7dc;--green-soft:#edfdf4;
+--shadow:0 12px 32px rgba(15,23,42,.06)
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit}
 button{cursor:pointer}
-.app{width:min(1040px,100%);margin:auto;padding:18px 14px 38px}
-.card{background:var(--white);border:1.5px solid var(--gold);border-radius:20px;box-shadow:0 10px 28px rgba(15,23,42,.06)}
-.topbar{display:flex;align-items:flex-start;gap:14px;padding:16px;margin-bottom:12px}
-.sanctuary-mark{flex:0 0 50px;width:50px;height:50px;display:grid;place-items:center;border-radius:16px;border:1px solid #fde68a;background:linear-gradient(135deg,var(--soft1),var(--soft2));font-size:23px}
-.identity{flex:1;min-width:0}
-.identity input{width:100%;border:0;outline:0;background:transparent;color:var(--ink)}
-#familyTitle{font-size:20px;font-weight:900;line-height:1.25}
-#familyMotto{margin-top:5px;color:var(--muted);font-size:12px}
-.top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.share-btn,.layout-btn{min-height:38px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:var(--ink);padding:8px 11px;font-size:12px;font-weight:850}
-.layout-btn{width:38px;padding:0}
-.mood-row{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
-.mood-row::-webkit-scrollbar{display:none}
-.mood-pill{min-height:34px;border:1px solid #fde68a;border-radius:999px;background:#fff;color:#8a6724;padding:7px 12px;font-size:11px;font-weight:900;white-space:nowrap}
-.mood-pill.active{border-color:var(--orange);background:var(--orange);color:#fff;box-shadow:0 6px 16px rgba(249,115,22,.16)}
-body[data-mood="Tài Lộc"]{--soft1:#fff1bc;--soft2:#e7fbef}
-body[data-mood="Hưng Thịnh"]{--soft1:#ffedaf;--soft2:#dcf8e6;--gold:#d99009}
-.growth-card{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;margin-bottom:12px;padding:15px 16px}
-.pulse-ring{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #86efac;background:var(--soft2);color:var(--green);font-size:18px;position:relative}
-.pulse-ring:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(0,177,79,.24);border-radius:50%;animation:pulse 2.4s ease-out infinite}
+.app{width:min(1040px,100%);margin:auto;padding:18px 14px 40px}
+.platinum{background:var(--white);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.topbar{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:start;padding:16px;margin-bottom:12px}
+.crest{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;border:1px solid #fde68a;background:linear-gradient(135deg,var(--gold-soft),var(--green-soft));font-size:24px}
+.identity{min-width:0}
+.identity input{display:block;width:100%;border:0;outline:0;background:transparent;color:var(--ink)}
+.title-input{min-height:28px;font-size:20px;font-weight:950;letter-spacing:-.02em}
+.motto-input{min-height:24px;margin-top:3px;color:var(--muted);font-size:12px}
+.title-input:focus,.motto-input:focus{border-radius:8px;background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.top-actions{display:flex;gap:7px;align-items:center}
+.icon-btn,.share-btn{min-height:38px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;color:var(--ink);font-weight:850}
+.icon-btn{width:38px;padding:0}.share-btn{padding:8px 12px;font-size:12px}
+.moods{grid-column:2/-1;display:flex;gap:6px;margin-top:-2px;overflow-x:auto;scrollbar-width:none}
+.moods::-webkit-scrollbar{display:none}
+.mood{min-height:34px;border:1px solid #fde68a;border-radius:999px;background:#fff;color:#86661e;padding:7px 12px;font-size:11px;font-weight:900;white-space:nowrap}
+.mood.active{border-color:var(--orange);background:var(--orange);color:#fff;box-shadow:0 7px 17px rgba(249,115,22,.16)}
+body[data-mood="Bạch Kim Hoàng Gia"]{--gold-soft:#fff1b8;--green-soft:#e8fbea;--line:#eab308}
+body[data-mood="Bạch Kim Đế Gia"]{--gold:#d97706;--line:#d97706;--gold-soft:#ffe9a3;--green-soft:#dff8e7}
+.growth{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:13px;padding:15px 16px;margin-bottom:12px}
+.pulse{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #86efac;background:var(--green-soft);color:var(--green);font-size:20px;position:relative}
+.pulse:after{content:"";position:absolute;inset:-6px;border:1px solid rgba(0,177,79,.24);border-radius:50%;animation:pulse 2.6s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.82);opacity:.8}70%,100%{transform:scale(1.12);opacity:0}}
-.growth-copy strong{display:block;font-size:14px;margin-bottom:4px}
-.growth-copy span{color:var(--muted);font-size:12px;line-height:1.45}
-.growth-status{color:var(--green);font-size:12px;font-weight:900;white-space:nowrap}
-.block-controls{display:flex;gap:6px;margin:0 2px 10px}
-.block-chip{min-height:32px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;color:var(--muted);padding:6px 10px;font-size:11px;font-weight:800}
-.block-hidden{display:none!important}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:12px 0;border-radius:999px;background:#edf1f6}
-.tab{min-height:42px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;font-weight:950}
+.growth-copy strong{display:block;font-size:14px;margin-bottom:4px}.growth-copy span{display:block;max-width:580px;color:var(--muted);font-size:12px;line-height:1.5}
+.growth-status{border:1px solid #bbf7d0;border-radius:999px;padding:7px 9px;background:#f0fdf4;color:var(--green);font-size:11px;font-weight:900;white-space:nowrap}
+.tune-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.block-actions{display:flex;gap:6px}.tune-btn{min-height:34px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;color:var(--muted);padding:7px 10px;font-size:11px;font-weight:850}
+.hidden-block{display:none!important}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:12px 0;border:1px solid #e8edf3;border-radius:999px;background:#edf1f6}
+.tab{min-height:43px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;font-weight:950}
 .tab.active{background:var(--orange);color:#fff;box-shadow:0 7px 18px rgba(249,115,22,.18)}
 .hide{display:none!important}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:14px 3px 10px}
-.section-head h2{margin:0;font-size:16px}
-.section-head span{color:var(--muted);font-size:11px}
+.section-head h2{margin:0;font-size:16px}.section-head span{color:var(--muted);font-size:11px}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.showcase{display:grid;grid-template-columns:56px 1fr;gap:12px;min-height:190px;padding:16px;position:relative;overflow:hidden}
+.showcase{display:grid;grid-template-columns:56px 1fr;gap:12px;min-height:198px;padding:16px;position:relative;overflow:hidden}
 .showcase:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--gold),var(--orange))}
-.visual{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;border:1px solid #fde68a;background:linear-gradient(135deg,var(--soft1),var(--soft2));color:#a66a05;font-size:23px;font-weight:900}
-.showcase-copy{min-width:0}
-.showcase-copy h3{margin:2px 0 6px;font-size:15px;line-height:1.35}
-.showcase-copy p{min-height:38px;margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.visual{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;border:1px solid #fde68a;background:linear-gradient(135deg,var(--gold-soft),var(--green-soft));color:#a66a05;font-size:23px;font-weight:900;box-shadow:inset 0 0 0 3px rgba(255,255,255,.72)}
+.showcase-copy{min-width:0}.showcase-copy h3{margin:2px 0 6px;font-size:15px;line-height:1.35}.showcase-copy p{min-height:38px;margin:0;color:var(--muted);font-size:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .showcase-price{display:block;margin-top:8px;color:var(--green);font-size:17px;font-weight:950}
-.buy-btn{grid-column:1/-1;justify-self:end;min-width:170px;min-height:40px;border:0;border-radius:999px;background:var(--orange);color:#fff;font-size:12px;font-weight:950;box-shadow:0 8px 18px rgba(249,115,22,.12)}
+.buy-btn{grid-column:1/-1;justify-self:end;min-width:176px;min-height:42px;border:0;border-radius:999px;background:var(--orange);color:#fff;font-size:12px;font-weight:950;box-shadow:0 8px 18px rgba(249,115,22,.12)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat-card{padding:17px}
-.stat-card span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
-.stat-card strong{display:block;color:var(--green);font-size:21px;line-height:1.15}
-.stat-card:last-child strong{color:var(--ink)}
+.stat{padding:17px;position:relative;overflow:hidden}.stat span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.stat strong{display:block;color:var(--green);font-size:21px;font-variant-numeric:tabular-nums}.stat:last-child strong{color:var(--ink)}
 .command-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .panel{padding:15px}
-.panel details{padding:0}
-.panel summary{list-style:none;cursor:pointer}
-.panel summary::-webkit-details-marker{display:none}
-.panel h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 11px;font-size:14px}
-.panel h3:after{content:"⌄";color:var(--gold);font-size:16px}
-details:not([open]) h3{margin-bottom:0}
-.form{display:grid;gap:8px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel summary{list-style:none;cursor:pointer}.panel summary::-webkit-details-marker{display:none}
+.panel h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 11px;font-size:14px}.panel h3:after{content:"⌄";color:var(--gold)}
+details:not([open]) h3{margin-bottom:0}.form{display:grid;gap:8px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .form input{width:100%;min-height:42px;border:1px solid #e2e8f0;border-radius:11px;background:#fff;padding:9px 10px;outline:none}
 .form input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,158,11,.08)}
-.primary,.vault{min-height:40px;border:0;border-radius:999px;background:var(--orange);color:#fff;padding:9px 12px;font-size:12px;font-weight:950}
-.full{width:100%}
-.vault{border:1px solid #e2e8f0;background:#fff;color:var(--ink)}
-.shelf-item,.order-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #f2ead0;padding:10px 0}
-.item-name,.order-code{display:block;font-size:12px;font-weight:900}
-.item-sub,.order-sub{display:block;margin-top:3px;color:var(--muted);font-size:11px}
-.item-actions{display:flex;gap:5px}
-.mini-btn{min-height:30px;border:1px solid #fecaca;border-radius:999px;background:#fff;color:#c83f3f;padding:5px 8px;font-size:10px;font-weight:850}
+.primary,.vault{min-height:42px;border:0;border-radius:999px;background:var(--orange);color:#fff;padding:9px 12px;font-size:12px;font-weight:950}.full{width:100%}.vault{border:1px solid #e2e8f0;background:#fff;color:var(--ink)}
+.shelf-item,.order-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #f2ead0;padding:10px 0}.item-name,.order-code{display:block;font-size:12px;font-weight:900}.item-sub,.order-sub{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+.item-actions{display:flex;gap:5px}.mini{min-height:30px;border:1px solid #fecaca;border-radius:999px;background:#fff;color:#c83f3f;padding:5px 8px;font-size:10px;font-weight:850}
 .vault-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .modal{position:fixed;z-index:50;inset:0;display:grid;align-items:end;padding:12px;background:rgba(15,23,42,.42);backdrop-filter:blur(5px)}
-.dialog{width:min(430px,100%);margin:auto;padding:18px;border:1.5px solid var(--gold);border-radius:20px;background:#fff;box-shadow:0 20px 60px rgba(15,23,42,.18)}
-.dialog-head{text-align:center}
-.dialog h3{margin:2px 0 5px;font-size:15px}
-.bank-detail{margin:0 0 12px;color:var(--muted);font-size:12px;text-align:center}
+.modal.hide{display:none}.dialog{width:min(430px,100%);margin:auto;padding:18px;border:1.5px solid var(--gold);border-radius:20px;background:#fff;box-shadow:0 20px 60px rgba(15,23,42,.18)}
+.dialog h3{margin:2px 0 5px;font-size:15px;text-align:center}.bank-detail{margin:0 0 12px;color:var(--muted);font-size:12px;text-align:center}
 .qr{display:block;width:min(280px,100%);aspect-ratio:1;margin:10px auto 12px;border:1px solid #f2ead0;border-radius:16px;background:#fff}
-.modal-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:8px}
-.modal-actions button{min-height:44px;border-radius:999px;font-size:12px;font-weight:950}
-.close-btn{border:1px solid #e2e8f0;background:#fff;color:var(--ink)}
-.confirm-btn{border:0;background:var(--green);color:#fff}
-.toast{position:fixed;z-index:80;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100% - 28px);border-radius:999px;background:#172033;color:#fff;padding:10px 14px;font-size:12px;text-align:center;box-shadow:0 10px 28px rgba(15,23,42,.18)}
-.topbar,.growth-card,.stat-card,.panel,.showcase,.dialog{transition:box-shadow .22s ease,border-color .22s ease,transform .22s ease}
-.topbar:hover,.growth-card:hover,.stat-card:hover,.panel:hover,.showcase:hover{box-shadow:0 14px 34px rgba(15,23,42,.075)}
-.share-btn:active,.layout-btn:active,.mood-pill:active,.tab:active,.buy-btn:active,.primary:active,.vault:active,.mini-btn:active{transform:scale(.985)}
-.share-btn:focus-visible,.layout-btn:focus-visible,.mood-pill:focus-visible,.tab:focus-visible,.buy-btn:focus-visible,.primary:focus-visible,.vault:focus-visible,.mini-btn:focus-visible,.form input:focus-visible,.identity input:focus-visible{outline:3px solid rgba(249,115,22,.18);outline-offset:2px}
-.identity input:hover{background:rgba(245,158,11,.035)}
-.identity input:focus{border-radius:8px;background:rgba(255,248,220,.62)}
-.growth-card{background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(237,253,244,.42))}
-.growth-status{border:1px solid #bbf7d0;border-radius:999px;padding:7px 9px;background:#f0fdf4;text-align:center}
-.tabs{border:1px solid #e8edf3}
-.tab:not(.active):hover{color:#475569;background:rgba(255,255,255,.58)}
-.showcase-copy h3{letter-spacing:-.01em}
-.showcase-copy p{max-width:42rem}
-.showcase-price{letter-spacing:.01em}
-.stat-card{position:relative;overflow:hidden}
-.stat-card:after{content:"";position:absolute;right:-24px;bottom:-24px;width:70px;height:70px;border-radius:50%;background:rgba(245,158,11,.07)}
-.stat-card:last-child:after{background:rgba(0,177,79,.07)}
-.panel{position:relative}
-.panel summary h3{width:100%}
-details[open] summary h3:after{transform:rotate(180deg)}
-.form input::placeholder{color:#98a2b3}
-.primary{box-shadow:0 8px 16px rgba(249,115,22,.12)}
-.vault:hover{border-color:#f59e0b;background:#fffdf5}
-.mini-btn:hover{border-color:#f59e0b;color:#a66a05;background:#fffbeb}
-.shelf-item:last-child,.order-row:last-child{border-bottom:0}
-.item-actions{flex:0 0 auto}
-.modal[aria-hidden="true"]{display:none}
-.dialog-head{padding:2px 8px 0}
-.qr{object-fit:contain}
-.modal-actions button:active{transform:scale(.985)}
-.close-btn:hover{border-color:#f59e0b;background:#fffdf5}
-.confirm-btn{box-shadow:0 8px 18px rgba(0,177,79,.14)}
-.toast{border:1px solid rgba(255,255,255,.12)}
-.modal-open{overflow:hidden}
-.dialog :focus-visible{outline:3px solid rgba(245,158,11,.22);outline-offset:2px}
-.bank-detail{font-variant-numeric:tabular-nums}
-.gallery[aria-busy="true"]{opacity:.72}
-.panel summary{user-select:none}
-.item-actions button{touch-action:manipulation}
-.mood-row button,.tabs button,.vault-row button{touch-action:manipulation}
-.app{-webkit-tap-highlight-color:transparent}
-.topbar{position:relative}
-.growth-card{position:relative}
-.growth-status{font-variant-numeric:tabular-nums}
-.showcase-copy h3,.item-name,.order-code{overflow-wrap:anywhere}
-.primary,.confirm-btn,.buy-btn{min-tap-size:44px}
-.app{isolation:isolate}
-.card{will-change:transform}
-.topbar,.growth-card,.stat-card,.panel,.showcase{content-visibility:auto}
-.topbar{min-height:82px}
-.identity input{min-height:24px}
-.mood-row{padding:1px}
-.tabs{box-shadow:inset 0 0 0 1px rgba(226,232,240,.5)}
-.tab{position:relative}
-.tab.active:after{content:"";position:absolute;left:50%;bottom:-2px;width:28px;height:3px;border-radius:999px;background:#fff;transform:translateX(-50%)}
-.gallery:empty{min-height:120px}
-.showcase{background:linear-gradient(145deg,#fff 78%,rgba(255,247,220,.6))}
-.showcase-copy p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.visual{box-shadow:inset 0 0 0 3px rgba(255,255,255,.72),0 7px 16px rgba(245,158,11,.08)}
-.buy-btn{letter-spacing:.01em}
-.stats{position:relative}
-.stat-card strong{font-variant-numeric:tabular-nums}
-.command-grid{align-items:start}
-.panel details{min-width:0}
-.panel summary{border-radius:10px}
-.panel summary:focus-visible{outline:3px solid rgba(245,158,11,.16);outline-offset:3px}
-.form input[aria-invalid="true"]{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.08)}
-.shelf-item,.order-row{transition:background .18s ease}
-.shelf-item:hover,.order-row:hover{background:rgba(248,250,252,.72)}
-.vault-row{justify-content:flex-start}
-.modal{animation:veilIn .18s ease-out}
-@keyframes veilIn{from{opacity:0}to{opacity:1}}
-.dialog{animation:sheetIn .22s ease-out}
-@keyframes sheetIn{from{transform:translateY(18px);opacity:.8}to{transform:translateY(0);opacity:1}}
-.qr{image-rendering:auto}
-.toast{pointer-events:none}
+.modal-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.modal-actions button{min-height:44px;border-radius:999px;font-size:12px;font-weight:950}.close-btn{border:1px solid #e2e8f0;background:#fff;color:var(--ink)}.confirm-btn{border:0;background:var(--green);color:#fff}
+.toast{position:fixed;z-index:80;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100% - 28px);border:1px solid rgba(255,255,255,.12);border-radius:999px;background:#172033;color:#fff;padding:11px 15px;font-size:12px;text-align:center;box-shadow:0 10px 28px rgba(15,23,42,.18)}
 .toast:before{content:"✓";margin-right:7px;color:#86efac}
+button:active{transform:scale(.985)}
 @media(max-width:700px){
-.app{padding:10px 10px 26px}
-.topbar{display:grid;grid-template-columns:50px 1fr}
-.top-actions{grid-column:1/-1;justify-content:space-between}
-.growth-card{grid-template-columns:54px 1fr}
-.growth-status{grid-column:2}
-.gallery{grid-template-columns:1fr}
-.command-grid{grid-template-columns:1fr}
-.stats{gap:8px}
-.stat-card{padding:14px}
-.stat-card strong{font-size:18px}
-.section-head span{display:none}
-.tab{font-size:11px}
-.topbar{row-gap:10px}
-.sanctuary-mark{width:48px;height:48px}
-#familyTitle{font-size:17px}
-.growth-card{padding:13px}
-.growth-status{justify-self:start}
-.buy-btn{width:100%;justify-self:stretch}
-.modal-actions{grid-template-columns:1fr}
-.modal-actions .confirm-btn{order:-1}
-.vault-row button{flex:1 1 140px}
+.app{padding:10px 10px 28px}.topbar{grid-template-columns:50px 1fr}.crest{width:50px;height:50px}.top-actions{grid-column:1/-1;justify-content:space-between}.moods{grid-column:1/-1}.growth{grid-template-columns:54px 1fr}.pulse{width:54px;height:54px}.growth-status{grid-column:2;justify-self:start}.gallery{grid-template-columns:1fr}.command-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:18px}.section-head span{display:none}.tab{font-size:11px}.buy-btn{width:100%;justify-self:stretch}.modal-actions{grid-template-columns:1fr}.modal-actions .confirm-btn{order:-1}.vault-row button{flex:1 1 140px}.form-row{grid-template-columns:1fr}
 }
-@media(max-width:420px){
-.app{padding-left:8px;padding-right:8px}
-.mood-pill{padding:7px 9px}
-.share-btn{max-width:150px}
-.showcase{padding:14px}
-.section-head{margin-top:12px}
-.form-row{grid-template-columns:1fr}
-.stat-card strong{font-size:16px}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="app">
-<header id="familyBlock" class="topbar card">
-<div class="sanctuary-mark">⌂</div>
+<header id="familyBlock" class="topbar platinum">
+<div class="crest">⌂</div>
 <div class="identity">
-<input id="familyTitle" aria-label="Tên không gian gia đình" value="Không Gian Sinh Kế & Đồng Hành Gia Đình">
-<input id="familyMotto" aria-label="Khẩu hiệu gia đình" value="Lắng đọng — Trưởng thành — Hưng thịnh">
-<div class="mood-row" role="group" aria-label="Mood Stick">
-<button class="mood-pill active" data-mood="Bạch Kim">Bạch Kim</button>
-<button class="mood-pill" data-mood="Tài Lộc">Tài Lộc</button>
-<button class="mood-pill" data-mood="Hưng Thịnh">Hưng Thịnh</button>
+<input id="familyTitle" class="title-input" aria-label="Tên không gian gia đình" value="Không Gian Sinh Kế & Đồng Hành Gia Đình">
+<input id="familyMotto" class="motto-input" aria-label="Khẩu hiệu gia đình" value="Bình an — Trưởng thành — Hưng thịnh">
 </div>
-</div>
-<div class="top-actions">
-<button id="shareSpace" class="share-btn">Chia Sẻ Không Gian</button>
-<button id="layoutUp" class="layout-btn" title="Đổi thứ tự khối" aria-label="Đổi thứ tự khối">⇅</button>
-<button id="toggleGrowth" class="layout-btn" title="Ẩn hoặc hiện Góc Nhìn Con" aria-label="Ẩn hoặc hiện Góc Nhìn Con">◉</button>
+<div class="top-actions"><button id="shareSpace" class="share-btn">Chia Sẻ Không Gian</button><button id="moveUp" class="icon-btn" title="Di chuyển lên" aria-label="Di chuyển khối lên">▲</button><button id="moveDown" class="icon-btn" title="Di chuyển xuống" aria-label="Di chuyển khối xuống">▼</button></div>
+<div class="moods" role="group" aria-label="Mood Stick">
+<button class="mood active" data-mood="Bạch Kim Nguyên Bản">Bạch Kim Nguyên Bản</button>
+<button class="mood" data-mood="Bạch Kim Hoàng Gia">Bạch Kim Hoàng Gia</button>
+<button class="mood" data-mood="Bạch Kim Đế Gia">Bạch Kim Đế Gia</button>
 </div>
 </header>
-<section id="growthBlock" class="growth-card card">
-<div class="pulse-ring" aria-hidden="true">✓</div>
-<div class="growth-copy"><strong>Góc Nhìn Con Trưởng Thành</strong><span>Con đang tiến đều từng nhịp — nền tảng vững, tâm thế bình an.</span></div>
+<section id="growthBlock" class="growth platinum">
+<div class="pulse" aria-hidden="true">✓</div>
+<div class="growth-copy"><strong>Góc Nhìn Con Trưởng Thành</strong><span>Con đang tiến đều từng nhịp — nền tảng vững vàng, tâm thế bình an.</span></div>
 <div class="growth-status">Tăng trưởng ổn định</div>
 </section>
-<div class="block-controls" aria-label="Tùy chỉnh khối">
-<button id="hideGrowth" class="block-chip">Ẩn / hiện Góc Nhìn Con</button>
-<button id="swapBlocks" class="block-chip">Đổi vị trí khối</button>
-</div>
-<nav class="tabs" role="tablist" aria-label="Không gian cửa hàng">
-<button class="tab active" role="tab" data-tab="showroom">GIAN HÀNG TRƯNG BÀY</button>
-<button class="tab" role="tab" data-tab="manage">QUẢN LÝ CỬA HÀNG</button>
-</nav>
+<div class="tune-bar"><span class="tune-btn">Plug &amp; Play Sanctuary</span><div class="block-actions"><button id="toggleGrowth" class="tune-btn">Hiện / Ẩn Góc Nhìn Con</button><button id="toggleFamily" class="tune-btn">Hiện / Ẩn Sân Nhà</button></div></div>
+<nav class="tabs" role="tablist" aria-label="Không gian sinh kế"><button class="tab active" role="tab" data-tab="showroom">GIAN HÀNG TRƯNG BÀY</button><button class="tab" role="tab" data-tab="manage">QUẢN LÝ CỬA HÀNG</button></nav>
 <section id="showroom">
 <div class="section-head"><h2>Gian hàng gia đình</h2><span>Tinh tuyển & trang nhã</span></div>
 <div id="gallery" class="gallery"></div>
 </section>
 <section id="manage" class="hide">
-<div class="stats">
-<article class="stat-card card"><span>Tổng Tài Lộc Đón Về</span><strong id="revenue">0 VNĐ</strong></article>
-<article class="stat-card card"><span>Lượt Đón Lộc</span><strong id="orderCount">0</strong></article>
-</div>
+<div class="stats"><article class="stat platinum"><span>Tổng Tài Lộc Đón Về</span><strong id="revenue">0 VNĐ</strong></article><article class="stat platinum"><span>Lượt Đón Lộc</span><strong id="orderCount">0</strong></article></div>
 <div class="command-grid">
-<div class="panel card">
-<details open><summary><h3>Cấu Hình VietQR</h3></summary>
-<div class="form"><input id="spaceName" placeholder="Space Name"><div class="form-row"><input id="bankId" placeholder="Bank ID"><input id="accountNo" placeholder="Account No"></div><input id="accountName" placeholder="Account Name"><button id="saveBank" class="primary full">Lưu Cấu Hình VietQR</button></div>
-</details>
-</div>
-<div class="panel card">
-<details open><summary><h3>+ Đăng Sản Phẩm Mới</h3></summary>
-<div class="form"><input id="newName" placeholder="Tên sản phẩm / gia đình"><input id="newBenefit" placeholder="Mô tả hai dòng thanh lịch"><input id="newPrice" type="number" min="0" placeholder="Giá VND"><button id="addProduct" class="primary full">+ Đăng Sản Phẩm Mới</button></div>
-</details>
-</div>
-<div class="panel card">
-<details open><summary><h3>Quản Lý Kệ Sản Phẩm</h3></summary><div id="shelf"></div></details>
-</div>
-<div class="panel card">
-<details open><summary><h3>Nhật Ký Đơn Hàng Gần Đây</h3></summary><div id="orders"></div></details>
-</div>
+<div class="panel platinum"><details open><summary><h3>Cấu Hình VietQR</h3></summary><div class="form"><input id="spaceName" placeholder="Space Name"><div class="form-row"><input id="bankId" placeholder="Bank ID"><input id="accountNo" placeholder="Account No"></div><input id="accountName" placeholder="Account Name"><button id="saveBank" class="primary full">Lưu Cấu Hình VietQR</button></div></details></div>
+<div class="panel platinum"><details open><summary><h3>+ Đăng Sản Phẩm Mới</h3></summary><div class="form"><input id="newName" placeholder="Tên sản phẩm / gia đình"><input id="newBenefit" placeholder="Mô tả hai dòng thanh lịch"><input id="newPrice" type="number" min="0" placeholder="Giá VND"><button id="addProduct" class="primary full">+ Đăng Sản Phẩm Mới</button></div></details></div>
+<div class="panel platinum"><details open><summary><h3>Quản Lý Kệ Sản Phẩm</h3></summary><div id="shelf"></div></details></div>
+<div class="panel platinum"><details open><summary><h3>Nhật Ký Đơn Hàng Gần Đây</h3></summary><div id="orders"></div></details></div>
 </div>
 <div class="vault-row"><button id="backup" class="vault">Sao Lưu 1-Tap</button><button id="restore" class="vault">Khôi Phục Từ Tệp</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div>
 </section>
-<noscript><p style="margin:12px;text-align:center;color:#738095">Trang cần JavaScript để kết nối kho dữ liệu gia đình.</p></noscript>
 </main>
-<div id="payModal" class="modal hide" role="dialog" aria-modal="true">
-<div class="dialog">
-<div class="dialog-head"><h3 id="qrTitle">Mã đơn hàng</h3><p id="bankDetail" class="bank-detail"></p></div>
-<img id="qrImage" class="qr" alt="VietQR thanh toán">
-<div class="modal-actions"><button id="closeModal" class="close-btn">Đóng</button><button id="confirmPayment" class="confirm-btn">Xác Nhận Đã Chuyển Khoản</button></div>
-</div>
-</div>
+<div id="payModal" class="modal hide" role="dialog" aria-modal="true"><div class="dialog"><h3 id="qrTitle">Mã đơn hàng</h3><p id="bankDetail" class="bank-detail"></p><img id="qrImage" class="qr" alt="VietQR thanh toán"><div class="modal-actions"><button id="closeModal" class="close-btn">Đóng</button><button id="confirmPayment" class="confirm-btn">Xác Nhận Đã Chuyển Khoản</button></div></div></div>
 <script src="vault-guard.js"></script>
 <script>
 (()=>{"use strict";
@@ -287,64 +136,42 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&
 const money=n=>new Intl.NumberFormat("vi-VN").format(Number(n)||0)+" VNĐ";
 function toast(m){const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2200)}
 async function seed(){const a=await all("products");if(a.length)return;const s=[
-{id:"artisan-1",name:"Bộ Quà Kỹ Năng Gia Đình",benefit:"Cùng nhau thực hành thói quen tốt mỗi ngày — ấm áp, rõ ràng và dễ duy trì.",price:790000,icon:"✦",deleted:false},
-{id:"artisan-2",name:"Nội Dung Thủ Công Thuận Tâm",benefit:"Tài liệu sáng tạo, luyện nói và thủ công cho không gian học sinh kế gia đình.",price:1290000,icon:"◌",deleted:false}
+{id:"imperial-1",name:"Bộ Quà Kỹ Năng Gia Đình",benefit:"Cùng nhau thực hành thói quen tốt mỗi ngày — ấm áp, rõ ràng và dễ duy trì.",price:790000,icon:"✦",deleted:false},
+{id:"imperial-2",name:"Nội Dung Thủ Công Thuận Tâm",benefit:"Tài liệu sáng tạo, luyện nói và thủ công cho không gian sinh kế gia đình.",price:1290000,icon:"◌",deleted:false}
 ];await Promise.all(s.map(v=>put("products",v)))}
 async function render(){
 const[p,o,c]=await Promise.all([all("products"),all("orders"),all("config")]);
 const active=p.filter(v=>!v.deleted);
-$("gallery").innerHTML=active.length?active.map(v=>`
-<article class="showcase card"><div class="visual">${esc(v.icon||v.name.charAt(0))}</div><div class="showcase-copy"><h3>${esc(v.name)}</h3><p>${esc(v.benefit||"Một trải nghiệm gia đình tinh tế, hữu ích và đáng lưu giữ.")}</p><strong class="showcase-price">${money(v.price)}</strong></div><button class="buy-btn" data-buy="${esc(v.id)}">Đặt Mua (VietQR)</button></article>`).join(""):"<article class=\"card\" style=\"padding:18px;text-align:center;color:#738095\">Kệ đang được chăm chút</article>";
+$("gallery").innerHTML=active.length?active.map(v=>`<article class="showcase platinum"><div class="visual">${esc(v.icon||v.name.charAt(0))}</div><div class="showcase-copy"><h3>${esc(v.name)}</h3><p>${esc(v.benefit||"Một trải nghiệm gia đình tinh tế, hữu ích và đáng lưu giữ.")}</p><strong class="showcase-price">${money(v.price)}</strong></div><button class="buy-btn" data-buy="${esc(v.id)}">Đặt Mua (VietQR)</button></article>`).join(""):"<article class=\"platinum\" style=\"padding:18px;text-align:center;color:#738095\">Kệ đang được chăm chút</article>";
 document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>openPayment(p.find(v=>v.id===b.dataset.buy)));
-$("shelf").innerHTML=p.map(v=>`<div class="shelf-item"><div><span class="item-name">${esc(v.name)}</span><span class="item-sub">${money(v.price)} · ${v.deleted?"Tạm ẩn":"Đang trưng bày"}</span></div><div class="item-actions"><button class="mini-btn" data-toggle="${esc(v.id)}">${v.deleted?"Hiện":"Ẩn"}</button><button class="mini-btn" data-delete="${esc(v.id)}">Xóa</button></div></div>`).join("")||'<p class="item-sub">Kệ sản phẩm đang trống</p>';
+$("shelf").innerHTML=p.map(v=>`<div class="shelf-item"><div><span class="item-name">${esc(v.name)}</span><span class="item-sub">${money(v.price)} · ${v.deleted?"Tạm ẩn":"Đang trưng bày"}</span></div><div class="item-actions"><button class="mini" data-toggle="${esc(v.id)}">${v.deleted?"Hiện":"Ẩn"}</button><button class="mini" data-delete="${esc(v.id)}">Xóa</button></div></div>`).join("")||'<p class="item-sub">Kệ sản phẩm đang trống</p>';
 document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{const v=p.find(x=>x.id===b.dataset.toggle);v.deleted=!v.deleted;await put("products",v);render()});
 document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{await remove("products",b.dataset.delete);render()});
-const paid=o.filter(v=>v.status==="paid");
-$("revenue").textContent=money(paid.reduce((n,v)=>n+Number(v.amount||0),0));
-$("orderCount").textContent=paid.length;
+const paid=o.filter(v=>v.status==="paid");$("revenue").textContent=money(paid.reduce((n,v)=>n+Number(v.amount||0),0));$("orderCount").textContent=paid.length;
 $("orders").innerHTML=o.slice().reverse().slice(0,12).map(v=>`<div class="order-row"><div><span class="order-code">${esc(v.code)}</span><span class="order-sub">${esc(v.name)} · ${money(v.amount)}</span></div><span style="color:#00b14f;font-size:11px;font-weight:900">Đã dọn</span></div>`).join("")||'<p class="order-sub">Chưa có đơn hàng</p>';
-const cfg=c.find(v=>v.id==="bank")||{};
-$("spaceName").value=cfg.spaceName||"";$("bankId").value=cfg.bankId||"";$("accountNo").value=cfg.accountNo||"";$("accountName").value=cfg.accountName||"";
-if(cfg.title)$("familyTitle").value=cfg.title;if(cfg.motto)$("familyMotto").value=cfg.motto;
-if(cfg.mood)applyMood(cfg.mood,false);if(cfg.blockOrder)applyBlockOrder(cfg.blockOrder,false);if(typeof cfg.growthVisible==="boolean")setGrowthVisible(cfg.growthVisible,false);
+const cfg=c.find(v=>v.id==="bank")||{};$("spaceName").value=cfg.spaceName||"";$("bankId").value=cfg.bankId||"";$("accountNo").value=cfg.accountNo||"";$("accountName").value=cfg.accountName||"";
+if(cfg.title)$("familyTitle").value=cfg.title;if(cfg.motto)$("familyMotto").value=cfg.motto;if(cfg.mood)applyMood(cfg.mood,false);
+if(cfg.growthVisible===false)$("growthBlock").classList.add("hidden-block");if(cfg.familyVisible===false)$("familyBlock").classList.add("hidden-block");
+if(cfg.blockOrder==="growth-first"){const app=document.querySelector(".app"),growth=$("growthBlock"),family=$("familyBlock"),tune=document.querySelector(".tune-bar");app.insertBefore(growth,family)}
 }
-async function openPayment(v){if(!v)return;selected=v;const c=await all("config"),cfg=c.find(x=>x.id==="bank")||{},code="HENRY-"+Date.now().toString().slice(-8);selected.orderCode=code;const bank=cfg.bankId||"VCB",account=cfg.accountNo||"0000000000";$("qrTitle").textContent=code;$("bankDetail").textContent=(cfg.accountName||"Chủ tài khoản")+" · "+account;$("qrImage").src=`https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(account)}-compact2.png?amount=${Number(v.price)||0}&addInfo=${encodeURIComponent(code)}`;$("payModal").classList.remove("hide");$("payModal").setAttribute("aria-hidden","false");document.body.classList.add("modal-open")}
-async function saveConfig(){await put("config",{id:"bank",spaceName:$("spaceName").value.trim(),bankId:$("bankId").value.trim(),accountNo:$("accountNo").value.trim(),accountName:$("accountName").value.trim(),title:$("familyTitle").value.trim(),motto:$("familyMotto").value.trim(),mood:document.body.dataset.mood||"Bạch Kim",blockOrder:document.querySelector(".app").dataset.blockOrder||"header-growth",growthVisible:!$("growthBlock").classList.contains("block-hidden")})}
+async function openPayment(v){if(!v)return;selected=v;const c=await all("config"),cfg=c.find(x=>x.id==="bank")||{},code="HENRY-"+Date.now().toString().slice(-8);selected.orderCode=code;const bank=cfg.bankId||"VCB",account=cfg.accountNo||"0000000000";$("qrTitle").textContent=code;$("bankDetail").textContent=(cfg.accountName||"Chủ tài khoản")+" · "+account;$("qrImage").src=`https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(account)}-compact2.png?amount=${Number(v.price)||0}&addInfo=${encodeURIComponent(code)}`;$("payModal").classList.remove("hide")}
+async function saveConfig(){await put("config",{id:"bank",spaceName:$("spaceName").value.trim(),bankId:$("bankId").value.trim(),accountNo:$("accountNo").value.trim(),accountName:$("accountName").value.trim(),title:$("familyTitle").value.trim(),motto:$("familyMotto").value.trim(),mood:document.body.dataset.mood||"Bạch Kim Nguyên Bản",growthVisible:!$("growthBlock").classList.contains("hidden-block"),familyVisible:!$("familyBlock").classList.contains("hidden-block"),blockOrder:document.querySelector(".app").dataset.blockOrder||"family-first"})}
 function applyMood(m,p=true){document.body.dataset.mood=m;document.querySelectorAll("[data-mood]").forEach(b=>b.classList.toggle("active",b.dataset.mood===m));if(p)saveConfig()}
-function setGrowthVisible(v,p=true){$("growthBlock").classList.toggle("block-hidden",!v);if(p)saveConfig()}
-function applyBlockOrder(o,p=true){const app=document.querySelector(".app"),head=$("familyBlock"),growth=$("growthBlock");app.insertBefore(o==="growth-header"?growth:head,o==="growth-header"?head:growth);app.dataset.blockOrder=o;if(p)saveConfig()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(t=>t.classList.toggle("active",t===b));$("showroom").classList.toggle("hide",b.dataset.tab!=="showroom");$("manage").classList.toggle("hide",b.dataset.tab!=="manage")});
 document.querySelectorAll("[data-mood]").forEach(b=>b.onclick=()=>applyMood(b.dataset.mood,true));
-$("familyTitle").setAttribute("aria-label","Tiêu đề không gian gia đình");
-$("familyMotto").setAttribute("aria-label","Khẩu hiệu không gian gia đình");
-$("payModal").setAttribute("aria-hidden","true");
-$("closeModal").onclick=()=>{$("payModal").classList.add("hide");$("payModal").setAttribute("aria-hidden","true");document.body.classList.remove("modal-open")};
-$("confirmPayment").onclick=async()=>{if(!selected)return;await put("orders",{code:selected.orderCode,name:selected.name,amount:selected.price,status:"paid",created:new Date().toISOString()});$("payModal").classList.add("hide");$("payModal").setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");await window.VaultGuard.verifyGateAndSync(DB,STORES);render();toast("Đã ghi nhận xác nhận chuyển khoản")};
+$("closeModal").onclick=()=>$("payModal").classList.add("hide");
+$("confirmPayment").onclick=async()=>{if(!selected)return;await put("orders",{code:selected.orderCode,name:selected.name,amount:selected.price,status:"paid",created:new Date().toISOString()});$("payModal").classList.add("hide");await window.VaultGuard.verifyGateAndSync(DB,STORES);render();toast("Đã ghi nhận xác nhận chuyển khoản")};
 $("saveBank").onclick=async()=>{await saveConfig();toast("Cấu hình VietQR đã lưu")};
 $("familyTitle").onchange=saveConfig;$("familyMotto").onchange=saveConfig;
 $("shareSpace").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast("Đã sao chép link không gian gia đình")}catch(e){toast("Link: "+location.href)}};
-$("toggleGrowth").onclick=()=>setGrowthVisible($("growthBlock").classList.contains("block-hidden"),true);
-$("hideGrowth").onclick=()=>setGrowthVisible($("growthBlock").classList.contains("block-hidden"),true);
-$("layoutUp").onclick=()=>applyBlockOrder(document.querySelector(".app").dataset.blockOrder==="growth-header"?"header-growth":"growth-header",true);
-$("swapBlocks").onclick=()=>applyBlockOrder(document.querySelector(".app").dataset.blockOrder==="growth-header"?"header-growth":"growth-header",true);
+$("toggleGrowth").onclick=()=>{$("growthBlock").classList.toggle("hidden-block");saveConfig()};
+$("toggleFamily").onclick=()=>{$("familyBlock").classList.toggle("hidden-block");saveConfig()};
+$("moveUp").onclick=()=>{const app=document.querySelector(".app"),growth=$("growthBlock"),family=$("familyBlock"),tune=document.querySelector(".tune-bar");app.insertBefore(growth,family);app.insertBefore(family,tune);app.dataset.blockOrder="growth-first";saveConfig()};
+$("moveDown").onclick=()=>{const app=document.querySelector(".app"),growth=$("growthBlock"),tabs=document.querySelector(".tabs");app.insertBefore(growth,tabs);app.dataset.blockOrder="family-first";saveConfig()};
 $("addProduct").onclick=async()=>{const n=$("newName").value.trim(),benefit=$("newBenefit").value.trim(),price=Number($("newPrice").value);if(!n||price<0||!Number.isFinite(price)){toast("Vui lòng nhập tên và giá hợp lệ");return}await put("products",{id:"p"+Date.now(),name:n,benefit,price,icon:n.charAt(0).toUpperCase(),deleted:false});$("newName").value="";$("newBenefit").value="";$("newPrice").value="";render();toast("Sản phẩm mới đã lên kệ")};
 $("backup").onclick=()=>window.VaultGuard.backupToDevice(DB,STORES).then(()=>toast("Đã sao lưu ra máy")).catch(e=>toast(e.message||"Không thể sao lưu"));
 $("restore").onclick=()=>$("restoreFile").click();
 $("restoreFile").onchange=e=>{const f=e.target.files[0];if(f)window.VaultGuard.restoreFromFile(f,DB,x=>{if(x)toast(x.message||"Khôi phục thất bại");else{render();toast("Đã khôi phục dữ liệu")}})};
-document.addEventListener("keydown",e=>{
-if(e.key==="Escape"&&!$("payModal").classList.contains("hide")){
-$("payModal").classList.add("hide");
-$("payModal").setAttribute("aria-hidden","true");
-document.body.classList.remove("modal-open");
-}
-});
-$("payModal").addEventListener("click",e=>{
-if(e.target=== $("payModal")){
-$("payModal").classList.add("hide");
-$("payModal").setAttribute("aria-hidden","true");
-document.body.classList.remove("modal-open");
-}
-});
 openDB().then(async d=>{db=d;await seed();await render()}).catch(()=>toast("Không thể mở kho dữ liệu"));
 })();
 </script>
