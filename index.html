@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.23.03';
+    const CURRENT_BUILD = '2026.12.23.04';
     (function () {
       var appliedBuild = null;
       try { appliedBuild = localStorage.getItem('henry_applied_build'); } catch (e) {}
@@ -6046,11 +6046,14 @@ function henryWelcomeGreetingText(name, profileArg) {
     function henrySyncPearlDock() {
       const dock = document.getElementById("client-mobile-dock") || document.getElementById("pearlDock");
       if (!dock) return;
+      try { if (!window.__henryPracticeMode) window.__henryPracticeMode = sessionStorage.getItem("henry_practice_mode") === "listening" ? "listening" : "speaking"; } catch (e) {}
       const gated = henryClientGateNeeded() || Boolean(window.__henryShowWelcomeGate) || document.body.classList.contains("henry-welcome-gate-active");
       const isEn = document.documentElement.lang === "en";
       const mobileShortLabels = { flashcard: "Flashcard", dictation: "Speaking", steam: "STEAM", live: "Live Class", arena: "Arena", exam: "Exam", resources: "Vault", student: "My Space" };
       const isMobileDock = window.matchMedia("(max-width:768px)").matches;
-      const dockLabel = (e) => { let l = isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge; if(!isEn && l==='Speaking') return 'Luyện nói'; return l; };
+      const practiceMode = window.__henryPracticeMode === "listening" ? "listening" : "speaking";
+      const listeningIcon = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14v4h3v-7H4zM20 14v4h-3v-7h3z"/></svg>';
+      const dockLabel = (e) => { if(e.key === "dictation" && practiceMode === "listening") return listeningIcon + (isEn ? "Listening" : "Luyện nghe"); let l = isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge; if(!isEn && l==='Speaking') return 'Luyện nói'; return l; };
       if (gated) {
         let entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live','student'].includes(e.key));
         if (!entries.length) {
@@ -6084,7 +6087,27 @@ function henryWelcomeGreetingText(name, profileArg) {
       dock.dataset.dockCount = String(entries.length);
       dock.classList.toggle("dock-overflow", entries.length > 4);
       dock.classList.add("show");
-      dock.querySelectorAll("[data-pd-open]").forEach(b => bindInstantTap(b, () => { if (lockedUnplacedDock || henryIsUnplacedClient()) { henryGuideUnplacedToPlacement(); return; } openModule(b.dataset.pdOpen); }));
+      dock.querySelectorAll("[data-pd-open]").forEach(b => bindInstantTap(b, () => {
+        if (lockedUnplacedDock || henryIsUnplacedClient()) { henryGuideUnplacedToPlacement(); return; }
+        const file = b.dataset.pdOpen;
+        if (b.dataset.key === "dictation" && String(activeView).toLowerCase().endsWith("henry-dictation-app.html")) {
+          const mode = window.__henryPracticeMode === "listening" ? "speaking" : "listening";
+          window.__henryPracticeMode = mode;
+          try { sessionStorage.setItem("henry_practice_mode", mode); } catch (e) {}
+          const frame = document.getElementById("moduleFrame");
+          try { if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: "SET_PRACTICE_MODE", mode: mode }, "*"); } catch (e) {}
+          henrySyncPearlDock();
+          return;
+        }
+        window.__henryPracticeMode = "speaking";
+        try { sessionStorage.setItem("henry_practice_mode", "speaking"); } catch (e) {}
+        openModule(file);
+        if (b.dataset.key === "dictation") window.setTimeout(() => {
+          const frame = document.getElementById("moduleFrame");
+          try { if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: "SET_PRACTICE_MODE", mode: "speaking" }, "*"); } catch (e) {}
+          henrySyncPearlDock();
+        }, 350);
+      }));
     }
     window.__henrySyncPearlDock = henrySyncPearlDock;
     window.__henrySyncClientGate = henrySyncClientGate;
