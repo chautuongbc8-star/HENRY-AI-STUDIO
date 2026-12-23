@@ -1,6 +1,27 @@
 <!doctype html>
 <html lang="vi">
 <head>
+  <script>
+    const CURRENT_BUILD = '2026.12.23.01';
+    (function () {
+      var appliedBuild = null;
+      try { appliedBuild = localStorage.getItem('henry_applied_build'); } catch (e) {}
+      if (appliedBuild !== CURRENT_BUILD) {
+        if (window.caches && caches.keys) {
+          caches.keys().then(function (names) {
+            names.forEach(function (name) { try { caches.delete(name); } catch (e) {} });
+          }).catch(function () {});
+        }
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (registrations) {
+            registrations.forEach(function (registration) { try { registration.unregister(); } catch (e) {} });
+          }).catch(function () {});
+        }
+        try { localStorage.setItem('henry_applied_build', CURRENT_BUILD); } catch (e) {}
+        window.location.replace(window.location.pathname + '?build=' + CURRENT_BUILD + window.location.hash);
+      }
+    })();
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -5369,7 +5390,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         } catch (e) {}
         return `&mode=${role}`;
       })();
-      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${Date.now()}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
+      const bustSrc = () => `${moduleDirectory}${encodeURIComponent(file)}?v=${encodeURIComponent(CURRENT_BUILD)}&lang=${encodeURIComponent(((window.HenryI18n&&window.HenryI18n.getLanguage())||"vi").toUpperCase())}${henryIframeThemeParams()}${bespokeDripParams(file)}${henryRoleModeParam}`;
       const clientBar = isClientSandboxActive() ? (() => {
         const sb2 = readBespokeState();
         const entries2 = bespokeOrderEntries(sb2);
@@ -6422,22 +6443,12 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">v22.12-LIVE</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build: 23.12-LIVE</div>
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "v22.12-LIVE-" + Date.now();
+  var cacheVersion = "Build: 23.12-LIVE-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function (registrations) {
-      registrations.forEach(function (registration) { try { registration.unregister(); } catch (e) {} });
-    }).catch(function () {});
-  }
-  if (window.caches && caches.keys) {
-    caches.keys().then(function (names) {
-      names.forEach(function (name) { try { caches.delete(name); } catch (e) {} });
-    }).catch(function () {});
-  }
   try {
     var frame = document.getElementById("moduleFrame");
     if (frame && /henry-dictation-app/i.test(frame.getAttribute("src") || "")) {
