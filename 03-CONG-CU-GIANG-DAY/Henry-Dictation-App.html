@@ -28,10 +28,13 @@ main{width:min(960px,100%);margin:16px auto;padding:0 12px 28px}
 #counterText{justify-self:center;min-height:32px;display:inline-flex;align-items:center;padding:3px 12px;border:1px solid #a7f3d0;border-radius:999px;background:#ecfdf5;color:#065f46;font-size:13px;font-weight:900;white-space:nowrap}
 #lessonSelect{justify-self:end;width:min(170px,38vw);height:36px;padding:0 10px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;font-size:12px;font-weight:800}
 #addPanel{margin-top:12px;padding:12px;border:2px solid #a7f3d0;border-radius:14px;background:#ecfdf5}
-#newLessonTitle,#newLessonText,#addVoiceSelect{width:100%;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a}
-#newLessonTitle,#addVoiceSelect{height:42px;padding:8px 10px}
+#newLessonTitle,#newLessonText{width:100%;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a}
+#newLessonTitle{height:42px;padding:8px 10px}
 #newLessonText{height:auto;min-height:150px;margin-top:8px;padding:10px 12px;resize:vertical;line-height:1.55}
 #generateBtn{width:100%;height:44px;margin-top:8px;border:0;border-radius:10px;background:#00b14f;color:#fff;font-size:14px;font-weight:900}
+.practice-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;padding:4px;border:1px solid #a7f3d0;border-radius:999px;background:#dff7ea}
+.practice-mode-switch button{height:38px;border:0;border-radius:999px;background:transparent;color:#065f46;font-size:13px;font-weight:900;cursor:pointer}
+.practice-mode-switch button.active{background:#00b14f;color:#fff;box-shadow:0 3px 10px rgba(0,177,79,.22)}
 .lesson-head{display:none}
 .practice-box{position:relative;margin-top:12px;padding:14px;background:#fff;border:1px solid #e2e8f0;border-left:4px solid var(--gold);border-radius:16px;box-shadow:0 3px 14px rgba(15,23,42,.05)}
 .speaking-text{min-height:54px;font-size:clamp(18px,5vw,25px);line-height:1.7;font-weight:800;color:#0f172a;overflow-wrap:anywhere}
@@ -101,11 +104,11 @@ html.is-embedded header{display:none}
 <input id="listeningOptionD" type="text" maxlength="160" placeholder="Đáp án D" aria-label="Đáp án D">
 <div class="listening-correct-row"><span>Đúng:</span><label>A<input type="radio" name="listeningCorrect" value="0" checked></label><label>B<input type="radio" name="listeningCorrect" value="1"></label><label>C<input type="radio" name="listeningCorrect" value="2"></label><label>D<input type="radio" name="listeningCorrect" value="3"></label></div>
 </div>
-<select id="addVoiceSelect" aria-label="Giọng đọc 11Labs">
-<option value="EXAVITQu4vr4xnSDxMaL">Giọng 11Labs Nam</option>
-<option value="JBFqnCBsd6RMkjVDRZzb">Giọng 11Labs Nữ</option>
-</select>
-<button id="generateBtn" type="button">Generate</button>
+<div id="practiceModeSwitch" class="practice-mode-switch" role="group" aria-label="Chế độ luyện tập">
+<button id="speakingModeBtn" type="button" class="active" aria-pressed="true">Speaking</button>
+<button id="listeningModeBtn" type="button" aria-pressed="false">Listening</button>
+</div>
+<button id="generateBtn" type="button">Lưu bài Speaking</button>
 </div>
 <div class="practice-box">
 <div id="speakingText" class="speaking-text"></div>
@@ -132,7 +135,7 @@ html.is-embedded header{display:none}
 const DB_NAME="HenryEduTechDB",CUSTOM_KEY="henry_dictation_custom_lessons";
 const API_KEY="elevenlabs_api_key",VOICE_KEY="elevenlabs_voice_id",SPEED_KEY="henry_speaking_speed";
 const $=id=>document.getElementById(id);
-const els={add:$("addBtn"),panel:$("addPanel"),title:$("newLessonTitle"),text:$("newLessonText"),voice:$("addVoiceSelect"),generate:$("generateBtn"),counter:$("counterText"),select:$("lessonSelect"),speaking:$("speakingText"),quiz:$("listeningQuiz"),prev:$("prevBtn"),listen:$("listenBtn"),next:$("nextBtn"),scope:$("scopeBtn"),record:$("recordBtn"),wave:$("waveCanvas"),recordStatus:$("recordStatus"),recordStatusText:$("recordStatusText"),recordingAudio:$("recordingAudio"),speed:$("speedBtn"),save:$("saveLessonBtn"),delete:$("deleteLessonBtn"),key:$("elKeyInput"),rate:$("rateSelect"),status:$("ttsStatus")};
+const els={add:$("addBtn"),panel:$("addPanel"),title:$("newLessonTitle"),text:$("newLessonText"),generate:$("generateBtn"),counter:$("counterText"),select:$("lessonSelect"),speaking:$("speakingText"),quiz:$("listeningQuiz"),prev:$("prevBtn"),listen:$("listenBtn"),next:$("nextBtn"),scope:$("scopeBtn"),record:$("recordBtn"),wave:$("waveCanvas"),recordStatus:$("recordStatus"),recordStatusText:$("recordStatusText"),recordingAudio:$("recordingAudio"),speed:$("speedBtn"),save:$("saveLessonBtn"),delete:$("deleteLessonBtn"),key:$("elKeyInput"),rate:$("rateSelect"),status:$("ttsStatus")};
 const DEFAULT={id:"welcome-default",title:"WELCOME",paragraphs:["Welcome to Henry EduTech. Speaking here. Speak is King."],sentences:["Welcome to Henry EduTech.","Speaking here.","Speak is King."]};
 const VI_DEFAULT={id:"welcome-default",title:"CHÀO MỪNG",paragraphs:["Chào mừng đến với Henry EduTech. Không gian luyện nói. Nói là Vua."],sentences:["Chào mừng đến với Henry EduTech.","Không gian luyện nói.","Nói là Vua."]};
 let custom=[],lessons=[],li=0,si=0,scopeMode="only",practiceMode="speaking",playing=false,activeStream=null,activeRecorder=null,audioChunks=[],recordUrl="",activeAudio=null,currentAudioBlob=null,currentRecordingLoaded=false,loadedRecordingLessonId="",fullStartedAt=0,listenRun=0,fullWatchdog=null,fullRun=0,teleprompterTimer=null,teleprompterRun=0;
@@ -140,6 +143,7 @@ try{practiceMode=localStorage.getItem("henry_practice_mode")==="listening"?"list
 function isVi(){return document.documentElement.lang!=="en"}
 const SPEEDS=[1,.85,.7,1.2];
 function getSpeed(){try{const v=Number(localStorage.getItem(SPEED_KEY)||1);return SPEEDS.indexOf(v)>=0?v:1}catch(e){return 1}}
+function getSharedVoice(){try{return String(localStorage.getItem("henry_elevenlabs_voice")||localStorage.getItem("henry_elevenlabs_voice_id")||localStorage.getItem(VOICE_KEY)||"21m00Tcm4TlvDq8ikWAM").trim()}catch(e){return"21m00Tcm4TlvDq8ikWAM"}}
 function loadLocal(){try{const v=JSON.parse(localStorage.getItem(CUSTOM_KEY)||"[]");custom=Array.isArray(v)?v:[]}catch(e){custom=[]}}
 function slug(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"bai-moi"}
 function splitSentences(s){return (String(s).match(/[^.!?]+[.!?]+(?:["')\]]*)|[^.!?]+$/g)||[]).map(v=>v.trim()).filter(Boolean)}
@@ -165,6 +169,10 @@ q.querySelectorAll("[data-answer]").forEach((item,index)=>{item.disabled=true;if
 function setPracticeMode(mode){
 practiceMode=mode==="listening"?"listening":"speaking";
 try{localStorage.setItem("henry_practice_mode",practiceMode)}catch(e){}
+const speakingBtn=$("speakingModeBtn"),listeningBtn=$("listeningModeBtn");
+if(speakingBtn&&listeningBtn){speakingBtn.classList.toggle("active",practiceMode==="speaking");listeningBtn.classList.toggle("active",practiceMode==="listening");speakingBtn.setAttribute("aria-pressed",String(practiceMode==="speaking"));listeningBtn.setAttribute("aria-pressed",String(practiceMode==="listening"))}
+const listeningForm=$("listeningForm");if(listeningForm)listeningForm.classList.toggle("hidden",practiceMode!=="listening");
+if(els&&els.generate)els.generate.textContent=practiceMode==="listening"?(isVi()?"Lưu bài Listening":"Save Listening Lesson"):(isVi()?"Lưu bài Speaking":"Save Speaking Lesson");
 renderListeningQuiz();
 }
 function render(){
@@ -257,7 +265,7 @@ try{localStorage.setItem(CUSTOM_KEY,"[]");localStorage.setItem("v_clean_welcome_
 try{await openVault("lessons","welcome-default",isVi()?VI_DEFAULT:DEFAULT)}catch(e){}
 }catch(e){}
 }
-function elKey(){try{const q=new URLSearchParams(location.search).get("el_key");if(q&&q.trim())return q.trim()}catch(e){}try{const v=localStorage.getItem(API_KEY);if(v&&v.trim())return v.trim()}catch(e){}return els.key.value.trim()}
+function elKey(){try{const q=new URLSearchParams(location.search).get("el_key");if(q&&q.trim())return q.trim()}catch(e){}try{const v=localStorage.getItem("henry_elevenlabs_key")||localStorage.getItem(API_KEY)||localStorage.getItem("elevenLabsApiKey");if(v&&v.trim())return v.trim()}catch(e){}return els.key.value.trim()}
 function setStatus(text,error){els.status.textContent=text||"";els.status.className="status"+(error?" error":"")}
 function chunks(text){return text.match(/[^,;:.!?]+[,;:.!?]?/g)||[text]}
 function clearKaraoke(){[...els.speaking.querySelectorAll(".k-sentence")].forEach(s=>s.classList.remove("k-sentence-active"));[...els.speaking.querySelectorAll(".speak-sentence")].forEach(s=>s.classList.remove("playing","karaoke-current"))}
@@ -281,7 +289,7 @@ else clearKaraoke();
 };
 if(fullWatchdog){clearTimeout(fullWatchdog);fullWatchdog=null}
 fullWatchdog=setTimeout(()=>{advance()},watchdogMs);
-const key=elKey(),voiceId=els.voice.value,lang=isVi()?"vi-VN":"en-US";
+const key=elKey(),voiceId=getSharedVoice(),lang=isVi()?"vi-VN":"en-US";
 if(key&&voiceId){
 fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId),{method:"POST",headers:{Accept:"audio/mpeg","Content-Type":"application/json","xi-api-key":key},body:JSON.stringify({text,model_id:"eleven_turbo_v2_5",voice_settings:{stability:.5,similarity_boost:.75}})})
 .then(res=>res.ok?res.blob():Promise.reject(new Error("11Labs"))).then(blob=>{
@@ -348,6 +356,8 @@ highlightSentence(l.sentences.length-1);
 });
 els.recordingAudio.addEventListener("ended",()=>{clearKaraoke()});
 els.add.addEventListener("click",()=>{const open=els.panel.classList.contains("hidden");els.panel.classList.toggle("hidden",!open);els.panel.style.display=open?"block":"none";els.add.setAttribute("aria-expanded",String(open));const listeningForm=$("listeningForm");if(listeningForm)listeningForm.classList.toggle("hidden",practiceMode!=="listening");if(open){els.title.value="";els.text.value="";els.title.focus()}});
+$("speakingModeBtn").addEventListener("click",()=>setPracticeMode("speaking"));
+$("listeningModeBtn").addEventListener("click",()=>setPracticeMode("listening"));
 els.generate.addEventListener("click",async()=>{
 const raw=els.text.value.replace(/\r\n?/g,"\n").trim();if(!raw){els.text.focus();return}
 const inputTitle=els.title.value.trim();const firstLine=raw.split("\n").map(v=>v.trim()).find(Boolean)||raw;
@@ -363,13 +373,12 @@ const correctIndex=selected?Number(selected.value):0;
 if(!question||options.some(v=>!v)){setStatus(isVi()?"Nhập câu hỏi và đủ 4 đáp án":"Enter the question and all 4 answers",true);return}
 listeningQuiz={question,options,correctIndex};
 }
-const nl=normLesson({id:"custom-"+slug(title)+"-"+Date.now(),title,content:raw,voiceId:els.voice.value,paragraphs,sentences,listeningQuiz});
+const nl=normLesson({id:"custom-"+slug(title)+"-"+Date.now(),title,content:raw,voiceId:getSharedVoice(),paragraphs,sentences,listeningQuiz});
 if(!nl)return;
 const ix=custom.findIndex(x=>x.title===nl.title);if(ix>=0)custom[ix]=nl;else custom.push(nl);if(!saveLocal())return;
 try{await openVault("lessons",nl.id,nl)}catch(e){}
 lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];li=lessons.findIndex(l=>l.id===nl.id);if(li<0)li=lessons.length-1;si=0;scopeMode="only";
 els.panel.classList.add("hidden");els.panel.style.display="none";els.add.setAttribute("aria-expanded","false");
-try{localStorage.setItem(VOICE_KEY,els.voice.value)}catch(e){}
 els.title.value="";els.text.value="";render();
 setStatus(isVi()?"Đã tạo bài học":"Lesson generated");
 });
@@ -383,7 +392,6 @@ els.delete.addEventListener("click",async()=>{const l=lesson();if(!l)return;if(c
 els.key.addEventListener("change",()=>{try{localStorage.setItem(API_KEY,els.key.value.trim())}catch(e){}})
 $("elKeySave").addEventListener("click",()=>{try{localStorage.setItem(API_KEY,els.key.value.trim())}catch(e){}$("elKeyBox").classList.add("hidden")});
 $("elKeyClear").addEventListener("click",()=>{els.key.value="";try{localStorage.removeItem(API_KEY)}catch(e){}$("elKeyBox").classList.add("hidden")});
-els.voice.addEventListener("change",()=>{try{localStorage.setItem(VOICE_KEY,els.voice.value)}catch(e){}})
 els.speed.addEventListener("click",()=>{const current=getSpeed();const next=SPEEDS[(SPEEDS.indexOf(current)+1)%SPEEDS.length];try{localStorage.setItem(SPEED_KEY,String(next))}catch(e){}els.speed.textContent=next.toFixed(2).replace(/0$/,"")+"x";els.speed.setAttribute("aria-label","Tốc độ phát "+next+"x");try{els.recordingAudio.playbackRate=next}catch(e){}})
 const initialSpeed=getSpeed();els.speed.textContent=initialSpeed.toFixed(2).replace(/0$/,"")+"x";els.speed.setAttribute("aria-label","Tốc độ phát "+initialSpeed+"x");
 cleanLessonsVaultOnce().finally(()=>{loadLocal();lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];li=0;si=0;render();setStatus(isVi()?"Sẵn sàng":"Ready")});
@@ -395,7 +403,6 @@ li=0;si=0;
 render();
 setStatus(isVi()?"Sẵn sàng":"Ready");
 if(window.HenryVault&&typeof window.HenryVault.ready==="object")window.HenryVault.ready.catch(()=>{})
-try{const sv=localStorage.getItem(VOICE_KEY);if(sv&&[...els.voice.options].some(o=>o.value===sv))els.voice.value=sv}catch(e){}
 try{els.key.value=elKey()}catch(e){}
 async function assignSpeakingLesson(payload){
 if(!payload||typeof payload!=="object")return;
@@ -406,7 +413,7 @@ const firstLine=content.split("\n").map(v=>v.trim()).find(Boolean)||content;
 const title=rawTitle||firstLine.split(/\s+/).slice(0,8).join(" ");
 const paragraphs=content.split(/\n\s*\n/).map(p=>p.replace(/\n/g," ").replace(/\s+/g," ").trim()).filter(Boolean);
 const sentences=paragraphs.flatMap(splitSentences);
-const nl=normLesson({id:"assigned-"+slug(title)+"-"+Date.now(),title:"[Giao bài] "+title,content,voiceId:String(payload.voiceId||els.voice.value||""),paragraphs,sentences,listeningQuiz:payload.listeningQuiz||null});
+const nl=normLesson({id:"assigned-"+slug(title)+"-"+Date.now(),title:"[Giao bài] "+title,content,voiceId:String(payload.voiceId||getSharedVoice()),paragraphs,sentences,listeningQuiz:payload.listeningQuiz||null});
 if(!nl)return;
 const duplicate=custom.findIndex(x=>x.content===nl.content&&x.title===nl.title);
 if(duplicate<0)custom.push(nl);else custom[duplicate]=nl;
