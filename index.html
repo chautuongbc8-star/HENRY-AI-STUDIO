@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.23.01';
+    const CURRENT_BUILD = '2026.12.23.02';
     (function () {
       var appliedBuild = null;
       try { appliedBuild = localStorage.getItem('henry_applied_build'); } catch (e) {}
@@ -3894,18 +3894,51 @@ function henryWelcomeGreetingText(name, profileArg) {
       });
       content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((p) => { const on = p.dataset.welcomeRole === "name"; p.classList.toggle("is-selected", on); p.setAttribute("aria-pressed", String(on)); });
       syncWelcomeIdentity();
+      const runCheckinTransition = (name, profileArg, callback) => {
+        if (window.__henryCheckinTransitionRunning) return;
+        window.__henryCheckinTransitionRunning = true;
+        const msg = document.getElementById("orderUnlockMsg");
+        const launch = document.getElementById("orderReadyLaunch");
+        if (launch) launch.disabled = true;
+        content.querySelectorAll("button, input").forEach(function (control) { if (control !== launch) control.disabled = true; });
+        if (msg) {
+          msg.classList.remove("is-error");
+          msg.textContent = isEn ? "Welcome Concierge is preparing your learning space..." : "Lễ tân AI đang chuẩn bị không gian học tập...";
+        }
+        henryVoiceReceptionist(name, profileArg);
+        showToast(henryWelcomeGreetingText(name, profileArg));
+        window.setTimeout(function () {
+          window.__henryCheckinTransitionRunning = false;
+          try { if (typeof callback === "function") callback(); } catch (e) {}
+        }, 1800);
+      };
       const launchDirect = (file, speakWelcome) => {
         if (lockedUnplaced) { try { henryGuideUnplacedToPlacement(); } catch (e) {} return; }
-        if (file === "__henryMySpace__") { document.body.classList.remove("henry-welcome-gate-active"); try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {} try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {} try { if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__", openedAt: new Date().toISOString() }); } catch (e) {} renderMySpace(); return; }
+        if (file === "__henryMySpace__") {
+          const enteredName = getWelcomeEnteredName();
+          const finishMySpace = () => {
+            document.body.classList.remove("henry-welcome-gate-active");
+            try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {}
+            try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {}
+            try { if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__", openedAt: new Date().toISOString() }); } catch (e) {}
+            renderMySpace();
+          };
+          if (speakWelcome) runCheckinTransition(enteredName, getWelcomeProfile(), finishMySpace);
+          else finishMySpace();
+          return;
+        }
         const target = entries.find(e => e.file === file) || (file ? null : first);
         if (!target) return;
         const enteredName = getWelcomeEnteredName();
         persistUnlockedClientUser(state, enteredName, target.file, getWelcomeRole(), getWelcomeRoleDetail(), getWelcomeProfile());
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
-        document.body.classList.remove("henry-welcome-gate-active");
-        if (speakWelcome) henryVoiceReceptionist(enteredName, getWelcomeProfile());
-        openModule(target.file);
+        const finishModule = () => {
+          document.body.classList.remove("henry-welcome-gate-active");
+          openModule(target.file);
+        };
+        if (speakWelcome) runCheckinTransition(enteredName, getWelcomeProfile(), finishModule);
+        else finishModule();
       };
       content.querySelectorAll("[data-order-open]").forEach(chip => {
         bindInstantTap(chip, () => { if (!needsPassword) launchDirect(chip.dataset.orderOpen, true); });
@@ -3947,16 +3980,16 @@ function henryWelcomeGreetingText(name, profileArg) {
         window.isSessionAuthenticated = true;
         window.__henryBootGateLocked = false;
         window.__henryShowWelcomeGate = false;
-        document.body.classList.remove("henry-welcome-gate-active");
-        henryVoiceReceptionist(enteredName, getWelcomeProfile());
-        showToast(henryWelcomeGreetingText(enteredName, profile));
         window.__henrySuppressAutoLaunch = true;
         const commanderMode = /^[?&]mode=commander(?:&|$)/i.test(location.search || "");
-        if (routedProfile.role === "parent" && !commanderMode) renderMySpace();
-        else renderHome();
-        try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
-        try { window.scrollTo(0, 0); } catch (e) {}
-        window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0);
+        runCheckinTransition(enteredName, getWelcomeProfile(), function () {
+          document.body.classList.remove("henry-welcome-gate-active");
+          if (routedProfile.role === "parent" && !commanderMode) renderMySpace();
+          else renderHome();
+          try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
+          try { window.scrollTo(0, 0); } catch (e) {}
+          window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0);
+        });
       });
       try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
     }
@@ -6434,11 +6467,15 @@ window.addEventListener('DOMContentLoaded', function() {
       else if (window.HenryVault && HenryVault.get) HenryVault.get('session', 'henry_active_tab').then(function(savedTab) { restoreTab(savedTab ? String(savedTab).trim() : ''); }).catch(function() { restoreTab(''); });
       else restoreTab('');
     }
-    let localProfile = null;
-    try { localProfile = JSON.parse(localStorage.getItem('henry_profile') || 'null'); } catch (e) {}
-    if (localProfile && localProfile.name) restorePersonalSession(localProfile);
-    else if (window.HenryVault && HenryVault.get) {
-      HenryVault.get('session', 'henry_profile').then(function (profile) { if (profile) restorePersonalSession(profile); }).catch(function () {});
+    let isPageReload = false;
+    try { isPageReload = performance.getEntriesByType('navigation').some(function (entry) { return entry.type === 'reload'; }); } catch (e) {}
+    if (isPageReload) {
+      let localProfile = null;
+      try { localProfile = JSON.parse(localStorage.getItem('henry_profile') || 'null'); } catch (e) {}
+      if (localProfile && localProfile.name) restorePersonalSession(localProfile);
+      else if (window.HenryVault && HenryVault.get) {
+        HenryVault.get('session', 'henry_profile').then(function (profile) { if (profile) restorePersonalSession(profile); }).catch(function () {});
+      }
     }
   }
 });
