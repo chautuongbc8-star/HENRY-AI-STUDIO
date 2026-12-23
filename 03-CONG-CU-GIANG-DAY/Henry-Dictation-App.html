@@ -30,8 +30,8 @@ main{width:min(960px,100%);margin:16px auto;padding:0 12px 28px}
 #addPanel{margin-top:12px;padding:12px;border:2px solid #a7f3d0;border-radius:14px;background:#ecfdf5}
 #newLessonTitle,#newLessonText{width:100%;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a}
 #newLessonTitle{height:42px;padding:8px 10px}
-#newLessonText{height:auto;min-height:150px;margin-top:8px;padding:10px 12px;resize:vertical;line-height:1.55}
-#generateBtn{width:100%;height:44px;margin-top:8px;border:0;border-radius:10px;background:#00b14f;color:#fff;font-size:14px;font-weight:900}
+#newLessonText{height:clamp(260px,55vh,520px);min-height:260px;margin-top:8px;padding:14px 12px;resize:vertical;line-height:1.55}
+#generateBtn{width:100%;height:46px;margin-top:10px;margin-bottom:2px;border:0;border-radius:10px;background:#00b14f;color:#fff;font-size:14px;font-weight:900}
 .practice-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;padding:4px;border:1px solid #a7f3d0;border-radius:999px;background:#dff7ea}
 .practice-mode-switch button{height:38px;border:0;border-radius:999px;background:transparent;color:#065f46;font-size:13px;font-weight:900;cursor:pointer}
 .practice-mode-switch button.active{background:#00b14f;color:#fff;box-shadow:0 3px 10px rgba(0,177,79,.22)}
@@ -95,20 +95,8 @@ html.is-embedded header{display:none}
 </div>
 <div id="addPanel" class="hidden">
 <input id="newLessonTitle" type="text" placeholder="Tiêu đề bài học" aria-label="Tiêu đề bài học">
-<textarea id="newLessonText" rows="6" placeholder="Nhập nội dung văn bản..." aria-label="Nội dung văn bản"></textarea>
-<div id="listeningForm" class="listening-form-grid hidden">
-<input id="listeningQuestion" type="text" maxlength="240" placeholder="Câu hỏi nghe hiểu" aria-label="Câu hỏi nghe hiểu">
-<input id="listeningOptionA" type="text" maxlength="160" placeholder="Đáp án A" aria-label="Đáp án A">
-<input id="listeningOptionB" type="text" maxlength="160" placeholder="Đáp án B" aria-label="Đáp án B">
-<input id="listeningOptionC" type="text" maxlength="160" placeholder="Đáp án C" aria-label="Đáp án C">
-<input id="listeningOptionD" type="text" maxlength="160" placeholder="Đáp án D" aria-label="Đáp án D">
-<div class="listening-correct-row"><span>Đúng:</span><label>A<input type="radio" name="listeningCorrect" value="0" checked></label><label>B<input type="radio" name="listeningCorrect" value="1"></label><label>C<input type="radio" name="listeningCorrect" value="2"></label><label>D<input type="radio" name="listeningCorrect" value="3"></label></div>
-</div>
-<div id="practiceModeSwitch" class="practice-mode-switch" role="group" aria-label="Chế độ luyện tập">
-<button id="speakingModeBtn" type="button" class="active" aria-pressed="true">Speaking</button>
-<button id="listeningModeBtn" type="button" aria-pressed="false">Listening</button>
-</div>
-<button id="generateBtn" type="button">Lưu bài Speaking</button>
+<textarea id="newLessonText" rows="12" placeholder="Nhập nội dung văn bản..." aria-label="Nội dung văn bản"></textarea>
+<button id="generateBtn" type="button">Lưu vào HenryVault</button>
 </div>
 <div class="practice-box">
 <div id="speakingText" class="speaking-text"></div>
@@ -355,25 +343,14 @@ if(elapsed<=cumulative){if(si!==i){si=i;highlightSentence(i)}return}
 highlightSentence(l.sentences.length-1);
 });
 els.recordingAudio.addEventListener("ended",()=>{clearKaraoke()});
-els.add.addEventListener("click",()=>{const open=els.panel.classList.contains("hidden");els.panel.classList.toggle("hidden",!open);els.panel.style.display=open?"block":"none";els.add.setAttribute("aria-expanded",String(open));const listeningForm=$("listeningForm");if(listeningForm)listeningForm.classList.toggle("hidden",practiceMode!=="listening");if(open){els.title.value="";els.text.value="";els.title.focus()}});
-$("speakingModeBtn").addEventListener("click",()=>setPracticeMode("speaking"));
-$("listeningModeBtn").addEventListener("click",()=>setPracticeMode("listening"));
+els.add.addEventListener("click",()=>{const open=els.panel.classList.contains("hidden");els.panel.classList.toggle("hidden",!open);els.panel.style.display=open?"block":"none";els.add.setAttribute("aria-expanded",String(open));if(open){els.title.value="";els.text.value="";els.title.focus()}});
 els.generate.addEventListener("click",async()=>{
 const raw=els.text.value.replace(/\r\n?/g,"\n").trim();if(!raw){els.text.focus();return}
 const inputTitle=els.title.value.trim();const firstLine=raw.split("\n").map(v=>v.trim()).find(Boolean)||raw;
 const title=inputTitle||firstLine.split(/\s+/).slice(0,8).join(" ");
 const paragraphs=raw.split(/\n\s*\n/).map(p=>p.replace(/\n/g," ").replace(/\s+/g," ").trim()).filter(Boolean);
 const sentences=paragraphs.flatMap(splitSentences);
-let listeningQuiz=null;
-if(practiceMode==="listening"){
-const question=String($("listeningQuestion").value||"").trim();
-const options=["listeningOptionA","listeningOptionB","listeningOptionC","listeningOptionD"].map(id=>String($(id).value||"").trim());
-const selected=document.querySelector('input[name="listeningCorrect"]:checked');
-const correctIndex=selected?Number(selected.value):0;
-if(!question||options.some(v=>!v)){setStatus(isVi()?"Nhập câu hỏi và đủ 4 đáp án":"Enter the question and all 4 answers",true);return}
-listeningQuiz={question,options,correctIndex};
-}
-const nl=normLesson({id:"custom-"+slug(title)+"-"+Date.now(),title,content:raw,voiceId:getSharedVoice(),paragraphs,sentences,listeningQuiz});
+const nl=normLesson({id:"custom-"+slug(title)+"-"+Date.now(),title,content:raw,voiceId:getSharedVoice(),paragraphs,sentences,listeningQuiz:null});
 if(!nl)return;
 const ix=custom.findIndex(x=>x.title===nl.title);if(ix>=0)custom[ix]=nl;else custom.push(nl);if(!saveLocal())return;
 try{await openVault("lessons",nl.id,nl)}catch(e){}
