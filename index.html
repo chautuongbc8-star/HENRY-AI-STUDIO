@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.23.02';
+    const CURRENT_BUILD = '2026.12.23.03';
     (function () {
       var appliedBuild = null;
       try { appliedBuild = localStorage.getItem('henry_applied_build'); } catch (e) {}
@@ -732,6 +732,31 @@ body.clean-client-view:not(.commander-mode) .sidebar .nav-button.bespoke-highlig
 body.clean-client-view .sidebar .nav-button.bespoke-highlighted{background:var(--brand-main)!important}
 body.clean-client-view .sidebar .nav-button.active{background:var(--brand-main)!important}
 body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}
+#elevenLabsPill,#elevenLabsPillClient{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-height:38px;padding:0 11px;border:1px solid #a7f3d0;border-radius:999px;color:#064e3b;background:#ffffff;font-size:13.5px;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer}
+#elevenLabsPillActive,#elevenLabsPillActiveClient{display:none;width:7px;height:7px;border-radius:50%;background:#00b14f;box-shadow:0 0 0 2px rgba(0,177,79,.16)}
+#elevenLabsPill.is-active #elevenLabsPillActive,#elevenLabsPillClient.is-active #elevenLabsPillActiveClient{display:inline-block}
+#elevenLabsModal{position:fixed;inset:0;z-index:10030;display:none;align-items:center;justify-content:center;padding:16px;background:#11182766;backdrop-filter:blur(3px)}
+#elevenLabsModal.is-open{display:flex}
+.elevenlabs-card{width:min(420px,calc(100vw - 32px));max-height:min(680px,calc(100dvh - 32px));overflow-y:auto;padding:18px;border:1px solid #a7f3d0;border-top:4px solid #059669;border-radius:16px;background:#fff;box-shadow:0 18px 44px #11182740}
+.elevenlabs-card h3{margin:0 0 12px;color:#064e3b;font-size:16px}
+.elevenlabs-field{display:grid;gap:6px;margin-bottom:12px}
+.elevenlabs-field label{color:#334155;font-size:12px;font-weight:800}
+.elevenlabs-input-wrap{display:flex;align-items:center;gap:6px}
+.elevenlabs-input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;color:#0f172a;background:#fff;font-size:13px}
+.elevenlabs-input:focus{outline:3px solid rgba(5,150,105,.12);border-color:#059669}
+.elevenlabs-eye{min-height:42px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#475569;font-size:11px;font-weight:800;cursor:pointer}
+.elevenlabs-presets{display:grid;gap:6px;margin:0 0 12px;padding:0;border:0}
+.elevenlabs-presets legend{margin-bottom:6px;color:#334155;font-size:12px;font-weight:800}
+.elevenlabs-preset{display:flex;align-items:center;gap:8px;min-height:38px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;font-size:12px;color:#334155;cursor:pointer}
+.elevenlabs-preset:has(input:checked){border-color:#059669;background:#ecfdf5;color:#064e3b}
+.elevenlabs-preset input{accent-color:#059669}
+.elevenlabs-actions{display:flex;gap:8px;margin-top:14px}
+.elevenlabs-actions button{flex:1;min-height:40px;border-radius:999px;font-size:12px;font-weight:850;cursor:pointer}
+#elevenLabsTest{border:1px solid #059669;background:#ecfdf5;color:#065f46}
+#elevenLabsSave{border:1px solid #059669;background:#059669;color:#fff}
+#elevenLabsClose{border:1px solid #cbd5e1;background:#fff;color:#475569}
+.elevenlabs-status{min-height:18px;margin:8px 0 0;color:#64748b;font-size:11px;line-height:1.5}
+@media(max-width:768px){#elevenLabsPill{height:38px;min-height:38px;padding:0 8px;font-size:12px}.elevenlabs-card{padding:14px}}
 body.clean-client-view .sidebar{background:linear-gradient(180deg,var(--brand-deep),var(--brand-main))!important}
 body .order-brand{background:var(--brand-deep)!important}
 .order-ready-chip.is-active,body .order-ready-chip:hover:not(:disabled){background:var(--brand-main)!important;border-color:var(--brand-main)!important}
@@ -1248,6 +1273,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
         <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
+        <button type="button" id="elevenLabsPillClient" aria-haspopup="dialog" aria-controls="elevenLabsModal"><span>11Labs</span><span id="elevenLabsPillActiveClient" aria-hidden="true"></span></button>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
       <header class="topbar">
@@ -1337,6 +1363,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           </div>
           <span class="audience-group-badge" id="audienceGroupBadge" hidden role="status" aria-live="polite"><span class="aud-ind"><span class="lang-vi">Học phần Cá nhân hóa</span><span class="lang-en">Personal Learning</span></span><span class="aud-ent"><span class="lang-vi">Không gian Đối tác &amp; Trình diễn</span><span class="lang-en">Enterprise &amp; Partner Showcase</span></span></span>
           <button class="commander-quick-lock" id="commanderQuickLockBtn" type="button" title="Khóa Nhanh — Alt + L"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg><span class="lang-vi">Khóa Nhanh</span><span class="lang-en">Quick Lock</span><span class="lock-hint">Alt + L</span></button>
+          <button type="button" id="elevenLabsPill" aria-haspopup="dialog" aria-controls="elevenLabsModal"><span>11Labs</span><span id="elevenLabsPillActive" aria-hidden="true"></span></button>
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
         </div>
       </header>
@@ -1365,6 +1392,34 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
   <nav id="client-mobile-dock" class="mobile-order-dock" aria-label="Frosted Pearl Dock"></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog id="onboardingModal" class="recall-modal" hidden aria-label="Onboarding"><h3><span class="lang-vi">Chào mừng bạn đến với HENRY EDUTECH</span><span class="lang-en">Welcome to HENRY EDUTECH</span></h3><p><span class="lang-vi">Vui lòng điền thông tin để tiếp tục:</span><span class="lang-en">Please fill in the information to continue:</span></p><form id="onboardingForm" class="bespoke-form"><div class="ob-row"><label class="ob-label"><span class="lang-vi">Họ và tên</span><span class="lang-en">Full name</span></label><input class="ob-input" type="text" id="onboardingName" required aria-required="true" placeholder="VD: Tony Tran"></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Vai trò</span><span class="lang-en">Role</span></label><select class="ob-select" id="onboardingRole"><option value="student"><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></option><option value="parent"><span class="lang-vi">Phụ huynh</span><span class="lang-en">Parent</span></option><option value="partner"><span class="lang-vi">Đối tác</span><span class="lang-en">Partner</span></option><option value="investor"><span class="lang-vi">Nhà đầu tư</span><span class="lang-en">Investor</span></option></select></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Zalo / Số điện thoại</span><span class="lang-en">Zalo / Phone</span></label><input class="ob-input" type="tel" id="onboardingContact" placeholder="Nhập Zalo ID hoặc số điện thoại..."></div><div class="ob-row"><label class="ob-label"><span class="lang-vi">Mã truy cập / Mã lớp</span><span class="lang-en">Access code / Class code</span></label><input class="ob-input" type="text" id="onboardingClassCode" placeholder="(Tùy chọn)"></div><div class="ob-actions"><button type="button" class="ob-cancel"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></button><button type="submit" class="ob-apply"><span class="lang-vi">Tiếp tục</span><span class="lang-en">Continue</span></button></div></dialog>
+  <div id="elevenLabsModal" role="dialog" aria-modal="true" aria-labelledby="elevenLabsTitle">
+    <div class="elevenlabs-card">
+  <h3 id="elevenLabsTitle">11Labs - Giọng đọc yêu thích</h3>
+  <div class="elevenlabs-field">
+    <label for="elevenLabsKey">ElevenLabs API Key</label>
+    <div class="elevenlabs-input-wrap">
+      <input class="elevenlabs-input" id="elevenLabsKey" type="password" autocomplete="off" placeholder="sk_...">
+      <button type="button" class="elevenlabs-eye" id="elevenLabsEye" aria-pressed="false">Hiện</button>
+    </div>
+  </div>
+  <fieldset class="elevenlabs-presets">
+    <legend>Giọng đọc yêu thích</legend>
+    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="21m00Tcm4TlvDq8ikWAM" checked> Rachel (Nữ - Ấm áp, tự nhiên)</label>
+    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="EXAVITQu4vr4xnSDxMaL"> Bella (Nữ - Nhẹ nhàng, truyền cảm)</label>
+    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="9BWtsMINqrJLrRacOk9x"> Aria (Nữ - Sáng rõ, hiện đại)</label>
+    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="pNInz6obpgDQGcFmaJgB"> Adam (Nam - Trầm ấm, chuẩn bản xứ)</label>
+    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="ErXwobaYiN019PkySvjV"> Antoni (Nam - Rõ ràng, sư phạm)</label>
+    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="custom"> Custom Voice ID</label>
+    <input class="elevenlabs-input" id="elevenLabsCustomVoice" type="text" maxlength="80" placeholder="Nhập Voice ID tùy chỉnh" hidden>
+  </fieldset>
+  <p class="elevenlabs-status" id="elevenLabsStatus" aria-live="polite"></p>
+  <div class="elevenlabs-actions">
+    <button type="button" id="elevenLabsTest">Nghe thử</button>
+    <button type="button" id="elevenLabsSave">Lưu</button>
+    <button type="button" id="elevenLabsClose">Đóng</button>
+  </div>
+    </div>
+  </div>
   <script src="henry-i18n.js"></script>
   <script src="03-CONG-CU-GIANG-DAY/data-vocab.js"></script>
   <script src="00-TAI-NGUYEN-GOC/tu-vung/data-flashcard.js"></script>
@@ -1406,6 +1461,113 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <script>
+    (function () {
+      "use strict";
+      const modal = document.getElementById("elevenLabsModal");
+      const keyInput = document.getElementById("elevenLabsKey");
+      const customInput = document.getElementById("elevenLabsCustomVoice");
+      const status = document.getElementById("elevenLabsStatus");
+      const pillButtons = [document.getElementById("elevenLabsPill"), document.getElementById("elevenLabsPillClient")].filter(Boolean);
+      const getKey = () => {
+        try { return String(localStorage.getItem("henry_elevenlabs_key") || localStorage.getItem("henry_elevenlabs_api_key") || "").trim(); } catch (e) { return ""; }
+      };
+      const getVoice = () => {
+        try { return String(localStorage.getItem("henry_elevenlabs_voice") || localStorage.getItem("henry_elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM").trim(); } catch (e) { return "21m00Tcm4TlvDq8ikWAM"; }
+      };
+      const syncPills = () => {
+        const active = getKey().length >= 10;
+        pillButtons.forEach(function (pill) { pill.classList.toggle("is-active", active); });
+      };
+      const openModal = () => {
+        if (!modal) return;
+        keyInput.value = getKey();
+        const savedVoice = getVoice();
+        let matched = false;
+        document.querySelectorAll('input[name="elevenLabsVoice"]').forEach(function (radio) {
+          const matches = radio.value !== "custom" && radio.value === savedVoice;
+          radio.checked = matches;
+          if (matches) matched = true;
+        });
+        const customRadio = Array.from(document.querySelectorAll('input[name="elevenLabsVoice"]')).find(function (radio) { return radio.value === "custom"; });
+        if (!matched && customRadio) {
+          customRadio.checked = true;
+          customInput.hidden = false;
+          customInput.value = savedVoice;
+        } else {
+          customInput.hidden = true;
+          customInput.value = "";
+        }
+        if (status) status.textContent = "";
+        modal.classList.add("is-open");
+        try { keyInput.focus(); } catch (e) {}
+      };
+      const closeModal = () => {
+        if (modal) modal.classList.remove("is-open");
+      };
+      const getSelectedVoice = () => {
+        const selected = document.querySelector('input[name="elevenLabsVoice"]:checked');
+        if (!selected) return "21m00Tcm4TlvDq8ikWAM";
+        return selected.value === "custom" ? String(customInput.value || "").trim() : selected.value;
+      };
+      const playElevenLabsText = async () => {
+        const key = String(keyInput.value || "").trim();
+        const voiceId = getSelectedVoice();
+        if (key.length < 10) { if (status) status.textContent = "Vui lòng nhập ElevenLabs API Key hợp lệ."; return; }
+        if (!voiceId) { if (status) status.textContent = "Vui lòng nhập Custom Voice ID."; customInput.hidden = false; return; }
+        if (status) status.textContent = "Đang phát giọng đọc...";
+        try {
+          const response = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId), {
+            method: "POST",
+            headers: { "Accept": "audio/mpeg", "Content-Type": "application/json", "xi-api-key": key },
+            body: JSON.stringify({ text: "Xin chào, đây là giọng đọc của bạn.", model_id: "eleven_multilingual_v2", output_format: "mp3_44100_128" })
+          });
+          if (!response.ok) throw new Error("ElevenLabs voice unavailable");
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          const audio = new Audio(url);
+          audio.onended = () => URL.revokeObjectURL(url);
+          audio.onerror = () => URL.revokeObjectURL(url);
+          await audio.play();
+          if (status) status.textContent = "Đã phát giọng đọc thử.";
+        } catch (e) {
+          if (status) status.textContent = "Không phát được giọng. Kiểm tra API Key hoặc Voice ID.";
+        }
+      };
+      pillButtons.forEach(function (pill) { pill.addEventListener("click", openModal); });
+      document.getElementById("elevenLabsClose").addEventListener("click", closeModal);
+      modal.addEventListener("click", function (event) { if (event.target === modal) closeModal(); });
+      document.getElementById("elevenLabsEye").addEventListener("click", function () {
+        const hidden = keyInput.type === "password";
+        keyInput.type = hidden ? "text" : "password";
+        this.textContent = hidden ? "Ẩn" : "Hiện";
+        this.setAttribute("aria-pressed", String(hidden));
+      });
+      document.querySelectorAll('input[name="elevenLabsVoice"]').forEach(function (radio) {
+        radio.addEventListener("change", function () { customInput.hidden = this.value !== "custom"; if (this.value === "custom") try { customInput.focus(); } catch (e) {} });
+      });
+      document.getElementById("elevenLabsTest").addEventListener("click", playElevenLabsText);
+      document.getElementById("elevenLabsSave").addEventListener("click", function () {
+        const key = String(keyInput.value || "").trim();
+        const voiceId = getSelectedVoice();
+        if (key.length < 10) { if (status) status.textContent = "Vui lòng nhập ElevenLabs API Key hợp lệ."; return; }
+        if (!voiceId) { if (status) status.textContent = "Vui lòng nhập Custom Voice ID."; customInput.hidden = false; return; }
+        try { localStorage.setItem("henry_elevenlabs_key", key); } catch (e) {}
+        try { localStorage.setItem("henry_elevenlabs_api_key", key); } catch (e) {}
+        try { localStorage.setItem("henry_elevenlabs_voice", voiceId); } catch (e) {}
+        try { localStorage.setItem("henry_elevenlabs_voice_id", voiceId); } catch (e) {}
+        if (window.HenryVault && HenryVault.set) {
+          HenryVault.set("session", "henry_elevenlabs_key", key).catch(function () {});
+          HenryVault.set("session", "henry_elevenlabs_voice", voiceId).catch(function () {});
+        }
+        document.querySelectorAll("iframe").forEach(function (frame) {
+          try { frame.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId }, "*"); } catch (e) {}
+        });
+        syncPills();
+        if (status) status.textContent = "Đã lưu giọng đọc yêu thích.";
+      });
+      syncPills();
+    })();
+
     const moduleDirectory = "03-CONG-CU-GIANG-DAY/";
     const sharedDataKeys = {
       vocabulary: "henry_studio_flashcard_data",
@@ -3461,7 +3623,10 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (!sentences.length) return;
         const text = sentences.join(" ");
         playWelcomeChime();
-        const cacheKey = "welcome_voice_" + encodeURIComponent(isEn ? "en" : "vi") + "_" + encodeURIComponent(text);
+        const selectedVoiceId = (() => {
+          try { return String(localStorage.getItem("henry_elevenlabs_voice") || localStorage.getItem("henry_elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM").trim(); } catch (e) { return "21m00Tcm4TlvDq8ikWAM"; }
+        })();
+        const cacheKey = "welcome_voice_" + encodeURIComponent(isEn ? "en" : "vi") + "_" + encodeURIComponent(selectedVoiceId) + "_" + encodeURIComponent(text);
         const fallbackSpeech = function () {
           if (!("speechSynthesis" in window)) return;
           const wantLang = isEn ? "en-US" : "vi-VN";
@@ -3506,10 +3671,10 @@ function henryWelcomeGreetingText(name, profileArg) {
           HenryVault.get("recordings", cacheKey).then(function (cached) {
             if (cached && cached.blob && playBlob(cached.blob)) return;
             let apiKey = "";
-            try { apiKey = String(localStorage.getItem("henry_elevenlabs_api_key") || "").trim(); } catch (e) {}
+            try { apiKey = String(localStorage.getItem("henry_elevenlabs_key") || localStorage.getItem("henry_elevenlabs_api_key") || "").trim(); } catch (e) {}
             if (!apiKey) { fallbackSpeech(); return; }
             const voiceId = (() => {
-              try { return String(localStorage.getItem("henry_elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM").trim(); } catch (e) { return "21m00Tcm4TlvDq8ikWAM"; }
+              try { return String(localStorage.getItem("henry_elevenlabs_voice") || localStorage.getItem("henry_elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM").trim(); } catch (e) { return "21m00Tcm4TlvDq8ikWAM"; }
             })();
             fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId), {
               method: "POST",
