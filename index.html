@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.24.15';
+    const CURRENT_BUILD = '2026.12.25.01';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -749,7 +749,8 @@ body.clean-client-view:not(.commander-mode) .sidebar .nav-button.bespoke-highlig
 body.clean-client-view .sidebar .nav-button.bespoke-highlighted{background:var(--brand-main)!important}
 body.clean-client-view .sidebar .nav-button.active{background:var(--brand-main)!important}
 body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}
-#elevenLabsPill,#elevenLabsPillClient{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-height:38px;padding:0 11px;border:1px solid #a7f3d0;border-radius:999px;color:#064e3b;background:#ffffff;font-size:13.5px;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer}
+#elevenLabsPill,#elevenLabsPillClient{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;min-height:30px;padding:0 10px;border:1px solid #a7f3d0;border-radius:999px;color:#064e3b;background:#ffffff;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer}
+#henry-language-toggle,.henry-language-toggle{height:30px!important;min-height:30px!important;border-radius:999px!important;font-size:12px!important}
 #elevenLabsPillActive,#elevenLabsPillActiveClient{display:none;width:7px;height:7px;border-radius:50%;background:#00b14f;box-shadow:0 0 0 2px rgba(0,177,79,.16)}
 #elevenLabsPill.is-active #elevenLabsPillActive,#elevenLabsPillClient.is-active #elevenLabsPillActiveClient{display:inline-block}
 #elevenLabsModal{position:fixed;inset:0;z-index:10030;display:none;align-items:center;justify-content:center;padding:16px;background:#11182766;backdrop-filter:blur(3px)}
@@ -773,7 +774,7 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:var(
 #elevenLabsSave{border:1px solid #059669;background:#059669;color:#fff}
 #elevenLabsClose{border:1px solid #cbd5e1;background:#fff;color:#475569}
 .elevenlabs-status{min-height:18px;margin:8px 0 0;color:#64748b;font-size:11px;line-height:1.5}
-@media(max-width:768px){#elevenLabsPill{height:38px;min-height:38px;padding:0 8px;font-size:12px}.elevenlabs-card{padding:14px}}
+@media(max-width:768px){#elevenLabsPill,#elevenLabsPillClient{height:30px;min-height:30px;padding:0 8px;font-size:12px}.henry-student-back-btn{height:30px!important;min-height:30px!important}.elevenlabs-card{padding:14px}}
 body.clean-client-view .sidebar{background:linear-gradient(180deg,var(--brand-deep),var(--brand-main))!important}
 body .order-brand{background:var(--brand-deep)!important}
 .order-ready-chip.is-active,body .order-ready-chip:hover:not(:disabled){background:var(--brand-main)!important;border-color:var(--brand-main)!important}
@@ -858,6 +859,7 @@ body.clean-client-view:not(.commander-mode) .client-module-bar .order-ready-chip
     body.clean-client-view:not(.commander-mode) .topbar,body.clean-client-view:not(.commander-mode) .bespoke-banner,body.clean-client-view:not(.commander-mode) #recallFab,body.clean-client-view:not(.commander-mode) #recallModal{display:none!important}
     body.clean-client-view:not(.commander-mode) .client-glassbar{display:flex!important;height:52px;min-height:52px;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(255,255,255,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;color:#064e3b;position:sticky;top:0;z-index:1200;flex:0 0 52px}
     .client-glassbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .client-glassbar-badge{height:30px!important;min-height:30px!important;line-height:30px!important;border-radius:999px!important;font-size:12px!important}
     .client-glassbar-badge{display:inline-flex;align-items:center;min-height:22px;padding:3px 10px;border:1px solid #f59e0b;border-radius:999px;background:rgba(245,158,11,.14);color:#92400e;font-size:10px;font-weight:850;white-space:nowrap}
     .client-glassbar-lang{flex:0 0 auto}
     body.clean-client-view:not(.commander-mode) .sidebar{display:flex!important;overflow-y:auto;scrollbar-width:none}
@@ -1289,7 +1291,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
-        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-badge" id="clientGlassbarBadge"></span><span class="client-glassbar-stars" id="clientGlassbarStars" hidden title="Ngôi sao đã nhận trong Hồ sơ học viên">⭐ <b id="clientGlassbarStarTotal">0</b></span></div>
+        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-badge" id="clientGlassbarBadge"></span></div>
         <button type="button" id="elevenLabsPillClient" aria-haspopup="dialog" aria-controls="elevenLabsModal"><span>11Labs</span><span id="elevenLabsPillActiveClient" aria-hidden="true"></span></button>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
@@ -1421,12 +1423,9 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
   </div>
   <fieldset class="elevenlabs-presets">
     <legend>Giọng đọc yêu thích</legend>
-    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="21m00Tcm4TlvDq8ikWAM" checked> Rachel (Nữ - Ấm áp, tự nhiên)</label>
-    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="EXAVITQu4vr4xnSDxMaL"> Bella (Nữ - Nhẹ nhàng, truyền cảm)</label>
-    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="9BWtsMINqrJLrRacOk9x"> Aria (Nữ - Sáng rõ, hiện đại)</label>
-    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="pNInz6obpgDQGcFmaJgB"> Adam (Nam - Trầm ấm, chuẩn bản xứ)</label>
-    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="ErXwobaYiN019PkySvjV"> Antoni (Nam - Rõ ràng, sư phạm)</label>
-    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="custom"> Custom Voice ID</label>
+    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="21m00Tcm4TlvDq8ikWAM" checked> Rachel (Nữ - Chuẩn Sư phạm)</label>
+    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="nPczCjzI2devNBz1zQrb"> Brian (Nam - Phát thanh viên Quốc gia)</label>
+    <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="custom"> CUSTOM VOICE ID</label>
     <input class="elevenlabs-input" id="elevenLabsCustomVoice" type="text" maxlength="80" placeholder="Nhập Voice ID tùy chỉnh" hidden>
   </fieldset>
   <p class="elevenlabs-status" id="elevenLabsStatus" aria-live="polite"></p>
@@ -1478,8 +1477,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 24.12.15</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 24.12.15" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.01</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.01" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -1592,6 +1591,43 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       });
       syncPills();
     })();
+
+    window.henryBroadcastElevenLabsSettings = function (frame) {
+      let key = "";
+      let voiceId = "";
+      try { key = String(localStorage.getItem("henry_elevenlabs_key") || "").trim(); } catch (e) {}
+      try { voiceId = String(localStorage.getItem("henry_elevenlabs_voice") || "").trim(); } catch (e) {}
+      if (window.HenryVault && HenryVault.get) {
+        Promise.all([
+          HenryVault.get("session", "henry_elevenlabs_key").catch(function () { return null; }),
+          HenryVault.get("session", "henry_elevenlabs_voice").catch(function () { return null; })
+        ]).then(function (values) {
+          const vaultKey = values && values[0] != null ? String(values[0]).trim() : "";
+          const vaultVoice = values && values[1] != null ? String(values[1]).trim() : "";
+          key = vaultKey || key;
+          voiceId = vaultVoice || voiceId;
+          if (key) { try { localStorage.setItem("henry_elevenlabs_key", key); } catch (e) {} }
+          if (voiceId) { try { localStorage.setItem("henry_elevenlabs_voice", voiceId); } catch (e) {} }
+          document.querySelectorAll("iframe").forEach(function (target) {
+            if (!frame || target === frame) {
+              try { target.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId || "21m00Tcm4TlvDq8ikWAM", build: CURRENT_BUILD }, "*"); } catch (e) {}
+            }
+          });
+        });
+        return;
+      }
+      if (frame) {
+        try { frame.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId || "21m00Tcm4TlvDq8ikWAM", build: CURRENT_BUILD }, "*"); } catch (e) {}
+      }
+    };
+    window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "HENRY_REQUEST_ELEVENLABS_SETTINGS") {
+        try { window.henryBroadcastElevenLabsSettings(event.source && event.source.frameElement ? event.source.frameElement : null); } catch (e) {}
+      }
+    });
+    window.addEventListener("load", function () {
+      try { window.henryBroadcastElevenLabsSettings(document.getElementById("moduleFrame")); } catch (e) {}
+    });
 
     const moduleDirectory = "03-CONG-CU-GIANG-DAY/";
     const sharedDataKeys = {
@@ -3777,6 +3813,17 @@ function henryWelcomeGreetingText(name, profileArg) {
         .henry-parent-space{max-width:none}.henry-parent-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:16px}.henry-parent-card{background:#fff;border:1.5px solid #fdba74;border-radius:18px;box-shadow:0 12px 30px rgba(6,95,70,.08);padding:18px}.henry-parent-card.store{border-color:#86efac}.henry-parent-card h2{margin:0 0 12px;color:#065f46;font-size:17px}.henry-parent-pair{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-weight:900}.henry-parent-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.henry-parent-stat{border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;padding:12px 8px;text-align:center}.henry-parent-stat b{display:block;color:#059669;font-size:20px}.henry-parent-stat span{display:block;margin-top:4px;color:#64748b;font-size:11px}.henry-store-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.henry-store-fields label{color:#475569;font-size:11px;font-weight:800}.henry-store-fields input,.henry-store-fields select{width:100%;margin-top:5px;padding:10px;border:1px solid #d1fae5;border-radius:10px;box-sizing:border-box;color:#064e3b}.henry-store-qr{display:grid;place-items:center;min-height:220px;margin-top:12px;border-radius:14px;border:1px dashed #86efac;background:#f8fafc}.henry-store-qr img{width:min(280px,100%);height:auto;border-radius:10px}.henry-store-empty{color:#64748b;text-align:center;font-size:12px}@media(max-width:760px){.henry-parent-grid{grid-template-columns:1fr}.henry-store-fields{grid-template-columns:1fr}.henry-parent-stats{grid-template-columns:1fr}.henry-parent-card{padding:14px}}
       </style>
       <h1 style="margin:0 0 14px;color:#064e3b;font-size:22px">My Space</h1>
+      ${(() => {
+        try {
+          const st = readBespokeState();
+          if (!st || st.mode !== "school") return "";
+          let who = "";
+          try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); who = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
+          if (!who) who = bespokeRecipientName(st) || bespokePersonaLabels[st.mode] || "";
+          const total = henryStudentStarTotal(who);
+          return '<div class="henry-school-star-reward" style="display:flex;align-items:center;gap:8px;margin:-4px 0 14px;padding:10px 12px;border:1.5px solid #f59e0b;border-radius:999px;background:#fff7ed;color:#92400e;font-size:13px;font-weight:900;width:max-content"><span aria-hidden="true">⭐</span><b id="henrySchoolStarTotal">' + String(total) + '</b><span>SCHOOL · Ngôi sao phần thưởng</span></div>';
+        } catch (e) { return ""; }
+      })()}
       <div class="henry-parent-grid">
         <article class="henry-parent-card"><h2>Kết nối gia đình <span style="float:right">Family Link</span></h2><div class="henry-parent-pair">PAIR ID · ${pairId}</div>
           <div class="henry-parent-stats"><div class="henry-parent-stat"><b id="henryParentSpeakingCount">${count}</b><span>Bài Speaking<br>Speaking lessons</span></div><div class="henry-parent-stat"><b id="henryParentSpeakingDuration">${durationText}</b><span>Thời lượng nói<br>Speaking time</span></div><div class="henry-parent-stat"><b id="henryParentExamScore">${examScore || "—"}<small>${examScore ? "%" : ""}</small></b><span>Điểm Exam đọc<br>Reading exam score</span></div></div>
@@ -5625,7 +5672,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH - STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 24.12.15</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH - STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.01</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -5642,6 +5689,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       });
       syncOpenModuleLanguage();
       const frame = document.getElementById("moduleFrame");
+      if (frame) frame.addEventListener("load", function () { try { window.henryBroadcastElevenLabsSettings(frame); } catch (e) {} });
       if (frame) frame.addEventListener("load", syncBespokeToOpenModule);
       if (window.__henrySyncPearlDock) try { window.__henrySyncPearlDock(); } catch (e) {}
     }
@@ -6676,7 +6724,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build: 23.12-LIVE</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.01</div>
 <script>
 (function () {
   "use strict";
@@ -6720,7 +6768,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-24.12.15.png";
+      link.download = "Henry-EduTech-QR-25.12.01.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6729,7 +6777,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-24.12.15.png";
+      link.download = "Henry-EduTech-QR-25.12.01.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6740,7 +6788,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build: 23.12-LIVE-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.01-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
