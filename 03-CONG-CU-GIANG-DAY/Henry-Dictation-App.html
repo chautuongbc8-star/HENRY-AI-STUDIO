@@ -181,7 +181,9 @@ els.speaking.setAttribute("aria-label",isVi()?"Màn hình nghe hiểu":"Listenin
 }else{
 els.speaking.removeAttribute("aria-label");els.speaking.innerHTML=l.sentences.map((text,i)=>'<span class="speak-sentence '+(i===si?"current":"")+'" data-i="'+i+'"><span class="k-sentence">'+wordHtml(text)+"</span></span>").join("");
 if(scopeMode==="only"){[...els.speaking.querySelectorAll(".speak-sentence")].forEach((el,i)=>{el.style.display=i===si?"block":"none"})}
+els.speaking.classList.add("is-visible");
 }
+els.speaking.style.display=l.mode==="listening"?"none":"block";
 els.scope.setAttribute("aria-pressed",String(scopeMode==="full"));els.scope.querySelector("span").textContent=scopeMode==="full"?"Full":"Only";
 renderListeningQuiz();
 if(l&&loadedRecordingLessonId!==l.id)loadRecordingForLesson(l.id);
