@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.25.02';
+    const CURRENT_BUILD = '2026.12.25.03';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1487,8 +1487,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.02</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.02" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.03</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.03" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -3717,8 +3717,8 @@ function henryWelcomeGreetingText(name, profileArg) {
           try {
             const voices = window.speechSynthesis.getVoices() || [];
             const preferred = gender === "male"
-              ? (isEn ? ["Microsoft Guy Online (Natural)", "Microsoft Christopher Online (Natural)", "Google UK English Male", "Daniel"] : ["Microsoft NamMinh Online (Natural)", "Microsoft NamMinh", "Microsoft David", "Daniel"])
-              : (isEn ? ["Microsoft Aria Online (Natural)", "Microsoft Jenny Online (Natural)", "Google UK English Female", "Samantha"] : ["Microsoft HoaiMy Online (Natural)", "Microsoft HoaiMy", "Microsoft Aria", "Samantha"]);
+              ? (isEn ? ["Microsoft Andrew Online (Natural)", "Microsoft Brian Online (Natural)", "Microsoft Christopher Online (Natural)", "Google UK English Male"] : ["Microsoft NamMinh Online (Natural)", "Microsoft NamMinh", "Microsoft David", "Daniel"])
+              : (isEn ? ["Microsoft Ava Online (Natural)", "Microsoft Aria Online (Natural)", "Google US English", "Samantha"] : ["Microsoft HoaiMy Online (Natural)", "Microsoft HoaiMy", "Microsoft Aria", "Samantha"]);
             for (let p = 0; p < preferred.length && !pickedVoice; p++) {
               pickedVoice = voices.find(function (voice) { return String(voice.name || "").toLowerCase().includes(preferred[p].toLowerCase()); }) || null;
             }
@@ -3733,24 +3733,31 @@ function henryWelcomeGreetingText(name, profileArg) {
             }
           } catch (e) {}
           try { window.speechSynthesis.cancel(); } catch (e) {}
-          const segments = String(text || "").split(/([.!?]+)/).reduce(function (out, part, i, parts) {
+          const segments = String(text || "").split(/([,.!?]+)/).reduce(function (out, part, i, parts) {
             if (i % 2 === 0) {
               const sentence = (part + (parts[i + 1] || "")).trim();
-              if (sentence) out.push(sentence);
+              if (sentence) {
+                out.push({
+                  text: sentence,
+                  pause: /[.!?]+$/.test(parts[i + 1] || "") ? 220 : /,$/.test(parts[i + 1] || "") ? 110 : 0
+                });
+              }
             }
             return out;
           }, []);
-          const queue = segments.length ? segments : [String(text || "").trim()].filter(Boolean);
+          const queue = segments.length ? segments : [{ text: String(text || "").trim(), pause: 220 }].filter(function (item) { return item.text; });
           let index = 0;
           const speakNext = function () {
             if (index >= queue.length) return;
-            const utterance = new SpeechSynthesisUtterance(queue[index++]);
+            const segment = typeof queue[index] === "string" ? { text: queue[index], pause: 220 } : queue[index];
+            index++;
+            const utterance = new SpeechSynthesisUtterance(segment.text);
             utterance.lang = pickedVoice && pickedVoice.lang ? pickedVoice.lang : wantLang;
             if (pickedVoice) utterance.voice = pickedVoice;
-            utterance.pitch = gender === "male" ? 0.94 : 1.03;
-            utterance.rate = gender === "male" ? 0.95 : 0.96;
-            utterance.onend = function () { setTimeout(speakNext, 300); };
-            utterance.onerror = function () { setTimeout(speakNext, 300); };
+            utterance.pitch = gender === "male" ? 1.02 : 1.07;
+            utterance.rate = gender === "male" ? 0.99 : 1.00;
+            utterance.onend = function () { setTimeout(speakNext, segment.pause || 0); };
+            utterance.onerror = function () { setTimeout(speakNext, segment.pause || 0); };
             window.speechSynthesis.speak(utterance);
           };
           speakNext();
@@ -5710,7 +5717,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.02</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.03</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6762,7 +6769,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.02</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.03</div>
 <script>
 (function () {
   "use strict";
@@ -6806,7 +6813,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.02.png";
+      link.download = "Henry-EduTech-QR-25.12.03.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6815,7 +6822,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.02.png";
+      link.download = "Henry-EduTech-QR-25.12.03.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6826,7 +6833,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.02-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.03-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");

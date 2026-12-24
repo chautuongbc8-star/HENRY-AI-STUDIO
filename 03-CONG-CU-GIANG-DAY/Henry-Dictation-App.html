@@ -124,7 +124,7 @@ html.is-embedded header{display:none}
 </main>
 <script>
 "use strict";
-const CURRENT_BUILD="2026.12.25.02";
+const CURRENT_BUILD="2026.12.25.03";
 const DB_NAME="HenryEduTechDB",CUSTOM_KEY="henry_dictation_custom_lessons";
 const API_KEY="elevenlabs_api_key",VOICE_KEY="elevenlabs_voice_id",SPEED_KEY="henry_speaking_speed";
 const $=id=>document.getElementById(id);
@@ -305,28 +305,30 @@ if(isFull&&runId!==fullRun)return;
 const gender=getFallbackGender(),female=isVi();
 const voices=speechSynthesis.getVoices()||[];
 const preferred=gender==="male"
-?(isVi()?["Microsoft NamMinh Online (Natural)","Microsoft NamMinh","Microsoft David","Daniel","Guy","Google UK English Male"]:["Microsoft Guy Online (Natural)","Microsoft Christopher Online (Natural)","Google UK English Male","Daniel","Guy"])
-: (isVi()?["Microsoft HoaiMy Online (Natural)","Microsoft HoaiMy","Microsoft Aria","Samantha","Google UK English Female"]:["Microsoft Aria Online (Natural)","Microsoft Jenny Online (Natural)","Google UK English Female","Samantha","Microsoft Zira","Microsoft Eva"]);
+?(isVi()?["Microsoft NamMinh Online (Natural)","Microsoft NamMinh","Microsoft David","Daniel","Guy","Google UK English Male"]:["Microsoft Andrew Online (Natural)","Microsoft Brian Online (Natural)","Microsoft Christopher Online (Natural)","Google UK English Male","Daniel"])
+: (isVi()?["Microsoft HoaiMy Online (Natural)","Microsoft HoaiMy","Microsoft Aria","Samantha","Google US English"]:["Microsoft Ava Online (Natural)","Microsoft Aria Online (Natural)","Google US English","Samantha"]);
 let picked=null;
 for(const name of preferred){
 picked=voices.find(v=>String(v.name||"").toLowerCase().includes(name.toLowerCase()));
 if(picked)break;
 }
 if(!picked){picked=voices.find(v=>String(v.lang||"").toLowerCase().startsWith(lang.slice(0,2)));if(picked&&gender==="male"&&String(picked.name||"").match(/female|samantha|jenny|aria|zira|eva|hoaimy/i))picked=null;if(!picked)picked=voices.find(v=>String(v.lang||"").toLowerCase().startsWith(lang.slice(0,2)))||null}
-const segments=String(text||"").split(/([.!?]+)/).reduce((out,part,i,parts)=>{if(i%2===0){const punctuation=parts[i+1]||"";const sentence=(part+punctuation).trim();if(sentence)out.push(sentence)}return out},[]);
+const segments=String(text||"").split(/([,.!?]+)/).reduce((out,part,i,parts)=>{if(i%2===0){const punctuation=parts[i+1]||"";const phrase=(part+punctuation).trim();if(phrase)out.push({text:phrase,pause:/[.!?]+$/.test(punctuation)?220:/,$/.test(punctuation)?110:0})}return out},[]);
 const queue=segments.length?segments:[String(text||"").trim()].filter(Boolean);
 let index=0;
 try{speechSynthesis.cancel()}catch(e){}
 function speakNext(){
 if(isFull&&runId!==fullRun)return;
 if(index>=queue.length){advance();return}
-const u=new SpeechSynthesisUtterance(queue[index++]);
+const segment=typeof queue[index]==="string"?{text:queue[index],pause:220}:{text:queue[index].text,pause:queue[index].pause};
+index++;
+const u=new SpeechSynthesisUtterance(segment.text);
 u.lang=picked&&picked.lang?picked.lang:lang;
 if(picked)u.voice=picked;
-u.pitch=gender==="male"?.94:1.03;
-u.rate=(gender==="male"?.95:.96)*getSpeed();
-u.onend=()=>{setTimeout(speakNext,300)};
-u.onerror=()=>{setTimeout(speakNext,300)};
+u.pitch=gender==="male"?1.02:1.07;
+u.rate=(gender==="male"?.99:1.00)*getSpeed();
+u.onend=()=>{setTimeout(speakNext,segment.pause)};
+u.onerror=()=>{setTimeout(speakNext,segment.pause)};
 speechSynthesis.speak(u);
 }
 speakNext();
