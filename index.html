@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.24.14';
+    const CURRENT_BUILD = '2026.12.24.15';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -267,8 +267,8 @@
     .embed-empty { display: grid; min-height: 220px; place-items: center; padding: 18px; color: #8992a4; text-align: center; font-size: 11px; line-height: 1.6; }
     .embed-frame { display: block; width: 100%; height: 360px; border: 0; background: white; }
     .module-shell { overflow: hidden; height: calc(100vh - 90px); min-height: 560px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 4px 18px #17203308; }
-    .module-shell.speaking-module-shell { height: calc(100dvh - 218px); min-height: 500px; }
-    .speaking-studio-banner { position:relative; min-height:64px; margin:0 0 10px; padding:8px 14px; box-sizing:border-box; display:flex; align-items:center; gap:10px; border:1px solid #fdba74; border-radius:12px; background:linear-gradient(135deg,#fff7ed 0%,#fffbeb 100%); color:#7c2d12; box-shadow:0 5px 16px rgba(249,115,22,.10); }
+    .module-shell.speaking-module-shell { width:100%; max-width:100%; height: calc(100dvh - 218px); min-height: 500px; margin-left:0; margin-right:0; padding-left:0; padding-right:0; box-sizing:border-box; }
+    .speaking-studio-banner { position:relative; width:100%; max-width:100%; min-height:64px; margin:0 0 10px; padding:8px 14px; box-sizing:border-box; display:flex; align-items:center; gap:10px; border:1px solid #fdba74; border-radius:12px; background:linear-gradient(135deg,#fff7ed 0%,#fffbeb 100%); color:#7c2d12; box-shadow:0 5px 16px rgba(249,115,22,.10); }
     .speaking-studio-build-actions { position:absolute; right:10px; bottom:6px; display:flex; align-items:center; gap:6px; }
     .speaking-studio-build { border:0; background:transparent; padding:0; font-size:10px; color:#94a3b8; line-height:1; cursor:pointer; }
     .speaking-studio-qr { background:#fff7ed; color:#ea580c; border:1px solid #fdba74; font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; cursor:pointer; }
@@ -1478,8 +1478,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 24.12.14</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 24.12.14" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 24.12.15</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 24.12.15" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -5625,7 +5625,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH - STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 24.12.14</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH - STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 24.12.15</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6720,7 +6720,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-24.12.14.png";
+      link.download = "Henry-EduTech-QR-24.12.15.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6729,7 +6729,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-24.12.14.png";
+      link.download = "Henry-EduTech-QR-24.12.15.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
