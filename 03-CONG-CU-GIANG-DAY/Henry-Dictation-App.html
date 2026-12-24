@@ -371,14 +371,15 @@ els.text.style.height=Math.min(220,Math.max(120,els.text.scrollHeight+2))+"px";
 els.text.addEventListener("input",autoGrowLessonText);
 els.text.addEventListener("paste",()=>requestAnimationFrame(autoGrowLessonText));
 els.add.addEventListener("click",()=>{const open=els.panel.classList.contains("hidden");els.panel.classList.toggle("hidden",!open);els.panel.style.display=open?"block":"none";els.add.setAttribute("aria-expanded",String(open));const card=els.panel.closest(".card");if(card)card.classList.toggle("add-open",open);try{window.parent&&window.parent.postMessage({type:"HENRY_SPEAKING_COMPOSE",open},"*")}catch(e){}if(open){els.title.value="";els.text.value="";els.text.style.height="120px";autoGrowLessonText();els.title.focus()}});
-$("speakingModeBtn").addEventListener("click",()=>{setPracticeMode("speaking");saveNewLesson("speaking")});
+$("speakingModeBtn").addEventListener("click",()=>setPracticeMode("speaking"));
 $("listeningModeBtn").addEventListener("click",()=>setPracticeMode("listening"));
 els.generate.addEventListener("click",()=>saveNewLesson(practiceMode));
 async function saveNewLesson(mode){
 const raw=els.text.value.replace(/\r\n?/g,"\n").trim();if(!raw){setStatus(isVi()?"Vui lòng nhập nội dung văn bản":"Please enter text content",true);els.text.focus();return}
 const inputTitle=els.title.value.trim();
 const stamp=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
-const title=inputTitle||(mode=== "listening"?"Bài Listening "+stamp:"Bài Speaking "+stamp);
+const words=raw.split(/\s+/).filter(Boolean).slice(0,4).join(" ");
+const title=inputTitle||(words||(mode==="listening"?"Bài Listening "+stamp:"Bài Speaking "+stamp));
 const paragraphs=raw.split(/\n\s*\n/).map(p=>p.replace(/\n/g," ").replace(/\s+/g," ").trim()).filter(Boolean);
 const sentences=paragraphs.flatMap(splitSentences);
 const nl=normLesson({id:"custom-"+slug(title)+"-"+Date.now(),title,content:raw,voiceId:getSharedVoice(),paragraphs,sentences,listeningQuiz:null,mode});
@@ -386,6 +387,7 @@ if(!nl)return;
 const ix=custom.findIndex(x=>x.title===nl.title);if(ix>=0)custom[ix]=nl;else custom.push(nl);if(!saveLocal())return;
 try{await openVault("lessons",nl.id,nl)}catch(e){}
 lessons=[isVi()?VI_DEFAULT:DEFAULT,TUETAM_DEFAULT,...custom];li=lessons.findIndex(l=>l.id===nl.id);if(li<0)li=lessons.length-1;si=0;scopeMode="only";
+setPracticeMode(nl.mode);
 els.panel.classList.add("hidden");els.panel.style.display="none";els.add.setAttribute("aria-expanded","false");const card=els.panel.closest(".card");if(card)card.classList.remove("add-open");try{window.parent&&window.parent.postMessage({type:"HENRY_SPEAKING_COMPOSE",open:false},"*")}catch(e){}
 els.title.value="";els.text.value="";els.text.style.height="120px";render();
 setStatus(isVi()?"Đã tạo bài học":"Lesson generated");
@@ -407,6 +409,7 @@ loadLocal();
 const baseLesson=isVi()?VI_DEFAULT:DEFAULT;
 lessons=[baseLesson,TUETAM_DEFAULT,...custom];
 try{const lang=localStorage.getItem("henry_ui_lang");if(lang==="en")document.documentElement.lang="en"}catch(e){}
+setPracticeMode(practiceMode);
 li=0;si=0;
 render();
 setStatus(isVi()?"Sẵn sàng":"Ready");
