@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.25.01';
+    const CURRENT_BUILD = '2026.12.25.02';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -768,6 +768,11 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:var(
 .elevenlabs-preset{display:flex;align-items:center;gap:8px;min-height:38px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;font-size:12px;color:#334155;cursor:pointer}
 .elevenlabs-preset:has(input:checked){border-color:#059669;background:#ecfdf5;color:#064e3b}
 .elevenlabs-preset input{accent-color:#059669}
+.fallback-gender-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px;padding:0;border:0}
+.fallback-gender-switch legend{margin-bottom:6px;color:#334155;font-size:12px;font-weight:800}
+.fallback-gender-switch label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 8px;border:1px solid #e2e8f0;border-radius:999px;background:#f8fafc;color:#334155;font-size:12px;font-weight:800;cursor:pointer}
+.fallback-gender-switch label:has(input:checked){border-color:#059669;background:#ecfdf5;color:#064e3b}
+.fallback-gender-switch input{accent-color:#059669}
 .elevenlabs-actions{display:flex;gap:8px;margin-top:14px}
 .elevenlabs-actions button{flex:1;min-height:40px;border-radius:999px;font-size:12px;font-weight:850;cursor:pointer}
 #elevenLabsTest{border:1px solid #059669;background:#ecfdf5;color:#065f46}
@@ -1428,6 +1433,11 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="custom"> CUSTOM VOICE ID</label>
     <input class="elevenlabs-input" id="elevenLabsCustomVoice" type="text" maxlength="80" placeholder="Nhập Voice ID tùy chỉnh" hidden>
   </fieldset>
+  <fieldset class="fallback-gender-switch">
+    <legend>Giọng đọc miễn phí</legend>
+    <label><input type="radio" name="fallbackGender" value="female" checked> Nữ (Ấm áp)</label>
+    <label><input type="radio" name="fallbackGender" value="male"> Nam (Trầm ấm)</label>
+  </fieldset>
   <p class="elevenlabs-status" id="elevenLabsStatus" aria-live="polite"></p>
   <div class="elevenlabs-actions">
     <button type="button" id="elevenLabsTest">Nghe thử</button>
@@ -1477,8 +1487,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.01</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.01" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.02</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.02" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -1505,6 +1515,9 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const openModal = () => {
         if (!modal) return;
         keyInput.value = getKey();
+        let fallbackGender = "female";
+        try { fallbackGender = String(localStorage.getItem("henry_fallback_gender") || "female").trim() === "male" ? "male" : "female"; } catch (e) {}
+        document.querySelectorAll('input[name="fallbackGender"]').forEach(function (radio) { radio.checked = radio.value === fallbackGender; });
         const savedVoice = getVoice();
         let matched = false;
         document.querySelectorAll('input[name="elevenLabsVoice"]').forEach(function (radio) {
@@ -1573,18 +1586,21 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       document.getElementById("elevenLabsSave").addEventListener("click", function () {
         const key = String(keyInput.value || "").trim();
         const voiceId = getSelectedVoice();
+        const selectedGender = document.querySelector('input[name="fallbackGender"]:checked');
+        const fallbackGender = selectedGender ? selectedGender.value : "female";
         if (key.length < 10) { if (status) status.textContent = "Vui lòng nhập ElevenLabs API Key hợp lệ."; return; }
         if (!voiceId) { if (status) status.textContent = "Vui lòng nhập Custom Voice ID."; customInput.hidden = false; return; }
         try { localStorage.setItem("henry_elevenlabs_key", key); } catch (e) {}
         try { localStorage.setItem("henry_elevenlabs_api_key", key); } catch (e) {}
         try { localStorage.setItem("henry_elevenlabs_voice", voiceId); } catch (e) {}
         try { localStorage.setItem("henry_elevenlabs_voice_id", voiceId); } catch (e) {}
+        try { localStorage.setItem("henry_fallback_gender", fallbackGender); } catch (e) {}
         if (window.HenryVault && HenryVault.set) {
           HenryVault.set("session", "henry_elevenlabs_key", key).catch(function () {});
           HenryVault.set("session", "henry_elevenlabs_voice", voiceId).catch(function () {});
         }
         document.querySelectorAll("iframe").forEach(function (frame) {
-          try { frame.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId }, "*"); } catch (e) {}
+          try { frame.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId, fallbackGender: fallbackGender }, "*"); } catch (e) {}
         });
         syncPills();
         if (status) status.textContent = "Đã lưu giọng đọc yêu thích.";
@@ -1595,8 +1611,10 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     window.henryBroadcastElevenLabsSettings = function (frame) {
       let key = "";
       let voiceId = "";
+      let fallbackGender = "female";
       try { key = String(localStorage.getItem("henry_elevenlabs_key") || "").trim(); } catch (e) {}
       try { voiceId = String(localStorage.getItem("henry_elevenlabs_voice") || "").trim(); } catch (e) {}
+      try { fallbackGender = String(localStorage.getItem("henry_fallback_gender") || "female").trim() === "male" ? "male" : "female"; } catch (e) {}
       if (window.HenryVault && HenryVault.get) {
         Promise.all([
           HenryVault.get("session", "henry_elevenlabs_key").catch(function () { return null; }),
@@ -1608,16 +1626,17 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           voiceId = vaultVoice || voiceId;
           if (key) { try { localStorage.setItem("henry_elevenlabs_key", key); } catch (e) {} }
           if (voiceId) { try { localStorage.setItem("henry_elevenlabs_voice", voiceId); } catch (e) {} }
+          try { localStorage.setItem("henry_fallback_gender", fallbackGender); } catch (e) {}
           document.querySelectorAll("iframe").forEach(function (target) {
             if (!frame || target === frame) {
-              try { target.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId || "21m00Tcm4TlvDq8ikWAM", build: CURRENT_BUILD }, "*"); } catch (e) {}
+              try { target.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId || "21m00Tcm4TlvDq8ikWAM", fallbackGender: fallbackGender, build: CURRENT_BUILD }, "*"); } catch (e) {}
             }
           });
         });
         return;
       }
       if (frame) {
-        try { frame.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId || "21m00Tcm4TlvDq8ikWAM", build: CURRENT_BUILD }, "*"); } catch (e) {}
+        try { frame.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId || "21m00Tcm4TlvDq8ikWAM", fallbackGender: fallbackGender, build: CURRENT_BUILD }, "*"); } catch (e) {}
       }
     };
     window.addEventListener("message", function (event) {
@@ -3692,30 +3711,49 @@ function henryWelcomeGreetingText(name, profileArg) {
           if (!("speechSynthesis" in window)) return;
           const wantLang = isEn ? "en-US" : "vi-VN";
           const wantPrefix = isEn ? "en" : "vi";
+          let gender = "female";
+          try { gender = String(localStorage.getItem("henry_fallback_gender") || "female").trim() === "male" ? "male" : "female"; } catch (e) {}
           let pickedVoice = null;
           try {
             const voices = window.speechSynthesis.getVoices() || [];
-            let bestScore = -1;
-            for (let i = 0; i < voices.length; i++) {
-              const voice = voices[i];
-              const loc = String(voice.lang || "").replace("_", "-").toLowerCase();
-              if (loc.indexOf(wantPrefix + "-") !== 0 && loc !== wantPrefix) continue;
-              const label = ((voice.name || "") + " " + (voice.voiceURI || "")).toLowerCase();
-              let score = loc === "en-us" || loc === "en-gb" || loc === wantLang.toLowerCase() ? 40 : 20;
-              if (label.indexOf("natural") !== -1 || label.indexOf("neural") !== -1) score += 30;
-              if (label.indexOf("google") !== -1) score += 25;
-              if (label.indexOf("microsoft") !== -1) score += 25;
-              if (voice.localService) score += 5;
-              if (score > bestScore) { bestScore = score; pickedVoice = voice; }
+            const preferred = gender === "male"
+              ? (isEn ? ["Microsoft Guy Online (Natural)", "Microsoft Christopher Online (Natural)", "Google UK English Male", "Daniel"] : ["Microsoft NamMinh Online (Natural)", "Microsoft NamMinh", "Microsoft David", "Daniel"])
+              : (isEn ? ["Microsoft Aria Online (Natural)", "Microsoft Jenny Online (Natural)", "Google UK English Female", "Samantha"] : ["Microsoft HoaiMy Online (Natural)", "Microsoft HoaiMy", "Microsoft Aria", "Samantha"]);
+            for (let p = 0; p < preferred.length && !pickedVoice; p++) {
+              pickedVoice = voices.find(function (voice) { return String(voice.name || "").toLowerCase().includes(preferred[p].toLowerCase()); }) || null;
+            }
+            if (!pickedVoice) {
+              pickedVoice = voices.find(function (voice) {
+                const loc = String(voice.lang || "").replace("_", "-").toLowerCase();
+                const label = ((voice.name || "") + " " + (voice.voiceURI || "")).toLowerCase();
+                if (loc.indexOf(wantPrefix + "-") !== 0 && loc !== wantPrefix) return false;
+                if (gender === "male" && /female|samantha|jenny|aria|zira|eva|hoaimy/.test(label)) return false;
+                return true;
+              }) || null;
             }
           } catch (e) {}
           try { window.speechSynthesis.cancel(); } catch (e) {}
-          const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = pickedVoice && pickedVoice.lang ? pickedVoice.lang : wantLang;
-          if (pickedVoice) utterance.voice = pickedVoice;
-          utterance.rate = 0.92;
-          utterance.pitch = 1.02;
-          window.speechSynthesis.speak(utterance);
+          const segments = String(text || "").split(/([.!?]+)/).reduce(function (out, part, i, parts) {
+            if (i % 2 === 0) {
+              const sentence = (part + (parts[i + 1] || "")).trim();
+              if (sentence) out.push(sentence);
+            }
+            return out;
+          }, []);
+          const queue = segments.length ? segments : [String(text || "").trim()].filter(Boolean);
+          let index = 0;
+          const speakNext = function () {
+            if (index >= queue.length) return;
+            const utterance = new SpeechSynthesisUtterance(queue[index++]);
+            utterance.lang = pickedVoice && pickedVoice.lang ? pickedVoice.lang : wantLang;
+            if (pickedVoice) utterance.voice = pickedVoice;
+            utterance.pitch = gender === "male" ? 0.94 : 1.03;
+            utterance.rate = gender === "male" ? 0.95 : 0.96;
+            utterance.onend = function () { setTimeout(speakNext, 300); };
+            utterance.onerror = function () { setTimeout(speakNext, 300); };
+            window.speechSynthesis.speak(utterance);
+          };
+          speakNext();
         };
         const playBlob = function (blob) {
           if (!blob) return false;
@@ -5672,7 +5710,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH - STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.01</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.02</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6724,7 +6762,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.01</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.02</div>
 <script>
 (function () {
   "use strict";
@@ -6768,7 +6806,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.01.png";
+      link.download = "Henry-EduTech-QR-25.12.02.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6777,7 +6815,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.01.png";
+      link.download = "Henry-EduTech-QR-25.12.02.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6788,7 +6826,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.01-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.02-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
