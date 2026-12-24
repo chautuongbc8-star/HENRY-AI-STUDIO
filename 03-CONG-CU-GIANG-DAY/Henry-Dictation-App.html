@@ -30,10 +30,9 @@ main{width:min(960px,100%);flex:1;min-height:0;height:100%;box-sizing:border-box
 #counterText{justify-self:center;min-height:32px;display:inline-flex;align-items:center;padding:3px 12px;border:1px solid #a7f3d0;border-radius:999px;background:#ecfdf5;color:#065f46;font-size:13px;font-weight:900;white-space:nowrap}
 #lessonSelect{justify-self:end;width:min(170px,38vw);height:36px;padding:0 10px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;font-size:12px;font-weight:800}
 #addPanel{flex:1;min-height:0;margin-top:12px;padding:14px;border:0;border-radius:18px;background:#fff;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));overflow-y:auto}
-#cancelAddBtn{width:100%;height:42px;margin-top:8px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#475569;font-size:14px;font-weight:900}
 #newLessonTitle,#newLessonText{width:100%;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a}
 #newLessonTitle{height:42px;padding:8px 10px}
-#newLessonText{height:auto;min-height:150px;margin-top:8px;padding:10px 12px;resize:vertical;line-height:1.55}
+#newLessonText{height:120px;min-height:120px;max-height:220px;margin-top:8px;padding:10px 12px;overflow-y:auto;resize:none;line-height:1.55}
 #generateBtn{width:100%;height:44px;margin-top:8px;border:0;border-radius:10px;background:#00b14f;color:#fff;font-size:14px;font-weight:900}
 .practice-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;padding:4px;border:1px solid #a7f3d0;border-radius:999px;background:#dff7ea}
 .practice-mode-switch button{height:38px;border:0;border-radius:999px;background:transparent;color:#065f46;font-size:13px;font-weight:900;cursor:pointer}
@@ -107,7 +106,6 @@ html.is-embedded header{display:none}
 <button id="listeningModeBtn" type="button" aria-pressed="false">Listening</button>
 </div>
 <button id="generateBtn" type="button">Lưu bài Speaking</button>
-<button id="cancelAddBtn" type="button">✕ Hủy</button>
 </div>
 <div class="practice-box">
 <div id="speakingText" class="speaking-text"></div>
@@ -366,8 +364,13 @@ if(elapsed<=cumulative){if(si!==i){si=i;highlightSentence(i)}return}
 highlightSentence(l.sentences.length-1);
 });
 els.recordingAudio.addEventListener("ended",()=>{clearKaraoke()});
-els.add.addEventListener("click",()=>{const open=els.panel.classList.contains("hidden");els.panel.classList.toggle("hidden",!open);els.panel.style.display=open?"block":"none";els.add.setAttribute("aria-expanded",String(open));const card=els.panel.closest(".card");if(card)card.classList.toggle("add-open",open);try{window.parent&&window.parent.postMessage({type:"HENRY_SPEAKING_COMPOSE",open},"*")}catch(e){}if(open){els.title.value="";els.text.value="";els.title.focus()}});
-$("cancelAddBtn").addEventListener("click",()=>{els.panel.classList.add("hidden");els.panel.style.display="none";els.add.setAttribute("aria-expanded","false");const card=els.panel.closest(".card");if(card)card.classList.remove("add-open");try{window.parent&&window.parent.postMessage({type:"HENRY_SPEAKING_COMPOSE",open:false},"*")}catch(e){}});
+function autoGrowLessonText(){
+els.text.style.height="120px";
+els.text.style.height=Math.min(220,Math.max(120,els.text.scrollHeight+2))+"px";
+}
+els.text.addEventListener("input",autoGrowLessonText);
+els.text.addEventListener("paste",()=>requestAnimationFrame(autoGrowLessonText));
+els.add.addEventListener("click",()=>{const open=els.panel.classList.contains("hidden");els.panel.classList.toggle("hidden",!open);els.panel.style.display=open?"block":"none";els.add.setAttribute("aria-expanded",String(open));const card=els.panel.closest(".card");if(card)card.classList.toggle("add-open",open);try{window.parent&&window.parent.postMessage({type:"HENRY_SPEAKING_COMPOSE",open},"*")}catch(e){}if(open){els.title.value="";els.text.value="";els.text.style.height="120px";autoGrowLessonText();els.title.focus()}});
 $("speakingModeBtn").addEventListener("click",()=>{setPracticeMode("speaking");saveNewLesson("speaking")});
 $("listeningModeBtn").addEventListener("click",()=>setPracticeMode("listening"));
 els.generate.addEventListener("click",()=>saveNewLesson(practiceMode));
@@ -384,7 +387,7 @@ const ix=custom.findIndex(x=>x.title===nl.title);if(ix>=0)custom[ix]=nl;else cus
 try{await openVault("lessons",nl.id,nl)}catch(e){}
 lessons=[isVi()?VI_DEFAULT:DEFAULT,TUETAM_DEFAULT,...custom];li=lessons.findIndex(l=>l.id===nl.id);if(li<0)li=lessons.length-1;si=0;scopeMode="only";
 els.panel.classList.add("hidden");els.panel.style.display="none";els.add.setAttribute("aria-expanded","false");const card=els.panel.closest(".card");if(card)card.classList.remove("add-open");try{window.parent&&window.parent.postMessage({type:"HENRY_SPEAKING_COMPOSE",open:false},"*")}catch(e){}
-els.title.value="";els.text.value="";render();
+els.title.value="";els.text.value="";els.text.style.height="120px";render();
 setStatus(isVi()?"Đã tạo bài học":"Lesson generated");
 }
 els.select.addEventListener("change",()=>{li=Number(els.select.value)||0;si=0;cancelSpeech();render();const l=lesson();if(l)loadRecordingForLesson(l.id)});
