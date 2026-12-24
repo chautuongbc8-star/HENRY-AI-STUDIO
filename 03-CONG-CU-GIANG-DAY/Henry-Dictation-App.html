@@ -139,7 +139,7 @@ function getSharedVoice(){try{return String(localStorage.getItem("henry_elevenla
 function loadLocal(){try{const v=JSON.parse(localStorage.getItem(CUSTOM_KEY)||"[]");custom=Array.isArray(v)?v:[]}catch(e){custom=[]}}
 function slug(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"bai-moi"}
 function splitSentences(s){return (String(s).match(/[^.!?]+[.!?]+(?:["')\]]*)|[^.!?]+$/g)||[]).map(v=>v.trim()).filter(Boolean)}
-function normLesson(v){if(!v||typeof v.title!="string")return null;const paragraphs=(Array.isArray(v.paragraphs)?v.paragraphs:[v.text]).map(t=>String(t||"").replace(/\s+/g," ").trim()).filter(Boolean);const sentences=paragraphs.length?paragraphs.flatMap(splitSentences):[];if(!sentences.length)return null;const quiz=v.listeningQuiz&&typeof v.listeningQuiz.question==="string"&&Array.isArray(v.listeningQuiz.options)?v.listeningQuiz:null;return{id:String(v.id||"custom-"+slug(v.title)),title:v.title,content:String(v.content||paragraphs.join("\n\n")),voiceId:String(v.voiceId||""),paragraphs,paragraphsText:paragraphs.join("\n\n"),sentences,listeningQuiz:quiz}}
+function normLesson(v){if(!v||typeof v.title!="string")return null;const paragraphs=(Array.isArray(v.paragraphs)?v.paragraphs:[v.text]).map(t=>String(t||"").replace(/\s+/g," ").trim()).filter(Boolean);const sentences=paragraphs.length?paragraphs.flatMap(splitSentences):[];if(!sentences.length)return null;const quiz=v.listeningQuiz&&typeof v.listeningQuiz.question==="string"&&Array.isArray(v.listeningQuiz.options)?v.listeningQuiz:null;return{id:String(v.id||"custom-"+slug(v.title)),title:v.title,content:String(v.content||paragraphs.join("\n\n")),voiceId:String(v.voiceId||""),paragraphs,paragraphsText:paragraphs.join("\n\n"),sentences,listeningQuiz:quiz,mode:v.mode=== "listening"?"listening":"speaking"}}
 function saveLocal(){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(custom));return true}catch(e){return false}}
 function lesson(){return lessons[li]||null}
 function units(){const l=lesson();if(!l)return[];if(scopeMode==="full")return l.sentences.map((text,i)=>({text,start:i,end:i}));return l.sentences.map((text,i)=>({text,start:i,end:i}))}
@@ -174,8 +174,13 @@ if(si>=l.sentences.length)si=0;
 els.counter.textContent=(li+1)+" / "+lessons.length;
 renderSelect();
 els.speaking.classList.toggle("sentence-mode",scopeMode==="only");
-els.speaking.innerHTML=l.sentences.map((text,i)=>'<span class="speak-sentence '+(i===si?"current":"")+'" data-i="'+i+'"><span class="k-sentence">'+wordHtml(text)+"</span></span>").join("");
+if(l.mode==="listening"){
+els.speaking.innerHTML="";
+els.speaking.setAttribute("aria-label",isVi()?"Màn hình nghe hiểu":"Listening screen");
+}else{
+els.speaking.removeAttribute("aria-label");els.speaking.innerHTML=l.sentences.map((text,i)=>'<span class="speak-sentence '+(i===si?"current":"")+'" data-i="'+i+'"><span class="k-sentence">'+wordHtml(text)+"</span></span>").join("");
 if(scopeMode==="only"){[...els.speaking.querySelectorAll(".speak-sentence")].forEach((el,i)=>{el.style.display=i===si?"block":"none"})}
+}
 els.scope.setAttribute("aria-pressed",String(scopeMode==="full"));els.scope.querySelector("span").textContent=scopeMode==="full"?"Full":"Only";
 renderListeningQuiz();
 if(l&&loadedRecordingLessonId!==l.id)loadRecordingForLesson(l.id);
@@ -348,15 +353,17 @@ highlightSentence(l.sentences.length-1);
 });
 els.recordingAudio.addEventListener("ended",()=>{clearKaraoke()});
 els.add.addEventListener("click",()=>{const open=els.panel.classList.contains("hidden");els.panel.classList.toggle("hidden",!open);els.panel.style.display=open?"block":"none";els.add.setAttribute("aria-expanded",String(open));if(open){els.title.value="";els.text.value="";els.title.focus()}});
-$("speakingModeBtn").addEventListener("click",()=>setPracticeMode("speaking"));
+$("speakingModeBtn").addEventListener("click",()=>{setPracticeMode("speaking");saveNewLesson("speaking")});
 $("listeningModeBtn").addEventListener("click",()=>setPracticeMode("listening"));
-els.generate.addEventListener("click",async()=>{
-const raw=els.text.value.replace(/\r\n?/g,"\n").trim();if(!raw){els.text.focus();return}
-const inputTitle=els.title.value.trim();const firstLine=raw.split("\n").map(v=>v.trim()).find(Boolean)||raw;
-const title=inputTitle||firstLine.split(/\s+/).slice(0,8).join(" ");
+els.generate.addEventListener("click",()=>saveNewLesson(practiceMode));
+async function saveNewLesson(mode){
+const raw=els.text.value.replace(/\r\n?/g,"\n").trim();if(!raw){setStatus(isVi()?"Vui lòng nhập nội dung văn bản":"Please enter text content",true);els.text.focus();return}
+const inputTitle=els.title.value.trim();
+const stamp=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+const title=inputTitle||(mode=== "listening"?"Bài Listening "+stamp:"Bài Speaking "+stamp);
 const paragraphs=raw.split(/\n\s*\n/).map(p=>p.replace(/\n/g," ").replace(/\s+/g," ").trim()).filter(Boolean);
 const sentences=paragraphs.flatMap(splitSentences);
-const nl=normLesson({id:"custom-"+slug(title)+"-"+Date.now(),title,content:raw,voiceId:getSharedVoice(),paragraphs,sentences,listeningQuiz:null});
+const nl=normLesson({id:"custom-"+slug(title)+"-"+Date.now(),title,content:raw,voiceId:getSharedVoice(),paragraphs,sentences,listeningQuiz:null,mode});
 if(!nl)return;
 const ix=custom.findIndex(x=>x.title===nl.title);if(ix>=0)custom[ix]=nl;else custom.push(nl);if(!saveLocal())return;
 try{await openVault("lessons",nl.id,nl)}catch(e){}
@@ -364,7 +371,7 @@ lessons=[isVi()?VI_DEFAULT:DEFAULT,...custom];li=lessons.findIndex(l=>l.id===nl.
 els.panel.classList.add("hidden");els.panel.style.display="none";els.add.setAttribute("aria-expanded","false");
 els.title.value="";els.text.value="";render();
 setStatus(isVi()?"Đã tạo bài học":"Lesson generated");
-});
+}
 els.select.addEventListener("change",()=>{li=Number(els.select.value)||0;si=0;cancelSpeech();render();const l=lesson();if(l)loadRecordingForLesson(l.id)});
 els.prev.addEventListener("click",()=>step(-1));els.next.addEventListener("click",()=>step(1));
 els.scope.addEventListener("click",()=>{scopeMode=scopeMode==="only"?"full":"only";si=0;cancelSpeech();render()});
