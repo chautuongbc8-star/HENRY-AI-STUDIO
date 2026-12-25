@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.07';
+    const CURRENT_BUILD = '25.12.08';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -608,11 +608,39 @@
     .henry-switch-role:hover { background:#fef3c7; }
     .henry-role-badge { max-width:190px; padding:0 10px; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46; overflow:hidden; text-overflow:ellipsis; font-size:9.5px; font-weight:850; }
     .henry-partner-space { display:grid; gap:12px; }
-    .henry-partner-video { min-height:210px; display:grid; place-items:center; border:1px solid #facc15; border-radius:16px; background:radial-gradient(circle at 50% 20%,rgba(234,179,8,.20),transparent 38%),linear-gradient(145deg,#064e3b,#111827); color:#fff; text-align:center; }
-    .henry-partner-video b { display:block; margin-bottom:6px; color:#fde68a; font-size:16px; }
+    .henry-partner-shell { display:grid; gap:10px; }
+    .henry-partner-stage { position:relative; aspect-ratio:16/9; width:min(100%,960px); max-height:54vh; margin:auto; overflow:hidden; border:1px solid #facc15; border-radius:16px; background:radial-gradient(circle at 76% 18%,rgba(245,158,11,.20),transparent 28%),linear-gradient(145deg,#064e3b,#0f172a 72%); box-shadow:0 18px 44px #064e3b22; color:#fff; }
+    .henry-partner-slide { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:clamp(18px,5vw,54px); opacity:0; transform:translateX(18px); transition:opacity .55s ease,transform .55s ease; }
+    .henry-partner-slide.active { opacity:1; transform:translateX(0); }
+    .henry-partner-slide .scene-no { color:#fcd34d; font-size:clamp(9px,1.4vw,12px); font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .henry-partner-slide h2 { max-width:82%; margin:10px 0 8px; color:#fff7cc; font-family:"Playfair Display",Georgia,serif; font-size:clamp(18px,3.2vw,38px); line-height:1.12; }
+    .henry-partner-slide p { max-width:82%; margin:0; color:#e2e8f0; font-size:clamp(11px,1.6vw,16px); line-height:1.58; }
+    .henry-partner-controls { display:flex; align-items:center; gap:8px; width:min(100%,960px); margin:0 auto; }
+    .henry-partner-play { min-width:92px; padding:8px 12px; border:1px solid #d97706; border-radius:999px; background:#fff7ed; color:#92400e; font-size:11px; font-weight:900; }
+    .henry-partner-progress { position:relative; flex:1; height:7px; overflow:hidden; border-radius:999px; background:#e2e8f0; cursor:pointer; }
+    .henry-partner-progress-fill { width:0; height:100%; border-radius:999px; background:linear-gradient(90deg,#059669,#f59e0b); transition:width .35s linear; }
+    .henry-partner-language { display:flex; gap:3px; padding:3px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; }
+    .henry-partner-language button { min-width:40px; padding:6px 8px; border:0; border-radius:999px; background:transparent; color:#64748b; font-size:10px; font-weight:900; }
+    .henry-partner-language button.active { background:#064e3b; color:#fff; }
+    .henry-partner-narration { width:min(100%,960px); min-height:48px; margin:0 auto; padding:10px 12px; border-left:3px solid #f59e0b; border-radius:8px; background:#fffaf0; color:#334155; font-size:11px; line-height:1.55; }
     .henry-partner-highlights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-    .henry-partner-highlight { min-height:112px; padding:13px; border:1px solid #fde68a; border-radius:14px; background:#fffef5; color:#334155; }
+    .henry-partner-highlight { min-height:92px; padding:13px; border:1px solid #fde68a; border-radius:14px; background:#fffef5; color:#334155; }
     .henry-partner-highlight b { display:block; margin-bottom:7px; color:#92400e; }
+    .henry-partner-highlight span { display:block; font-size:11px; line-height:1.55; }
+    .henry-partner-custom-toggle { justify-self:start; padding:8px 11px; border:1px solid #a7f3d0; border-radius:999px; background:#fff; color:#065f46; font-size:10px; font-weight:900; }
+    .henry-partner-config { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:10px; width:min(100%,960px); margin:0 auto; padding:14px; border:1px solid #dbe4df; border-radius:14px; background:#f8fafc; }
+    .henry-partner-config[hidden] { display:none; }
+    .henry-partner-field { grid-column:span 4; }
+    .henry-partner-field.wide { grid-column:span 12; }
+    .henry-partner-field label { display:block; margin-bottom:5px; color:#475569; font-size:10px; font-weight:850; }
+    .henry-partner-field input, .henry-partner-field textarea { width:100%; border:1px solid #cbd5e1; border-radius:8px; background:#fff; color:#0f172a; font-size:11px; }
+    .henry-partner-field input { height:38px; padding:8px 10px; }
+    .henry-partner-field textarea { min-height:86px; resize:vertical; padding:8px 10px; }
+    .henry-partner-config-actions { grid-column:span 12; display:flex; flex-wrap:wrap; gap:8px; }
+    .henry-partner-config-actions button { min-height:36px; padding:8px 12px; border-radius:8px; font-size:10px; font-weight:900; }
+    .henry-partner-apply { border:1px solid #059669; background:#059669; color:#fff; }
+    .henry-partner-reset { border:1px solid #f59e0b; background:#fff7ed; color:#92400e; }
+    .henry-partner-external { position:absolute; inset:0; width:100%; height:100%; border:0; background:#000; }
     @media (max-width:768px) {
       .henry-welcome-guest-grid { grid-template-columns:repeat(3,1fr); gap:6px; }
       .henry-welcome-guest-card { min-height:78px; padding:12px 2px; }
@@ -621,6 +649,13 @@
       .henry-explorer-countdown { top:4px; }
       .henry-role-badge { max-width:138px; }
       .henry-partner-highlights { grid-template-columns:1fr; }
+      .henry-partner-stage { max-height:none; }
+      .henry-partner-slide { padding:14px 18px; }
+      .henry-partner-slide h2 { max-width:94%; }
+      .henry-partner-slide p { max-width:94%; }
+      .henry-partner-controls { flex-wrap:wrap; }
+      .henry-partner-progress { order:3; flex-basis:100%; }
+      .henry-partner-field { grid-column:span 12; }
     }
     .henry-welcome-enter { background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; letter-spacing:0.06em; font-weight:900; box-shadow:0 14px 34px -8px rgba(0, 184, 147, 0.55), 0 4px 14px -4px rgba(0, 184, 147, 0.35); transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
     .henry-welcome-enter .henry-welcome-enter-arrow { display:inline-block; margin-left:8px; font-weight:900; }
@@ -1567,8 +1602,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.07</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.07" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.08</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.08" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -4150,12 +4185,166 @@ function henryWelcomeGreetingText(name, profileArg) {
       return "sha256:" + Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function renderPartnerPresentation(profile) {
+    async function renderPartnerPresentation(profile) {
       const host = document.getElementById("content");
       if (!host) return;
       document.body.classList.remove("henry-welcome-gate-active");
-      host.innerHTML = `<section class="view"><div class="order-ready-card henry-partner-space"><div class="order-ready-eyebrow">PARTNER · BẠCH KIM ĐẾ GIA</div><h1>Không gian Trình diễn Đối tác</h1><p class="order-ready-hint">Welcome, ${escapeHtml(profile && profile.name ? profile.name : "Partner")}.</p><div class="henry-partner-video"><div><b>Partner Ecosystem Brief · 60 sec</b><span>Education • STEAM Lab • School • White-label • Franchise</span></div></div><div class="henry-partner-highlights"><article class="henry-partner-highlight"><b>STEAM Lab</b><span>Mô hình phòng lab thực hành, sản phẩm, lộ trình và vận hành giáo dục.</span></article><article class="henry-partner-highlight"><b>White-label</b><span>Tùy biến thương hiệu, danh mục học phần, truy cập và báo cáo thành viên.</span></article><article class="henry-partner-highlight"><b>Strategic Partner</b><span>Trường học, trung tâm, tổ chức và cá nhân phát triển hệ sinh thái học tập.</span></article></div></div></section>`;
       try { if (typeof setBreadcrumb === "function") setBreadcrumb("partner"); } catch (e) {}
+
+      if (window.__henryPartnerTimer) { clearInterval(window.__henryPartnerTimer); window.__henryPartnerTimer = null; }
+
+      const defaultConfig = {
+        title: "HENRY EDUTECH STUDIO — BẠCH KIM ĐẾ GIA",
+        highlights: ["Self-Commander", "Giá trị thực chiến", "Hợp tác sinh kế"],
+        externalUrl: ""
+      };
+      let savedConfig = null;
+      try {
+        if (window.HenryVault && HenryVault.get) savedConfig = await HenryVault.get("session", "henry_partner_showcase_config").catch(function () { return null; });
+      } catch (e) {}
+      const config = Object.assign({}, defaultConfig, savedConfig && typeof savedConfig === "object" ? savedConfig : {});
+      if (!Array.isArray(config.highlights) || config.highlights.length !== 3) config.highlights = defaultConfig.highlights;
+
+      const scenes = [
+        { vi: "Triết lý <b>Self-Commander</b> và hệ sinh thái HENRY EDUTECH STUDIO — BẠCH KIM ĐẾ GIA.", en: "<b>Self-Commander</b> philosophy and the HENRY EDUTECH STUDIO — BẠCH KIM ĐẾ GIA ecosystem.", titleVi: "Self-Commander", titleEn: "Self-Commander", textVi: "Người học điều khiển tiến trình, đối tác điều phối cơ hội và cộng đồng cùng kiến tạo giá trị.", textEn: "Learners command their growth, partners orchestrate opportunities and communities create shared value." },
+        { vi: "Chuỗi giá trị đào tạo thực chiến <b>Survival 21</b> và <b>Speak is King</b>, kết nối 4 trạm công nghệ.", en: "Practical training value through <b>Survival 21</b> and <b>Speak is King</b>, connected by four technology stations.", titleVi: "Giá trị đào tạo thực chiến", titleEn: "Practical Training Value", textVi: "Survival 21 · Speak is King · 4 trạm công nghệ · Năng lực ứng dụng ngay.", textEn: "Survival 21 · Speak is King · 4 technology stations · Immediate real-world application." },
+        { vi: "Mô hình vận hành kho mã <b>Pair ID</b>, nhượng quyền <b>White-label</b>, <b>Digital Satchel</b> và <b>VietQR Store</b>.", en: "Operating model: <b>Pair ID</b> code vault, <b>White-label</b>, <b>Digital Satchel</b> and <b>VietQR Store</b>.", titleVi: "Kho mã & mô hình vận hành", titleEn: "Code Vault & Operating Model", textVi: "Chuẩn hóa nhận diện, thương hiệu, tài sản số và thanh toán trong một hệ thống.", textEn: "A unified system for identity, branding, digital assets and payments." },
+        { vi: "Tầm nhìn <b>STEAM Lab</b> và Robot Trợ Giảng — lộ trình hợp tác sinh kế bền vững.", en: "<b>STEAM Lab</b> and teaching robots — a sustainable partnership and livelihood roadmap.", titleVi: "STEAM Lab & Robot Trợ Giảng", titleEn: "STEAM Lab & Teaching Robots", textVi: "Phòng lab thực hành, sản phẩm STEM và vận hành giáo dục tạo động lực dài hạn.", textEn: "Hands-on labs, STEM products and education operations for long-term growth." }
+      ];
+
+      host.innerHTML = `
+        <section class="view"><div class="order-ready-card henry-partner-space">
+          <div class="order-ready-eyebrow">PARTNER · BẠCH KIM ĐẾ GIA</div>
+          <h1 id="henryPartnerTitle">${escapeHtml(config.title)}</h1>
+          <p class="order-ready-hint">Welcome, ${escapeHtml(profile && profile.name ? profile.name : "Partner")}.</p>
+          <button type="button" class="henry-partner-custom-toggle" id="henryPartnerCustomToggle">⚙️ Tùy chỉnh Video / Kịch bản</button>
+          <div class="henry-partner-config" id="henryPartnerConfig" hidden>
+            <div class="henry-partner-field wide"><label for="henryPartnerVideoUrl">External Video URL</label><input id="henryPartnerVideoUrl" type="url" placeholder="YouTube, Google Drive preview hoặc link .mp4" value="${escapeHtml(config.externalUrl || "")}"></div>
+            <div class="henry-partner-field wide"><label for="henryPartnerTitleInput">Tiêu đề kịch bản</label><input id="henryPartnerTitleInput" value="${escapeHtml(config.title)}"></div>
+            ${[0,1,2].map(function (index) { return `<div class="henry-partner-field"><label for="henryPartnerHighlight${index}">Điểm nhấn ${index + 1}</label><input id="henryPartnerHighlight${index}" value="${escapeHtml(config.highlights[index] || "")}"></div>`; }).join("")}
+            <div class="henry-partner-config-actions"><button type="button" class="henry-partner-apply" id="henryPartnerApply">Áp dụng</button><button type="button" class="henry-partner-reset" id="henryPartnerReset">Khôi phục Kịch bản Gốc</button></div>
+          </div>
+          <div class="henry-partner-shell">
+            <div class="henry-partner-stage" id="henryPartnerStage">
+              ${scenes.map(function (scene, index) { return `<article class="henry-partner-slide${index === 0 ? " active" : ""}" data-scene="${index}"><span class="scene-no">CẢNH ${index + 1} / 4</span><h2 class="lang-vi">${scene.titleVi}</h2><h2 class="lang-en">${scene.titleEn}</h2><p class="lang-vi">${scene.textVi}</p><p class="lang-en">${scene.textEn}</p></article>`; }).join("")}
+            </div>
+            <div class="henry-partner-controls">
+              <button type="button" class="henry-partner-play" id="henryPartnerPlay">⏸ Tạm dừng</button>
+              <div class="henry-partner-progress" id="henryPartnerProgress" aria-label="Tiến trình phân cảnh"><div class="henry-partner-progress-fill" id="henryPartnerProgressFill"></div></div>
+              <div class="henry-partner-language" aria-label="Ngôn ngữ thuyết minh"><button type="button" data-partner-lang="vi" class="active">VI</button><button type="button" data-partner-lang="en">EN</button></div>
+            </div>
+            <div class="henry-partner-narration" id="henryPartnerNarration"></div>
+          </div>
+          <div class="henry-partner-highlights" id="henryPartnerHighlights">${config.highlights.map(function (item) { return `<article class="henry-partner-highlight"><b>${escapeHtml(item)}</b><span>${item === "Self-Commander" ? "Tư duy chủ động · năng lực điều phối · trách nhiệm thành quả." : item === "Giá trị thực chiến" ? "Học nhanh · thực hành mạnh · vận hành được." : "Nền tảng hợp tác · thương hiệu · dòng sinh kế."}</span></article>`; }).join("")}</div>
+        </div></section>`;
+
+      let playing = true;
+      let sceneIndex = 0;
+      let lang = "vi";
+      const sceneDuration = 7000;
+      let elapsed = 0;
+
+      function updateNarration() {
+        const narration = document.getElementById("henryPartnerNarration");
+        if (narration) narration.innerHTML = lang === "vi" ? scenes[sceneIndex].vi : scenes[sceneIndex].en;
+      }
+      function showScene(index) {
+        sceneIndex = (index + scenes.length) % scenes.length;
+        document.querySelectorAll(".henry-partner-slide").forEach(function (slide, i) { slide.classList.toggle("active", i === sceneIndex); });
+        elapsed = 0;
+        updateNarration();
+      }
+      function setPlaying(value) {
+        playing = value;
+        const button = document.getElementById("henryPartnerPlay");
+        if (button) button.textContent = playing ? "⏸ Tạm dừng" : "▶ Phát";
+      }
+      function updateProgress() {
+        const fill = document.getElementById("henryPartnerProgressFill");
+        if (fill) fill.style.width = (((sceneIndex + elapsed / sceneDuration) / scenes.length) * 100) + "%";
+      }
+      updateNarration();
+      setPlaying(true);
+
+      window.__henryPartnerTimer = setInterval(function () {
+        if (!playing) return;
+        elapsed += 350;
+        if (elapsed >= sceneDuration) showScene(sceneIndex + 1);
+        updateProgress();
+      }, 350);
+
+      document.getElementById("henryPartnerPlay")?.addEventListener("click", function () { setPlaying(!playing); });
+      document.querySelectorAll("[data-partner-lang]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          lang = button.getAttribute("data-partner-lang") || "vi";
+          document.querySelectorAll("[data-partner-lang]").forEach(function (item) { item.classList.toggle("active", item === button); });
+          updateNarration();
+        });
+      });
+      document.getElementById("henryPartnerProgress")?.addEventListener("click", function (event) {
+        const rect = event.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        showScene(Math.floor(ratio * scenes.length));
+      });
+
+      function toExternalEmbed(rawUrl) {
+        const raw = String(rawUrl || "").trim();
+        if (!raw) return "";
+        if (/\.mp4(?:$|[?#])/i.test(raw)) return "<video class=\"henry-partner-external\" controls autoplay playsinline src=\"" + escapeHtml(raw) + "\"></video>";
+        try {
+          const url = new URL(raw);
+          let embed = "";
+          if (url.hostname.includes("youtube.com") || url.hostname.includes("youtu.be")) {
+            let id = url.searchParams.get("v") || "";
+            if (!id && url.hostname.includes("youtu.be")) id = url.pathname.replace("/", "").split("/")[0];
+            if (!id) id = url.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1] || "";
+            if (id) embed = "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?rel=0&autoplay=1";
+          } else if (url.hostname.includes("drive.google.com")) {
+            const match = url.pathname.match(/\/d\/([^/]+)/);
+            if (match) embed = "https://drive.google.com/file/d/" + encodeURIComponent(match[1]) + "/preview";
+          }
+          if (!embed) embed = raw;
+          return "<iframe class=\"henry-partner-external\" src=\"" + escapeHtml(embed) + "\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen\" allowfullscreen></iframe>";
+        } catch (e) { return ""; }
+      }
+
+      function renderExternal(url) {
+        const stage = document.getElementById("henryPartnerStage");
+        if (!stage) return;
+        if (!url) {
+          window.location.reload();
+          return;
+        }
+        stage.innerHTML = toExternalEmbed(url);
+        if (window.__henryPartnerTimer) { clearInterval(window.__henryPartnerTimer); window.__henryPartnerTimer = null; }
+        setPlaying(false);
+      }
+
+      function persistConfig(nextConfig) {
+        if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_partner_showcase_config", nextConfig).catch(function () {});
+      }
+
+      document.getElementById("henryPartnerCustomToggle")?.addEventListener("click", function () {
+        const panel = document.getElementById("henryPartnerConfig");
+        if (panel) panel.hidden = !panel.hidden;
+      });
+      document.getElementById("henryPartnerApply")?.addEventListener("click", function () {
+        const title = document.getElementById("henryPartnerTitleInput")?.value.trim() || defaultConfig.title;
+        const highlights = [0,1,2].map(function (index) { return document.getElementById("henryPartnerHighlight" + index)?.value.trim() || defaultConfig.highlights[index]; });
+        const externalUrl = document.getElementById("henryPartnerVideoUrl")?.value.trim() || "";
+        const nextConfig = { title: title, highlights: highlights, externalUrl: externalUrl };
+        persistConfig(nextConfig);
+        document.getElementById("henryPartnerTitle").textContent = title;
+        document.querySelectorAll(".henry-partner-highlight").forEach(function (card, index) { card.querySelector("b").textContent = highlights[index]; });
+        if (externalUrl) renderExternal(externalUrl);
+        else window.location.reload();
+      });
+      document.getElementById("henryPartnerReset")?.addEventListener("click", function () {
+        persistConfig(defaultConfig);
+        window.location.reload();
+      });
+
+      if (config.externalUrl) renderExternal(config.externalUrl);
     }
 
     function henryUpdateRoleBadges(role, pairId) {
@@ -6294,7 +6483,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.07</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.08</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7372,7 +7561,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.07</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.08</div>
 <script>
 (function () {
   "use strict";
@@ -7416,7 +7605,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.07.png";
+      link.download = "Henry-EduTech-QR-25.12.08.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7425,7 +7614,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.07.png";
+      link.download = "Henry-EduTech-QR-25.12.08.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7436,7 +7625,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.07-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.08-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
