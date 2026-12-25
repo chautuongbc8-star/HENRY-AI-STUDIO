@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.14';
+    const CURRENT_BUILD = '25.12.15';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1148,7 +1148,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 #henryNoteClose{flex:0 0 auto;width:28px;height:28px;padding:0;border:1px solid #e2e8f0;border-radius:999px;background:#ffffff;color:#475569;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
 #henryNoteClose:hover{background:#f1f5f9}
 .henry-note-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;padding:4px;border:1px solid #fde68a;border-radius:999px;background:#fff7ed}
-.henry-note-tab{min-height:34px;border:0;border-radius:999px;background:transparent;color:#92400e;font-size:12px;font-weight:850;cursor:pointer}
+.henry-note-tab{min-height:34px;border:0;border-radius:999px;background:transparent;color:#92400e;font-size:12px;font-weight:850;line-height:1;white-space:nowrap;cursor:pointer}
 .henry-note-tab.active{background:#059669;color:#fff;box-shadow:0 3px 10px rgba(5,150,105,.18)}
 .henry-note-panel[hidden]{display:none!important}
 .henry-dict-search{display:flex;gap:6px;margin-bottom:8px}
@@ -1544,8 +1544,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.14</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.14" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.15</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.15" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6007,7 +6007,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.14</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.15</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6548,8 +6548,8 @@ function henryWelcomeGreetingText(name, profileArg) {
       </div>
     </div>
     <div class="henry-note-tabs" role="tablist" aria-label="Chế độ Note">
-      <button class="henry-note-tab active" id="henryNoteTabNote" type="button" role="tab" aria-selected="true" aria-controls="henryNotePanelNote">Ghi chú (Note)</button>
-      <button class="henry-note-tab" id="henryNoteTabDict" type="button" role="tab" aria-selected="false" aria-controls="henryNotePanelDict">Mini Flashcard (Tra từ)</button>
+      <button class="henry-note-tab active" id="henryNoteTabNote" type="button" role="tab" aria-selected="true" aria-controls="henryNotePanelNote">NOTE</button>
+      <button class="henry-note-tab" id="henryNoteTabDict" type="button" role="tab" aria-selected="false" aria-controls="henryNotePanelDict">MINI CARD</button>
     </div>
     <div class="henry-note-panel" id="henryNotePanelNote" role="tabpanel">
       <div class="henry-note-actions" style="justify-content:flex-end;margin-bottom:8px">
@@ -7252,7 +7252,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.14</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.15</div>
 <script>
 (function () {
   "use strict";
@@ -7296,7 +7296,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.14.png";
+      link.download = "Henry-EduTech-QR-25.12.15.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7305,7 +7305,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.14.png";
+      link.download = "Henry-EduTech-QR-25.12.15.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7316,7 +7316,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.14-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.15-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
