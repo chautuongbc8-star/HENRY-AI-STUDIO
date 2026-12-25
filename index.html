@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.25.06';
+    const CURRENT_BUILD = '2026.12.25.07';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1487,8 +1487,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.06</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.06" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.07</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.07" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -1624,7 +1624,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           const vaultVoice = values && values[1] != null ? String(values[1]).trim() : "";
           key = vaultKey || key;
           voiceId = vaultVoice || voiceId;
-          if (key) { try { localStorage.setItem("henry_11labs_key", key); localStorage.setItem("henry_elevenlabs_key", key); } catch (e) {} }
+          if (key) { try { localStorage.setItem("henry_elevenlabs_key", key); } catch (e) {} }
           if (voiceId) { try { localStorage.setItem("henry_elevenlabs_voice", voiceId); } catch (e) {} }
           try { localStorage.setItem("henry_fallback_gender", fallbackGender); } catch (e) {}
           document.querySelectorAll("iframe").forEach(function (target) {
@@ -3707,58 +3707,6 @@ function henryWelcomeGreetingText(name, profileArg) {
           try { return String(localStorage.getItem("henry_elevenlabs_voice") || localStorage.getItem("henry_elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM").trim(); } catch (e) { return "21m00Tcm4TlvDq8ikWAM"; }
         })();
         const cacheKey = "welcome_voice_" + encodeURIComponent(isEn ? "en" : "vi") + "_" + encodeURIComponent(selectedVoiceId) + "_" + encodeURIComponent(text);
-        const detectSentenceLanguage = function (sentence) {
-          return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(sentence) ? "vi-VN" : "en-US";
-        };
-        const splitCloudSentences = function (value) {
-          return (String(value).match(/[^.!?]+[.!?]+(?:["')\]]*)|[^.!?]+$/g) || []).map(function (sentence) { return sentence.trim(); }).filter(Boolean);
-        };
-        const cloudSpeech = function (value) {
-          if (navigator.onLine === false) { fallbackSpeech(); return; }
-          let gender = "female";
-          try { gender = String(localStorage.getItem("henry_fallback_gender") || "female").trim() === "male" ? "male" : "female"; } catch (e) {}
-          let playbackRate = 1;
-          try {
-            const configuredSpeed = Number(localStorage.getItem("henry_speaking_speed") || 1);
-            if ([1, 0.85, 0.7, 1.2].includes(configuredSpeed)) playbackRate = configuredSpeed;
-          } catch (e) {}
-          const sentences = splitCloudSentences(value);
-          let index = 0;
-          if (window.__henryCloudAudio) {
-            try { window.__henryCloudAudio.pause(); window.__henryCloudAudio.removeAttribute("src"); window.__henryCloudAudio.load(); } catch (e) {}
-            window.__henryCloudAudio = null;
-          }
-          const next = function () {
-            if (index >= sentences.length) return;
-            if (window.__henryCloudAudio) {
-              try { window.__henryCloudAudio.pause(); window.__henryCloudAudio.removeAttribute("src"); window.__henryCloudAudio.load(); } catch (e) {}
-            }
-            const sentence = sentences[index++];
-            const language = detectSentenceLanguage(sentence);
-            const url = language === "vi-VN"
-              ? "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&ttsspeed=" + encodeURIComponent(playbackRate) + "&q=" + encodeURIComponent(sentence)
-              : "https://api.streamelements.com/v4/tts?voice=" + encodeURIComponent(gender === "male" ? "Brian" : "Amy") + "&text=" + encodeURIComponent(sentence);
-            const audio = new Audio(url);
-            window.__henryCloudAudio = audio;
-            audio.playbackRate = playbackRate;
-            audio.onended = function () {
-              try { audio.removeAttribute("src"); audio.load(); } catch (e) {}
-              window.__henryCloudAudio = null;
-              setTimeout(next, 220);
-            };
-            audio.onerror = function () {
-              try { audio.removeAttribute("src"); audio.load(); } catch (e) {}
-              window.__henryCloudAudio = null;
-              fallbackSpeech();
-            };
-            audio.play().catch(function () {
-              try { audio.removeAttribute("src"); audio.load(); } catch (e) {}
-              window.__henryCloudAudio = null;
-              fallbackSpeech();
-            });
-          };
-          next();
-        };
         const fallbackSpeech = function () {
           if (!("speechSynthesis" in window)) return;
           let gender = "female";
@@ -3833,8 +3781,8 @@ function henryWelcomeGreetingText(name, profileArg) {
             const url = URL.createObjectURL(blob);
             const audio = new Audio(url);
             audio.onended = function () { URL.revokeObjectURL(url); };
-            audio.onerror = function () { URL.revokeObjectURL(url); cloudSpeech(text); };
-            audio.play().catch(function () { URL.revokeObjectURL(url); cloudSpeech(text); });
+            audio.onerror = function () { URL.revokeObjectURL(url); fallbackSpeech(); };
+            audio.play().catch(function () { URL.revokeObjectURL(url); fallbackSpeech(); });
             return true;
           } catch (e) { return false; }
         };
@@ -3842,8 +3790,8 @@ function henryWelcomeGreetingText(name, profileArg) {
           HenryVault.get("recordings", cacheKey).then(function (cached) {
             if (cached && cached.blob && playBlob(cached.blob)) return;
             let apiKey = "";
-            try { apiKey = String(localStorage.getItem("henry_11labs_key") || localStorage.getItem("henry_elevenlabs_key") || localStorage.getItem("henry_elevenlabs_api_key") || "").trim(); } catch (e) {}
-            if (!apiKey) { cloudSpeech(text); return; }
+            try { apiKey = String(localStorage.getItem("henry_elevenlabs_key") || localStorage.getItem("henry_elevenlabs_api_key") || "").trim(); } catch (e) {}
+            if (!apiKey) { fallbackSpeech(); return; }
             const voiceId = (() => {
               try { return String(localStorage.getItem("henry_elevenlabs_voice") || localStorage.getItem("henry_elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM").trim(); } catch (e) { return "21m00Tcm4TlvDq8ikWAM"; }
             })();
@@ -3856,11 +3804,11 @@ function henryWelcomeGreetingText(name, profileArg) {
               return response.blob();
             }).then(function (blob) {
               if (HenryVault.set) HenryVault.set("recordings", cacheKey, { blob: blob, text: text, createdAt: new Date().toISOString() }).catch(function () {});
-              if (!playBlob(blob)) cloudSpeech(text);
-            }).catch(function () { cloudSpeech(text); });
-          }).catch(function () { cloudSpeech(text); });
+              if (!playBlob(blob)) fallbackSpeech();
+            }).catch(fallbackSpeech);
+          }).catch(fallbackSpeech);
         } else {
-          cloudSpeech(text);
+          fallbackSpeech();
         }
       } catch (e) {}
     }
@@ -5782,7 +5730,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.06</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.07</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6834,7 +6782,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.06</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.07</div>
 <script>
 (function () {
   "use strict";
@@ -6878,7 +6826,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.06.png";
+      link.download = "Henry-EduTech-QR-25.12.07.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6887,7 +6835,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.06.png";
+      link.download = "Henry-EduTech-QR-25.12.07.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6898,7 +6846,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.06-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.07-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
