@@ -124,7 +124,7 @@ html.is-embedded header{display:none}
 </main>
 <script>
 "use strict";
-const CURRENT_BUILD="2026.12.25.05";
+const CURRENT_BUILD="2026.12.25.06";
 const DB_NAME="HenryEduTechDB",CUSTOM_KEY="henry_dictation_custom_lessons";
 const API_KEY="elevenlabs_api_key",VOICE_KEY="elevenlabs_voice_id",SPEED_KEY="henry_speaking_speed";
 const $=id=>document.getElementById(id);
@@ -261,15 +261,41 @@ try{await openVault("lessons","welcome-default",isVi()?VI_DEFAULT:DEFAULT)}catch
 try{await openVault("lessons",TUETAM_DEFAULT.id,TUETAM_DEFAULT)}catch(e){}
 }catch(e){}
 }
-function elKey(){try{const q=new URLSearchParams(location.search).get("el_key");if(q&&q.trim())return q.trim()}catch(e){}try{const v=localStorage.getItem("henry_elevenlabs_key")||localStorage.getItem(API_KEY)||localStorage.getItem("elevenLabsApiKey");if(v&&v.trim())return v.trim()}catch(e){}return els.key.value.trim()}
+function elKey(){try{const q=new URLSearchParams(location.search).get("el_key");if(q&&q.trim())return q.trim()}catch(e){}try{const v=localStorage.getItem("henry_11labs_key")||localStorage.getItem("henry_elevenlabs_key")||localStorage.getItem(API_KEY)||localStorage.getItem("elevenLabsApiKey");if(v&&v.trim())return v.trim()}catch(e){}return els.key.value.trim()}
 function getSelectedVoice(){if(!els.voice)return getSharedVoice();if(els.voice.value==="custom")return String(els.customVoice.value||"").trim()||getSharedVoice();return els.voice.value||getSharedVoice()}
-function saveElevenLabsSettings(key,voiceId,fallbackGender){const safeKey=String(key||"").trim(),safeVoice=String(voiceId||"").trim(),gender=fallbackGender==="male"||fallbackGender==="female"?fallbackGender:getFallbackGender();try{localStorage.setItem("henry_fallback_gender",gender)}catch(e){}if(safeKey){try{localStorage.setItem("henry_elevenlabs_key",safeKey);localStorage.setItem("elevenlabs_api_key",safeKey)}catch(e){}}if(safeVoice){try{localStorage.setItem("henry_elevenlabs_voice",safeVoice);localStorage.setItem("henry_elevenlabs_voice_id",safeVoice);localStorage.setItem("elevenlabs_voice_id",safeVoice)}catch(e){}}if(window.HenryVault&&HenryVault.set){if(safeKey)HenryVault.set("session","henry_elevenlabs_key",safeKey).catch(()=>{});if(safeVoice)HenryVault.set("session","henry_elevenlabs_voice",safeVoice).catch(()=>{})}}
+function saveElevenLabsSettings(key,voiceId,fallbackGender){const safeKey=String(key||"").trim(),safeVoice=String(voiceId||"").trim(),gender=fallbackGender==="male"||fallbackGender==="female"?fallbackGender:getFallbackGender();try{localStorage.setItem("henry_fallback_gender",gender)}catch(e){}if(safeKey){try{localStorage.setItem("henry_11labs_key",safeKey);localStorage.setItem("henry_elevenlabs_key",safeKey);localStorage.setItem("elevenlabs_api_key",safeKey)}catch(e){}}if(safeVoice){try{localStorage.setItem("henry_elevenlabs_voice",safeVoice);localStorage.setItem("henry_elevenlabs_voice_id",safeVoice);localStorage.setItem("elevenlabs_voice_id",safeVoice)}catch(e){}}if(window.HenryVault&&HenryVault.set){if(safeKey)HenryVault.set("session","henry_elevenlabs_key",safeKey).catch(()=>{});if(safeVoice)HenryVault.set("session","henry_elevenlabs_voice",safeVoice).catch(()=>{})}}
 function setStatus(text,error){els.status.textContent=text||"";els.status.className="status"+(error?" error":"")}
 function chunks(text){return text.match(/[^,;:.!?]+[,;:.!?]?/g)||[text]}
 function clearKaraoke(){[...els.speaking.querySelectorAll(".k-sentence")].forEach(s=>s.classList.remove("k-sentence-active"));[...els.speaking.querySelectorAll(".speak-sentence")].forEach(s=>s.classList.remove("playing","karaoke-current"))}
 function highlightSentence(index){clearKaraoke();const sentence=els.speaking.querySelector('.speak-sentence[data-i="'+index+'"]');if(!sentence)return;const active=sentence.querySelector(".k-sentence");if(active)active.classList.add("k-sentence-active");sentence.classList.add("playing","karaoke-current");try{active&&active.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
 function clearFullQueue(){if(fullWatchdog){clearTimeout(fullWatchdog);fullWatchdog=null}fullRun++}
-function cancelSpeech(){playing=false;listenRun++;clearFullQueue();if(typeof stopTeleprompter==="function")stopTeleprompter();else clearKaraoke();try{if(activeAudio){activeAudio.pause();activeAudio=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}} 
+function cancelSpeech(){playing=false;listenRun++;clearFullQueue();if(typeof stopTeleprompter==="function")stopTeleprompter();else clearKaraoke();try{if(activeAudio){activeAudio.pause();activeAudio.removeAttribute("src");activeAudio.load();activeAudio=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}} 
+function detectSentenceLanguage(sentence){return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(sentence)?"vi-VN":"en-US"}
+function splitCloudSentences(text){return (String(text).match(/[^.!?]+[.!?]+(?:["')\]]*)|[^.!?]+$/g)||[]).map(v=>v.trim()).filter(Boolean)}
+function cloudUrl(sentence,language,gender){
+if(language==="vi-VN"){
+return "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&ttsspeed="+encodeURIComponent(getSpeed())+"&q="+encodeURIComponent(sentence);
+}
+const voice=gender==="male"?"Brian":"Amy";
+return "https://api.streamelements.com/v4/tts?voice="+encodeURIComponent(voice)+"&text="+encodeURIComponent(sentence);
+}
+function cloudSpeech(text,advance){
+if(navigator.onLine===false){fallbackSpeech();return}
+const gender=getFallbackGender();
+const sentences=splitCloudSentences(text);
+let index=0;
+try{if(activeAudio){activeAudio.pause();activeAudio.removeAttribute("src");activeAudio.load();activeAudio=null}}catch(e){}
+function next(){
+if(index>=sentences.length){advance();return}
+const sentence=sentences[index++],language=detectSentenceLanguage(sentence),url=cloudUrl(sentence,language,gender);
+if(activeAudio){try{activeAudio.pause();activeAudio.removeAttribute("src");activeAudio.load()}catch(e){}} 
+const audio=new Audio(url);activeAudio=audio;audio.playbackRate=getSpeed();
+audio.onended=function(){try{audio.removeAttribute("src");audio.load()}catch(e){ }activeAudio=null;setTimeout(next,220)};
+audio.onerror=function(){try{audio.removeAttribute("src");audio.load()}catch(e){ }activeAudio=null;fallbackSpeech()};
+audio.play().catch(function(){try{audio.removeAttribute("src");audio.load()}catch(e){ }activeAudio=null;fallbackSpeech()});
+}
+next();
+}
 function playSentenceAtIndex(index,runId,isFull){
 const l=lesson();if(!l||index>=l.sentences.length){clearFullQueue();clearKaraoke();playing=false;if(isFull&&runId===fullRun)syncSpeakingProgress(true);return}
 if(isFull&&runId!==fullRun)return;
@@ -289,17 +315,17 @@ if(fullWatchdog){clearTimeout(fullWatchdog);fullWatchdog=null}
 fullWatchdog=setTimeout(()=>{advance()},watchdogMs);
 const key=elKey(),voiceId=getSharedVoice(),lang=isVi()?"vi-VN":"en-US";
 if(key&&voiceId){
-fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId),{method:"POST",headers:{Accept:"audio/mpeg","Content-Type":"application/json","xi-api-key":key},body:JSON.stringify({text,model_id:"eleven_turbo_v2_5",voice_settings:{stability:.5,similarity_boost:.75}})})
+fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId),{method:"POST",headers:{Accept:"audio/mpeg","Content-Type":"application/json","xi-api-key":key},body:JSON.stringify({text,model_id:"eleven_multilingual_v2",output_format:"mp3_44100_128",voice_settings:{stability:.5,similarity_boost:.75}})})
 .then(res=>res.ok?res.blob():Promise.reject(new Error("11Labs"))).then(blob=>{
 if(isFull&&runId!==fullRun)return;
 const url=URL.createObjectURL(blob),audio=new Audio(url);activeAudio=audio;audio.playbackRate=getSpeed();
 audio.onended=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
-audio.onerror=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
+audio.onerror=()=>{activeAudio=null;URL.revokeObjectURL(url);setStatus(isVi()?"Chuyển sang Cloud TTS":"Switching to Cloud TTS");cloudSpeech(text,advance)};
 return audio.play();
-}).catch(()=>fallbackSpeech());
+}).catch(()=>{setStatus(isVi()?"Chuyển sang Cloud TTS":"Switching to Cloud TTS");cloudSpeech(text,advance)});
 return;
 }
-fallbackSpeech();
+cloudSpeech(text,advance);
 function fallbackSpeech(){
 if(isFull&&runId!==fullRun)return;
 const gender=getFallbackGender();
@@ -424,7 +450,7 @@ els.delete.addEventListener("click",async()=>{const l=lesson();if(!l)return;if(c
 els.key.addEventListener("change",()=>{saveElevenLabsSettings(els.key.value.trim(),getSelectedVoice())})
 if(els.voice)els.voice.addEventListener("change",()=>{els.customVoice.hidden=els.voice.value!=="custom";if(els.voice.value==="custom")try{els.customVoice.focus()}catch(e){}})
 $("elKeySave").addEventListener("click",()=>{saveElevenLabsSettings(els.key.value.trim(),getSelectedVoice());try{window.parent&&window.parent.postMessage({type:"henry_elevenlabs_settings",apiKey:els.key.value.trim(),voiceId:getSelectedVoice()},"*")}catch(e){}$("elKeyBox").classList.add("hidden")});
-$("elKeyClear").addEventListener("click",()=>{els.key.value="";try{localStorage.removeItem("henry_elevenlabs_key");localStorage.removeItem(API_KEY);localStorage.removeItem("elevenLabsApiKey")}catch(e){}if(window.HenryVault&&HenryVault.delete)HenryVault.delete("session","henry_elevenlabs_key").catch(()=>{});$("elKeyBox").classList.add("hidden")});
+$("elKeyClear").addEventListener("click",()=>{els.key.value="";try{localStorage.removeItem("henry_11labs_key");localStorage.removeItem("henry_elevenlabs_key");localStorage.removeItem(API_KEY);localStorage.removeItem("elevenLabsApiKey")}catch(e){}if(window.HenryVault&&HenryVault.delete)HenryVault.delete("session","henry_elevenlabs_key").catch(()=>{});$("elKeyBox").classList.add("hidden")});
 els.speed.addEventListener("click",()=>{const current=getSpeed();const next=SPEEDS[(SPEEDS.indexOf(current)+1)%SPEEDS.length];try{localStorage.setItem(SPEED_KEY,String(next))}catch(e){}els.speed.textContent=next.toFixed(2).replace(/0$/,"")+"x";els.speed.setAttribute("aria-label","Tốc độ phát "+next+"x");try{els.recordingAudio.playbackRate=next}catch(e){}})
 const initialSpeed=getSpeed();els.speed.textContent=initialSpeed.toFixed(2).replace(/0$/,"")+"x";els.speed.setAttribute("aria-label","Tốc độ phát "+initialSpeed+"x");
 cleanLessonsVaultOnce().finally(()=>{loadLocal();lessons=[isVi()?VI_DEFAULT:DEFAULT,TUETAM_DEFAULT,...custom];li=0;si=0;render();setStatus(isVi()?"Sẵn sàng":"Ready")});
