@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.09';
+    const CURRENT_BUILD = '25.12.10';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -30,7 +30,6 @@
   <meta name="theme-color" content="#064e3b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
   <title>HENRY EDUTECH</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='20' fill='%23f97316'/><g stroke='%23000000' stroke-width='2.5' fill='none'><path d='M132 50V36l-8-8'/><path d='M141 48V26'/><path d='M147 48V26'/><path d='M156 50V36l8-8'/><path d='M132 78v16l-8 8'/><path d='M141 80v24'/><path d='M147 80v24'/><path d='M156 78v16l8 8'/><path d='M128 54H114l-8-8'/><path d='M124 61H112'/><path d='M124 67H112'/><path d='M128 74H114l-8 8'/><path d='M160 54h16l8-8'/><path d='M164 61h22'/><path d='M164 67h22'/><path d='M160 74h16l8 8'/></g><g fill='%23000000'><circle cx='122' cy='26' r='3.2'/><circle cx='141' cy='22' r='3.2'/><circle cx='147' cy='22' r='3.2'/><circle cx='166' cy='26' r='3.2'/><circle cx='122' cy='104' r='3.2'/><circle cx='141' cy='108' r='3.2'/><circle cx='147' cy='108' r='3.2'/><circle cx='166' cy='104' r='3.2'/><circle cx='104' cy='44' r='3.2'/><circle cx='108' cy='61' r='3.2'/><circle cx='108' cy='67' r='3.2'/><circle cx='104' cy='84' r='3.2'/><circle cx='186' cy='44' r='3.2'/><circle cx='190' cy='61' r='3.2'/><circle cx='190' cy='67' r='3.2'/><circle cx='186' cy='84' r='3.2'/><circle cx='144' cy='64' r='24'/></g><g fill='%23f97316'><path d='M144 52 163 62 144 72 125 62Z'/><path d='M133 67v8c0 4 22 4 22 0v-8l-11 5Z'/></g><path d='M163 62v9' stroke='%23f97316' stroke-width='2.5' stroke-linecap='round'/><circle cx='163' cy='74' r='2.6' fill='%23f97316'/><g fill='%23ffffff' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='38'><text x='24' y='84'>EDU</text><text x='24' y='134'>TECH</text></g><text x='100' y='176' text-anchor='middle' fill='%23ffffff' font-family='Arial,Helvetica,sans-serif' font-size='9.5' letter-spacing='1.6'>BEST CHOICE - BEST SUCCESS</text></svg>">
   <style>
@@ -606,31 +605,31 @@
     .henry-switch-role,.henry-role-badge { height:38px; min-height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; white-space:nowrap; }
     .henry-switch-role { flex:0 0 auto; padding:0 12px; border:1px solid #f59e0b; background:#fff7ed; color:#92400e; font-size:11px; font-weight:900; cursor:pointer; }
     .henry-switch-role:hover { background:#fef3c7; }
-    .henry-role-badge { max-width:190px; padding:0 10px; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46; overflow:hidden; text-overflow:ellipsis; font-size:9.5px; font-weight:850; }
-    .henry-partner-space { position:relative; display:grid; gap:12px; width:100%; max-width:1040px; margin:0 auto; padding:18px; border:1px solid #d97706 !important; border-radius:18px !important; background:linear-gradient(180deg,#fffbeb 0%,#fefce8 60%,#ffffff 100%) !important; box-shadow:0 16px 38px rgba(146,64,14,.10) !important; overflow:hidden; }
-    .henry-partner-space::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(420px 180px at 82% 0%,rgba(245,158,11,.14),transparent 65%); }
+    .henry-role-badge { display:none !important; }
+    .henry-partner-space { position:relative; display:grid; gap:12px; width:100%; max-width:1040px; margin:0 auto; padding:18px; border:1px solid #00b14f !important; border-radius:18px !important; background:linear-gradient(180deg,#ffffff 0%,#f7fdf9 58%,#fffaf2 100%) !important; box-shadow:0 16px 38px rgba(0,177,79,.10) !important; overflow:hidden; font-family:Inter,"Segoe UI",Arial,sans-serif; }
+    .henry-partner-space::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(420px 180px at 82% 0%,rgba(245,158,11,.14),transparent 65%),radial-gradient(360px 160px at 12% 100%,rgba(0,177,79,.10),transparent 70%); }
     .henry-partner-space > * { position:relative; z-index:1; }
-    .henry-partner-space .order-ready-eyebrow { color:#b45309; }
-    .henry-partner-space h1 { max-width:calc(100% - 54px); color:#064e3b; font-family:"Playfair Display",Georgia,serif; font-size:clamp(19px,3vw,30px); line-height:1.15; }
+    .henry-partner-space .order-ready-eyebrow { display:none; }
+    .henry-partner-space h1 { max-width:calc(100% - 54px); color:#00b14f; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:clamp(19px,3vw,30px); font-weight:900; line-height:1.15; }
     .henry-partner-space .order-ready-hint { margin:0; color:#7c6f53; font-size:11px; }
     .henry-partner-shell { display:grid; gap:8px; }
-    .henry-partner-stage { position:relative; aspect-ratio:16/9; width:min(100%,960px); max-height:54vh; margin:auto; overflow:hidden; border:1.5px solid #d97706; border-radius:14px; background:radial-gradient(circle at 76% 18%,rgba(245,158,11,.20),transparent 28%),linear-gradient(145deg,#064e3b,#0f172a 72%); box-shadow:0 14px 34px rgba(6,78,59,.18); color:#fff; }
+    .henry-partner-stage { position:relative; aspect-ratio:16/9; width:min(100%,960px); max-height:54vh; margin:auto; overflow:hidden; border:1.5px solid #00b14f; border-radius:14px; background:linear-gradient(145deg,#ffffff 0%,#f7fdf9 58%,#fff7ed 100%); box-shadow:0 14px 34px rgba(0,177,79,.14); color:#172033; }
     .henry-partner-slide { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:clamp(18px,5vw,54px); opacity:0; transform:translateX(18px); transition:opacity .55s ease,transform .55s ease; }
     .henry-partner-slide.active { opacity:1; transform:translateX(0); }
-    .henry-partner-slide .scene-no { color:#fcd34d; font-size:clamp(9px,1.4vw,12px); font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
-    .henry-partner-slide h2 { max-width:82%; margin:10px 0 8px; color:#fff7cc; font-family:"Playfair Display",Georgia,serif; font-size:clamp(18px,3.2vw,38px); line-height:1.12; }
-    .henry-partner-slide p { max-width:82%; margin:0; color:#e2e8f0; font-size:clamp(11px,1.6vw,16px); line-height:1.58; }
+    .henry-partner-slide .scene-no { color:#f97316; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:clamp(9px,1.4vw,12px); font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .henry-partner-slide h2 { max-width:82%; margin:10px 0 8px; color:#00b14f; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:clamp(18px,3.2vw,38px); line-height:1.12; }
+    .henry-partner-slide p { max-width:82%; margin:0; color:#334155; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:clamp(11px,1.6vw,16px); line-height:1.58; }
     .henry-partner-controls { display:flex; align-items:center; gap:8px; width:min(100%,960px); margin:0 auto; }
     .henry-partner-play { min-width:92px; min-height:34px; padding:7px 12px; border:1px solid #d97706; border-radius:999px; background:#fff7ed; color:#92400e; font-size:11px; font-weight:900; }
     .henry-partner-progress { position:relative; flex:1; height:7px; overflow:hidden; border:1px solid rgba(217,119,6,.18); border-radius:999px; background:#fffdf3; cursor:pointer; }
     .henry-partner-progress-fill { width:0; height:100%; border-radius:999px; background:linear-gradient(90deg,#059669,#f59e0b); transition:width .35s linear; }
     .henry-partner-language { display:flex; gap:3px; padding:3px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; }
     .henry-partner-language button { min-width:40px; padding:6px 8px; border:0; border-radius:999px; background:transparent; color:#64748b; font-size:10px; font-weight:900; }
-    .henry-partner-language button.active { background:#064e3b; color:#fff; }
-    .henry-partner-narration { width:min(100%,960px); min-height:44px; margin:0 auto; padding:9px 12px; border:1px solid #fde68a; border-left:3px solid #d97706; border-radius:8px; background:rgba(255,255,255,.78); color:#334155; font-size:11px; line-height:1.55; }
+    .henry-partner-language button.active { background:#00b14f; color:#fff; }
+    .henry-partner-narration { width:min(100%,960px); min-height:44px; margin:0 auto; padding:9px 12px; border:1px solid #f59e0b; border-left:3px solid #f97316; border-radius:8px; background:#ffffff; color:#334155; font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:11px; line-height:1.55; }
     .henry-partner-highlights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:min(100%,960px); gap:10px; margin:0 auto; }
-    .henry-partner-highlight { min-height:82px; padding:12px; border:1px solid #d97706; border-radius:12px; background:rgba(255,255,255,.82); color:#334155; box-shadow:0 8px 20px rgba(146,64,14,.06); }
-    .henry-partner-highlight b { display:block; margin-bottom:6px; color:#92400e; font-size:12px; }
+    .henry-partner-highlight { min-height:82px; padding:12px; border:1px solid #00b14f; border-radius:12px; background:#ffffff; color:#334155; box-shadow:0 8px 20px rgba(0,177,79,.07); font-family:Inter,"Segoe UI",Arial,sans-serif; }
+    .henry-partner-highlight b { display:block; margin-bottom:6px; color:#f97316; font-size:12px; }
     .henry-partner-highlight span { display:block; font-size:10.5px; line-height:1.5; }
     .henry-partner-custom-toggle { position:absolute; top:14px; right:14px; z-index:3; display:grid; width:34px; height:34px; place-items:center; padding:0; border:1px solid #d97706; border-radius:50%; background:rgba(255,255,255,.92); color:#92400e; font-size:15px; line-height:1; box-shadow:0 5px 14px rgba(146,64,14,.10); }
     .henry-partner-config { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:10px; width:min(100%,960px); margin:0 auto; padding:14px; border:1px solid #d97706; border-radius:12px; background:rgba(255,255,255,.88); }
@@ -1615,8 +1614,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.09</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.09" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.10</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.10" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -4064,62 +4063,43 @@ function henryWelcomeGreetingText(name, profileArg) {
           } catch (e) {}
           const voices = window.speechSynthesis.getVoices() || [];
           try { window.speechSynthesis.cancel(); } catch (e) {}
-          const vietnameseMark = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-          const queue = [];
-          const sentenceParts = String(text || "").split(/([.!?]+)/).filter(Boolean);
-          for (let i = 0; i < sentenceParts.length; i += 2) {
-            const sentence = (sentenceParts[i] + (sentenceParts[i + 1] || "")).trim();
-            if (!sentence) continue;
-            const commaParts = sentence.split(/([,]+)/).filter(Boolean);
-            for (let c = 0; c < commaParts.length; c += 2) {
-              const phrase = (commaParts[c] + (commaParts[c + 1] || "")).trim();
-              if (phrase) queue.push({ text: phrase, pause: /,$/.test(commaParts[c + 1] || "") ? 110 : 220 });
+          const cleanText = String(text || "").trim();
+          if (!cleanText) return;
+
+          let pickedVoice = null;
+          if (isEn) {
+            const englishVoices = voices.filter(function (voice) {
+              const loc = String(voice.lang || "").replace("_", "-").toLowerCase();
+              return loc === "en-us" || loc === "en-gb" || loc.startsWith("en-us-") || loc.startsWith("en-gb-");
+            });
+            const preferredNames = ["Samantha", "Jenny", "Aria", "Google US English"];
+            for (let p = 0; p < preferredNames.length && !pickedVoice; p++) {
+              pickedVoice = englishVoices.find(function (voice) {
+                return String(voice.name || "").toLowerCase().includes(preferredNames[p].toLowerCase());
+              }) || null;
             }
+            if (!pickedVoice) pickedVoice = englishVoices.find(function (voice) { return String(voice.lang || "").toLowerCase().replace("_", "-").startsWith("en-us"); }) || englishVoices[0] || null;
+          } else {
+            pickedVoice = voices.find(function (voice) {
+              return String(voice.lang || "").toLowerCase().replace("_", "-").includes("vi");
+            }) || null;
           }
-          if (!queue.length && String(text || "").trim()) queue.push({ text: String(text || "").trim(), pause: 220 });
-          let index = 0;
-          const speakNext = function () {
-            if (index >= queue.length) return;
-            const segment = queue[index++];
-            const isVietnamese = vietnameseMark.test(segment.text);
-            const targetLang = isVietnamese ? "vi-VN" : "en-US";
-            const targetPrefix = isVietnamese ? "vi" : "en";
-            const preferred = isVietnamese
-              ? (gender === "male" ? ["Microsoft NamMinh Online (Natural)", "vi-vn-x-gft-local", "Microsoft NamMinh"] : ["Microsoft HoaiMy Online (Natural)", "vi-vn-x-gft-network", "Microsoft HoaiMy"])
-              : (gender === "male" ? ["Microsoft Andrew Online (Natural)", "Microsoft Brian Online (Natural)", "en-us-x-tpd-local", "en-us-x-iol-local", "en-gb-x-rjs-local", "Microsoft Christopher Online (Natural)", "Google UK English Male", "Daniel"] : ["Microsoft Ava Online (Natural)", "Microsoft Aria Online (Natural)", "Google US English", "Samantha"]);
-            let pickedVoice = null;
-            for (let p = 0; p < preferred.length && !pickedVoice; p++) {
-              pickedVoice = voices.find(function (voice) {
-                const label = ((voice.name || "") + " " + (voice.voiceURI || "")).toLowerCase();
-                return label.includes(preferred[p].toLowerCase());
-              }) || null;
-            }
-            if (!pickedVoice) {
-              pickedVoice = voices.find(function (voice) {
-                const loc = String(voice.lang || "").replace("_", "-").toLowerCase();
-                const label = ((voice.name || "") + " " + (voice.voiceURI || "")).toLowerCase();
-                if (!loc.startsWith(targetPrefix + "-") && loc !== targetPrefix) return false;
-                if (gender === "male" && /female|samantha|jenny|aria|zira|eva|hoaimy/.test(label)) return false;
-                return true;
-              }) || null;
-            }
-            const utterance = new SpeechSynthesisUtterance(segment.text);
-            utterance.lang = targetLang;
-            if (pickedVoice) utterance.voice = pickedVoice;
-            if (gender === "female") {
-              utterance.pitch = 1.07;
-              utterance.rate = 1.00 * playbackRate;
-            } else {
-              const maleLabel = pickedVoice ? (((pickedVoice.name || "") + " " + (pickedVoice.voiceURI || "")).toLowerCase()) : "";
-              const separateMale = /male|nam|minh|andrew|brian|christopher|david|daniel|guy|en-us-x-tpd|en-us-x-iol|en-gb-x-rjs/.test(maleLabel);
-              utterance.pitch = separateMale ? 1.02 : 0.86;
-              utterance.rate = (separateMale ? 0.99 : 0.96) * playbackRate;
-            }
-            utterance.onend = function () { setTimeout(speakNext, segment.pause); };
-            utterance.onerror = function () { setTimeout(speakNext, segment.pause); };
+
+          if (isEn && pickedVoice) {
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.voice = pickedVoice;
+            utterance.lang = String(pickedVoice.lang || "en-US").replace("_", "-");
+            utterance.rate = 0.95;
+            utterance.pitch = 1.07;
             window.speechSynthesis.speak(utterance);
-          };
-          speakNext();
+          } else if (!isEn && pickedVoice) {
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.voice = pickedVoice;
+            utterance.lang = "vi-VN";
+            utterance.rate = 0.95;
+            utterance.pitch = gender === "male" ? 0.92 : 1.05;
+            window.speechSynthesis.speak(utterance);
+          }
         };
         const playBlob = function (blob) {
           if (!blob) return false;
@@ -4207,7 +4187,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       if (window.__henryPartnerTimer) { clearInterval(window.__henryPartnerTimer); window.__henryPartnerTimer = null; }
 
       const defaultConfig = {
-        title: "HENRY EDUTECH STUDIO — BẠCH KIM ĐẾ GIA",
+        title: "HENRY EDUTECH STUDIO",
         highlights: ["Self-Commander", "Giá trị thực chiến", "Hợp tác sinh kế"],
         externalUrl: ""
       };
@@ -4216,10 +4196,11 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (window.HenryVault && HenryVault.get) savedConfig = await HenryVault.get("session", "henry_partner_showcase_config").catch(function () { return null; });
       } catch (e) {}
       const config = Object.assign({}, defaultConfig, savedConfig && typeof savedConfig === "object" ? savedConfig : {});
+      config.title = "HENRY EDUTECH STUDIO";
       if (!Array.isArray(config.highlights) || config.highlights.length !== 3) config.highlights = defaultConfig.highlights;
 
       const scenes = [
-        { vi: "Triết lý <b>Self-Commander</b> và hệ sinh thái HENRY EDUTECH STUDIO — BẠCH KIM ĐẾ GIA.", en: "<b>Self-Commander</b> philosophy and the HENRY EDUTECH STUDIO — BẠCH KIM ĐẾ GIA ecosystem.", titleVi: "Self-Commander", titleEn: "Self-Commander", textVi: "Người học điều khiển tiến trình, đối tác điều phối cơ hội và cộng đồng cùng kiến tạo giá trị.", textEn: "Learners command their growth, partners orchestrate opportunities and communities create shared value." },
+        { vi: "Triết lý <b>Self-Commander</b> và hệ sinh thái HENRY EDUTECH STUDIO.", en: "<b>Self-Commander</b> philosophy and the HENRY EDUTECH STUDIO ecosystem.", titleVi: "Self-Commander", titleEn: "Self-Commander", textVi: "Người học điều khiển tiến trình, đối tác điều phối cơ hội và cộng đồng cùng kiến tạo giá trị.", textEn: "Learners command their growth, partners orchestrate opportunities and communities create shared value." },
         { vi: "Chuỗi giá trị đào tạo thực chiến <b>Survival 21</b> và <b>Speak is King</b>, kết nối 4 trạm công nghệ.", en: "Practical training value through <b>Survival 21</b> and <b>Speak is King</b>, connected by four technology stations.", titleVi: "Giá trị đào tạo thực chiến", titleEn: "Practical Training Value", textVi: "Survival 21 · Speak is King · 4 trạm công nghệ · Năng lực ứng dụng ngay.", textEn: "Survival 21 · Speak is King · 4 technology stations · Immediate real-world application." },
         { vi: "Mô hình vận hành kho mã <b>Pair ID</b>, nhượng quyền <b>White-label</b>, <b>Digital Satchel</b> và <b>VietQR Store</b>.", en: "Operating model: <b>Pair ID</b> code vault, <b>White-label</b>, <b>Digital Satchel</b> and <b>VietQR Store</b>.", titleVi: "Kho mã & mô hình vận hành", titleEn: "Code Vault & Operating Model", textVi: "Chuẩn hóa nhận diện, thương hiệu, tài sản số và thanh toán trong một hệ thống.", textEn: "A unified system for identity, branding, digital assets and payments." },
         { vi: "Tầm nhìn <b>STEAM Lab</b> và Robot Trợ Giảng — lộ trình hợp tác sinh kế bền vững.", en: "<b>STEAM Lab</b> and teaching robots — a sustainable partnership and livelihood roadmap.", titleVi: "STEAM Lab & Robot Trợ Giảng", titleEn: "STEAM Lab & Teaching Robots", textVi: "Phòng lab thực hành, sản phẩm STEM và vận hành giáo dục tạo động lực dài hạn.", textEn: "Hands-on labs, STEM products and education operations for long-term growth." }
@@ -4227,13 +4208,12 @@ function henryWelcomeGreetingText(name, profileArg) {
 
       host.innerHTML = `
         <section class="view"><div class="order-ready-card henry-partner-space">
-          <div class="order-ready-eyebrow">PARTNER · BẠCH KIM ĐẾ GIA</div>
+          <div class="order-ready-eyebrow" style="display:none">PARTNER</div>
           <h1 id="henryPartnerTitle">${escapeHtml(config.title)}</h1>
-          <p class="order-ready-hint">Welcome, ${escapeHtml(profile && profile.name ? profile.name : "Partner")}.</p>
+          <p class="order-ready-hint" style="display:none"></p>
           <button type="button" class="henry-partner-custom-toggle" id="henryPartnerCustomToggle" aria-label="Mở ngăn cấu hình đối tác" title="Cấu hình kịch bản">⚙</button>
           <div class="henry-partner-config" id="henryPartnerConfig" hidden>
             <div class="henry-partner-field wide"><label for="henryPartnerVideoUrl">External Video URL</label><input id="henryPartnerVideoUrl" type="url" placeholder="YouTube, Google Drive preview hoặc link .mp4" value="${escapeHtml(config.externalUrl || "")}"></div>
-            <div class="henry-partner-field wide"><label for="henryPartnerTitleInput">Tiêu đề kịch bản</label><input id="henryPartnerTitleInput" value="${escapeHtml(config.title)}"></div>
             ${[0,1,2].map(function (index) { return `<div class="henry-partner-field"><label for="henryPartnerHighlight${index}">Điểm nhấn ${index + 1}</label><input id="henryPartnerHighlight${index}" value="${escapeHtml(config.highlights[index] || "")}"></div>`; }).join("")}
             <div class="henry-partner-config-actions"><button type="button" class="henry-partner-apply" id="henryPartnerApply">Áp dụng</button><button type="button" class="henry-partner-reset" id="henryPartnerReset">Khôi phục Kịch bản Gốc</button></div>
           </div>
@@ -4261,11 +4241,41 @@ function henryWelcomeGreetingText(name, profileArg) {
         const narration = document.getElementById("henryPartnerNarration");
         if (narration) narration.innerHTML = lang === "vi" ? scenes[sceneIndex].vi : scenes[sceneIndex].en;
       }
+      function speakPartnerNarration() {
+        if (!("speechSynthesis" in window)) return;
+        const raw = lang === "vi" ? scenes[sceneIndex].vi : scenes[sceneIndex].en;
+        const text = String(raw || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+        if (!text) return;
+        const voices = window.speechSynthesis.getVoices() || [];
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        let pickedVoice = null;
+        if (lang === "en") {
+          const englishVoices = voices.filter(function (voice) {
+            const loc = String(voice.lang || "").replace("_", "-").toLowerCase();
+            return loc === "en-us" || loc === "en-gb" || loc.startsWith("en-us-") || loc.startsWith("en-gb-");
+          });
+          const preferredNames = ["Samantha", "Jenny", "Aria", "Google US English"];
+          for (let p = 0; p < preferredNames.length && !pickedVoice; p++) {
+            pickedVoice = englishVoices.find(function (voice) { return String(voice.name || "").toLowerCase().includes(preferredNames[p].toLowerCase()); }) || null;
+          }
+          if (!pickedVoice) pickedVoice = englishVoices.find(function (voice) { return String(voice.lang || "").toLowerCase().replace("_", "-").startsWith("en-us"); }) || englishVoices[0] || null;
+        } else {
+          pickedVoice = voices.find(function (voice) { return String(voice.lang || "").toLowerCase().replace("_", "-").includes("vi"); }) || null;
+        }
+        if (!pickedVoice) return;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.voice = pickedVoice;
+        utterance.lang = lang === "en" ? String(pickedVoice.lang || "en-US").replace("_", "-") : "vi-VN";
+        utterance.rate = lang === "en" ? 0.95 : 0.95;
+        utterance.pitch = 1.05;
+        window.speechSynthesis.speak(utterance);
+      }
       function showScene(index) {
         sceneIndex = (index + scenes.length) % scenes.length;
         document.querySelectorAll(".henry-partner-slide").forEach(function (slide, i) { slide.classList.toggle("active", i === sceneIndex); });
         elapsed = 0;
         updateNarration();
+        if (playing) speakPartnerNarration();
       }
       function setPlaying(value) {
         playing = value;
@@ -4292,6 +4302,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           lang = button.getAttribute("data-partner-lang") || "vi";
           document.querySelectorAll("[data-partner-lang]").forEach(function (item) { item.classList.toggle("active", item === button); });
           updateNarration();
+          if (playing) speakPartnerNarration();
         });
       });
       document.getElementById("henryPartnerProgress")?.addEventListener("click", function (event) {
@@ -4342,7 +4353,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (panel) panel.hidden = !panel.hidden;
       });
       document.getElementById("henryPartnerApply")?.addEventListener("click", function () {
-        const title = document.getElementById("henryPartnerTitleInput")?.value.trim() || defaultConfig.title;
+        const title = "HENRY EDUTECH STUDIO";
         const highlights = [0,1,2].map(function (index) { return document.getElementById("henryPartnerHighlight" + index)?.value.trim() || defaultConfig.highlights[index]; });
         const externalUrl = document.getElementById("henryPartnerVideoUrl")?.value.trim() || "";
         const nextConfig = { title: title, highlights: highlights, externalUrl: externalUrl };
@@ -6494,7 +6505,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.09</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.10</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7572,7 +7583,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.09</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.10</div>
 <script>
 (function () {
   "use strict";
@@ -7616,7 +7627,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.09.png";
+      link.download = "Henry-EduTech-QR-25.12.10.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7625,7 +7636,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.09.png";
+      link.download = "Henry-EduTech-QR-25.12.10.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7636,7 +7647,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.09-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.10-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
