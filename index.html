@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.03';
+    const CURRENT_BUILD = '25.12.02';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -102,6 +102,8 @@
     .breadcrumb { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #687386; font-size: 12px; line-height: 1.2; }
     .breadcrumb strong { display: inline-flex; align-items: center; gap: 6px; color: #202b3d; font-weight: 750; }
     .topbar-tools { display: flex; flex: 0 1 auto; align-items: center; flex-wrap: nowrap; gap: 8px; min-width: 0; }
+    .topbar > .henry-switch-role { display:inline-flex !important; visibility:visible !important; flex:0 0 auto; z-index:4; }
+    .client-glassbar .henry-switch-role { display:inline-flex !important; visibility:visible !important; flex:0 0 auto; }
     .top-status { display: flex; align-items: center; gap: 8px; color: #607087; font-size: 11px; line-height: 1.2; white-space: nowrap; }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 3px #fef3c7; }
     .content { width: min(1240px,100%); margin: 0 auto; padding: 32px 32px 56px; }
@@ -585,7 +587,6 @@
     .henry-welcome-guest-card[data-welcome-role="partner"] { --guest-color:#eab308; --guest-soft:#fefce8; --guest-ring:rgba(234,179,8,.24); }
     .henry-welcome-guest-card svg { width:22px; height:22px; flex:0 0 22px; color:var(--guest-color); }
     .henry-welcome-guest-card b { font-size:13px; letter-spacing:.08em; color:var(--guest-color); }
-    .henry-welcome-guest-card span { font-size:10px; line-height:1.45; color:#475569; }
     .henry-welcome-account { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .henry-welcome-account .order-field { margin:0; }
     .henry-welcome-account .henry-welcome-name-field { grid-column:1/-1; }
@@ -1559,8 +1560,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.03</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.03" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.02</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.02" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -4157,9 +4158,7 @@ function henryWelcomeGreetingText(name, profileArg) {
 
     const GATE_I18N = {
       en: {
-        workspace_subtitle: "STUDIO WORKSPACE",
         countdown_label: "Free Explorer",
-        role_group: "Choose guest type",
         name_label: "Display name",
         name_placeholder: "Enter display name...",
         code_label: "Activation Code / Login ID",
@@ -4169,13 +4168,10 @@ function henryWelcomeGreetingText(name, profileArg) {
         enter: "Enter",
         preparing: "Welcome Concierge is preparing your learning space...",
         show_code: "Show activation code",
-        show_password: "Show personal password",
-        voice_welcome: "Welcome to Henry EduTech."
+        show_password: "Show personal password"
       },
       vi: {
-        workspace_subtitle: "STUDIO WORKSPACE",
         countdown_label: "Khám phá tự do",
-        role_group: "Chọn nhóm khách",
         name_label: "Tên hiển thị",
         name_placeholder: "Nhập tên hiển thị...",
         code_label: "Activation Code / Login ID",
@@ -4185,8 +4181,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         enter: "Mời vào",
         preparing: "Lễ tân AI đang chuẩn bị không gian học tập...",
         show_code: "Hiện mã kích hoạt",
-        show_password: "Hiện mật khẩu",
-        voice_welcome: "Chào mừng đến với Henry EduTech."
+        show_password: "Hiện mật khẩu"
       }
     };
 
@@ -4195,22 +4190,18 @@ function henryWelcomeGreetingText(name, profileArg) {
       const dict = GATE_I18N[next];
       document.documentElement.lang = next;
       try { localStorage.setItem("henry_ui_lang", next); } catch (e) {}
-      try {
-        if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_ui_lang", next).catch(function () {});
-      } catch (e) {}
+      try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_ui_lang", next).catch(function () {}); } catch (e) {}
       document.querySelectorAll("[data-gate-i18n]").forEach(function (el) {
         const key = el.dataset.gateI18n;
-        if (key && Object.prototype.hasOwnProperty.call(dict, key)) el.textContent = dict[key];
+        if (key && dict[key] !== undefined) el.textContent = dict[key];
       });
       document.querySelectorAll("[data-gate-i18n-placeholder]").forEach(function (el) {
         const key = el.dataset.gateI18nPlaceholder;
-        if (key && Object.prototype.hasOwnProperty.call(dict, key)) el.placeholder = dict[key];
+        if (key && dict[key] !== undefined) el.placeholder = dict[key];
       });
       document.querySelectorAll("[data-pwd-eye]").forEach(function (el) {
         el.setAttribute("aria-label", el.dataset.pwdEye === "orderUnlockCode" ? dict.show_code : dict.show_password);
       });
-      const roleGroup = document.querySelector(".henry-welcome-guest-grid");
-      if (roleGroup) roleGroup.setAttribute("aria-label", dict.role_group);
     }
 
     window.HenryI18n = window.HenryI18n || {
@@ -4434,7 +4425,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub" data-gate-i18n="workspace_subtitle">STUDIO WORKSPACE</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -4442,7 +4433,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         `}
         ${welcomeGateActive ? "" : `<div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
-          <div class="henry-welcome-guest-grid" role="group" data-gate-i18n="role_group" aria-label="${isEn ? "Choose guest type" : "Chọn nhóm khách"}">
+          <div class="henry-welcome-guest-grid" role="group" aria-label="${isEn ? "Choose guest type" : "Chọn nhóm khách"}">
             <button type="button" class="henry-welcome-guest-card" data-welcome-role="student" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><b>STUDENT</b></button>
             <button type="button" class="henry-welcome-guest-card" data-welcome-role="parent" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-4 2.7-6 6-6s6 2 6 6"/><path d="M15 15c3 0 5 1.7 5 5"/></svg><b>PARENT</b></button>
             <button type="button" class="henry-welcome-guest-card" data-welcome-role="partner" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l4-4 4 4"/><path d="M12 17V3"/><path d="M12 3l3 3-3 3-3-3Z"/><path d="M5 21h14"/></svg><b>PARTNER</b></button>
@@ -6208,7 +6199,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.03</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.02</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7296,7 +7287,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.03</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.02</div>
 <script>
 (function () {
   "use strict";
@@ -7340,7 +7331,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.03.png";
+      link.download = "Henry-EduTech-QR-25.12.02.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7349,7 +7340,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.03.png";
+      link.download = "Henry-EduTech-QR-25.12.02.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7360,7 +7351,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.03-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.02-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
