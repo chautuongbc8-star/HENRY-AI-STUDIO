@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.25.07';
+    const CURRENT_BUILD = '2026.12.25.08';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1487,8 +1487,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.07</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.07" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.08</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.08" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -1549,22 +1549,41 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const playElevenLabsText = async () => {
         const key = String(keyInput.value || "").trim();
         const voiceId = getSelectedVoice();
-        if (key.length < 10) { if (status) status.textContent = "Vui lòng nhập ElevenLabs API Key hợp lệ."; return; }
         if (!voiceId) { if (status) status.textContent = "Vui lòng nhập Custom Voice ID."; customInput.hidden = false; return; }
+        const text = "Xin chào, đây là giọng đọc của bạn.";
+        const cacheKey = voiceId + "::" + text.trim();
+        const playBlob = async (blob) => {
+          if (!blob) return false;
+          const url = URL.createObjectURL(blob);
+          const audio = new Audio(url);
+          try { audio.playbackRate = Number(localStorage.getItem("henry_speaking_speed") || 1) || 1; } catch (e) {}
+          audio.onended = () => URL.revokeObjectURL(url);
+          audio.onerror = () => URL.revokeObjectURL(url);
+          await audio.play();
+          return true;
+        };
+        try {
+          if (window.HenryVault && HenryVault.get) {
+            const cached = await HenryVault.get("audio_vault", cacheKey).catch(function () { return undefined; });
+            const cachedBlob = cached && cached.blob ? cached.blob : (cached instanceof Blob ? cached : null);
+            if (await playBlob(cachedBlob).catch(function () { return false; })) {
+              if (status) status.textContent = "Đã phát giọng đọc từ Kho Âm Thanh Vàng.";
+              return;
+            }
+          }
+        } catch (e) {}
+        if (key.length < 10) { if (status) status.textContent = "Vui lòng nhập ElevenLabs API Key hợp lệ."; return; }
         if (status) status.textContent = "Đang phát giọng đọc...";
         try {
           const response = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId), {
             method: "POST",
             headers: { "Accept": "audio/mpeg", "Content-Type": "application/json", "xi-api-key": key },
-            body: JSON.stringify({ text: "Xin chào, đây là giọng đọc của bạn.", model_id: "eleven_multilingual_v2", output_format: "mp3_44100_128" })
+            body: JSON.stringify({ text: text, model_id: "eleven_multilingual_v2", output_format: "mp3_44100_128" })
           });
           if (!response.ok) throw new Error("ElevenLabs voice unavailable");
           const blob = await response.blob();
-          const url = URL.createObjectURL(blob);
-          const audio = new Audio(url);
-          audio.onended = () => URL.revokeObjectURL(url);
-          audio.onerror = () => URL.revokeObjectURL(url);
-          await audio.play();
+          if (window.HenryVault && HenryVault.set) HenryVault.set("audio_vault", cacheKey, blob).catch(function () {});
+          await playBlob(blob);
           if (status) status.textContent = "Đã phát giọng đọc thử.";
         } catch (e) {
           if (status) status.textContent = "Không phát được giọng. Kiểm tra API Key hoặc Voice ID.";
@@ -3706,7 +3725,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         const selectedVoiceId = (() => {
           try { return String(localStorage.getItem("henry_elevenlabs_voice") || localStorage.getItem("henry_elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM").trim(); } catch (e) { return "21m00Tcm4TlvDq8ikWAM"; }
         })();
-        const cacheKey = "welcome_voice_" + encodeURIComponent(isEn ? "en" : "vi") + "_" + encodeURIComponent(selectedVoiceId) + "_" + encodeURIComponent(text);
+        const cacheKey = selectedVoiceId + "::" + text.trim();
         const fallbackSpeech = function () {
           if (!("speechSynthesis" in window)) return;
           let gender = "female";
@@ -3780,6 +3799,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           try {
             const url = URL.createObjectURL(blob);
             const audio = new Audio(url);
+            try { audio.playbackRate = Number(localStorage.getItem("henry_speaking_speed") || 1) || 1; } catch (e) {}
             audio.onended = function () { URL.revokeObjectURL(url); };
             audio.onerror = function () { URL.revokeObjectURL(url); fallbackSpeech(); };
             audio.play().catch(function () { URL.revokeObjectURL(url); fallbackSpeech(); });
@@ -3787,8 +3807,9 @@ function henryWelcomeGreetingText(name, profileArg) {
           } catch (e) { return false; }
         };
         if (window.HenryVault && HenryVault.get) {
-          HenryVault.get("recordings", cacheKey).then(function (cached) {
-            if (cached && cached.blob && playBlob(cached.blob)) return;
+          HenryVault.get("audio_vault", cacheKey).then(function (cached) {
+            const cachedBlob = cached && cached.blob ? cached.blob : (cached instanceof Blob ? cached : null);
+            if (cachedBlob && playBlob(cachedBlob)) return;
             let apiKey = "";
             try { apiKey = String(localStorage.getItem("henry_elevenlabs_key") || localStorage.getItem("henry_elevenlabs_api_key") || "").trim(); } catch (e) {}
             if (!apiKey) { fallbackSpeech(); return; }
@@ -3803,7 +3824,7 @@ function henryWelcomeGreetingText(name, profileArg) {
               if (!response.ok) throw new Error("ElevenLabs voice unavailable");
               return response.blob();
             }).then(function (blob) {
-              if (HenryVault.set) HenryVault.set("recordings", cacheKey, { blob: blob, text: text, createdAt: new Date().toISOString() }).catch(function () {});
+              if (HenryVault.set) HenryVault.set("audio_vault", cacheKey, blob).catch(function () {});
               if (!playBlob(blob)) fallbackSpeech();
             }).catch(fallbackSpeech);
           }).catch(fallbackSpeech);
@@ -5730,7 +5751,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.07</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.08</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6585,8 +6606,8 @@ function henryWelcomeGreetingText(name, profileArg) {
     /* HenryVault Batch 1: headless IndexedDB core. Zero UI changes; failures are silent. */
     (function () {
       "use strict";
-      var DB_NAME = "HenryEduTechDB", DB_VERSION = 2;
-      var STORES = ["session", "notes", "lessons", "recordings", "curriculum_packs"];
+      var DB_NAME = "HenryEduTechDB", DB_VERSION = 3;
+      var STORES = ["session", "notes", "lessons", "recordings", "curriculum_packs", "audio_vault"];
       var dbPromise = null;
       function openDB() {
         if (!dbPromise) dbPromise = new Promise(function (resolve, reject) {
@@ -6782,7 +6803,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.07</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.08</div>
 <script>
 (function () {
   "use strict";
@@ -6826,7 +6847,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.07.png";
+      link.download = "Henry-EduTech-QR-25.12.08.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6835,7 +6856,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.07.png";
+      link.download = "Henry-EduTech-QR-25.12.08.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6846,13 +6867,13 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.07-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.08-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
     if (frame && /henry-dictation-app/i.test(frame.getAttribute("src") || "")) {
       var src = frame.getAttribute("src") || "";
-      frame.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "live=" + encodeURIComponent(cacheVersion);
+      frame.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "v=" + encodeURIComponent(CURRENT_BUILD);
     }
   } catch (e) {}
 })();

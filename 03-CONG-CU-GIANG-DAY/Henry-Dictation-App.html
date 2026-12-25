@@ -124,7 +124,7 @@ html.is-embedded header{display:none}
 </main>
 <script>
 "use strict";
-const CURRENT_BUILD="2026.12.25.05";
+const CURRENT_BUILD="2026.12.25.08";
 const DB_NAME="HenryEduTechDB",CUSTOM_KEY="henry_dictation_custom_lessons";
 const API_KEY="elevenlabs_api_key",VOICE_KEY="elevenlabs_voice_id",SPEED_KEY="henry_speaking_speed";
 const $=id=>document.getElementById(id);
@@ -183,11 +183,11 @@ els.scope.setAttribute("aria-pressed",String(scopeMode==="full"));els.scope.quer
 renderListeningQuiz();
 if(l&&loadedRecordingLessonId!==l.id)loadRecordingForLesson(l.id);
 }
-function openVault(store,key,value){if(window.HenryVault&&typeof window.HenryVault.set==="function")return window.HenryVault.set(store,key,value);return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(store))db.createObjectStore(store,{keyPath:"key"})};req.onsuccess=()=>{const db=req.result;const tx=db.transaction(store,"readwrite");tx.objectStore(store).put(store==="lessons"?{key:String(key),value,updatedAt:new Date().toISOString()}:{key:String(key),value,updatedAt:new Date().toISOString()});tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)};req.onerror=()=>reject(req.error)})}
-function deleteVault(store,key){if(window.HenryVault&&typeof window.HenryVault.delete==="function")return window.HenryVault.delete(store,key);return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(store)){db.close();resolve(true);return}const tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(key);tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error)}};req.onerror=()=>reject(req.error)})}
+function openVault(store,key,value){if(window.HenryVault&&typeof window.HenryVault.set==="function")return window.HenryVault.set(store,key,value);return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,3);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(store))db.createObjectStore(store,{keyPath:"key"})};req.onsuccess=()=>{const db=req.result;const tx=db.transaction(store,"readwrite");tx.objectStore(store).put(store==="lessons"?{key:String(key),value,updatedAt:new Date().toISOString()}:{key:String(key),value,updatedAt:new Date().toISOString()});tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)};req.onerror=()=>reject(req.error)})}
+function deleteVault(store,key){if(window.HenryVault&&typeof window.HenryVault.delete==="function")return window.HenryVault.delete(store,key);return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,3);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(store)){db.close();resolve(true);return}const tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(key);tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error)}};req.onerror=()=>reject(req.error)})}
 function getVault(store,key){
 if(window.HenryVault&&typeof window.HenryVault.get==="function")return window.HenryVault.get(store,key);
-return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(store)){db.close();resolve(undefined);return}const tx=db.transaction(store,"readonly");const getReq=tx.objectStore(store).get(key);getReq.onsuccess=()=>{db.close();resolve(getReq.result)};getReq.onerror=()=>{db.close();reject(getReq.error)}};req.onerror=()=>reject(req.error)});
+return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,3);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(store)){db.close();resolve(undefined);return}const tx=db.transaction(store,"readonly");const getReq=tx.objectStore(store).get(key);getReq.onsuccess=()=>{db.close();resolve(getReq.result&&getReq.result.value)};getReq.onerror=()=>{db.close();reject(getReq.error)}};req.onerror=()=>reject(req.error)});
 }
 async function loadRecordingForLesson(lessonId){
 loadedRecordingLessonId=lessonId;
@@ -217,7 +217,7 @@ function ensureSpeakingVault(){
 return new Promise((resolve,reject)=>{
 if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return}
 const req=indexedDB.open(DB_NAME,3);
-req.onupgradeneeded=()=>{const db=req.result;["session","notes","lessons","recordings","progress"].forEach(name=>{if(!db.objectStoreNames.contains(name))db.createObjectStore(name,{keyPath:"key"})})};
+req.onupgradeneeded=()=>{const db=req.result;["session","notes","lessons","recordings","progress","audio_vault"].forEach(name=>{if(!db.objectStoreNames.contains(name))db.createObjectStore(name,{keyPath:"key"})})};
 req.onsuccess=()=>resolve(req.result);
 req.onerror=()=>reject(req.error);
 });
@@ -288,18 +288,34 @@ else clearKaraoke();
 if(fullWatchdog){clearTimeout(fullWatchdog);fullWatchdog=null}
 fullWatchdog=setTimeout(()=>{advance()},watchdogMs);
 const key=elKey(),voiceId=getSharedVoice(),lang=isVi()?"vi-VN":"en-US";
-if(key&&voiceId){
-fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId),{method:"POST",headers:{Accept:"audio/mpeg","Content-Type":"application/json","xi-api-key":key},body:JSON.stringify({text,model_id:"eleven_turbo_v2_5",voice_settings:{stability:.5,similarity_boost:.75}})})
-.then(res=>res.ok?res.blob():Promise.reject(new Error("11Labs"))).then(blob=>{
+const cacheText=String(text||"").trim(),cacheKey=voiceId+"::"+cacheText;
+const requestEleven=()=>{
+if(!key||!voiceId){fallbackSpeech();return}
+fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId),{
+method:"POST",
+headers:{Accept:"audio/mpeg","Content-Type":"application/json","xi-api-key":key},
+body:JSON.stringify({text:modelText,model_id:"eleven_turbo_v2_5",voice_settings:{stability:.5,similarity_boost:.75}})
+}).then(res=>res.ok?res.blob():Promise.reject(new Error("11Labs"))).then(blob=>{
 if(isFull&&runId!==fullRun)return;
+openVault("audio_vault",cacheKey,blob).catch(()=>{});
 const url=URL.createObjectURL(blob),audio=new Audio(url);activeAudio=audio;audio.playbackRate=getSpeed();
 audio.onended=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
 audio.onerror=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
 return audio.play();
 }).catch(()=>fallbackSpeech());
-return;
+};
+const modelText=cacheText;
+getVault("audio_vault",cacheKey).then(cached=>{
+const cachedBlob=cached&&cached.blob?cached.blob:cached;
+if(cachedBlob&&(typeof cachedBlob.arrayBuffer==="function"||cachedBlob instanceof Blob)){
+if(isFull&&runId!==fullRun)return;
+const url=URL.createObjectURL(cachedBlob),audio=new Audio(url);activeAudio=audio;audio.playbackRate=getSpeed();
+audio.onended=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
+audio.onerror=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
+return audio.play().catch(()=>{activeAudio=null;URL.revokeObjectURL(url);fallbackSpeech()});
 }
-fallbackSpeech();
+requestEleven();
+}).catch(requestEleven);
 function fallbackSpeech(){
 if(isFull&&runId!==fullRun)return;
 const gender=getFallbackGender();
