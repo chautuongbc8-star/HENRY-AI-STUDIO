@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.15';
+    const CURRENT_BUILD = '25.12.16';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1544,8 +1544,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.15</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.15" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.16</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.16" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6007,7 +6007,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.15</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.16</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6735,6 +6735,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       var dictPin = document.getElementById("henryDictPin");
       var currentDictionaryEntry = null;
       var dictSpeechLocale = "en-US";
+      var miniCardAudioCache = new Map();
 
       function switchNoteMode(mode) {
         var isDict = mode === "dict";
@@ -6756,22 +6757,92 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (flashcard) flashcard.classList.toggle("flipped");
       });
       if (dictSpeak) {
-        dictSpeak.textContent = "🔊 EN-US";
-        dictSpeak.addEventListener("click", function () {
-          if (!("speechSynthesis" in window) || !currentDictionaryEntry) { dictSpeechLocale = dictSpeechLocale === "en-US" ? "en-GB" : "en-US"; dictSpeak.textContent = "🔊 " + dictSpeechLocale; return; }
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-          var utter = new SpeechSynthesisUtterance(currentDictionaryEntry.word);
-          utter.lang = dictSpeechLocale;
-          var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-          var exact = voices.find(function (v) { return String(v.lang || "").toLowerCase() === dictSpeechLocale.toLowerCase(); });
-          var fallback = voices.find(function (v) { return String(v.lang || "").toLowerCase().indexOf(dictSpeechLocale.split("-")[0].toLowerCase()) === 0; });
-          if (exact) utter.voice = exact;
-          else if (fallback) utter.voice = fallback;
-          utter.rate = .88;
-          window.speechSynthesis.speak(utter);
-          dictSpeechLocale = dictSpeechLocale === "en-US" ? "en-GB" : "en-US";
-          dictSpeak.textContent = "🔊 " + dictSpeechLocale;
-        });
+        dictSpeak.textContent = "🔊";
+        dictSpeak.addEventListener("click", function () { playMiniCardWord(); });
+      }
+
+      function playBrowserEnglishFallback(word) {
+        if (!("speechSynthesis" in window)) return;
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        var utter = new SpeechSynthesisUtterance(word);
+        utter.lang = dictSpeechLocale;
+        var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        var exact = voices.find(function (v) { return String(v.lang || "").toLowerCase() === dictSpeechLocale.toLowerCase(); });
+        var fallback = voices.find(function (v) { return String(v.lang || "").toLowerCase().indexOf("en") === 0; });
+        if (exact) utter.voice = exact;
+        else if (fallback) utter.voice = fallback;
+        utter.rate = .88;
+        window.speechSynthesis.speak(utter);
+        dictSpeechLocale = dictSpeechLocale === "en-US" ? "en-GB" : "en-US";
+      }
+      function playMiniCardBlob(blob) {
+        if (!blob) return false;
+        try {
+          var url = URL.createObjectURL(blob);
+          var audio = new Audio(url);
+          audio.onended = function () { try { URL.revokeObjectURL(url); } catch (e) {} };
+          audio.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} playBrowserEnglishFallback(currentDictionaryEntry.word); };
+          audio.play().catch(function () { try { URL.revokeObjectURL(url); } catch (e) {} playBrowserEnglishFallback(currentDictionaryEntry.word); });
+          return true;
+        } catch (e) { return false; }
+      }
+      async function playMiniCardWord() {
+        if (!currentDictionaryEntry) { if (dictStatus) dictStatus.textContent = "Hãy tra một từ trước khi phát âm."; return; }
+        var word = String(currentDictionaryEntry.word || "").trim();
+        if (!word) return;
+        var localVoice = "";
+        var localVoiceId = "";
+        var localKey = "";
+        try { localKey = String(localStorage.getItem("henry_elevenlabs_key") || localStorage.getItem("henry_elevenlabs_api_key") || "").trim(); } catch (e) {}
+        try { localVoiceId = String(localStorage.getItem("henry_elevenlabs_voice") || localStorage.getItem("henry_elevenlabs_voice_id") || "").trim(); } catch (e) {}
+        var apiKey = localKey;
+        var voiceId = localVoiceId;
+        if (window.HenryVault && HenryVault.get) {
+          try {
+            var vaultValues = await Promise.all([
+              HenryVault.get("session", "henry_elevenlabs_key").catch(function () { return null; }),
+              HenryVault.get("session", "henry_elevenlabs_voice").catch(function () { return null; }),
+              HenryVault.get("session", "henry_11labs_active_voice_id").catch(function () { return null; })
+            ]);
+            if (!apiKey) apiKey = vaultValues[0] ? String(vaultValues[0]).trim() : "";
+            if (!voiceId) voiceId = vaultValues[1] ? String(vaultValues[1]).trim() : "";
+            if (!voiceId) voiceId = vaultValues[2] ? String(vaultValues[2]).trim() : "";
+          } catch (e) {}
+        }
+        voiceId = voiceId || "21m00Tcm4TlvDq8ikWAM";
+        var cacheKey = "henry_minicard_11labs::" + voiceId + "::" + word.toLowerCase();
+        var memoryBlob = miniCardAudioCache.get(cacheKey);
+        if (memoryBlob) { if (dictStatus) dictStatus.textContent = "Đang phát bằng 11Labs (cache phiên)."; playMiniCardBlob(memoryBlob); return; }
+        if (window.HenryVault && HenryVault.get) {
+          try {
+            var cached = await HenryVault.get("audio_vault", cacheKey);
+            var cachedBlob = cached && cached.blob ? cached.blob : (cached instanceof Blob ? cached : null);
+            if (cachedBlob) {
+              miniCardAudioCache.set(cacheKey, cachedBlob);
+              if (dictStatus) dictStatus.textContent = "Đang phát bằng 11Labs (cache audio).";
+              playMiniCardBlob(cachedBlob);
+              return;
+            }
+          } catch (e) {}
+        }
+        if (!apiKey) { if (dictStatus) dictStatus.textContent = "Chưa có 11Labs Key — phát bằng giọng trình duyệt."; playBrowserEnglishFallback(word); return; }
+        if (dictStatus) dictStatus.textContent = "Đang tạo giọng 11Labs...";
+        try {
+          var response = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId), {
+            method: "POST",
+            headers: { "Accept": "audio/mpeg", "Content-Type": "application/json", "xi-api-key": apiKey },
+            body: JSON.stringify({ text: word, model_id: "eleven_multilingual_v2", output_format: "mp3_44100_128" })
+          });
+          if (!response.ok) throw new Error("ElevenLabs voice unavailable");
+          var blob = await response.blob();
+          miniCardAudioCache.set(cacheKey, blob);
+          if (window.HenryVault && HenryVault.set) HenryVault.set("audio_vault", cacheKey, blob).catch(function () {});
+          if (dictStatus) dictStatus.textContent = "Đang phát bằng 11Labs.";
+          if (!playMiniCardBlob(blob)) playBrowserEnglishFallback(word);
+        } catch (e) {
+          if (dictStatus) dictStatus.textContent = "11Labs không khả dụng — phát bằng giọng trình duyệt.";
+          playBrowserEnglishFallback(word);
+        }
       }
 
       function normalizeDictionaryWord(value) {
@@ -7252,7 +7323,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.15</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.16</div>
 <script>
 (function () {
   "use strict";
@@ -7296,7 +7367,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.15.png";
+      link.download = "Henry-EduTech-QR-25.12.16.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7305,7 +7376,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.15.png";
+      link.download = "Henry-EduTech-QR-25.12.16.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7316,7 +7387,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.15-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.16-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
