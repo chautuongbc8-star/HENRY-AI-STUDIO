@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.10';
+    const CURRENT_BUILD = '25.12.11';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -845,6 +845,9 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:var(
 #henry-language-toggle,.henry-language-toggle{height:30px!important;min-height:30px!important;border-radius:999px!important;font-size:12px!important}
 #elevenLabsPillActive,#elevenLabsPillActiveClient{display:none!important;width:0!important;height:0!important}
 #elevenLabsPill.is-active #elevenLabsPillActive,#elevenLabsPillClient.is-active #elevenLabsPillActiveClient{display:none!important}
+#audienceGroupBadge{display:none!important;position:static!important;width:0!important;min-width:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;visibility:hidden!important}
+.topbar #elevenLabsPill,.topbar #elevenLabsPillClient{position:static!important;margin-left:0!important;margin-right:0!important;left:auto!important;right:auto!important;transform:none!important;box-shadow:none!important}
+.topbar #elevenLabsPill::before,.topbar #elevenLabsPill::after,.topbar #elevenLabsPillClient::before,.topbar #elevenLabsPillClient::after{display:none!important;content:none!important}
 #elevenLabsModal{position:fixed;inset:0;z-index:10030;display:none;align-items:center;justify-content:center;padding:16px;background:#11182766;backdrop-filter:blur(3px)}
 #elevenLabsModal.is-open{display:flex}
 .elevenlabs-card{position:relative;z-index:10031;width:min(420px,calc(100vw - 32px));max-height:min(680px,calc(100dvh - 32px));overflow-y:auto;padding:18px;border:1px solid #a7f3d0;border-top:4px solid #059669;border-radius:16px;background:#fff;box-shadow:0 18px 44px #11182740}
@@ -1614,8 +1617,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.10</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.10" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.11</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.11" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6505,7 +6508,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.10</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.11</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7583,7 +7586,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.10</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.11</div>
 <script>
 (function () {
   "use strict";
@@ -7627,7 +7630,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.10.png";
+      link.download = "Henry-EduTech-QR-25.12.11.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7636,7 +7639,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.10.png";
+      link.download = "Henry-EduTech-QR-25.12.11.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7647,7 +7650,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.10-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.11-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
