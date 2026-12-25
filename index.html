@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.25.08';
+    const CURRENT_BUILD = '2026.12.25.09';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -779,6 +779,17 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:var(
 #elevenLabsSave{border:1px solid #059669;background:#059669;color:#fff}
 #elevenLabsClose{border:1px solid #cbd5e1;background:#fff;color:#475569}
 .elevenlabs-status{min-height:18px;margin:8px 0 0;color:#64748b;font-size:11px;line-height:1.5}
+.elevenlabs-audio-vault{margin:10px 0 0}
+.elevenlabs-vault-title{margin:0 0 6px;color:#334155;font-size:12px;font-weight:800}
+.elevenlabs-vault-list{max-height:180px;overflow-y:auto;display:grid;gap:6px;padding-right:2px}
+.elevenlabs-vault-empty{margin:0;color:#94a3b8;font-size:11px;line-height:1.5}
+.elevenlabs-vault-row{display:grid;gap:6px;padding:8px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+.elevenlabs-vault-info{min-width:0}
+.elevenlabs-vault-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0f172a;font-size:12px;font-weight:800}
+.elevenlabs-vault-voice{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#64748b;font-size:11px}
+.elevenlabs-vault-actions{display:flex;gap:6px}
+.elevenlabs-vault-actions button{min-height:32px;padding:0 8px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:850;cursor:pointer}
+.elevenlabs-vault-actions button:last-child{border-color:#cbd5e1;background:#fff;color:#475569}
 @media(max-width:768px){#elevenLabsPill,#elevenLabsPillClient{height:30px;min-height:30px;padding:0 8px;font-size:12px}.henry-student-back-btn{height:30px!important;min-height:30px!important}.elevenlabs-card{padding:14px}}
 body.clean-client-view .sidebar{background:linear-gradient(180deg,var(--brand-deep),var(--brand-main))!important}
 body .order-brand{background:var(--brand-deep)!important}
@@ -1439,6 +1450,10 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     <label><input type="radio" name="fallbackGender" value="male"> Nam (Trầm ấm)</label>
   </fieldset>
   <p class="elevenlabs-status" id="elevenLabsStatus" aria-live="polite"></p>
+  <div class="elevenlabs-audio-vault" id="elevenLabsAudioVault">
+    <h4 class="elevenlabs-vault-title">Kho Âm Thanh 11Labs Đã Tạo (Tải gửi học viên)</h4>
+    <div class="elevenlabs-vault-list" id="elevenLabsVaultList" role="region" aria-label="Kho Âm Thanh 11Labs"></div>
+  </div>
   <div class="elevenlabs-actions">
     <button type="button" id="elevenLabsTest">Nghe thử</button>
     <button type="button" id="elevenLabsSave">Lưu</button>
@@ -1487,8 +1502,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.08</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.08" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.09</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.09" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -1501,6 +1516,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const keyInput = document.getElementById("elevenLabsKey");
       const customInput = document.getElementById("elevenLabsCustomVoice");
       const status = document.getElementById("elevenLabsStatus");
+      const vaultList = document.getElementById("elevenLabsVaultList");
       const pillButtons = [document.getElementById("elevenLabsPill"), document.getElementById("elevenLabsPillClient")].filter(Boolean);
       const getKey = () => {
         try { return String(localStorage.getItem("henry_elevenlabs_key") || localStorage.getItem("henry_elevenlabs_api_key") || "").trim(); } catch (e) { return ""; }
@@ -1511,6 +1527,95 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const syncPills = () => {
         const active = getKey().length >= 10;
         pillButtons.forEach(function (pill) { pill.classList.toggle("is-active", active); });
+      };
+      const cleanDownloadName = (value) => {
+        let name = String(value || "11Labs").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+        name = name.replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/-+/g, "-").toUpperCase();
+        return (name.slice(0, 80) || "11LABS") + "-11Labs.mp3";
+      };
+      const unwrapVaultRecord = (row) => {
+        if (!row) return null;
+        const value = row.value !== undefined ? row.value : row;
+        const meta = value && typeof value === "object" && !(value instanceof Blob) ? value : row;
+        let blob = value instanceof Blob ? value : null;
+        if (!blob && meta && meta.blob instanceof Blob) blob = meta.blob;
+        if (!blob && meta && meta.audioBlob instanceof Blob) blob = meta.audioBlob;
+        if (!blob && meta && meta.data instanceof Blob) blob = meta.data;
+        if (!blob) return null;
+        const text = String(meta.text || meta.lessonText || "").trim();
+        const title = String(meta.title || meta.lessonTitle || meta.name || text.slice(0, 40) || "Bai giang 11Labs").trim();
+        const voiceLabel = String(meta.voiceLabel || meta.voiceName || meta.voice_label || "").trim();
+        const voiceId = String(meta.voiceId || meta.voice_id || meta.voice || "").trim();
+        return { blob: blob, title: title, voiceLabel: voiceLabel || voiceId || "11Labs", voiceId: voiceId, key: String(row.key || meta.key || ""), updatedAt: row.updatedAt || meta.updatedAt || "" };
+      };
+      const readVaultRecords = async () => {
+        if (window.HenryVault && HenryVault.getAll) {
+          try { return await HenryVault.getAll("audio_vault"); } catch (e) { return []; }
+        }
+        return new Promise(function (resolve) {
+          if (!window.indexedDB) { resolve([]); return; }
+          const req = window.indexedDB.open("HenryEduTechDB", 3);
+          req.onsuccess = function () {
+            const db = req.result;
+            try {
+              const tx = db.transaction("audio_vault", "readonly");
+              const getAll = tx.objectStore("audio_vault").getAll();
+              getAll.onsuccess = function () { resolve(getAll.result || []); db.close(); };
+              getAll.onerror = function () { resolve([]); db.close(); };
+            } catch (e) { resolve([]); db.close(); }
+          };
+          req.onerror = function () { resolve([]); };
+        });
+      };
+      const renderAudioVault = async () => {
+        if (!vaultList) return;
+        vaultList.innerHTML = '<p class="elevenlabs-vault-empty">Đang tải kho âm thanh...</p>';
+        const rows = await readVaultRecords();
+        const records = (rows || []).map(unwrapVaultRecord).filter(Boolean).sort(function (a, b) {
+          return String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
+        });
+        if (!records.length) {
+          vaultList.innerHTML = '<p class="elevenlabs-vault-empty">Chưa có bản ghi âm thanh trong kho 11Labs.</p>';
+          return;
+        }
+        vaultList.textContent = "";
+        records.forEach(function (record) {
+          const row = document.createElement("div");
+          row.className = "elevenlabs-vault-row";
+          const info = document.createElement("div");
+          info.className = "elevenlabs-vault-info";
+          const name = document.createElement("span");
+          name.className = "elevenlabs-vault-name";
+          name.textContent = record.title;
+          name.title = record.title;
+          const voice = document.createElement("span");
+          voice.className = "elevenlabs-vault-voice";
+          voice.textContent = record.voiceLabel;
+          voice.title = record.voiceLabel;
+          info.appendChild(name); info.appendChild(voice);
+          const actions = document.createElement("div");
+          actions.className = "elevenlabs-vault-actions";
+          const listen = document.createElement("button");
+          listen.type = "button"; listen.textContent = "▶ Nghe";
+          listen.addEventListener("click", async function () {
+            const url = URL.createObjectURL(record.blob);
+            const audio = new Audio(url);
+            audio.onended = function () { URL.revokeObjectURL(url); };
+            audio.onerror = function () { URL.revokeObjectURL(url); };
+            try { await audio.play(); } catch (e) { URL.revokeObjectURL(url); if (status) status.textContent = "Không thể phát Audio Blob."; }
+          });
+          const download = document.createElement("button");
+          download.type = "button"; download.textContent = "⬇️ Tải .mp3";
+          download.addEventListener("click", function () {
+            const url = URL.createObjectURL(record.blob);
+            const link = document.createElement("a");
+            link.href = url; link.download = cleanDownloadName(record.title);
+            document.body.appendChild(link); link.click(); link.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          });
+          actions.appendChild(listen); actions.appendChild(download);
+          row.appendChild(info); row.appendChild(actions); vaultList.appendChild(row);
+        });
       };
       const openModal = () => {
         if (!modal) return;
@@ -1536,6 +1641,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         }
         if (status) status.textContent = "";
         modal.classList.add("is-open");
+        renderAudioVault();
         try { keyInput.focus(); } catch (e) {}
       };
       const closeModal = () => {
@@ -1625,6 +1731,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         if (status) status.textContent = "Đã lưu giọng đọc yêu thích.";
       });
       syncPills();
+      window.henryRefreshElevenLabsAudioVault = renderAudioVault;
     })();
 
     window.henryBroadcastElevenLabsSettings = function (frame) {
@@ -1659,6 +1766,11 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       }
     };
     window.addEventListener("message", function (event) {
+      if (event && event.data && event.data.type === "HENRY_AUDIO_VAULT_UPDATED") {
+        try {
+          if (window.henryRefreshElevenLabsAudioVault) window.henryRefreshElevenLabsAudioVault();
+        } catch (e) {}
+      }
       if (event && event.data && event.data.type === "HENRY_REQUEST_ELEVENLABS_SETTINGS") {
         try { window.henryBroadcastElevenLabsSettings(event.source && event.source.frameElement ? event.source.frameElement : null); } catch (e) {}
       }
@@ -5751,7 +5863,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.08</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.09</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6803,7 +6915,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.08</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.09</div>
 <script>
 (function () {
   "use strict";
@@ -6847,7 +6959,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.08.png";
+      link.download = "Henry-EduTech-QR-25.12.09.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6856,7 +6968,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.08.png";
+      link.download = "Henry-EduTech-QR-25.12.09.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6867,7 +6979,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.08-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.09-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
