@@ -607,28 +607,33 @@
     .henry-switch-role { flex:0 0 auto; padding:0 12px; border:1px solid #f59e0b; background:#fff7ed; color:#92400e; font-size:11px; font-weight:900; cursor:pointer; }
     .henry-switch-role:hover { background:#fef3c7; }
     .henry-role-badge { max-width:190px; padding:0 10px; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46; overflow:hidden; text-overflow:ellipsis; font-size:9.5px; font-weight:850; }
-    .henry-partner-space { display:grid; gap:12px; }
-    .henry-partner-shell { display:grid; gap:10px; }
-    .henry-partner-stage { position:relative; aspect-ratio:16/9; width:min(100%,960px); max-height:54vh; margin:auto; overflow:hidden; border:1px solid #facc15; border-radius:16px; background:radial-gradient(circle at 76% 18%,rgba(245,158,11,.20),transparent 28%),linear-gradient(145deg,#064e3b,#0f172a 72%); box-shadow:0 18px 44px #064e3b22; color:#fff; }
+    .henry-partner-space { position:relative; display:grid; gap:12px; width:100%; max-width:1040px; margin:0 auto; padding:18px; border:1px solid #d97706 !important; border-radius:18px !important; background:linear-gradient(180deg,#fffbeb 0%,#fefce8 60%,#ffffff 100%) !important; box-shadow:0 16px 38px rgba(146,64,14,.10) !important; overflow:hidden; }
+    .henry-partner-space::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(420px 180px at 82% 0%,rgba(245,158,11,.14),transparent 65%); }
+    .henry-partner-space > * { position:relative; z-index:1; }
+    .henry-partner-space .order-ready-eyebrow { color:#b45309; }
+    .henry-partner-space h1 { max-width:calc(100% - 54px); color:#064e3b; font-family:"Playfair Display",Georgia,serif; font-size:clamp(19px,3vw,30px); line-height:1.15; }
+    .henry-partner-space .order-ready-hint { margin:0; color:#7c6f53; font-size:11px; }
+    .henry-partner-shell { display:grid; gap:8px; }
+    .henry-partner-stage { position:relative; aspect-ratio:16/9; width:min(100%,960px); max-height:54vh; margin:auto; overflow:hidden; border:1.5px solid #d97706; border-radius:14px; background:radial-gradient(circle at 76% 18%,rgba(245,158,11,.20),transparent 28%),linear-gradient(145deg,#064e3b,#0f172a 72%); box-shadow:0 14px 34px rgba(6,78,59,.18); color:#fff; }
     .henry-partner-slide { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:clamp(18px,5vw,54px); opacity:0; transform:translateX(18px); transition:opacity .55s ease,transform .55s ease; }
     .henry-partner-slide.active { opacity:1; transform:translateX(0); }
     .henry-partner-slide .scene-no { color:#fcd34d; font-size:clamp(9px,1.4vw,12px); font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
     .henry-partner-slide h2 { max-width:82%; margin:10px 0 8px; color:#fff7cc; font-family:"Playfair Display",Georgia,serif; font-size:clamp(18px,3.2vw,38px); line-height:1.12; }
     .henry-partner-slide p { max-width:82%; margin:0; color:#e2e8f0; font-size:clamp(11px,1.6vw,16px); line-height:1.58; }
     .henry-partner-controls { display:flex; align-items:center; gap:8px; width:min(100%,960px); margin:0 auto; }
-    .henry-partner-play { min-width:92px; padding:8px 12px; border:1px solid #d97706; border-radius:999px; background:#fff7ed; color:#92400e; font-size:11px; font-weight:900; }
-    .henry-partner-progress { position:relative; flex:1; height:7px; overflow:hidden; border-radius:999px; background:#e2e8f0; cursor:pointer; }
+    .henry-partner-play { min-width:92px; min-height:34px; padding:7px 12px; border:1px solid #d97706; border-radius:999px; background:#fff7ed; color:#92400e; font-size:11px; font-weight:900; }
+    .henry-partner-progress { position:relative; flex:1; height:7px; overflow:hidden; border:1px solid rgba(217,119,6,.18); border-radius:999px; background:#fffdf3; cursor:pointer; }
     .henry-partner-progress-fill { width:0; height:100%; border-radius:999px; background:linear-gradient(90deg,#059669,#f59e0b); transition:width .35s linear; }
     .henry-partner-language { display:flex; gap:3px; padding:3px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; }
     .henry-partner-language button { min-width:40px; padding:6px 8px; border:0; border-radius:999px; background:transparent; color:#64748b; font-size:10px; font-weight:900; }
     .henry-partner-language button.active { background:#064e3b; color:#fff; }
-    .henry-partner-narration { width:min(100%,960px); min-height:48px; margin:0 auto; padding:10px 12px; border-left:3px solid #f59e0b; border-radius:8px; background:#fffaf0; color:#334155; font-size:11px; line-height:1.55; }
-    .henry-partner-highlights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-    .henry-partner-highlight { min-height:92px; padding:13px; border:1px solid #fde68a; border-radius:14px; background:#fffef5; color:#334155; }
-    .henry-partner-highlight b { display:block; margin-bottom:7px; color:#92400e; }
-    .henry-partner-highlight span { display:block; font-size:11px; line-height:1.55; }
-    .henry-partner-custom-toggle { justify-self:start; padding:8px 11px; border:1px solid #a7f3d0; border-radius:999px; background:#fff; color:#065f46; font-size:10px; font-weight:900; }
-    .henry-partner-config { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:10px; width:min(100%,960px); margin:0 auto; padding:14px; border:1px solid #dbe4df; border-radius:14px; background:#f8fafc; }
+    .henry-partner-narration { width:min(100%,960px); min-height:44px; margin:0 auto; padding:9px 12px; border:1px solid #fde68a; border-left:3px solid #d97706; border-radius:8px; background:rgba(255,255,255,.78); color:#334155; font-size:11px; line-height:1.55; }
+    .henry-partner-highlights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:min(100%,960px); gap:10px; margin:0 auto; }
+    .henry-partner-highlight { min-height:82px; padding:12px; border:1px solid #d97706; border-radius:12px; background:rgba(255,255,255,.82); color:#334155; box-shadow:0 8px 20px rgba(146,64,14,.06); }
+    .henry-partner-highlight b { display:block; margin-bottom:6px; color:#92400e; font-size:12px; }
+    .henry-partner-highlight span { display:block; font-size:10.5px; line-height:1.5; }
+    .henry-partner-custom-toggle { position:absolute; top:14px; right:14px; z-index:3; display:grid; width:34px; height:34px; place-items:center; padding:0; border:1px solid #d97706; border-radius:50%; background:rgba(255,255,255,.92); color:#92400e; font-size:15px; line-height:1; box-shadow:0 5px 14px rgba(146,64,14,.10); }
+    .henry-partner-config { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:10px; width:min(100%,960px); margin:0 auto; padding:14px; border:1px solid #d97706; border-radius:12px; background:rgba(255,255,255,.88); }
     .henry-partner-config[hidden] { display:none; }
     .henry-partner-field { grid-column:span 4; }
     .henry-partner-field.wide { grid-column:span 12; }
@@ -648,9 +653,16 @@
       .henry-welcome-account .henry-welcome-name-field { grid-column:auto; }
       .henry-explorer-countdown { top:4px; }
       .henry-role-badge { max-width:138px; }
-      .henry-partner-highlights { grid-template-columns:1fr; }
+      .henry-partner-space { gap:9px; padding:12px 10px; border-radius:14px !important; }
+      .henry-partner-space h1 { max-width:calc(100% - 48px); font-size:18px; }
+      .henry-partner-highlights { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+      .henry-partner-highlight { min-height:76px; padding:8px 6px; border-radius:9px; text-align:center; }
+      .henry-partner-highlight b { font-size:10px; }
+      .henry-partner-highlight span { font-size:8.5px; line-height:1.35; }
       .henry-partner-stage { max-height:none; }
-      .henry-partner-slide { padding:14px 18px; }
+      .henry-partner-stage { border-radius:10px; }
+      .henry-partner-slide { padding:10px 14px; }
+      .henry-partner-slide .scene-no { font-size:8px; }
       .henry-partner-slide h2 { max-width:94%; }
       .henry-partner-slide p { max-width:94%; }
       .henry-partner-controls { flex-wrap:wrap; }
@@ -4217,7 +4229,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           <div class="order-ready-eyebrow">PARTNER · BẠCH KIM ĐẾ GIA</div>
           <h1 id="henryPartnerTitle">${escapeHtml(config.title)}</h1>
           <p class="order-ready-hint">Welcome, ${escapeHtml(profile && profile.name ? profile.name : "Partner")}.</p>
-          <button type="button" class="henry-partner-custom-toggle" id="henryPartnerCustomToggle">⚙️ Tùy chỉnh Video / Kịch bản</button>
+          <button type="button" class="henry-partner-custom-toggle" id="henryPartnerCustomToggle" aria-label="Mở ngăn cấu hình đối tác" title="Cấu hình kịch bản">⚙</button>
           <div class="henry-partner-config" id="henryPartnerConfig" hidden>
             <div class="henry-partner-field wide"><label for="henryPartnerVideoUrl">External Video URL</label><input id="henryPartnerVideoUrl" type="url" placeholder="YouTube, Google Drive preview hoặc link .mp4" value="${escapeHtml(config.externalUrl || "")}"></div>
             <div class="henry-partner-field wide"><label for="henryPartnerTitleInput">Tiêu đề kịch bản</label><input id="henryPartnerTitleInput" value="${escapeHtml(config.title)}"></div>
