@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.02';
+    const CURRENT_BUILD = '25.12.03';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -578,11 +578,12 @@
     .henry-welcome-profile-preview { margin:-2px 0 10px; padding:5px 10px; border:1px solid rgba(6,95,70,0.14); border-radius:999px; background:rgba(236,253,245,0.85); color:#065f46; font-size:12px; font-weight:700; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .henry-welcome-profile-preview[hidden] { display:none !important; }
     .henry-welcome-guest-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0 14px; }
-    .henry-welcome-guest-card { min-height:112px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:8px; padding:13px 12px; border:1.5px solid var(--guest-color); border-radius:16px; color:#0f172a; background:linear-gradient(145deg,var(--guest-soft),#ffffff 78%); text-align:left; box-shadow:0 8px 22px -16px var(--guest-color); }
+    .henry-welcome-guest-card { min-height:82px; display:flex; align-items:center; justify-content:center; gap:9px; padding:12px; border:1.5px solid var(--guest-color); border-radius:16px; color:#0f172a; background:linear-gradient(145deg,var(--guest-soft),#ffffff 78%); text-align:center; box-shadow:0 8px 22px -16px var(--guest-color); }
     .henry-welcome-guest-card.is-selected { box-shadow:0 0 0 3px var(--guest-ring),0 12px 24px -14px var(--guest-color); transform:translateY(-1px); }
     .henry-welcome-guest-card[data-welcome-role="student"] { --guest-color:#f97316; --guest-soft:#fff7ed; --guest-ring:rgba(249,115,22,.22); }
     .henry-welcome-guest-card[data-welcome-role="parent"] { --guest-color:#00b14f; --guest-soft:#ecfdf5; --guest-ring:rgba(0,177,79,.22); }
     .henry-welcome-guest-card[data-welcome-role="partner"] { --guest-color:#eab308; --guest-soft:#fefce8; --guest-ring:rgba(234,179,8,.24); }
+    .henry-welcome-guest-card svg { width:22px; height:22px; flex:0 0 22px; color:var(--guest-color); }
     .henry-welcome-guest-card b { font-size:13px; letter-spacing:.08em; color:var(--guest-color); }
     .henry-welcome-guest-card span { font-size:10px; line-height:1.45; color:#475569; }
     .henry-welcome-account { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -1344,7 +1345,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
 
     <div class="henry-explorer-countdown" id="henryExplorerCountdown" role="timer" aria-live="polite">
-      <span class="lang-vi">Khám phá tự do</span><span class="lang-en">Free Explorer</span>
+      <span data-gate-i18n="countdown_label">Khám phá tự do</span>
       <strong id="henryExplorerCountdownTime">30:00</strong>
     </div>
     <div class="workspace">
@@ -1558,8 +1559,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.02</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.02" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.03</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.03" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -4153,6 +4154,69 @@ function henryWelcomeGreetingText(name, profileArg) {
       const label = role ? `[${String(role).toUpperCase()} | ${pairId || "Pair Code"} • BKNB]` : "[Role | Pair Code • BKNB]";
       ["henryRoleBadge","henryTopRoleBadge"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = label; });
     }
+
+    const GATE_I18N = {
+      en: {
+        workspace_subtitle: "STUDIO WORKSPACE",
+        countdown_label: "Free Explorer",
+        role_group: "Choose guest type",
+        name_label: "Display name",
+        name_placeholder: "Enter display name...",
+        code_label: "Activation Code / Login ID",
+        password_label: "Personal password",
+        password_placeholder: "••••••••",
+        forgot_password: "Forgot password? Use Master Key",
+        enter: "Enter",
+        preparing: "Welcome Concierge is preparing your learning space...",
+        show_code: "Show activation code",
+        show_password: "Show personal password",
+        voice_welcome: "Welcome to Henry EduTech."
+      },
+      vi: {
+        workspace_subtitle: "STUDIO WORKSPACE",
+        countdown_label: "Khám phá tự do",
+        role_group: "Chọn nhóm khách",
+        name_label: "Tên hiển thị",
+        name_placeholder: "Nhập tên hiển thị...",
+        code_label: "Activation Code / Login ID",
+        password_label: "Mật khẩu cá nhân",
+        password_placeholder: "••••••••",
+        forgot_password: "Quên mật khẩu? Dùng Master Key",
+        enter: "Mời vào",
+        preparing: "Lễ tân AI đang chuẩn bị không gian học tập...",
+        show_code: "Hiện mã kích hoạt",
+        show_password: "Hiện mật khẩu",
+        voice_welcome: "Chào mừng đến với Henry EduTech."
+      }
+    };
+
+    function henryApplyGateLanguage(lang) {
+      const next = lang === "en" ? "en" : "vi";
+      const dict = GATE_I18N[next];
+      document.documentElement.lang = next;
+      try { localStorage.setItem("henry_ui_lang", next); } catch (e) {}
+      try {
+        if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_ui_lang", next).catch(function () {});
+      } catch (e) {}
+      document.querySelectorAll("[data-gate-i18n]").forEach(function (el) {
+        const key = el.dataset.gateI18n;
+        if (key && Object.prototype.hasOwnProperty.call(dict, key)) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-gate-i18n-placeholder]").forEach(function (el) {
+        const key = el.dataset.gateI18nPlaceholder;
+        if (key && Object.prototype.hasOwnProperty.call(dict, key)) el.placeholder = dict[key];
+      });
+      document.querySelectorAll("[data-pwd-eye]").forEach(function (el) {
+        el.setAttribute("aria-label", el.dataset.pwdEye === "orderUnlockCode" ? dict.show_code : dict.show_password);
+      });
+      const roleGroup = document.querySelector(".henry-welcome-guest-grid");
+      if (roleGroup) roleGroup.setAttribute("aria-label", dict.role_group);
+    }
+
+    window.HenryI18n = window.HenryI18n || {
+      getLanguage: function () { return document.documentElement.lang === "en" ? "en" : "vi"; },
+      setLanguage: henryApplyGateLanguage
+    };
     function henryStartExplorerCountdown(force) {
       const bar = document.getElementById("henryExplorerCountdown");
       const time = document.getElementById("henryExplorerCountdownTime");
@@ -4370,7 +4434,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub" data-gate-i18n="workspace_subtitle">STUDIO WORKSPACE</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -4378,28 +4442,28 @@ function henryWelcomeGreetingText(name, profileArg) {
         `}
         ${welcomeGateActive ? "" : `<div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
-          <div class="henry-welcome-guest-grid" role="group" aria-label="${isEn ? "Choose guest type" : "Chọn nhóm khách"}">
-            <button type="button" class="henry-welcome-guest-card" data-welcome-role="student" aria-pressed="false"><b>STUDENT</b><span>${isEn ? "Fast learning · Flashcard" : "Học nhanh · Flashcard"}</span></button>
-            <button type="button" class="henry-welcome-guest-card" data-welcome-role="parent" aria-pressed="false"><b>PARENT</b><span>${isEn ? "Family companion · My Space" : "Đồng hành gia đình · My Space"}</span></button>
-            <button type="button" class="henry-welcome-guest-card" data-welcome-role="partner" aria-pressed="false"><b>PARTNER</b><span>${isEn ? "Partner ecosystem presentation" : "Trình diễn hệ sinh thái đối tác"}</span></button>
+          <div class="henry-welcome-guest-grid" role="group" data-gate-i18n="role_group" aria-label="${isEn ? "Choose guest type" : "Chọn nhóm khách"}">
+            <button type="button" class="henry-welcome-guest-card" data-welcome-role="student" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><b>STUDENT</b></button>
+            <button type="button" class="henry-welcome-guest-card" data-welcome-role="parent" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-4 2.7-6 6-6s6 2 6 6"/><path d="M15 15c3 0 5 1.7 5 5"/></svg><b>PARENT</b></button>
+            <button type="button" class="henry-welcome-guest-card" data-welcome-role="partner" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l4-4 4 4"/><path d="M12 17V3"/><path d="M12 3l3 3-3 3-3-3Z"/><path d="M5 21h14"/></svg><b>PARTNER</b></button>
           </div>
           <div class="henry-welcome-account">
             <div class="order-field henry-welcome-name-field">
-              <label for="orderUnlockName">${isEn ? "Display name" : "Tên hiển thị"}</label>
-              <input class="order-input" id="orderUnlockName" type="text" maxlength="80" autocomplete="name" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "Enter display name..." : "Nhập tên hiển thị..."}">
+              <label for="orderUnlockName" data-gate-i18n="name_label">${isEn ? "Display name" : "Tên hiển thị"}</label>
+              <input class="order-input" id="orderUnlockName" type="text" maxlength="80" autocomplete="name" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "Enter display name..." : "Nhập tên hiển thị..."}" data-gate-i18n-placeholder="name_placeholder">
             </div>
             <div class="order-field">
-              <label for="orderUnlockCode">${isEn ? "Activation Code / Login ID" : "Activation Code / Login ID"}</label>
+              <label for="orderUnlockCode" data-gate-i18n="code_label">${isEn ? "Activation Code / Login ID" : "Activation Code / Login ID"}</label>
               <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockCode" type="password" maxlength="60" autocomplete="off" value="" placeholder="BKNB-STD-0001"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockCode" aria-label="Hiện mã" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
             <div class="order-field">
-              <label for="orderUnlockPassword">${isEn ? "Personal password" : "Mật khẩu cá nhân"}</label>
-              <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockPassword" type="password" minlength="4" maxlength="80" autocomplete="new-password" value="" placeholder="••••••••"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockPassword" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <label for="orderUnlockPassword" data-gate-i18n="password_label">${isEn ? "Personal password" : "Mật khẩu cá nhân"}</label>
+              <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockPassword" type="password" minlength="4" maxlength="80" autocomplete="new-password" value="" placeholder="••••••••" data-gate-i18n-placeholder="password_placeholder"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockPassword" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
           </div>
-          <button type="button" class="henry-welcome-master-link" id="henryForgotPassword">${isEn ? "Forgot password? Use Master Key" : "Quên mật khẩu? Dùng Master Key"}</button>
+          <button type="button" class="henry-welcome-master-link" id="henryForgotPassword" data-gate-i18n="forgot_password">${isEn ? "Forgot password? Use Master Key" : "Quên mật khẩu? Dùng Master Key"}</button>
           <p class="order-ready-msg is-error" id="orderUnlockMsg" role="alert" aria-live="polite"></p>
-          <button type="submit" class="order-ready-launch henry-welcome-enter" id="orderReadyLaunch"${first ? "" : " disabled"}>${isEn ? "Enter" : "Mời vào"}<span class="henry-welcome-enter-arrow" aria-hidden="true">→</span></button>
+          <button type="submit" class="order-ready-launch henry-welcome-enter" id="orderReadyLaunch"${first ? "" : " disabled"}><span data-gate-i18n="enter">${isEn ? "Enter" : "Mời vào"}</span><span class="henry-welcome-enter-arrow" aria-hidden="true">→</span></button>
           </form>` : `<div class="order-ready-form"><button type="button" class="order-ready-launch" id="orderReadyLaunch" ${first ? "" : "disabled"}>${isEn ? "Enter your module now" : "Vào Học Phần Ngay"}</button><p class="order-ready-hint">${isEn ? "Tap any module above to open it directly." : "Chạm vào bất kỳ học phần nào ở trên để mở trực tiếp."}</p></div>`}
         </div>
       </div></section>`;
@@ -4569,7 +4633,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         content.querySelectorAll("button, input").forEach(function (control) { if (control !== launch) control.disabled = true; });
         if (msg) {
           msg.classList.remove("is-error");
-          msg.textContent = isEn ? "Welcome Concierge is preparing your learning space..." : "Lễ tân AI đang chuẩn bị không gian học tập...";
+          msg.textContent = GATE_I18N[document.documentElement.lang === "en" ? "en" : "vi"].preparing;
         }
         henryVoiceReceptionist(name, profileArg);
         showToast(henryWelcomeGreetingText(name, profileArg));
@@ -6144,7 +6208,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.02</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.03</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6174,7 +6238,15 @@ function henryWelcomeGreetingText(name, profileArg) {
     }
 
     document.querySelectorAll("[data-language-toggle]").forEach(button => {
-      button.addEventListener("click", () => window.setTimeout(() => { syncOpenModuleLanguage(); syncBespokeBanner(); syncClientGlassbar(readBespokeState()); try { henrySyncClientGate(); henrySyncPearlDock(); } catch (e) {} }, 0));
+      button.addEventListener("click", () => window.setTimeout(() => {
+        const next = document.documentElement.lang === "en" ? "vi" : "en";
+        henryApplyGateLanguage(next);
+        syncOpenModuleLanguage();
+        syncBespokeBanner();
+        syncClientGlassbar(readBespokeState());
+        try { henrySyncClientGate(); henrySyncPearlDock(); } catch (e) {}
+        if (document.body.classList.contains("henry-welcome-gate-active") && typeof renderHome === "function") renderHome();
+      }, 0));
     });
 
     async function discoverModules() {
@@ -7150,6 +7222,15 @@ function henryWelcomeGreetingText(name, profileArg) {
 
 <script>
 window.addEventListener('DOMContentLoaded', function() {
+  let savedGateLang = "vi";
+  try { savedGateLang = localStorage.getItem("henry_ui_lang") === "en" ? "en" : "vi"; } catch (e) {}
+  try {
+    if (window.HenryVault && HenryVault.get) {
+      HenryVault.get("session", "henry_ui_lang").then(function (vaultLang) {
+        henryApplyGateLanguage(vaultLang === "en" ? "en" : savedGateLang);
+      }).catch(function () { henryApplyGateLanguage(savedGateLang); });
+    } else henryApplyGateLanguage(savedGateLang);
+  } catch (e) { henryApplyGateLanguage(savedGateLang); }
   document.querySelectorAll("[data-henry-switch-role]").forEach(function(button) {
     button.addEventListener("click", function() { if (typeof henryOpenWelcomeGate === "function") henryOpenWelcomeGate(); });
   });
@@ -7215,7 +7296,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.02</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.03</div>
 <script>
 (function () {
   "use strict";
@@ -7259,7 +7340,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.02.png";
+      link.download = "Henry-EduTech-QR-25.12.03.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7268,7 +7349,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.02.png";
+      link.download = "Henry-EduTech-QR-25.12.03.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7279,7 +7360,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.02-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.03-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
