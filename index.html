@@ -577,6 +577,40 @@
     .henry-welcome-roles .henry-welcome-role.is-selected { background:linear-gradient(135deg, #047857 0%, #00b14f 68%, #f59e0b 135%); border-color:rgba(254,243,199,0.65); color:#ffffff; box-shadow:0 10px 24px -6px rgba(0,177,79,0.38), 0 4px 12px -2px rgba(249,115,22,0.18); }
     .henry-welcome-profile-preview { margin:-2px 0 10px; padding:5px 10px; border:1px solid rgba(6,95,70,0.14); border-radius:999px; background:rgba(236,253,245,0.85); color:#065f46; font-size:12px; font-weight:700; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .henry-welcome-profile-preview[hidden] { display:none !important; }
+    .henry-welcome-guest-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0 14px; }
+    .henry-welcome-guest-card { min-height:112px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:8px; padding:13px 12px; border:1.5px solid var(--guest-color); border-radius:16px; color:#0f172a; background:linear-gradient(145deg,var(--guest-soft),#ffffff 78%); text-align:left; box-shadow:0 8px 22px -16px var(--guest-color); }
+    .henry-welcome-guest-card.is-selected { box-shadow:0 0 0 3px var(--guest-ring),0 12px 24px -14px var(--guest-color); transform:translateY(-1px); }
+    .henry-welcome-guest-card[data-welcome-role="student"] { --guest-color:#f97316; --guest-soft:#fff7ed; --guest-ring:rgba(249,115,22,.22); }
+    .henry-welcome-guest-card[data-welcome-role="parent"] { --guest-color:#00b14f; --guest-soft:#ecfdf5; --guest-ring:rgba(0,177,79,.22); }
+    .henry-welcome-guest-card[data-welcome-role="partner"] { --guest-color:#eab308; --guest-soft:#fefce8; --guest-ring:rgba(234,179,8,.24); }
+    .henry-welcome-guest-card b { font-size:13px; letter-spacing:.08em; color:var(--guest-color); }
+    .henry-welcome-guest-card span { font-size:10px; line-height:1.45; color:#475569; }
+    .henry-welcome-account { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .henry-welcome-account .order-field { margin:0; }
+    .henry-welcome-account .henry-welcome-name-field { grid-column:1/-1; }
+    .henry-welcome-master-link { min-height:24px; padding:2px 0; border:0; background:transparent; color:#0f766e; font-size:10px; font-weight:800; text-decoration:underline; cursor:pointer; }
+    .henry-explorer-countdown { position:fixed; top:8px; left:50%; z-index:1500; display:none; align-items:center; gap:8px; min-height:32px; padding:5px 10px; border:1px solid rgba(245,158,11,.55); border-radius:999px; background:rgba(255,255,255,.96); color:#064e3b; box-shadow:0 8px 24px rgba(6,78,59,.16); transform:translateX(-50%); font-size:11px; font-weight:850; white-space:nowrap; }
+    .henry-explorer-countdown.is-active { display:flex; }
+    .henry-explorer-countdown strong { color:#d97706; font-family:Consolas,monospace; font-size:13px; }
+    .henry-switch-role,.henry-role-badge { height:38px; min-height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; white-space:nowrap; }
+    .henry-switch-role { flex:0 0 auto; padding:0 12px; border:1px solid #f59e0b; background:#fff7ed; color:#92400e; font-size:11px; font-weight:900; cursor:pointer; }
+    .henry-switch-role:hover { background:#fef3c7; }
+    .henry-role-badge { max-width:190px; padding:0 10px; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46; overflow:hidden; text-overflow:ellipsis; font-size:9.5px; font-weight:850; }
+    .henry-partner-space { display:grid; gap:12px; }
+    .henry-partner-video { min-height:210px; display:grid; place-items:center; border:1px solid #facc15; border-radius:16px; background:radial-gradient(circle at 50% 20%,rgba(234,179,8,.20),transparent 38%),linear-gradient(145deg,#064e3b,#111827); color:#fff; text-align:center; }
+    .henry-partner-video b { display:block; margin-bottom:6px; color:#fde68a; font-size:16px; }
+    .henry-partner-highlights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .henry-partner-highlight { min-height:112px; padding:13px; border:1px solid #fde68a; border-radius:14px; background:#fffef5; color:#334155; }
+    .henry-partner-highlight b { display:block; margin-bottom:7px; color:#92400e; }
+    @media (max-width:768px) {
+      .henry-welcome-guest-grid { grid-template-columns:1fr; }
+      .henry-welcome-guest-card { min-height:78px; }
+      .henry-welcome-account { grid-template-columns:1fr; }
+      .henry-welcome-account .henry-welcome-name-field { grid-column:auto; }
+      .henry-explorer-countdown { top:4px; }
+      .henry-role-badge { max-width:138px; }
+      .henry-partner-highlights { grid-template-columns:1fr; }
+    }
     .henry-welcome-enter { background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; letter-spacing:0.06em; font-weight:900; box-shadow:0 14px 34px -8px rgba(0, 184, 147, 0.55), 0 4px 14px -4px rgba(0, 184, 147, 0.35); transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
     .henry-welcome-enter .henry-welcome-enter-arrow { display:inline-block; margin-left:8px; font-weight:900; }
     body[data-audience-group="enterprise"] .henry-welcome-card .henry-welcome-enter { background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; }
@@ -1309,15 +1343,21 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       </div>
     </div>
 
+    <div class="henry-explorer-countdown" id="henryExplorerCountdown" role="timer" aria-live="polite">
+      <span class="lang-vi">Khám phá tự do</span><span class="lang-en">Free Explorer</span>
+      <strong id="henryExplorerCountdownTime">30:00</strong>
+    </div>
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
-        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-badge" id="clientGlassbarBadge"></span></div>
+        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><button type="button" class="henry-switch-role" data-henry-switch-role><span class="lang-vi">↩ Cổng Enter</span><span class="lang-en">↩ Enter Gate</span></button><span class="henry-role-badge" id="henryRoleBadge">[Role | Pair Code • BKNB]</span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span></div>
         <button type="button" id="elevenLabsPillClient" aria-haspopup="dialog" aria-controls="elevenLabsModal"><span>11Labs</span><span id="elevenLabsPillActiveClient" aria-hidden="true"></span></button>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
       <header class="topbar">
         <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true" aria-controls="mainNav moduleNav"><span aria-hidden="true">☰</span><span class="lang-vi">Menu</span><span class="lang-en">Menu</span></button>
         <div class="breadcrumb">HENRY EDUTECH <span aria-hidden="true"> / </span><strong id="breadcrumbName">Tổng quan</strong></div>
+        <button type="button" class="henry-switch-role" data-henry-switch-role><span class="lang-vi">↩ Cổng Enter</span><span class="lang-en">↩ Enter Gate</span></button>
+        <span class="henry-role-badge" id="henryTopRoleBadge">[Role | Pair Code • BKNB]</span>
         <div class="topbar-tools">
           <div class="bespoke-wrap">
           <form class="bespoke-controls" id="bespokeForm">
@@ -4082,6 +4122,72 @@ function henryWelcomeGreetingText(name, profileArg) {
       return { role: "", pairId: "" };
     }
 
+    function henryParseBknbActivation(code) {
+      const id = String(code || "").trim().toUpperCase();
+      const match = id.match(/^BKNB-(STD|PRN|PRT)-(\d{4})$/);
+      if (!match) return null;
+      const roles = { STD: "student", PRN: "parent", PRT: "partner" };
+      return { role: roles[match[1]], pairId: "BKNB-" + match[1] + "-" + match[2], loginId: id };
+    }
+
+    const HENRY_MASTER_KEYS = ["8888", "BKNB-MASTER-8888", "BKNB-FSC-8888"];
+    function henryIsMasterKey(code) {
+      return HENRY_MASTER_KEYS.includes(String(code || "").trim().toUpperCase());
+    }
+    async function henryPasswordHash(password) {
+      if (!window.crypto || !crypto.subtle) return "plain:" + String(password);
+      const bytes = new TextEncoder().encode(String(password));
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return "sha256:" + Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function renderPartnerPresentation(profile) {
+      const host = document.getElementById("content");
+      if (!host) return;
+      document.body.classList.remove("henry-welcome-gate-active");
+      host.innerHTML = `<section class="view"><div class="order-ready-card henry-partner-space"><div class="order-ready-eyebrow">PARTNER · BẠCH KIM ĐẾ GIA</div><h1>Không gian Trình diễn Đối tác</h1><p class="order-ready-hint">Welcome, ${escapeHtml(profile && profile.name ? profile.name : "Partner")}.</p><div class="henry-partner-video"><div><b>Partner Ecosystem Brief · 60 sec</b><span>Education • STEAM Lab • School • White-label • Franchise</span></div></div><div class="henry-partner-highlights"><article class="henry-partner-highlight"><b>STEAM Lab</b><span>Mô hình phòng lab thực hành, sản phẩm, lộ trình và vận hành giáo dục.</span></article><article class="henry-partner-highlight"><b>White-label</b><span>Tùy biến thương hiệu, danh mục học phần, truy cập và báo cáo thành viên.</span></article><article class="henry-partner-highlight"><b>Strategic Partner</b><span>Trường học, trung tâm, tổ chức và cá nhân phát triển hệ sinh thái học tập.</span></article></div></div></section>`;
+      try { if (typeof setBreadcrumb === "function") setBreadcrumb("partner"); } catch (e) {}
+    }
+
+    function henryUpdateRoleBadges(role, pairId) {
+      const label = role ? `[${String(role).toUpperCase()} | ${pairId || "Pair Code"} • BKNB]` : "[Role | Pair Code • BKNB]";
+      ["henryRoleBadge","henryTopRoleBadge"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = label; });
+    }
+    function henryStartExplorerCountdown(force) {
+      const bar = document.getElementById("henryExplorerCountdown");
+      const time = document.getElementById("henryExplorerCountdownTime");
+      if (!bar || !time) return;
+      let started = 0;
+      try { started = Number(localStorage.getItem("henry_explorer_started") || 0); } catch (e) {}
+      if (force || !started) {
+        started = Date.now();
+        try { localStorage.setItem("henry_explorer_started", String(started)); } catch (e) {}
+      }
+      const tick = () => {
+        const left = Math.max(0, 1800000 - (Date.now() - started));
+        const total = Math.ceil(left / 1000);
+        time.textContent = String(Math.floor(total / 60)).padStart(2,"0") + ":" + String(total % 60).padStart(2,"0");
+        if (left <= 0) {
+          bar.classList.remove("is-active");
+          return;
+        }
+        window.setTimeout(tick, 1000);
+      };
+      if (isClientUnlocked()) bar.classList.remove("is-active");
+      else { bar.classList.add("is-active"); tick(); }
+    }
+    function henryOpenWelcomeGate() {
+      window.__henrySuppressAutoLaunch = true;
+      window.__henryBootGateLocked = true;
+      window.__henryShowWelcomeGate = true;
+      try { sessionStorage.removeItem("henry_bespoke_unlocked"); sessionStorage.removeItem("henry_unlocked_user"); } catch (e) {}
+      document.body.classList.add("henry-welcome-gate-active");
+      try { henrySyncClientGate(); henrySyncPearlDock(); } catch (e) {}
+      if (typeof renderHome === "function") renderHome();
+      henryStartExplorerCountdown(true);
+      window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; window.scrollTo(0,0); }, 0);
+    }
+
     function renderMySpace() {
       try { setActive("__henryMySpace__"); setBreadcrumb("__henryMySpace__"); document.body.classList.remove("henry-welcome-gate-active"); } catch (e) {}
       let profile = {};
@@ -4272,22 +4378,27 @@ function henryWelcomeGreetingText(name, profileArg) {
         `}
         ${welcomeGateActive ? "" : `<div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
-          <div class="henry-welcome-roles" role="group" aria-label="${isEn ? "Your profile" : "Hồ sơ của bạn"}">
-            <button type="button" class="henry-welcome-role is-selected" data-welcome-role="name" aria-pressed="true">${isEn ? "Name" : "Tên"}</button>
-            <button type="button" class="henry-welcome-role" data-welcome-role="className" aria-pressed="false">${isEn ? "Class" : "Lớp"}</button>
-            <button type="button" class="henry-welcome-role" data-welcome-role="gender" aria-pressed="false">${isEn ? "Gender" : "Giới tính"}</button>
-            <button type="button" class="henry-welcome-role" data-welcome-role="location" aria-pressed="false">${isEn ? "Location" : "Nơi ở"}</button>
+          <div class="henry-welcome-guest-grid" role="group" aria-label="${isEn ? "Choose guest type" : "Chọn nhóm khách"}">
+            <button type="button" class="henry-welcome-guest-card" data-welcome-role="student" aria-pressed="false"><b>STUDENT</b><span>${isEn ? "Fast learning · Flashcard" : "Học nhanh · Flashcard"}</span></button>
+            <button type="button" class="henry-welcome-guest-card" data-welcome-role="parent" aria-pressed="false"><b>PARENT</b><span>${isEn ? "Family companion · My Space" : "Đồng hành gia đình · My Space"}</span></button>
+            <button type="button" class="henry-welcome-guest-card" data-welcome-role="partner" aria-pressed="false"><b>PARTNER</b><span>${isEn ? "Partner ecosystem presentation" : "Trình diễn hệ sinh thái đối tác"}</span></button>
           </div>
-          <div class="order-field">
-            <input class="order-input" id="orderUnlockName" type="text" maxlength="80" autocomplete="name" aria-label="${isEn ? "Your name" : "Tên của bạn"}" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "Enter your name..." : "Nhập tên của bạn..."}">
+          <div class="henry-welcome-account">
+            <div class="order-field henry-welcome-name-field">
+              <label for="orderUnlockName">${isEn ? "Display name" : "Tên hiển thị"}</label>
+              <input class="order-input" id="orderUnlockName" type="text" maxlength="80" autocomplete="name" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "Enter display name..." : "Nhập tên hiển thị..."}">
+            </div>
+            <div class="order-field">
+              <label for="orderUnlockCode">${isEn ? "Activation Code / Login ID" : "Activation Code / Login ID"}</label>
+              <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockCode" type="password" maxlength="60" autocomplete="off" value="" placeholder="BKNB-STD-0001"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockCode" aria-label="Hiện mã" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            </div>
+            <div class="order-field">
+              <label for="orderUnlockPassword">${isEn ? "Personal password" : "Mật khẩu cá nhân"}</label>
+              <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockPassword" type="password" minlength="4" maxlength="80" autocomplete="new-password" value="" placeholder="••••••••"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockPassword" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            </div>
           </div>
-          <p class="henry-welcome-profile-preview" id="henryWelcomeProfilePreview" hidden aria-live="polite"></p>
-          <div class="order-field">
-            <label for="orderUnlockCode">${isEn ? "Check-in code" : "Mã khóa Check-in"}</label>
-            <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockCode" type="password" maxlength="40" autocomplete="off" value="" placeholder="••••••••"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockCode" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="eye-on-line" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="eye-on-line" cx="12" cy="12" r="3"/><path class="eye-off-line" d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path class="eye-off-line" d="M6.61 6.61A13.15 13.15 0 0 0 2 12s3.6 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line class="eye-off-line" x1="2" y1="2" x2="22" y2="22"/><path class="eye-off-line" d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></div>
-            <p class="order-ready-msg is-error" id="orderUnlockMsg" role="alert" aria-live="polite"></p>
-          </div>
-          <p class="henry-teaser-hint" id="henryTeaserHint" hidden><span class="lang-vi">Vui lòng nhập tên của bạn ở trên để mở khóa 4 khu vực học tập!</span><span class="lang-en">Please enter your details above to unlock all 4 learning modules!</span></p>
+          <button type="button" class="henry-welcome-master-link" id="henryForgotPassword">${isEn ? "Forgot password? Use Master Key" : "Quên mật khẩu? Dùng Master Key"}</button>
+          <p class="order-ready-msg is-error" id="orderUnlockMsg" role="alert" aria-live="polite"></p>
           <button type="submit" class="order-ready-launch henry-welcome-enter" id="orderReadyLaunch"${first ? "" : " disabled"}>${isEn ? "Enter" : "Mời vào"}<span class="henry-welcome-enter-arrow" aria-hidden="true">→</span></button>
           </form>` : `<div class="order-ready-form"><button type="button" class="order-ready-launch" id="orderReadyLaunch" ${first ? "" : "disabled"}>${isEn ? "Enter your module now" : "Vào Học Phần Ngay"}</button><p class="order-ready-hint">${isEn ? "Tap any module above to open it directly." : "Chạm vào bất kỳ học phần nào ở trên để mở trực tiếp."}</p></div>`}
         </div>
@@ -4372,13 +4483,18 @@ function henryWelcomeGreetingText(name, profileArg) {
       if (placementBtnEl) bindInstantTap(placementBtnEl, () => { renderPlacementAdvisor(); if (placementDialogEl && !placementDialogEl.open) { try { placementDialogEl.showModal(); } catch (e) { placementDialogEl.setAttribute("open", ""); } } });
       if (placementDialogEl) placementDialogEl.addEventListener("click", (event) => { if (event.target === event.currentTarget) { try { placementDialogEl.close(); } catch (e) {} } });
       const codeInputEl = document.getElementById("orderUnlockCode");
-      if (codeInputEl) codeInputEl.addEventListener("input", () => { const m = document.getElementById("orderUnlockMsg"); if (m) m.textContent = ""; const lb = document.getElementById("orderReadyLaunch"); if (lb) lb.classList.toggle("is-ready", expectedUnlockCodes(state).includes((codeInputEl.value || "").trim())); });
-      const welcomeProfileKeys = ["name", "className", "gender", "location"];
-      const getWelcomeRole = () => { const sel = content.querySelector(".henry-welcome-role.is-selected[data-welcome-role]"); const v = sel ? sel.dataset.welcomeRole : ""; return welcomeProfileKeys.includes(v) ? v : "name"; };
+      if (codeInputEl) codeInputEl.addEventListener("input", () => {
+        const m = document.getElementById("orderUnlockMsg"); if (m) m.textContent = "";
+        const lb = document.getElementById("orderReadyLaunch");
+        if (lb) lb.classList.toggle("is-ready", Boolean(getWelcomeRole()) && Boolean((codeInputEl.value || "").trim()));
+      });
+      const welcomeProfileKeys = ["student", "parent", "partner"];
+      const getWelcomeRole = () => { const sel = content.querySelector(".henry-welcome-guest-card.is-selected[data-welcome-role]"); const v = sel ? sel.dataset.welcomeRole : ""; return welcomeProfileKeys.includes(v) ? v : ""; };
       const getWelcomeProfile = () => {
         const cleanField = (v, max) => String(v || "").trim().slice(0, max);
-        try { const el = document.getElementById("orderUnlockName"); if (el) welcomeProfileValues[getWelcomeRole()] = el.value; } catch (e) {}
-        return { name: cleanField(welcomeProfileValues.name, 80), className: cleanField(welcomeProfileValues.className, 80), gender: cleanField(welcomeProfileValues.gender, 80), location: cleanField(welcomeProfileValues.location, 80) };
+         let name = savedWelcomeName;
+         try { const el = document.getElementById("orderUnlockName"); if (el) name = el.value; } catch (e) {}
+         return { name: cleanField(name, 80), className: "", gender: "", location: "", role: getWelcomeRole() };
       };
       const getWelcomeEnteredName = () => { const n = getWelcomeProfile().name; return bespokeNameLooksLikeProgram(n) ? "" : n; };
       const getWelcomeRoleDetail = () => { const p = getWelcomeProfile(); return [p.className, p.gender, p.location].filter(Boolean).join(" · ").slice(0, 160); };
@@ -4405,41 +4521,45 @@ function henryWelcomeGreetingText(name, profileArg) {
       welcomeProfileValues.className = String(savedWelcomeProfile.className || "").trim().slice(0, 80);
       welcomeProfileValues.gender = String(savedWelcomeProfile.gender || "").trim().slice(0, 80);
       welcomeProfileValues.location = String(savedWelcomeProfile.location || "").trim().slice(0, 80);
-      /* Strict gating: className chi lay tu tab Lop/Class da luu trong welcomeProfile.
-         Khong fallback roleDetail (gom ca hobby/location) de tranh an nham The Phu. */
-      const welcomeProfileIcons = { name: "👤", className: "🎓", gender: "♀♂", location: "📍" };
-      const syncWelcomeProfilePreview = () => {
-        const el = document.getElementById("henryWelcomeProfilePreview");
-        if (!el) return;
-        const p = getWelcomeProfile();
-        const parts = welcomeProfileKeys.filter(k => Boolean(p[k])).map(k => welcomeProfileIcons[k] + " " + p[k]);
-        el.textContent = parts.join(" · ");
-        el.hidden = !parts.length;
+      const selectWelcomeRole = (role, focusInput) => {
+        const selectedRole = welcomeProfileKeys.includes(role) ? role : "";
+        content.querySelectorAll(".henry-welcome-guest-card[data-welcome-role]").forEach((card) => {
+          const on = card.dataset.welcomeRole === selectedRole;
+          card.classList.toggle("is-selected", on);
+          card.setAttribute("aria-pressed", String(on));
+        });
+        henryUpdateRoleBadges(selectedRole, "");
+        if (focusInput) {
+          const code = document.getElementById("orderUnlockCode");
+          if (code) { try { code.focus({ preventScroll: true }); } catch (e) { try { code.focus(); } catch (e2) {} } }
+        }
+        return selectedRole;
       };
-      const syncWelcomeIdentity = () => {
-        const roleKey = getWelcomeRole();
-        const inputEl = document.getElementById("orderUnlockName");
-        const meta = welcomeProfileMeta[roleKey] || welcomeProfileMeta.name;
-        if (inputEl) { inputEl.value = welcomeProfileValues[roleKey] || ""; inputEl.placeholder = meta.placeholder; inputEl.setAttribute("autocomplete", meta.auto); inputEl.setAttribute("maxlength", "80"); }
-        syncWelcomeProfilePreview();
-      };
-      const selectWelcomeProfileTab = (key, focusInput) => {
-        const fieldKey = welcomeProfileKeys.includes(key) ? key : "name";
-        const currentIdentityEl = document.getElementById("orderUnlockName");
-        if (currentIdentityEl) welcomeProfileValues[getWelcomeRole()] = currentIdentityEl.value;
-        content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((p) => { const on = p.dataset.welcomeRole === fieldKey; p.classList.toggle("is-selected", on); p.setAttribute("aria-pressed", String(on)); });
-        syncWelcomeIdentity();
-        if (focusInput) { const el = document.getElementById("orderUnlockName"); if (el) { try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} } } }
-        return fieldKey;
-      };
-      window.__henrySelectWelcomeProfileTab = selectWelcomeProfileTab;
-      const identityInputEl = document.getElementById("orderUnlockName");
-      if (identityInputEl) identityInputEl.addEventListener("input", () => { welcomeProfileValues[getWelcomeRole()] = identityInputEl.value; syncWelcomeProfilePreview(); });
-      content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((pill) => {
-        pill.addEventListener("click", () => { selectWelcomeProfileTab(pill.dataset.welcomeRole, true); });
+      window.__henrySelectWelcomeRole = selectWelcomeRole;
+      content.querySelectorAll(".henry-welcome-guest-card[data-welcome-role]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const role = selectWelcomeRole(card.dataset.welcomeRole, true);
+          if (!Boolean((state.code || "").trim())) {
+            const nameInput = document.getElementById("orderUnlockName");
+            const name = String(nameInput ? nameInput.value : savedWelcomeName || "").trim();
+            const routedProfile = { name: name, role: role, pairId: "BKNB-" + (role === "student" ? "STD" : role === "parent" ? "PRN" : "PRT") };
+            persistUnlockedClientUser(state, name, "", "role", role, routedProfile);
+            try { henrySaveActiveSession({ unlocked: true, name: name, recipientName: name, welcomeProfile: routedProfile, role: role, pairId: routedProfile.pairId }); } catch (e) {}
+            try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); localStorage.setItem("henry_profile", JSON.stringify(routedProfile)); } catch (e) {}
+            henryUpdateRoleBadges(role, routedProfile.pairId);
+            window.__henryBootGateLocked = false;
+            window.__henryShowWelcomeGate = false;
+            const bar = document.getElementById("henryExplorerCountdown");
+            if (bar) bar.classList.add("is-active");
+            runCheckinTransition(name, routedProfile, function () {
+              document.body.classList.remove("henry-welcome-gate-active");
+              if (role === "parent") renderMySpace();
+              else if (role === "partner") renderPartnerPresentation(routedProfile);
+              else openModule("Henry-Flashcard-App.html");
+            });
+          }
+        });
       });
-      content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((p) => { const on = p.dataset.welcomeRole === "name"; p.classList.toggle("is-selected", on); p.setAttribute("aria-pressed", String(on)); });
-      syncWelcomeIdentity();
       const runCheckinTransition = (name, profileArg, callback) => {
         if (window.__henryCheckinTransitionRunning) return;
         window.__henryCheckinTransitionRunning = true;
@@ -4495,46 +4615,89 @@ function henryWelcomeGreetingText(name, profileArg) {
           launchDirect("", true);
 });
       }
+      const forgotPasswordBtn = document.getElementById("henryForgotPassword");
+      if (forgotPasswordBtn) forgotPasswordBtn.addEventListener("click", () => {
+        const codeInput = document.getElementById("orderUnlockCode");
+        const msg = document.getElementById("orderUnlockMsg");
+        if (codeInput) { codeInput.value = "BKNB-MASTER-8888"; codeInput.type = "text"; codeInput.focus(); }
+        if (msg) msg.textContent = isEn ? "Enter the FIRST SELF COMMANDER Master Key, then set a new personal password." : "Nhập Master Key của FIRST SELF COMMANDER, rồi đặt mật khẩu cá nhân mới.";
+      });
       if (form) form.addEventListener("submit", (event) => {
         event.preventDefault();
         if (!first) return;
         const entered = (document.getElementById("orderUnlockCode").value || "").trim();
+        const passwordInput = document.getElementById("orderUnlockPassword");
+        const password = passwordInput ? String(passwordInput.value || "") : "";
         const msg = document.getElementById("orderUnlockMsg");
         const profile = getWelcomeProfile();
         const enteredName = getWelcomeEnteredName();
-        if (!enteredName) {
-          msg.textContent = isEn ? "Please enter your name to continue." : "Vui lòng nhập tên của bạn để mở khóa vào phòng.";
-          selectWelcomeProfileTab("name", true);
+        const selectedRole = getWelcomeRole();
+        if (!selectedRole) {
+          msg.textContent = isEn ? "Please choose STUDENT, PARENT or PARTNER." : "Vui lòng chọn STUDENT, PARENT hoặc PARTNER.";
           return;
         }
-        const codeOk = expectedUnlockCodes(state).includes(entered);
+        if (!enteredName) {
+          msg.textContent = isEn ? "Please enter your name to continue." : "Vui lòng nhập tên của bạn để mở khóa vào phòng.";
+          const nameInput = document.getElementById("orderUnlockName");
+          if (nameInput) nameInput.focus();
+          return;
+        }
+        if (password.length < 4) {
+          msg.textContent = isEn ? "Set a personal password with at least 4 characters." : "Đặt mật khẩu cá nhân tối thiểu 4 ký tự.";
+          if (passwordInput) passwordInput.focus();
+          return;
+        }
+        const bknb = henryParseBknbActivation(entered);
+        const masterKey = henryIsMasterKey(entered);
+        const codeOk = Boolean(bknb) || masterKey || expectedUnlockCodes(state).includes(entered);
         if (!codeOk) {
-          msg.textContent = isEn ? "Invalid or empty Check-in code. Please enter your authorized code to enter!" : "Mã Check-in không chính xác hoặc bị trống. Vui lòng nhập đúng mã được cấp để vào nhà!";
+          msg.textContent = isEn ? "Invalid Activation Code / Login ID or Master Key." : "Activation Code / Login ID hoặc Master Key không hợp lệ.";
           const codeInput = document.getElementById("orderUnlockCode");
           codeInput.focus(); codeInput.select();
           return;
         }
-        persistUnlockedClientUser(state, enteredName, "", getWelcomeRole(), getWelcomeRoleDetail(), getWelcomeProfile());
-        if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
-        const pairRouting = henryParsePairRouting(entered, profile.className);
-        const routedProfile = { ...profile, name: enteredName, role: pairRouting.role || "student", pairId: pairRouting.pairId || "" };
-        try { localStorage.setItem("henry_profile", JSON.stringify(routedProfile)); } catch (e) {}
-        try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_profile", routedProfile).catch(function () {}); } catch (e) {}
-        try { henrySaveActiveSession({ unlocked: true, name: enteredName, recipientName: enteredName, welcomeProfile: routedProfile, role: routedProfile.role, pairId: routedProfile.pairId }); } catch (e) {}
-        try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
-        content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
-        window.isSessionAuthenticated = true;
-        window.__henryBootGateLocked = false;
-        window.__henryShowWelcomeGate = false;
-        window.__henrySuppressAutoLaunch = true;
-        const commanderMode = /^[?&]mode=commander(?:&|$)/i.test(location.search || "");
-        runCheckinTransition(enteredName, getWelcomeProfile(), function () {
-          document.body.classList.remove("henry-welcome-gate-active");
-          if (routedProfile.role === "parent" && !commanderMode) renderMySpace();
-          else renderHome();
-          try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
-          try { window.scrollTo(0, 0); } catch (e) {}
-          window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0);
+        if (bknb && bknb.role !== selectedRole) {
+          msg.textContent = isEn ? "This Login ID belongs to a different guest role." : "Login ID này thuộc nhóm khách khác.";
+          return;
+        }
+        const pairRouting = bknb || henryParsePairRouting(entered, profile.className);
+        const routedProfile = { ...profile, name: enteredName, role: selectedRole, pairId: pairRouting.pairId || "", loginId: bknb ? bknb.loginId : (entered ? entered : "") };
+        henryPasswordHash(password).then((passwordHash) => {
+          try {
+            localStorage.setItem("henry_profile", JSON.stringify(routedProfile));
+            localStorage.setItem("henry_personal_password_hash", passwordHash);
+            sessionStorage.setItem("henry_bespoke_unlocked", "1");
+            sessionStorage.setItem("henry_unlocked_user", JSON.stringify({ name: enteredName, recipientName: enteredName, welcomeProfile: routedProfile, unlocked: true }));
+          } catch (e) {}
+          try {
+            if (window.HenryVault && HenryVault.set) {
+              HenryVault.set("session", "henry_profile", routedProfile).catch(function () {});
+              HenryVault.set("session", "henry_personal_password_hash", passwordHash).catch(function () {});
+              HenryVault.set("session", "henry_activation_login", routedProfile.loginId).catch(function () {});
+            }
+          } catch (e) {}
+          persistUnlockedClientUser(state, enteredName, "", "role", selectedRole, routedProfile);
+          if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
+          try { henrySaveActiveSession({ unlocked: true, name: enteredName, recipientName: enteredName, welcomeProfile: routedProfile, role: routedProfile.role, pairId: routedProfile.pairId, loginId: routedProfile.loginId }); } catch (e) {}
+          try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
+          henryUpdateRoleBadges(routedProfile.role, routedProfile.pairId);
+          window.isSessionAuthenticated = true;
+          window.__henryBootGateLocked = false;
+          window.__henryShowWelcomeGate = false;
+          window.__henrySuppressAutoLaunch = true;
+          const bar = document.getElementById("henryExplorerCountdown");
+          if (bar) bar.classList.remove("is-active");
+          const commanderMode = /^[?&]mode=commander(?:&|$)/i.test(location.search || "");
+          runCheckinTransition(enteredName, routedProfile, function () {
+            document.body.classList.remove("henry-welcome-gate-active");
+            if (routedProfile.role === "parent" && !commanderMode) renderMySpace();
+            else if (routedProfile.role === "partner" && !commanderMode) renderPartnerPresentation(routedProfile);
+            else if (routedProfile.role === "student" && !commanderMode) openModule("Henry-Flashcard-App.html");
+            else renderHome();
+            try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
+            try { window.scrollTo(0, 0); } catch (e) {}
+            window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0);
+          });
         });
       });
       try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
@@ -6987,6 +7150,14 @@ function henryWelcomeGreetingText(name, profileArg) {
 
 <script>
 window.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll("[data-henry-switch-role]").forEach(function(button) {
+    button.addEventListener("click", function() { if (typeof henryOpenWelcomeGate === "function") henryOpenWelcomeGate(); });
+  });
+  try {
+    const savedProfile = JSON.parse(localStorage.getItem("henry_profile") || "null");
+    if (savedProfile && savedProfile.role) henryUpdateRoleBadges(savedProfile.role, savedProfile.pairId || savedProfile.loginId || "");
+  } catch (e) {}
+  henryStartExplorerCountdown(false);
   const search = (location.search || '');
   if (!/^[?&]mode=commander(&|$)/i.test(search)) {
     const btn = Array.from(document.querySelectorAll('button, a')).find(el => /Preview Student View|Student View/i.test(el.textContent));
