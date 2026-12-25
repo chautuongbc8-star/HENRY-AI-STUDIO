@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.02';
+    const CURRENT_BUILD = '25.12.14';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1147,6 +1147,32 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-note-head .henry-note-title{margin:0;font-size:15px;font-weight:700}
 #henryNoteClose{flex:0 0 auto;width:28px;height:28px;padding:0;border:1px solid #e2e8f0;border-radius:999px;background:#ffffff;color:#475569;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
 #henryNoteClose:hover{background:#f1f5f9}
+.henry-note-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;padding:4px;border:1px solid #fde68a;border-radius:999px;background:#fff7ed}
+.henry-note-tab{min-height:34px;border:0;border-radius:999px;background:transparent;color:#92400e;font-size:12px;font-weight:850;cursor:pointer}
+.henry-note-tab.active{background:#059669;color:#fff;box-shadow:0 3px 10px rgba(5,150,105,.18)}
+.henry-note-panel[hidden]{display:none!important}
+.henry-dict-search{display:flex;gap:6px;margin-bottom:8px}
+.henry-dict-search input{min-width:0;flex:1;height:36px;padding:8px 10px;border:1px solid #f59e0b;border-radius:10px;color:#0f172a;background:#fff;font-size:13px}
+.henry-dict-search input:focus{outline:3px solid rgba(0,177,79,.12);border-color:#00b14f}
+.henry-dict-search button,.henry-flip-btn,.henry-speak-btn,.henry-dict-pin{border:1px solid #00b14f;border-radius:999px;background:#00b14f;color:#fff;font-weight:850;cursor:pointer}
+.henry-dict-search button{height:36px;padding:0 12px}
+.henry-flashcard{position:relative;width:100%;height:188px;margin:0 auto 8px;perspective:900px}
+.henry-flashcard-inner{position:relative;width:100%;height:100%;transition:transform .42s ease;transform-style:preserve-3d}
+.henry-flashcard.flipped .henry-flashcard-inner{transform:rotateY(180deg)}
+.henry-flashcard-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;border:1.5px solid #f59e0b;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fffbeb 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 22px rgba(245,158,11,.12);text-align:center;overflow:hidden}
+.henry-flashcard-back{border-color:#00b14f;background:linear-gradient(145deg,#fff 0%,#ecfdf5 100%);transform:rotateY(180deg)}
+.henry-dict-word{max-width:100%;margin:0 0 5px;font-size:23px;line-height:1.15;color:#064e3b;font-weight:900;overflow-wrap:anywhere}
+.henry-dict-ipa{margin:0 0 8px;color:#92400e;font-size:13px;font-weight:700}
+.henry-dict-front-actions{display:flex;gap:7px}
+.henry-speak-btn,.henry-flip-btn{height:32px;padding:0 11px;font-size:12px}
+.henry-speak-btn{background:#fff;color:#047857;border-color:#f59e0b}
+.henry-dict-pos{margin:0 0 5px;color:#047857;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.henry-dict-meaning{max-width:100%;margin:0 0 7px;font-size:14px;line-height:1.35;color:#0f172a;font-weight:850;overflow-wrap:anywhere}
+.henry-dict-en{max-width:100%;margin:0 0 7px;color:#475569;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.henry-dict-usage{max-width:100%;margin:0;color:#334155;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.henry-dict-status{min-height:16px;margin:0 0 6px;color:#64748b;font-size:10px;line-height:1.4;text-align:center}
+.henry-dict-pin{width:100%;height:36px;margin-top:2px}
+@media(max-width:380px){#henryNoteDrawer{width:calc(100vw - 20px);right:10px}.henry-flashcard{height:200px}.henry-dict-word{font-size:21px}}
 .henry-note-list{display:grid;gap:8px;margin-top:10px}
 .henry-note-card{padding:10px;border:1px solid var(--ys-border);border-radius:12px;background:rgba(255,255,255,.92)}
 .henry-note-card h4{margin:0 0 4px;font-size:12px;font-weight:850;color:#0f172a;overflow-wrap:anywhere}
@@ -1518,8 +1544,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.02</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.02" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.14</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.14" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -5981,7 +6007,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.02</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.14</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6516,16 +6542,50 @@ function henryWelcomeGreetingText(name, profileArg) {
   <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false"><span class="lang-vi">Note</span><span class="lang-en">Note</span></button>
   <div id="henryNoteDrawer" hidden role="dialog" aria-label="Quick Note">
     <div class="henry-note-head">
-      <p class="henry-note-title"><span class="lang-vi">📝 Ghi chú nhanh</span><span class="lang-en">📝 Quick Note</span></p>
+      <p class="henry-note-title"><span class="lang-vi">Nút Note Thần Thánh</span><span class="lang-en">Holy Note</span></p>
       <div class="henry-note-actions">
-        <button id="henryNoteSave" type="button"><span class="lang-vi">Lưu</span><span class="lang-en">Save</span></button>
-        <button id="henryNoteClear" type="button"><span class="lang-vi">Làm mới</span><span class="lang-en">Clear</span></button>
         <button id="henryNoteClose" type="button" aria-label="Đóng"><span aria-hidden="true">✕</span></button>
       </div>
     </div>
-    <input id="henryNoteTitle" type="text" maxlength="120" autocomplete="off" placeholder="Tiêu đề">
-    <textarea id="henryNoteBody" maxlength="4000" placeholder="Nội dung ghi chú..."></textarea>
-    <div class="henry-note-list" id="henryNoteList"></div>
+    <div class="henry-note-tabs" role="tablist" aria-label="Chế độ Note">
+      <button class="henry-note-tab active" id="henryNoteTabNote" type="button" role="tab" aria-selected="true" aria-controls="henryNotePanelNote">Ghi chú (Note)</button>
+      <button class="henry-note-tab" id="henryNoteTabDict" type="button" role="tab" aria-selected="false" aria-controls="henryNotePanelDict">Mini Flashcard (Tra từ)</button>
+    </div>
+    <div class="henry-note-panel" id="henryNotePanelNote" role="tabpanel">
+      <div class="henry-note-actions" style="justify-content:flex-end;margin-bottom:8px">
+        <button id="henryNoteSave" type="button"><span class="lang-vi">Lưu</span><span class="lang-en">Save</span></button>
+        <button id="henryNoteClear" type="button"><span class="lang-vi">Làm mới</span><span class="lang-en">Clear</span></button>
+      </div>
+      <input id="henryNoteTitle" type="text" maxlength="120" autocomplete="off" placeholder="Tiêu đề">
+      <textarea id="henryNoteBody" maxlength="4000" placeholder="Nội dung ghi chú..."></textarea>
+      <div class="henry-note-list" id="henryNoteList"></div>
+    </div>
+    <div class="henry-note-panel" id="henryNotePanelDict" role="tabpanel" hidden>
+      <div class="henry-dict-search">
+        <input id="henryDictQuery" type="search" autocomplete="off" placeholder="Từ / cụm từ tiếng Anh">
+        <button id="henryDictSearch" type="button">Tra</button>
+      </div>
+      <p class="henry-dict-status" id="henryDictStatus">Tra cục bộ hoặc tra từ điển trực tuyến.</p>
+      <article class="henry-flashcard" id="henryFlashcard" aria-live="polite">
+        <div class="henry-flashcard-inner">
+          <section class="henry-flashcard-face henry-flashcard-front">
+            <h3 class="henry-dict-word" id="henryDictWord">Vocabulary</h3>
+            <p class="henry-dict-ipa" id="henryDictIpa">/vəˈkæbjələri/</p>
+            <div class="henry-dict-front-actions">
+              <button class="henry-speak-btn" id="henryDictSpeak" type="button" title="Phát âm">🔊 Speak</button>
+              <button class="henry-flip-btn" id="henryDictFlip" type="button">Lật thẻ</button>
+            </div>
+          </section>
+          <section class="henry-flashcard-face henry-flashcard-back">
+            <p class="henry-dict-pos" id="henryDictPos">noun</p>
+            <p class="henry-dict-meaning" id="henryDictMeaningVi">Từ vựng</p>
+            <p class="henry-dict-en" id="henryDictMeaningEn">Words or phrases of a language.</p>
+            <p class="henry-dict-usage" id="henryDictUsage">Usage: She expanded her English vocabulary.</p>
+          </section>
+        </div>
+      </article>
+      <button class="henry-dict-pin" id="henryDictPin" type="button">+ Ghim vào Note</button>
+    </div>
   </div>
   <script>
     (function henrySessionBackDockNoteInit() {
@@ -6656,6 +6716,154 @@ function henryWelcomeGreetingText(name, profileArg) {
       var bodyEl = document.getElementById("henryNoteBody");
       var saveBtn = document.getElementById("henryNoteSave");
       var clearBtn = document.getElementById("henryNoteClear");
+      var noteTab = document.getElementById("henryNoteTabNote");
+      var dictTab = document.getElementById("henryNoteTabDict");
+      var notePanel = document.getElementById("henryNotePanelNote");
+      var dictPanel = document.getElementById("henryNotePanelDict");
+      var dictQuery = document.getElementById("henryDictQuery");
+      var dictSearch = document.getElementById("henryDictSearch");
+      var dictStatus = document.getElementById("henryDictStatus");
+      var flashcard = document.getElementById("henryFlashcard");
+      var dictWord = document.getElementById("henryDictWord");
+      var dictIpa = document.getElementById("henryDictIpa");
+      var dictPos = document.getElementById("henryDictPos");
+      var dictMeaningVi = document.getElementById("henryDictMeaningVi");
+      var dictMeaningEn = document.getElementById("henryDictMeaningEn");
+      var dictUsage = document.getElementById("henryDictUsage");
+      var dictSpeak = document.getElementById("henryDictSpeak");
+      var dictFlip = document.getElementById("henryDictFlip");
+      var dictPin = document.getElementById("henryDictPin");
+      var currentDictionaryEntry = null;
+      var dictSpeechLocale = "en-US";
+
+      function switchNoteMode(mode) {
+        var isDict = mode === "dict";
+        if (notePanel) notePanel.hidden = isDict;
+        if (dictPanel) dictPanel.hidden = !isDict;
+        if (noteTab) { noteTab.classList.toggle("active", !isDict); noteTab.setAttribute("aria-selected", String(!isDict)); }
+        if (dictTab) { dictTab.classList.toggle("active", isDict); dictTab.setAttribute("aria-selected", String(isDict)); }
+        if (isDict) {
+          var selected = "";
+          try { selected = String(window.getSelection ? window.getSelection().toString() : "").trim(); } catch (e) {}
+          if (!selected && dictQuery) selected = dictQuery.value.trim();
+          if (selected && dictQuery) dictQuery.value = selected.slice(0, 120);
+          if (dictQuery) { try { dictQuery.focus(); } catch (e) {} }
+        }
+      }
+      if (noteTab) noteTab.addEventListener("click", function () { switchNoteMode("note"); });
+      if (dictTab) dictTab.addEventListener("click", function () { switchNoteMode("dict"); });
+      if (dictFlip) dictFlip.addEventListener("click", function () {
+        if (flashcard) flashcard.classList.toggle("flipped");
+      });
+      if (dictSpeak) {
+        dictSpeak.textContent = "🔊 EN-US";
+        dictSpeak.addEventListener("click", function () {
+          if (!("speechSynthesis" in window) || !currentDictionaryEntry) { dictSpeechLocale = dictSpeechLocale === "en-US" ? "en-GB" : "en-US"; dictSpeak.textContent = "🔊 " + dictSpeechLocale; return; }
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          var utter = new SpeechSynthesisUtterance(currentDictionaryEntry.word);
+          utter.lang = dictSpeechLocale;
+          var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          var exact = voices.find(function (v) { return String(v.lang || "").toLowerCase() === dictSpeechLocale.toLowerCase(); });
+          var fallback = voices.find(function (v) { return String(v.lang || "").toLowerCase().indexOf(dictSpeechLocale.split("-")[0].toLowerCase()) === 0; });
+          if (exact) utter.voice = exact;
+          else if (fallback) utter.voice = fallback;
+          utter.rate = .88;
+          window.speechSynthesis.speak(utter);
+          dictSpeechLocale = dictSpeechLocale === "en-US" ? "en-GB" : "en-US";
+          dictSpeak.textContent = "🔊 " + dictSpeechLocale;
+        });
+      }
+
+      function normalizeDictionaryWord(value) {
+        return String(value || "").trim().toLowerCase().replace(/^[^a-z]+|[^a-z\s'-]+$/gi, "").replace(/\s+/g, " ").slice(0, 120);
+      }
+      function localDictionaryCacheKey(word) { return "henry_dictionary_cache:" + word; }
+      function readLocalDictionaryCache(word) {
+        try {
+          var raw = localStorage.getItem(localDictionaryCacheKey(word));
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+      function writeDictionaryCache(word, entry) {
+        try { localStorage.setItem(localDictionaryCacheKey(word), JSON.stringify(entry)); } catch (e) {}
+        vaultSet("notes", localDictionaryCacheKey(word), entry);
+      }
+      function readVaultDictionaryCache(word) {
+        return new Promise(function (resolve) {
+          if (!(window.HenryVault && HenryVault.get)) { resolve(null); return; }
+          try {
+            HenryVault.get("notes", localDictionaryCacheKey(word)).then(function (entry) { resolve(entry || null); }).catch(function () { resolve(null); });
+          } catch (e) { resolve(null); }
+        });
+      }
+      function renderDictionaryEntry(entry) {
+        currentDictionaryEntry = entry;
+        if (dictWord) dictWord.textContent = entry.word;
+        if (dictIpa) dictIpa.textContent = entry.ipa || "IPA đang cập nhật";
+        if (dictPos) dictPos.textContent = entry.pos || "phrase";
+        if (dictMeaningVi) dictMeaningVi.textContent = entry.meaningVi || "Đang cập nhật nghĩa tiếng Việt";
+        if (dictMeaningEn) dictMeaningEn.textContent = entry.meaningEn || "";
+        if (dictUsage) dictUsage.textContent = "Usage: " + (entry.usage || "");
+        if (flashcard) flashcard.classList.remove("flipped");
+      }
+      async function fetchVietnameseMeaning(word, englishMeaning) {
+        try {
+          var text = word + ". " + englishMeaning;
+          var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=en|vi";
+          var response = await fetch(url);
+          if (!response.ok) throw new Error("Translation unavailable");
+          var data = await response.json();
+          var result = data && data.responseData ? String(data.responseData.translatedText || "").trim() : "";
+          return result || englishMeaning;
+        } catch (e) { return englishMeaning; }
+      }
+      async function lookupDictionary(rawWord) {
+        var word = normalizeDictionaryWord(rawWord);
+        if (!word) { if (dictStatus) dictStatus.textContent = "Nhập từ hoặc cụm từ cần tra."; if (dictQuery) dictQuery.focus(); return; }
+        if (dictStatus) dictStatus.textContent = "Đang tra cục bộ...";
+        var local = readLocalDictionaryCache(word);
+        if (local) { renderDictionaryEntry(local); if (dictStatus) dictStatus.textContent = "Đã nạp từ bộ nhớ cục bộ / cache."; return; }
+        var vaultEntry = await readVaultDictionaryCache(word);
+        if (vaultEntry) { try { localStorage.setItem(localDictionaryCacheKey(word), JSON.stringify(vaultEntry)); } catch (e) {} renderDictionaryEntry(vaultEntry); if (dictStatus) dictStatus.textContent = "Đã nạp từ HenryVault."; return; }
+        if (!navigator.onLine) { if (dictStatus) dictStatus.textContent = "Ngoại tuyến: chưa có cache cho từ này."; return; }
+        if (dictStatus) dictStatus.textContent = "Đang tra dictionaryapi.dev...";
+        try {
+          var response = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word));
+          if (!response.ok) throw new Error("Từ không tồn tại");
+          var entries = await response.json();
+          var entry = Array.isArray(entries) && entries[0] ? entries[0] : null;
+          if (!entry) throw new Error("Không có dữ liệu");
+          var meaningObj = entry.meanings && entry.meanings[0] ? entry.meanings[0] : {};
+          var definitionObj = meaningObj.definitions && meaningObj.definitions[0] ? meaningObj.definitions[0] : {};
+          var phoneticObj = (entry.phonetics || []).find(function (p) { return p && p.text; }) || null;
+          var ipa = phoneticObj && phoneticObj.text ? phoneticObj.text : (entry.phonetic || "");
+          var englishMeaning = definitionObj.definition || meaningObj.name || "";
+          var usage = definitionObj.example || ("Use “" + word + "” in a clear real-life context.");
+          if (dictStatus) dictStatus.textContent = "Đang dịch nghĩa chuẩn sang tiếng Việt...";
+          var meaningVi = await fetchVietnameseMeaning(word, englishMeaning);
+          var record = { word: entry.word || word, ipa: ipa, pos: meaningObj.partOfSpeech || "phrase", meaningVi: meaningVi, meaningEn: englishMeaning, usage: usage, cachedAt: new Date().toISOString() };
+          writeDictionaryCache(word, record);
+          renderDictionaryEntry(record);
+          if (dictStatus) dictStatus.textContent = "Đã tra trực tuyến và lưu cache.";
+        } catch (e) {
+          if (dictStatus) dictStatus.textContent = "Không tìm thấy từ này hoặc API đang bận.";
+        }
+      }
+      if (dictSearch) dictSearch.addEventListener("click", function () { lookupDictionary(dictQuery ? dictQuery.value : ""); });
+      if (dictQuery) dictQuery.addEventListener("keydown", function (event) { if (event.key === "Enter") { event.preventDefault(); lookupDictionary(dictQuery.value); } });
+      if (dictPin) dictPin.addEventListener("click", function () {
+        if (!currentDictionaryEntry) { if (dictStatus) dictStatus.textContent = "Hãy tra một từ trước khi ghim."; return; }
+        var nowIso = new Date().toISOString();
+        var entry = currentDictionaryEntry;
+        var body = "Vocabulary: " + entry.word + "\nIPA: " + (entry.ipa || "") + "\nPart of speech: " + (entry.pos || "") + "\nNghĩa: " + (entry.meaningVi || "") + "\nEnglish: " + (entry.meaningEn || "") + "\nUsage: " + (entry.usage || "");
+        var list = loadNotesList();
+        list.unshift({ id: "note-" + Date.now(), title: entry.word, body: body, createdAt: nowIso, updatedAt: nowIso });
+        saveNotesList(list, { title: entry.word, body: body, updatedAt: nowIso });
+        editingNoteId = "";
+        renderNotesList();
+        if (dictStatus) dictStatus.textContent = "Đã ghim trọn bộ thông tin vào Note.";
+        try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Pinned to Note." : "Đã ghim vào Note."); } catch (e) {}
+      });
       function loadNote() {
         try {
           var raw = localStorage.getItem(NOTE_KEY);
@@ -7044,7 +7252,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.02</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.14</div>
 <script>
 (function () {
   "use strict";
@@ -7088,7 +7296,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.02.png";
+      link.download = "Henry-EduTech-QR-25.12.14.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7097,7 +7305,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.02.png";
+      link.download = "Henry-EduTech-QR-25.12.14.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7108,7 +7316,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.02-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.14-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
