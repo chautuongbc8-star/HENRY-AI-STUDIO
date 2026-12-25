@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.06';
+    const CURRENT_BUILD = '25.12.07';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -582,6 +582,9 @@
     .henry-welcome-profile-preview { margin:-2px 0 10px; padding:5px 10px; border:1px solid rgba(6,95,70,0.14); border-radius:999px; background:rgba(236,253,245,0.85); color:#065f46; font-size:12px; font-weight:700; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .henry-welcome-profile-preview[hidden] { display:none !important; }
     .henry-welcome-guest-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 14px; }
+    .henry-welcome-spacer { margin:2px 0 12px; padding:10px 8px; border-radius:12px; background:linear-gradient(180deg,#ecfdf5 0%,#fefce8 55%,#ffffff 100%); text-align:center; }
+    .henry-welcome-spacer-title { color:#065f46; font-size:12px; font-weight:900; letter-spacing:.02em; }
+    .henry-welcome-change-code { min-height:26px; margin:-2px 0 8px; padding:0; border:0; background:transparent; color:#0f766e; font-size:10px; font-weight:800; text-decoration:underline; cursor:pointer; }
     .henry-welcome-guest-card { min-height:82px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:14px 4px; border:1.5px solid var(--guest-color); border-radius:14px; color:#0f172a; background:linear-gradient(145deg,var(--guest-soft),#ffffff 78%); text-align:center; box-shadow:0 8px 22px -16px var(--guest-color); }
     .henry-welcome-guest-card.is-selected { box-shadow:0 0 0 3px var(--guest-ring),0 12px 24px -14px var(--guest-color); transform:translateY(-1px); }
     .henry-welcome-guest-card[data-welcome-role="student"] { --guest-color:#f97316; --guest-soft:#fff7ed; --guest-ring:rgba(249,115,22,.22); }
@@ -598,7 +601,7 @@
     .henry-welcome-password-field.is-visible { max-height:82px; opacity:1; }
     .henry-welcome-master-link { min-height:24px; padding:2px 0; border:0; background:transparent; color:#0f766e; font-size:10px; font-weight:800; text-decoration:underline; cursor:pointer; }
     .henry-explorer-countdown { display:none !important; }
-    .henry-explorer-countdown.is-active { display:flex; }
+    .henry-explorer-countdown.is-active { display:none!important; }
     .henry-explorer-countdown strong { color:#d97706; font-family:Consolas,monospace; font-size:13px; }
     .henry-switch-role,.henry-role-badge { height:38px; min-height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; white-space:nowrap; }
     .henry-switch-role { flex:0 0 auto; padding:0 12px; border:1px solid #f59e0b; background:#fff7ed; color:#92400e; font-size:11px; font-weight:900; cursor:pointer; }
@@ -793,8 +796,8 @@ body.clean-client-view .sidebar .nav-button.active{background:var(--brand-main)!
 body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}
 #elevenLabsPill,#elevenLabsPillClient{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;min-height:30px;padding:0 10px;border:1px solid #a7f3d0;border-radius:999px;color:#064e3b;background:#ffffff;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer}
 #henry-language-toggle,.henry-language-toggle{height:30px!important;min-height:30px!important;border-radius:999px!important;font-size:12px!important}
-#elevenLabsPillActive,#elevenLabsPillActiveClient{display:none;width:7px;height:7px;border-radius:50%;background:#00b14f;box-shadow:0 0 0 2px rgba(0,177,79,.16)}
-#elevenLabsPill.is-active #elevenLabsPillActive,#elevenLabsPillClient.is-active #elevenLabsPillActiveClient{display:inline-block}
+#elevenLabsPillActive,#elevenLabsPillActiveClient{display:none!important;width:0!important;height:0!important}
+#elevenLabsPill.is-active #elevenLabsPillActive,#elevenLabsPillClient.is-active #elevenLabsPillActiveClient{display:none!important}
 #elevenLabsModal{position:fixed;inset:0;z-index:10030;display:none;align-items:center;justify-content:center;padding:16px;background:#11182766;backdrop-filter:blur(3px)}
 #elevenLabsModal.is-open{display:flex}
 .elevenlabs-card{position:relative;z-index:10031;width:min(420px,calc(100vw - 32px));max-height:min(680px,calc(100dvh - 32px));overflow-y:auto;padding:18px;border:1px solid #a7f3d0;border-top:4px solid #059669;border-radius:16px;background:#fff;box-shadow:0 18px 44px #11182740}
@@ -1352,14 +1355,11 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       </div>
     </div>
 
-    <div class="henry-explorer-countdown" id="henryExplorerCountdown" role="timer" aria-live="polite">
-      <span data-gate-i18n="countdown_label">Khám phá tự do</span>
-      <strong id="henryExplorerCountdownTime">30:00</strong>
-    </div>
+    <div class="henry-explorer-countdown" id="henryExplorerCountdown" role="timer" aria-live="polite" hidden></div>
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
         <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><button type="button" class="henry-switch-role" data-henry-switch-role><span class="lang-vi">↩ Cổng Enter</span><span class="lang-en">↩ Enter Gate</span></button><span class="henry-role-badge" id="henryRoleBadge">[Role | Pair Code • BKNB]</span><span class="client-glassbar-badge" id="clientGlassbarBadge"></span></div>
-        <button type="button" id="elevenLabsPillClient" aria-haspopup="dialog" aria-controls="elevenLabsModal"><span>11Labs</span><span id="elevenLabsPillActiveClient" aria-hidden="true"></span></button>
+        <button type="button" id="elevenLabsPillClient" aria-haspopup="dialog" aria-controls="elevenLabsModal"><span>11Labs</span></button>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
       <header class="topbar">
@@ -1451,7 +1451,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           </div>
           <span class="audience-group-badge" id="audienceGroupBadge" hidden role="status" aria-live="polite"><span class="aud-ind"><span class="lang-vi">Học phần Cá nhân hóa</span><span class="lang-en">Personal Learning</span></span><span class="aud-ent"><span class="lang-vi">Không gian Đối tác &amp; Trình diễn</span><span class="lang-en">Enterprise &amp; Partner Showcase</span></span></span>
           <button class="commander-quick-lock" id="commanderQuickLockBtn" type="button" title="Khóa Nhanh — Alt + L"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg><span class="lang-vi">Khóa Nhanh</span><span class="lang-en">Quick Lock</span><span class="lock-hint">Alt + L</span></button>
-          <button type="button" id="elevenLabsPill" aria-haspopup="dialog" aria-controls="elevenLabsModal"><span>11Labs</span><span id="elevenLabsPillActive" aria-hidden="true"></span></button>
+          <button type="button" id="elevenLabsPill" aria-haspopup="dialog" aria-controls="elevenLabsModal"><span>11Labs</span></button>
           <button class="henry-language-toggle" type="button" data-language-toggle>VI | EN</button>
         </div>
       </header>
@@ -1567,8 +1567,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.06</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.06" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.07</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.07" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -4171,6 +4171,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         code_label: "Activation Code / Login ID",
         password_label: "Personal password",
         password_placeholder: "••••••••",
+        workspace_title: "Choose Your Workspace",
         enter: "Enter",
         preparing: "",
         show_code: "Show activation code",
@@ -4183,6 +4184,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         code_label: "Activation Code / Login ID",
         password_label: "Mật khẩu cá nhân",
         password_placeholder: "••••••••",
+        workspace_title: "Chọn không gian của bạn",
         enter: "Mời vào",
         preparing: "",
         show_code: "Hiện mã kích hoạt",
@@ -4392,6 +4394,9 @@ function henryWelcomeGreetingText(name, profileArg) {
       const showWelcomeGate = welcomeGateActive && Boolean(first);
       document.body.classList.toggle("henry-welcome-gate-active", showWelcomeGate);
       const savedWelcomeName = henrySavedWelcomeName(state);
+      let activationRecord = null;
+      try { activationRecord = JSON.parse(localStorage.getItem("henry_activation_record") || "null"); } catch (e) {}
+      const isActivatedAccount = Boolean(activationRecord && activationRecord.is_activated === true && activationRecord.password_hash);
       const iconForMod = (e) => {
         const k = e.key;
         if (k === "flashcard") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M7 5v14M16 8h3a2 2 0 0 1 2 2v9"/><path d="M8 9h5M8 13h5"/></svg>`;
@@ -4421,21 +4426,23 @@ function henryWelcomeGreetingText(name, profileArg) {
         `}
         ${welcomeGateActive ? "" : `<div class="order-ready-chips">${lockedChipsHtml}</div>`}
         ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
+          <div class="henry-welcome-spacer"><div class="henry-welcome-spacer-title" data-gate-i18n="workspace_title">${isEn ? "Choose Your Workspace" : "Chọn không gian của bạn"}</div></div>
           <div class="henry-welcome-guest-grid" role="group" aria-label="${isEn ? "Choose guest type" : "Chọn nhóm khách"}">
             <button type="button" class="henry-welcome-guest-card" data-welcome-role="student" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><b>STUDENT</b></button>
             <button type="button" class="henry-welcome-guest-card" data-welcome-role="parent" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-4 2.7-6 6-6s6 2 6 6"/><path d="M15 15c3 0 5 1.7 5 5"/></svg><b>PARENT</b></button>
-            <button type="button" class="henry-welcome-guest-card" data-welcome-role="partner" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l4-4 4 4"/><path d="M12 17V3"/><path d="M12 3l3 3-3 3-3-3Z"/><path d="M5 21h14"/></svg><b>PARTNER</b></button>
+            <button type="button" class="henry-welcome-guest-card" data-welcome-role="partner" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><b>PARTNER</b></button>
           </div>
           <div class="henry-welcome-account">
             <div class="order-field henry-welcome-name-field">
               <label for="orderUnlockName" data-gate-i18n="name_label">${isEn ? "Display name" : "Tên hiển thị"}</label>
               <input class="order-input" id="orderUnlockName" type="text" maxlength="80" autocomplete="name" value="${escapeHtml(savedWelcomeName)}" placeholder="${isEn ? "Enter display name..." : "Nhập tên hiển thị..."}" data-gate-i18n-placeholder="name_placeholder">
             </div>
-            <div class="order-field henry-welcome-code-field">
+            <div class="order-field henry-welcome-code-field" id="henryWelcomeCodeField"${isActivatedAccount ? " hidden" : ""}>
               <label for="orderUnlockCode" data-gate-i18n="code_label">${isEn ? "Activation Code / Login ID" : "Activation Code / Login ID"}</label>
               <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockCode" type="password" maxlength="60" autocomplete="off" value="" placeholder="BKNB-STD-0001"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockCode" aria-label="Hiện mã" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
-            <div class="order-field henry-welcome-password-field" id="henryWelcomePasswordField" hidden>
+            ${isActivatedAccount ? `<button type="button" class="henry-welcome-change-code" id="henryWelcomeChangeCode">${isEn ? "Change activation code" : "Đổi mã kích hoạt khác"}</button>` : ""}
+            <div class="order-field henry-welcome-password-field${isActivatedAccount ? " is-visible" : ""}" id="henryWelcomePasswordField"${isActivatedAccount ? "" : " hidden"}>
               <label for="orderUnlockPassword" data-gate-i18n="password_label">${isEn ? "Personal password" : "Mật khẩu cá nhân"}</label>
               <div class="pwd-wrap"><input class="order-input has-eye" id="orderUnlockPassword" type="password" minlength="4" maxlength="80" autocomplete="new-password" value="" placeholder="••••••••" data-gate-i18n-placeholder="password_placeholder"><button type="button" class="pwd-eye" data-pwd-eye="orderUnlockPassword" aria-label="Hiện mật khẩu" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
@@ -4453,10 +4460,52 @@ function henryWelcomeGreetingText(name, profileArg) {
       const passwordField = document.getElementById("henryWelcomePasswordField");
       const syncWelcomePasswordField = () => {
         if (!passwordField || !codeInputForPassword) return;
-        const activated = String(codeInputForPassword.value || "").trim().length > 0;
-        passwordField.hidden = !activated;
-        passwordField.classList.toggle("is-visible", activated);
+        const activated = Boolean(activationRecord && activationRecord.is_activated === true && activationRecord.password_hash);
+        if (!activated) {
+          passwordField.hidden = true;
+          passwordField.classList.remove("is-visible");
+        }
       };
+      const applyActivatedAccountState = (record) => {
+        if (!record || record.is_activated !== true || !record.password_hash) return;
+        activationRecord = record;
+        const codeField = document.getElementById("henryWelcomeCodeField");
+        if (codeField) codeField.hidden = true;
+        if (passwordField) { passwordField.hidden = false; passwordField.classList.add("is-visible"); }
+        if (!document.getElementById("henryWelcomeChangeCode")) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "henry-welcome-change-code";
+          button.id = "henryWelcomeChangeCode";
+          button.textContent = isEn ? "Change activation code" : "Đổi mã kích hoạt khác";
+          codeField && codeField.after(button);
+          bindChangeActivationButton(button);
+        }
+      };
+      const bindChangeActivationButton = (button) => {
+        if (!button || button.dataset.bound === "1") return;
+        button.dataset.bound = "1";
+        button.addEventListener("click", () => {
+          const codeField = document.getElementById("henryWelcomeCodeField");
+          if (codeField) { codeField.hidden = false; const code = document.getElementById("orderUnlockCode"); if (code) code.focus(); }
+          window.__henryActivationChangeMode = true;
+          const msg = document.getElementById("orderUnlockMsg");
+          if (msg) msg.textContent = isEn ? "Enter another valid activation code or the FIRST SELF COMMANDER Master Key." : "Nhập mã kích hoạt hợp lệ khác hoặc Master Key của FIRST SELF COMMANDER.";
+        });
+      };
+      bindChangeActivationButton(document.getElementById("henryWelcomeChangeCode"));
+      try {
+        if (window.HenryVault && HenryVault.get) {
+          Promise.all([
+            HenryVault.get("session", "henry_activation_record").catch(function () { return undefined; }),
+            HenryVault.get("session", "henry_personal_password_hash").catch(function () { return undefined; })
+          ]).then(function (values) {
+            let record = values[0] && typeof values[0] === "object" ? values[0] : null;
+            if (!record && values[1]) record = { is_activated: true, password_hash: String(values[1]) };
+            applyActivatedAccountState(record);
+          }).catch(function () {});
+        }
+      } catch (e) {}
       if (codeInputForPassword) {
         codeInputForPassword.addEventListener("input", syncWelcomePasswordField);
         codeInputForPassword.addEventListener("change", syncWelcomePasswordField);
@@ -4678,6 +4727,69 @@ function henryWelcomeGreetingText(name, profileArg) {
           if (nameInput) nameInput.focus();
           return;
         }
+        const activatedNow = Boolean(activationRecord && activationRecord.is_activated === true && activationRecord.password_hash);
+        if (activatedNow && !window.__henryActivationChangeMode) {
+          if (!password) {
+            msg.textContent = isEn ? "Enter your personal password." : "Nhập mật khẩu cá nhân của bạn.";
+            if (passwordInput) passwordInput.focus();
+            return;
+          }
+          const loginHashPromise = henryPasswordHash(password);
+          loginHashPromise.then(async (loginHash) => {
+            let storedHash = String(activationRecord.password_hash || "");
+            try {
+              if (window.HenryVault && HenryVault.get) {
+                const vaultHash = await HenryVault.get("session", "henry_personal_password_hash").catch(function () { return null; });
+                if (vaultHash) storedHash = String(vaultHash);
+              }
+            } catch (e) {}
+            if (loginHash !== storedHash) {
+              msg.textContent = isEn ? "Incorrect personal password." : "Mật khẩu cá nhân không đúng.";
+              if (passwordInput) passwordInput.focus();
+              return;
+            }
+            const routedProfile = { ...profile, name: enteredName, role: selectedRole, pairId: activationRecord.pairId || "", loginId: activationRecord.loginId || "" };
+            try {
+              localStorage.setItem("henry_profile", JSON.stringify(routedProfile));
+              sessionStorage.setItem("henry_bespoke_unlocked", "1");
+              sessionStorage.setItem("henry_unlocked_user", JSON.stringify({ name: enteredName, recipientName: enteredName, welcomeProfile: routedProfile, unlocked: true }));
+              if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_profile", routedProfile).catch(function () {});
+            } catch (e) {}
+            window.isSessionAuthenticated = true;
+            window.__henryBootGateLocked = false;
+            window.__henryShowWelcomeGate = false;
+            document.body.classList.remove("henry-welcome-gate-active");
+            runCheckinTransition(enteredName, routedProfile, function () {
+              if (routedProfile.role === "parent") renderMySpace();
+              else if (routedProfile.role === "partner") renderPartnerPresentation(routedProfile);
+              else if (routedProfile.role === "student") openModule("Henry-Flashcard-App.html");
+              else renderHome();
+            });
+          });
+          return;
+        }
+        if (!window.__henryPendingActivation) {
+          const bknbPrecheck = henryParseBknbActivation(entered);
+          const masterPrecheck = henryIsMasterKey(entered);
+          const codeOkPrecheck = Boolean(bknbPrecheck) || masterPrecheck || expectedUnlockCodes(state).includes(entered);
+          if (!codeOkPrecheck) {
+            msg.textContent = isEn ? "Invalid Activation Code / Login ID or Master Key." : "Activation Code / Login ID hoặc Master Key không hợp lệ.";
+            const codeInput = document.getElementById("orderUnlockCode");
+            if (codeInput) { codeInput.focus(); codeInput.select(); }
+            return;
+          }
+          if (bknbPrecheck && bknbPrecheck.role !== selectedRole) {
+            msg.textContent = isEn ? "This Login ID belongs to a different guest role." : "Login ID này thuộc nhóm khách khác.";
+            return;
+          }
+          window.__henryPendingActivation = { code: entered, bknb: bknbPrecheck, master: masterPrecheck };
+          const codeField = document.getElementById("henryWelcomeCodeField");
+          if (codeField) codeField.hidden = true;
+          if (passwordField) { passwordField.hidden = false; passwordField.classList.add("is-visible"); }
+          msg.textContent = isEn ? "Activation confirmed. Set your long-term personal password." : "Đã xác nhận kích hoạt. Hãy tự đặt mật khẩu cá nhân dùng lâu dài.";
+          if (passwordInput) passwordInput.focus();
+          return;
+        }
         if (password.length < 4) {
           msg.textContent = isEn ? "Set a personal password with at least 4 characters." : "Đặt mật khẩu cá nhân tối thiểu 4 ký tự.";
           if (passwordInput) passwordInput.focus();
@@ -4702,6 +4814,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           try {
             localStorage.setItem("henry_profile", JSON.stringify(routedProfile));
             localStorage.setItem("henry_personal_password_hash", passwordHash);
+            localStorage.setItem("henry_activation_record", JSON.stringify({ is_activated: true, password_hash: passwordHash, loginId: routedProfile.loginId, pairId: routedProfile.pairId, role: routedProfile.role, activatedAt: new Date().toISOString() }));
             sessionStorage.setItem("henry_bespoke_unlocked", "1");
             sessionStorage.setItem("henry_unlocked_user", JSON.stringify({ name: enteredName, recipientName: enteredName, welcomeProfile: routedProfile, unlocked: true }));
           } catch (e) {}
@@ -4710,6 +4823,7 @@ function henryWelcomeGreetingText(name, profileArg) {
               HenryVault.set("session", "henry_profile", routedProfile).catch(function () {});
               HenryVault.set("session", "henry_personal_password_hash", passwordHash).catch(function () {});
               HenryVault.set("session", "henry_activation_login", routedProfile.loginId).catch(function () {});
+              HenryVault.set("session", "henry_activation_record", { is_activated: true, password_hash: passwordHash, loginId: routedProfile.loginId, pairId: routedProfile.pairId, role: routedProfile.role, activatedAt: new Date().toISOString() }).catch(function () {});
             }
           } catch (e) {}
           persistUnlockedClientUser(state, enteredName, "", "role", selectedRole, routedProfile);
@@ -6180,7 +6294,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.06</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.07</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7258,7 +7372,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.06</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.07</div>
 <script>
 (function () {
   "use strict";
@@ -7302,7 +7416,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.06.png";
+      link.download = "Henry-EduTech-QR-25.12.07.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7311,7 +7425,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.06.png";
+      link.download = "Henry-EduTech-QR-25.12.07.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7322,7 +7436,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.06-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.07-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
