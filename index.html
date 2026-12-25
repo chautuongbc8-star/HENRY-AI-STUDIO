@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.25.10';
+    const CURRENT_BUILD = '25.12.02';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -769,6 +769,9 @@ body[data-audience-group="enterprise"] #pearlDock .pd-btn.active{background:var(
 .elevenlabs-preset{display:flex;align-items:center;gap:8px;min-height:38px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;font-size:12px;color:#334155;cursor:pointer}
 .elevenlabs-preset:has(input:checked){border-color:#059669;background:#ecfdf5;color:#064e3b}
 .elevenlabs-preset input{accent-color:#059669}
+.elevenlabs-voice-select{width:100%;min-height:42px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;color:#0f172a;background:#fff;font-size:12px}
+.elevenlabs-voice-select:focus{outline:3px solid rgba(5,150,105,.12);border-color:#059669}
+.elevenlabs-voice-save{width:100%;min-height:40px;margin-top:8px;border:1px solid #059669;border-radius:999px;background:#059669;color:#fff;font-size:12px;font-weight:850;touch-action:manipulation;cursor:pointer}
 .fallback-gender-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px;padding:0;border:0}
 .fallback-gender-switch legend{margin-bottom:6px;color:#334155;font-size:12px;font-weight:800}
 .fallback-gender-switch label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 8px;border:1px solid #e2e8f0;border-radius:999px;background:#f8fafc;color:#334155;font-size:12px;font-weight:800;cursor:pointer}
@@ -1443,8 +1446,19 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     <legend>Giọng đọc yêu thích</legend>
     <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="21m00Tcm4TlvDq8ikWAM" checked> Rachel (Nữ - Chuẩn Sư phạm)</label>
     <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="nPczCjzI2devNBz1zQrb"> Brian (Nam - Phát thanh viên Quốc gia)</label>
+    <label for="elevenLabsPresetVoice" class="elevenlabs-preset">Giọng chuẩn quốc tế</label>
+    <select class="elevenlabs-voice-select" id="elevenLabsPresetVoice" aria-label="Chọn giọng ElevenLabs chuẩn quốc tế">
+      <option value="">-- Chọn 6 giọng chuẩn quốc tế --</option>
+      <option value="21m00Tcm4TlvDq8ikWAM">Rachel - Female US</option>
+      <option value="EXAVITQu4vr4xnSDxMaL">Sarah / Lauren - Female US</option>
+      <option value="FGY2WhTYpPnrIDTdsKH5">Laura - Female US</option>
+      <option value="pNInz6obpgDQGcFmaJgB">Adam - Male US</option>
+      <option value="TX3LPaxmHKxFdv7VOQHJ">Liam / Reese - Male US</option>
+      <option value="JBFqnCBsd6RMkjVDRZzb">George - Male UK</option>
+    </select>
     <label class="elevenlabs-preset"><input type="radio" name="elevenLabsVoice" value="custom"> CUSTOM VOICE ID</label>
-    <input class="elevenlabs-input" id="elevenLabsCustomVoice" type="text" maxlength="80" placeholder="Nhập Voice ID tùy chỉnh" hidden>
+    <input class="elevenlabs-input" id="elevenLabsCustomVoice" type="text" maxlength="80" placeholder="Dán Custom Voice ID bất kỳ" hidden>
+    <button type="button" class="elevenlabs-voice-save" id="elevenLabsSaveVoice">LƯU VOICE</button>
   </fieldset>
   <fieldset class="fallback-gender-switch">
     <legend>Giọng đọc miễn phí</legend>
@@ -1504,8 +1518,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.10</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.10" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.02</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.02" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -1517,6 +1531,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       const modal = document.getElementById("elevenLabsModal");
       const keyInput = document.getElementById("elevenLabsKey");
       const customInput = document.getElementById("elevenLabsCustomVoice");
+      const presetVoice = document.getElementById("elevenLabsPresetVoice");
       const status = document.getElementById("elevenLabsStatus");
       const vaultList = document.getElementById("elevenLabsVaultList");
       const pillButtons = [document.getElementById("elevenLabsPill"), document.getElementById("elevenLabsPillClient")].filter(Boolean);
@@ -1525,6 +1540,21 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       };
       const getVoice = () => {
         try { return String(localStorage.getItem("henry_elevenlabs_voice") || localStorage.getItem("henry_elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM").trim(); } catch (e) { return "21m00Tcm4TlvDq8ikWAM"; }
+      };
+      const getVaultVoice = async () => {
+        if (window.HenryVault && HenryVault.get) {
+          try {
+            const saved = await HenryVault.get("session", "henry_11labs_active_voice_id");
+            if (saved) {
+              const voiceId = String(saved).trim();
+              if (voiceId) {
+                try { localStorage.setItem("henry_elevenlabs_voice", voiceId); localStorage.setItem("henry_elevenlabs_voice_id", voiceId); } catch (e) {}
+                return voiceId;
+              }
+            }
+          } catch (e) {}
+        }
+        return getVoice();
       };
       const syncPills = () => {
         const active = getKey().length >= 10;
@@ -1621,13 +1651,13 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           row.appendChild(info); row.appendChild(actions); vaultList.appendChild(row);
         });
       };
-      const openModal = () => {
+      const openModal = async () => {
         if (!modal) return;
         keyInput.value = getKey();
         let fallbackGender = "female";
         try { fallbackGender = String(localStorage.getItem("henry_fallback_gender") || "female").trim() === "male" ? "male" : "female"; } catch (e) {}
         document.querySelectorAll('input[name="fallbackGender"]').forEach(function (radio) { radio.checked = radio.value === fallbackGender; });
-        const savedVoice = getVoice();
+        const savedVoice = await getVaultVoice();
         let matched = false;
         document.querySelectorAll('input[name="elevenLabsVoice"]').forEach(function (radio) {
           const matches = radio.value !== "custom" && radio.value === savedVoice;
@@ -1635,6 +1665,11 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           if (matches) matched = true;
         });
         const customRadio = Array.from(document.querySelectorAll('input[name="elevenLabsVoice"]')).find(function (radio) { return radio.value === "custom"; });
+        if (presetVoice) {
+          const presetOption = Array.from(presetVoice.options).find(function (option) { return option.value === savedVoice; });
+          presetVoice.value = presetOption ? savedVoice : "";
+          if (presetOption) matched = true;
+        }
         if (!matched && customRadio) {
           customRadio.checked = true;
           customInput.hidden = false;
@@ -1652,6 +1687,9 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         if (modal) modal.classList.remove("is-open");
       };
       const getSelectedVoice = () => {
+        const customRadio = document.querySelector('input[name="elevenLabsVoice"][value="custom"]:checked');
+        if (customRadio) return String(customInput.value || "").trim();
+        if (presetVoice && presetVoice.value) return String(presetVoice.value).trim();
         const selected = document.querySelector('input[name="elevenLabsVoice"]:checked');
         if (!selected) return "21m00Tcm4TlvDq8ikWAM";
         return selected.value === "custom" ? String(customInput.value || "").trim() : selected.value;
@@ -1730,8 +1768,22 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         this.setAttribute("aria-pressed", String(hidden));
       });
       document.querySelectorAll('input[name="elevenLabsVoice"]').forEach(function (radio) {
-        radio.addEventListener("change", function () { customInput.hidden = this.value !== "custom"; if (this.value === "custom") try { customInput.focus(); } catch (e) {} });
+        radio.addEventListener("change", function () {
+          customInput.hidden = this.value !== "custom";
+          if (this.value !== "custom" && presetVoice) presetVoice.value = "";
+          if (this.value === "custom" && presetVoice) presetVoice.value = "";
+          if (this.value === "custom") try { customInput.focus(); } catch (e) {}
+        });
       });
+      if (presetVoice) {
+        presetVoice.addEventListener("change", function () {
+          if (!presetVoice.value) return;
+          document.querySelectorAll('input[name="elevenLabsVoice"]').forEach(function (radio) { radio.checked = false; });
+          customInput.hidden = true;
+          customInput.value = "";
+          if (status) status.textContent = "";
+        });
+      }
       const pasteButton = document.getElementById("elevenLabsPaste");
       addTouchButtonHandler(pasteButton, async function () {
         const fallback = function () {
@@ -1750,6 +1802,29 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         } catch (e) { fallback(); }
       });
       addTouchButtonHandler(document.getElementById("elevenLabsTest"), playElevenLabsText);
+      addTouchButtonHandler(document.getElementById("elevenLabsSaveVoice"), function () {
+        const voiceId = getSelectedVoice();
+        if (!voiceId) {
+          customInput.hidden = false;
+          if (status) status.textContent = "Vui lòng chọn giọng hoặc nhập Custom Voice ID.";
+          try { customInput.focus(); } catch (e) {}
+          return;
+        }
+        try { localStorage.setItem("henry_elevenlabs_voice", voiceId); } catch (e) {}
+        try { localStorage.setItem("henry_elevenlabs_voice_id", voiceId); } catch (e) {}
+        if (window.HenryVault && HenryVault.set) {
+          HenryVault.set("session", "henry_11labs_active_voice_id", voiceId).then(function () {
+            if (status) status.textContent = "Đã lưu Voice ID: " + voiceId;
+          }).catch(function () {
+            if (status) status.textContent = "Đã lưu Voice ID dự phòng trên thiết bị.";
+          });
+        } else if (status) {
+          status.textContent = "Đã lưu Voice ID dự phòng trên thiết bị.";
+        }
+        document.querySelectorAll("iframe").forEach(function (frame) {
+          try { frame.contentWindow.postMessage({ type: "henry_elevenlabs_settings", voiceId: voiceId }, "*"); } catch (e) {}
+        });
+      });
       addTouchButtonHandler(document.getElementById("elevenLabsSave"), function () {
         const key = String(keyInput.value || "").trim();
         const voiceId = getSelectedVoice();
@@ -1765,6 +1840,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         if (window.HenryVault && HenryVault.set) {
           HenryVault.set("session", "henry_elevenlabs_key", key).catch(function () {});
           HenryVault.set("session", "henry_elevenlabs_voice", voiceId).catch(function () {});
+          HenryVault.set("session", "henry_11labs_active_voice_id", voiceId).catch(function () {});
         }
         document.querySelectorAll("iframe").forEach(function (frame) {
           try { frame.contentWindow.postMessage({ type: "henry_elevenlabs_settings", apiKey: key, voiceId: voiceId, fallbackGender: fallbackGender }, "*"); } catch (e) {}
@@ -5905,7 +5981,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.10</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.02</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6895,6 +6971,17 @@ function henryWelcomeGreetingText(name, profileArg) {
       }
       window.HenryVault.selfTest = selfTest;
       selfTest();
+      window.HenryVault.ready.then(function () {
+        return window.HenryVault.get("session", "henry_11labs_active_voice_id");
+      }).then(function (savedVoice) {
+        if (!savedVoice) return;
+        var voiceId = String(savedVoice).trim();
+        if (!voiceId) return;
+        try {
+          localStorage.setItem("henry_elevenlabs_voice", voiceId);
+          localStorage.setItem("henry_elevenlabs_voice_id", voiceId);
+        } catch (e) {}
+      }).catch(function () {});
     })();
   </script>
 
@@ -6957,7 +7044,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.10</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.02</div>
 <script>
 (function () {
   "use strict";
@@ -7001,7 +7088,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.10.png";
+      link.download = "Henry-EduTech-QR-25.12.02.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7010,7 +7097,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.10.png";
+      link.download = "Henry-EduTech-QR-25.12.02.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7021,7 +7108,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.10-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.02-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
