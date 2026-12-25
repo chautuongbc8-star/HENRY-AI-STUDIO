@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.16';
+    const CURRENT_BUILD = '25.12.17';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1155,7 +1155,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-dict-search input{min-width:0;flex:1;height:36px;padding:8px 10px;border:1px solid #f59e0b;border-radius:10px;color:#0f172a;background:#fff;font-size:13px}
 .henry-dict-search input:focus{outline:3px solid rgba(0,177,79,.12);border-color:#00b14f}
 .henry-dict-search button,.henry-flip-btn,.henry-speak-btn,.henry-dict-pin{border:1px solid #00b14f;border-radius:999px;background:#00b14f;color:#fff;font-weight:850;cursor:pointer}
-.henry-dict-search button{height:36px;padding:0 12px}
+.henry-dict-search button{height:36px;padding:0 12px;font-weight:900;text-align:center;white-space:nowrap}
 .henry-flashcard{position:relative;width:100%;height:188px;margin:0 auto 8px;perspective:900px}
 .henry-flashcard-inner{position:relative;width:100%;height:100%;transition:transform .42s ease;transform-style:preserve-3d}
 .henry-flashcard.flipped .henry-flashcard-inner{transform:rotateY(180deg)}
@@ -1164,7 +1164,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-dict-word{max-width:100%;margin:0 0 5px;font-size:23px;line-height:1.15;color:#064e3b;font-weight:900;overflow-wrap:anywhere}
 .henry-dict-ipa{margin:0 0 8px;color:#92400e;font-size:13px;font-weight:700}
 .henry-dict-front-actions{display:flex;gap:7px}
-.henry-speak-btn,.henry-flip-btn{height:32px;padding:0 11px;font-size:12px}
+.henry-speak-btn,.henry-flip-btn{height:32px;padding:0 11px;font-size:12px;font-weight:900;text-align:center;white-space:nowrap}
 .henry-speak-btn{background:#fff;color:#047857;border-color:#f59e0b}
 .henry-dict-pos{margin:0 0 5px;color:#047857;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
 .henry-dict-meaning{max-width:100%;margin:0 0 7px;font-size:14px;line-height:1.35;color:#0f172a;font-weight:850;overflow-wrap:anywhere}
@@ -1544,8 +1544,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.16</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.16" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.17</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.17" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6007,7 +6007,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.16</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.17</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6563,7 +6563,7 @@ function henryWelcomeGreetingText(name, profileArg) {
     <div class="henry-note-panel" id="henryNotePanelDict" role="tabpanel" hidden>
       <div class="henry-dict-search">
         <input id="henryDictQuery" type="search" autocomplete="off" placeholder="Từ / cụm từ tiếng Anh">
-        <button id="henryDictSearch" type="button">Tra</button>
+        <button id="henryDictSearch" type="button">CHECK</button>
       </div>
       <p class="henry-dict-status" id="henryDictStatus">Tra cục bộ hoặc tra từ điển trực tuyến.</p>
       <article class="henry-flashcard" id="henryFlashcard" aria-live="polite">
@@ -6572,8 +6572,8 @@ function henryWelcomeGreetingText(name, profileArg) {
             <h3 class="henry-dict-word" id="henryDictWord">Vocabulary</h3>
             <p class="henry-dict-ipa" id="henryDictIpa">/vəˈkæbjələri/</p>
             <div class="henry-dict-front-actions">
-              <button class="henry-speak-btn" id="henryDictSpeak" type="button" title="Phát âm">🔊 Speak</button>
-              <button class="henry-flip-btn" id="henryDictFlip" type="button">Lật thẻ</button>
+              <button class="henry-speak-btn" id="henryDictSpeak" type="button" title="Phát âm">🔊</button>
+              <button class="henry-flip-btn" id="henryDictFlip" type="button">FLIP</button>
             </div>
           </section>
           <section class="henry-flashcard-face henry-flashcard-back">
@@ -6812,14 +6812,14 @@ function henryWelcomeGreetingText(name, profileArg) {
         voiceId = voiceId || "21m00Tcm4TlvDq8ikWAM";
         var cacheKey = "henry_minicard_11labs::" + voiceId + "::" + word.toLowerCase();
         var memoryBlob = miniCardAudioCache.get(cacheKey);
-        if (memoryBlob) { if (dictStatus) dictStatus.textContent = "Đang phát bằng 11Labs (cache phiên)."; playMiniCardBlob(memoryBlob); return; }
+        if (memoryBlob) { if (dictStatus) dictStatus.textContent = ""; playMiniCardBlob(memoryBlob); return; }
         if (window.HenryVault && HenryVault.get) {
           try {
             var cached = await HenryVault.get("audio_vault", cacheKey);
             var cachedBlob = cached && cached.blob ? cached.blob : (cached instanceof Blob ? cached : null);
             if (cachedBlob) {
               miniCardAudioCache.set(cacheKey, cachedBlob);
-              if (dictStatus) dictStatus.textContent = "Đang phát bằng 11Labs (cache audio).";
+              if (dictStatus) dictStatus.textContent = "";
               playMiniCardBlob(cachedBlob);
               return;
             }
@@ -6837,7 +6837,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           var blob = await response.blob();
           miniCardAudioCache.set(cacheKey, blob);
           if (window.HenryVault && HenryVault.set) HenryVault.set("audio_vault", cacheKey, blob).catch(function () {});
-          if (dictStatus) dictStatus.textContent = "Đang phát bằng 11Labs.";
+          if (dictStatus) dictStatus.textContent = "";
           if (!playMiniCardBlob(blob)) playBrowserEnglishFallback(word);
         } catch (e) {
           if (dictStatus) dictStatus.textContent = "11Labs không khả dụng — phát bằng giọng trình duyệt.";
@@ -7323,7 +7323,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.16</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.17</div>
 <script>
 (function () {
   "use strict";
@@ -7367,7 +7367,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.16.png";
+      link.download = "Henry-EduTech-QR-25.12.17.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7376,7 +7376,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.16.png";
+      link.download = "Henry-EduTech-QR-25.12.17.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7387,7 +7387,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.16-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.17-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
