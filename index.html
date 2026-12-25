@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '2026.12.25.03';
+    const CURRENT_BUILD = '2026.12.25.05';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1487,8 +1487,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.03</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.03" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.05</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.05" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -3709,55 +3709,68 @@ function henryWelcomeGreetingText(name, profileArg) {
         const cacheKey = "welcome_voice_" + encodeURIComponent(isEn ? "en" : "vi") + "_" + encodeURIComponent(selectedVoiceId) + "_" + encodeURIComponent(text);
         const fallbackSpeech = function () {
           if (!("speechSynthesis" in window)) return;
-          const wantLang = isEn ? "en-US" : "vi-VN";
-          const wantPrefix = isEn ? "en" : "vi";
           let gender = "female";
           try { gender = String(localStorage.getItem("henry_fallback_gender") || "female").trim() === "male" ? "male" : "female"; } catch (e) {}
-          let pickedVoice = null;
+          let playbackRate = 1;
           try {
-            const voices = window.speechSynthesis.getVoices() || [];
-            const preferred = gender === "male"
-              ? (isEn ? ["Microsoft Andrew Online (Natural)", "Microsoft Brian Online (Natural)", "Microsoft Christopher Online (Natural)", "Google UK English Male"] : ["Microsoft NamMinh Online (Natural)", "Microsoft NamMinh", "Microsoft David", "Daniel"])
-              : (isEn ? ["Microsoft Ava Online (Natural)", "Microsoft Aria Online (Natural)", "Google US English", "Samantha"] : ["Microsoft HoaiMy Online (Natural)", "Microsoft HoaiMy", "Microsoft Aria", "Samantha"]);
+            const configuredSpeed = Number(localStorage.getItem("henry_speaking_speed") || 1);
+            if ([1, 0.85, 0.7, 1.2].includes(configuredSpeed)) playbackRate = configuredSpeed;
+          } catch (e) {}
+          const voices = window.speechSynthesis.getVoices() || [];
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          const vietnameseMark = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+          const queue = [];
+          const sentenceParts = String(text || "").split(/([.!?]+)/).filter(Boolean);
+          for (let i = 0; i < sentenceParts.length; i += 2) {
+            const sentence = (sentenceParts[i] + (sentenceParts[i + 1] || "")).trim();
+            if (!sentence) continue;
+            const commaParts = sentence.split(/([,]+)/).filter(Boolean);
+            for (let c = 0; c < commaParts.length; c += 2) {
+              const phrase = (commaParts[c] + (commaParts[c + 1] || "")).trim();
+              if (phrase) queue.push({ text: phrase, pause: /,$/.test(commaParts[c + 1] || "") ? 110 : 220 });
+            }
+          }
+          if (!queue.length && String(text || "").trim()) queue.push({ text: String(text || "").trim(), pause: 220 });
+          let index = 0;
+          const speakNext = function () {
+            if (index >= queue.length) return;
+            const segment = queue[index++];
+            const isVietnamese = vietnameseMark.test(segment.text);
+            const targetLang = isVietnamese ? "vi-VN" : "en-US";
+            const targetPrefix = isVietnamese ? "vi" : "en";
+            const preferred = isVietnamese
+              ? (gender === "male" ? ["Microsoft NamMinh Online (Natural)", "vi-vn-x-gft-local", "Microsoft NamMinh"] : ["Microsoft HoaiMy Online (Natural)", "vi-vn-x-gft-network", "Microsoft HoaiMy"])
+              : (gender === "male" ? ["Microsoft Andrew Online (Natural)", "Microsoft Brian Online (Natural)", "en-us-x-tpd-local", "en-us-x-iol-local", "en-gb-x-rjs-local", "Microsoft Christopher Online (Natural)", "Google UK English Male", "Daniel"] : ["Microsoft Ava Online (Natural)", "Microsoft Aria Online (Natural)", "Google US English", "Samantha"]);
+            let pickedVoice = null;
             for (let p = 0; p < preferred.length && !pickedVoice; p++) {
-              pickedVoice = voices.find(function (voice) { return String(voice.name || "").toLowerCase().includes(preferred[p].toLowerCase()); }) || null;
+              pickedVoice = voices.find(function (voice) {
+                const label = ((voice.name || "") + " " + (voice.voiceURI || "")).toLowerCase();
+                return label.includes(preferred[p].toLowerCase());
+              }) || null;
             }
             if (!pickedVoice) {
               pickedVoice = voices.find(function (voice) {
                 const loc = String(voice.lang || "").replace("_", "-").toLowerCase();
                 const label = ((voice.name || "") + " " + (voice.voiceURI || "")).toLowerCase();
-                if (loc.indexOf(wantPrefix + "-") !== 0 && loc !== wantPrefix) return false;
+                if (!loc.startsWith(targetPrefix + "-") && loc !== targetPrefix) return false;
                 if (gender === "male" && /female|samantha|jenny|aria|zira|eva|hoaimy/.test(label)) return false;
                 return true;
               }) || null;
             }
-          } catch (e) {}
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-          const segments = String(text || "").split(/([,.!?]+)/).reduce(function (out, part, i, parts) {
-            if (i % 2 === 0) {
-              const sentence = (part + (parts[i + 1] || "")).trim();
-              if (sentence) {
-                out.push({
-                  text: sentence,
-                  pause: /[.!?]+$/.test(parts[i + 1] || "") ? 220 : /,$/.test(parts[i + 1] || "") ? 110 : 0
-                });
-              }
-            }
-            return out;
-          }, []);
-          const queue = segments.length ? segments : [{ text: String(text || "").trim(), pause: 220 }].filter(function (item) { return item.text; });
-          let index = 0;
-          const speakNext = function () {
-            if (index >= queue.length) return;
-            const segment = typeof queue[index] === "string" ? { text: queue[index], pause: 220 } : queue[index];
-            index++;
             const utterance = new SpeechSynthesisUtterance(segment.text);
-            utterance.lang = pickedVoice && pickedVoice.lang ? pickedVoice.lang : wantLang;
+            utterance.lang = targetLang;
             if (pickedVoice) utterance.voice = pickedVoice;
-            utterance.pitch = gender === "male" ? 1.02 : 1.07;
-            utterance.rate = gender === "male" ? 0.99 : 1.00;
-            utterance.onend = function () { setTimeout(speakNext, segment.pause || 0); };
-            utterance.onerror = function () { setTimeout(speakNext, segment.pause || 0); };
+            if (gender === "female") {
+              utterance.pitch = 1.07;
+              utterance.rate = 1.00 * playbackRate;
+            } else {
+              const maleLabel = pickedVoice ? (((pickedVoice.name || "") + " " + (pickedVoice.voiceURI || "")).toLowerCase()) : "";
+              const separateMale = /male|nam|minh|andrew|brian|christopher|david|daniel|guy|en-us-x-tpd|en-us-x-iol|en-gb-x-rjs/.test(maleLabel);
+              utterance.pitch = separateMale ? 1.02 : 0.86;
+              utterance.rate = (separateMale ? 0.99 : 0.96) * playbackRate;
+            }
+            utterance.onend = function () { setTimeout(speakNext, segment.pause); };
+            utterance.onerror = function () { setTimeout(speakNext, segment.pause); };
             window.speechSynthesis.speak(utterance);
           };
           speakNext();
@@ -5717,7 +5730,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.03</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.05</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6769,7 +6782,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.03</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.05</div>
 <script>
 (function () {
   "use strict";
@@ -6813,7 +6826,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.03.png";
+      link.download = "Henry-EduTech-QR-25.12.05.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6822,7 +6835,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.03.png";
+      link.download = "Henry-EduTech-QR-25.12.05.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -6833,7 +6846,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.03-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.05-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
