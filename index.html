@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.22';
+    const CURRENT_BUILD = '25.12.23';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1168,11 +1168,13 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-dict-front-actions{display:flex;gap:7px}
 .henry-speak-btn,.henry-flip-btn{height:32px;padding:0 11px;font-size:12px;font-weight:900;text-align:center;white-space:nowrap}
 .henry-speak-btn{background:#fff;color:#047857;border-color:#f59e0b}
+.henry-dict-back-header{max-width:100%;margin:0 0 5px;color:#064e3b;font-size:14px;line-height:1.25;font-weight:950;overflow-wrap:anywhere}
 .henry-dict-pos{margin:0 0 5px;color:#047857;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
 .henry-dict-meaning{max-width:100%;margin:0 0 7px;font-size:14px;line-height:1.35;color:#0f172a;font-weight:850;overflow-wrap:anywhere}
 .henry-dict-en{max-width:100%;margin:0 0 7px;color:#475569;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
 .henry-dict-usage{max-width:100%;margin:0;color:#334155;font-size:11px;font-style:italic;line-height:1.45;overflow-wrap:anywhere}
 .henry-dict-synonyms{max-width:100%;margin:0 0 6px;color:#92400e;font-size:11px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.henry-dict-synonyms[hidden]{display:none}
 .henry-dict-cambridge{display:inline-block;margin-top:6px;color:#047857;font-size:10px;font-weight:850;text-decoration:underline;text-underline-offset:2px}
 .henry-dict-status{min-height:16px;margin:0 0 6px;color:#64748b;font-size:10px;line-height:1.4;text-align:center}
 .henry-dict-pin{width:100%;height:36px;margin-top:2px}
@@ -1550,8 +1552,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.22</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.22" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.23</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.23" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6013,7 +6015,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.22</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.23</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6580,6 +6582,7 @@ function henryWelcomeGreetingText(name, profileArg) {
             </div>
           </section>
           <section class="henry-flashcard-face henry-flashcard-back">
+            <p class="henry-dict-back-header" id="henryDictBackHeader">Vocabulary  •  /IPA/</p>
             <p class="henry-dict-pos" id="henryDictPos">noun</p>
             <p class="henry-dict-meaning" id="henryDictMeaningEn">Words or phrases of a language.</p>
             <p class="henry-dict-synonyms" id="henryDictSynonyms"></p>
@@ -6730,6 +6733,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       var flashcard = document.getElementById("henryFlashcard");
       var dictWord = document.getElementById("henryDictWord");
       var dictIpa = document.getElementById("henryDictIpa");
+      var dictBackHeader = document.getElementById("henryDictBackHeader");
       var dictPos = document.getElementById("henryDictPos");
       var dictMeaningEn = document.getElementById("henryDictMeaningEn");
       var dictSynonyms = document.getElementById("henryDictSynonyms");
@@ -6869,12 +6873,12 @@ function henryWelcomeGreetingText(name, profileArg) {
       function normalizeDictionaryWord(value) {
         return String(value || "").trim().toLowerCase().replace(/^[^a-z]+|[^a-z\s'-]+$/gi, "").replace(/\s+/g, " ").slice(0, 120);
       }
-      function localDictionaryCacheKey(word) { return "v4_intl_lexicon:" + word; }
+      function localDictionaryCacheKey(word) { return "v5_core_lexicon:" + word; }
       function readLocalDictionaryCache(word) {
         try {
           var raw = localStorage.getItem(localDictionaryCacheKey(word));
           var cached = raw ? JSON.parse(raw) : null;
-          return cached && cached.cacheSchema === "v4_intl_lexicon" ? cached : null;
+          return cached && cached.cacheSchema === "v5_core_lexicon" ? cached : null;
         } catch (e) { return null; }
       }
       function writeDictionaryCache(word, entry) {
@@ -6886,7 +6890,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           if (!(window.HenryVault && HenryVault.get)) { resolve(null); return; }
           try {
             HenryVault.get("notes", localDictionaryCacheKey(word)).then(function (entry) {
-              resolve(entry && entry.cacheSchema === "v4_intl_lexicon" ? entry : null);
+              resolve(entry && entry.cacheSchema === "v5_core_lexicon" ? entry : null);
             }).catch(function () { resolve(null); });
           } catch (e) { resolve(null); }
         });
@@ -6895,11 +6899,19 @@ function henryWelcomeGreetingText(name, profileArg) {
         currentDictionaryEntry = entry;
         if (dictWord) dictWord.textContent = entry.word;
         if (dictIpa) dictIpa.textContent = entry.ipa || "IPA đang cập nhật";
+        if (dictBackHeader) {
+          var backIpa = entry.ipa ? entry.ipa : "";
+          dictBackHeader.textContent = entry.word + (backIpa ? "  •  " + backIpa : "");
+        }
         if (dictPos) dictPos.textContent = entry.pos || "phrase";
         if (dictMeaningEn) {
           dictMeaningEn.textContent = entry.meaningEn || "";
         }
-        if (dictSynonyms) dictSynonyms.textContent = Array.isArray(entry.synonyms) && entry.synonyms.length ? "Synonyms: " + entry.synonyms.join(", ") : "";
+        if (dictSynonyms) {
+          var hasSynonyms = Array.isArray(entry.synonyms) && entry.synonyms.length > 0;
+          dictSynonyms.hidden = !hasSynonyms;
+          dictSynonyms.textContent = hasSynonyms ? "Synonyms: " + entry.synonyms.join(", ") : "";
+        }
         if (dictUsage) dictUsage.textContent = entry.usage || "";
         if (dictCambridge) dictCambridge.href = "https://dictionary.cambridge.org/dictionary/english/" + encodeURIComponent(entry.word);
         if (flashcard) flashcard.classList.remove("flipped");
@@ -6916,7 +6928,6 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (dictStatus) dictStatus.textContent = "Đang tra dictionaryapi.dev...";
         try {
           var dictPromise = fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word));
-          var synonymPromise = fetch("https://api.datamuse.com/words?rel_syn=" + encodeURIComponent(word) + "&max=4").catch(function () { return null; });
           var response = await dictPromise;
           if (!response.ok) throw new Error("Word not found");
           var entries = await response.json();
@@ -6928,22 +6939,53 @@ function henryWelcomeGreetingText(name, profileArg) {
             determiner: 50, article: 45, "auxiliary verb": 40
           };
           var candidates = [];
+          var meaningCandidates = [];
           entries.forEach(function (entry) {
             (Array.isArray(entry.meanings) ? entry.meanings : []).forEach(function (meaningObj) {
               var pos = String(meaningObj.partOfSpeech || "phrase").toLowerCase().trim();
               (Array.isArray(meaningObj.definitions) ? meaningObj.definitions : []).forEach(function (definitionObj) {
                 var definition = String(definitionObj.definition || "").trim();
-                if (definition) candidates.push({ pos: pos, definition: definition, example: String(definitionObj.example || "").trim() });
+                if (definition) {
+                  var candidate = {
+                    pos: pos,
+                    definition: definition,
+                    example: String(definitionObj.example || "").trim(),
+                    synonyms: Array.isArray(definitionObj.synonyms) ? definitionObj.synonyms : [],
+                    meaningSynonyms: Array.isArray(meaningObj.synonyms) ? meaningObj.synonyms : []
+                  };
+                  candidates.push(candidate);
+                  meaningCandidates.push(candidate);
+                }
               });
             });
           });
           if (!candidates.length) throw new Error("Không có nghĩa");
-          candidates.sort(function (a, b) {
-            var ra = posRank[a.pos] || 35;
-            var rb = posRank[b.pos] || 35;
-            return rb - ra;
+          var mainPos = "";
+          var mainPosRank = -1;
+          candidates.forEach(function (candidate) {
+            var rank = posRank[candidate.pos] || 35;
+            if (rank > mainPosRank) { mainPosRank = rank; mainPos = candidate.pos; }
           });
-          var mainCandidate = candidates[0];
+          var mainCandidates = candidates.filter(function (candidate) { return candidate.pos === mainPos; });
+          function definitionScore(candidate) {
+            var text = candidate.definition.replace(/\s+/g, " ").trim();
+            var length = text.length;
+            var score = 0;
+            if (length >= 30 && length <= 95) score += 100;
+            else if (length >= 96 && length <= 140) score += 30;
+            else if (length < 30) score -= 20;
+            else score -= 40;
+            var lower = text.toLowerCase();
+            var root = word.replace(/[^a-z]/g, "");
+            if (root && lower.indexOf(root) !== -1) score += 35;
+            if (candidate.example) score += 10;
+            var narrowPattern = /(botany|biology|anatomy|physics|chemistry|medicine|medical|taxonomic|taxonomy|military|law|legal|grammar|historical|archaic|rare|dialect|nautical|zoology|geology)/i;
+            if (narrowPattern.test(lower)) score -= 80;
+            if (/\b(not|unless|except|used for|used to)\b/i.test(lower) && length < 100) score -= 10;
+            return score;
+          }
+          mainCandidates.sort(function (a, b) { return definitionScore(b) - definitionScore(a); });
+          var mainCandidate = mainCandidates[0];
           var seenPos = {};
           var extraCandidates = [];
           candidates.forEach(function (candidate) {
@@ -6972,18 +7014,27 @@ function henryWelcomeGreetingText(name, profileArg) {
           var crispDefinition = sentenceMatch ? sentenceMatch[0].trim() : definitionText;
           if (crispDefinition.length > 180) crispDefinition = crispDefinition.slice(0, 177).replace(/\s+\S*$/, "") + "...";
           var synonyms = [];
-          try {
-            var synonymResponse = await synonymPromise;
-            if (synonymResponse && synonymResponse.ok) {
-              var datamuseData = await synonymResponse.json();
-              synonyms = (Array.isArray(datamuseData) ? datamuseData : [])
-                .map(function (item) { return String(item.word || "").trim(); })
-                .filter(function (item, index, all) { return item && all.indexOf(item) === index; })
-                .slice(0, 4);
+          var prohibitedSynonyms = {
+            bastardly: true,
+            cancel: true
+          };
+          var directSynonyms = [];
+          mainCandidates.forEach(function (candidate) {
+            if (candidate === mainCandidate) {
+              directSynonyms = directSynonyms.concat(candidate.synonyms, candidate.meaningSynonyms);
             }
-          } catch (e) {}
+          });
+          var sameWordPattern = new RegExp("^" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i");
+          var seenSynonyms = {};
+          directSynonyms.forEach(function (item) {
+            var synonym = String(item || "").trim().toLowerCase();
+            if (!synonym || !/^[a-z][a-z'-]*(?: [a-z][a-z'-]*)?$/.test(synonym)) return;
+            if (prohibitedSynonyms[synonym] || sameWordPattern.test(synonym) || seenSynonyms[synonym]) return;
+            seenSynonyms[synonym] = true;
+            if (synonyms.length < 4) synonyms.push(synonym);
+          });
           var record = {
-            cacheSchema: "v4_intl_lexicon",
+            cacheSchema: "v5_core_lexicon",
             word: entries[0].word || word,
             ipa: ipa,
             pos: mainCandidate.pos || "phrase",
@@ -7406,7 +7457,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.22</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.23</div>
 <script>
 (function () {
   "use strict";
@@ -7450,7 +7501,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.22.png";
+      link.download = "Henry-EduTech-QR-25.12.23.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7459,7 +7510,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.22.png";
+      link.download = "Henry-EduTech-QR-25.12.23.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7470,7 +7521,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.22-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.23-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
