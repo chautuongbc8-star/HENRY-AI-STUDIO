@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.18';
+    const CURRENT_BUILD = '25.12.19';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1155,7 +1155,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-dict-search input{min-width:0;flex:1;height:36px;padding:8px 10px;border:1px solid #f59e0b;border-radius:10px;color:#0f172a;background:#fff;font-size:13px}
 .henry-dict-search input:focus{outline:3px solid rgba(0,177,79,.12);border-color:#00b14f}
 .henry-dict-search button,.henry-flip-btn,.henry-speak-btn,.henry-dict-pin{border:1px solid #00b14f;border-radius:999px;background:#00b14f;color:#fff;font-weight:850;cursor:pointer}
-.henry-dict-search button{height:36px;padding:0 12px;font-weight:900;text-align:center;white-space:nowrap}
+.henry-dict-search button{height:36px;padding:0 10px;font-size:13px;font-weight:800;text-align:center;white-space:nowrap}
 .henry-flashcard{position:relative;width:100%;height:188px;margin:0 auto 8px;perspective:900px}
 .henry-flashcard-inner{position:relative;width:100%;height:100%;transition:transform .42s ease;transform-style:preserve-3d}
 .henry-flashcard.flipped .henry-flashcard-inner{transform:rotateY(180deg)}
@@ -1169,7 +1169,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-dict-pos{margin:0 0 5px;color:#047857;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
 .henry-dict-meaning{max-width:100%;margin:0 0 7px;font-size:14px;line-height:1.35;color:#0f172a;font-weight:850;overflow-wrap:anywhere}
 .henry-dict-en{max-width:100%;margin:0 0 7px;color:#475569;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
-.henry-dict-usage{max-width:100%;margin:0;color:#334155;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.henry-dict-usage{max-width:100%;margin:0;color:#334155;font-size:11px;font-style:italic;line-height:1.45;overflow-wrap:anywhere}
 .henry-dict-status{min-height:16px;margin:0 0 6px;color:#64748b;font-size:10px;line-height:1.4;text-align:center}
 .henry-dict-pin{width:100%;height:36px;margin-top:2px}
 @media(max-width:380px){#henryNoteDrawer{width:calc(100vw - 20px);right:10px}.henry-flashcard{height:200px}.henry-dict-word{font-size:21px}}
@@ -1544,8 +1544,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.18</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.18" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.19</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.19" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6007,7 +6007,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.18</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.19</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6563,7 +6563,7 @@ function henryWelcomeGreetingText(name, profileArg) {
     <div class="henry-note-panel" id="henryNotePanelDict" role="tabpanel" hidden>
       <div class="henry-dict-search">
         <input id="henryDictQuery" type="search" autocomplete="off" placeholder="Từ / cụm từ tiếng Anh">
-        <button id="henryDictSearch" type="button">CHECK</button>
+        <button id="henryDictSearch" type="button">Check</button>
       </div>
       <p class="henry-dict-status" id="henryDictStatus">Tra cục bộ hoặc tra từ điển trực tuyến.</p>
       <article class="henry-flashcard" id="henryFlashcard" aria-live="polite">
@@ -6584,7 +6584,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           </section>
         </div>
       </article>
-      <button class="henry-dict-pin" id="henryDictPin" type="button">+ Ghim vào Note</button>
+      <button class="henry-dict-pin" id="henryDictPin" type="button">+ Ghim ghi chú</button>
     </div>
   </div>
   <script>
@@ -6737,6 +6737,18 @@ function henryWelcomeGreetingText(name, profileArg) {
       var dictSpeechLocale = "en-US";
       var miniCardAudioCache = new Map();
 
+      function syncMiniCardPinLanguage() {
+        if (!dictPin) return;
+        dictPin.textContent = document.documentElement.lang === "en" ? "+ Pin to Note" : "+ Ghim ghi chú";
+      }
+      syncMiniCardPinLanguage();
+      try {
+        new MutationObserver(syncMiniCardPinLanguage).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["lang"]
+        });
+      } catch (e) {}
+
       function switchNoteMode(mode) {
         var isDict = mode === "dict";
         if (notePanel) notePanel.hidden = isDict;
@@ -6875,13 +6887,22 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (dictWord) dictWord.textContent = entry.word;
         if (dictIpa) dictIpa.textContent = entry.ipa || "IPA đang cập nhật";
         if (dictPos) dictPos.textContent = entry.pos || "phrase";
-        if (dictMeaningVi) dictMeaningVi.textContent = entry.meaningVi || "Đang cập nhật nghĩa tiếng Việt";
+        if (dictMeaningVi) dictMeaningVi.textContent = cleanViTranslation(entry.meaningVi || "Đang cập nhật nghĩa tiếng Việt");
         if (dictMeaningEn) {
           var extras = Array.isArray(entry.meaningExtras) ? entry.meaningExtras : [];
-          dictMeaningEn.textContent = (entry.meaningEn || "") + (extras.length ? "\n" + extras.join("  •  ") : "");
+          dictMeaningEn.textContent = (entry.meaningEn || "") + (extras.length ? "\n" + extras.map(cleanViTranslation).join("  •  ") : "");
         }
-        if (dictUsage) dictUsage.textContent = entry.usage ? "Real Example: " + entry.usage : "";
+        if (dictUsage) dictUsage.textContent = entry.usage || "";
         if (flashcard) flashcard.classList.remove("flipped");
+      }
+      function cleanViTranslation(value) {
+        return String(value || "")
+          .replace(/\b(words?|wording|lexemes?)\b/gi, "")
+          .replace(/\s*\([A-Za-z]+\)\s*/g, " ")
+          .replace(/[ \t]+([,.;])/g, "$1")
+          .replace(/\s{2,}/g, " ")
+          .replace(/^[,;:\-\s]+|[,;:\-\s]+$/g, "")
+          .trim();
       }
       async function translateEnToVi(text) {
         try {
@@ -6895,7 +6916,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           var translated = segments.map(function (item) {
             return Array.isArray(item) && item[0] ? String(item[0]) : "";
           }).join("").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
-          return translated;
+          return cleanViTranslation(translated);
         } catch (e) { return ""; }
       }
       async function lookupDictionary(rawWord) {
@@ -6991,8 +7012,8 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (!currentDictionaryEntry) { if (dictStatus) dictStatus.textContent = "Hãy tra một từ trước khi ghim."; return; }
         var nowIso = new Date().toISOString();
         var entry = currentDictionaryEntry;
-        var extraText = Array.isArray(entry.meaningExtras) && entry.meaningExtras.length ? "\nNghĩa bổ sung: " + entry.meaningExtras.join("  •  ") : "";
-        var body = "Vocabulary: " + entry.word + "\nIPA: " + (entry.ipa || "") + "\nPart of speech: " + (entry.pos || "") + "\nNghĩa: " + (entry.meaningVi || "") + extraText + "\nEnglish: " + (entry.meaningEn || "") + (entry.usage ? "\nReal Example: " + entry.usage : "");
+        var extraText = Array.isArray(entry.meaningExtras) && entry.meaningExtras.length ? "\nNghĩa bổ sung: " + entry.meaningExtras.map(cleanViTranslation).join("  •  ") : "";
+        var body = "Vocabulary: " + entry.word + "\nIPA: " + (entry.ipa || "") + "\nPart of speech: " + (entry.pos || "") + "\nNghĩa: " + cleanViTranslation(entry.meaningVi || "") + extraText + "\nEnglish: " + (entry.meaningEn || "") + (entry.usage ? "\n" + entry.usage : "");
         var list = loadNotesList();
         list.unshift({ id: "note-" + Date.now(), title: entry.word, body: body, createdAt: nowIso, updatedAt: nowIso });
         saveNotesList(list, { title: entry.word, body: body, updatedAt: nowIso });
@@ -7389,7 +7410,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.18</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.19</div>
 <script>
 (function () {
   "use strict";
@@ -7433,7 +7454,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.18.png";
+      link.download = "Henry-EduTech-QR-25.12.19.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7442,7 +7463,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.18.png";
+      link.download = "Henry-EduTech-QR-25.12.19.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7453,7 +7474,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.18-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.19-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
