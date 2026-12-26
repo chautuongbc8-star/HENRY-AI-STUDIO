@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.31';
+    const CURRENT_BUILD = '25.12.32';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1141,7 +1141,9 @@ body.henry-welcome-gate-active #client-mobile-dock,body.henry-welcome-gate-activ
 body.henry-welcome-gate-active #henryNoteFab{display:none!important}
 body.henry-welcome-gate-active #henryNoteDrawer{display:none!important}
 body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gate-active.client-unlocked .content,body.henry-welcome-gate-active.unlocked .content{padding-bottom:24px!important}
-#henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(120px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 142px);overflow-y:auto;padding-left:16px;padding-right:16px;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
+#henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(120px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 142px);overflow-y:auto;padding-left:16px;padding-right:16px;cursor:move;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
+#henryNoteDrawer.henry-note-dragging{cursor:grabbing}
+#henryNoteDrawer button,#henryNoteDrawer input,#henryNoteDrawer textarea,#henryNoteDrawer a,#henryNoteDrawer [data-no-drag]{cursor:auto}
 .henry-space-note{margin:0 0 8px;font-size:12px;line-height:1.55;color:#475569}
 .henry-note-head{display:grid;max-width:330px;margin:0 auto 10px auto;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:8px}
 .henry-note-head .henry-note-title{margin:0;font-size:15px;font-weight:700}
@@ -1552,8 +1554,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.31</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.31" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.32</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.32" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6015,7 +6017,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.31</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.32</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7170,9 +7172,71 @@ function henryWelcomeGreetingText(name, profileArg) {
         });
       }
       if (fab && drawer) {
+        var resetDrawerPosition = function () {
+          drawer.style.removeProperty("left");
+          drawer.style.removeProperty("top");
+          drawer.style.removeProperty("right");
+          drawer.style.removeProperty("bottom");
+          drawer.classList.remove("henry-note-dragging");
+        };
+        var clampDrawerPosition = function () {
+          var rect = drawer.getBoundingClientRect();
+          var min = 8;
+          var maxLeft = Math.max(min, window.innerWidth - rect.width - min);
+          var maxTop = Math.max(min, window.innerHeight - rect.height - min);
+          var left = Math.min(Math.max(rect.left, min), maxLeft);
+          var top = Math.min(Math.max(rect.top, min), maxTop);
+          drawer.style.left = left + "px";
+          drawer.style.top = top + "px";
+          drawer.style.right = "auto";
+          drawer.style.bottom = "auto";
+        };
+        var dragState = null;
+        drawer.addEventListener("pointerdown", function (event) {
+          if (event.target && event.target.closest && event.target.closest("button, input, textarea, a, [data-no-drag]")) return;
+          if (event.button !== undefined && event.button !== 0) return;
+          var rect = drawer.getBoundingClientRect();
+          dragState = { pointerId: event.pointerId, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top };
+          drawer.style.left = rect.left + "px";
+          drawer.style.top = rect.top + "px";
+          drawer.style.right = "auto";
+          drawer.style.bottom = "auto";
+          drawer.classList.add("henry-note-dragging");
+          try { drawer.setPointerCapture(event.pointerId); } catch (e) {}
+          event.preventDefault();
+        });
+        drawer.addEventListener("pointermove", function (event) {
+          if (!dragState || event.pointerId !== dragState.pointerId) return;
+          var rect = drawer.getBoundingClientRect();
+          var min = 8;
+          var maxLeft = Math.max(min, window.innerWidth - rect.width - min);
+          var maxTop = Math.max(min, window.innerHeight - rect.height - min);
+          var left = event.clientX - dragState.offsetX;
+          var top = event.clientY - dragState.offsetY;
+          drawer.style.left = Math.min(Math.max(left, min), maxLeft) + "px";
+          drawer.style.top = Math.min(Math.max(top, min), maxTop) + "px";
+        });
+        var endDrawerDrag = function (event) {
+          if (!dragState || (event && event.pointerId !== dragState.pointerId)) return;
+          dragState = null;
+          drawer.classList.remove("henry-note-dragging");
+          clampDrawerPosition();
+        };
+        drawer.addEventListener("pointerup", endDrawerDrag);
+        drawer.addEventListener("pointercancel", endDrawerDrag);
+        drawer.addEventListener("lostpointercapture", endDrawerDrag);
+        window.addEventListener("resize", function () {
+          if (!drawer.hidden) clampDrawerPosition();
+        });
         fab.addEventListener("click", function () {
           var willOpen = drawer.hidden;
-          if (willOpen) { renderNotesList(); if (!editingNoteId) fillNote(); }
+          if (willOpen) {
+            resetDrawerPosition();
+            renderNotesList();
+            if (!editingNoteId) fillNote();
+          } else {
+            resetDrawerPosition();
+          }
           drawer.hidden = !willOpen;
           fab.setAttribute("aria-expanded", String(willOpen));
           if (willOpen && titleEl) { try { titleEl.focus(); } catch (e) {} }
@@ -7453,7 +7517,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.31</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.32</div>
 <script>
 (function () {
   "use strict";
@@ -7497,7 +7561,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.31.png";
+      link.download = "Henry-EduTech-QR-25.12.32.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7506,7 +7570,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.31.png";
+      link.download = "Henry-EduTech-QR-25.12.32.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7517,7 +7581,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.31-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.32-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
