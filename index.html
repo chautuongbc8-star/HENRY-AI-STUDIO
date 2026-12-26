@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.20';
+    const CURRENT_BUILD = '25.12.21';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1548,8 +1548,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.20</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.20" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.21</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.21" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6011,7 +6011,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.20</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.21</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6864,12 +6864,75 @@ function henryWelcomeGreetingText(name, profileArg) {
       function normalizeDictionaryWord(value) {
         return String(value || "").trim().toLowerCase().replace(/^[^a-z]+|[^a-z\s'-]+$/gi, "").replace(/\s+/g, " ").slice(0, 120);
       }
-      function localDictionaryCacheKey(word) { return "v2_dict_cache:" + word; }
+      var CORE_PEDAGOGICAL_LEXICON = {
+        "natural": "tự nhiên, thuộc về thiên nhiên",
+        "preserve": "bảo tồn, giữ gìn",
+        "balance": "sự cân bằng",
+        "environment": "môi trường",
+        "community": "cộng đồng",
+        "confident": "tự tin",
+        "survival": "sinh tồn",
+        "communicate": "giao tiếp",
+        "communication": "giao tiếp",
+        "practice": "luyện tập",
+        "progress": "tiến bộ",
+        "improve": "cải thiện",
+        "improvement": "sự cải thiện",
+        "understand": "hiểu",
+        "experience": "trải nghiệm",
+        "habit": "thói quen",
+        "goal": "mục tiêu",
+        "challenge": "thử thách",
+        "opportunity": "cơ hội",
+        "responsibility": "trách nhiệm",
+        "healthy": "khỏe mạnh",
+        "healthy lifestyle": "lối sống lành mạnh",
+        "protect": "bảo vệ",
+        "reduce": "giảm",
+        "increase": "tăng",
+        "develop": "phát triển",
+        "education": "giáo dục",
+        "knowledge": "kiến thức",
+        "learning": "việc học",
+        "skill": "kỹ năng",
+        "speaking": "kỹ năng nói",
+        "confidence": "lòng tự tin",
+        "success": "thành công",
+        "effective": "hiệu quả",
+        "support": "hỗ trợ",
+        "change": "thay đổi",
+        "choose": "chọn",
+        "decision": "quyết định",
+        "important": "quan trọng",
+        "simple": "đơn giản",
+        "useful": "hữu ích",
+        "different": "khác nhau",
+        "similar": "giống nhau",
+        "friendly": "thân thiện",
+        "safe": "an toàn",
+        "peaceful": "bình yên",
+        "culture": "văn hóa",
+        "local": "địa phương",
+        "traditional": "truyền thống",
+        "future": "tương lai",
+        "present": "hiện tại",
+        "past": "quá khứ",
+        "remember": "nhớ",
+        "imagine": "tưởng tượng",
+        "create": "tạo ra",
+        "solve": "giải quyết",
+        "prepare": "chuẩn bị",
+        "share": "chia sẻ",
+        "care": "quan tâm",
+        "respect": "tôn trọng",
+        "trust": "tin tưởng"
+      };
+      function localDictionaryCacheKey(word) { return "v3_pedagogical_dict:" + word; }
       function readLocalDictionaryCache(word) {
         try {
           var raw = localStorage.getItem(localDictionaryCacheKey(word));
           var cached = raw ? JSON.parse(raw) : null;
-          return cached && cached.cacheSchema === "v2_dict_cache" ? cached : null;
+          return cached && cached.cacheSchema === "v3_pedagogical_dict" ? cached : null;
         } catch (e) { return null; }
       }
       function writeDictionaryCache(word, entry) {
@@ -6881,7 +6944,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           if (!(window.HenryVault && HenryVault.get)) { resolve(null); return; }
           try {
             HenryVault.get("notes", localDictionaryCacheKey(word)).then(function (entry) {
-              resolve(entry && entry.cacheSchema === "v2_dict_cache" ? entry : null);
+              resolve(entry && entry.cacheSchema === "v3_pedagogical_dict" ? entry : null);
             }).catch(function () { resolve(null); });
           } catch (e) { resolve(null); }
         });
@@ -6903,6 +6966,9 @@ function henryWelcomeGreetingText(name, profileArg) {
         return String(value || "")
           .replace(/\b(words?|wording|lexemes?)\b/gi, "")
           .replace(/\s*\([A-Za-z]+\)\s*/g, " ")
+          .replace(/\b[A-Za-z'-]+\b/g, function (token) {
+            return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(token) ? token : "";
+          })
           .replace(/[ \t]+([,.;])/g, "$1")
           .replace(/\s{2,}/g, " ")
           .replace(/^[,;:\-\s]+|[,;:\-\s]+$/g, "")
@@ -6921,6 +6987,24 @@ function henryWelcomeGreetingText(name, profileArg) {
             return Array.isArray(item) && item[0] ? String(item[0]) : "";
           }).join("").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
           return cleanViTranslation(translated);
+        } catch (e) { return ""; }
+      }
+      async function translateWordToVi(word) {
+        var coreMeaning = CORE_PEDAGOGICAL_LEXICON[word];
+        if (coreMeaning) return coreMeaning;
+        try {
+          var url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=" + encodeURIComponent(word);
+          var response = await fetch(url);
+          if (!response.ok) throw new Error("Word translation unavailable");
+          var data = await response.json();
+          var segments = Array.isArray(data) && Array.isArray(data[0]) ? data[0] : [];
+          var translated = segments.map(function (item) {
+            return Array.isArray(item) && item[0] ? String(item[0]) : "";
+          }).join("; ").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+          var choices = translated.split(/\s*[;|]\s*/).filter(Boolean);
+          choices.sort(function (a, b) { return a.length - b.length; });
+          var concise = choices.length ? choices[0] : translated;
+          return cleanViTranslation(concise).replace(/^(to |the |a |an )/i, "").slice(0, 80);
         } catch (e) { return ""; }
       }
       async function lookupDictionary(rawWord) {
@@ -6986,14 +7070,16 @@ function henryWelcomeGreetingText(name, profileArg) {
           var ipa = phoneticObj && phoneticObj.text ? phoneticObj.text : (entries[0].phonetic || "");
           var englishMeaning = mainCandidate.definition;
           if (dictStatus) dictStatus.textContent = "Đang dịch nghĩa chuẩn sang tiếng Việt...";
-          var meaningVi = await translateEnToVi(englishMeaning);
+          var meaningVi = await translateWordToVi(word);
+          if (!meaningVi) meaningVi = await translateEnToVi(englishMeaning);
+          meaningVi = cleanViTranslation(meaningVi).slice(0, 80);
           var meaningExtras = [];
           for (var xi = 0; xi < extraCandidates.length; xi++) {
             var extraVi = await translateEnToVi(extraCandidates[xi].definition);
-            if (extraVi) meaningExtras.push((extraCandidates[xi].pos || "phrase") + " — " + extraVi);
+            if (extraVi) meaningExtras.push((extraCandidates[xi].pos || "phrase") + " — " + extraVi.slice(0, 55));
           }
           var record = {
-            cacheSchema: "v2_dict_cache",
+            cacheSchema: "v3_pedagogical_dict",
             word: entries[0].word || word,
             ipa: ipa,
             pos: mainCandidate.pos || "phrase",
@@ -7417,7 +7503,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.20</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.21</div>
 <script>
 (function () {
   "use strict";
@@ -7461,7 +7547,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.20.png";
+      link.download = "Henry-EduTech-QR-25.12.21.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7470,7 +7556,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.20.png";
+      link.download = "Henry-EduTech-QR-25.12.21.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7481,7 +7567,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.20-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.21-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
