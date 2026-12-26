@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.23';
+    const CURRENT_BUILD = '25.12.24';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1148,10 +1148,13 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 #henryNoteClose{flex:0 0 auto;width:28px;height:28px;padding:0;border:1px solid #e2e8f0;border-radius:999px;background:#ffffff;color:#475569;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
 #henryNoteClose:hover{background:#f1f5f9}
 .henry-note-tabs{display:contents}
-.henry-note-tab{min-width:54px;height:32px;padding:0 8px;border:1px solid #fde68a;border-radius:999px;background:#fff7ed;color:#92400e;font-size:12px;font-weight:850;line-height:1;white-space:nowrap;cursor:pointer}
-.henry-note-tab.active{background:#059669;color:#fff;box-shadow:0 3px 10px rgba(5,150,105,.18)}
-#henryDictSearch{height:32px;min-width:54px;padding:0 8px;border:1px solid #f59e0b;border-radius:999px;background:#fff;color:#92400e;font-size:12px;font-weight:850;text-align:center;white-space:nowrap;cursor:pointer}
-#henryDictSearch:hover{background:#fffbeb}
+.henry-note-tab{min-width:54px;height:32px;padding:0 8px;border:1px solid #d97706;border-radius:999px;background:#fffdf7;color:#92400e;font-size:12px;font-weight:850;line-height:1;white-space:nowrap;cursor:pointer}
+#henryNoteTabNote{border-color:#00b14f;background:linear-gradient(145deg,#fff 0%,#effdf4 100%);color:#008c3e}
+#henryNoteTabNote.active{border-color:#00b14f;background:#00b14f;color:#fff;box-shadow:0 4px 12px rgba(0,177,79,.24)}
+#henryNoteTabDict{border-color:#f59e0b;background:linear-gradient(145deg,#fff 0%,#fffaf0 100%);color:#b45309}
+#henryNoteTabDict.active{border-color:#d97706;background:linear-gradient(145deg,#fde68a 0%,#f59e0b 58%,#d97706 100%);color:#fff;box-shadow:0 4px 12px rgba(217,119,6,.24)}
+#henryDictSearch{height:32px;min-width:54px;padding:0 8px;border:1px solid #f97316;border-radius:999px;background:#f97316;color:#fff;font-size:12px;font-weight:850;text-align:center;white-space:nowrap;cursor:pointer;box-shadow:0 3px 10px rgba(249,115,22,.18)}
+#henryDictSearch:hover{background:#ea6a10;border-color:#ea6a10}
 .henry-note-panel[hidden]{display:none!important}
 .henry-dict-search{display:flex;gap:6px;margin-bottom:8px}
 .henry-dict-search input{min-width:0;flex:1;height:36px;padding:8px 10px;border:1px solid #f59e0b;border-radius:10px;color:#0f172a;background:#fff;font-size:13px}
@@ -1179,7 +1182,7 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-dict-status{min-height:16px;margin:0 0 6px;color:#64748b;font-size:10px;line-height:1.4;text-align:center}
 .henry-dict-pin{width:100%;height:36px;margin-top:2px}
  .henry-dict-pin{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
-.henry-dict-pin svg{flex:0 0 16px}
+.henry-dict-pin svg{flex:0 0 17px}
 @media(max-width:380px){#henryNoteDrawer{width:calc(100vw - 20px);right:10px}.henry-flashcard{height:200px}.henry-dict-word{font-size:21px}}
 .henry-note-list{display:grid;gap:8px;margin-top:10px}
 .henry-note-card{padding:10px;border:1px solid var(--ys-border);border-radius:12px;background:rgba(255,255,255,.92)}
@@ -1552,8 +1555,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.23</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.23" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.24</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.24" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6015,7 +6018,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.23</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.24</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6591,7 +6594,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           </section>
         </div>
       </article>
-      <button class="henry-dict-pin" id="henryDictPin" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M5 17h14"/><path d="M7 17V8l2-2V3h6v3l2 2v9"/><path d="M9 6h6"/></svg><span>Ghim vào Note</span></button>
+      <button class="henry-dict-pin" id="henryDictPin" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(-20deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><span>Ghim vào Note</span></button>
     </div>
   </div>
   <script>
@@ -6750,7 +6753,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (!dictPin) return;
         var isEn = document.documentElement.lang === "en";
         var label = isEn ? "Pin to Note" : "Ghim vào Note";
-        dictPin.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M5 17h14"/><path d="M7 17V8l2-2V3h6v3l2 2v9"/><path d="M9 6h6"/></svg><span>' + label + "</span>";
+        dictPin.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(-20deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><span>' + label + "</span>";
         if (dictQuery) dictQuery.placeholder = isEn ? "Enter a word" : "Nhập từ vựng";
       }
       syncMiniCardPinLanguage();
@@ -6834,7 +6837,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           } catch (e) {}
         }
         voiceId = voiceId || "21m00Tcm4TlvDq8ikWAM";
-        var cacheKey = "henry_minicard_11labs::" + voiceId + "::" + word.toLowerCase();
+        var cacheKey = "henry_minicard_11labs::" + voiceId + "::studio_v2::" + word.toLowerCase();
         var memoryBlob = miniCardAudioCache.get(cacheKey);
         if (memoryBlob) { if (dictStatus) dictStatus.textContent = ""; playMiniCardBlob(memoryBlob); return; }
         if (window.HenryVault && HenryVault.get) {
@@ -6856,7 +6859,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           var response = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId), {
             method: "POST",
             headers: { "Accept": "audio/mpeg", "Content-Type": "application/json", "xi-api-key": apiKey },
-            body: JSON.stringify({ text: spokenText, model_id: "eleven_multilingual_v2", output_format: "mp3_44100_128" })
+            body: JSON.stringify({ text: spokenText, model_id: "eleven_multilingual_v2", output_format: "mp3_44100_128", voice_settings: { stability: 0.65, similarity_boost: 0.80 } })
           });
           if (!response.ok) throw new Error("ElevenLabs voice unavailable");
           var blob = await response.blob();
@@ -6921,9 +6924,9 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (!word) { if (dictStatus) dictStatus.textContent = "Nhập từ hoặc cụm từ cần tra."; if (dictQuery) dictQuery.focus(); return; }
         if (dictStatus) dictStatus.textContent = "Đang tra cục bộ...";
         var local = readLocalDictionaryCache(word);
-        if (local) { renderDictionaryEntry(local); if (dictStatus) dictStatus.textContent = "Đã nạp từ bộ nhớ cục bộ / cache."; return; }
+        if (local) { renderDictionaryEntry(local); if (dictStatus) dictStatus.textContent = ""; return; }
         var vaultEntry = await readVaultDictionaryCache(word);
-        if (vaultEntry) { try { localStorage.setItem(localDictionaryCacheKey(word), JSON.stringify(vaultEntry)); } catch (e) {} renderDictionaryEntry(vaultEntry); if (dictStatus) dictStatus.textContent = "Đã nạp từ HenryVault."; return; }
+        if (vaultEntry) { try { localStorage.setItem(localDictionaryCacheKey(word), JSON.stringify(vaultEntry)); } catch (e) {} renderDictionaryEntry(vaultEntry); if (dictStatus) dictStatus.textContent = ""; return; }
         if (!navigator.onLine) { if (dictStatus) dictStatus.textContent = "Ngoại tuyến: chưa có cache cho từ này."; return; }
         if (dictStatus) dictStatus.textContent = "Đang tra dictionaryapi.dev...";
         try {
@@ -7457,7 +7460,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.23</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.24</div>
 <script>
 (function () {
   "use strict";
@@ -7501,7 +7504,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.23.png";
+      link.download = "Henry-EduTech-QR-25.12.24.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7510,7 +7513,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.23.png";
+      link.download = "Henry-EduTech-QR-25.12.24.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7521,7 +7524,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.23-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.24-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
