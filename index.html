@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.19';
+    const CURRENT_BUILD = '25.12.20';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1143,13 +1143,15 @@ body.henry-welcome-gate-active #henryNoteDrawer{display:none!important}
 body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gate-active.client-unlocked .content,body.henry-welcome-gate-active.unlocked .content{padding-bottom:24px!important}
 #henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(120px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 142px);overflow-y:auto;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
 .henry-space-note{margin:0 0 8px;font-size:12px;line-height:1.55;color:#475569}
-.henry-note-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.henry-note-head{display:grid;grid-template-columns:auto auto minmax(54px,auto) 28px;align-items:center;gap:5px;margin-bottom:8px}
 .henry-note-head .henry-note-title{margin:0;font-size:15px;font-weight:700}
 #henryNoteClose{flex:0 0 auto;width:28px;height:28px;padding:0;border:1px solid #e2e8f0;border-radius:999px;background:#ffffff;color:#475569;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
 #henryNoteClose:hover{background:#f1f5f9}
-.henry-note-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;padding:4px;border:1px solid #fde68a;border-radius:999px;background:#fff7ed}
-.henry-note-tab{min-height:34px;border:0;border-radius:999px;background:transparent;color:#92400e;font-size:12px;font-weight:850;line-height:1;white-space:nowrap;cursor:pointer}
+.henry-note-tabs{display:contents}
+.henry-note-tab{min-width:54px;height:32px;padding:0 8px;border:1px solid #fde68a;border-radius:999px;background:#fff7ed;color:#92400e;font-size:12px;font-weight:850;line-height:1;white-space:nowrap;cursor:pointer}
 .henry-note-tab.active{background:#059669;color:#fff;box-shadow:0 3px 10px rgba(5,150,105,.18)}
+#henryDictSearch{height:32px;min-width:54px;padding:0 8px;border:1px solid #f59e0b;border-radius:999px;background:#fff;color:#92400e;font-size:12px;font-weight:850;text-align:center;white-space:nowrap;cursor:pointer}
+#henryDictSearch:hover{background:#fffbeb}
 .henry-note-panel[hidden]{display:none!important}
 .henry-dict-search{display:flex;gap:6px;margin-bottom:8px}
 .henry-dict-search input{min-width:0;flex:1;height:36px;padding:8px 10px;border:1px solid #f59e0b;border-radius:10px;color:#0f172a;background:#fff;font-size:13px}
@@ -1172,6 +1174,8 @@ body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gat
 .henry-dict-usage{max-width:100%;margin:0;color:#334155;font-size:11px;font-style:italic;line-height:1.45;overflow-wrap:anywhere}
 .henry-dict-status{min-height:16px;margin:0 0 6px;color:#64748b;font-size:10px;line-height:1.4;text-align:center}
 .henry-dict-pin{width:100%;height:36px;margin-top:2px}
+ .henry-dict-pin{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+.henry-dict-pin svg{flex:0 0 16px}
 @media(max-width:380px){#henryNoteDrawer{width:calc(100vw - 20px);right:10px}.henry-flashcard{height:200px}.henry-dict-word{font-size:21px}}
 .henry-note-list{display:grid;gap:8px;margin-top:10px}
 .henry-note-card{padding:10px;border:1px solid var(--ys-border);border-radius:12px;background:rgba(255,255,255,.92)}
@@ -1544,8 +1548,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.19</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.19" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.20</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.20" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6007,7 +6011,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.19</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.20</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6542,14 +6546,12 @@ function henryWelcomeGreetingText(name, profileArg) {
   <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false"><span class="lang-vi">Note</span><span class="lang-en">Note</span></button>
   <div id="henryNoteDrawer" hidden role="dialog" aria-label="Quick Note">
     <div class="henry-note-head">
-      <p class="henry-note-title"><span class="lang-vi">Nút Note Thần Thánh</span><span class="lang-en">Holy Note</span></p>
-      <div class="henry-note-actions">
-        <button id="henryNoteClose" type="button" aria-label="Đóng"><span aria-hidden="true">✕</span></button>
+      <div class="henry-note-tabs" role="tablist" aria-label="Chế độ Note">
+        <button class="henry-note-tab active" id="henryNoteTabNote" type="button" role="tab" aria-selected="true" aria-controls="henryNotePanelNote">Note</button>
+        <button class="henry-note-tab" id="henryNoteTabDict" type="button" role="tab" aria-selected="false" aria-controls="henryNotePanelDict">Mini Card</button>
       </div>
-    </div>
-    <div class="henry-note-tabs" role="tablist" aria-label="Chế độ Note">
-      <button class="henry-note-tab active" id="henryNoteTabNote" type="button" role="tab" aria-selected="true" aria-controls="henryNotePanelNote">NOTE</button>
-      <button class="henry-note-tab" id="henryNoteTabDict" type="button" role="tab" aria-selected="false" aria-controls="henryNotePanelDict">MINI CARD</button>
+      <button id="henryDictSearch" type="button">Check</button>
+      <button id="henryNoteClose" type="button" aria-label="Đóng"><span aria-hidden="true">×</span></button>
     </div>
     <div class="henry-note-panel" id="henryNotePanelNote" role="tabpanel">
       <div class="henry-note-actions" style="justify-content:flex-end;margin-bottom:8px">
@@ -6562,8 +6564,7 @@ function henryWelcomeGreetingText(name, profileArg) {
     </div>
     <div class="henry-note-panel" id="henryNotePanelDict" role="tabpanel" hidden>
       <div class="henry-dict-search">
-        <input id="henryDictQuery" type="search" autocomplete="off" placeholder="Từ / cụm từ tiếng Anh">
-        <button id="henryDictSearch" type="button">Check</button>
+        <input id="henryDictQuery" type="search" autocomplete="off" placeholder="Nhập từ vựng">
       </div>
       <p class="henry-dict-status" id="henryDictStatus">Tra cục bộ hoặc tra từ điển trực tuyến.</p>
       <article class="henry-flashcard" id="henryFlashcard" aria-live="polite">
@@ -6584,7 +6585,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           </section>
         </div>
       </article>
-      <button class="henry-dict-pin" id="henryDictPin" type="button">+ Ghim ghi chú</button>
+      <button class="henry-dict-pin" id="henryDictPin" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M5 17h14"/><path d="M7 17V8l2-2V3h6v3l2 2v9"/><path d="M9 6h6"/></svg><span>Ghim vào Note</span></button>
     </div>
   </div>
   <script>
@@ -6739,7 +6740,10 @@ function henryWelcomeGreetingText(name, profileArg) {
 
       function syncMiniCardPinLanguage() {
         if (!dictPin) return;
-        dictPin.textContent = document.documentElement.lang === "en" ? "+ Pin to Note" : "+ Ghim ghi chú";
+        var isEn = document.documentElement.lang === "en";
+        var label = isEn ? "Pin to Note" : "Ghim vào Note";
+        dictPin.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M5 17h14"/><path d="M7 17V8l2-2V3h6v3l2 2v9"/><path d="M9 6h6"/></svg><span>' + label + "</span>";
+        if (dictQuery) dictQuery.placeholder = isEn ? "Enter a word" : "Nhập từ vựng";
       }
       syncMiniCardPinLanguage();
       try {
@@ -7003,10 +7007,13 @@ function henryWelcomeGreetingText(name, profileArg) {
           renderDictionaryEntry(record);
           if (dictStatus) dictStatus.textContent = "Đã tra trực tuyến và lưu cache.";
         } catch (e) {
-          if (dictStatus) dictStatus.textContent = "Không tìm thấy từ này hoặc API đang bận.";
+          if (dictStatus) dictStatus.textContent = document.documentElement.lang === "en" ? "Word not found" : "Không tìm thấy từ này";
         }
       }
-      if (dictSearch) dictSearch.addEventListener("click", function () { lookupDictionary(dictQuery ? dictQuery.value : ""); });
+      if (dictSearch) dictSearch.addEventListener("click", function () {
+        switchNoteMode("dict");
+        lookupDictionary(dictQuery ? dictQuery.value : "");
+      });
       if (dictQuery) dictQuery.addEventListener("keydown", function (event) { if (event.key === "Enter") { event.preventDefault(); lookupDictionary(dictQuery.value); } });
       if (dictPin) dictPin.addEventListener("click", function () {
         if (!currentDictionaryEntry) { if (dictStatus) dictStatus.textContent = "Hãy tra một từ trước khi ghim."; return; }
@@ -7410,7 +7417,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.19</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.20</div>
 <script>
 (function () {
   "use strict";
@@ -7454,7 +7461,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.19.png";
+      link.download = "Henry-EduTech-QR-25.12.20.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7463,7 +7470,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.19.png";
+      link.download = "Henry-EduTech-QR-25.12.20.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7474,7 +7481,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.19-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.20-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
