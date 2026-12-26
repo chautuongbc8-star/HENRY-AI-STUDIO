@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.34';
+    const CURRENT_BUILD = '25.12.35';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1554,8 +1554,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.34</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.34" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.35</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.35" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6017,7 +6017,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.34</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.35</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6880,12 +6880,12 @@ function henryWelcomeGreetingText(name, profileArg) {
       function normalizeDictionaryWord(value) {
         return String(value || "").trim().toLowerCase().replace(/^[^a-z]+|[^a-z\s'-]+$/gi, "").replace(/\s+/g, " ").slice(0, 120);
       }
-      function localDictionaryCacheKey(word) { return "v8_datamuse_freq_lexicon:" + word; }
+      function localDictionaryCacheKey(word) { return "v9_pos_matched_lexicon:" + word; }
       function readLocalDictionaryCache(word) {
         try {
           var raw = localStorage.getItem(localDictionaryCacheKey(word));
           var cached = raw ? JSON.parse(raw) : null;
-          return cached && cached.cacheSchema === "v8_datamuse_freq_lexicon" ? cached : null;
+          return cached && cached.cacheSchema === "v9_pos_matched_lexicon" ? cached : null;
         } catch (e) { return null; }
       }
       function writeDictionaryCache(word, entry) {
@@ -6897,7 +6897,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           if (!(window.HenryVault && HenryVault.get)) { resolve(null); return; }
           try {
             HenryVault.get("notes", localDictionaryCacheKey(word)).then(function (entry) {
-              resolve(entry && entry.cacheSchema === "v8_datamuse_freq_lexicon" ? entry : null);
+              resolve(entry && entry.cacheSchema === "v9_pos_matched_lexicon" ? entry : null);
             }).catch(function () { resolve(null); });
           } catch (e) { resolve(null); }
         });
@@ -6976,6 +6976,13 @@ function henryWelcomeGreetingText(name, profileArg) {
                 var seenSynonyms = {};
                 entries.forEach(function (entry) {
                   (Array.isArray(entry.meanings) ? entry.meanings : []).forEach(function (meaningObj) {
+                    var meaningPos = String(meaningObj.partOfSpeech || "").trim().toLowerCase();
+                    var matchedMeaningPos =
+                      (pos === "adjective" && (meaningPos === "adjective" || meaningPos === "adj")) ||
+                      (pos === "adverb" && (meaningPos === "adverb" || meaningPos === "adv")) ||
+                      (pos === "verb" && (meaningPos === "verb" || meaningPos === "v")) ||
+                      (pos === "noun" && (meaningPos === "noun" || meaningPos === "n"));
+                    if (!matchedMeaningPos) return;
                     (Array.isArray(meaningObj.synonyms) ? meaningObj.synonyms : []).forEach(function (item) {
                       var synonym = String(item || "").trim().toLowerCase();
                       if (synonym && /^[a-z][a-z'-]*(?: [a-z][a-z'-]*)?$/.test(synonym) &&
@@ -7006,7 +7013,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           } catch (e) {}
 
           var record = {
-            cacheSchema: "v8_datamuse_freq_lexicon",
+            cacheSchema: "v9_pos_matched_lexicon",
             word: word,
             ipa: ipa,
             pos: pos,
@@ -7484,7 +7491,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.34</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.35</div>
 <script>
 (function () {
   "use strict";
@@ -7528,7 +7535,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.34.png";
+      link.download = "Henry-EduTech-QR-25.12.35.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7537,7 +7544,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.34.png";
+      link.download = "Henry-EduTech-QR-25.12.35.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7548,7 +7555,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.34-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.35-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
