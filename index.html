@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.46';
+    const CURRENT_BUILD = '25.12.49';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -549,11 +549,9 @@
     .gate-form input { flex:1 1 220px; max-width:320px; }
     .gate-msg { min-height:18px; margin-top:10px; font-size:11px; color:#be123c; }
     /* ===== Welcome Gate — Thẻ Vào Nhà (Bước B) ===== */
-    body.henry-welcome-gate-active .henry-welcome-wrap { width:100%; max-width:100%; margin:0; padding:0; box-sizing:border-box; }
-    body.henry-welcome-gate-active .henry-welcome-wrap .grid { grid-template-columns:minmax(0,1fr); width:100%; margin:0; }
-    body.henry-welcome-gate-active .henry-welcome-card { width:100%; max-width:100%; min-height:calc(100dvh - 118px); max-height:calc(100dvh - 118px); margin:0; padding:0; border:0; border-radius:0; background:linear-gradient(180deg, #00A64A 0%, #10B981 24%, #ECFDF5 60%, #F8FAFC 100%) !important; box-shadow:none; text-align:center; overflow:hidden; }
-    .henry-welcome-card .henry-welcome-brand { position:relative; z-index:1; min-height:78px; height:auto; width:100%; max-width:100%; margin:0 0 14px; padding:16px 20px 26px; box-sizing:border-box; justify-content:flex-start; background:linear-gradient(135deg, #008A3D 0%, #00B14F 55%, #059669 100%) !important; border:0; border-radius:0; box-shadow:none; flex:0 0 auto; flex-direction:row !important; align-items:center; text-align:left; }
-    body.henry-welcome-gate-active .order-ready-card.henry-welcome-card .order-ready-body { width:100%; max-width:100%; flex:1 1 auto; display:flex; flex-direction:column; min-height:0; margin:0; overflow:hidden; padding:0; box-sizing:border-box; }
+    body.henry-welcome-gate-active .order-ready-card.henry-welcome-card { display:flex; flex-direction:column; justify-content:flex-start; width:100%; max-width:100%; min-height:calc(100dvh - 56px); max-height:calc(100dvh - 56px); overflow:hidden; background:linear-gradient(180deg, #00A64A 0%, #10B981 24%, #ECFDF5 60%, #F8FAFC 100%) !important; border:0 !important; box-shadow:none !important; }
+    .henry-welcome-card .henry-welcome-brand { position:relative; z-index:1; min-height:78px; height:auto; width:100%; max-width:100%; margin:0; padding:16px 20px 26px; box-sizing:border-box; justify-content:flex-start; background:linear-gradient(135deg, #008A3D 0%, #00B14F 55%, #059669 100%) !important; border:0; border-radius:0; box-shadow:none; flex:0 0 auto; flex-direction:row !important; align-items:center; text-align:left; }
+    body.henry-welcome-gate-active .order-ready-card.henry-welcome-card .order-ready-body { flex:0 1 auto; min-height:0; overflow:hidden; padding:16px 18px 14px; }
     .henry-welcome-brand { display:flex; flex-direction:row; align-items:center; gap:12px; margin-bottom:0; }
     .henry-welcome-card .henry-welcome-logo { width:46px; height:46px; flex:0 0 46px; border-radius:12px; }
     .henry-welcome-logo { width:46px; height:46px; border-radius:12px; }
@@ -562,39 +560,38 @@
     .henry-welcome-banner-text { font-family:'Inter','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility; }
     .henry-welcome-banner-name { color:#FFFFFF; font-size:21px; font-weight:800; letter-spacing:.6px; text-shadow:none; line-height:1.25; }
     .henry-welcome-banner-sub { color:#FEF08A; font-size:11px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; line-height:1.3; }
-    .henry-welcome-card .order-ready-body { width:100%; max-width:100%; display:flex; flex-direction:column; flex:1 1 auto; min-height:0; margin:0; padding:0; box-sizing:border-box; }
+    .henry-welcome-card .order-ready-body { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; padding:16px 18px 14px; }
     .henry-welcome-title { margin:0; font-family:Inter, "Segoe UI", Arial, sans-serif; font-size:20px; font-weight:800; letter-spacing:-0.01em; line-height:1.3; color:#065f46; text-align:center; }
     .henry-welcome-studio { display:flex; align-items:center; justify-content:center; gap:10px; margin:6px 0 0; font-size:13.5px; font-weight:800; letter-spacing:0.06em; color:#f59e0b; line-height:1.4; }
     .henry-welcome-studio::before,.henry-welcome-studio::after { content:""; flex:0 0 auto; width:20px; height:1px; background:#f59e0b; }
     .henry-welcome-form, .henry-welcome-form .order-field, .henry-welcome-form .order-input, .henry-welcome-form .order-ready-launch, .henry-welcome-roles, .henry-welcome-roles .henry-welcome-role { box-sizing:border-box; }
     .henry-welcome-form { text-align:left; flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px solid rgba(6,95,70,0.12); }
     .henry-welcome-form .order-field { margin-bottom:10px; }
-    .henry-welcome-form label { display:block; margin-bottom:4px; color:#064e3b; font-size:16px; font-weight:700; }
-    .henry-welcome-form .order-input { height:46px; min-height:46px; padding:0 18px; border-radius:12px; background:#ffffff; border:1px solid #d1fae5; font-family:'Inter','Segoe UI',system-ui,sans-serif; font-size:16px; font-weight:700; letter-spacing:.8px; color:#0F172A; -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility; }
+    .henry-welcome-form label { display:block; margin-bottom:5px; color:#064e3b; font-size:12px; font-weight:700; }
+    .henry-welcome-form .order-input { height:50px; min-height:50px; padding:0 16px; background:#ffffff; border:1px solid #d1fae5; font-family:'Inter','Segoe UI',system-ui,sans-serif; font-size:18px; font-weight:700; letter-spacing:.7px; color:#0F172A; -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility; }
     .henry-welcome-form .order-input:focus { border-color:#f97316; outline:3px solid rgba(249,115,22,.28); box-shadow:0 0 0 4px rgba(249,115,22,.12); }
     .henry-welcome-form .order-field:focus-within label { color:#f97316; }
     .henry-welcome-form > .henry-welcome-roles + .order-field { margin-top:2px; }
-    body.henry-welcome-gate-active .henry-welcome-live-body { width:calc(100% - 12px); max-width:calc(100% - 12px); height:auto; flex:0 0 auto; margin:12px 10px; box-sizing:border-box; }
-    body.henry-welcome-gate-active .henry-welcome-form { position:relative; z-index:2; width:100%; max-width:100%; height:auto; min-height:0; flex:0 0 auto; display:flex; flex-direction:column; justify-content:flex-start; gap:12px; margin:0; padding:16px 14px; box-sizing:border-box; border:1.5px solid rgba(0,177,79,.35); border-radius:20px; background:#FFFFFF; box-shadow:0 8px 24px rgba(15,23,42,.06); }
+    body.henry-welcome-gate-active .henry-welcome-form { position:relative; z-index:2; max-width:430px; width:calc(100% - 24px); margin:-14px 12px 12px; padding:18px 16px; border:0; border-radius:22px; background:#FFFFFF; box-shadow:0 18px 44px rgba(6,95,70,.18); }
     body.henry-welcome-gate-active .henry-welcome-profile-preview,
     body.henry-welcome-gate-active .henry-teaser-hint { display:none !important; }
     .henry-welcome-roles { display:flex; flex-wrap:nowrap; gap:3px; height:36px; padding:3px; margin:14px 0 12px; border:1px solid rgba(6,95,70,0.18); border-radius:999px; background:rgba(255,255,255,0.72); }
     .henry-welcome-roles .henry-welcome-role { flex:1 1 0; min-width:0; height:28px; min-height:28px; padding:0 6px; border:1px solid transparent; border-radius:999px; background:transparent; color:#065f46; font-size:12px; font-weight:800; letter-spacing:0.02em; line-height:28px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; transition:border-color .3s ease, background-color .3s ease, color .3s ease, box-shadow .3s ease; }
     .henry-welcome-roles .henry-welcome-role:hover:not(:disabled) { border-color:rgba(245,158,11,0.55); }
     .henry-welcome-roles .henry-welcome-role.is-selected { background:linear-gradient(135deg, #047857 0%, #00b14f 68%, #f59e0b 135%); border-color:rgba(254,243,199,0.65); color:#ffffff; box-shadow:0 10px 24px -6px rgba(0,177,79,0.38), 0 4px 12px -2px rgba(249,115,22,0.18); }
-    .henry-welcome-role-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; max-width:100%; margin:0 0 12px 0; padding:0; box-sizing:border-box; }
-    .henry-welcome-role-card { height:48px; min-height:48px; width:100%; padding:8px 10px; border-radius:12px; border:2px solid #FFFFFF; background:#FFFFFF; color:#0F172A; font-size:15px; font-weight:800; letter-spacing:1px; cursor:pointer; box-shadow:0 4px 14px rgba(15,23,42,.06); transition:all .2s ease; }
+    .henry-welcome-role-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; max-width:100%; margin:0 0 16px 0; padding:0; box-sizing:border-box; }
+    .henry-welcome-role-card { height:54px; min-height:54px; width:100%; padding:12px 10px; border-radius:14px; border:2px solid #FFFFFF; background:#FFFFFF; color:#0F172A; font-size:16px; font-weight:800; letter-spacing:.8px; cursor:pointer; box-shadow:0 10px 24px rgba(6,95,70,.14); }
     .henry-welcome-role-card[data-welcome-role-card="student"] { border-color:#F57C1F; box-shadow:0 10px 24px rgba(245,124,31,.16); }
     .henry-welcome-role-card[data-welcome-role-card="parent"] { border-color:#00B14F; box-shadow:0 10px 24px rgba(0,177,79,.16); }
-    .henry-welcome-role-card[data-welcome-role-card="parent"].is-selected { background:#ECFDF5; border:2px solid #00B14F; }
-    .henry-welcome-role-card.is-selected[data-welcome-role-card="student"] { background:#FFF7ED; border:2px solid #F57C1F; }
+    .henry-welcome-role-card[data-welcome-role-card="parent"].is-selected { background:linear-gradient(135deg,#FFFFFF 72%,#FEFCE8 100%); border-color:#F4B41A; }
+    .henry-welcome-role-card.is-selected[data-welcome-role-card="student"] { background:linear-gradient(135deg,#FFFFFF 72%,#FFF7ED 100%); }
     .henry-welcome-profile-preview { margin:-2px 0 10px; padding:5px 10px; border:1px solid rgba(6,95,70,0.14); border-radius:999px; background:rgba(236,253,245,0.85); color:#065f46; font-size:12px; font-weight:700; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .henry-welcome-profile-preview[hidden] { display:none !important; }
-    .henry-welcome-enter { height:50px; min-height:50px; border-radius:14px; background:#00B14F !important; border:1px solid #00B14F !important; color:#FFFFFF !important; font-size:16px; font-weight:800; letter-spacing:.06em; box-shadow:0 14px 34px -8px rgba(0, 177, 79, 0.55), 0 4px 14px -4px rgba(0, 177, 79, 0.35); transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
+    .henry-welcome-enter { background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; letter-spacing:0.06em; font-weight:900; box-shadow:0 14px 34px -8px rgba(0, 184, 147, 0.55), 0 4px 14px -4px rgba(0, 184, 147, 0.35); transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
     .henry-welcome-enter .henry-welcome-enter-arrow { display:inline-block; margin-left:8px; font-weight:900; }
     body[data-audience-group="enterprise"] .henry-welcome-card .henry-welcome-enter { background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; }
     body[data-audience-group="individual"] .henry-welcome-card .henry-welcome-enter, body[data-audience-group="enterprise"] .button-primary.henry-welcome-enter { background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border-color:rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; }
-    .henry-welcome-form .henry-welcome-enter.is-ready { opacity:1; background:#00B14F !important; border:1px solid #00B14F !important; color:#FFFFFF !important; font-size:18px; font-weight:800; letter-spacing:.06em; box-shadow:0 14px 34px -8px rgba(0, 177, 79, 0.55), 0 4px 14px -4px rgba(0, 177, 79, 0.35); animation:henryWelcomeGlow 2.2s ease-in-out infinite; }
+    .henry-welcome-form .henry-welcome-enter.is-ready { opacity:1; background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important; border:1px solid rgba(254, 243, 199, 0.65) !important; color:#ffffff !important; letter-spacing:0.06em; box-shadow:0 14px 34px -8px rgba(0, 184, 147, 0.55), 0 4px 14px -4px rgba(0, 184, 147, 0.35); animation:henryWelcomeGlow 2.2s ease-in-out infinite; }
     @keyframes henryWelcomeGlow { 0%,100% { box-shadow:0 0 0 4px rgba(0,177,79,0.19), 0 10px 24px -6px rgba(0,177,79,0.38), 0 4px 12px -2px rgba(249,115,22,0.18); } 50% { box-shadow:0 0 0 7px rgba(0,177,79,0.27), 0 12px 30px -6px rgba(0,177,79,0.5), 0 6px 16px -2px rgba(249,115,22,0.24); } }
     @media (prefers-reduced-motion: reduce) { .henry-welcome-enter.is-ready { animation:none; } }
     .bespoke-meta { display:inline-flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; }
@@ -821,7 +818,7 @@ body .order-module-row:hover:not(:disabled){border-color:var(--brand-main)!impor
 @media (max-width:768px){#client-mobile-dock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}body.client-unlocked #client-mobile-dock .pd-btn.active,body.unlocked #client-mobile-dock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}body.clean-client-view .sidebar{background:linear-gradient(180deg,var(--brand-deep),var(--brand-main))!important}}
 /* Welcome Gate banner nguyen ban Flashcard + Enter #00b14f (override cuoi) */
 body .order-ready-card.henry-welcome-card .order-brand.henry-welcome-brand{position:relative!important;z-index:1!important;min-height:78px!important;width:100%!important;max-width:100%!important;margin:0!important;padding:16px 20px 26px!important;background:linear-gradient(135deg, #008A3D 0%, #00B14F 55%, #059669 100%) !important;border:0!important;border-radius:0!important;box-shadow:none!important}
-body .order-ready-card.henry-welcome-card .henry-welcome-enter,body .order-ready-card.henry-welcome-card .henry-welcome-enter:hover:not(:disabled),body .order-ready-card.henry-welcome-card .henry-welcome-enter.is-ready{height:50px!important;min-height:50px!important;border-radius:14px!important;background:#00B14F!important;border-color:#00B14F!important;color:#FFFFFF!important;font-size:16px!important;font-weight:800!important}
+body .order-ready-card.henry-welcome-card .henry-welcome-enter,body .order-ready-card.henry-welcome-card .henry-welcome-enter:hover:not(:disabled),body .order-ready-card.henry-welcome-card .henry-welcome-enter.is-ready{background:linear-gradient(135deg, #009944 0%, #00b14f 100%) !important;border-color:#009944 !important}
 </style>
 <style id="smart-onboarding-css">
 #onboardingModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:#11182799;backdrop-filter:blur(3px)}
@@ -1567,8 +1564,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.46</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.46" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.49</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.49" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -4310,12 +4307,12 @@ function henryWelcomeGreetingText(name, profileArg) {
         ? entries.map(e => `<button type="button" class="order-module-row feed-order${lockedUnplaced ? " is-locked-unplaced" : ""}" data-order-open="${escapeHtml(e.file)}" title="${escapeHtml(e.name)}" ${needsPassword ? "disabled" : ""}${lockedUnplaced ? ` aria-disabled="true"` : ""}><span class="order-module-icon">${iconForMod(e)}</span><span class="order-module-name">${escapeHtml(e.badge)}</span>${lockedUnplaced ? `<span class="order-module-lock" aria-hidden="true">🔒</span>` : ""}<span class="order-module-arrow" aria-hidden="true">→</span></button>`).join("") + mySpaceBtnHtml
         : `<p class="order-ready-meta">${isEn ? "No module is licensed in this package yet. Please contact Admin." : "Gói này chưa được cấp học phần nào. Vui lòng liên hệ Admin."}</p>`;
       const lockedChipsHtml = needsPassword ? "" : chipsHtml;
-      content.innerHTML = `<section class="view">${showWelcomeGate ? `<main class="wrap henry-welcome-wrap"><div class="grid"><section class="card span-12 timer-card henry-welcome-card">` : `<div class="order-ready-card">`}
-        ${showWelcomeGate ? `<div class="card-title henry-welcome-brand">` : `<div class="order-brand">`}
+      content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}">
+        <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
           ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
-        ${showWelcomeGate ? `<div class="henry-welcome-live-body">` : `<div class="order-ready-body">`}
+        <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
         ${showWelcomeGate ? "" : `
         `}
@@ -4338,7 +4335,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           <button type="submit" class="order-ready-launch henry-welcome-enter" id="orderReadyLaunch"${first ? "" : " disabled"}>${isEn ? "Enter" : "Mời vào"}<span class="henry-welcome-enter-arrow" aria-hidden="true">→</span></button>
           </form>` : `<div class="order-ready-form"><button type="button" class="order-ready-launch" id="orderReadyLaunch" ${first ? "" : "disabled"}>${isEn ? "Enter your module now" : "Vào Học Phần Ngay"}</button><p class="order-ready-hint">${isEn ? "Tap any module above to open it directly." : "Chạm vào bất kỳ học phần nào ở trên để mở trực tiếp."}</p></div>`}
         </div>
-      ${showWelcomeGate ? `</section></div></main>` : `</div>`}</section>`;
+      </div></section>`;
       const glassbarEl = document.getElementById("clientGlassbar");
       if (glassbarEl) glassbarEl.hidden = true;
       const form = document.getElementById("orderUnlockForm");
@@ -6039,7 +6036,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.46</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.49</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7513,7 +7510,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.46</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.49</div>
 <script>
 (function () {
   "use strict";
@@ -7557,7 +7554,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.46.png";
+      link.download = "Henry-EduTech-QR-25.12.49.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7566,7 +7563,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.46.png";
+      link.download = "Henry-EduTech-QR-25.12.49.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7577,7 +7574,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.46-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.49-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
