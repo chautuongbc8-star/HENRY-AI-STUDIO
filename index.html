@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.51g';
+    const CURRENT_BUILD = '25.12.51h';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1564,8 +1564,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.51g</h2>
-        <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51g" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.51h</h2>
+        <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51h" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -3493,6 +3493,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     function titleFor(key) {
       if (key === "home") return "Tổng quan";
       if (key === "__henryMySpace__") return "MY SPACE";
+      if (key === "__henrySessionBuffer__") return "SESSION BUFFER";
       if (key === "resources") return "Digital Resource Vault";
       const module = availableModules.find(item => item.file === key);
       return module ? module.name : "Module";
@@ -4130,6 +4131,62 @@ function henryWelcomeGreetingText(name, profileArg) {
       return { role: "", pairId: "" };
     }
 
+    function renderSessionBuffer(profileArg) {
+      let profile = profileArg && typeof profileArg === "object" ? profileArg : null;
+      if (!profile) {
+        try { profile = JSON.parse(localStorage.getItem("henry_profile") || "null") || {}; } catch (e) { profile = {}; }
+      }
+      const name = String(profile.name || profile.fullName || "").trim() || String(bespokeRecipientName(readBespokeState()) || "").trim() || (document.documentElement.lang === "en" ? "Student" : "Học viên");
+      const role = String(profile.role || "").trim().toLowerCase() === "parent" ? "parent" : "student";
+      const isEn = document.documentElement.lang === "en";
+      const roleLabel = role === "parent" ? (isEn ? "Parent" : "Parent") : (isEn ? "Student" : "Student");
+
+      try { setActive("__henrySessionBuffer__"); setBreadcrumb("__henrySessionBuffer__"); } catch (e) {}
+      document.body.classList.remove("henry-welcome-gate-active");
+      window.__henryBootGateLocked = false;
+      window.__henryShowWelcomeGate = false;
+
+      content.innerHTML = `<section class="view" style="padding:18px;max-width:none">
+        <style>
+          .henry-session-buffer{max-width:520px;margin:48px auto;padding:24px;border:1.5px solid #00B14F;border-radius:22px;background:linear-gradient(145deg,#ffffff 0%,#ecfdf5 100%);box-shadow:0 16px 36px rgba(6,95,70,.12);text-align:center}
+          .henry-session-buffer-kicker{margin:0 0 8px;color:#059669;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+          .henry-session-buffer h1{margin:0 0 18px;color:#064e3b;font-size:22px}
+          .henry-session-confirm{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:14px;margin:0 0 18px;padding:14px;border:1px solid #a7f3d0;border-radius:16px;background:#ffffff;text-align:left}
+          .henry-session-avatar{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#00B14F,#059669);color:#ffffff;font-size:30px;font-weight:900}
+          .henry-session-name{margin:0 0 4px;color:#0f172a;font-size:18px;font-weight:900;overflow-wrap:anywhere}
+          .henry-session-role{display:inline-flex;padding:5px 10px;border-radius:999px;background:${role === "parent" ? "#00B14F" : "#F57921"};color:#ffffff;font-size:12px;font-weight:900;letter-spacing:.08em}
+          .henry-session-next{width:100%;height:54px;border:0;border-radius:15px;background:linear-gradient(135deg,#009944,#00B14F);color:#ffffff;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(0,177,79,.22)}
+          @media(max-width:520px){.henry-session-buffer{margin:24px auto;padding:18px}.henry-session-confirm{grid-template-columns:58px minmax(0,1fr)}.henry-session-avatar{width:58px;height:58px;font-size:24px}}
+        </style>
+        <article class="henry-session-buffer" role="region" aria-label="${isEn ? "Session confirmation" : "Xác nhận phiên đăng nhập"}">
+          <p class="henry-session-buffer-kicker">${isEn ? "SESSION BUFFER" : "TAB ĐỆM"}</p>
+          <h1>${isEn ? "Check-in confirmed" : "Đã xác nhận phiên đăng nhập"}</h1>
+          <div class="henry-session-confirm">
+            <div class="henry-session-avatar" aria-hidden="true">${escapeHtml(role === "parent" ? "P" : "S")}</div>
+            <div>
+              <p class="henry-session-name">${escapeHtml(name)}</p>
+              <span class="henry-session-role">${roleLabel}</span>
+            </div>
+          </div>
+          <button type="button" class="henry-session-next" id="henrySessionNext">${isEn ? "Continue to My Space" : "Tiếp tục vào My Space"} →</button>
+        </article>
+      </section>`;
+
+      try { localStorage.setItem("henry_active_tab", "__henrySessionBuffer__"); } catch (e) {}
+      try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henrySessionBuffer__").catch(function () {}); } catch (e) {}
+      try { henrySaveActiveSession({ unlocked: true, name: name, recipientName: name, welcomeProfile: profile, role: role, resumeModule: "__henrySessionBuffer__", openedModule: "__henrySessionBuffer__" }); } catch (e) {}
+      try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
+
+      const next = document.getElementById("henrySessionNext");
+      if (next) bindInstantTap(next, function () {
+        try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {}
+        try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {}
+        try { henrySaveActiveSession({ unlocked: true, name: name, recipientName: name, welcomeProfile: profile, role: role, resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__" }); } catch (e) {}
+        renderMySpace();
+      });
+    }
+    window.renderSessionBuffer = renderSessionBuffer;
+
     function renderMySpace() {
       try { setActive("__henryMySpace__"); setBreadcrumb("__henryMySpace__"); document.body.classList.remove("henry-welcome-gate-active"); } catch (e) {}
       let profile = {};
@@ -4524,15 +4581,14 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (lockedUnplaced) { try { henryGuideUnplacedToPlacement(); } catch (e) {} return; }
         if (file === "__henryMySpace__") {
           const enteredName = getWelcomeEnteredName();
-          const finishMySpace = () => {
-            document.body.classList.remove("henry-welcome-gate-active");
-            try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {}
-            try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {}
-            try { if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__", openedAt: new Date().toISOString() }); } catch (e) {}
-            renderMySpace();
+          const finishBuffer = () => {
+            const bufferProfile = getWelcomeProfile();
+            bufferProfile.name = enteredName;
+            bufferProfile.role = welcomeGateRole === "parent" ? "parent" : "student";
+            renderSessionBuffer(bufferProfile);
           };
-          if (speakWelcome) runCheckinTransition(enteredName, getWelcomeProfile(), finishMySpace);
-          else finishMySpace();
+          if (speakWelcome) runCheckinTransition(enteredName, getWelcomeProfile(), finishBuffer);
+          else finishBuffer();
           return;
         }
         const target = entries.find(e => e.file === file) || (file ? null : first);
@@ -4603,10 +4659,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         runCheckinTransition(enteredName, getWelcomeProfile(), function () {
           document.body.classList.remove("henry-welcome-gate-active");
           if (!commanderMode) {
-            try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {}
-            try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {}
-            try { henrySaveActiveSession({ resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__", role: routedProfile.role, pairId: routedProfile.pairId, linkedStudentName: routedProfile.linkedStudentName }); } catch (e) {}
-            renderMySpace();
+            renderSessionBuffer(routedProfile);
           } else {
             renderHome();
           }
@@ -6059,7 +6112,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51g</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51h</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6701,11 +6754,11 @@ function henryWelcomeGreetingText(name, profileArg) {
           window.__henryBootGateLocked = false;
           window.__henryShowWelcomeGate = false;
           document.body.classList.remove("henry-welcome-gate-active");
-          try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {}
-          try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {}
-          if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ unlocked: true, resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__" });
+          var state = readSmartProfile();
+          var profile = state.profile || {};
+          if (!profile.name) profile.name = state.active && state.active.name ? state.active.name : "";
           try { if (window.__henrySyncClientGate) window.__henrySyncClientGate(); } catch (e) {}
-          try { if (typeof renderMySpace === "function") renderMySpace(); } catch (e) {}
+          try { if (typeof renderSessionBuffer === "function") renderSessionBuffer(profile); } catch (e) {}
           try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
         }
         function syncSmartBackLabel() {
@@ -7533,7 +7586,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51g</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51h</div>
 <script>
 (function () {
   "use strict";
@@ -7577,7 +7630,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.51g.png";
+      link.download = "Henry-EduTech-QR-25.12.51h.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7586,7 +7639,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.51g.png";
+      link.download = "Henry-EduTech-QR-25.12.51h.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7597,7 +7650,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.51g-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.51h-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
