@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.51b';
+    const CURRENT_BUILD = '25.12.51c';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -582,8 +582,8 @@
     .henry-welcome-role-cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; width:100%; max-width:100%; margin:0 0 16px 0; padding:0; box-sizing:border-box; }
     .henry-welcome-role-card { height:78px !important; min-height:78px !important; width:100%; padding:12px 10px; border:2px solid #CBD5E1; border-radius:18px !important; background:#F8FAFC; color:#475569; font-size:19px !important; font-weight:700; line-height:78px; text-align:center; letter-spacing:1.2px !important; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; box-shadow:none; transition:all 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
     .henry-welcome-role-card:active { transform:scale(0.97); }
-    .henry-welcome-role-card[data-welcome-role-card="parent"].is-selected { background:linear-gradient(135deg, #00B14F 0%, #059669 100%); border:2.5px solid #047857; color:#FFFFFF; font-weight:800; box-shadow:0 8px 18px rgba(0, 177, 79, 0.35); }
-    .henry-welcome-role-card.is-selected[data-welcome-role-card="student"] { background:linear-gradient(135deg, #F97316 0%, #EA580C 100%); border:2.5px solid #C2410C; color:#FFFFFF; font-weight:800; box-shadow:0 8px 18px rgba(249, 115, 22, 0.35); }
+    .henry-welcome-role-card[data-welcome-role-card="parent"].is-selected { background:linear-gradient(135deg, #6EE7B7 0%, #34D399 100%); border:2px solid #10B981; color:#FFFFFF; font-weight:800; box-shadow:0 6px 14px rgba(52, 211, 153, 0.25); }
+    .henry-welcome-role-card.is-selected[data-welcome-role-card="student"] { background:linear-gradient(135deg, #FDBA74 0%, #FB923C 100%); border:2px solid #F97316; color:#FFFFFF; font-weight:800; box-shadow:0 6px 14px rgba(251, 146, 60, 0.25); }
     .henry-welcome-profile-preview { margin:-2px 0 10px; padding:5px 10px; border:1px solid rgba(6,95,70,0.14); border-radius:999px; background:rgba(236,253,245,0.85); color:#065f46; font-size:12px; font-weight:700; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .henry-welcome-profile-preview[hidden] { display:none !important; }
     .henry-welcome-enter { width:100%; height:56px; min-height:56px; border-radius:16px; background:linear-gradient(135deg,#00A64A 0%,#00B14F 100%) !important; border:1px solid #00B14F !important; color:#FFFFFF !important; font-size:18px; font-weight:800; box-shadow:0 6px 18px rgba(177,79,0,.25); transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
@@ -1563,8 +1563,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.51b</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51b" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.51c</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51c" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6036,7 +6036,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51b</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51c</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7510,7 +7510,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51b</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51c</div>
 <script>
 (function () {
   "use strict";
@@ -7554,7 +7554,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.51b.png";
+      link.download = "Henry-EduTech-QR-25.12.51c.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7563,7 +7563,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.51b.png";
+      link.download = "Henry-EduTech-QR-25.12.51c.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7574,7 +7574,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.51b-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.51c-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
