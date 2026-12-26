@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.51f';
+    const CURRENT_BUILD = '25.12.51g';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1564,8 +1564,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.51f</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51f" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.51g</h2>
+        <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51g" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -4554,8 +4554,8 @@ function henryWelcomeGreetingText(name, profileArg) {
       const directLaunchBtn = document.getElementById("orderReadyLaunch");
       if (directLaunchBtn && !needsPassword) {
         bindInstantTap(directLaunchBtn, () => {
-          launchDirect("", true);
-});
+          launchDirect("__henryMySpace__", true);
+        });
       }
       if (form) form.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -6059,7 +6059,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51f</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51g</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6514,11 +6514,11 @@ function henryWelcomeGreetingText(name, profileArg) {
       const isMobileDock = window.matchMedia("(max-width:768px)").matches;
       const dockLabel = (e) => { let l = isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge; if(!isEn && l==='Speaking') return 'Luyện nói'; return l; };
       if (gated) {
-        let entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live','student'].includes(e.key));
+        let entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
         if (!entries.length) {
           try {
             const st = readBespokeState();
-            const wanted = ['flashcard','dictation','exam','live','student'];
+            const wanted = ['flashcard','dictation','exam','live'];
             entries = wanted.map(k => {
               const file = bespokeModFiles[k];
               const hit = (availableModules || []).find(m => String(m.file).toLowerCase() === String(file).toLowerCase());
@@ -6536,7 +6536,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         dock.querySelectorAll("[data-teaser-locked]").forEach(b => bindInstantTap(b, henryGuideTeaserToNameInput));
         return;
       }
-      const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live','student'].includes(e.key));
+      const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
       if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview", "locked-unplaced"); return; }
       const activeRole = (() => {
         try {
@@ -6695,17 +6695,18 @@ function henryWelcomeGreetingText(name, profileArg) {
           return false;
         }
         function resumeSmartStation() {
-          var state = readSmartProfile();
-          var file = state.active && state.active.resumeModule ? state.active.resumeModule : "";
-          var allowed = ["Henry-Flashcard-App.html", "Henry-Dictation-App.html", "Henry-Exam-Generator.html", "Henry-Live-Class.html"];
-          if (!allowed.includes(file)) file = "Henry-Flashcard-App.html";
+          var commanderMode = /^[?&]mode=commander(?:&|$)/i.test(location.search || "");
+          if (commanderMode) return;
           try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); } catch (e) {}
           window.__henryBootGateLocked = false;
           window.__henryShowWelcomeGate = false;
           document.body.classList.remove("henry-welcome-gate-active");
-          if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ unlocked: true, resumeModule: file });
+          try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {}
+          try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {}
+          if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ unlocked: true, resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__" });
           try { if (window.__henrySyncClientGate) window.__henrySyncClientGate(); } catch (e) {}
-          openModule(file);
+          try { if (typeof renderMySpace === "function") renderMySpace(); } catch (e) {}
+          try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
         }
         function syncSmartBackLabel() {
           var gate = isSmartWelcomeGate();
@@ -7532,7 +7533,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51f</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51g</div>
 <script>
 (function () {
   "use strict";
@@ -7576,7 +7577,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.51f.png";
+      link.download = "Henry-EduTech-QR-25.12.51g.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7585,7 +7586,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.51f.png";
+      link.download = "Henry-EduTech-QR-25.12.51g.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7596,7 +7597,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.51f-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.51g-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
