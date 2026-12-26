@@ -565,14 +565,14 @@
     .henry-welcome-studio { display:flex; align-items:center; justify-content:center; gap:10px; margin:6px 0 0; font-size:13.5px; font-weight:800; letter-spacing:0.06em; color:#f59e0b; line-height:1.4; }
     .henry-welcome-studio::before,.henry-welcome-studio::after { content:""; flex:0 0 auto; width:20px; height:1px; background:#f59e0b; }
     .henry-welcome-form, .henry-welcome-form .order-field, .henry-welcome-form .order-input, .henry-welcome-form .order-ready-launch, .henry-welcome-roles, .henry-welcome-roles .henry-welcome-role { box-sizing:border-box; }
-    .henry-welcome-form { text-align:left; flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px solid rgba(6,95,70,0.12); }
+    .henry-welcome-form { text-align:left; flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; margin-top:14px; padding-top:14px; border:0; }
     .henry-welcome-form .order-field { margin-bottom:10px; }
     .henry-welcome-form label { display:block; margin-bottom:5px; color:#064e3b; font-size:14.5px; font-weight:700; }
     .henry-welcome-form .order-input { width:100%; height:54px; min-height:54px; padding:0 16px; border-radius:14px; background:#ffffff; border:1px solid #d1fae5; font-family:'Inter','Segoe UI',system-ui,sans-serif; font-size:19px; font-weight:700; letter-spacing:.6px; color:#0F172A; -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility; }
     .henry-welcome-form .order-input:focus { border-color:#f97316; outline:3px solid rgba(249,115,22,.28); box-shadow:0 0 0 4px rgba(249,115,22,.12); }
     .henry-welcome-form .order-field:focus-within label { color:#f97316; }
     .henry-welcome-form > .henry-welcome-roles + .order-field { margin-top:2px; }
-    body.henry-welcome-gate-active .henry-welcome-form { position:relative; z-index:2; max-width:none; width:calc(100% - 16px); min-height:calc(100dvh - 238px) !important; height:auto; margin:12px 8px 6px 8px !important; padding:24px 18px 22px 18px !important; display:flex; flex-direction:column; justify-content:space-between; border:1.5px solid rgba(0,177,79,.35); border-radius:20px; background:#FFFFFF; box-shadow:0 8px 28px rgba(0,177,79,.08); }
+    body.henry-welcome-gate-active .henry-welcome-form { position:relative; z-index:2; max-width:none; width:calc(100% - 16px); min-height:calc(100vh - 238px) !important; min-height:calc(100dvh - 238px) !important; height:auto; margin:12px 8px 6px 8px !important; padding:24px 18px 22px 18px !important; display:flex; flex-direction:column; justify-content:space-between; border:1.5px solid rgba(0,177,79,.35); border-radius:20px; background:#FFFFFF; box-shadow:0 8px 28px rgba(0,177,79,.08); }
     body.henry-welcome-gate-active .henry-welcome-profile-preview,
     body.henry-welcome-gate-active .henry-teaser-hint { display:none !important; }
     .henry-welcome-roles { display:flex; flex-wrap:nowrap; gap:3px; height:36px; padding:3px; margin:14px 0 12px; border:1px solid rgba(6,95,70,0.18); border-radius:999px; background:rgba(255,255,255,0.72); }
@@ -580,7 +580,7 @@
     .henry-welcome-roles .henry-welcome-role:hover:not(:disabled) { border-color:rgba(245,158,11,0.55); }
     .henry-welcome-roles .henry-welcome-role.is-selected { background:linear-gradient(135deg, #047857 0%, #00b14f 68%, #f59e0b 135%); border-color:rgba(254,243,199,0.65); color:#ffffff; box-shadow:0 10px 24px -6px rgba(0,177,79,0.38), 0 4px 12px -2px rgba(249,115,22,0.18); }
     .henry-welcome-role-cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; width:100%; max-width:100%; margin:0 0 16px 0; padding:0; box-sizing:border-box; }
-    .henry-welcome-role-card { height:78px !important; min-height:78px !important; width:100%; padding:12px 10px; border-radius:18px !important; border:2px solid #FFFFFF; background:#FFFFFF; color:#0F172A; font-size:19px !important; font-weight:800 !important; letter-spacing:1.2px !important; cursor:pointer; box-shadow:0 6px 20px rgba(15,23,42,.08) !important; transition:all .2s ease; }
+    .henry-welcome-role-card { height:78px !important; min-height:78px !important; width:100%; padding:12px 10px; border-radius:18px !important; border:2px solid #FFFFFF; background:#FFFFFF; color:#0F172A; font-size:19px !important; font-weight:800 !important; line-height:78px; text-align:center; letter-spacing:1.2px !important; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; box-shadow:0 6px 20px rgba(15,23,42,.08) !important; transition:all .2s ease; }
     .henry-welcome-role-card[data-welcome-role-card="student"] { border-color:#F57C1F; box-shadow:0 10px 24px rgba(245,124,31,.16); }
     .henry-welcome-role-card[data-welcome-role-card="parent"] { border-color:#00B14F; box-shadow:0 10px 24px rgba(0,177,79,.16); }
     .henry-welcome-role-card[data-welcome-role-card="parent"].is-selected { background:#ECFDF5; border:2px solid #00B14F; box-shadow:0 8px 18px rgba(0,177,79,.18); }
@@ -4569,10 +4569,11 @@ function henryWelcomeGreetingText(name, profileArg) {
           codeInput.focus(); codeInput.select();
           return;
         }
-        persistUnlockedClientUser(state, enteredName, "", getWelcomeRole(), getWelcomeRoleDetail(), getWelcomeProfile());
+        persistUnlockedClientUser(state, enteredName, "", welcomeGateRole, getWelcomeRoleDetail(), getWelcomeProfile());
         if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         const pairRouting = henryParsePairRouting(entered, profile.className);
-        const routedProfile = { ...profile, name: enteredName, role: pairRouting.role || "student", pairId: pairRouting.pairId || "" };
+        const selectedRoutingRole = welcomeGateRole === "parent" ? "parent" : (pairRouting.role || "student");
+        const routedProfile = { ...profile, name: enteredName, role: selectedRoutingRole, pairId: pairRouting.pairId || "" };
         try { localStorage.setItem("henry_profile", JSON.stringify(routedProfile)); } catch (e) {}
         try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_profile", routedProfile).catch(function () {}); } catch (e) {}
         try { henrySaveActiveSession({ unlocked: true, name: enteredName, recipientName: enteredName, welcomeProfile: routedProfile, role: routedProfile.role, pairId: routedProfile.pairId }); } catch (e) {}
