@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.17';
+    const CURRENT_BUILD = '25.12.18';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1544,8 +1544,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.17</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.17" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.18</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.18" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6007,7 +6007,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.17</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.18</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6848,11 +6848,12 @@ function henryWelcomeGreetingText(name, profileArg) {
       function normalizeDictionaryWord(value) {
         return String(value || "").trim().toLowerCase().replace(/^[^a-z]+|[^a-z\s'-]+$/gi, "").replace(/\s+/g, " ").slice(0, 120);
       }
-      function localDictionaryCacheKey(word) { return "henry_dictionary_cache:" + word; }
+      function localDictionaryCacheKey(word) { return "v2_dict_cache:" + word; }
       function readLocalDictionaryCache(word) {
         try {
           var raw = localStorage.getItem(localDictionaryCacheKey(word));
-          return raw ? JSON.parse(raw) : null;
+          var cached = raw ? JSON.parse(raw) : null;
+          return cached && cached.cacheSchema === "v2_dict_cache" ? cached : null;
         } catch (e) { return null; }
       }
       function writeDictionaryCache(word, entry) {
@@ -6863,7 +6864,9 @@ function henryWelcomeGreetingText(name, profileArg) {
         return new Promise(function (resolve) {
           if (!(window.HenryVault && HenryVault.get)) { resolve(null); return; }
           try {
-            HenryVault.get("notes", localDictionaryCacheKey(word)).then(function (entry) { resolve(entry || null); }).catch(function () { resolve(null); });
+            HenryVault.get("notes", localDictionaryCacheKey(word)).then(function (entry) {
+              resolve(entry && entry.cacheSchema === "v2_dict_cache" ? entry : null);
+            }).catch(function () { resolve(null); });
           } catch (e) { resolve(null); }
         });
       }
@@ -6873,20 +6876,27 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (dictIpa) dictIpa.textContent = entry.ipa || "IPA đang cập nhật";
         if (dictPos) dictPos.textContent = entry.pos || "phrase";
         if (dictMeaningVi) dictMeaningVi.textContent = entry.meaningVi || "Đang cập nhật nghĩa tiếng Việt";
-        if (dictMeaningEn) dictMeaningEn.textContent = entry.meaningEn || "";
-        if (dictUsage) dictUsage.textContent = "Usage: " + (entry.usage || "");
+        if (dictMeaningEn) {
+          var extras = Array.isArray(entry.meaningExtras) ? entry.meaningExtras : [];
+          dictMeaningEn.textContent = (entry.meaningEn || "") + (extras.length ? "\n" + extras.join("  •  ") : "");
+        }
+        if (dictUsage) dictUsage.textContent = entry.usage ? "Real Example: " + entry.usage : "";
         if (flashcard) flashcard.classList.remove("flipped");
       }
-      async function fetchVietnameseMeaning(word, englishMeaning) {
+      async function translateEnToVi(text) {
         try {
-          var text = word + ". " + englishMeaning;
-          var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=en|vi";
+          var source = String(text || "").trim();
+          if (!source) return "";
+          var url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=" + encodeURIComponent(source);
           var response = await fetch(url);
           if (!response.ok) throw new Error("Translation unavailable");
           var data = await response.json();
-          var result = data && data.responseData ? String(data.responseData.translatedText || "").trim() : "";
-          return result || englishMeaning;
-        } catch (e) { return englishMeaning; }
+          var segments = Array.isArray(data) && Array.isArray(data[0]) ? data[0] : [];
+          var translated = segments.map(function (item) {
+            return Array.isArray(item) && item[0] ? String(item[0]) : "";
+          }).join("").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+          return translated;
+        } catch (e) { return ""; }
       }
       async function lookupDictionary(rawWord) {
         var word = normalizeDictionaryWord(rawWord);
@@ -6902,17 +6912,72 @@ function henryWelcomeGreetingText(name, profileArg) {
           var response = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word));
           if (!response.ok) throw new Error("Từ không tồn tại");
           var entries = await response.json();
-          var entry = Array.isArray(entries) && entries[0] ? entries[0] : null;
-          if (!entry) throw new Error("Không có dữ liệu");
-          var meaningObj = entry.meanings && entry.meanings[0] ? entry.meanings[0] : {};
-          var definitionObj = meaningObj.definitions && meaningObj.definitions[0] ? meaningObj.definitions[0] : {};
-          var phoneticObj = (entry.phonetics || []).find(function (p) { return p && p.text; }) || null;
-          var ipa = phoneticObj && phoneticObj.text ? phoneticObj.text : (entry.phonetic || "");
-          var englishMeaning = definitionObj.definition || meaningObj.name || "";
-          var usage = definitionObj.example || ("Use “" + word + "” in a clear real-life context.");
+          if (!Array.isArray(entries) || !entries.length) throw new Error("Không có dữ liệu");
+          var posRank = {
+            verb: 100, adjective: 95, adj: 95, noun: 90,
+            adverb: 85, adv: 85, pronoun: 75, preposition: 70,
+            conjunction: 65, interjection: 60, phrase: 55,
+            determiner: 50, article: 45, "auxiliary verb": 40
+          };
+          var candidates = [];
+          entries.forEach(function (entry) {
+            (Array.isArray(entry.meanings) ? entry.meanings : []).forEach(function (meaningObj) {
+              var pos = String(meaningObj.partOfSpeech || "phrase").toLowerCase().trim();
+              (Array.isArray(meaningObj.definitions) ? meaningObj.definitions : []).forEach(function (definitionObj) {
+                var definition = String(definitionObj.definition || "").trim();
+                if (definition) candidates.push({ pos: pos, definition: definition, example: String(definitionObj.example || "").trim() });
+              });
+            });
+          });
+          if (!candidates.length) throw new Error("Không có nghĩa");
+          candidates.sort(function (a, b) {
+            var ra = posRank[a.pos] || 35;
+            var rb = posRank[b.pos] || 35;
+            return rb - ra;
+          });
+          var mainCandidate = candidates[0];
+          var seenPos = {};
+          var extraCandidates = [];
+          candidates.forEach(function (candidate) {
+            if (candidate.pos === mainCandidate.pos || seenPos[candidate.pos]) return;
+            seenPos[candidate.pos] = true;
+            extraCandidates.push(candidate);
+          });
+          extraCandidates = extraCandidates.slice(0, 2);
+          var usage = "";
+          for (var ci = 0; ci < candidates.length && !usage; ci++) {
+            if (candidates[ci].pos === mainCandidate.pos && candidates[ci].example) usage = candidates[ci].example;
+          }
+          if (!usage) {
+            for (var ai = 0; ai < candidates.length && !usage; ai++) {
+              if (candidates[ai].example) usage = candidates[ai].example;
+            }
+          }
+          var phoneticObj = null;
+          for (var ei = 0; ei < entries.length && !phoneticObj; ei++) {
+            var phonetics = Array.isArray(entries[ei].phonetics) ? entries[ei].phonetics : [];
+            phoneticObj = phonetics.find(function (p) { return p && p.text; }) || null;
+          }
+          var ipa = phoneticObj && phoneticObj.text ? phoneticObj.text : (entries[0].phonetic || "");
+          var englishMeaning = mainCandidate.definition;
           if (dictStatus) dictStatus.textContent = "Đang dịch nghĩa chuẩn sang tiếng Việt...";
-          var meaningVi = await fetchVietnameseMeaning(word, englishMeaning);
-          var record = { word: entry.word || word, ipa: ipa, pos: meaningObj.partOfSpeech || "phrase", meaningVi: meaningVi, meaningEn: englishMeaning, usage: usage, cachedAt: new Date().toISOString() };
+          var meaningVi = await translateEnToVi(englishMeaning);
+          var meaningExtras = [];
+          for (var xi = 0; xi < extraCandidates.length; xi++) {
+            var extraVi = await translateEnToVi(extraCandidates[xi].definition);
+            if (extraVi) meaningExtras.push((extraCandidates[xi].pos || "phrase") + " — " + extraVi);
+          }
+          var record = {
+            cacheSchema: "v2_dict_cache",
+            word: entries[0].word || word,
+            ipa: ipa,
+            pos: mainCandidate.pos || "phrase",
+            meaningVi: meaningVi,
+            meaningEn: englishMeaning,
+            meaningExtras: meaningExtras,
+            usage: usage,
+            cachedAt: new Date().toISOString()
+          };
           writeDictionaryCache(word, record);
           renderDictionaryEntry(record);
           if (dictStatus) dictStatus.textContent = "Đã tra trực tuyến và lưu cache.";
@@ -6926,7 +6991,8 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (!currentDictionaryEntry) { if (dictStatus) dictStatus.textContent = "Hãy tra một từ trước khi ghim."; return; }
         var nowIso = new Date().toISOString();
         var entry = currentDictionaryEntry;
-        var body = "Vocabulary: " + entry.word + "\nIPA: " + (entry.ipa || "") + "\nPart of speech: " + (entry.pos || "") + "\nNghĩa: " + (entry.meaningVi || "") + "\nEnglish: " + (entry.meaningEn || "") + "\nUsage: " + (entry.usage || "");
+        var extraText = Array.isArray(entry.meaningExtras) && entry.meaningExtras.length ? "\nNghĩa bổ sung: " + entry.meaningExtras.join("  •  ") : "";
+        var body = "Vocabulary: " + entry.word + "\nIPA: " + (entry.ipa || "") + "\nPart of speech: " + (entry.pos || "") + "\nNghĩa: " + (entry.meaningVi || "") + extraText + "\nEnglish: " + (entry.meaningEn || "") + (entry.usage ? "\nReal Example: " + entry.usage : "");
         var list = loadNotesList();
         list.unshift({ id: "note-" + Date.now(), title: entry.word, body: body, createdAt: nowIso, updatedAt: nowIso });
         saveNotesList(list, { title: entry.word, body: body, updatedAt: nowIso });
@@ -7323,7 +7389,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.17</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.18</div>
 <script>
 (function () {
   "use strict";
@@ -7367,7 +7433,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.17.png";
+      link.download = "Henry-EduTech-QR-25.12.18.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7376,7 +7442,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.17.png";
+      link.download = "Henry-EduTech-QR-25.12.18.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7387,7 +7453,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.17-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.18-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
