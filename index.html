@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.24';
+    const CURRENT_BUILD = '25.12.25';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1143,18 +1143,16 @@ body.henry-welcome-gate-active #henryNoteDrawer{display:none!important}
 body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gate-active.client-unlocked .content,body.henry-welcome-gate-active.unlocked .content{padding-bottom:24px!important}
 #henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(120px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 142px);overflow-y:auto;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
 .henry-space-note{margin:0 0 8px;font-size:12px;line-height:1.55;color:#475569}
-.henry-note-head{display:grid;grid-template-columns:auto auto minmax(54px,auto) 28px;align-items:center;gap:5px;margin-bottom:8px}
+.henry-note-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:6px;margin-bottom:8px}
 .henry-note-head .henry-note-title{margin:0;font-size:15px;font-weight:700}
-#henryNoteClose{flex:0 0 auto;width:28px;height:28px;padding:0;border:1px solid #e2e8f0;border-radius:999px;background:#ffffff;color:#475569;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
-#henryNoteClose:hover{background:#f1f5f9}
 .henry-note-tabs{display:contents}
-.henry-note-tab{min-width:54px;height:32px;padding:0 8px;border:1px solid #d97706;border-radius:999px;background:#fffdf7;color:#92400e;font-size:12px;font-weight:850;line-height:1;white-space:nowrap;cursor:pointer}
-#henryNoteTabNote{border-color:#00b14f;background:linear-gradient(145deg,#fff 0%,#effdf4 100%);color:#008c3e}
+.henry-note-tab{width:100%;min-width:0;height:32px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:850;line-height:1;white-space:nowrap;cursor:pointer}
+#henryNoteTabNote{border:1px solid #00b14f;background:#ecfdf5;color:#00b14f}
 #henryNoteTabNote.active{border-color:#00b14f;background:#00b14f;color:#fff;box-shadow:0 4px 12px rgba(0,177,79,.24)}
-#henryNoteTabDict{border-color:#f59e0b;background:linear-gradient(145deg,#fff 0%,#fffaf0 100%);color:#b45309}
-#henryNoteTabDict.active{border-color:#d97706;background:linear-gradient(145deg,#fde68a 0%,#f59e0b 58%,#d97706 100%);color:#fff;box-shadow:0 4px 12px rgba(217,119,6,.24)}
-#henryDictSearch{height:32px;min-width:54px;padding:0 8px;border:1px solid #f97316;border-radius:999px;background:#f97316;color:#fff;font-size:12px;font-weight:850;text-align:center;white-space:nowrap;cursor:pointer;box-shadow:0 3px 10px rgba(249,115,22,.18)}
-#henryDictSearch:hover{background:#ea6a10;border-color:#ea6a10}
+#henryNoteTabDict{border:1px solid #f59e0b;background:#fffbeb;color:#b45309}
+#henryNoteTabDict.active{border-color:#f59e0b;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#7c2d12;box-shadow:0 4px 12px rgba(245,158,11,.24)}
+#henryDictSearch{width:100%;height:32px;min-width:0;padding:0 8px;border:1px solid #f97316;border-radius:999px;background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;font-size:12px;font-weight:850;text-align:center;white-space:nowrap;cursor:pointer;box-shadow:0 3px 10px rgba(249,115,22,.18)}
+#henryDictSearch:hover{filter:brightness(1.03)}
 .henry-note-panel[hidden]{display:none!important}
 .henry-dict-search{display:flex;gap:6px;margin-bottom:8px}
 .henry-dict-search input{min-width:0;flex:1;height:36px;padding:8px 10px;border:1px solid #f59e0b;border-radius:10px;color:#0f172a;background:#fff;font-size:13px}
@@ -1555,8 +1553,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.24</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.24" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.25</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.25" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -6018,7 +6016,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.24</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.25</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6558,7 +6556,6 @@ function henryWelcomeGreetingText(name, profileArg) {
         <button class="henry-note-tab" id="henryNoteTabDict" type="button" role="tab" aria-selected="false" aria-controls="henryNotePanelDict">Mini Card</button>
       </div>
       <button id="henryDictSearch" type="button">Check</button>
-      <button id="henryNoteClose" type="button" aria-label="Đóng"><span aria-hidden="true">×</span></button>
     </div>
     <div class="henry-note-panel" id="henryNotePanelNote" role="tabpanel">
       <div class="henry-note-actions" style="justify-content:flex-end;margin-bottom:8px">
@@ -6594,7 +6591,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           </section>
         </div>
       </article>
-      <button class="henry-dict-pin" id="henryDictPin" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(-20deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><span>Ghim vào Note</span></button>
+      <button class="henry-dict-pin" id="henryDictPin" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(-20deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><span>Pin to Note</span></button>
     </div>
   </div>
   <script>
@@ -6752,8 +6749,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       function syncMiniCardPinLanguage() {
         if (!dictPin) return;
         var isEn = document.documentElement.lang === "en";
-        var label = isEn ? "Pin to Note" : "Ghim vào Note";
-        dictPin.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(-20deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><span>' + label + "</span>";
+        dictPin.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(-20deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><span>Pin to Note</span>';
         if (dictQuery) dictQuery.placeholder = isEn ? "Enter a word" : "Nhập từ vựng";
       }
       syncMiniCardPinLanguage();
@@ -7217,14 +7213,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       function vaultSet(store, key, value) {
         try { if (window.HenryVault && HenryVault.set) HenryVault.set(store, key, value).catch(function () {}); } catch (e) {}
       }
-      /* Quick Note: nut dong + tu dong luu nhap vao kho notes (HenryVault) */
-      var closeBtn = document.getElementById("henryNoteClose");
-      if (closeBtn && drawer) {
-        closeBtn.addEventListener("click", function () {
-          drawer.hidden = true;
-          if (fab) fab.setAttribute("aria-expanded", "false");
-        });
-      }
+      /* Quick Note: tu dong luu nhap vao kho notes (HenryVault) */
       var draftTimer = null;
       function autosaveDraft() {
         try {
@@ -7460,7 +7449,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.24</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.25</div>
 <script>
 (function () {
   "use strict";
@@ -7504,7 +7493,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.24.png";
+      link.download = "Henry-EduTech-QR-25.12.25.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7513,7 +7502,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.24.png";
+      link.download = "Henry-EduTech-QR-25.12.25.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7524,7 +7513,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.24-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.25-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
