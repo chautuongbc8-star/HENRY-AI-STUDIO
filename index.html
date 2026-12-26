@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.51e';
+    const CURRENT_BUILD = '25.12.51f';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1564,8 +1564,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.51e</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51e" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.51f</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51f" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -2174,14 +2174,16 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       } : prevProfile;
       if (enteredClean) mergedProfile.name = enteredClean.slice(0, 80);
       henrySavePersonalProfile(mergedProfile);
-      const welcomeRoleKey = "name";
+      const welcomeRoleKey = welcomeRole === "parent" || welcomeRole === "student" ? welcomeRole : "name";
       const welcomeRoleDetail = hasIncomingProfile ? [mergedProfile.className, mergedProfile.hobby, mergedProfile.location].filter(Boolean).join(" · ").slice(0, 160) : String(roleDetail === undefined || roleDetail === null ? (prevWelcomeSession ? prevWelcomeSession.roleDetail || "" : "") : roleDetail).trim().slice(0, 160);
       const fullName = enteredClean || bespokeRecipientName(state) || "";
       const modules = (state.mods || []).slice();
       const nowIso = new Date().toISOString();
       const moduleLabel = (() => { try { const hit = (typeof availableModules !== "undefined" ? availableModules : []).find(m => String(m.file).toLowerCase() === String(openedModule || "").toLowerCase()); return hit ? hit.name : String(openedModule || "").replace(/\.html?$/i, ""); } catch (e) { return String(openedModule || ""); } })();
       const deviceLabel = (() => { const ua = navigator.userAgent || ""; if (/Zalo/i.test(ua)) return "Zalo"; if (/Android/i.test(ua)) return "Android"; if (/iPhone|iPad|iPod/i.test(ua)) return "iOS"; if (/Windows/i.test(ua)) return "Windows PC"; if (/Macintosh|Mac OS/i.test(ua)) return "macOS"; if (/Linux/i.test(ua)) return "Linux"; return "Web"; })();
-      const record = { name: fullName, recipientName: fullName, programTitle: bespokeProgramTitleOf(state), role: state.mode || "student", persona: bespokePersonaLabels[state.mode] || state.mode || "", welcomeRole: welcomeRoleKey, roleDetail: welcomeRoleDetail, welcomeProfile: mergedProfile, className: mergedProfile.className, hobby: mergedProfile.hobby, location: mergedProfile.location, modules, openedModule: moduleLabel, openedAt: nowIso, lastOpenedAt: nowIso, device: deviceLabel, activatedAt: nowIso, tier: sanitizeBespokeTier(state.tier) };
+      const pairId = welcomeProfile && typeof welcomeProfile === "object" ? String(welcomeProfile.pairId || "").replace(/^0+(?=\d)/, "") : "";
+      const linkedStudentName = welcomeProfile && typeof welcomeProfile === "object" ? String(welcomeProfile.linkedStudentName || "").trim().slice(0, 80) : "";
+      const record = { name: fullName, recipientName: fullName, programTitle: bespokeProgramTitleOf(state), role: welcomeRoleKey === "parent" || welcomeRoleKey === "student" ? welcomeRoleKey : (state.mode || "student"), persona: bespokePersonaLabels[state.mode] || state.mode || "", welcomeRole: welcomeRoleKey, roleDetail: welcomeRoleDetail, welcomeProfile: mergedProfile, className: mergedProfile.className, hobby: mergedProfile.hobby, location: mergedProfile.location, pairId: pairId, linkedStudentName: linkedStudentName, modules, openedModule: moduleLabel, openedAt: nowIso, lastOpenedAt: nowIso, device: deviceLabel, activatedAt: nowIso, tier: sanitizeBespokeTier(state.tier) };
       try {
         const raw = localStorage.getItem("henry_users_db");
         const db = raw ? JSON.parse(raw) : {};
@@ -2191,8 +2193,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
         localStorage.setItem("henry_users_db", JSON.stringify({ users: filtered }));
       } catch (e) { try { localStorage.setItem("henry_users_db", JSON.stringify({ users: [record] })); } catch (err) {} }
       try { sessionStorage.setItem("henry_bespoke_unlocked", "1"); sessionStorage.setItem("henry_unlocked_user", JSON.stringify(record)); } catch (e) {}
-      try { localStorage.setItem("henry_active_session", JSON.stringify({ unlocked: true, mode: state.mode || "", name: record.name || "", recipientName: record.recipientName || record.name || "", welcomeRole: welcomeRoleKey, roleDetail: welcomeRoleDetail, welcomeProfile: mergedProfile, className: mergedProfile.className, hobby: mergedProfile.hobby, location: mergedProfile.location, modules: modules, openedModule: record.openedModule || "", unlockedAt: nowIso })); } catch (e) {}
-      try { if (window.HenryVault && HenryVault.set) { HenryVault.set("session", "henry_active_session", { unlocked: true, mode: state.mode || "", name: record.name || "", recipientName: record.recipientName || record.name || "", welcomeRole: welcomeRoleKey, roleDetail: welcomeRoleDetail, welcomeProfile: mergedProfile, className: mergedProfile.className, hobby: mergedProfile.hobby, location: mergedProfile.location, modules: modules, openedModule: record.openedModule || "", unlockedAt: nowIso }).catch(function () {}); HenryVault.set("session", "henry_welcome_role", welcomeRoleKey).catch(function () {}); HenryVault.set("session", "henry_welcome_role_detail", welcomeRoleDetail).catch(function () {}); HenryVault.set("session", "henry_welcome_profile", mergedProfile).catch(function () {}); } } catch (e) {}
+      try { localStorage.setItem("henry_active_session", JSON.stringify({ unlocked: true, mode: state.mode || "", name: record.name || "", recipientName: record.recipientName || record.name || "", role: record.role, pairId: record.pairId || "", linkedStudentName: record.linkedStudentName || "", welcomeRole: welcomeRoleKey, roleDetail: welcomeRoleDetail, welcomeProfile: { ...mergedProfile, role: record.role, pairId: record.pairId || "", linkedStudentName: record.linkedStudentName || "" }, className: mergedProfile.className, hobby: mergedProfile.hobby, location: mergedProfile.location, modules: modules, openedModule: record.openedModule || "", unlockedAt: nowIso })); } catch (e) {}
+      try { if (window.HenryVault && HenryVault.set) { HenryVault.set("session", "henry_active_session", { unlocked: true, mode: state.mode || "", name: record.name || "", recipientName: record.recipientName || record.name || "", role: record.role, pairId: record.pairId || "", linkedStudentName: record.linkedStudentName || "", welcomeRole: welcomeRoleKey, roleDetail: welcomeRoleDetail, welcomeProfile: { ...mergedProfile, role: record.role, pairId: record.pairId || "", linkedStudentName: record.linkedStudentName || "" }, className: mergedProfile.className, hobby: mergedProfile.hobby, location: mergedProfile.location, modules: modules, openedModule: record.openedModule || "", unlockedAt: nowIso }).catch(function () {}); HenryVault.set("session", "henry_welcome_role", welcomeRoleKey).catch(function () {}); HenryVault.set("session", "henry_role", record.role).catch(function () {}); HenryVault.set("session", "henry_pair_id", record.pairId || "").catch(function () {}); HenryVault.set("session", "henry_linked_student_name", record.linkedStudentName || "").catch(function () {}); HenryVault.set("session", "henry_welcome_role_detail", welcomeRoleDetail).catch(function () {}); HenryVault.set("session", "henry_welcome_profile", { ...mergedProfile, role: record.role, pairId: record.pairId || "", linkedStudentName: record.linkedStudentName || "" }).catch(function () {}); } } catch (e) {}
       return record;
     }
     function henryReadActiveSession() {
@@ -4300,7 +4302,16 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (k === "student") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>`;
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>`;
       };
-      const lockedUnplaced = !needsPassword && !liveWelcomeProfile.className;
+      const liveSessionRole = (() => {
+        try {
+          const sess = henryReadActiveSession();
+          if (sess && sess.role) return String(sess.role).trim();
+          const prof = JSON.parse(localStorage.getItem("henry_profile") || "null");
+          if (prof && prof.role) return String(prof.role).trim();
+        } catch (e) {}
+        return "";
+      })();
+      const lockedUnplaced = !needsPassword && !liveWelcomeProfile.className && !["student", "parent"].includes(liveSessionRole);
       const mySpaceIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/><path d="M5 16l.7 1.8L7.5 18.5l-1.8.7L5 21l-.7-1.8L2.5 18.5l1.8-.7Z"/></svg>`;
       const mySpaceBtnHtml = `<button type="button" class="order-module-row feed-order${lockedUnplaced ? " is-locked-unplaced" : ""}" data-order-open="__henryMySpace__" title="MY SPACE" ${needsPassword ? "disabled" : ""}${lockedUnplaced ? ` aria-disabled="true"` : ""}><span class="order-module-icon">${mySpaceIcon}</span><span class="order-module-name">MY SPACE</span>${lockedUnplaced ? `<span class="order-module-lock" aria-hidden="true">🔒</span>` : ""}<span class="order-module-arrow" aria-hidden="true">→</span></button>`;
       const chipsHtml = entries.length
@@ -4565,14 +4576,23 @@ function henryWelcomeGreetingText(name, profileArg) {
           codeInput.focus(); codeInput.select();
           return;
         }
-        persistUnlockedClientUser(state, enteredName, "", welcomeGateRole, getWelcomeRoleDetail(), getWelcomeProfile());
-        if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         const pairRouting = henryParsePairRouting(entered, profile.className);
         const selectedRoutingRole = welcomeGateRole === "parent" ? "parent" : (pairRouting.role || "student");
-        const routedProfile = { ...profile, name: enteredName, role: selectedRoutingRole, pairId: pairRouting.pairId || "" };
+        let linkedStudentName = "";
+        if (selectedRoutingRole === "parent" && pairRouting.pairId) {
+          try {
+            const rawUsers = JSON.parse(localStorage.getItem("henry_users_db") || "{\"users\":[]}");
+            const users = Array.isArray(rawUsers) ? rawUsers : (Array.isArray(rawUsers.users) ? rawUsers.users : Object.values(rawUsers));
+            const linked = users.find(u => u && (u.pairId === pairRouting.pairId || u.pairId === String(pairRouting.pairId).replace(/^0+(?=\d)/, "")));
+            linkedStudentName = linked && linked.name ? String(linked.name).trim() : "";
+          } catch (e) {}
+        }
+        const routedProfile = { ...profile, name: enteredName, role: selectedRoutingRole, pairId: pairRouting.pairId || "", linkedStudentName: linkedStudentName };
+        persistUnlockedClientUser(state, enteredName, "", selectedRoutingRole, getWelcomeRoleDetail(), routedProfile);
+        if (enteredName && enteredName !== bespokeRecipientName(state)) persistBespoke({ ...state, name: enteredName, recipientName: enteredName, recipient: enteredName });
         try { localStorage.setItem("henry_profile", JSON.stringify(routedProfile)); } catch (e) {}
-        try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_profile", routedProfile).catch(function () {}); } catch (e) {}
-        try { henrySaveActiveSession({ unlocked: true, name: enteredName, recipientName: enteredName, welcomeProfile: routedProfile, role: routedProfile.role, pairId: routedProfile.pairId }); } catch (e) {}
+        try { if (window.HenryVault && HenryVault.set) { HenryVault.set("session", "henry_profile", routedProfile).catch(function () {}); HenryVault.set("session", "henry_role", selectedRoutingRole).catch(function () {}); HenryVault.set("session", "henry_pair_id", routedProfile.pairId).catch(function () {}); HenryVault.set("session", "henry_linked_student_name", linkedStudentName).catch(function () {}); } } catch (e) {}
+        try { henrySaveActiveSession({ unlocked: true, name: enteredName, recipientName: enteredName, welcomeProfile: routedProfile, role: routedProfile.role, pairId: routedProfile.pairId, linkedStudentName: linkedStudentName }); } catch (e) {}
         try { syncClientGlassbar(enteredName ? { ...state, name: enteredName, recipientName: enteredName } : state); } catch (e) {}
         content.querySelectorAll("[data-order-open]").forEach(c => c.disabled = false);
         window.isSessionAuthenticated = true;
@@ -4582,8 +4602,14 @@ function henryWelcomeGreetingText(name, profileArg) {
         const commanderMode = /^[?&]mode=commander(?:&|$)/i.test(location.search || "");
         runCheckinTransition(enteredName, getWelcomeProfile(), function () {
           document.body.classList.remove("henry-welcome-gate-active");
-          if (routedProfile.role === "parent" && !commanderMode) renderMySpace();
-          else renderHome();
+          if (!commanderMode) {
+            try { localStorage.setItem("henry_active_tab", "__henryMySpace__"); } catch (e) {}
+            try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_active_tab", "__henryMySpace__").catch(function () {}); } catch (e) {}
+            try { henrySaveActiveSession({ resumeModule: "__henryMySpace__", openedModule: "__henryMySpace__", role: routedProfile.role, pairId: routedProfile.pairId, linkedStudentName: routedProfile.linkedStudentName }); } catch (e) {}
+            renderMySpace();
+          } else {
+            renderHome();
+          }
           try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
           try { window.scrollTo(0, 0); } catch (e) {}
           window.setTimeout(() => { window.__henrySuppressAutoLaunch = false; }, 0);
@@ -6033,7 +6059,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51e</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51f</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6512,7 +6538,16 @@ function henryWelcomeGreetingText(name, profileArg) {
       }
       const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live','student'].includes(e.key));
       if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview", "locked-unplaced"); return; }
-      const lockedUnplacedDock = henryIsUnplacedClient();
+      const activeRole = (() => {
+        try {
+          const sess = henryReadActiveSession();
+          if (sess && sess.role) return String(sess.role).trim();
+          const prof = JSON.parse(localStorage.getItem("henry_profile") || "null");
+          if (prof && prof.role) return String(prof.role).trim();
+        } catch (e) {}
+        return "";
+      })();
+      const lockedUnplacedDock = henryIsUnplacedClient() && !["student", "parent"].includes(activeRole);
       dock.classList.remove("locked-preview");
       dock.classList.toggle("locked-unplaced", lockedUnplacedDock);
       dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file && !lockedUnplacedDock ? " active" : ""}${lockedUnplacedDock ? " is-locked-unplaced" : ""}" data-pd-open="${escapeHtml(e.file)}" data-key="${escapeHtml(e.key)}"${lockedUnplacedDock ? ` data-unplaced-locked="1" aria-disabled="true"` : ""} title="${escapeHtml(e.name)}">${lockedUnplacedDock ? `<span class="pd-lock" aria-hidden="true">🔒</span>` : ""}${escapeHtml(dockLabel(e))}</button>`).join("");
@@ -6521,7 +6556,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       dock.classList.toggle("dock-overflow", entries.length > 4);
       dock.classList.add("show");
       dock.querySelectorAll("[data-pd-open]").forEach(b => bindInstantTap(b, () => {
-        if (lockedUnplacedDock || henryIsUnplacedClient()) { henryGuideUnplacedToPlacement(); return; }
+        if (lockedUnplacedDock) { henryGuideUnplacedToPlacement(); return; }
         const file = b.dataset.pdOpen;
         openModule(file);
       }));
@@ -6677,7 +6712,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           var state = readSmartProfile();
           if (gate) {
             if (state.valid) {
-              backBtn.textContent = document.documentElement.lang === "en" ? "↩ Resume" : "↩ Vào lớp";
+              backBtn.textContent = document.documentElement.lang === "en" ? "↩ Enter class" : "↩ Vào lớp";
               backBtn.style.opacity = "1";
               backBtn.style.pointerEvents = "auto";
               backBtn.disabled = false;
@@ -6688,9 +6723,9 @@ function henryWelcomeGreetingText(name, profileArg) {
               backBtn.disabled = true;
             }
           } else {
-            backBtn.textContent = "← Back";
-            backBtn.style.opacity = "";
-            backBtn.style.pointerEvents = "";
+            backBtn.textContent = document.documentElement.lang === "en" ? "↩ Enter class" : "↩ Vào lớp";
+            backBtn.style.opacity = "1";
+            backBtn.style.pointerEvents = "auto";
             backBtn.disabled = false;
           }
         }
@@ -6702,20 +6737,10 @@ function henryWelcomeGreetingText(name, profileArg) {
             window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; syncSmartBackLabel(); }, 0);
             return;
           }
-          var station = typeof activeView !== "undefined" ? String(activeView).toLowerCase() : "";
-          var next = null;
-          if (station === "henry-live-class.html") next = "Henry-Exam-Generator.html";
-          else if (station === "henry-exam-generator.html") next = "Henry-Dictation-App.html";
-          else if (station === "henry-dictation-app.html") next = "Henry-Flashcard-App.html";
-          else if (station === "henry-flashcard-app.html") {
-            try { if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ resumeModule: "Henry-Flashcard-App.html" }); } catch (e) {}
-            window.__henryShowWelcomeGate = true;
-            try { renderHome(); } catch (e) {}
-          } else {
-            window.__henryShowWelcomeGate = false;
-            try { renderHome(); } catch (e) {}
-          }
-          if (next) openModule(next);
+          try { if (typeof henrySaveActiveSession === "function") henrySaveActiveSession({ resumeModule: String(activeView || "Henry-Flashcard-App.html") }); } catch (e) {}
+          window.__henryShowWelcomeGate = true;
+          window.__henrySuppressAutoLaunch = false;
+          try { renderHome(); } catch (e) {}
           try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
           try { window.scrollTo(0, 0); } catch (e) {}
           window.setTimeout(function () { window.__henrySuppressAutoLaunch = false; syncSmartBackLabel(); }, 0);
@@ -7507,7 +7532,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51e</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51f</div>
 <script>
 (function () {
   "use strict";
@@ -7551,7 +7576,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.51e.png";
+      link.download = "Henry-EduTech-QR-25.12.51f.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7560,7 +7585,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.51e.png";
+      link.download = "Henry-EduTech-QR-25.12.51f.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7571,7 +7596,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.51e-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.51f-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
