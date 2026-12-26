@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.51c';
+    const CURRENT_BUILD = '25.12.51d';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -572,7 +572,7 @@
     .henry-welcome-form .order-input:focus { border-color:#f97316; outline:3px solid rgba(249,115,22,.28); box-shadow:0 0 0 4px rgba(249,115,22,.12); }
     .henry-welcome-form .order-field:focus-within label { color:#f97316; }
     .henry-welcome-form > .henry-welcome-roles + .order-field { margin-top:2px; }
-    body.henry-welcome-gate-active .henry-welcome-form { position:relative; z-index:2; max-width:none; width:calc(100% - 16px); min-height:calc(100vh - 238px) !important; min-height:calc(100dvh - 238px) !important; height:auto; margin:12px 8px 6px 8px !important; padding:24px 18px 22px 18px !important; display:flex; flex-direction:column; justify-content:space-between; border:2.5px solid #00B14F; border-radius:20px; background:#FFFFFF; box-shadow:0 6px 20px rgba(0, 177, 79, 0.14); }
+    body.henry-welcome-gate-active .henry-welcome-form { position:relative; z-index:2; max-width:none; width:calc(100% - 16px); min-height:calc(100vh - 238px) !important; min-height:calc(100dvh - 238px) !important; height:auto; margin:12px 8px 6px 8px !important; padding:24px 18px 22px 18px !important; display:flex; flex-direction:column; justify-content:space-between; border:2.5px solid #00B14F; border-radius:20px; background:#FFFFFF; box-shadow:0 6px 20px rgba(0, 177, 79, 0.10); }
     body.henry-welcome-gate-active .henry-welcome-profile-preview,
     body.henry-welcome-gate-active .henry-teaser-hint { display:none !important; }
     .henry-welcome-roles { display:flex; flex-wrap:nowrap; gap:3px; height:36px; padding:3px; margin:14px 0 12px; border:1px solid rgba(6,95,70,0.18); border-radius:999px; background:rgba(255,255,255,0.72); }
@@ -580,10 +580,10 @@
     .henry-welcome-roles .henry-welcome-role:hover:not(:disabled) { border-color:rgba(245,158,11,0.55); }
     .henry-welcome-roles .henry-welcome-role.is-selected { background:linear-gradient(135deg, #047857 0%, #00b14f 68%, #f59e0b 135%); border-color:rgba(254,243,199,0.65); color:#ffffff; box-shadow:0 10px 24px -6px rgba(0,177,79,0.38), 0 4px 12px -2px rgba(249,115,22,0.18); }
     .henry-welcome-role-cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; width:100%; max-width:100%; margin:0 0 16px 0; padding:0; box-sizing:border-box; }
-    .henry-welcome-role-card { height:78px !important; min-height:78px !important; width:100%; padding:12px 10px; border:2px solid #CBD5E1; border-radius:18px !important; background:#F8FAFC; color:#475569; font-size:19px !important; font-weight:700; line-height:78px; text-align:center; letter-spacing:1.2px !important; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; box-shadow:none; transition:all 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
-    .henry-welcome-role-card:active { transform:scale(0.97); }
-    .henry-welcome-role-card[data-welcome-role-card="parent"].is-selected { background:linear-gradient(135deg, #6EE7B7 0%, #34D399 100%); border:2px solid #10B981; color:#FFFFFF; font-weight:800; box-shadow:0 6px 14px rgba(52, 211, 153, 0.25); }
-    .henry-welcome-role-card.is-selected[data-welcome-role-card="student"] { background:linear-gradient(135deg, #FDBA74 0%, #FB923C 100%); border:2px solid #F97316; color:#FFFFFF; font-weight:800; box-shadow:0 6px 14px rgba(251, 146, 60, 0.25); }
+    .henry-welcome-role-card { height:78px !important; min-height:78px !important; width:100%; padding:12px 10px; border:1.5px solid #E2E8F0; border-radius:18px !important; background:#FAFAFA; color:#64748B; font-size:19px !important; font-weight:700; line-height:78px; text-align:center; letter-spacing:1.2px !important; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; box-shadow:none; transition:all 0.18s ease; }
+    .henry-welcome-role-card:active { transform:scale(0.98); }
+    .henry-welcome-role-card[data-welcome-role-card="parent"].is-selected { background:rgba(0, 177, 79, 0.12); border:2.5px solid #00B14F; color:#008A3E; font-weight:800; box-shadow:0 6px 16px rgba(0, 177, 79, 0.18); }
+    .henry-welcome-role-card.is-selected[data-welcome-role-card="student"] { background:linear-gradient(135deg, rgba(245, 179, 36, 0.16) 0%, rgba(245, 121, 33, 0.14) 100%); border:2.5px solid #F57921; color:#D95B00; font-weight:800; box-shadow:0 6px 16px rgba(245, 121, 33, 0.18); }
     .henry-welcome-profile-preview { margin:-2px 0 10px; padding:5px 10px; border:1px solid rgba(6,95,70,0.14); border-radius:999px; background:rgba(236,253,245,0.85); color:#065f46; font-size:12px; font-weight:700; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .henry-welcome-profile-preview[hidden] { display:none !important; }
     .henry-welcome-enter { width:100%; height:56px; min-height:56px; border-radius:16px; background:linear-gradient(135deg,#00A64A 0%,#00B14F 100%) !important; border:1px solid #00B14F !important; color:#FFFFFF !important; font-size:18px; font-weight:800; box-shadow:0 6px 18px rgba(177,79,0,.25); transition:box-shadow .45s ease, transform .45s ease, background-color .45s ease, opacity .45s ease; opacity:.55; }
@@ -817,7 +817,8 @@ body .order-module-row:hover:not(:disabled){border-color:var(--brand-main)!impor
 @media (max-width:768px){#client-mobile-dock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}body.client-unlocked #client-mobile-dock .pd-btn.active,body.unlocked #client-mobile-dock .pd-btn.active{background:var(--brand-main)!important;border-color:var(--brand-main)!important}body.clean-client-view .sidebar{background:linear-gradient(180deg,var(--brand-deep),var(--brand-main))!important}}
 /* Welcome Gate banner nguyen ban Flashcard + Enter #00b14f (override cuoi) */
 body .order-ready-card.henry-welcome-card .order-brand.henry-welcome-brand{position:relative!important;z-index:1!important;min-height:78px!important;width:100%!important;max-width:100%!important;margin:0!important;padding:16px 20px 26px!important;background:linear-gradient(135deg, #008A3D 0%, #00B14F 55%, #059669 100%) !important;border:0!important;border-radius:0!important;box-shadow:none!important}
-body .order-ready-card.henry-welcome-card .henry-welcome-enter,body .order-ready-card.henry-welcome-card .henry-welcome-enter:hover:not(:disabled),body .order-ready-card.henry-welcome-card .henry-welcome-enter.is-ready{width:100%!important;height:56px!important;min-height:56px!important;border-radius:16px!important;background:linear-gradient(135deg,#00A64A 0%,#00B14F 100%)!important;border-color:#00B14F!important;color:#FFFFFF!important;font-size:18px!important;font-weight:800!important}
+body .order-ready-card.henry-welcome-card .henry-welcome-enter,body .order-ready-card.henry-welcome-card .henry-welcome-enter:hover:not(:disabled),body .order-ready-card.henry-welcome-card .henry-welcome-enter.is-ready{width:100%!important;height:56px!important;min-height:56px!important;border-radius:16px!important;background:linear-gradient(135deg,#F57921 0%,#F5B324 100%)!important;border:0!important;color:#FFFFFF!important;font-size:18px!important;font-weight:700!important;box-shadow:0 6px 16px rgba(245, 121, 33, 0.25)!important}
+body .order-ready-card.henry-welcome-card .henry-welcome-form[data-welcome-role="parent"] .henry-welcome-enter,body .order-ready-card.henry-welcome-card .henry-welcome-form[data-welcome-role="parent"] .henry-welcome-enter:hover:not(:disabled),body .order-ready-card.henry-welcome-card .henry-welcome-form[data-welcome-role="parent"] .henry-welcome-enter.is-ready{background:#00B14F!important;border:0!important;box-shadow:0 6px 16px rgba(0, 177, 79, 0.25)!important}
 </style>
 <style id="smart-onboarding-css">
 #onboardingModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:#11182799;backdrop-filter:blur(3px)}
@@ -1563,8 +1564,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.51c</h2>
-    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51c" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.51d</h2>
+    <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51d" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -4316,7 +4317,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         ${showWelcomeGate ? "" : `
         `}
         ${welcomeGateActive ? "" : `<div class="order-ready-chips">${lockedChipsHtml}</div>`}
-        ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" novalidate>
+        ${welcomeGateActive ? `<form class="order-ready-form henry-welcome-form" id="orderUnlockForm" data-welcome-role="student" novalidate>
           <div class="henry-welcome-role-cards" role="group" aria-label="${isEn ? "Choose role" : "Chọn vai trò"}">
             <button type="button" class="henry-welcome-role-card is-selected" data-welcome-role-card="student" aria-pressed="true">STUDENT</button>
             <button type="button" class="henry-welcome-role-card" data-welcome-role-card="parent" aria-pressed="false">PARENT</button>
@@ -4421,6 +4422,8 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.querySelectorAll(".henry-welcome-role-card[data-welcome-role-card]").forEach((card) => {
         card.addEventListener("click", () => {
           welcomeGateRole = card.dataset.welcomeRoleCard === "parent" ? "parent" : "student";
+          const welcomeForm = document.getElementById("orderUnlockForm");
+          if (welcomeForm) welcomeForm.dataset.welcomeRole = welcomeGateRole;
           content.querySelectorAll(".henry-welcome-role-card[data-welcome-role-card]").forEach((item) => {
             var selected = item === card;
             item.classList.toggle("is-selected", selected);
@@ -6036,7 +6039,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51c</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51d</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7510,7 +7513,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51c</div>
+<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51d</div>
 <script>
 (function () {
   "use strict";
@@ -7554,7 +7557,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.51c.png";
+      link.download = "Henry-EduTech-QR-25.12.51d.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7563,7 +7566,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.51c.png";
+      link.download = "Henry-EduTech-QR-25.12.51d.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7574,7 +7577,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.51c-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.51d-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
