@@ -271,6 +271,15 @@
     .speaking-studio-build-actions { position:absolute; right:10px; bottom:6px; display:flex; align-items:center; gap:6px; }
     .speaking-studio-build { border:0; background:transparent; padding:0; font-size:10px; color:#94a3b8; line-height:1; cursor:pointer; }
     .speaking-studio-qr { background:#fff7ed; color:#ea580c; border:1px solid #fdba74; font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; cursor:pointer; }
+    .speaking-repeat-toggle { position:absolute; top:7px; right:10px; min-height:28px; padding:4px 11px; border:1px solid #F5B324; border-radius:999px; background:#fffdf6; color:#7c2d12; font-size:12px; font-weight:900; line-height:1; cursor:pointer; box-shadow:0 2px 6px rgba(124,45,18,.10); }
+    .speaking-repeat-toggle.is-running { border-color:#F5B324; background:#F57921; color:#fff; }
+    .speaking-repeat-panel { position:absolute; z-index:20; top:calc(100% + 6px); right:10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:min(340px,calc(100vw - 42px)); padding:9px; border:1px solid #F5B324; border-radius:12px; background:#fffdf7; box-shadow:0 12px 28px rgba(15,23,42,.18); }
+    .speaking-repeat-panel[hidden], .speaking-repeat-custom[hidden] { display:none; }
+    .speaking-repeat-panel button { min-height:32px; padding:5px 9px; border:1px solid #f5c45b; border-radius:999px; background:#fff7e5; color:#7c2d12; font-size:11px; font-weight:800; cursor:pointer; }
+    .speaking-repeat-panel button:hover { background:#ffedc2; }
+    .speaking-repeat-custom { display:flex; flex:1 0 100%; align-items:center; gap:6px; }
+    .speaking-repeat-custom input { width:78px; min-height:30px; padding:4px 7px; border:1px solid #e8c46b; border-radius:8px; color:#7c2d12; }
+    .speaking-repeat-message { flex:1 0 100%; margin:0; color:#9a3412; font-size:11px; }
     .build-qr-dialog { z-index:9999; width:min(300px,calc(100vw - 24px)); margin:auto; padding:18px; border:1px solid #f59e0b; border-radius:18px; background:linear-gradient(180deg,#ffffff 0%,#fffaf2 100%); color:#0f172a; box-shadow:0 24px 60px rgba(15,23,42,.28); text-align:center; }
     .build-qr-dialog::backdrop { background:rgba(15,23,42,.55); backdrop-filter:blur(3px); }
     .build-qr-dialog h2 { margin:0 0 12px; font-size:15px; color:#92400e; }
@@ -7016,7 +7025,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.07c</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.10</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -8523,6 +8532,223 @@ window.addEventListener('DOMContentLoaded', function() {
     }
   }
 });
+</script>
+<script>
+(function () {
+  "use strict";
+  var countdownInterval = null;
+  var playbackInterval = null;
+  var nextPlaybackTimeout = null;
+  var repeatDoc = null;
+  var endTime = 0;
+  var repeatRunning = false;
+  var playbackSeen = false;
+  var playbackWasActive = false;
+
+  function getSpeakingFrame() {
+    var frame = document.getElementById("moduleFrame");
+    var toggle = document.getElementById("speakingRepeatToggle");
+    return frame && toggle && /henry-dictation-app\.html/i.test(frame.getAttribute("src") || "") ? frame : null;
+  }
+
+  function getSpeakingDocument() {
+    var frame = getSpeakingFrame();
+    if (!frame) return null;
+    try { return frame.contentDocument || (frame.contentWindow && frame.contentWindow.document) || null; }
+    catch (error) { return null; }
+  }
+
+  function setMessage(message) {
+    var output = document.getElementById("speakingRepeatMessage");
+    if (output) output.textContent = message;
+  }
+
+  function formatTime(seconds) {
+    var minutes = Math.floor(seconds / 60);
+    var remainder = seconds % 60;
+    return String(minutes).padStart(2, "0") + ":" + String(remainder).padStart(2, "0");
+  }
+
+  function updateCountdown() {
+    var toggle = document.getElementById("speakingRepeatToggle");
+    if (!repeatRunning || !toggle) return;
+    var remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+    if (remaining <= 0) {
+      stopRepeat(true, true);
+      return;
+    }
+    toggle.textContent = "🔁 " + formatTime(remaining);
+    toggle.classList.add("is-running");
+    toggle.setAttribute("aria-label", "Dừng lặp lại sau " + formatTime(remaining) + " / Stop repeating in " + formatTime(remaining));
+    toggle.title = "🔁 " + formatTime(remaining);
+  }
+
+  function resetToggle() {
+    var toggle = document.getElementById("speakingRepeatToggle");
+    if (!toggle) return;
+    toggle.textContent = "🔁";
+    toggle.classList.remove("is-running");
+    toggle.setAttribute("aria-label", "Lặp lại bài Speaking");
+    toggle.title = "Lặp lại bài Speaking / Repeat Speaking";
+  }
+
+  function stopRepeat(stopAudio, closePanel) {
+    repeatRunning = false;
+    endTime = 0;
+    if (countdownInterval) window.clearInterval(countdownInterval);
+    if (playbackInterval) window.clearInterval(playbackInterval);
+    if (nextPlaybackTimeout) window.clearTimeout(nextPlaybackTimeout);
+    countdownInterval = playbackInterval = nextPlaybackTimeout = null;
+    if (stopAudio) {
+      var doc = repeatDoc || getSpeakingDocument();
+      var listenButton = doc && doc.getElementById("listenBtn");
+      if (doc && listenButton && doc.querySelector("#speakingText .speak-sentence.playing")) listenButton.click();
+    }
+    repeatDoc = null;
+    resetToggle();
+    if (closePanel) {
+      var panel = document.getElementById("speakingRepeatPanel");
+      var toggle = document.getElementById("speakingRepeatToggle");
+      if (panel) panel.hidden = true;
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function playSpeakingLesson() {
+    if (!repeatRunning) return;
+    var doc = getSpeakingDocument();
+    var listenButton = doc && doc.getElementById("listenBtn");
+    if (!doc || !listenButton) {
+      setMessage("Không thể truy cập Speaking / Speaking is unavailable.");
+      stopRepeat(false, true);
+      return;
+    }
+    var alreadyPlaying = !!doc.querySelector("#speakingText .speak-sentence.playing");
+    if (alreadyPlaying) listenButton.click();
+    if (alreadyPlaying) {
+      nextPlaybackTimeout = window.setTimeout(function () {
+        nextPlaybackTimeout = null;
+        if (repeatRunning) {
+          var currentDoc = getSpeakingDocument();
+          var currentButton = currentDoc && currentDoc.getElementById("listenBtn");
+          if (currentButton) currentButton.click();
+        }
+      }, 100);
+    } else {
+      listenButton.click();
+    }
+  }
+
+  function beginRepeat(minutes) {
+    var doc = getSpeakingDocument();
+    var lessonText = doc && doc.getElementById("speakingText");
+    var listenButton = doc && doc.getElementById("listenBtn");
+    if (!doc || !lessonText || !listenButton) {
+      setMessage("Speaking chưa sẵn sàng / Speaking is not ready.");
+      return;
+    }
+    if (!String(lessonText.textContent || "").trim()) {
+      setMessage("Chưa có bài Speaking để phát / No Speaking lesson is available.");
+      return;
+    }
+    stopRepeat(true, false);
+    repeatDoc = doc;
+    endTime = Date.now() + minutes * 60000;
+    repeatRunning = true;
+    playbackSeen = false;
+    playbackWasActive = false;
+    var panel = document.getElementById("speakingRepeatPanel");
+    var toggle = document.getElementById("speakingRepeatToggle");
+    if (panel) panel.hidden = true;
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+    setMessage("");
+    updateCountdown();
+    countdownInterval = window.setInterval(updateCountdown, 1000);
+    playbackInterval = window.setInterval(function () {
+      if (!repeatRunning) return;
+      var currentDoc = getSpeakingDocument();
+      if (!currentDoc) {
+        stopRepeat(false, true);
+        return;
+      }
+      var activeSentence = currentDoc.querySelector("#speakingText .speak-sentence.playing");
+      if (activeSentence) {
+        playbackSeen = true;
+        playbackWasActive = true;
+        if (nextPlaybackTimeout) {
+          window.clearTimeout(nextPlaybackTimeout);
+          nextPlaybackTimeout = null;
+        }
+      } else if (playbackSeen && playbackWasActive) {
+        playbackWasActive = false;
+        nextPlaybackTimeout = window.setTimeout(function () {
+          nextPlaybackTimeout = null;
+          if (repeatRunning) playSpeakingLesson();
+        }, 1200);
+      }
+    }, 100);
+    playSpeakingLesson();
+  }
+
+  function openPanel() {
+    var panel = document.getElementById("speakingRepeatPanel");
+    var toggle = document.getElementById("speakingRepeatToggle");
+    if (!panel || !toggle) return;
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) setMessage("");
+  }
+
+  document.addEventListener("click", function (event) {
+    var target = event.target && event.target.closest ? event.target : null;
+    if (!target) return;
+    if (target.id === "speakingRepeatToggle") {
+      openPanel();
+      return;
+    }
+    if (target.matches("[data-repeat-minutes]")) {
+      beginRepeat(Number(target.getAttribute("data-repeat-minutes")));
+      return;
+    }
+    if (target.id === "speakingRepeatCustom") {
+      var customForm = document.getElementById("speakingRepeatCustomForm");
+      if (customForm) customForm.hidden = false;
+      setMessage("");
+      var minutesInput = document.getElementById("speakingRepeatMinutes");
+      if (minutesInput) minutesInput.focus();
+      return;
+    }
+    if (target.id === "speakingRepeatStartCustom") {
+      var input = document.getElementById("speakingRepeatMinutes");
+      var minutes = input ? Number(input.value) : NaN;
+      var maxMinutes = Math.floor((8640000000000000 - Date.now()) / 60000);
+      if (!Number.isSafeInteger(minutes) || minutes < 1 || minutes > maxMinutes) {
+        setMessage("Nhập số phút nguyên lớn hơn 0 / Enter a positive whole number of minutes.");
+        if (input) input.focus();
+        return;
+      }
+      beginRepeat(minutes);
+      return;
+    }
+    if (target.id === "speakingRepeatStop") {
+      stopRepeat(true, true);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" || !event.target || event.target.id !== "speakingRepeatMinutes") return;
+    event.preventDefault();
+    var startButton = document.getElementById("speakingRepeatStartCustom");
+    if (startButton) startButton.click();
+  });
+
+  if ("MutationObserver" in window && document.body) {
+    var observer = new MutationObserver(function () {
+      if (repeatRunning && !getSpeakingFrame()) stopRepeat(true, true);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+})();
 </script>
 <script>
 (function () {
