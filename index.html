@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '27.12.16a';
+    window.henryUserInitiatedAudio = false;
+    const CURRENT_BUILD = '27.12.16b';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -4297,6 +4298,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       return henryWelcomeGreetingSentences(name, profileArg).join(" ");
     }
     function playWelcomeChime() {
+      if (!window.henryUserInitiatedAudio) return;
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
@@ -4320,6 +4322,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       } catch (e) {}
     }
     function henryVoiceReceptionist(name, profileArg) {
+      if (!window.henryUserInitiatedAudio) return;
       try {
         window.hasPlayedWelcomeGreeting = true;
         try { sessionStorage.setItem("henry_welcomed_once", "1"); } catch (e) {}
@@ -4972,7 +4975,9 @@ function henryWelcomeGreetingText(name, profileArg) {
             speak.type = "button";
             speak.className = "student-saved-speak";
             speak.textContent = "🔊";
-            speak.addEventListener("click", function () {
+            speak.addEventListener("click", function (event) {
+              if (!event.isTrusted) return;
+              window.henryUserInitiatedAudio = true;
               const phrase = String(item.text || item.body || item.title || "").trim();
               try {
                 if ("speechSynthesis" in window && phrase) {
@@ -5298,7 +5303,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.16a</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.16b</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -5485,19 +5490,8 @@ function henryWelcomeGreetingText(name, profileArg) {
       });
       content.querySelectorAll(".henry-welcome-role[data-welcome-role]").forEach((p) => { const on = p.dataset.welcomeRole === "name"; p.classList.toggle("is-selected", on); p.setAttribute("aria-pressed", String(on)); });
       syncWelcomeIdentity();
-      const runCheckinTransition = (name, profileArg, callback) => {
-        if (window.__henryCheckinTransitionRunning) return;
-        window.__henryCheckinTransitionRunning = true;
-        const launch = document.getElementById("orderReadyLaunch");
-        if (launch) launch.disabled = true;
-        content.querySelectorAll("button, input").forEach(function (control) { if (control !== launch) control.disabled = true; });
-        henryVoiceReceptionist(name, profileArg);
-        window.setTimeout(function () {
-          window.__henryCheckinTransitionRunning = false;
-          try { if (typeof callback === "function") callback(); } catch (e) {}
-        }, 1800);
-      };
-      const launchDirect = (file, speakWelcome) => {
+      const launchDirect = (file) => {
+        window.henryUserInitiatedAudio = false;
         if (lockedUnplaced) { try { henryGuideUnplacedToPlacement(); } catch (e) {} return; }
         if (file === "home") {
           const enteredName = getWelcomeEnteredName();
@@ -5519,8 +5513,7 @@ function henryWelcomeGreetingText(name, profileArg) {
             if (welcomeGateRole === "parent") renderMySpace();
             else renderHome();
           };
-          if (speakWelcome) runCheckinTransition(enteredName, getWelcomeProfile(), finishWelcome);
-          else finishWelcome();
+          finishWelcome();
           return;
         }
         const target = entries.find(e => e.file === file) || (file ? null : first);
@@ -5533,13 +5526,13 @@ function henryWelcomeGreetingText(name, profileArg) {
           document.body.classList.remove("henry-welcome-gate-active");
           openModule(target.file);
         };
-        if (speakWelcome) runCheckinTransition(enteredName, getWelcomeProfile(), finishModule);
-        else finishModule();
+        finishModule();
       };
       content.querySelectorAll("[data-order-open]").forEach(chip => {
-        bindInstantTap(chip, () => { if (!needsPassword) launchDirect(chip.dataset.orderOpen, true); });
+        bindInstantTap(chip, () => { if (!needsPassword) launchDirect(chip.dataset.orderOpen); });
       });
       if (form) form.addEventListener("submit", function handleWelcomeCheckin(event) {
+        window.henryUserInitiatedAudio = false;
         event.preventDefault();
         event.stopPropagation();
         if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
@@ -6997,14 +6990,6 @@ function henryWelcomeGreetingText(name, profileArg) {
       } catch (e) { /* ignore */ }
     }
 
-    function henryUnlockAudio() {
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC && !window.__henryAudioCtx) window.__henryAudioCtx = new AC();
-        if (window.__henryAudioCtx && window.__henryAudioCtx.state === "suspended") window.__henryAudioCtx.resume();
-      } catch (e) {}
-      try { if (window.speechSynthesis && window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) {}
-    }
     function bindInstantTap(el, handler) {
       if (!el || el.dataset && el.dataset.instantBound === "1") return;
       if (el.dataset) el.dataset.instantBound = "1";
@@ -7013,13 +6998,11 @@ function henryWelcomeGreetingText(name, profileArg) {
         const now = Date.now();
         if (now - firedAt < 450) return;
         firedAt = now;
-        henryUnlockAudio();
         try { handler(ev); } catch (e) { console.warn("Instant tap error:", e); }
       };
       el.addEventListener("pointerup", (ev) => { if (ev.pointerType === "touch" || ev.pointerType === "pen") { try { el.click(); } catch (e) {} fire(ev); } }, { passive: true });
       el.addEventListener("click", fire);
     }
-    ["pointerdown", "touchstart"].forEach(type => document.addEventListener(type, henryUnlockAudio, { passive: true, once: false }));
     function syncSpeakingBannerToolbar(frame) {
       if (!frame || !frame.contentDocument) return;
       const doc = frame.contentDocument;
@@ -7031,6 +7014,14 @@ function henryWelcomeGreetingText(name, profileArg) {
       const playbackControls = doc.querySelector(".controls-row");
       const workspaceCard = doc.querySelector("main > .card");
       const playbackButtons = playbackControls ? Array.from(playbackControls.querySelectorAll("#prevBtn, #listenBtn, #nextBtn, #scopeBtn, #recordBtn")) : [];
+      playbackButtons.forEach(function (button) {
+        if ((button.id === "listenBtn" || button.id === "recordBtn") && button.dataset.henryAudioGestureBound !== "1") {
+          button.dataset.henryAudioGestureBound = "1";
+          button.addEventListener("click", function (event) {
+            if (event.isTrusted) window.henryUserInitiatedAudio = true;
+          }, true);
+        }
+      });
       const addButton = doc.getElementById("addBtn");
       const topicSelect = doc.getElementById("lessonSelect");
       const counter = doc.getElementById("counterText");
@@ -7110,6 +7101,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       }
     }
     function openModule(file, allowUnplaced) {
+      window.henryUserInitiatedAudio = false;
       if (!allowUnplaced && typeof henryIsUnplacedClient === "function" && henryIsUnplacedClient()) { try { henryGuideUnplacedToPlacement(); } catch (e) {} return; }
       if (typeof henryClientGateNeeded === "function" && henryClientGateNeeded()) { renderHome(); return; }
       try { if (file) localStorage.setItem("henry_active_tab", file); } catch (e) {}
@@ -7151,7 +7143,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.16a</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.16b</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7904,7 +7896,11 @@ function henryWelcomeGreetingText(name, profileArg) {
       });
       if (dictSpeak) {
         dictSpeak.textContent = "🔊";
-        dictSpeak.addEventListener("click", function () { playMiniCardWord(); });
+        dictSpeak.addEventListener("click", function (event) {
+          if (!event.isTrusted) return;
+          window.henryUserInitiatedAudio = true;
+          playMiniCardWord();
+        });
       }
 
       function playBrowserEnglishFallback(word) {
@@ -7933,6 +7929,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         } catch (e) { return false; }
       }
       async function playMiniCardWord() {
+        if (!window.henryUserInitiatedAudio) return;
         if (!currentDictionaryEntry) { if (dictStatus) dictStatus.textContent = "Hãy tra một từ trước khi phát âm."; return; }
         var word = String(currentDictionaryEntry.word || "").trim();
         if (!word) return;
@@ -8889,6 +8886,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   async function buildFullLessonWav(doc, sentences, settings, generation, signal) {
+    if (!window.henryUserInitiatedAudio) return null;
     var AudioContextType = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextType) throw new Error("Trình duyệt không hỗ trợ giải mã audio / This browser cannot decode audio.");
     var audioContext = new AudioContextType();
@@ -9232,6 +9230,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   function beginRepeat(minutes) {
+    if (!window.henryUserInitiatedAudio) return;
     var doc = getSpeakingDocument();
     var lessonText = doc && doc.getElementById("speakingText");
     var listenButton = doc && doc.getElementById("listenBtn");
@@ -9360,6 +9359,11 @@ window.addEventListener('DOMContentLoaded', function() {
   document.addEventListener("click", function (event) {
     var target = event.target && event.target.closest ? event.target : null;
     if (!target) return;
+    var isRepeatStart = target.matches("[data-repeat-minutes]") || target.id === "speakingRepeatCustom" || target.id === "speakingRepeatStartCustom";
+    if (isRepeatStart) {
+      if (!event.isTrusted) return;
+      window.henryUserInitiatedAudio = true;
+    }
     if (target.matches("[data-repeat-minutes]")) {
       beginRepeat(Number(target.getAttribute("data-repeat-minutes")));
       return;
