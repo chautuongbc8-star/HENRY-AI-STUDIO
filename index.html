@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '27.12.02d';
+    const CURRENT_BUILD = '27.12.03';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -899,7 +899,14 @@ body.clean-client-view:not(.commander-mode) .client-module-bar .order-ready-chip
     body.clean-client-view:not(.commander-mode) .client-glassbar{display:flex!important;height:52px;min-height:52px;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(255,255,255,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;color:#064e3b;position:sticky;top:0;z-index:1200;flex:0 0 52px}
     .client-glassbar-left{display:flex;align-items:center;gap:10px;min-width:0}
     .client-glassbar-badge{height:30px!important;min-height:30px!important;line-height:30px!important;border-radius:999px!important;font-size:12px!important}
-    .client-glassbar-badge{display:inline-flex;align-items:center;min-height:22px;padding:3px 10px;border:1px solid #f59e0b;border-radius:999px;background:rgba(245,158,11,.14);color:#92400e;font-size:10px;font-weight:850;white-space:nowrap}
+    .client-glassbar-badge{display:inline-flex;align-items:center;max-width:96px;height:30px!important;min-height:30px!important;padding:0 10px;border:1px solid #f59e0b;border-radius:999px;background:rgba(245,158,11,.14);color:#92400e;font-size:12px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+    .client-glassbar-badge[hidden]{display:none!important}
+    .class-name-popover{position:fixed;z-index:1210;top:58px;right:18px;width:min(280px,calc(100vw - 24px));display:flex;align-items:center;gap:7px;padding:8px;border:1px solid #fbbf24;border-radius:12px;background:#ffffff;box-shadow:0 12px 28px rgba(15,23,42,.18)}
+    .class-name-popover[hidden]{display:none!important}
+    .class-name-input{min-width:0;flex:1;height:38px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:999px;color:#0f172a;background:#fff;font-size:12px;font-weight:750}
+    .class-name-input:focus{outline:3px solid rgba(245,158,11,.18);border-color:#f59e0b}
+    .class-name-save{height:38px;min-width:62px;padding:0 12px;border:1px solid #059669;border-radius:999px;background:#059669;color:#fff;font-size:12px;font-weight:850;white-space:nowrap}
+    @media(max-width:768px){.class-name-popover{top:58px!important;right:12px}.client-glassbar-badge{max-width:96px;padding:0 8px}.client-glassbar{gap:4px!important;padding-left:6px!important;padding-right:6px!important}.client-glassbar-left{gap:4px!important}.henry-student-back-btn{padding-left:7px!important;padding-right:7px!important}.client-glassbar-lang{padding-left:8px!important;padding-right:8px!important}}
     .client-glassbar-lang{flex:0 0 auto}
     body.clean-client-view:not(.commander-mode) .sidebar{display:flex!important;overflow-y:auto;scrollbar-width:none}
     body.clean-client-view:not(.commander-mode) .sidebar::-webkit-scrollbar{display:none}
@@ -1364,10 +1371,14 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 
     <div class="workspace">
       <header class="client-glassbar" id="clientGlassbar" hidden>
-        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><span class="client-glassbar-badge" id="clientGlassbarBadge"></span></div>
+        <div class="client-glassbar-left"><button type="button" id="henryStudentBackBtn" class="henry-student-back-btn" aria-label="Quay lại"><span class="lang-vi">↩ Thẻ Vào Nhà</span><span class="lang-en">↩ Back</span></button><button type="button" class="client-glassbar-badge" id="clientGlassbarBadge" title="Nhập tên lớp / khóa học (Enter class / course name)" aria-haspopup="dialog" aria-controls="classNamePopover">🎓 Tên lớp</button></div>
         <button type="button" id="elevenLabsPillClient" aria-haspopup="dialog" aria-controls="elevenLabsModal"><span>11Labs</span><span id="elevenLabsPillActiveClient" aria-hidden="true"></span></button>
         <button class="henry-language-toggle client-glassbar-lang" type="button" data-language-toggle>VI | EN</button>
       </header>
+      <div class="class-name-popover" id="classNamePopover" role="dialog" aria-label="Tên lớp / Khóa học" hidden>
+        <input class="class-name-input" id="classNameInput" type="text" maxlength="80" autocomplete="off" placeholder="Tên lớp / Khóa học / Nhóm... | Class / Course / Group...">
+        <button class="class-name-save" id="classNameSave" type="button"><span class="lang-vi">Lưu</span><span class="lang-en">Save</span></button>
+      </div>
       <header class="topbar">
         <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true" aria-controls="mainNav moduleNav"><span aria-hidden="true">☰</span><span class="lang-vi">Menu</span><span class="lang-en">Menu</span></button>
         <div class="breadcrumb">HENRY EDUTECH <span aria-hidden="true"> / </span><strong id="breadcrumbName">Tổng quan</strong></div>
@@ -2301,26 +2312,141 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
       } catch (e) {}
       return 0;
     }
+    function setupClassNamePopover() {
+      const badge = document.getElementById("clientGlassbarBadge");
+      const popover = document.getElementById("classNamePopover");
+      const input = document.getElementById("classNameInput");
+      const save = document.getElementById("classNameSave");
+      if (!badge || !popover || !input || !save || badge.dataset.classPopoverBound === "1") return;
+      badge.dataset.classPopoverBound = "1";
+      const closePopover = () => {
+        popover.hidden = true;
+        badge.setAttribute("aria-expanded", "false");
+      };
+      const openPopover = () => {
+        const current = String(badge.textContent || "").replace(/^🎓\s*/, "").trim();
+        input.value = current === "Lớp" || current === "Class" ? "" : current;
+        popover.hidden = false;
+        badge.setAttribute("aria-expanded", "true");
+        window.setTimeout(() => { try { input.focus({ preventScroll: true }); input.select(); } catch (e) { try { input.focus(); input.select(); } catch (e2) {} } }, 0);
+      };
+      badge.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (popover.hidden) openPopover(); else closePopover();
+      });
+      save.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const value = String(input.value || "").trim().slice(0, 80);
+        if (!value) { closePopover(); return; }
+        try { localStorage.setItem("henry_student_class_name", value); } catch (e) {}
+        try {
+          const raw = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null") || {};
+          const welcomeProfile = raw.welcomeProfile && typeof raw.welcomeProfile === "object" ? raw.welcomeProfile : {};
+          raw.className = value;
+          raw.welcomeProfile = { ...welcomeProfile, className: value };
+          sessionStorage.setItem("henry_unlocked_user", JSON.stringify(raw));
+        } catch (e) {}
+        try {
+          const current = henryReadActiveSession() || {};
+          const welcomeProfile = current.welcomeProfile && typeof current.welcomeProfile === "object" ? current.welcomeProfile : {};
+          henrySaveActiveSession({ className: value, welcomeProfile: { ...welcomeProfile, className: value } });
+        } catch (e) {}
+        try {
+          const profile = JSON.parse(localStorage.getItem("henry_profile") || "null") || {};
+          localStorage.setItem("henry_profile", JSON.stringify({ ...profile, className: value }));
+        } catch (e) {}
+        try {
+          if (window.HenryVault && HenryVault.set) {
+            HenryVault.set("session", "henry_student_class_name", value).catch(function () {});
+            HenryVault.set("session", "henry_profile", { ...((JSON.parse(localStorage.getItem("henry_profile") || "null")) || {}), className: value }).catch(function () {});
+            const sessionValue = henryReadActiveSession();
+            if (sessionValue) HenryVault.set("session", "henry_active_session", { ...sessionValue, className: value }).catch(function () {});
+          }
+        } catch (e) {}
+        badge.textContent = "🎓 " + value;
+        closePopover();
+        try { showToast(document.documentElement.lang === "en" ? "Class / course name saved." : "Đã lưu tên lớp / khóa học."); } catch (e) {}
+      });
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          save.click();
+        } else if (event.key === "Escape") {
+          closePopover();
+        }
+      });
+      document.addEventListener("pointerdown", (event) => {
+        if (!popover.hidden && !popover.contains(event.target) && event.target !== badge) closePopover();
+      });
+    }
     function syncClientGlassbar(state) {
       const bar = document.getElementById("clientGlassbar");
       if (!bar) return;
       const isEn = document.documentElement.lang === "en";
       const external = state.mode !== "commander";
-      /* Top bar chi gom 3 phan can doi: nut Back / The Vao Nha | vien thuoc lop (welcomeClass) | toggle VI|EN.
-         Khong con phan tu Hello nao nam giua nut Back va badge. */
       let welcomeClass = "";
       try {
+        welcomeClass = String(localStorage.getItem("henry_student_class_name") || "").trim();
+      } catch (e) {}
+      try {
+        if (!welcomeClass) welcomeClass = String(localStorage.getItem("henry_profile") ? JSON.parse(localStorage.getItem("henry_profile")).className : "").trim();
+      } catch (e) {}
+      try {
+        if (!welcomeClass) {
+          const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null");
+          const prof = (rec && rec.welcomeProfile && typeof rec.welcomeProfile === "object") ? rec.welcomeProfile : {};
+          welcomeClass = String(prof.className || (rec && rec.className) || "").trim();
+        }
+      } catch (e) {}
+      try {
+        if (!welcomeClass) {
+          const sess = henryReadActiveSession();
+          const sp = (sess && sess.welcomeProfile && typeof sess.welcomeProfile === "object") ? sess.welcomeProfile : {};
+          welcomeClass = String(sp.className || (sess && sess.className) || "").trim();
+        }
+      } catch (e) {}
+      try {
+        if (!welcomeClass && state && state.programTitle) welcomeClass = String(state.programTitle).trim();
+      } catch (e) {}
+      try {
+        if (!welcomeClass) {
+          const params = new URLSearchParams(location.search || "");
+          welcomeClass = String(params.get("class") || params.get("course") || params.get("group") || "").trim();
+        }
+      } catch (e) {}
+      try {
+        if (!welcomeClass) {
         const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null");
         const prof = (rec && rec.welcomeProfile && typeof rec.welcomeProfile === "object") ? rec.welcomeProfile : {};
-        welcomeClass = String(prof.className || (rec && rec.className) || "").trim();
-        if (!welcomeClass) { const sess = henryReadActiveSession(); const sp = (sess && sess.welcomeProfile && typeof sess.welcomeProfile === "object") ? sess.welcomeProfile : {}; welcomeClass = String(sp.className || (sess && sess.className) || "").trim(); }
+          welcomeClass = String(prof.className || (rec && rec.className) || "").trim();
+        }
       } catch (e) {}
       const badgeEl = document.getElementById("clientGlassbarBadge");
       bar.hidden = !external;
-      const classBadgeText = external && welcomeClass ? "🎓 " + welcomeClass : "";
+      const classBadgeText = external ? (welcomeClass ? "🎓 " + welcomeClass : "🎓 " + (isEn ? "Class" : "Lớp")) : "";
       if (badgeEl) badgeEl.textContent = classBadgeText;
-      if (badgeEl) badgeEl.hidden = !classBadgeText;
+      if (badgeEl) badgeEl.hidden = !external;
+      if (badgeEl) badgeEl.title = "Nhập tên lớp / khóa học (Enter class / course name)";
+      if (window.HenryVault && HenryVault.get) {
+        Promise.all([
+          HenryVault.get("session", "henry_student_class_name").catch(function () { return null; }),
+          HenryVault.get("session", "henry_profile").catch(function () { return null; }),
+          HenryVault.get("session", "henry_active_session").catch(function () { return null; })
+        ]).then(function (values) {
+          if (!external) return;
+          const vaultClass = String(values[0] || "").trim();
+          const vaultProfile = values[1] && typeof values[1] === "object" ? values[1] : {};
+          const vaultSession = values[2] && typeof values[2] === "object" ? values[2] : {};
+          const vaultSessionProfile = vaultSession.welcomeProfile && typeof vaultSession.welcomeProfile === "object" ? vaultSession.welcomeProfile : {};
+          const resolved = vaultClass || String(vaultProfile.className || "").trim() || String(vaultSessionProfile.className || vaultSession.className || "").trim() || String(state.programTitle || "").trim();
+          if (resolved) {
+            try { localStorage.setItem("henry_student_class_name", resolved); } catch (e) {}
+            badgeEl.textContent = "🎓 " + resolved;
+          }
+        }).catch(function () {});
+      }
       try { henrySyncClientStars(0); } catch (e) {}
+      setupClassNamePopover();
     }
     window.addEventListener("storage", (event) => {
       try {
@@ -4331,7 +4457,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.02d</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.03</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -6095,7 +6221,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.02d</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.03</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7443,7 +7569,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         });
       }
       /* Silent mirror: localStorage session/notes -> IndexedDB (initial + storage/focus). */
-      var SESSION_KEYS = ["henry_active_session", "henry_bespoke_mode", "henry_bespoke_client_name", "henry_bespoke_recipient_name", "henry_bespoke_program_title", "henry_bespoke_mods", "henry_bespoke_units", "henry_bespoke_custom_units", "henry_bespoke_exp", "henry_bespoke_tier", "henry_bespoke_code", "henry_bespoke_config", "henry_commander_admin", "henry_ui_lang", "henry_ui_theme", "henry_commander_pin", "henry_commander_recovery_code", "henry_device_id", "henry_device_bind", "henry_users_db", "henry_member_stories", "henry_recall_tickets", "henry_recall_seen_count", "henry_student_stars", "henry_submissions_db"];
+      var SESSION_KEYS = ["henry_active_session", "henry_student_class_name", "henry_bespoke_mode", "henry_bespoke_client_name", "henry_bespoke_recipient_name", "henry_bespoke_program_title", "henry_bespoke_mods", "henry_bespoke_units", "henry_bespoke_custom_units", "henry_bespoke_exp", "henry_bespoke_tier", "henry_bespoke_code", "henry_bespoke_config", "henry_commander_admin", "henry_ui_lang", "henry_ui_theme", "henry_commander_pin", "henry_commander_recovery_code", "henry_device_id", "henry_device_bind", "henry_users_db", "henry_member_stories", "henry_recall_tickets", "henry_recall_seen_count", "henry_student_stars", "henry_submissions_db"];
       var NOTE_KEYS = ["henry_personal_note", "henry_personal_notes_list", "henry_bespoke_note"];
       function mirrorKey(storageName, keys) {
         var jobs = [];
@@ -7607,7 +7733,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-27.12.02c.png";
+      link.download = "Henry-EduTech-QR-27.12.03.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7616,7 +7742,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-27.12.02c.png";
+      link.download = "Henry-EduTech-QR-27.12.03.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7627,7 +7753,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 27.12.02c-" + CURRENT_BUILD;
+  var cacheVersion = "Build 27.12.03-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
