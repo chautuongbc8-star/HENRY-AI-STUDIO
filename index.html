@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '27.12.05b';
+    const CURRENT_BUILD = '27.12.06';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1309,6 +1309,23 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     #studentMySpaceOverlay[data-my-color="gold"] .student-my-space-head,#studentMySpaceOverlay[data-my-color="gold"] .student-my-space-tab[aria-selected="true"]{background:#f5b324;border-color:#f5b324;color:#3f2a12}
     #studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-card{border-color:rgba(0,177,79,.72)}
     #studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-head,#studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-tab[aria-selected="true"]{background:#00b14f;border-color:#00b14f}
+    #studentSmartSavePicker{position:fixed;z-index:2147483200!important;pointer-events:auto!important;width:min(360px,calc(100vw - 24px));padding:10px;border:1.5px solid rgba(245,121,33,.62);border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 16px 42px rgba(15,23,42,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    #studentSmartSavePicker[hidden]{display:none!important}
+    .student-smart-save-title{margin:0 0 8px;color:#334155;font-size:12.5px;font-weight:900;text-align:center}
+    .student-smart-save-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .student-smart-save-option{min-height:38px;padding:6px 4px;border:1.5px solid; border-radius:10px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+    .student-smart-save-option.school{border-color:#f57921;background:#fff7ed;color:#9a4a16}
+    .student-smart-save-option.store{border-color:#f5b324;background:#fffbeb;color:#92400e}
+    .student-smart-save-option.note{border-color:#00b14f;background:#ecfdf5;color:#047857}
+    .student-saved-list{display:grid;gap:8px;margin:0 0 12px}
+    .student-saved-card{padding:10px 11px;border:1.5px solid rgba(245,121,33,.32);border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 5px 14px rgba(15,23,42,.05)}
+    .student-saved-card.store{border-color:rgba(245,179,36,.55)}
+    .student-saved-card h4{margin:0 0 5px;color:#334155;font-size:11.5px}
+    .student-saved-card p{margin:0 0 8px;color:#475569;font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .student-saved-actions{display:flex;justify-content:flex-end;gap:6px}
+    .student-saved-actions button{min-height:32px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:999px;background:#ffffff;color:#475569;font:inherit;font-size:11.5px;font-weight:850}
+    .student-saved-actions .student-saved-speak{border-color:#00b14f;color:#047857}
+    .student-saved-actions .student-saved-delete{border-color:#fecaca;color:#be123c}
     @media(max-width:768px){#studentMySpaceOverlay{top:52px!important;right:0!important;bottom:62px!important;left:0!important;padding:6px 8px 8px!important}}
     @media(max-width:620px){.student-my-space-shell{padding:10px}.student-my-space-card{max-height:calc(100dvh - 20px);border-radius:18px}.student-my-space-head{padding:10px}.student-my-space-headtop{grid-template-columns:auto 1fr 34px}.student-my-space-title{font-size:17px}.student-my-space-body{padding:10px}.student-school-profile{grid-template-columns:1fr}.student-my-space-empty{min-height:170px;padding:18px}}
 
@@ -1693,6 +1710,68 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
           req.onerror = function () { resolve([]); };
         });
       };
+
+      window.attachStudentSmartSaveToIframe = function (frame) {
+        if (!frame || !frame.contentDocument) return;
+        try {
+          if (/^commander/i.test(String(frame.getAttribute("src") || ""))) return;
+        } catch (e) {}
+        let role = "";
+        try { role = String(JSON.parse(localStorage.getItem("henry_active_session") || "null")?.role || "").toLowerCase(); } catch (e) {}
+        if (!role) {
+          try { role = String(JSON.parse(localStorage.getItem("henry_profile") || "null")?.role || "").toLowerCase(); } catch (e) {}
+        }
+        if (role !== "student") return;
+        const doc = frame.contentDocument;
+        const selectors = "#saveProgressBtn,#saveAdminCardBtn,#saveLessonBtn,#generateBtn";
+        doc.querySelectorAll(selectors).forEach(function (button) {
+          if (button.__henryStudentSmartSaveBound) return;
+          button.__henryStudentSmartSaveBound = true;
+          button.addEventListener("click", function (event) {
+            let source = "Flashcard";
+            let text = "";
+            const id = String(button.id || "");
+            if (id === "saveLessonBtn" || id === "generateBtn") {
+              source = doc.getElementById("speakingText") || doc.getElementById("listeningQuiz") ? "Speaking" : "Listening";
+              const speaking = doc.getElementById("speakingText");
+              const listening = doc.getElementById("listeningQuiz");
+              text = String((speaking && speaking.textContent) || (listening && listening.textContent) || "").trim();
+            } else {
+              const activeCard = doc.querySelector(".henry-flashcard, .flashcard, .card, [class*=flash]");
+              text = String(activeCard && activeCard.textContent || doc.body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 4000);
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            window.openStudentSmartSavePicker({
+              source: source,
+              title: source,
+              text: text.slice(0, 4000)
+            }, button);
+          }, true);
+        });
+      };
+
+      try {
+        document.querySelectorAll("iframe").forEach(function (frame) {
+          frame.addEventListener("load", function () { window.attachStudentSmartSaveToIframe(frame); });
+          window.attachStudentSmartSaveToIframe(frame);
+        });
+        new MutationObserver(function (mutations) {
+          mutations.forEach(function (mutation) {
+            mutation.addedNodes.forEach(function (node) {
+              if (!node || node.nodeType !== 1) return;
+              if (String(node.tagName).toLowerCase() === "iframe") {
+                node.addEventListener("load", function () { window.attachStudentSmartSaveToIframe(node); });
+                window.attachStudentSmartSaveToIframe(node);
+              }
+              node.querySelectorAll && node.querySelectorAll("iframe").forEach(function (frame) {
+                frame.addEventListener("load", function () { window.attachStudentSmartSaveToIframe(frame); });
+                window.attachStudentSmartSaveToIframe(frame);
+              });
+            });
+          });
+        }).observe(document.documentElement, { childList: true, subtree: true });
+      } catch (e) {}
       const renderAudioVault = async () => {
         if (!vaultList) return;
         vaultList.innerHTML = '<p class="elevenlabs-vault-empty">Đang tải kho âm thanh...</p>';
@@ -4509,6 +4588,88 @@ function henryWelcomeGreetingText(name, profileArg) {
       }
       try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
     }
+    window.henryReadStudentSavedItems = function (destination) {
+      const key = destination === "store" ? "henry_student_mystore_items" : "henry_student_myschool_items";
+      try {
+        const raw = localStorage.getItem(key);
+        const list = JSON.parse(raw || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    };
+
+    window.henrySaveStudentItem = function (destination, item) {
+      const isStore = destination === "store";
+      const key = isStore ? "henry_student_mystore_items" : "henry_student_myschool_items";
+      const list = window.henryReadStudentSavedItems(destination);
+      const record = Object.assign({
+        id: "student-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+        source: "Note",
+        title: "",
+        text: "",
+        createdAt: new Date().toISOString()
+      }, item || {});
+      list.unshift(record);
+      const safe = list.slice(0, 200);
+      try { localStorage.setItem(key, JSON.stringify(safe)); } catch (e) {}
+      try {
+        if (window.HenryVault && HenryVault.set) HenryVault.set("session", key, safe).catch(function () {});
+      } catch (e) {}
+      try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? ("Saved to MY " + (isStore ? "STORE" : "SCHOOL") + "!") : ("Đã lưu vào MY " + (isStore ? "STORE" : "SCHOOL") + "!")); } catch (e) {}
+      if (document.getElementById("studentMySpaceOverlay")) {
+        try { window.renderStudentMySpaceSavedItems(); } catch (e) {}
+      }
+      return record;
+    };
+
+    window.henryDeleteStudentItem = function (destination, id) {
+      const key = destination === "store" ? "henry_student_mystore_items" : "henry_student_myschool_items";
+      const next = window.henryReadStudentSavedItems(destination).filter(function (item) {
+        return String(item && item.id) !== String(id);
+      });
+      try { localStorage.setItem(key, JSON.stringify(next)); } catch (e) {}
+      try {
+        if (window.HenryVault && HenryVault.set) HenryVault.set("session", key, next).catch(function () {});
+      } catch (e) {}
+      try { window.renderStudentMySpaceSavedItems(); } catch (e) {}
+    };
+
+    window.openStudentSmartSavePicker = function (payload, anchor) {
+      if (!payload || typeof payload !== "object") return;
+      let picker = document.getElementById("studentSmartSavePicker");
+      if (!picker) {
+        picker = document.createElement("div");
+        picker.id = "studentSmartSavePicker";
+        picker.setAttribute("role", "dialog");
+        picker.setAttribute("aria-label", "Save destination");
+        document.body.appendChild(picker);
+      }
+      const isEn = document.documentElement.lang === "en";
+      picker.innerHTML = `<p class="student-smart-save-title">${isEn ? "Save to:" : "Lưu vào đâu?"}</p><div class="student-smart-save-options">
+        <button type="button" class="student-smart-save-option school" data-smart-save="school">MY SCHOOL</button>
+        <button type="button" class="student-smart-save-option store" data-smart-save="store">MY STORE</button>
+        <button type="button" class="student-smart-save-option note" data-smart-save="note">Note</button>
+      </div>`;
+      picker.hidden = false;
+      const rect = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
+      const pickerWidth = Math.min(360, window.innerWidth - 24);
+      picker.style.left = Math.max(12, Math.min(window.innerWidth - pickerWidth - 12, rect ? rect.left : window.innerWidth - pickerWidth - 12)) + "px";
+      picker.style.bottom = rect ? Math.max(12, window.innerHeight - rect.top + 8) + "px" : "78px";
+      picker.style.top = "auto";
+      picker.querySelectorAll("[data-smart-save]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const destination = button.getAttribute("data-smart-save");
+          picker.hidden = true;
+          if (destination === "school") {
+            window.henrySaveStudentItem("school", payload);
+          } else if (destination === "store") {
+            window.henrySaveStudentItem("store", payload);
+          } else if (typeof payload.noteCallback === "function") {
+            payload.noteCallback();
+          }
+        }, { once: true });
+      });
+    };
+
     window.closeStudentMySpace = function () {
       const overlay = document.getElementById("studentMySpaceOverlay");
       if (overlay) {
@@ -4516,6 +4677,59 @@ function henryWelcomeGreetingText(name, profileArg) {
         overlay.style.display = "none";
         overlay.setAttribute("aria-hidden", "true");
       }
+    };
+
+    window.renderStudentMySpaceSavedItems = function () {
+      const isEn = document.documentElement.lang === "en";
+      const renderList = (containerId, destination) => {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const list = window.henryReadStudentSavedItems(destination);
+        container.innerHTML = "";
+        const panel = container.closest(".student-my-space-panel");
+        const empty = panel ? panel.querySelector(".student-my-space-empty") : null;
+        if (empty) empty.style.display = list.length ? "none" : "grid";
+        list.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "student-saved-card" + (destination === "store" ? " store" : "");
+          const heading = document.createElement("h4");
+          heading.textContent = String(item.source || "Note");
+          const text = document.createElement("p");
+          text.textContent = String(item.text || item.body || item.title || "");
+          const actions = document.createElement("div");
+          actions.className = "student-saved-actions";
+          if (String(item.text || item.body || "").trim()) {
+            const speak = document.createElement("button");
+            speak.type = "button";
+            speak.className = "student-saved-speak";
+            speak.textContent = "🔊";
+            speak.addEventListener("click", function () {
+              const phrase = String(item.text || item.body || item.title || "").trim();
+              try {
+                if ("speechSynthesis" in window && phrase) {
+                  speechSynthesis.cancel();
+                  speechSynthesis.speak(new SpeechSynthesisUtterance(phrase));
+                }
+              } catch (e) {}
+            });
+            actions.appendChild(speak);
+          }
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "student-saved-delete";
+          del.textContent = isEn ? "Delete" : "Xóa";
+          del.addEventListener("click", function () {
+            window.henryDeleteStudentItem(destination, item.id);
+          });
+          actions.appendChild(del);
+          card.appendChild(heading);
+          card.appendChild(text);
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      };
+      renderList("studentSchoolSavedList", "school");
+      renderList("studentStoreSavedList", "store");
     };
 
     window.openStudentMySpace = function () {
@@ -4615,6 +4829,7 @@ function henryWelcomeGreetingText(name, profileArg) {
                 <div class="student-profile-cell"><span class="student-profile-label"><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></span><b class="student-profile-value">${escapeText(studentName)}</b></div>
                 <div class="student-profile-cell"><span class="student-profile-label"><span class="lang-vi">Lớp / Khóa học</span><span class="lang-en">Class / Course</span></span><b class="student-profile-value">${escapeText(className)}</b></div>
               </div>
+              <div class="student-saved-list" id="studentSchoolSavedList"></div>
               <div class="student-my-space-empty">
                 <div class="student-my-space-empty-inner">
                   <div class="student-my-space-empty-icon" aria-hidden="true">◇</div>
@@ -4624,6 +4839,7 @@ function henryWelcomeGreetingText(name, profileArg) {
               </div>
             </section>
             <section class="student-my-space-panel" id="studentStorePanelIndependent" role="tabpanel" aria-labelledby="studentStoreTabIndependent" hidden>
+              <div class="student-saved-list" id="studentStoreSavedList"></div>
               <div class="student-my-space-empty">
                 <div class="student-my-space-empty-inner">
                   <div class="student-my-space-empty-icon" aria-hidden="true">◇</div>
@@ -4733,6 +4949,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       if (schoolTab) schoolTab.addEventListener("click", function () { selectTab(true); });
       if (storeTab) storeTab.addEventListener("click", function () { selectTab(false); });
       selectTab(true);
+      try { window.renderStudentMySpaceSavedItems(); } catch (e) {}
       overlay.classList.add("is-open");
       overlay.style.display = "flex";
       overlay.setAttribute("aria-hidden", "false");
@@ -4812,7 +5029,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.05b</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.06</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -6576,7 +6793,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.05b</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.06</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7725,21 +7942,31 @@ function henryWelcomeGreetingText(name, profileArg) {
       if (saveBtn) {
         saveBtn.addEventListener("click", function () {
           if (!((titleEl && titleEl.value.trim()) || (bodyEl && bodyEl.value.trim()))) { try { if (bodyEl) bodyEl.focus(); } catch (e) {} return; }
-          var nowIso = new Date().toISOString();
-          var rec = {
+          var savePayload = {
+            source: "Note",
             title: titleEl ? titleEl.value.slice(0, 120) : "",
-            body: bodyEl ? bodyEl.value.slice(0, 4000) : "",
-            updatedAt: nowIso
+            text: bodyEl ? bodyEl.value.slice(0, 4000) : "",
+            noteCallback: function () {
+              var nowIso = new Date().toISOString();
+              var rec = {
+                title: titleEl ? titleEl.value.slice(0, 120) : "",
+                body: bodyEl ? bodyEl.value.slice(0, 4000) : "",
+                updatedAt: nowIso
+              };
+              var list = loadNotesList();
+              var idx = editingNoteId ? list.findIndex(function (x) { return String(x.id) === String(editingNoteId); }) : -1;
+              var item;
+              if (idx >= 0) { item = { id: list[idx].id, title: rec.title, body: rec.body, createdAt: list[idx].createdAt || nowIso, updatedAt: nowIso }; list[idx] = item; }
+              else { item = { id: "note-" + Date.now(), title: rec.title, body: rec.body, createdAt: nowIso, updatedAt: nowIso }; list.unshift(item); }
+              editingNoteId = "";
+              saveNotesList(list, rec);
+              renderNotesList();
+              try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note saved." : "Đã lưu ghi chú."); } catch (e) {}
+            }
           };
-          var list = loadNotesList();
-          var idx = editingNoteId ? list.findIndex(function (x) { return String(x.id) === String(editingNoteId); }) : -1;
-          var item;
-          if (idx >= 0) { item = { id: list[idx].id, title: rec.title, body: rec.body, createdAt: list[idx].createdAt || nowIso, updatedAt: nowIso }; list[idx] = item; }
-          else { item = { id: "note-" + Date.now(), title: rec.title, body: rec.body, createdAt: nowIso, updatedAt: nowIso }; list.unshift(item); }
-          editingNoteId = "";
-          saveNotesList(list, rec);
-          renderNotesList();
-          try { if (typeof showToast === "function") showToast(document.documentElement.lang === "en" ? "Note saved." : "Đã lưu ghi chú."); } catch (e) {}
+          try {
+            if (window.openStudentSmartSavePicker) window.openStudentSmartSavePicker(savePayload, saveBtn);
+          } catch (e) {}
         });
       }
       if (clearBtn) {
@@ -8040,7 +8267,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-27.12.05b.png";
+      link.download = "Henry-EduTech-QR-27.12.06.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -8049,7 +8276,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-27.12.05b.png";
+      link.download = "Henry-EduTech-QR-27.12.06.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -8060,7 +8287,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 27.12.05b-" + CURRENT_BUILD;
+  var cacheVersion = "Build 27.12.06-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
