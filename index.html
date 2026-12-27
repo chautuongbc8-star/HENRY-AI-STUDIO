@@ -272,7 +272,8 @@
     .speaking-banner-topic-slot { grid-row:1; grid-column:2; min-width:0; display:flex; justify-content:center; }
     .speaking-banner-counter-slot { grid-row:2; grid-column:1 / 3; min-width:0; display:flex; justify-content:center; }
     .speaking-banner-add-slot #addBtn { display:inline-flex; align-items:center; justify-content:center; min-width:88px; min-height:36px; padding:0 13px; border:1px solid #F57921; border-radius:999px; background:#fffaf4; color:#D96210; font-size:12px; font-weight:900; white-space:nowrap; cursor:pointer; touch-action:manipulation; }
-    .speaking-banner-topic-slot #lessonSelect { width:min(100%,320px); min-width:0; height:36px; padding:0 12px; border:1px solid #e8c19c; border-radius:999px; background:#fff; color:#7c2d12; font-size:12px; font-weight:800; text-align:center; text-overflow:ellipsis; }
+    .speaking-banner-topic-slot #lessonSelect { width:min(100%,320px); min-width:0; height:36px; padding:0 12px; border:1px solid #e8c19c; border-radius:999px; appearance:none; -webkit-appearance:none; -moz-appearance:none; background:#fff; background-image:none; color:#7c2d12; font-size:12px; font-weight:800; text-align:center; text-align-last:center; text-overflow:ellipsis; }
+    .speaking-banner-topic-slot #lessonSelect::-ms-expand { display:none; }
     .speaking-banner-counter-slot #counterText { display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:3px 12px; border:1px solid #b8e3c9; border-radius:999px; background:#E6F7EE; color:#008A3E; font-size:12px; font-weight:900; white-space:nowrap; }
     .speaking-banner-add-slot #addBtn, .speaking-banner-topic-slot #lessonSelect, .speaking-repeat-toggle { position:relative; z-index:60; pointer-events:auto!important; touch-action:manipulation; cursor:pointer; }
     .speaking-studio-build-actions { grid-row:2; grid-column:3; justify-self:end; display:flex; align-items:center; gap:6px; white-space:nowrap; }
@@ -7025,25 +7026,34 @@ function henryWelcomeGreetingText(name, profileArg) {
         console.warn("Speaking text was not found for Banner counter synchronization.");
         return;
       }
-      function updateBannerCounter() {
-        const sentences = Array.from(speakingText.querySelectorAll(".speak-sentence[data-i]"));
-        const current = speakingText.querySelector(".speak-sentence.current") || speakingText.querySelector(".speak-sentence.playing");
-        const currentIndex = current ? Number(current.getAttribute("data-i")) : 0;
-        const safeIndex = Number.isInteger(currentIndex) && currentIndex >= 0 ? Math.min(currentIndex, sentences.length - 1) : 0;
-        const value = sentences.length ? (safeIndex + 1) + "/" + sentences.length : "0/0";
-        if (counter.textContent !== value) counter.textContent = value;
-      }
-      updateBannerCounter();
+      window.syncBannerCounter = function () {
+        const activeFrame = document.getElementById("moduleFrame");
+        const bannerCounter = document.getElementById("counterText");
+        if (!bannerCounter) return;
+        if (!activeFrame || !/henry-dictation-app\.html/i.test(activeFrame.getAttribute("src") || "")) {
+          bannerCounter.textContent = "0/0";
+          return;
+        }
+        try {
+          const state = activeFrame.contentWindow.eval("({index:si,count:(lesson()&&Array.isArray(lesson().sentences))?lesson().sentences.length:0})");
+          const count = Number.isInteger(state.count) && state.count > 0 ? state.count : 0;
+          const index = Number.isInteger(state.index) && state.index >= 0 ? state.index : 0;
+          bannerCounter.textContent = count ? (Math.min(index, count - 1) + 1) + "/" + count : "0/0";
+        } catch (error) {
+          console.warn("Unable to read Speaking state for Banner counter synchronization.", error);
+        }
+      };
+      window.syncBannerCounter();
       if (typeof MutationObserver === "function") {
-        const counterObserver = new MutationObserver(updateBannerCounter);
+        const counterObserver = new MutationObserver(window.syncBannerCounter);
         counterObserver.observe(speakingText, { attributes: true, attributeFilter: ["class"], childList: true, subtree: true });
-        counterObserver.observe(topicSelect, { childList: true, subtree: true });
+        counterObserver.observe(counter, { characterData: true, childList: true, subtree: true });
         window.__henrySpeakingBannerCounterObserver = counterObserver;
       }
-      topicSelect.addEventListener("change", updateBannerCounter);
-      addButton.addEventListener("click", updateBannerCounter);
+      topicSelect.addEventListener("change", window.syncBannerCounter);
+      addButton.addEventListener("click", window.syncBannerCounter);
       doc.addEventListener("click", function (event) {
-        if (event.target && event.target.closest && event.target.closest("#prevBtn, #nextBtn, #generateBtn, #deleteLessonBtn")) updateBannerCounter();
+        if (event.target && event.target.closest && event.target.closest("#prevBtn, #nextBtn, #generateBtn, #deleteLessonBtn")) window.syncBannerCounter();
       });
     }
     function openModule(file) {
@@ -7088,7 +7098,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.11a</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.11b</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
