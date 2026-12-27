@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '27.12.07a';
+    const CURRENT_BUILD = '27.12.07b';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1166,14 +1166,14 @@ body.henry-welcome-gate-active #henryNoteFab{display:none!important}
 body.henry-welcome-gate-active #henryNoteDrawer{display:none!important}
 body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gate-active.client-unlocked .content,body.henry-welcome-gate-active.unlocked .content{padding-bottom:24px!important}
 #henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);max-height:calc(100dvh - 158px);overflow-y:auto;padding-left:16px;padding-right:16px;cursor:move;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
-#henryNoteDrawer.henry-note-dragging{cursor:grabbing}
+#henryNoteDrawer.note-dragging{transition:none!important;will-change:left,top;cursor:grabbing}
 #henryNoteDrawer button,#henryNoteDrawer input,#henryNoteDrawer textarea,#henryNoteDrawer a,#henryNoteDrawer [data-no-drag]{cursor:auto}
 .henry-space-note{margin:0 0 8px;font-size:12px;line-height:1.55;color:#475569}
 .henry-note-head{display:grid;max-width:330px;margin:0 auto 10px auto;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:8px}
 .henry-note-drag-handle{height:22px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
 .henry-note-drag-handle::before{content:"";width:44px;height:4px;border-radius:99px;background:rgba(15,23,42,.22)}
 .henry-note-head{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-#henryNoteDrawer.henry-note-dragging .henry-note-drag-handle,#henryNoteDrawer.henry-note-dragging .henry-note-head{cursor:grabbing}
+#henryNoteDrawer.note-dragging .henry-note-drag-handle,#henryNoteDrawer.note-dragging .henry-note-head{cursor:grabbing}
 .henry-note-head .henry-note-title{margin:0;font-size:15px;font-weight:700}
 .henry-note-tabs{display:contents}
 .henry-note-tab{width:100%;min-width:0;height:34px;padding:0 8px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer}
@@ -5033,7 +5033,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.07a</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.07b</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -6797,7 +6797,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.07a</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.07b</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7926,6 +7926,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         var dragHandle = drawer.querySelector(".henry-note-drag-handle");
         var noteHead = drawer.querySelector(".henry-note-head");
         var dragState = null;
+        var bodySelectionStyles = null;
         var clearDrawerAnchors = function () {
           drawer.style.removeProperty("right");
           drawer.style.removeProperty("bottom");
@@ -7936,8 +7937,8 @@ function henryWelcomeGreetingText(name, profileArg) {
           var maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
           var maxTop = Math.max(56, window.innerHeight - rect.height - 68);
           return {
-            left: Math.round(Math.min(maxLeft, Math.max(8, left))),
-            top: Math.round(Math.min(maxTop, Math.max(56, top)))
+            left: Math.min(maxLeft, Math.max(8, left)),
+            top: Math.min(maxTop, Math.max(56, top))
           };
         };
         var applyDrawerPosition = function (left, top, persist) {
@@ -7946,6 +7947,8 @@ function henryWelcomeGreetingText(name, profileArg) {
           drawer.style.setProperty("position", "fixed", "important");
           drawer.style.setProperty("left", position.left + "px", "important");
           drawer.style.setProperty("top", position.top + "px", "important");
+          drawer.style.setProperty("right", "auto", "important");
+          drawer.style.setProperty("bottom", "auto", "important");
           if (persist) {
             try { localStorage.setItem(NOTE_PANEL_POSITION_KEY, JSON.stringify(position)); }
             catch (error) { console.warn("Could not save Note panel position.", error); }
@@ -7967,80 +7970,117 @@ function henryWelcomeGreetingText(name, profileArg) {
             true
           );
         };
-        var endNoteDrag = function (type, identifier) {
-          if (!dragState || dragState.type !== type || (identifier !== undefined && identifier !== dragState.identifier)) return;
-          dragState = null;
-          drawer.classList.remove("henry-note-dragging");
-          var rect = drawer.getBoundingClientRect();
-          applyDrawerPosition(rect.left, rect.top, true);
-        };
-        var moveNoteDrag = function (type, identifier, clientX, clientY, event) {
-          if (!dragState || dragState.type !== type || (identifier !== undefined && identifier !== dragState.identifier)) return;
-          if (event && event.cancelable) event.preventDefault();
-          applyDrawerPosition(
-            dragState.left + clientX - dragState.pointerX,
-            dragState.top + clientY - dragState.pointerY,
-            false
-          );
-        };
         var canStartNoteDrag = function (event) {
           var target = event.target;
           return Boolean(target &&
             ((dragHandle && dragHandle.contains(target)) || (noteHead && noteHead.contains(target))) &&
             !(target.closest && target.closest("button,input,textarea,select,a,[data-no-drag]")));
         };
-        var startNoteDrag = function (event, type, identifier, clientX, clientY) {
-          if (dragState || !canStartNoteDrag(event)) return;
-          var rect = drawer.getBoundingClientRect();
-          dragState = {
-            type: type,
-            identifier: identifier,
-            pointerX: clientX,
-            pointerY: clientY,
-            left: rect.left,
-            top: rect.top
+        var lockBodySelection = function () {
+          var body = document.body;
+          if (!body) return;
+          bodySelectionStyles = {
+            userSelect: body.style.getPropertyValue("user-select"),
+            userSelectPriority: body.style.getPropertyPriority("user-select"),
+            webkitUserSelect: body.style.getPropertyValue("-webkit-user-select"),
+            webkitUserSelectPriority: body.style.getPropertyPriority("-webkit-user-select")
           };
+          body.style.setProperty("user-select", "none", "important");
+          body.style.setProperty("-webkit-user-select", "none", "important");
+        };
+        var restoreBodySelection = function () {
+          var body = document.body;
+          if (body && bodySelectionStyles) {
+            if (bodySelectionStyles.userSelect) body.style.setProperty("user-select", bodySelectionStyles.userSelect, bodySelectionStyles.userSelectPriority);
+            else body.style.removeProperty("user-select");
+            if (bodySelectionStyles.webkitUserSelect) body.style.setProperty("-webkit-user-select", bodySelectionStyles.webkitUserSelect, bodySelectionStyles.webkitUserSelectPriority);
+            else body.style.removeProperty("-webkit-user-select");
+          }
+          bodySelectionStyles = null;
+        };
+        var applyDragFrame = function (state) {
+          if (dragState !== state || state.nextLeft === null || state.nextTop === null) return;
+          state.frameId = 0;
+          state.left = state.nextLeft;
+          state.top = state.nextTop;
+          drawer.style.setProperty("left", state.left + "px", "important");
+          drawer.style.setProperty("top", state.top + "px", "important");
+          drawer.style.setProperty("right", "auto", "important");
+          drawer.style.setProperty("bottom", "auto", "important");
+        };
+        var finishNoteDrag = function (event) {
+          if (!dragState || (event && event.pointerId !== dragState.pointerId)) return;
+          var state = dragState;
+          dragState = null;
+          if (state.frameId) {
+            window.cancelAnimationFrame(state.frameId);
+            state.frameId = 0;
+            if (state.nextLeft !== null && state.nextTop !== null) {
+              state.left = state.nextLeft;
+              state.top = state.nextTop;
+              drawer.style.setProperty("left", state.left + "px", "important");
+              drawer.style.setProperty("top", state.top + "px", "important");
+              drawer.style.setProperty("right", "auto", "important");
+              drawer.style.setProperty("bottom", "auto", "important");
+            }
+          }
+          drawer.classList.remove("note-dragging");
+          restoreBodySelection();
+          if (dragHandle && dragHandle.hasPointerCapture && dragHandle.hasPointerCapture(state.pointerId)) {
+            try { dragHandle.releasePointerCapture(state.pointerId); }
+            catch (error) { console.warn("Could not release Note panel pointer capture.", error); }
+          }
+          var rect = drawer.getBoundingClientRect();
+          applyDrawerPosition(rect.left, rect.top, true);
+        };
+        var startNoteDrag = function (event) {
+          if (dragState || !canStartNoteDrag(event)) return;
+          if (event.isPrimary === false || (event.button !== undefined && event.button !== 0)) return;
+          event.preventDefault();
+          var rect = drawer.getBoundingClientRect();
           clearDrawerAnchors();
           drawer.style.setProperty("position", "fixed", "important");
           drawer.style.setProperty("left", rect.left + "px", "important");
           drawer.style.setProperty("top", rect.top + "px", "important");
-          drawer.classList.add("henry-note-dragging");
+          drawer.style.setProperty("right", "auto", "important");
+          drawer.style.setProperty("bottom", "auto", "important");
+          dragState = {
+            pointerId: event.pointerId,
+            offsetX: event.clientX - rect.left,
+            offsetY: event.clientY - rect.top,
+            left: rect.left,
+            top: rect.top,
+            width: rect.width,
+            height: rect.height,
+            nextLeft: null,
+            nextTop: null,
+            frameId: 0
+          };
+          lockBodySelection();
+          drawer.classList.add("note-dragging");
+          if (dragHandle && dragHandle.setPointerCapture) {
+            try { dragHandle.setPointerCapture(event.pointerId); }
+            catch (error) { console.warn("Could not capture Note panel pointer.", error); }
+          }
+        };
+        var moveNoteDrag = function (event) {
+          var state = dragState;
+          if (!state || event.pointerId !== state.pointerId) return;
           if (event.cancelable) event.preventDefault();
-        };
-        drawer.addEventListener("mousedown", function (event) {
-          if (event.button !== 0) return;
-          startNoteDrag(event, "mouse", null, event.clientX, event.clientY);
-        });
-        window.addEventListener("mousemove", function (event) {
-          moveNoteDrag("mouse", null, event.clientX, event.clientY, event);
-        });
-        window.addEventListener("mouseup", function () { endNoteDrag("mouse"); });
-        drawer.addEventListener("touchstart", function (event) {
-          if (event.touches.length !== 1) return;
-          var touch = event.changedTouches[0];
-          startNoteDrag(event, "touch", touch.identifier, touch.clientX, touch.clientY);
-        }, { passive: false });
-        window.addEventListener("touchmove", function (event) {
-          if (!dragState || dragState.type !== "touch") return;
-          for (var i = 0; i < event.changedTouches.length; i++) {
-            var touch = event.changedTouches[i];
-            if (touch.identifier === dragState.identifier) {
-              moveNoteDrag("touch", touch.identifier, touch.clientX, touch.clientY, event);
-              return;
-            }
-          }
-        }, { passive: false });
-        var finishTouchDrag = function (event) {
-          if (!dragState || dragState.type !== "touch") return;
-          for (var i = 0; i < event.changedTouches.length; i++) {
-            if (event.changedTouches[i].identifier === dragState.identifier) {
-              endNoteDrag("touch", dragState.identifier);
-              return;
-            }
+          var maxLeft = Math.max(8, window.innerWidth - state.width - 8);
+          var maxTop = Math.max(56, window.innerHeight - state.height - 68);
+          state.nextLeft = Math.min(maxLeft, Math.max(8, event.clientX - state.offsetX));
+          state.nextTop = Math.min(maxTop, Math.max(56, event.clientY - state.offsetY));
+          if (!state.frameId) {
+            state.frameId = window.requestAnimationFrame(function () { applyDragFrame(state); });
           }
         };
-        window.addEventListener("touchend", finishTouchDrag);
-        window.addEventListener("touchcancel", finishTouchDrag);
+        if (dragHandle) dragHandle.addEventListener("pointerdown", startNoteDrag);
+        if (noteHead) noteHead.addEventListener("pointerdown", startNoteDrag);
+        window.addEventListener("pointermove", moveNoteDrag, { passive: false });
+        window.addEventListener("pointerup", finishNoteDrag);
+        window.addEventListener("pointercancel", finishNoteDrag);
+        if (dragHandle) dragHandle.addEventListener("lostpointercapture", finishNoteDrag);
         window.addEventListener("resize", function () {
           if (!drawer.hidden) {
             var rect = drawer.getBoundingClientRect();
@@ -8407,7 +8447,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 27.12.07a-" + CURRENT_BUILD;
+  var cacheVersion = "Build 27.12.07b-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
