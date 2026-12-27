@@ -273,13 +273,22 @@
     .speaking-studio-qr { background:#fff7ed; color:#ea580c; border:1px solid #fdba74; font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; cursor:pointer; }
     .speaking-repeat-toggle { position:absolute; top:7px; right:10px; min-height:28px; padding:4px 11px; border:1px solid #F5B324; border-radius:999px; background:#fffdf6; color:#7c2d12; font-size:12px; font-weight:900; line-height:1; cursor:pointer; box-shadow:0 2px 6px rgba(124,45,18,.10); }
     .speaking-repeat-toggle.is-running { border-color:#F5B324; background:#F57921; color:#fff; }
-    .speaking-repeat-panel { position:absolute; z-index:20; top:calc(100% + 6px); right:10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:min(340px,calc(100vw - 42px)); padding:9px; border:1px solid #F5B324; border-radius:12px; background:#fffdf7; box-shadow:0 12px 28px rgba(15,23,42,.18); }
+    .speaking-repeat-panel { position:fixed; z-index:99999; display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:min(340px,calc(100vw - 24px)); max-height:min(65vh,420px); overflow:auto; padding:9px; border:1px solid #F5B324; border-radius:12px; background:#fffdf7; box-shadow:0 12px 28px rgba(15,23,42,.18); }
     .speaking-repeat-panel[hidden], .speaking-repeat-custom[hidden] { display:none; }
-    .speaking-repeat-panel button { min-height:32px; padding:5px 9px; border:1px solid #f5c45b; border-radius:999px; background:#fff7e5; color:#7c2d12; font-size:11px; font-weight:800; cursor:pointer; }
+    .speaking-repeat-panel button { min-height:32px; padding:5px 9px; border:1px solid #f5c45b; border-radius:999px; background:#fff7e5; color:#7c2d12; font-size:11px; font-weight:800; cursor:pointer; touch-action:manipulation; }
     .speaking-repeat-panel button:hover { background:#ffedc2; }
     .speaking-repeat-custom { display:flex; flex:1 0 100%; align-items:center; gap:6px; }
     .speaking-repeat-custom input { width:78px; min-height:30px; padding:4px 7px; border:1px solid #e8c46b; border-radius:8px; color:#7c2d12; }
     .speaking-repeat-message { flex:1 0 100%; margin:0; color:#9a3412; font-size:11px; }
+    @media (max-width:620px) {
+      .speaking-repeat-toggle { position:relative; top:auto; right:auto; align-self:flex-start; z-index:50; min-width:40px; min-height:36px; margin:-5px 0 0 auto; pointer-events:auto!important; touch-action:manipulation; }
+      .speaking-repeat-panel { width:min(360px,calc(100vw - 24px)); gap:8px; padding:12px; }
+      .speaking-repeat-panel button { min-height:44px; pointer-events:auto!important; }
+    }
+    @media (max-width:430px) {
+      .speaking-studio-banner { min-height:80px; }
+      .speaking-studio-build-actions { right:10px; bottom:5px; }
+    }
     .build-qr-dialog { z-index:9999; width:min(300px,calc(100vw - 24px)); margin:auto; padding:18px; border:1px solid #f59e0b; border-radius:18px; background:linear-gradient(180deg,#ffffff 0%,#fffaf2 100%); color:#0f172a; box-shadow:0 24px 60px rgba(15,23,42,.28); text-align:center; }
     .build-qr-dialog::backdrop { background:rgba(15,23,42,.55); backdrop-filter:blur(3px); }
     .build-qr-dialog h2 { margin:0 0 12px; font-size:15px; color:#92400e; }
@@ -7025,7 +7034,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.10</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.10a</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7035,6 +7044,16 @@ function henryWelcomeGreetingText(name, profileArg) {
     allowfullscreen allow="microphone *; camera *; autoplay *; clipboard-read *; clipboard-write *"></iframe>
 </div>
         </section>`;
+      const speakingRepeatPanel = content.querySelector("#speakingRepeatPanel");
+      document.querySelectorAll("#speakingRepeatPanel").forEach(panel => {
+        if (panel !== speakingRepeatPanel) panel.remove();
+      });
+      if (speakingRepeatPanel) document.body.appendChild(speakingRepeatPanel);
+      const speakingRepeatToggle = content.querySelector("#speakingRepeatToggle");
+      if (speakingRepeatToggle && typeof window.toggleBannerRepeatPopover === "function") {
+        speakingRepeatToggle.addEventListener("touchend", window.toggleBannerRepeatPopover, { passive: false });
+        speakingRepeatToggle.addEventListener("click", window.toggleBannerRepeatPopover);
+      }
       content.querySelectorAll("[data-client-open]").forEach(b => bindInstantTap(b, () => openModule(b.dataset.clientOpen)));
       document.getElementById("reloadModule").addEventListener("click", () => {
         const frame = document.getElementById("moduleFrame");
@@ -8544,6 +8563,30 @@ window.addEventListener('DOMContentLoaded', function() {
   var repeatRunning = false;
   var playbackSeen = false;
   var playbackWasActive = false;
+  var lastToggleTouchAt = 0;
+
+  function positionRepeatPanel() {
+    var panel = document.getElementById("speakingRepeatPanel");
+    var toggle = document.getElementById("speakingRepeatToggle");
+    var banner = document.querySelector(".speaking-studio-banner");
+    if (!panel || !toggle || !banner || panel.hidden) return;
+    var anchor = banner.getBoundingClientRect();
+    var panelRect = panel.getBoundingClientRect();
+    var viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    var viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var toggleRect = toggle.getBoundingClientRect();
+    var left = Math.max(8, Math.min(toggleRect.right - panelRect.width, viewportWidth - panelRect.width - 8));
+    var top = anchor.bottom + 8;
+    if (top + panelRect.height > viewportHeight - 8) top = Math.max(8, anchor.top - panelRect.height - 8);
+    panel.style.left = left + "px";
+    panel.style.top = top + "px";
+  }
+
+  function stopPanelPositioning() {
+    window.removeEventListener("resize", positionRepeatPanel);
+    window.removeEventListener("scroll", positionRepeatPanel, true);
+    if (window.visualViewport) window.visualViewport.removeEventListener("resize", positionRepeatPanel);
+  }
 
   function getSpeakingFrame() {
     var frame = document.getElementById("moduleFrame");
@@ -8611,6 +8654,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var toggle = document.getElementById("speakingRepeatToggle");
       if (panel) panel.hidden = true;
       if (toggle) toggle.setAttribute("aria-expanded", "false");
+      stopPanelPositioning();
     }
   }
 
@@ -8661,9 +8705,29 @@ window.addEventListener('DOMContentLoaded', function() {
     var toggle = document.getElementById("speakingRepeatToggle");
     if (panel) panel.hidden = true;
     if (toggle) toggle.setAttribute("aria-expanded", "false");
+    stopPanelPositioning();
     setMessage("");
     updateCountdown();
     countdownInterval = window.setInterval(updateCountdown, 1000);
+    try {
+      var frameWindow = doc.defaultView;
+      var synthesis = frameWindow && frameWindow.speechSynthesis;
+      if (synthesis && typeof synthesis.resume === "function") {
+        var resumePromise = synthesis.resume();
+        if (resumePromise && typeof resumePromise.catch === "function") {
+          resumePromise.catch(function () { setMessage("Không thể mở khóa phát âm / Could not unlock speech playback."); });
+        }
+      }
+      var audioContext = frameWindow && frameWindow.__henryAudioCtx;
+      if (audioContext && audioContext.state === "suspended") {
+        var audioContextPromise = audioContext.resume();
+        if (audioContextPromise && typeof audioContextPromise.catch === "function") {
+          audioContextPromise.catch(function () { setMessage("Không thể mở khóa âm thanh / Could not unlock audio."); });
+        }
+      }
+    } catch (error) {
+      setMessage("Không thể mở khóa âm thanh / Could not unlock audio.");
+    }
     playbackInterval = window.setInterval(function () {
       if (!repeatRunning) return;
       var currentDoc = getSpeakingDocument();
@@ -8696,16 +8760,35 @@ window.addEventListener('DOMContentLoaded', function() {
     if (!panel || !toggle) return;
     panel.hidden = !panel.hidden;
     toggle.setAttribute("aria-expanded", String(!panel.hidden));
-    if (!panel.hidden) setMessage("");
+    if (!panel.hidden) {
+      setMessage("");
+      window.addEventListener("resize", positionRepeatPanel);
+      window.addEventListener("scroll", positionRepeatPanel, true);
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", positionRepeatPanel);
+      positionRepeatPanel();
+    } else {
+      stopPanelPositioning();
+    }
   }
+
+  window.toggleBannerRepeatPopover = function (event) {
+    if (event) {
+      if (event.type === "touchend") {
+        event.preventDefault();
+        lastToggleTouchAt = Date.now();
+      } else if (event.type === "click" && Date.now() - lastToggleTouchAt < 700) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      event.stopPropagation();
+    }
+    openPanel();
+  };
 
   document.addEventListener("click", function (event) {
     var target = event.target && event.target.closest ? event.target : null;
     if (!target) return;
-    if (target.id === "speakingRepeatToggle") {
-      openPanel();
-      return;
-    }
     if (target.matches("[data-repeat-minutes]")) {
       beginRepeat(Number(target.getAttribute("data-repeat-minutes")));
       return;
@@ -8744,7 +8827,11 @@ window.addEventListener('DOMContentLoaded', function() {
 
   if ("MutationObserver" in window && document.body) {
     var observer = new MutationObserver(function () {
-      if (repeatRunning && !getSpeakingFrame()) stopRepeat(true, true);
+      if (!getSpeakingFrame()) {
+        if (repeatRunning) stopRepeat(true, true);
+        var panel = document.getElementById("speakingRepeatPanel");
+        if (panel) panel.remove();
+      }
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }
