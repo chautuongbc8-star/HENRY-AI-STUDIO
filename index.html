@@ -2393,8 +2393,7 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     function henryClearActiveSession() {
       try { localStorage.removeItem("henry_active_session"); } catch (e) {}
     }
-    /* Welcome Gate mandatory on every page load: in-memory boot lock only (never persisted).
-       HenryVault/localStorage stay intact for profile prefill, but are ignored for unlock until a fresh Check-in in this load. */
+    /* A bank-session marker authorizes the current tab; saved profile data never unlocks a session. */
     window.__henryBootGateLocked = !henryHasBankSessionUnlocked();
     window.isSessionAuthenticated = false;
     window.hasPlayedWelcomeGreeting = false;
