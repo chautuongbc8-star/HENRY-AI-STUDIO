@@ -7034,7 +7034,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.10a</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.10b</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -8556,14 +8556,125 @@ window.addEventListener('DOMContentLoaded', function() {
 (function () {
   "use strict";
   var countdownInterval = null;
-  var playbackInterval = null;
   var nextPlaybackTimeout = null;
   var repeatDoc = null;
-  var endTime = 0;
+  var repeatEndTime = 0;
   var repeatRunning = false;
   var playbackSeen = false;
   var playbackWasActive = false;
   var lastToggleTouchAt = 0;
+  var repeatObserver = null;
+  var repeatAudioBridge = null;
+  var keepAliveAudio = null;
+  var repeatVoicePlayer = null;
+  var repeatVoiceUrls = [];
+  var voicePlaybackToken = 0;
+  var lastVoiceEndedAt = 0;
+  var lastPlaybackStartedAt = 0;
+  var silentWavUrl = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+
+  function ensureRepeatAudio() {
+    if (!keepAliveAudio) {
+      keepAliveAudio = document.getElementById("henryBgKeepAliveAudio") || document.createElement("audio");
+      keepAliveAudio.id = "henryBgKeepAliveAudio";
+      keepAliveAudio.loop = true;
+      keepAliveAudio.preload = "auto";
+      keepAliveAudio.playsInline = true;
+      keepAliveAudio.setAttribute("playsinline", "");
+      keepAliveAudio.setAttribute("aria-hidden", "true");
+      keepAliveAudio.volume = 0.01;
+      keepAliveAudio.style.cssText = "position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:.01;pointer-events:none;z-index:-1";
+      keepAliveAudio.ontimeupdate = checkRepeatDeadline;
+      if (!keepAliveAudio.parentNode) document.body.appendChild(keepAliveAudio);
+    }
+    if (!keepAliveAudio.getAttribute("src")) keepAliveAudio.src = silentWavUrl;
+    if (!repeatVoicePlayer) {
+      repeatVoicePlayer = document.getElementById("henryRepeatVoicePlayer") || document.createElement("audio");
+      repeatVoicePlayer.id = "henryRepeatVoicePlayer";
+      repeatVoicePlayer.preload = "auto";
+      repeatVoicePlayer.playsInline = true;
+      repeatVoicePlayer.setAttribute("playsinline", "");
+      repeatVoicePlayer.setAttribute("aria-hidden", "true");
+      repeatVoicePlayer.volume = 1;
+      repeatVoicePlayer.style.cssText = "position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:.01;pointer-events:none;z-index:-1";
+      repeatVoicePlayer.ontimeupdate = checkRepeatDeadline;
+      if (!repeatVoicePlayer.parentNode) document.body.appendChild(repeatVoicePlayer);
+    }
+    return { keepAlive: keepAliveAudio, voice: repeatVoicePlayer };
+  }
+
+  function checkRepeatDeadline() {
+    if (repeatRunning && Date.now() >= repeatEndTime) stopRepeat(true, true);
+  }
+
+  function updateMediaPlaybackState(state) {
+    try {
+      if (navigator.mediaSession) navigator.mediaSession.playbackState = state;
+    } catch (error) {}
+  }
+
+  function configureMediaSession() {
+    var session = navigator.mediaSession;
+    if (!session) return;
+    try {
+      if (typeof window.MediaMetadata === "function") {
+        session.metadata = new window.MediaMetadata({ title: "Speaking Repeat Practice", artist: "HENRY EDUTECH" });
+      }
+    } catch (error) {}
+    [
+      ["play", resumeRepeatAudio],
+      ["pause", pauseRepeatAudio],
+      ["stop", function () { stopRepeat(true, true); }]
+    ].forEach(function (entry) {
+      try { session.setActionHandler(entry[0], entry[1]); } catch (error) {}
+    });
+    updateMediaPlaybackState("playing");
+  }
+
+  function clearMediaSession() {
+    var session = navigator.mediaSession;
+    if (!session) return;
+    updateMediaPlaybackState("none");
+    ["play", "pause", "stop"].forEach(function (action) {
+      try { session.setActionHandler(action, null); } catch (error) {}
+    });
+    try { session.metadata = null; } catch (error) {}
+  }
+
+  function pauseRepeatAudio() {
+    if (!repeatRunning) return;
+    if (repeatVoicePlayer) repeatVoicePlayer.pause();
+    if (keepAliveAudio) keepAliveAudio.pause();
+    try {
+      var doc = repeatDoc || getSpeakingDocument();
+      if (doc && doc.defaultView.speechSynthesis) doc.defaultView.speechSynthesis.pause();
+    } catch (error) {}
+    updateMediaPlaybackState("paused");
+  }
+
+  function resumeRepeatAudio() {
+    if (!repeatRunning || Date.now() >= repeatEndTime) {
+      checkRepeatDeadline();
+      return;
+    }
+    var audio = ensureRepeatAudio();
+    try {
+      var keepPromise = audio.keepAlive.play();
+      if (keepPromise && typeof keepPromise.catch === "function") keepPromise.catch(function () { setMessage("Không thể tiếp tục âm thanh nền / Could not resume background audio."); });
+    } catch (error) { setMessage("Không thể tiếp tục âm thanh nền / Could not resume background audio."); }
+    try {
+      if (audio.voice.src && audio.voice.paused) {
+        var voicePromise = audio.voice.play();
+        if (voicePromise && typeof voicePromise.catch === "function") voicePromise.catch(function () { setMessage("Không thể tiếp tục bài đọc / Could not resume voice playback."); });
+      } else {
+        var doc = repeatDoc || getSpeakingDocument();
+        var synthesis = doc && doc.defaultView && doc.defaultView.speechSynthesis;
+        if (synthesis && synthesis.paused) synthesis.resume();
+        if (doc && !doc.querySelector("#speakingText .speak-sentence.playing")) playSpeakingLesson();
+      }
+    } catch (error) { setMessage("Không thể tiếp tục bài đọc / Could not resume voice playback."); }
+    updateMediaPlaybackState("playing");
+  }
 
   function positionRepeatPanel() {
     var panel = document.getElementById("speakingRepeatPanel");
@@ -8601,6 +8712,211 @@ window.addEventListener('DOMContentLoaded', function() {
     catch (error) { return null; }
   }
 
+  function getElevenLabsSettings(doc) {
+    var frameWindow = doc && doc.defaultView;
+    if (!frameWindow) return null;
+    var key = "";
+    var voiceId = "";
+    try {
+      var params = new URLSearchParams(frameWindow.location.search);
+      key = params.get("el_key") || "";
+      var storage = frameWindow.localStorage;
+      key = key || storage.getItem("henry_elevenlabs_key") || storage.getItem("elevenlabs_api_key") || storage.getItem("elevenLabsApiKey") || "";
+      var voiceSelect = doc.getElementById("elVoiceSelect");
+      var customVoice = doc.getElementById("elCustomVoice");
+      if (voiceSelect && voiceSelect.value === "custom" && customVoice) voiceId = customVoice.value.trim();
+      else if (voiceSelect && voiceSelect.value) voiceId = voiceSelect.value;
+      voiceId = voiceId || storage.getItem("henry_elevenlabs_voice") || storage.getItem("henry_elevenlabs_voice_id") || storage.getItem("elevenlabs_voice_id") || "21m00Tcm4TlvDq8ikWAM";
+    } catch (error) {}
+    return key && voiceId ? { key: key, voiceId: voiceId } : null;
+  }
+
+  function fetchElevenLabsAudio(doc, text, settings) {
+    if (!settings || !String(text || "").trim()) return Promise.reject(new Error("ElevenLabs settings are unavailable."));
+    return window.fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(settings.voiceId), {
+      method: "POST",
+      headers: { Accept: "audio/mpeg", "Content-Type": "application/json", "xi-api-key": settings.key },
+      body: JSON.stringify({ text: String(text).trim(), model_id: "eleven_turbo_v2_5", voice_settings: { stability: 0.5, similarity_boost: 0.75 } })
+    }).then(function (response) {
+      if (!response.ok) throw new Error("ElevenLabs audio request failed: " + response.status);
+      return response.blob();
+    });
+  }
+
+  function scheduleLessonRepeat(settleDelay) {
+    if (!repeatRunning) return;
+    if (nextPlaybackTimeout) window.clearTimeout(nextPlaybackTimeout);
+    var endedAt = lastVoiceEndedAt >= lastPlaybackStartedAt ? lastVoiceEndedAt : Date.now();
+    nextPlaybackTimeout = window.setTimeout(function () {
+      nextPlaybackTimeout = null;
+      if (!repeatRunning) return;
+      if (Date.now() >= repeatEndTime) {
+        stopRepeat(true, true);
+        return;
+      }
+      var doc = repeatDoc || getSpeakingDocument();
+      if (doc && !doc.querySelector("#speakingText .speak-sentence.playing")) {
+        var remainingPause = Math.max(0, 1200 - (Date.now() - endedAt));
+        nextPlaybackTimeout = window.setTimeout(function () {
+          nextPlaybackTimeout = null;
+          if (!repeatRunning) return;
+          if (Date.now() >= repeatEndTime) {
+            stopRepeat(true, true);
+            return;
+          }
+          playSpeakingLesson();
+        }, remainingPause);
+      }
+    }, Math.max(0, Number(settleDelay) || 0));
+  }
+
+  function playRepeatVoiceSource(source, playbackRate, onEnded, onError) {
+    if (!repeatRunning) return Promise.resolve();
+    if (Date.now() >= repeatEndTime) {
+      checkRepeatDeadline();
+      return Promise.resolve();
+    }
+    var player = ensureRepeatAudio().voice;
+    var token = ++voicePlaybackToken;
+    var failedByEvent = false;
+    player.pause();
+    player.onended = function () {
+      if (token !== voicePlaybackToken || !repeatRunning) return;
+      player.onended = null;
+      player.onerror = null;
+      if (Date.now() >= repeatEndTime) {
+        stopRepeat(true, true);
+        return;
+      }
+      lastVoiceEndedAt = Date.now();
+      if (typeof onEnded === "function") onEnded();
+    };
+    player.onerror = function () {
+      if (token !== voicePlaybackToken || !repeatRunning) return;
+      failedByEvent = true;
+      player.onended = null;
+      player.onerror = null;
+      if (typeof onError === "function") onError(new Error("Speaking audio playback failed."));
+    };
+    player.removeAttribute("src");
+    player.load();
+    player.src = source;
+    player.playbackRate = Number(playbackRate) > 0 ? Number(playbackRate) : 1;
+    var playPromise = player.play();
+    if (!playPromise || typeof playPromise.catch !== "function") return Promise.resolve();
+    return playPromise.catch(function (error) {
+      if (failedByEvent) return;
+      player.onended = null;
+      player.onerror = null;
+      throw error;
+    });
+  }
+
+  function dispatchFrameAudioEvent(audio, type) {
+    try {
+      var frameWindow = audio && audio.ownerDocument && audio.ownerDocument.defaultView;
+      if (frameWindow && audio) audio.dispatchEvent(new frameWindow.Event(type));
+    } catch (error) {}
+  }
+
+  function routeModuleAudio(audio, originalPlay) {
+    var source = audio.currentSrc || audio.src;
+    if (!source || !repeatVoicePlayer) return originalPlay.call(audio);
+    return playRepeatVoiceSource(source, audio.playbackRate, function () {
+      dispatchFrameAudioEvent(audio, "ended");
+      scheduleLessonRepeat(0);
+    }, function () {
+      dispatchFrameAudioEvent(audio, "error");
+    });
+  }
+
+  function wrapUtteranceEvents(utterance) {
+    var previousEnd = utterance.onend;
+    var previousError = utterance.onerror;
+    utterance.onend = function (event) {
+      try {
+        if (typeof previousEnd === "function") previousEnd.call(utterance, event);
+      } finally {
+        lastVoiceEndedAt = Date.now();
+        scheduleLessonRepeat(300);
+      }
+    };
+    utterance.onerror = function (event) {
+      try {
+        if (typeof previousError === "function") previousError.call(utterance, event);
+      } finally {
+        lastVoiceEndedAt = Date.now();
+        scheduleLessonRepeat(300);
+      }
+    };
+  }
+
+  function routeSpeechUtterance(utterance, bridge) {
+    wrapUtteranceEvents(utterance);
+    var settings = getElevenLabsSettings(bridge.doc);
+    if (!settings) {
+      return bridge.originalSpeak.call(bridge.synthesis, utterance);
+    }
+    fetchElevenLabsAudio(bridge.doc, utterance.text, settings).then(function (blob) {
+      if (!repeatRunning) return;
+      var objectUrl = URL.createObjectURL(blob);
+      repeatVoiceUrls.push(objectUrl);
+      var rate = Number(utterance.rate) > 0 ? Number(utterance.rate) : 1;
+      return playRepeatVoiceSource(objectUrl, rate, function () {
+        try { utterance.onend.call(utterance, { type: "end", target: utterance }); }
+        finally {
+          URL.revokeObjectURL(objectUrl);
+          repeatVoiceUrls = repeatVoiceUrls.filter(function (url) { return url !== objectUrl; });
+        }
+      }, function () {
+        URL.revokeObjectURL(objectUrl);
+        repeatVoiceUrls = repeatVoiceUrls.filter(function (url) { return url !== objectUrl; });
+        utterance.onerror.call(utterance, { type: "error", target: utterance });
+      });
+    }).catch(function () {
+      if (repeatRunning) bridge.originalSpeak.call(bridge.synthesis, utterance);
+    });
+  }
+
+  function restoreRepeatAudioBridge() {
+    var bridge = repeatAudioBridge;
+    repeatAudioBridge = null;
+    if (!bridge) return;
+    try {
+      if (bridge.mediaPrototype.play === bridge.wrappedPlay) bridge.mediaPrototype.play = bridge.originalPlay;
+    } catch (error) {}
+    try {
+      if (bridge.synthesis && bridge.synthesis.speak === bridge.wrappedSpeak) bridge.synthesis.speak = bridge.originalSpeak;
+    } catch (error) {}
+  }
+
+  function installRepeatAudioBridge(doc) {
+    restoreRepeatAudioBridge();
+    var frameWindow = doc && doc.defaultView;
+    if (!frameWindow || !frameWindow.HTMLMediaElement) return;
+    var mediaPrototype = frameWindow.HTMLMediaElement.prototype;
+    var originalPlay = mediaPrototype.play;
+    var synthesis = frameWindow.speechSynthesis;
+    var originalSpeak = synthesis && synthesis.speak;
+    var bridge = { doc: doc, mediaPrototype: mediaPrototype, originalPlay: originalPlay, synthesis: synthesis, originalSpeak: originalSpeak };
+    bridge.wrappedPlay = function () {
+      if (repeatRunning && this && String(this.tagName || "").toLowerCase() === "audio") return routeModuleAudio(this, originalPlay);
+      return originalPlay.apply(this, arguments);
+    };
+    if (synthesis && typeof originalSpeak === "function") {
+      bridge.wrappedSpeak = function (utterance) {
+        if (repeatRunning && utterance) return routeSpeechUtterance(utterance, bridge);
+        return originalSpeak.call(synthesis, utterance);
+      };
+    }
+    try { mediaPrototype.play = bridge.wrappedPlay; }
+    catch (error) { return; }
+    try {
+      if (bridge.wrappedSpeak) synthesis.speak = bridge.wrappedSpeak;
+    } catch (error) {}
+    repeatAudioBridge = bridge;
+  }
+
   function setMessage(message) {
     var output = document.getElementById("speakingRepeatMessage");
     if (output) output.textContent = message;
@@ -8615,7 +8931,7 @@ window.addEventListener('DOMContentLoaded', function() {
   function updateCountdown() {
     var toggle = document.getElementById("speakingRepeatToggle");
     if (!repeatRunning || !toggle) return;
-    var remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+    var remaining = Math.max(0, Math.ceil((repeatEndTime - Date.now()) / 1000));
     if (remaining <= 0) {
       stopRepeat(true, true);
       return;
@@ -8636,18 +8952,36 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   function stopRepeat(stopAudio, closePanel) {
+    var doc = repeatDoc || getSpeakingDocument();
     repeatRunning = false;
-    endTime = 0;
+    repeatEndTime = 0;
     if (countdownInterval) window.clearInterval(countdownInterval);
-    if (playbackInterval) window.clearInterval(playbackInterval);
     if (nextPlaybackTimeout) window.clearTimeout(nextPlaybackTimeout);
-    countdownInterval = playbackInterval = nextPlaybackTimeout = null;
+    countdownInterval = nextPlaybackTimeout = null;
+    if (repeatObserver) repeatObserver.disconnect();
+    repeatObserver = null;
+    restoreRepeatAudioBridge();
     if (stopAudio) {
-      var doc = repeatDoc || getSpeakingDocument();
       var listenButton = doc && doc.getElementById("listenBtn");
       if (doc && listenButton && doc.querySelector("#speakingText .speak-sentence.playing")) listenButton.click();
     }
+    if (repeatVoicePlayer) {
+      voicePlaybackToken++;
+      repeatVoicePlayer.pause();
+      repeatVoicePlayer.onended = null;
+      repeatVoicePlayer.onerror = null;
+      repeatVoicePlayer.removeAttribute("src");
+      repeatVoicePlayer.load();
+    }
+    if (keepAliveAudio) keepAliveAudio.pause();
+    repeatVoiceUrls.forEach(function (url) { URL.revokeObjectURL(url); });
+    repeatVoiceUrls = [];
+    clearMediaSession();
     repeatDoc = null;
+    playbackSeen = false;
+    playbackWasActive = false;
+    lastVoiceEndedAt = 0;
+    lastPlaybackStartedAt = 0;
     resetToggle();
     if (closePanel) {
       var panel = document.getElementById("speakingRepeatPanel");
@@ -8697,18 +9031,52 @@ window.addEventListener('DOMContentLoaded', function() {
     }
     stopRepeat(true, false);
     repeatDoc = doc;
-    endTime = Date.now() + minutes * 60000;
+    repeatEndTime = Date.now() + minutes * 60000;
     repeatRunning = true;
     playbackSeen = false;
     playbackWasActive = false;
+    lastVoiceEndedAt = 0;
+    lastPlaybackStartedAt = 0;
     var panel = document.getElementById("speakingRepeatPanel");
     var toggle = document.getElementById("speakingRepeatToggle");
     if (panel) panel.hidden = true;
     if (toggle) toggle.setAttribute("aria-expanded", "false");
     stopPanelPositioning();
     setMessage("");
+    var audio = ensureRepeatAudio();
+    installRepeatAudioBridge(doc);
+    var speakingText = doc.getElementById("speakingText");
+    var Observer = doc.defaultView && doc.defaultView.MutationObserver;
+    if (speakingText && Observer) {
+      repeatObserver = new Observer(function () {
+        if (!repeatRunning) return;
+        var activeSentence = doc.querySelector("#speakingText .speak-sentence.playing");
+        if (activeSentence) {
+          playbackSeen = true;
+          if (!playbackWasActive) lastPlaybackStartedAt = Date.now();
+          playbackWasActive = true;
+          if (nextPlaybackTimeout) {
+            window.clearTimeout(nextPlaybackTimeout);
+            nextPlaybackTimeout = null;
+          }
+        } else if (playbackSeen && playbackWasActive) {
+          playbackWasActive = false;
+          scheduleLessonRepeat(0);
+        }
+      });
+      repeatObserver.observe(speakingText, { attributes: true, attributeFilter: ["class"], subtree: true });
+    }
+    configureMediaSession();
     updateCountdown();
     countdownInterval = window.setInterval(updateCountdown, 1000);
+    try {
+      var keepAlivePromise = audio.keepAlive.play();
+      if (keepAlivePromise && typeof keepAlivePromise.catch === "function") {
+        keepAlivePromise.catch(function () { setMessage("Không thể khởi động âm thanh nền / Could not start background audio."); });
+      }
+    } catch (error) {
+      setMessage("Không thể khởi động âm thanh nền / Could not start background audio.");
+    }
     try {
       var frameWindow = doc.defaultView;
       var synthesis = frameWindow && frameWindow.speechSynthesis;
@@ -8728,29 +9096,6 @@ window.addEventListener('DOMContentLoaded', function() {
     } catch (error) {
       setMessage("Không thể mở khóa âm thanh / Could not unlock audio.");
     }
-    playbackInterval = window.setInterval(function () {
-      if (!repeatRunning) return;
-      var currentDoc = getSpeakingDocument();
-      if (!currentDoc) {
-        stopRepeat(false, true);
-        return;
-      }
-      var activeSentence = currentDoc.querySelector("#speakingText .speak-sentence.playing");
-      if (activeSentence) {
-        playbackSeen = true;
-        playbackWasActive = true;
-        if (nextPlaybackTimeout) {
-          window.clearTimeout(nextPlaybackTimeout);
-          nextPlaybackTimeout = null;
-        }
-      } else if (playbackSeen && playbackWasActive) {
-        playbackWasActive = false;
-        nextPlaybackTimeout = window.setTimeout(function () {
-          nextPlaybackTimeout = null;
-          if (repeatRunning) playSpeakingLesson();
-        }, 1200);
-      }
-    }, 100);
     playSpeakingLesson();
   }
 
