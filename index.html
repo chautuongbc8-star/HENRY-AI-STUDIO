@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '27.12.02a';
+    const CURRENT_BUILD = '27.12.02b';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -561,12 +561,12 @@
     .henry-welcome-banner-sub { font-family:'Plus Jakarta Sans','Montserrat',sans-serif !important; font-weight:600 !important; font-size:11px !important; letter-spacing:2.1px !important; color:rgba(255,255,255,.92) !important; margin-top:3px !important; line-height:1.2; white-space:nowrap; }
     .henry-welcome-banner-build { color:#F5B324 !important; font-size:9.5px !important; font-weight:700 !important; letter-spacing:.9px !important; margin-top:4px !important; line-height:1 !important; white-space:nowrap; }
     body.clean-client-view .henry-student-waiting-hub .order-brand,
-    body.clean-client-view:not(.commander-mode) .henry-student-waiting-hub .order-brand { height:84px !important; min-height:84px !important; padding:10px 18px !important; background:linear-gradient(135deg,#F57921 0%,#E0630B 100%) !important; border:0 !important; }
-    body.clean-client-view .henry-student-waiting-hub { border-color:rgba(245,121,33,0.65) !important; }
-    body.clean-client-view .henry-student-waiting-hub .henry-welcome-logo { width:56px !important; height:56px !important; min-width:56px !important; min-height:56px !important; flex:0 0 56px !important; background:#F57921 !important; border:1.5px solid rgba(255,255,255,.78) !important; box-shadow:0 4px 12px rgba(0,0,0,.14) !important; }
-    body.clean-client-view .henry-student-waiting-hub .order-ready-body { display:flex !important; flex-direction:column !important; flex:1 1 auto !important; min-height:calc(100dvh - 220px) !important; border-color:rgba(245,121,33,0.65) !important; }
-    body.clean-client-view .henry-student-waiting-hub .order-ready-chips { display:flex !important; flex-direction:column !important; justify-content:space-between !important; gap:12px !important; flex:1 1 auto !important; min-height:calc(100dvh - 220px) !important; height:auto !important; max-height:none !important; overflow:hidden !important; padding:2px 2px 2px !important; }
-    body.clean-client-view .henry-student-waiting-hub .order-module-row { flex:1 1 0 !important; display:flex !important; align-items:center !important; min-height:52px; }
+    body.clean-client-view:not(.commander-mode) .henry-student-waiting-hub .order-brand { height:84px !important; min-height:84px !important; padding:10px 18px !important; background:linear-gradient(135deg,#135D3D 0%,#0E4D32 100%) !important; border:0 !important; }
+    body.clean-client-view .henry-student-waiting-hub { border-color:rgba(16,185,129,0.45) !important; }
+    body.clean-client-view .henry-student-waiting-hub .henry-welcome-logo { width:56px !important; height:56px !important; min-width:56px !important; min-height:56px !important; flex:0 0 56px !important; background:#0E4D32 !important; border:1.5px solid rgba(255,255,255,.78) !important; box-shadow:0 4px 12px rgba(0,0,0,.14) !important; }
+    body.clean-client-view .henry-student-waiting-hub .order-ready-body { display:flex !important; flex-direction:column !important; min-height:0 !important; border-color:rgba(16,185,129,0.45) !important; }
+    body.clean-client-view .henry-student-waiting-hub .order-ready-chips { display:flex !important; flex-direction:column !important; justify-content:center !important; gap:clamp(14px,2.5dvh,22px) !important; padding:clamp(18px,3.2dvh,28px) 16px !important; height:auto !important; min-height:0 !important; max-height:none !important; overflow:hidden !important; }
+    body.clean-client-view .henry-student-waiting-hub .order-module-row { height:clamp(56px,8.2dvh,66px) !important; min-height:56px !important; max-height:66px !important; flex:none !important; display:flex !important; align-items:center !important; }
     .henry-student-waiting-title { display:flex; align-items:center; flex-wrap:nowrap; white-space:nowrap; font-family:'Plus Jakarta Sans','Montserrat',sans-serif; font-size:15.5px; font-weight:800; letter-spacing:.4px; color:#FFFFFF; }
     .henry-student-waiting-title span { margin-left:7px; font-size:13.5px; font-weight:600; letter-spacing:.3px; color:rgba(255,255,255,.88); }
     body.clean-client-view .order-ready-card:not(.henry-welcome-card) .order-ready-body { display:flex; flex-direction:column; min-height:0; height:100%; overflow:hidden; }
@@ -4335,8 +4335,8 @@ function henryWelcomeGreetingText(name, profileArg) {
       const isStudentWaitingHub = !showWelcomeGate && liveSessionRole === "student";
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
-          <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}${isStudentWaitingHub ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : (isStudentWaitingHub ? "#F57921" : "var(--logo-fill)")}" /><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g>          <g fill="${showWelcomeGate ? "#00B14F" : (isStudentWaitingHub ? "#000000" : "var(--logo-fill)") }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : (isStudentWaitingHub ? "#000000" : "var(--logo-fill)")}" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : (isStudentWaitingHub ? "#000000" : "var(--logo-fill)")}" /><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.02a</div></div>` : (isStudentWaitingHub ? `<div><div class="henry-student-waiting-title">HENRY EDUTECH<span>| Studio Workspace</span></div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`)}
+          <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}${isStudentWaitingHub ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : (isStudentWaitingHub ? "#0E4D32" : "var(--logo-fill)")}" /><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g>          <g fill="${showWelcomeGate ? "#00B14F" : (isStudentWaitingHub ? "#000000" : "var(--logo-fill)") }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : (isStudentWaitingHub ? "#000000" : "var(--logo-fill)")}" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : (isStudentWaitingHub ? "#000000" : "var(--logo-fill)")}" /><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.02b</div></div>` : (isStudentWaitingHub ? `<div><div class="henry-student-waiting-title">HENRY EDUTECH<span>| Studio Workspace</span></div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`)}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -7612,7 +7612,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-27.12.02a.png";
+      link.download = "Henry-EduTech-QR-27.12.02b.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7621,7 +7621,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-27.12.02a.png";
+      link.download = "Henry-EduTech-QR-27.12.02b.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7632,7 +7632,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 27.12.02a-" + CURRENT_BUILD;
+  var cacheVersion = "Build 27.12.02b-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
