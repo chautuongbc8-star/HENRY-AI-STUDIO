@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '27.12.07c';
+    const CURRENT_BUILD = '27.12.08';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -4474,122 +4474,277 @@ function henryWelcomeGreetingText(name, profileArg) {
         selectStudentTab("school");
         return;
       }
-      const pairId = String(profile.pairId || "").replace(/^0+(?=\d)/, "") || "—";
-      let stats = {};
-      try { stats = JSON.parse(localStorage.getItem("henry_speaking_stats") || "{}") || {}; } catch (e) {}
-      const firstNumber = (obj, keys) => {
+      const cleanPairId = value => String(value || "").replace(/^0+(?=\d)/, "");
+      const pairId = cleanPairId(profile.pairId || activeSession && activeSession.pairId || unlockedProfile.pairId);
+      const isEn = document.documentElement.lang === "en";
+      const parentStorageId = pairId || "unpaired";
+      const consentKey = "henry_parent_my_job_consent_v1_" + parentStorageId;
+      const reminderKey = "henry_parent_reminders";
+      const resourceKey = "henry_parent_my_job_resources_" + parentStorageId;
+      try { localStorage.removeItem("henry_parent_store"); } catch (e) {}
+      try { if (window.HenryVault && HenryVault.delete) HenryVault.delete("session", "henry_parent_store").catch(function () {}); } catch (e) {}
+      let consent = "";
+      try { consent = localStorage.getItem(consentKey) || ""; } catch (e) {}
+      const loadParentUsers = () => {
+        try {
+          const raw = JSON.parse(localStorage.getItem("henry_users_db") || "{\"users\":[]}");
+          return Array.isArray(raw) ? raw : (Array.isArray(raw.users) ? raw.users : Object.values(raw));
+        } catch (e) { return []; }
+      };
+      const findPartner = (id, name) => {
+        const users = loadParentUsers();
+        return users.find(user => user && id && cleanPairId(user.pairId) === id)
+          || users.find(user => user && name && String(user.name || user.fullName || "").trim().toLowerCase() === name.toLowerCase())
+          || null;
+      };
+      const linkedStudent = findPartner(pairId, String(profile.linkedStudentName || activeSession && activeSession.linkedStudentName || "").trim());
+      const studentName = String(linkedStudent && (linkedStudent.name || linkedStudent.fullName) || profile.linkedStudentName || activeSession && activeSession.linkedStudentName || "").trim();
+      const classBadge = document.getElementById("clientGlassbarBadge");
+      const headerClass = String(classBadge && classBadge.textContent || "").replace(/^🎓\s*/, "").trim();
+      let storedClassName = "";
+      try { storedClassName = localStorage.getItem("henry_student_class_name") || ""; } catch (e) {}
+      const className = String(linkedStudent && linkedStudent.className || (headerClass && !/^(tên lớp|class)$/i.test(headerClass) ? headerClass : "") || profile.className || storedClassName).trim();
+      const progress = linkedStudent && (linkedStudent.progress || linkedStudent.stats || linkedStudent) || {};
+      const metricValue = (obj, keys, arrayKeys) => {
         for (const key of keys) {
           const value = Number(obj && obj[key]);
           if (Number.isFinite(value) && value >= 0) return value;
         }
+        for (const key of arrayKeys) if (obj && Array.isArray(obj[key])) return obj[key].length;
         return 0;
       };
-      const count = firstNumber(stats, ["speakingCount", "sessions", "count", "lessonCount", "practiceCount"]);
-      const seconds = firstNumber(stats, ["durationSeconds", "totalSeconds", "duration", "totalDuration"]);
-      let examScore = firstNumber(stats, ["examScore", "score", "bestScore", "exam"]);
-      if (!examScore) {
-        try {
-          const examStats = JSON.parse(localStorage.getItem("henry_exam_stats") || "{}") || {};
-          examScore = firstNumber(examStats, ["score", "bestScore", "examScore", "percent"]);
-        } catch (e) {}
-      }
-      const durationText = seconds >= 3600
-        ? Math.floor(seconds / 3600) + ":" + String(Math.floor((seconds % 3600) / 60)).padStart(2, "0")
-        : Math.floor(seconds / 60) + "m";
-      let store = {};
-      try { store = JSON.parse(localStorage.getItem("henry_parent_store") || "{}") || {}; } catch (e) {}
-      const qrUrl = () => {
-        const bank = String(store.bank || "VCB").trim();
-        const account = String(store.account || "").replace(/\s+/g, "");
-        if (!account) return "";
-        const amount = String(store.amount || "").replace(/[^\d]/g, "");
-        const info = "PAIR-" + (String(profile.pairId || "").replace(/^0+(?=\d)/, "") || "");
-        return "https://img.vietqr.io/image/" + encodeURIComponent(bank) + "-" + encodeURIComponent(account) + "-compact2.png?" + (amount ? "amount=" + encodeURIComponent(amount) + "&" : "") + "addInfo=" + encodeURIComponent(info);
-      };
-      content.innerHTML = `<section class="view henry-parent-space" style="background:#fff;padding:18px"><style>
-        .henry-parent-space{max-width:none}.henry-parent-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:16px}.henry-parent-card{background:#fff;border:1.5px solid #fdba74;border-radius:18px;box-shadow:0 12px 30px rgba(6,95,70,.08);padding:18px}.henry-parent-card.store{border-color:#86efac}.henry-parent-card h2{margin:0 0 12px;color:#065f46;font-size:17px}.henry-parent-pair{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-weight:900}.henry-parent-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.henry-parent-stat{border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;padding:12px 8px;text-align:center}.henry-parent-stat b{display:block;color:#059669;font-size:20px}.henry-parent-stat span{display:block;margin-top:4px;color:#64748b;font-size:11px}.henry-store-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.henry-store-fields label{color:#475569;font-size:11px;font-weight:800}.henry-store-fields input,.henry-store-fields select{width:100%;margin-top:5px;padding:10px;border:1px solid #d1fae5;border-radius:10px;box-sizing:border-box;color:#064e3b}.henry-store-qr{display:grid;place-items:center;min-height:220px;margin-top:12px;border-radius:14px;border:1px dashed #86efac;background:#f8fafc}.henry-store-qr img{width:min(280px,100%);height:auto;border-radius:10px}.henry-store-empty{color:#64748b;text-align:center;font-size:12px}@media(max-width:760px){.henry-parent-grid{grid-template-columns:1fr}.henry-store-fields{grid-template-columns:1fr}.henry-parent-stats{grid-template-columns:1fr}.henry-parent-card{padding:14px}}
-      </style>
-      <h1 style="margin:0 0 14px;color:#064e3b;font-size:22px">My Space</h1>
-      ${(() => {
-        try {
-          const st = readBespokeState();
-          if (!st || st.mode !== "school") return "";
-          let who = "";
-          try { const rec = JSON.parse(sessionStorage.getItem("henry_unlocked_user") || "null"); who = rec && rec.name ? String(rec.name).trim() : ""; } catch (e) {}
-          if (!who) who = bespokeRecipientName(st) || bespokePersonaLabels[st.mode] || "";
-          const total = henryStudentStarTotal(who);
-          return '<div class="henry-school-star-reward" style="display:flex;align-items:center;gap:8px;margin:-4px 0 14px;padding:10px 12px;border:1.5px solid #f59e0b;border-radius:999px;background:#fff7ed;color:#92400e;font-size:13px;font-weight:900;width:max-content"><span aria-hidden="true">⭐</span><b id="henrySchoolStarTotal">' + String(total) + '</b><span>SCHOOL · Ngôi sao phần thưởng</span></div>';
-        } catch (e) { return ""; }
-      })()}
-      <div class="henry-parent-grid">
-        <article class="henry-parent-card"><h2>Kết nối gia đình <span style="float:right">Family Link</span></h2><div class="henry-parent-pair">PAIR ID · ${pairId}</div>
-          <div class="henry-parent-stats"><div class="henry-parent-stat"><b id="henryParentSpeakingCount">${count}</b><span>Bài Speaking<br>Speaking lessons</span></div><div class="henry-parent-stat"><b id="henryParentSpeakingDuration">${durationText}</b><span>Thời lượng nói<br>Speaking time</span></div><div class="henry-parent-stat"><b id="henryParentExamScore">${examScore || "—"}<small>${examScore ? "%" : ""}</small></b><span>Điểm Exam đọc<br>Reading exam score</span></div></div>
-        </article>
-        <article class="henry-parent-card store"><h2>Cửa hàng Tinh gọn <span style="float:right">VietQR Store</span></h2>
-          <div class="henry-store-fields">
-            <label>Tên cửa hàng / Dịch vụ · Store name<input id="henryStoreName" type="text" maxlength="80" value="${String(store.name || "").replace(/"/g, "&quot;")}" placeholder="Ví dụ: Henry English Shop"></label>
-            <label>Ngân hàng · Bank<select id="henryStoreBank"><option value="VCB">Vietcombank · VCB</option><option value="TCB">Techcombank · TCB</option><option value="MBB">MB Bank · MBB</option><option value="ACB">ACB · ACB</option><option value="BIDV">BIDV · BIDV</option><option value="VPB">VPBank · VPB</option></select></label>
-            <label>Số tài khoản · Account<input id="henryStoreAccount" type="text" inputmode="numeric" maxlength="30" value="${String(store.account || "").replace(/[^0-9]/g, "")}" placeholder="0123456789"></label>
-            <label>Số tiền mặc định · Amount (VND)<input id="henryStoreAmount" type="text" inputmode="numeric" maxlength="12" value="${String(store.amount || "").replace(/[^0-9]/g, "")}" placeholder="200000"></label>
+      const vocabularyCompleted = metricValue(progress, ["vocabularyCompleted", "wordsLearned", "wordsCompleted", "vocabularyCount", "vocabCount", "knownWords"], ["completedVocabulary", "learnedWords"]);
+      const lessonsCompleted = metricValue(progress, ["lessonsCompleted", "completedLessonCount", "lessonCount"], ["completedLessons", "finishedLessons"]);
+      const linked = Boolean(linkedStudent && pairId);
+      const studentLabel = studentName || (isEn ? "Not connected" : "Chưa kết nối");
+      const classLabel = className || (isEn ? "Not assigned" : "Chưa xếp lớp");
+      const jobIsLocked = consent !== "agreed";
+      let reminders = [];
+      try {
+        const savedReminders = JSON.parse(localStorage.getItem(reminderKey) || "[]");
+        reminders = Array.isArray(savedReminders) ? savedReminders.filter(item => item && cleanPairId(item.pairId) === pairId).slice(0, 3) : [];
+      } catch (e) {}
+      let resources = [];
+      try {
+        const savedResources = JSON.parse(localStorage.getItem(resourceKey) || "[]");
+        resources = Array.isArray(savedResources) ? savedResources : [];
+      } catch (e) {}
+      content.innerHTML = `<section class="view henry-parent-space">
+        <style>
+          .henry-parent-space{position:fixed;inset:52px 0 62px 260px;z-index:9000;display:flex;min-width:0;padding:10px;background:linear-gradient(145deg,#ecfdf5,#fff 58%,#fffbeb);color:#064e3b}
+          .henry-parent-frame{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column;overflow:hidden;border:1.5px solid rgba(0,177,79,.34);border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 16px 38px rgba(6,95,70,.14)}
+          .henry-parent-head{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(0,177,79,.2);background:linear-gradient(110deg,#00B14F,#078b49);color:#fff}
+          .henry-parent-head h1{margin:0;color:#fff;font-size:19px;font-weight:900;letter-spacing:.08em}
+          .henry-parent-head p{margin:3px 0 0;color:#effff4;font-size:11px}
+          .henry-parent-crown{display:grid;width:36px;height:36px;place-items:center;border:1px solid #f5b324;border-radius:50%;background:#fff8df;color:#8a5a00;font-size:18px}
+          .henry-parent-body{display:flex;flex:1;min-height:0;flex-direction:column;overflow:auto;padding:14px}
+          .henry-parent-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:0 0 auto;margin-bottom:12px;padding:5px;border:1px solid #ccebd8;border-radius:14px;background:#effaf3}
+          .henry-parent-tab{min-width:0;height:42px;border:1px solid transparent;border-radius:10px;background:transparent;color:#276344;font:inherit;font-size:13px;font-weight:900;letter-spacing:.04em}
+          .henry-parent-tab[aria-selected="true"]{border-color:#f5b324;background:linear-gradient(130deg,#00B14F,#078b49);color:#fff;box-shadow:0 5px 14px rgba(0,177,79,.2)}
+          .henry-parent-tab:disabled{cursor:not-allowed;opacity:.5}
+          .henry-parent-panel[hidden],.henry-parent-job-content[hidden],.henry-parent-disclaimer[hidden]{display:none!important}
+          .henry-parent-panel{min-height:0}
+          .henry-parent-card{padding:16px;border:1px solid #d7eee0;border-radius:15px;background:#fff;box-shadow:0 7px 20px rgba(6,95,70,.06)}
+          .henry-parent-card h2{margin:0 0 6px;color:#075b36;font-size:16px}
+          .henry-parent-sub{margin:0 0 12px;color:#64748b;font-size:11.5px;line-height:1.55}
+          .henry-parent-pair-row{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+          .henry-parent-pair-field{display:grid;flex:1 1 220px;gap:5px;color:#276344;font-size:10px;font-weight:850}
+          .henry-parent-pair-field input{width:100%;min-height:40px;padding:8px 11px;border:1px solid #a7dfbd;border-radius:10px;background:#fbfffc;color:#064e3b;font:inherit;font-size:13px}
+          .henry-parent-pair-action,.henry-parent-remind,.henry-parent-agree{min-height:40px;padding:8px 14px;border:1px solid #00B14F;border-radius:10px;background:#00B14F;color:#fff;font:inherit;font-size:12px;font-weight:900}
+          .henry-parent-pair-status,.henry-parent-notice{margin:9px 0 0;color:#047857;font-size:11.5px;font-weight:750;line-height:1.55}
+          .henry-parent-notice{padding:9px 11px;border:1px solid #f5b324;border-radius:10px;background:#fff9e7;color:#755000}
+          .henry-parent-student-card{margin-top:12px}
+          .henry-parent-profile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+          .henry-parent-profile-item,.henry-parent-stat{min-width:0;padding:10px;border:1px solid #e2f1e7;border-radius:11px;background:#f8fdf9}
+          .henry-parent-profile-item span,.henry-parent-stat span{display:block;color:#64748b;font-size:10px;font-weight:750}
+          .henry-parent-profile-item b,.henry-parent-stat b{display:block;margin-top:4px;color:#075b36;font-size:14px;overflow-wrap:anywhere}
+          .henry-parent-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+          .henry-parent-stat b{font-size:21px}
+          .henry-parent-history{margin-top:12px}
+          .henry-parent-history h3{margin:0 0 7px;color:#075b36;font-size:12px}
+          .henry-parent-history-list,.henry-parent-resource-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+          .henry-parent-history-item,.henry-parent-resource{padding:8px 10px;border:1px solid #e2f1e7;border-radius:10px;background:#fbfefc;color:#475569;font-size:10.5px;line-height:1.5}
+          .henry-parent-disclaimer{padding:16px;border:1.5px solid #f5b324;border-radius:15px;background:linear-gradient(145deg,#fffdf5,#fff 70%);box-shadow:0 8px 24px rgba(120,80,0,.08)}
+          .henry-parent-disclaimer h2{margin:0 0 6px;color:#725000;font-size:17px}
+          .henry-parent-disclaimer h3{margin:0 0 12px;color:#8a6508;font-size:11px}
+          .henry-parent-disclaimer p{margin:0 0 10px;color:#3f4650;font-size:12px;line-height:1.65}
+          .henry-parent-disclaimer-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+          .henry-parent-disagree{min-height:44px;padding:8px 12px;border:1.5px solid #dc2626;border-radius:11px;background:#fff1f2;color:#b91c1c;font:inherit;font-size:12px;font-weight:900}
+          .henry-parent-agree{min-height:44px;border:1.5px solid #f5b324;background:linear-gradient(110deg,#00B14F,#078b49);color:#fff;font-size:12px}
+          .henry-parent-job-content{padding:16px;border:1px solid #d7eee0;border-radius:15px;background:linear-gradient(145deg,#f6fff8,#fff 70%)}
+          .henry-parent-job-content h2{margin:0 0 6px;color:#075b36;font-size:16px}
+          .henry-parent-job-content p{margin:0 0 12px;color:#64748b;font-size:11.5px;line-height:1.6}
+          .henry-parent-resource{padding:11px}
+          .henry-parent-resource b{display:block;margin-bottom:4px;color:#075b36;font-size:12px}
+          .henry-parent-resource p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+          @media(max-width:768px){.henry-parent-space{inset:52px 0 62px!important;padding:6px}.henry-parent-frame{border-radius:14px}.henry-parent-head{padding:10px 12px}.henry-parent-body{padding:10px}.henry-parent-card,.henry-parent-job-content,.henry-parent-disclaimer{padding:12px}}
+          @media(max-width:420px){.henry-parent-profile,.henry-parent-stats{grid-template-columns:1fr 1fr}.henry-parent-head h1{font-size:16px}.henry-parent-disclaimer-actions{grid-template-columns:1fr}}
+        </style>
+        <div class="henry-parent-frame">
+          <div class="henry-parent-head"><div><h1>MY SPACE</h1><p><span class="lang-vi">Không gian đồng hành của Phụ huynh</span><span class="lang-en">Parent partner space</span></p></div><span class="henry-parent-crown" aria-hidden="true">♛</span></div>
+          <div class="henry-parent-body">
+            <div class="henry-parent-tabs" role="tablist" aria-label="Parent My Space">
+              <button type="button" class="henry-parent-tab" id="parentStudentTab" role="tab" aria-selected="true" aria-controls="parentStudentPanel">MY STUDENT</button>
+              <button type="button" class="henry-parent-tab" id="parentJobTab" role="tab" aria-selected="false" aria-controls="parentJobPanel"${consent === "disagreed" ? " disabled" : ""}>MY JOB</button>
+            </div>
+            <section class="henry-parent-panel" id="parentStudentPanel" role="tabpanel" aria-labelledby="parentStudentTab">
+              <article class="henry-parent-card">
+                <h2><span class="lang-vi">Kết nối PAIR ID</span><span class="lang-en">PAIR ID connection</span></h2>
+                <p class="henry-parent-sub"><span class="lang-vi">A / Pro H ↔ a / H · Nhập mã ghép đôi hoặc xem trạng thái kết nối với Partner.</span><span class="lang-en">A / Pro H ↔ a / H · Enter a pairing code or view your Partner connection.</span></p>
+                <form class="henry-parent-pair-row" id="parentPairForm">
+                  <label class="henry-parent-pair-field" for="parentPairId"><span class="lang-vi">PAIR ID</span><span class="lang-en">PAIR ID</span><input id="parentPairId" type="text" maxlength="40" autocomplete="off" value="${escapeHtml(pairId)}" placeholder="A / Pro H ↔ a / H"></label>
+                  <button type="submit" class="henry-parent-pair-action"><span class="lang-vi">Kết nối</span><span class="lang-en">Connect</span></button>
+                </form>
+                <p class="henry-parent-pair-status" id="parentPairStatus" role="status" aria-live="polite">${linked ? (isEn ? "Connected to your Partner." : "Đã kết nối với Partner.") : (isEn ? "Waiting for a matching student PAIR ID." : "Đang chờ mã PAIR ID khớp với Học viên.")}</p>
+              </article>
+              <article class="henry-parent-card henry-parent-student-card">
+                <h2><span class="lang-vi">Tiến độ học tập của Partner</span><span class="lang-en">Partner learning progress</span></h2>
+                <div class="henry-parent-profile">
+                  <div class="henry-parent-profile-item"><span><span class="lang-vi">Học viên</span><span class="lang-en">Student</span></span><b id="parentStudentName">${escapeHtml(studentLabel)}</b></div>
+                  <div class="henry-parent-profile-item"><span><span class="lang-vi">Lớp từ Mũ Tốt Nghiệp</span><span class="lang-en">Class from Graduation Cap</span></span><b id="parentStudentClass">${escapeHtml(classLabel)}</b></div>
+                </div>
+                <div class="henry-parent-stats">
+                  <div class="henry-parent-stat"><b id="parentVocabularyCount">${vocabularyCompleted}</b><span><span class="lang-vi">Từ vựng đã hoàn thành</span><span class="lang-en">Vocabulary completed</span></span></div>
+                  <div class="henry-parent-stat"><b id="parentLessonsCount">${lessonsCompleted}</b><span><span class="lang-vi">Bài học đã hoàn thành</span><span class="lang-en">Lessons completed</span></span></div>
+                </div>
+                <p class="henry-parent-sub" style="margin:8px 0 0"><span class="lang-vi">Số liệu hiển thị theo tiến độ được ghi nhận trong hồ sơ Partner trên thiết bị này.</span><span class="lang-en">Counts reflect Partner progress recorded in this device's profile.</span></p>
+                <div class="henry-parent-history">
+                  <h3><span class="lang-vi">Lịch sử lời nhắc</span><span class="lang-en">Encouragement history</span></h3>
+                  <ul class="henry-parent-history-list" id="parentReminderHistory"></ul>
+                  <button type="button" class="henry-parent-remind" id="parentReminderButton"><span class="lang-vi">Gửi lời nhắc / Động viên tiến độ</span><span class="lang-en">Send a progress reminder / encouragement</span></button>
+                  <p class="henry-parent-pair-status" id="parentReminderStatus" role="status" aria-live="polite"></p>
+                </div>
+              </article>
+              <p class="henry-parent-notice" id="parentJobStoppedNotice" role="status" aria-live="polite"${consent === "disagreed" ? "" : " hidden"}><span class="lang-vi">Bạn đã chọn Không đồng ý. Khu vực MY JOB đã dừng lại — bạn chỉ có thể truy cập vào MY STUDENT.</span><span class="lang-en">You selected Disagree. MY JOB is halted — you can only access MY STUDENT.</span></p>
+            </section>
+            <section class="henry-parent-panel" id="parentJobPanel" role="tabpanel" aria-labelledby="parentJobTab" hidden>
+              <article class="henry-parent-disclaimer" id="parentJobDisclaimer"${jobIsLocked ? "" : " hidden"}>
+                <h2><span class="lang-vi">Bảng Tuyên Bố Miễn Trừ Trách Nhiệm Cao Nhất</span><span class="lang-en">Highest-Level Liability Disclaimer</span></h2>
+                <h3><span class="lang-vi">Bản Demo Nội Dung Cơ Bản — Song ngữ VI | EN</span><span class="lang-en">Basic Content Demo — Vietnamese | English</span></h3>
+                <p><span class="lang-vi">Bạn là <strong>Self-Commander</strong>, người dùng tự chủ và tự chịu trách nhiệm hoàn toàn về mọi quyết định, nội dung, giao dịch và việc tuân thủ pháp luật sở tại. Hãy tự đánh giá tính phù hợp và tính hợp pháp trước khi hành động.</span><span class="lang-en">You are the <strong>Self-Commander</strong>, an autonomous user fully responsible for your decisions, content, transactions, and compliance with applicable local laws. Assess suitability and legality before acting.</span></p>
+                <p><span class="lang-vi">Nền tảng chỉ cung cấp công cụ công nghệ độc lập; không đưa ra tư vấn chuyên môn hoặc bảo đảm kết quả. Trong phạm vi pháp luật cho phép, nền tảng được miễn trừ trách nhiệm phát sinh từ việc bạn sử dụng công cụ, nội dung hoặc giao dịch của mình.</span><span class="lang-en">The platform provides independent technology tools only; it does not provide professional advice or guarantee outcomes. To the extent permitted by law, the platform disclaims liability arising from your use of the tools, your content, or your transactions.</span></p>
+                <div class="henry-parent-disclaimer-actions">
+                  <button type="button" class="henry-parent-disagree" id="parentJobDisagree"><span class="lang-vi">Không đồng ý</span><span class="lang-en">Disagree</span></button>
+                  <button type="button" class="henry-parent-agree" id="parentJobAgree"><span class="lang-vi">Đồng ý</span><span class="lang-en">Agree</span></button>
+                </div>
+                <p class="henry-parent-pair-status" id="parentJobConsentStatus" role="status" aria-live="polite"></p>
+              </article>
+              <article class="henry-parent-job-content" id="parentJobContent"${consent === "agreed" ? "" : " hidden"}>
+                <h2><span class="lang-vi">Không gian làm việc Self-Commander</span><span class="lang-en">Self-Commander workspace</span></h2>
+                <p><span class="lang-vi">Bản demo cơ bản đã sẵn sàng. Tài nguyên được lưu tại MY JOB trên thiết bị này; có thể được gửi từ Note khi luồng tích hợp được kích hoạt.</span><span class="lang-en">The basic demo is ready. Resources are stored in MY JOB on this device and can be received from Note when its integration is enabled.</span></p>
+                <ul class="henry-parent-resource-list" id="parentJobResources"></ul>
+              </article>
+            </section>
           </div>
-          <div class="henry-store-qr" id="henryStoreQr"></div>
-        </article>
-      </div></section>`;
-      try { const bankSelect = document.getElementById("henryStoreBank"); if (bankSelect) bankSelect.value = String(store.bank || "VCB"); } catch (e) {}
-      const saveStore = () => {
-        const next = {
-          name: (document.getElementById("henryStoreName") || {}).value || "",
-          bank: (document.getElementById("henryStoreBank") || {}).value || "VCB",
-          account: (document.getElementById("henryStoreAccount") || {}).value || "",
-          amount: (document.getElementById("henryStoreAmount") || {}).value || ""
-        };
-        store = next;
-        try { localStorage.setItem("henry_parent_store", JSON.stringify(next)); } catch (e) {}
-        try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_parent_store", next).catch(function () {}); } catch (e) {}
-        const host = document.getElementById("henryStoreQr");
-        if (!host) return;
-        const account = String(next.account || "").replace(/\s+/g, "");
-        if (!account) { host.innerHTML = `<div class="henry-store-empty">Nhập số tài khoản để sinh mã VietQR tự động<br>Enter account number to generate VietQR</div>`; return; }
-        const amount = String(next.amount || "").replace(/[^\d]/g, "");
-        const pair = String(profile.pairId || "");
-        const info = "PAIR-" + pair;
-        const url = "https://img.vietqr.io/image/" + encodeURIComponent(next.bank) + "-" + encodeURIComponent(account) + "-compact2.png?" + (amount ? "amount=" + encodeURIComponent(amount) + "&" : "") + "addInfo=" + encodeURIComponent(info);
-        host.innerHTML = `<img src="${url}" alt="VietQR PAIR ${pair}" referrerpolicy="no-referrer">`;
+        </div>
+      </section>`;
+      const selectParentTab = tabName => {
+        const studentActive = tabName === "student";
+        const studentTab = document.getElementById("parentStudentTab");
+        const jobTab = document.getElementById("parentJobTab");
+        const studentPanel = document.getElementById("parentStudentPanel");
+        const jobPanel = document.getElementById("parentJobPanel");
+        if (!studentActive && (consent === "disagreed" || consent === "denied")) return false;
+        if (studentTab) studentTab.setAttribute("aria-selected", String(studentActive));
+        if (jobTab) jobTab.setAttribute("aria-selected", String(!studentActive));
+        if (studentPanel) studentPanel.hidden = !studentActive;
+        if (jobPanel) jobPanel.hidden = studentActive;
+        return true;
       };
-      ["henryStoreName","henryStoreBank","henryStoreAccount","henryStoreAmount"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("input", saveStore);
-        if (el && el.tagName === "SELECT") el.addEventListener("change", saveStore);
+      const pairForm = document.getElementById("parentPairForm");
+      if (pairForm) pairForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const typed = String((document.getElementById("parentPairId") || {}).value || "").trim();
+        const parsed = henryParsePairRouting(typed, "");
+        const nextPairId = cleanPairId(parsed.pairId || (typed.match(/\d{1,12}/) || [""])[0]);
+        const status = document.getElementById("parentPairStatus");
+        if (!nextPairId) {
+          if (status) status.textContent = isEn ? "Enter a valid PAIR ID containing its pair number." : "Vui lòng nhập PAIR ID hợp lệ có chứa mã số ghép đôi.";
+          return;
+        }
+        profile = { ...profile, role: "parent", pairId: nextPairId };
+        try { localStorage.setItem("henry_profile", JSON.stringify(profile)); }
+        catch (error) { if (status) status.textContent = isEn ? "Could not save PAIR ID in local storage." : "Không thể lưu PAIR ID vào localStorage."; return; }
+        try { henrySaveActiveSession({ role: "parent", pairId: nextPairId }); } catch (e) {}
+        try { if (window.HenryVault && HenryVault.set) HenryVault.set("session", "henry_profile", profile).catch(function () {}); } catch (e) {}
+        renderMySpace();
       });
-      saveStore();
-      if (window.HenryVault && HenryVault.getAll) {
-        Promise.all([HenryVault.getAll("recordings").catch(function () { return []; }), HenryVault.getAll("curriculum_packs").catch(function () { return []; }), HenryVault.getAll("session").catch(function () { return []; })]).then(function (bundles) {
-          let recordingCount = count, speakingSeconds = seconds;
-          const recordings = bundles[0] || [];
-          if (Array.isArray(recordings) && recordings.length) {
-            recordingCount = Math.max(recordingCount, recordings.length);
-            recordings.forEach(function (row) {
-              const value = row && row.value ? row.value : row;
-              const recordingSeconds = firstNumber(value || {}, ["durationSeconds", "duration", "seconds"]);
-              speakingSeconds += recordingSeconds;
-            });
-          }
-          const vaultSession = bundles[2] || [];
-          let vaultExamScore = 0;
-          vaultSession.forEach(function (row) {
-            const value = row && row.value ? row.value : row;
-            vaultExamScore = Math.max(vaultExamScore, firstNumber(value || {}, ["examScore", "score", "bestScore", "exam"]));
-          });
-          if (vaultExamScore) {
-            const examEl = document.getElementById("henryParentExamScore");
-            if (examEl) examEl.innerHTML = String(vaultExamScore) + "<small>%</small>";
-          }
-          const durationEl = document.getElementById("henryParentSpeakingDuration");
-          const countEl = document.getElementById("henryParentSpeakingCount");
-          if (countEl) countEl.textContent = String(recordingCount);
-          if (durationEl) durationEl.textContent = speakingSeconds >= 3600 ? Math.floor(speakingSeconds / 3600) + ":" + String(Math.floor((speakingSeconds % 3600) / 60)).padStart(2, "0") : Math.floor(speakingSeconds / 60) + "m";
-        }).catch(function () {});
-      }
+      const reminderHistory = document.getElementById("parentReminderHistory");
+      if (reminderHistory) reminderHistory.innerHTML = reminders.length
+        ? reminders.map(item => `<li class="henry-parent-history-item">${escapeHtml(item.message || "")}<br><small>${escapeHtml(new Date(item.createdAt || "").toLocaleString(isEn ? "en" : "vi"))}</small></li>`).join("")
+        : `<li class="henry-parent-history-item"><span class="lang-vi">Chưa có lời nhắc nào.</span><span class="lang-en">No reminders yet.</span></li>`;
+      const reminderButton = document.getElementById("parentReminderButton");
+      if (reminderButton) reminderButton.addEventListener("click", () => {
+        const message = isEn ? "You're making progress—keep going, one lesson at a time!" : "Con đang tiến bộ—hãy tiếp tục nhé, từng bài học một!";
+        const record = { pairId: pairId, studentName: studentName, message: message, createdAt: new Date().toISOString() };
+        const status = document.getElementById("parentReminderStatus");
+        try {
+          const all = JSON.parse(localStorage.getItem(reminderKey) || "[]");
+          const next = Array.isArray(all) ? all : [];
+          next.unshift(record);
+          localStorage.setItem(reminderKey, JSON.stringify(next.slice(0, 200)));
+          if (status) status.textContent = isEn ? "Encouragement saved to this device's Partner reminder history." : "Đã lưu lời động viên vào lịch sử Partner trên thiết bị này.";
+          const history = document.getElementById("parentReminderHistory");
+          if (history) history.innerHTML = `<li class="henry-parent-history-item">${escapeHtml(message)}<br><small>${escapeHtml(new Date(record.createdAt).toLocaleString(isEn ? "en" : "vi"))}</small></li>` + history.innerHTML;
+        } catch (error) {
+          if (status) status.textContent = isEn ? "Could not save the reminder to local storage." : "Không thể lưu lời nhắc vào localStorage.";
+        }
+      });
+      const renderParentResources = () => {
+        const host = document.getElementById("parentJobResources");
+        if (!host) return;
+        host.innerHTML = resources.length
+          ? resources.map(resource => `<li class="henry-parent-resource"><b>${escapeHtml(resource.title || (isEn ? "Saved resource" : "Tài nguyên đã lưu"))}</b><p>${escapeHtml(resource.text || "")}</p></li>`).join("")
+          : `<li class="henry-parent-resource"><span class="lang-vi">Chưa có tài nguyên công việc. Nội dung từ Note sẽ xuất hiện tại đây khi được lưu vào MY JOB.</span><span class="lang-en">No work resources yet. Note content will appear here when saved to MY JOB.</span></li>`;
+      };
+      window.henrySaveParentJobItem = function (item) {
+        if (consent !== "agreed") throw new Error("MY JOB is locked until the disclaimer is accepted.");
+        const payload = item && typeof item === "object" ? item : {};
+        const title = String(payload.title || "").trim().slice(0, 120);
+        const text = String(payload.text || payload.body || "").trim().slice(0, 4000);
+        if (!title && !text) throw new Error("MY JOB resource needs a title or text.");
+        const resource = { id: "parent-job-" + Date.now(), source: String(payload.source || "Note").slice(0, 40), title: title || (isEn ? "Saved Note" : "Ghi chú đã lưu"), text: text, createdAt: new Date().toISOString() };
+        resources.unshift(resource);
+        resources = resources.slice(0, 200);
+        localStorage.setItem(resourceKey, JSON.stringify(resources));
+        renderParentResources();
+        return resource;
+      };
+      renderParentResources();
+      const parentStudentTab = document.getElementById("parentStudentTab");
+      const parentJobTab = document.getElementById("parentJobTab");
+      if (parentStudentTab) parentStudentTab.addEventListener("click", () => selectParentTab("student"));
+      if (parentJobTab) parentJobTab.addEventListener("click", () => {
+        if (consent === "disagreed" || consent === "denied") return;
+        selectParentTab("job");
+      });
+      const agreeButton = document.getElementById("parentJobAgree");
+      if (agreeButton) agreeButton.addEventListener("click", () => {
+        try { localStorage.setItem(consentKey, "agreed"); }
+        catch (error) {
+          const status = document.getElementById("parentJobConsentStatus");
+          if (status) status.textContent = isEn ? "Could not save your decision. MY JOB remains locked." : "Không thể lưu lựa chọn. MY JOB vẫn đang khóa.";
+          return;
+        }
+        consent = "agreed";
+        const disclaimer = document.getElementById("parentJobDisclaimer");
+        const jobContent = document.getElementById("parentJobContent");
+        if (disclaimer) disclaimer.hidden = true;
+        if (jobContent) jobContent.hidden = false;
+        selectParentTab("job");
+        renderParentResources();
+      });
+      const disagreeButton = document.getElementById("parentJobDisagree");
+      if (disagreeButton) disagreeButton.addEventListener("click", () => {
+        try { localStorage.setItem(consentKey, "disagreed"); } catch (error) { consent = "denied"; }
+        consent = consent === "denied" ? "denied" : "disagreed";
+        const jobTab = document.getElementById("parentJobTab");
+        const notice = document.getElementById("parentJobStoppedNotice");
+        if (jobTab) jobTab.disabled = true;
+        if (notice) notice.hidden = false;
+        selectParentTab("student");
+      });
+      selectParentTab("student");
       try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
     }
     window.henryReadStudentSavedItems = function (destination) {
@@ -5033,7 +5188,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.07c</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.08</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
