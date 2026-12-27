@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '27.12.08a';
+    const CURRENT_BUILD = '27.12.08b';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -4478,13 +4478,21 @@ function henryWelcomeGreetingText(name, profileArg) {
       const pairId = cleanPairId(profile.pairId || activeSession && activeSession.pairId || unlockedProfile.pairId);
       const isEn = document.documentElement.lang === "en";
       const parentStorageId = pairId || "unpaired";
-      const consentKey = "henry_parent_my_job_consent_v1_" + parentStorageId;
+      const consentKey = "henry_parent_myjob_agreed";
+      const legacyConsentKey = "henry_parent_my_job_consent_v1_" + parentStorageId;
       const reminderKey = "henry_parent_reminders";
       const resourceKey = "henry_parent_my_job_resources_" + parentStorageId;
       try { localStorage.removeItem("henry_parent_store"); } catch (e) {}
       try { if (window.HenryVault && HenryVault.delete) HenryVault.delete("session", "henry_parent_store").catch(function () {}); } catch (e) {}
       let consent = "";
-      try { consent = localStorage.getItem(consentKey) || ""; } catch (e) {}
+      try {
+        consent = localStorage.getItem(consentKey) || "";
+        if (consent !== "true" && consent !== "false") {
+          const legacyConsent = localStorage.getItem(legacyConsentKey);
+          if (legacyConsent === "agreed") consent = "true";
+          else if (legacyConsent === "disagreed") consent = "false";
+        }
+      } catch (e) {}
       const loadParentUsers = () => {
         try {
           const raw = JSON.parse(localStorage.getItem("henry_users_db") || "{\"users\":[]}");
@@ -4518,7 +4526,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       const linked = Boolean(linkedStudent && pairId);
       const studentLabel = studentName || (isEn ? "Not connected" : "Chưa kết nối");
       const classLabel = className || (isEn ? "Not assigned" : "Chưa xếp lớp");
-      const jobIsLocked = consent !== "agreed";
+      const jobIsLocked = consent !== "true";
       let reminders = [];
       try {
         const savedReminders = JSON.parse(localStorage.getItem(reminderKey) || "[]");
@@ -4537,12 +4545,11 @@ function henryWelcomeGreetingText(name, profileArg) {
           .henry-parent-head h1{margin:0;color:#fff;font-size:19px;font-weight:900;letter-spacing:.08em}
           .henry-parent-head p{margin:3px 0 0;color:#effff4;font-size:11px}
           .henry-parent-head-side{display:flex;align-items:center;gap:9px}
-          .henry-parent-crown{display:grid;width:36px;height:36px;place-items:center;border:1px solid #f5b324;border-radius:50%;background:#fff8df;color:#8a5a00;font-size:18px}
           .henry-parent-pair-wrap{position:relative}
           .henry-parent-pair-pill{min-height:36px;padding:7px 12px;border:1px solid #f5b324;border-radius:999px;background:#fff8df;color:#075b36;font:inherit;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer;pointer-events:auto}
           .henry-parent-pair-popover{position:absolute;top:calc(100% + 9px);right:0;z-index:9005;width:min(330px,calc(100vw - 32px));padding:12px;border:1px solid #a7dfbd;border-radius:13px;background:#fff;box-shadow:0 14px 34px rgba(6,95,70,.2);color:#064e3b}
           .henry-parent-pair-popover[hidden]{display:none!important}
-          .henry-parent-body{display:flex;flex:1;min-height:0;flex-direction:column;overflow-y:auto;padding:14px 14px 115px!important}
+          .henry-parent-body{display:flex;flex:1;min-height:0;flex-direction:column;overflow-y:auto;padding:14px 14px 120px!important}
           .henry-parent-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:0 0 auto;margin-bottom:12px;padding:5px;border:1px solid #ccebd8;border-radius:14px;background:#effaf3}
           .henry-parent-tab{min-width:0;height:42px;border:1px solid transparent;border-radius:10px;background:transparent;color:#276344;font:inherit;font-size:13px;font-weight:900;letter-spacing:.04em;cursor:pointer;pointer-events:auto}
           .henry-parent-tab[aria-selected="true"]{border-color:#f5b324;background:linear-gradient(130deg,#00B14F,#078b49);color:#fff;box-shadow:0 5px 14px rgba(0,177,79,.2)}
@@ -4571,32 +4578,33 @@ function henryWelcomeGreetingText(name, profileArg) {
           .henry-parent-history-item,.henry-parent-resource{padding:8px 10px;border:1px solid #e2f1e7;border-radius:10px;background:#fbfefc;color:#475569;font-size:10.5px;line-height:1.5}
           .henry-parent-disclaimer{padding:16px;border:1.5px solid #f5b324;border-radius:15px;background:linear-gradient(145deg,#fffdf5,#fff 70%);box-shadow:0 8px 24px rgba(120,80,0,.08)}
           .henry-parent-disclaimer h2{margin:0 0 6px;color:#725000;font-size:17px}
-          .henry-parent-disclaimer h3{margin:0 0 12px;color:#8a6508;font-size:11px}
           .henry-parent-disclaimer p{margin:0 0 10px;color:#3f4650;font-size:12px;line-height:1.65}
-          .henry-parent-disclaimer-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+          .henry-parent-disclaimer-actions{position:relative;z-index:5;pointer-events:auto;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
           .henry-parent-disagree{min-height:44px;padding:8px 12px;border:1.5px solid #dc2626;border-radius:11px;background:#fff1f2;color:#b91c1c;font:inherit;font-size:12px;font-weight:900}
           .henry-parent-agree{min-height:44px;border:1.5px solid #f5b324;background:linear-gradient(110deg,#00B14F,#078b49);color:#fff;font-size:12px}
+          .henry-parent-disagree,.henry-parent-agree{position:relative;z-index:5;pointer-events:auto;cursor:pointer}
           .henry-parent-job-content{padding:16px;border:1px solid #d7eee0;border-radius:15px;background:linear-gradient(145deg,#fff8dc,#ecfdf5 70%)}
           .henry-parent-job-content h2{margin:0 0 6px;color:#075b36;font-size:16px}
           .henry-parent-job-content p{margin:0 0 12px;color:#64748b;font-size:11.5px;line-height:1.6}
           .henry-parent-paradise-title{display:flex;align-items:center;gap:9px;margin-bottom:12px;padding:11px 13px;border:1px solid #f5b324;border-radius:13px;background:linear-gradient(105deg,#fff4c4,#ecfdf5);color:#075b36;font-size:13px;font-weight:950}
-          .henry-parent-gateway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+          .henry-parent-gateway-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
           .henry-parent-gateway{min-width:0;padding:12px;border:1px solid #f5d875;border-radius:13px;background:rgba(255,255,255,.86);box-shadow:0 5px 14px rgba(120,80,0,.06)}
           .henry-parent-gateway b{display:block;color:#075b36;font-size:11px}
           .henry-parent-gateway span{display:block;margin-top:5px;color:#64748b;font-size:10px;line-height:1.5}
           .henry-parent-resource{padding:11px}
           .henry-parent-resource b{display:block;margin-bottom:4px;color:#075b36;font-size:12px}
           .henry-parent-resource p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-          @media(max-width:768px){.henry-parent-space{inset:52px 0 62px!important;padding:6px}.henry-parent-frame{border-radius:14px}.henry-parent-head{padding:10px 12px}.henry-parent-body{padding:10px 10px 115px!important}.henry-parent-card,.henry-parent-job-content,.henry-parent-disclaimer{padding:12px}}
+          @media(max-width:768px){.henry-parent-space{inset:52px 0 62px!important;padding:6px}.henry-parent-frame{border-radius:14px}.henry-parent-head{padding:10px 12px}.henry-parent-body{padding:10px 10px 120px!important}.henry-parent-card,.henry-parent-job-content,.henry-parent-disclaimer{padding:12px}}
+          @media(max-width:900px){.henry-parent-gateway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
           @media(max-width:520px){.henry-parent-gateway-grid{grid-template-columns:1fr}}
-          @media(max-width:420px){.henry-parent-profile,.henry-parent-stats{grid-template-columns:1fr 1fr}.henry-parent-head h1{font-size:16px}.henry-parent-head-side{gap:5px}.henry-parent-pair-pill{padding:6px 8px;font-size:10px}.henry-parent-crown{width:32px;height:32px}.henry-parent-disclaimer-actions{grid-template-columns:1fr}}
+          @media(max-width:420px){.henry-parent-profile,.henry-parent-stats{grid-template-columns:1fr 1fr}.henry-parent-head h1{font-size:16px}.henry-parent-head-side{gap:5px}.henry-parent-pair-pill{padding:6px 8px;font-size:10px}.henry-parent-disclaimer-actions{grid-template-columns:1fr}}
         </style>
         <div class="henry-parent-frame">
-          <div class="henry-parent-head"><div><h1>MY SPACE</h1><p><span class="lang-vi">Không gian đồng hành của Phụ huynh</span><span class="lang-en">Parent partner space</span></p></div><div class="henry-parent-head-side"><div class="henry-parent-pair-wrap"><button type="button" class="henry-parent-pair-pill" id="parentPairToggle" aria-expanded="false" aria-controls="parentPairPopover">🔗 PAIR: ${escapeHtml(pairId || "—")}</button><div class="henry-parent-pair-popover" id="parentPairPopover" hidden><p class="henry-parent-sub"><span class="lang-vi">A / Pro H ↔ a / H · Kết nối trực tiếp với Partner.</span><span class="lang-en">A / Pro H ↔ a / H · Connect directly with your Partner.</span></p><form class="henry-parent-pair-row" id="parentPairForm"><label class="henry-parent-pair-field" for="parentPairId"><span class="lang-vi">PAIR ID</span><span class="lang-en">PAIR ID</span><input id="parentPairId" type="text" maxlength="40" autocomplete="off" value="${escapeHtml(pairId)}" placeholder="A / Pro H ↔ a / H"></label><button type="submit" class="henry-parent-pair-action"><span class="lang-vi">Kết nối</span><span class="lang-en">Connect</span></button></form><p class="henry-parent-pair-status" id="parentPairStatus" role="status" aria-live="polite">${linked ? (isEn ? "Connected to your Partner." : "Đã kết nối với Partner.") : (isEn ? "Waiting for a matching student PAIR ID." : "Đang chờ mã PAIR ID khớp với Học viên.")}</p></div></div><span class="henry-parent-crown" aria-hidden="true">♛</span></div></div>
+          <div class="henry-parent-head"><div><h1>MY SPACE</h1><p><span class="lang-vi">Không gian đồng hành của Phụ huynh</span><span class="lang-en">Parent partner space</span></p></div><div class="henry-parent-head-side"><div class="henry-parent-pair-wrap"><button type="button" class="henry-parent-pair-pill" id="parentPairToggle" aria-expanded="false" aria-controls="parentPairPopover">🔗 PAIR: ${escapeHtml(pairId || "—")}</button><div class="henry-parent-pair-popover" id="parentPairPopover" hidden><p class="henry-parent-sub"><span class="lang-vi">A / Pro H ↔ a / H · Kết nối trực tiếp với Partner.</span><span class="lang-en">A / Pro H ↔ a / H · Connect directly with your Partner.</span></p><form class="henry-parent-pair-row" id="parentPairForm"><label class="henry-parent-pair-field" for="parentPairId"><span class="lang-vi">PAIR ID</span><span class="lang-en">PAIR ID</span><input id="parentPairId" type="text" maxlength="40" autocomplete="off" value="${escapeHtml(pairId)}" placeholder="A / Pro H ↔ a / H"></label><button type="submit" class="henry-parent-pair-action"><span class="lang-vi">Kết nối</span><span class="lang-en">Connect</span></button></form><p class="henry-parent-pair-status" id="parentPairStatus" role="status" aria-live="polite">${linked ? (isEn ? "Connected to your Partner." : "Đã kết nối với Partner.") : (isEn ? "Waiting for a matching student PAIR ID." : "Đang chờ mã PAIR ID khớp với Học viên.")}</p></div></div></div></div>
           <div class="henry-parent-body">
             <div class="henry-parent-tabs" role="tablist" aria-label="Parent My Space">
               <button type="button" class="henry-parent-tab" id="parentStudentTab" role="tab" aria-selected="true" aria-controls="parentStudentPanel">MY STUDENT</button>
-              <button type="button" class="henry-parent-tab" id="parentJobTab" role="tab" aria-selected="false" aria-controls="parentJobPanel"${consent === "disagreed" ? " disabled" : ""} style="pointer-events:auto;cursor:pointer">MY JOB</button>
+              <button type="button" class="henry-parent-tab" id="parentJobTab" role="tab" aria-selected="false" aria-controls="parentJobPanel" style="pointer-events:auto;cursor:pointer">MY JOB</button>
             </div>
             <section class="henry-parent-panel" id="parentStudentPanel" role="tabpanel" aria-labelledby="parentStudentTab">
               <article class="henry-parent-card henry-parent-student-card">
@@ -4617,28 +4625,28 @@ function henryWelcomeGreetingText(name, profileArg) {
                   <p class="henry-parent-pair-status" id="parentReminderStatus" role="status" aria-live="polite"></p>
                 </div>
               </article>
-              <p class="henry-parent-notice" id="parentJobStoppedNotice" role="status" aria-live="polite"${consent === "disagreed" ? "" : " hidden"}><span class="lang-vi">Bạn đã chọn Không đồng ý. Khu vực MY JOB đã dừng lại — bạn chỉ có thể truy cập vào MY STUDENT.</span><span class="lang-en">You selected Disagree. MY JOB is halted — you can only access MY STUDENT.</span></p>
+              <p class="henry-parent-notice" id="parentJobStoppedNotice" role="status" aria-live="polite"${consent === "false" ? "" : " hidden"}><span class="lang-vi">Đã dừng truy cập MY JOB. Bạn chỉ có thể sử dụng MY STUDENT.</span><span class="lang-en">MY JOB halted. You can only access MY STUDENT.</span></p>
             </section>
             <section class="henry-parent-panel" id="parentJobPanel" role="tabpanel" aria-labelledby="parentJobTab" hidden>
               <article class="henry-parent-disclaimer" id="parentJobDisclaimer"${jobIsLocked ? "" : " hidden"}>
-                <h2><span class="lang-vi">Bảng Tuyên Bố Miễn Trừ Trách Nhiệm Cao Nhất</span><span class="lang-en">Highest-Level Liability Disclaimer</span></h2>
-                <h3><span class="lang-vi">Bản Demo Nội Dung Cơ Bản — Song ngữ VI | EN</span><span class="lang-en">Basic Content Demo — Vietnamese | English</span></h3>
+                <h2><span class="lang-vi">TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM</span><span class="lang-en">DISCLAIMER</span></h2>
                 <p><span class="lang-vi">Bạn là <strong>Self-Commander</strong>, người dùng tự chủ và tự chịu trách nhiệm hoàn toàn về mọi quyết định, nội dung, giao dịch và việc tuân thủ pháp luật sở tại. Hãy tự đánh giá tính phù hợp và tính hợp pháp trước khi hành động.</span><span class="lang-en">You are the <strong>Self-Commander</strong>, an autonomous user fully responsible for your decisions, content, transactions, and compliance with applicable local laws. Assess suitability and legality before acting.</span></p>
                 <p><span class="lang-vi">Nền tảng chỉ cung cấp công cụ công nghệ độc lập; không đưa ra tư vấn chuyên môn hoặc bảo đảm kết quả. Trong phạm vi pháp luật cho phép, nền tảng được miễn trừ trách nhiệm phát sinh từ việc bạn sử dụng công cụ, nội dung hoặc giao dịch của mình.</span><span class="lang-en">The platform provides independent technology tools only; it does not provide professional advice or guarantee outcomes. To the extent permitted by law, the platform disclaims liability arising from your use of the tools, your content, or your transactions.</span></p>
                 <div class="henry-parent-disclaimer-actions">
-                  <button type="button" class="henry-parent-disagree" id="parentJobDisagree"><span class="lang-vi">Không đồng ý</span><span class="lang-en">Disagree</span></button>
-                  <button type="button" class="henry-parent-agree" id="parentJobAgree"><span class="lang-vi">Đồng ý</span><span class="lang-en">Agree</span></button>
+                  <button type="button" class="henry-parent-disagree" id="parentJobDisagree" style="position:relative;z-index:5;pointer-events:auto;cursor:pointer"><span class="lang-vi">Không đồng ý</span><span class="lang-en">Disagree</span></button>
+                  <button type="button" class="henry-parent-agree" id="parentJobAgree" style="position:relative;z-index:5;pointer-events:auto;cursor:pointer"><span class="lang-vi">Đồng ý</span><span class="lang-en">Agree</span></button>
                 </div>
                 <p class="henry-parent-pair-status" id="parentJobConsentStatus" role="status" aria-live="polite"></p>
               </article>
-              <article class="henry-parent-job-content" id="parentJobContent"${consent === "agreed" ? "" : " hidden"}>
+              <article class="henry-parent-job-content" id="parentJobContent"${consent === "true" ? "" : " hidden"}>
                 <div class="henry-parent-paradise-title"><span aria-hidden="true">✦</span><span class="lang-vi">Cánh Cửa Đến Thiên Đường · Self-Commander</span><span class="lang-en">Self-Commander Paradise Gateway</span></div>
                 <h2><span class="lang-vi">Không gian làm việc tự chủ</span><span class="lang-en">Autonomous workspace</span></h2>
                 <p><span class="lang-vi">Bản demo cơ bản đã sẵn sàng. Những cánh cửa tài nguyên và công cụ tự chủ sẽ đón nhận dữ liệu, sẵn sàng nâng cấp ở bản chính thức.</span><span class="lang-en">The basic demo is ready. These resource and self-directed tool gateways are ready to receive data and future official upgrades.</span></p>
                 <div class="henry-parent-gateway-grid">
-                  <article class="henry-parent-gateway"><b><span class="lang-vi">TÀI NGUYÊN CỦA TÔI</span><span class="lang-en">MY RESOURCES</span></b><span><span class="lang-vi">Kho tài nguyên công việc được lưu trữ riêng.</span><span class="lang-en">A private library for saved work resources.</span></span></article>
-                  <article class="henry-parent-gateway"><b><span class="lang-vi">CÔNG CỤ TỰ CHỦ</span><span class="lang-en">SELF-COMMANDER TOOLS</span></b><span><span class="lang-vi">Sẵn sàng cho các công cụ và dữ liệu tiếp theo.</span><span class="lang-en">Ready for upcoming tools and data.</span></span></article>
-                  <article class="henry-parent-gateway"><b><span class="lang-vi">CẦU NỐI NOTE</span><span class="lang-en">NOTE BRIDGE</span></b><span><span class="lang-vi">Không gian chờ tài nguyên được gửi từ Note.</span><span class="lang-en">A ready space for resources sent from Note.</span></span></article>
+                  <article class="henry-parent-gateway"><b><span class="lang-vi">KHO TÀI NGUYÊN TỰ CHỦ</span><span class="lang-en">AUTONOMOUS RESOURCE LIBRARY</span></b><span><span class="lang-vi">Kho tài nguyên công việc được lưu trữ riêng.</span><span class="lang-en">A private library for saved work resources.</span></span></article>
+                  <article class="henry-parent-gateway"><b><span class="lang-vi">KẾT NỐI GIÁ TRỊ CỘNG ĐỒNG</span><span class="lang-en">COMMUNITY VALUE CONNECTIONS</span></b><span><span class="lang-vi">Sẵn sàng cho kết nối và dữ liệu cộng đồng.</span><span class="lang-en">Ready for community connections and data.</span></span></article>
+                  <article class="henry-parent-gateway"><b><span class="lang-vi">CÔNG CỤ ĐỒNG HÀNH</span><span class="lang-en">COMPANION TOOLS</span></b><span><span class="lang-vi">Sẵn sàng cho các công cụ tự chủ tiếp theo.</span><span class="lang-en">Ready for upcoming self-directed tools.</span></span></article>
+                  <article class="henry-parent-gateway"><b><span class="lang-vi">GÓC LƯU TRỮ TỪ NOTE</span><span class="lang-en">NOTE ARCHIVE CORNER</span></b><span><span class="lang-vi">Không gian chờ tài nguyên được gửi từ Note.</span><span class="lang-en">A ready space for resources sent from Note.</span></span></article>
                 </div>
                 <ul class="henry-parent-resource-list" id="parentJobResources"></ul>
               </article>
@@ -4652,7 +4660,6 @@ function henryWelcomeGreetingText(name, profileArg) {
         const jobTab = document.getElementById("parentJobTab");
         const studentPanel = document.getElementById("parentStudentPanel");
         const jobPanel = document.getElementById("parentJobPanel");
-        if (!studentActive && (consent === "disagreed" || consent === "denied")) return false;
         if (studentTab) studentTab.setAttribute("aria-selected", String(studentActive));
         if (jobTab) jobTab.setAttribute("aria-selected", String(!studentActive));
         if (studentPanel) studentPanel.hidden = !studentActive;
@@ -4713,7 +4720,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           : `<li class="henry-parent-resource"><span class="lang-vi">Chưa có tài nguyên công việc. Nội dung từ Note sẽ xuất hiện tại đây khi được lưu vào MY JOB.</span><span class="lang-en">No work resources yet. Note content will appear here when saved to MY JOB.</span></li>`;
       };
       window.henrySaveParentJobItem = function (item) {
-        if (consent !== "agreed") throw new Error("MY JOB is locked until the disclaimer is accepted.");
+        if (consent !== "true") throw new Error("MY JOB is locked until the disclaimer is accepted.");
         const payload = item && typeof item === "object" ? item : {};
         const title = String(payload.title || "").trim().slice(0, 120);
         const text = String(payload.text || payload.body || "").trim().slice(0, 4000);
@@ -4730,35 +4737,41 @@ function henryWelcomeGreetingText(name, profileArg) {
       const parentJobTab = document.getElementById("parentJobTab");
       if (parentStudentTab) parentStudentTab.addEventListener("click", () => selectParentTab("student"));
       if (parentJobTab) parentJobTab.onclick = () => {
-        if (consent === "disagreed" || consent === "denied") return;
         selectParentTab("job");
       };
       const agreeButton = document.getElementById("parentJobAgree");
-      if (agreeButton) agreeButton.addEventListener("click", () => {
-        try { localStorage.setItem(consentKey, "agreed"); }
+      if (agreeButton) agreeButton.onclick = () => {
+        try { localStorage.setItem(consentKey, "true"); }
         catch (error) {
           const status = document.getElementById("parentJobConsentStatus");
           if (status) status.textContent = isEn ? "Could not save your decision. MY JOB remains locked." : "Không thể lưu lựa chọn. MY JOB vẫn đang khóa.";
           return;
         }
-        consent = "agreed";
+        consent = "true";
         const disclaimer = document.getElementById("parentJobDisclaimer");
         const jobContent = document.getElementById("parentJobContent");
         if (disclaimer) disclaimer.hidden = true;
         if (jobContent) jobContent.hidden = false;
         selectParentTab("job");
         renderParentResources();
-      });
+      };
       const disagreeButton = document.getElementById("parentJobDisagree");
-      if (disagreeButton) disagreeButton.addEventListener("click", () => {
-        try { localStorage.setItem(consentKey, "disagreed"); } catch (error) { consent = "denied"; }
-        consent = consent === "denied" ? "denied" : "disagreed";
-        const jobTab = document.getElementById("parentJobTab");
+      if (disagreeButton) disagreeButton.onclick = () => {
+        let saveFailed = false;
+        try { localStorage.setItem(consentKey, "false"); } catch (error) { saveFailed = true; }
+        consent = "false";
         const notice = document.getElementById("parentJobStoppedNotice");
-        if (jobTab) jobTab.disabled = true;
         if (notice) notice.hidden = false;
+        const disclaimer = document.getElementById("parentJobDisclaimer");
+        const jobContent = document.getElementById("parentJobContent");
+        if (disclaimer) disclaimer.hidden = false;
+        if (jobContent) jobContent.hidden = true;
+        if (saveFailed) {
+          const consentStatus = document.getElementById("parentJobConsentStatus");
+          if (consentStatus) consentStatus.textContent = isEn ? "Your choice took effect for this visit, but could not be saved." : "Lựa chọn đã có hiệu lực trong phiên này nhưng không thể lưu.";
+        }
         selectParentTab("student");
-      });
+      };
       selectParentTab("student");
       try { if (window.__henrySyncPearlDock) window.__henrySyncPearlDock(); } catch (e) {}
     }
@@ -5203,7 +5216,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.08a</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.08b</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
