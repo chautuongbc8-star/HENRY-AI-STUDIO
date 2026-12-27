@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '27.12.05';
+    const CURRENT_BUILD = '27.12.05a';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1264,9 +1264,12 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     .student-my-space-empty-icon{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border:1px solid #cbd5e1;border-radius:50%;background:linear-gradient(145deg,#ffffff,#e8edf1);color:#64748b;font-size:22px}
     .student-my-space-empty h3{margin:0 0 6px;color:#334155;font-size:16px}
     .student-my-space-empty p{margin:0;color:#64748b;font-size:12.5px;line-height:1.65}
-    #studentMySpaceOverlay{display:none;position:fixed;inset:0;z-index:9990!important;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(15,23,42,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    #studentMySpaceOverlay{display:none;position:fixed;top:52px;right:0;bottom:62px;left:260px;z-index:9990!important;align-items:stretch;justify-content:center;padding:8px 12px 10px;box-sizing:border-box;background:rgba(248,250,252,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
     #studentMySpaceOverlay.is-open{display:flex!important}
     #studentMySpaceOverlay .student-my-space-card{position:relative;z-index:9991!important;pointer-events:auto!important}
+    #studentMySpaceOverlay .student-my-space-shell{width:100%!important;height:100%!important;min-height:calc(100dvh - 135px)!important;padding:0!important;background:transparent}
+    #studentMySpaceOverlay .student-my-space-card{width:100%!important;max-width:none!important;max-height:none!important;height:100%!important;min-height:calc(100dvh - 135px)!important;border-radius:18px}
+    #studentMySpaceOverlay .student-my-space-body{padding:12px 14px!important}
     #studentMySpaceCard{position:relative!important;z-index:2!important;pointer-events:auto!important;cursor:pointer!important}
     #studentMySpaceCard *{pointer-events:none!important}
     #studentMySpaceOverlay .student-my-space-card{border:1.5px solid rgba(245,121,33,.55);background:linear-gradient(145deg,#fffaf7 0%,#ffffff 62%,#fff7ed 100%)}
@@ -1278,6 +1281,13 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     #studentMySpaceOverlay .student-profile-label{color:#047857}
     #studentMySpaceOverlay .student-my-space-tab[aria-selected="true"]{border-color:#f57921;background:#f57921;color:#ffffff;box-shadow:0 6px 16px rgba(245,121,33,.22)}
     .student-decor-corner{margin:0 0 10px;padding:10px;border:1px solid rgba(245,179,36,.48);border-radius:16px;background:linear-gradient(135deg,#fffaf0 0%,#ffffff 55%,#fff7ed 100%)}
+    .student-my-color-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;color:#7c4a13;font-size:11px;font-weight:900;letter-spacing:.09em}
+    .student-my-color-dots{display:flex;align-items:center;gap:7px}
+    .student-my-color-dot{width:26px;height:26px;padding:0;border:2px solid #ffffff;border-radius:50%;box-shadow:0 0 0 1px rgba(15,23,42,.16);cursor:pointer}
+    .student-my-color-dot[data-my-color="orange"]{background:#f57921}
+    .student-my-color-dot[data-my-color="gold"]{background:#f5b324}
+    .student-my-color-dot[data-my-color="emerald"]{background:#00b14f}
+    .student-my-color-dot[aria-pressed="true"]{box-shadow:0 0 0 3px #ffffff,0 0 0 5px #94a3b8}
     .student-decor-row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
     .student-decor-crown{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #f5b324;border-radius:50%;background:#fffbeb;color:#b45309;font-size:14px}
     .student-decor-style{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1}
@@ -1293,6 +1303,13 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     #studentMySpaceOverlay[data-decor="platinum"] .student-my-space-card{background:linear-gradient(145deg,#ffffff 0%,#f8fafc 58%,#eef2f4 100%)}
     #studentMySpaceOverlay[data-decor="princess"] .student-my-space-empty-icon,#studentMySpaceOverlay[data-decor="prince"] .student-my-space-empty-icon{border-color:#f5b324;color:#b45309;background:linear-gradient(145deg,#ffffff,#fef3c7)}
     #studentMySpaceOverlay[data-decor="platinum"] .student-my-space-empty-icon{border-color:#f5b324;color:#64748b;background:linear-gradient(145deg,#ffffff,#eef2f4)}
+    #studentMySpaceOverlay[data-my-color="orange"] .student-my-space-card{border-color:rgba(245,121,33,.72)}
+    #studentMySpaceOverlay[data-my-color="orange"] .student-my-space-head,#studentMySpaceOverlay[data-my-color="orange"] .student-my-space-tab[aria-selected="true"]{background:#f57921;border-color:#f57921}
+    #studentMySpaceOverlay[data-my-color="gold"] .student-my-space-card{border-color:rgba(245,179,36,.72)}
+    #studentMySpaceOverlay[data-my-color="gold"] .student-my-space-head,#studentMySpaceOverlay[data-my-color="gold"] .student-my-space-tab[aria-selected="true"]{background:#f5b324;border-color:#f5b324;color:#3f2a12}
+    #studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-card{border-color:rgba(0,177,79,.72)}
+    #studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-head,#studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-tab[aria-selected="true"]{background:#00b14f;border-color:#00b14f}
+    @media(max-width:768px){#studentMySpaceOverlay{top:52px!important;right:0!important;bottom:62px!important;left:0!important;padding:6px 8px 8px!important}}
     @media(max-width:620px){.student-my-space-shell{padding:10px}.student-my-space-card{max-height:calc(100dvh - 20px);border-radius:18px}.student-my-space-head{padding:10px}.student-my-space-headtop{grid-template-columns:auto 1fr 34px}.student-my-space-title{font-size:17px}.student-my-space-body{padding:10px}.student-school-profile{grid-template-columns:1fr}.student-my-space-empty{min-height:170px;padding:18px}}
 
 </style>
@@ -4538,6 +4555,9 @@ function henryWelcomeGreetingText(name, profileArg) {
       const validDecor = ["prince", "princess", "platinum"];
       let savedDecor = String(mySpaceConfig.decor || "platinum").trim().toLowerCase();
       if (validDecor.indexOf(savedDecor) === -1) savedDecor = "platinum";
+      const validColor = ["orange", "gold", "emerald"];
+      let savedColor = String(mySpaceConfig.myColor || "orange").trim().toLowerCase();
+      if (validColor.indexOf(savedColor) === -1) savedColor = "orange";
       const savedRoomName = String(mySpaceConfig.roomName || "").trim();
       let overlay = document.getElementById("studentMySpaceOverlay");
       if (!overlay) {
@@ -4558,6 +4578,29 @@ function henryWelcomeGreetingText(name, profileArg) {
             </div>
           </header>
           <div class="student-my-space-body">
+            <div class="student-decor-corner" aria-label="MY COLOR Self-Commander Decor">
+              <div class="student-my-color-label">
+                <span>MY COLOR</span>
+                <div class="student-my-color-dots" role="group" aria-label="MY COLOR palette">
+                  <button type="button" class="student-my-color-dot" data-my-color="orange" aria-label="Cam Đế Vương | Imperial Orange" aria-pressed="${savedColor === "orange" ? "true" : "false"}"></button>
+                  <button type="button" class="student-my-color-dot" data-my-color="gold" aria-label="Vàng Nghệ Hoàng Kim | Imperial Gold" aria-pressed="${savedColor === "gold" ? "true" : "false"}"></button>
+                  <button type="button" class="student-my-color-dot" data-my-color="emerald" aria-label="Xanh Ngọc Bảo | Imperial Emerald" aria-pressed="${savedColor === "emerald" ? "true" : "false"}"></button>
+                </div>
+              </div>
+              <div class="student-decor-row">
+                <span class="student-decor-crown" aria-hidden="true">♛</span>
+                <div class="student-decor-style" role="group" aria-label="Personal room style">
+                  <button type="button" class="student-decor-pill" data-student-decor="prince" aria-pressed="${savedDecor === "prince" ? "true" : "false"}"><span class="lang-vi">Hoàng Tử</span><span class="lang-en">Prince</span></button>
+                  <button type="button" class="student-decor-pill" data-student-decor="princess" aria-pressed="${savedDecor === "princess" ? "true" : "false"}"><span class="lang-vi">Công Chúa</span><span class="lang-en">Princess</span></button>
+                  <button type="button" class="student-decor-pill" data-student-decor="platinum" aria-pressed="${savedDecor === "platinum" ? "true" : "false"}"><span class="lang-vi">Bạch Kim</span><span class="lang-en">Platinum</span></button>
+                </div>
+              </div>
+              <div class="student-decor-save-row">
+                <input type="text" class="student-room-name" id="studentRoomName" maxlength="80" value="${escapeText(savedRoomName)}" placeholder="${isEn ? "Name your private room..." : "Đặt tên phòng riêng của bạn..."}">
+                <button type="button" class="student-room-save" id="studentRoomSave"><span class="lang-vi">Lưu</span><span class="lang-en">Save</span></button>
+              </div>
+              <div class="student-room-status" id="studentRoomStatus" role="status" aria-live="polite"></div>
+            </div>
             <div class="student-my-space-tabs" role="tablist" aria-label="MY SPACE">
               <button type="button" class="student-my-space-tab" id="studentSchoolTabIndependent" role="tab" aria-selected="true" aria-controls="studentSchoolPanelIndependent">MY SCHOOL</button>
               <button type="button" class="student-my-space-tab" id="studentStoreTabIndependent" role="tab" aria-selected="false" aria-controls="studentStorePanelIndependent">MY STORE</button>
@@ -4588,7 +4631,9 @@ function henryWelcomeGreetingText(name, profileArg) {
         </article>
       </section>`;
       let selectedStudentDecor = savedDecor;
+      let selectedStudentColor = savedColor;
       overlay.setAttribute("data-decor", selectedStudentDecor);
+      overlay.setAttribute("data-my-color", selectedStudentColor);
       const schoolTab = document.getElementById("studentSchoolTabIndependent");
       const storeTab = document.getElementById("studentStoreTabIndependent");
       const schoolPanel = document.getElementById("studentSchoolPanelIndependent");
@@ -4597,6 +4642,21 @@ function henryWelcomeGreetingText(name, profileArg) {
       const roomSaveButton = document.getElementById("studentRoomSave");
       const roomStatus = document.getElementById("studentRoomStatus");
       const decorPills = Array.from(overlay.querySelectorAll("[data-student-decor]"));
+      const colorDots = Array.from(overlay.querySelectorAll("[data-my-color]"));
+      const applyStudentColor = (color) => {
+        selectedStudentColor = validColor.indexOf(color) !== -1 ? color : "orange";
+        overlay.setAttribute("data-my-color", selectedStudentColor);
+        colorDots.forEach(function (dot) {
+          dot.setAttribute("aria-pressed", String(dot.getAttribute("data-my-color") === selectedStudentColor));
+        });
+      };
+      colorDots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          applyStudentColor(dot.getAttribute("data-my-color"));
+          if (roomStatus) roomStatus.textContent = "";
+        });
+      });
+      applyStudentColor(selectedStudentColor);
       const applyStudentDecor = (decor) => {
         selectedStudentDecor = validDecor.indexOf(decor) !== -1 ? decor : "platinum";
         overlay.setAttribute("data-decor", selectedStudentDecor);
@@ -4618,6 +4678,8 @@ function henryWelcomeGreetingText(name, profileArg) {
             const vaultValue = vaultConfig.value && typeof vaultConfig.value === "object" ? vaultConfig.value : vaultConfig;
             const vaultDecor = String(vaultValue.decor || "").trim().toLowerCase();
             if (validDecor.indexOf(vaultDecor) !== -1) applyStudentDecor(vaultDecor);
+            const vaultColor = String(vaultValue.myColor || "").trim().toLowerCase();
+            if (validColor.indexOf(vaultColor) !== -1) applyStudentColor(vaultColor);
             if (roomNameInput && !roomNameInput.value && typeof vaultValue.roomName === "string") {
               roomNameInput.value = vaultValue.roomName;
             }
@@ -4626,14 +4688,15 @@ function henryWelcomeGreetingText(name, profileArg) {
       } catch (e) {}
       if (roomNameInput) {
         roomNameInput.placeholder = document.documentElement && document.documentElement.lang === "en"
-          ? "Name your personal space..."
-          : "Đặt tên không gian riêng của bạn...";
+          ? "Name your private room..."
+          : "Đặt tên phòng riêng của bạn...";
       }
       if (roomSaveButton) {
         roomSaveButton.addEventListener("click", function () {
           const roomName = roomNameInput ? String(roomNameInput.value || "").trim().slice(0, 80) : "";
           const config = {
             decor: selectedStudentDecor,
+            myColor: selectedStudentColor,
             roomName: roomName,
             personalData: {
               studentName: studentName,
@@ -4651,8 +4714,8 @@ function henryWelcomeGreetingText(name, profileArg) {
           } catch (e) {}
           if (roomStatus) {
             roomStatus.textContent = document.documentElement && document.documentElement.lang === "en"
-              ? "Saved your personal space!"
-              : "Đã cất giữ không gian riêng!";
+              ? "Saved your MY COLOR space!"
+              : "Đã cất giữ không gian MY COLOR!";
           }
         });
       }
@@ -4744,7 +4807,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.05</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.05a</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -6508,7 +6571,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.05</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.05a</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -8020,7 +8083,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-27.12.05.png";
+      link.download = "Henry-EduTech-QR-27.12.05a.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -8029,7 +8092,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-27.12.05.png";
+      link.download = "Henry-EduTech-QR-27.12.05a.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -8040,7 +8103,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 27.12.05-" + CURRENT_BUILD;
+  var cacheVersion = "Build 27.12.05a-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
