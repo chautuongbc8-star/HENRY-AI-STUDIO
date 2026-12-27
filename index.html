@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '25.12.51k';
+    const CURRENT_BUILD = '25.12.51m';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -560,6 +560,12 @@
     .henry-welcome-banner-text { font-family:'Inter','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility; }
     .henry-welcome-banner-name { color:#FFFFFF; font-size:21px; font-weight:800; letter-spacing:.6px; text-shadow:none; line-height:1.25; }
     .henry-welcome-banner-sub { color:#FEF08A; font-size:11px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; line-height:1.3; }
+    .henry-banner-build-badge { position:absolute; right:18px; top:50%; transform:translateY(-50%); display:inline-flex; align-items:center; height:24px; padding:0 9px; border:1px solid rgba(255,255,255,.58); border-radius:999px; background:rgba(6,78,59,.28); color:#FFFFFF; font-size:10px; font-weight:900; letter-spacing:.04em; line-height:1; white-space:nowrap; box-shadow:0 2px 8px rgba(6,78,59,.12); }
+    body.clean-client-view .order-ready-card:not(.henry-welcome-card) .order-ready-body { display:flex; flex-direction:column; min-height:0; height:100%; overflow:hidden; }
+    body.clean-client-view .order-ready-card:not(.henry-welcome-card) .order-ready-chips { display:flex; flex-direction:column; justify-content:space-between; flex:1 1 auto; min-height:0; height:100%; max-height:none; gap:8px; padding:2px 2px calc(76px + env(safe-area-inset-bottom,0px)); overflow:hidden; }
+    body.clean-client-view .order-ready-card:not(.henry-welcome-card) .order-module-row { flex:1 1 0; min-height:48px; }
+    .order-brand{position:relative}
+    @media(max-width:620px){.henry-banner-build-badge{right:10px;height:22px;padding:0 7px;font-size:9px}}
     .henry-welcome-card .order-ready-body { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; padding:16px 18px 14px; }
     .henry-welcome-title { margin:0; font-family:Inter, "Segoe UI", Arial, sans-serif; font-size:20px; font-weight:800; letter-spacing:-0.01em; line-height:1.3; color:#065f46; text-align:center; }
     .henry-welcome-studio { display:flex; align-items:center; justify-content:center; gap:10px; margin:6px 0 0; font-size:13.5px; font-weight:800; letter-spacing:0.06em; color:#f59e0b; line-height:1.4; }
@@ -1117,8 +1123,6 @@ body.client-unlocked #client-mobile-dock.dock-overflow .pd-btn,body.unlocked #cl
 </style>
 <style id="henry-session-back-dock-note-css">
 /* ===== Persistent session Back + tinted 4-tab dock + floating Note ===== */
-.henry-live-version{position:fixed;right:10px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:10001;color:#94a3b8;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1;opacity:.72;pointer-events:none;user-select:none}
-@media(max-width:768px){.henry-live-version{bottom:calc(54px + env(safe-area-inset-bottom,0px));right:8px}}
 .henry-student-back-btn{flex:0 0 auto;min-height:30px;padding:5px 10px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap}
 .henry-student-back-btn:hover{background:#059669;color:#fff}
 #client-mobile-dock .pd-btn[data-key="flashcard"]:not(.active),#pearlDock .pd-btn[data-key="flashcard"]:not(.active){background:#fff7ed;border:1px solid #fed7aa}
@@ -1564,8 +1568,8 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     </div>
   </dialog>
   <dialog class="build-qr-dialog" id="buildQrDialog" aria-labelledby="buildQrTitle">
-    <h2 id="buildQrTitle">Mã QR Build 25.12.51k</h2>
-        <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51k" width="220" height="220">
+    <h2 id="buildQrTitle">Mã QR Build 25.12.51m</h2>
+        <img id="buildQrImage" alt="Mã QR Henry EduTech Build 25.12.51m" width="220" height="220">
     <div class="build-qr-actions">
       <button type="button" id="buildQrDownload">Tải ảnh QR</button>
       <button type="button" id="buildQrClose">Đóng</button>
@@ -4323,7 +4327,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="var(--logo-fill)"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="var(--logo-fill)"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="var(--logo-fill)" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="var(--logo-fill)"/><g fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div></div><span class="henry-banner-build-badge">Build 25.12.51m</span>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div><span class="henry-banner-build-badge">Build 25.12.51m</span>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -4346,7 +4350,7 @@ function henryWelcomeGreetingText(name, profileArg) {
           </div>
           <p class="henry-teaser-hint" id="henryTeaserHint" hidden><span class="lang-vi">Vui lòng nhập tên của bạn ở trên để mở khóa 4 khu vực học tập!</span><span class="lang-en">Please enter your details above to unlock all 4 learning modules!</span></p>
           <button type="submit" class="order-ready-launch henry-welcome-enter" id="orderReadyLaunch"${first ? "" : " disabled"}>${isEn ? "Enter" : "Mời vào"}<span class="henry-welcome-enter-arrow" aria-hidden="true">→</span></button>
-          </form>` : `<div class="order-ready-form"><button type="button" class="order-ready-launch" id="orderReadyLaunch" ${first ? "" : "disabled"}>${isEn ? "Enter your module now" : "Vào Học Phần Ngay"}</button><p class="order-ready-hint">${isEn ? "Tap any module above to open it directly." : "Chạm vào bất kỳ học phần nào ở trên để mở trực tiếp."}</p></div>`}
+          </form>` : ``}
         </div>
       </div></section>`;
       const glassbarEl = document.getElementById("clientGlassbar");
@@ -6087,7 +6091,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51k</button></span></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="HENRY EDUTECH — STUDIO WORKSPACE"><div class="speaking-studio-logo">EDU<br>TECH</div><div class="speaking-studio-copy"><div class="speaking-studio-name">HENRY EDUTECH</div><div class="speaking-studio-sub">STUDIO WORKSPACE</div></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 25.12.51m</button></span></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -6536,27 +6540,23 @@ function henryWelcomeGreetingText(name, profileArg) {
     function henrySyncPearlDock() {
       const dock = document.getElementById("client-mobile-dock") || document.getElementById("pearlDock");
       if (!dock) return;
+      if (/^[?&]mode=commander(?:&|$)/i.test(location.search || "")) return;
       const gated = henryClientGateNeeded() || Boolean(window.__henryShowWelcomeGate) || document.body.classList.contains("henry-welcome-gate-active");
       const isEn = document.documentElement.lang === "en";
-      const mobileShortLabels = { flashcard: "Flashcard", dictation: "Speaking", steam: "STEAM", live: "Live Class", arena: "Arena", exam: "Exam", resources: "Vault", student: "My Space" };
       const isMobileDock = window.matchMedia("(max-width:768px)").matches;
-      const dockLabel = (e) => { let l = isMobileDock ? (mobileShortLabels[e.key] || e.badge) : e.badge; if(!isEn && l==='Speaking') return 'Luyện nói'; return l; };
+      const fixedEntries = [
+        { key:"flashcard", file:"Henry-Flashcard-App.html", name:"Flashcard", badge:"Flashcard" },
+        { key:"dictation", file:"Henry-Dictation-App.html", name:"Speaking", badge:"Speaking" },
+        { key:"exam", file:"Henry-Exam-Generator.html", name:"Exam Generator", badge:"Exam" },
+        { key:"live", file:"Henry-Live-Class.html", name:"Live Class", badge:"Live Class" }
+      ];
+      const dockLabel = (e) => {
+        if (isMobileDock && e.key === "dictation" && !isEn) return "Luyện nói";
+        return isMobileDock ? (e.key === "exam" ? "Exam" : e.badge) : e.badge;
+      };
       if (gated) {
-        let entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
-        if (!entries.length) {
-          try {
-            const st = readBespokeState();
-            const wanted = ['flashcard','dictation','exam','live'];
-            entries = wanted.map(k => {
-              const file = bespokeModFiles[k];
-              const hit = (availableModules || []).find(m => String(m.file).toLowerCase() === String(file).toLowerCase());
-              return { key: k, file: file, name: hit ? hit.name : (bespokeModLabels[k] || k), badge: bespokeModLabels[k] || k };
-            }).filter(e => e.file);
-          } catch (e) { entries = []; }
-        }
-        if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview", "locked-unplaced"); return; }
-        dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn is-locked-preview" data-key="${escapeHtml(e.key)}" data-teaser-locked="1" aria-disabled="true" title="${escapeHtml(e.name)}"><span class="pd-lock" aria-hidden="true">🔒</span>${escapeHtml(dockLabel(e))}</button>`).join("");
-        dock.dataset.dockCount = String(entries.length);
+        dock.innerHTML = fixedEntries.map(e => `<button type="button" class="pd-btn is-locked-preview" data-key="${escapeHtml(e.key)}" data-teaser-locked="1" aria-disabled="true" title="${escapeHtml(e.name)}"><span class="pd-lock" aria-hidden="true">🔒</span>${escapeHtml(dockLabel(e))}</button>`).join("");
+        dock.dataset.dockCount = "4";
         dock.classList.remove("dock-overflow");
         dock.classList.add("locked-preview");
         dock.classList.toggle("locked-unplaced", henryIsUnplacedClient());
@@ -6564,8 +6564,6 @@ function henryWelcomeGreetingText(name, profileArg) {
         dock.querySelectorAll("[data-teaser-locked]").forEach(b => bindInstantTap(b, henryGuideTeaserToNameInput));
         return;
       }
-      const entries = henryDockEntries().filter(e => ['flashcard','dictation','exam','live'].includes(e.key));
-      if (!entries.length) { dock.innerHTML = ""; dock.dataset.dockCount = "0"; dock.classList.remove("dock-overflow", "show", "locked-preview", "locked-unplaced"); return; }
       const activeRole = (() => {
         try {
           const sess = henryReadActiveSession();
@@ -6578,10 +6576,10 @@ function henryWelcomeGreetingText(name, profileArg) {
       const lockedUnplacedDock = henryIsUnplacedClient() && !["student", "parent"].includes(activeRole);
       dock.classList.remove("locked-preview");
       dock.classList.toggle("locked-unplaced", lockedUnplacedDock);
-      dock.innerHTML = entries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file && !lockedUnplacedDock ? " active" : ""}${lockedUnplacedDock ? " is-locked-unplaced" : ""}" data-pd-open="${escapeHtml(e.file)}" data-key="${escapeHtml(e.key)}"${lockedUnplacedDock ? ` data-unplaced-locked="1" aria-disabled="true"` : ""} title="${escapeHtml(e.name)}">${lockedUnplacedDock ? `<span class="pd-lock" aria-hidden="true">🔒</span>` : ""}${escapeHtml(dockLabel(e))}</button>`).join("");
+      dock.innerHTML = fixedEntries.map(e => `<button type="button" class="pd-btn${String(activeView) === e.file && !lockedUnplacedDock ? " active" : ""}${lockedUnplacedDock ? " is-locked-unplaced" : ""}" data-pd-open="${escapeHtml(e.file)}" data-key="${escapeHtml(e.key)}"${lockedUnplacedDock ? ` data-unplaced-locked="1" aria-disabled="true"` : ""} title="${escapeHtml(e.name)}">${lockedUnplacedDock ? `<span class="pd-lock" aria-hidden="true">🔒</span>` : ""}${escapeHtml(dockLabel(e))}</button>`).join("");
       /* Grid auto-fit: moi o nut bang nhau tuyet doi theo don hang; nhan Live Class day du ca mobile lan PC */
-      dock.dataset.dockCount = String(entries.length);
-      dock.classList.toggle("dock-overflow", entries.length > 4);
+      dock.dataset.dockCount = "4";
+      dock.classList.remove("dock-overflow");
       dock.classList.add("show");
       dock.querySelectorAll("[data-pd-open]").forEach(b => bindInstantTap(b, () => {
         if (lockedUnplacedDock) { henryGuideUnplacedToPlacement(); return; }
@@ -7562,7 +7560,6 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<div class="henry-live-version" id="henryLiveVersion" aria-label="Phiên bản đang chạy">Build 25.12.51k</div>
 <script>
 (function () {
   "use strict";
@@ -7606,7 +7603,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-25.12.51k.png";
+      link.download = "Henry-EduTech-QR-25.12.51m.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7615,7 +7612,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-25.12.51k.png";
+      link.download = "Henry-EduTech-QR-25.12.51m.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -7626,7 +7623,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   "use strict";
-  var cacheVersion = "Build 25.12.51k-" + CURRENT_BUILD;
+  var cacheVersion = "Build 25.12.51m-" + CURRENT_BUILD;
   try { sessionStorage.setItem("henry_live_cache_version", cacheVersion); } catch (e) {}
   try {
     var frame = document.getElementById("moduleFrame");
