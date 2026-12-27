@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <script>
-    const CURRENT_BUILD = '27.12.12a';
+    const CURRENT_BUILD = '27.12.12b';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -1373,6 +1373,12 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     .student-saved-actions .student-saved-delete{border-color:#fecaca;color:#be123c}
     @media(max-width:768px){#studentMySpaceOverlay{top:52px!important;right:0!important;bottom:62px!important;left:0!important;padding:6px 8px 8px!important}}
     @media(max-width:620px){.student-my-space-shell{padding:10px}.student-my-space-card{max-height:calc(100dvh - 20px);border-radius:18px}.student-my-space-head{padding:10px}.student-my-space-headtop{grid-template-columns:auto 1fr 34px}.student-my-space-title{font-size:17px}.student-my-space-body{padding:10px}.student-school-profile{grid-template-columns:1fr}.student-my-space-empty{min-height:170px;padding:18px}}
+    body.clean-client-view .module-shell.speaking-module-shell,body.client-unlocked .module-shell.speaking-module-shell,body.unlocked .module-shell.speaking-module-shell{height:calc(100dvh - 272px - env(safe-area-inset-bottom,0px))!important;min-height:0!important}
+    body.clean-client-view .speaking-module-shell iframe.module-frame,body.client-unlocked .speaking-module-shell iframe.module-frame,body.unlocked .speaking-module-shell iframe.module-frame{height:100%!important;min-height:0!important;width:100%!important}
+    @media(max-width:768px){
+      body.client-unlocked #client-mobile-dock.show,body.unlocked #client-mobile-dock.show{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;gap:6px!important;overflow:hidden!important;border:0!important;border-top:1px solid rgba(5,150,105,.24)!important;border-radius:0!important;background:linear-gradient(135deg,rgba(5,150,105,.16),rgba(255,251,235,.96) 52%,rgba(255,255,255,.98))!important;z-index:99999!important;pointer-events:auto!important}
+      body.client-unlocked #client-mobile-dock.show .pd-btn,body.unlocked #client-mobile-dock.show .pd-btn{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:auto!important;max-width:none!important;height:40px!important;min-height:40px!important;padding:0 3px!important;border-radius:10px!important;font-size:12px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+    }
 
 </style>
 </head>
@@ -7033,6 +7039,13 @@ function henryWelcomeGreetingText(name, profileArg) {
         console.warn("Speaking toolbar controls were not found for Banner placement.");
         return;
       }
+      let goldenLayoutStyle = doc.getElementById("henrySpeakingGoldenLayout");
+      if (!goldenLayoutStyle) {
+        goldenLayoutStyle = doc.createElement("style");
+        goldenLayoutStyle.id = "henrySpeakingGoldenLayout";
+        goldenLayoutStyle.textContent = "html.is-embedded,html.is-embedded body{width:100%;height:100%;min-height:0}html.is-embedded body{display:flex;flex-direction:column;overflow:hidden}html.is-embedded main{display:flex;flex:1 1 auto;height:auto;min-height:0;padding:0}html.is-embedded main>.card{display:flex;flex:1 1 auto;flex-direction:column;min-height:0}html.is-embedded .practice-box{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;margin-top:0}html.is-embedded .speaking-text{display:flex;flex:1 1 auto;flex-direction:column;justify-content:center;min-height:0}html.is-embedded .secondary-row{flex:0 0 auto;margin-top:auto}";
+        doc.head.appendChild(goldenLayoutStyle);
+      }
       if (window.__henrySpeakingBannerCounterObserver) window.__henrySpeakingBannerCounterObserver.disconnect();
       addSlot.replaceChildren(addButton);
       topicSlot.replaceChildren(topicSelect);
@@ -7121,7 +7134,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.12a</button></span></div><div class="speaking-playback-row" id="speakingPlaybackSlot" aria-label="Điều khiển luyện nói"></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.12b</button></span></div><div class="speaking-playback-row" id="speakingPlaybackSlot" aria-label="Điều khiển luyện nói"></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
