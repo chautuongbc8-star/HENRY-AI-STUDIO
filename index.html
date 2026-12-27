@@ -1165,9 +1165,11 @@ body.henry-welcome-gate-active #client-mobile-dock,body.henry-welcome-gate-activ
 body.henry-welcome-gate-active #henryNoteFab{display:none!important}
 body.henry-welcome-gate-active #henryNoteDrawer{display:none!important}
 body.henry-welcome-gate-active.clean-client-view .content,body.henry-welcome-gate-active.client-unlocked .content,body.henry-welcome-gate-active.unlocked .content{padding-bottom:24px!important}
-#henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:linear-gradient(160deg,rgba(236,253,245,.96),rgba(255,251,235,.96));--ys-border:rgba(5,150,105,.45);bottom:calc(120px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 142px);overflow-y:auto;padding-left:16px;padding-right:16px;cursor:move;background:var(--ys-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
-#henryNoteDrawer.henry-note-dragging{cursor:grabbing}
+#henryNoteDrawer{--ys-accent:#059669;--ys-accent2:#10b981;--ys-bg:transparent;--ys-border:rgba(5,150,105,.45);bottom:calc(120px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 142px);overflow-y:auto;padding-left:16px;padding-right:16px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--ys-border);box-shadow:0 18px 44px rgba(6,78,59,.24)}
+#henryNoteDrawer.henry-note-dragging .henry-note-drag-handle,#henryNoteDrawer.henry-note-dragging .henry-note-head{cursor:grabbing}
 #henryNoteDrawer button,#henryNoteDrawer input,#henryNoteDrawer textarea,#henryNoteDrawer a,#henryNoteDrawer [data-no-drag]{cursor:auto}
+.henry-note-drag-handle{width:38px;height:4px;margin:0 auto 8px;border-radius:999px;background:rgba(71,85,105,.42);cursor:grab;touch-action:none}
+.henry-note-head{cursor:grab;touch-action:none}
 .henry-space-note{margin:0 0 8px;font-size:12px;line-height:1.55;color:#475569}
 .henry-note-head{display:grid;max-width:330px;margin:0 auto 10px auto;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:8px}
 .henry-note-head .henry-note-title{margin:0;font-size:15px;font-weight:700}
@@ -4998,7 +5000,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.06a</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.07</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -7299,6 +7301,7 @@ function henryWelcomeGreetingText(name, profileArg) {
   </div>
   <button id="henryNoteFab" type="button" aria-controls="henryNoteDrawer" aria-expanded="false"><span class="lang-vi">Note</span><span class="lang-en">Note</span></button>
   <div id="henryNoteDrawer" hidden role="dialog" aria-label="Quick Note">
+    <div class="henry-note-drag-handle" aria-hidden="true"></div>
     <div class="henry-note-head">
       <div class="henry-note-tabs" role="tablist" aria-label="Chế độ Note">
         <button class="henry-note-tab active" id="henryNoteTabNote" type="button" role="tab" aria-selected="true" aria-controls="henryNotePanelNote">Note</button>
@@ -7454,6 +7457,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       }
       var NOTE_KEY = "henry_personal_note";
       var NOTES_LIST_KEY = "henry_personal_notes_list";
+      var NOTE_POSITION_KEY = "henry_note_panel_pos";
       var editingNoteId = "";
       var fab = document.getElementById("henryNoteFab");
       var drawer = document.getElementById("henryNoteDrawer");
@@ -7886,24 +7890,81 @@ function henryWelcomeGreetingText(name, profileArg) {
         });
       }
       if (fab && drawer) {
-        var resetDrawerPosition = function () {
-          drawer.style.removeProperty("left");
-          drawer.style.removeProperty("top");
-          drawer.style.removeProperty("right");
-          drawer.style.removeProperty("bottom");
-          drawer.classList.remove("henry-note-dragging");
+        var dragHandle = drawer.querySelector(".henry-note-drag-handle");
+        var dragHeader = drawer.querySelector(".henry-note-head");
+        var dragPointerId = null;
+        var dragOffsetX = 0;
+        var dragOffsetY = 0;
+        var clampDrawerPosition = function (left, top, persist) {
+          var maxLeft = Math.max(8, window.innerWidth - drawer.offsetWidth - 8);
+          var maxTop = Math.max(8, window.innerHeight - drawer.offsetHeight - 8);
+          left = Math.min(maxLeft, Math.max(8, left));
+          top = Math.min(maxTop, Math.max(8, top));
+          drawer.style.left = left + "px";
+          drawer.style.top = top + "px";
+          drawer.style.right = "auto";
+          drawer.style.bottom = "auto";
+          if (persist) {
+            try { localStorage.setItem(NOTE_POSITION_KEY, JSON.stringify({ left: left, top: top })); } catch (e) {}
+          }
         };
-        window.addEventListener("resize", resetDrawerPosition);
+        var restoreDrawerPosition = function () {
+          var rect = drawer.getBoundingClientRect();
+          var left = rect.left;
+          var top = rect.top;
+          try {
+            var savedPosition = JSON.parse(localStorage.getItem(NOTE_POSITION_KEY) || "null");
+            if (savedPosition && typeof savedPosition.left === "number" && isFinite(savedPosition.left) && typeof savedPosition.top === "number" && isFinite(savedPosition.top)) {
+              left = savedPosition.left;
+              top = savedPosition.top;
+            }
+          } catch (e) {}
+          clampDrawerPosition(left, top, false);
+        };
+        var finishDrawerDrag = function (event) {
+          if (dragPointerId === null || event.pointerId !== dragPointerId) return;
+          dragPointerId = null;
+          drawer.classList.remove("henry-note-dragging");
+          var rect = drawer.getBoundingClientRect();
+          clampDrawerPosition(rect.left, rect.top, true);
+        };
+        var startDrawerDrag = function (event) {
+          if (drawer.hidden || dragPointerId !== null || event.isPrimary === false || event.button !== 0) return;
+          var target = event.target;
+          if (target && typeof target.closest === "function" && target.closest("button,input,textarea,select,a,[contenteditable='true'],[data-no-drag]")) return;
+          if (event.cancelable) event.preventDefault();
+          var rect = drawer.getBoundingClientRect();
+          dragPointerId = event.pointerId;
+          dragOffsetX = event.clientX - rect.left;
+          dragOffsetY = event.clientY - rect.top;
+          clampDrawerPosition(rect.left, rect.top, false);
+          drawer.classList.add("henry-note-dragging");
+          try { drawer.setPointerCapture(event.pointerId); } catch (e) {}
+        };
+        if (dragHandle) dragHandle.addEventListener("pointerdown", startDrawerDrag);
+        if (dragHeader) dragHeader.addEventListener("pointerdown", startDrawerDrag);
+        window.addEventListener("pointermove", function (event) {
+          if (dragPointerId === null || event.pointerId !== dragPointerId) return;
+          if (event.cancelable) event.preventDefault();
+          clampDrawerPosition(event.clientX - dragOffsetX, event.clientY - dragOffsetY, false);
+        }, { passive: false });
+        window.addEventListener("pointerup", finishDrawerDrag);
+        window.addEventListener("pointercancel", finishDrawerDrag);
+        drawer.addEventListener("lostpointercapture", finishDrawerDrag);
+        window.addEventListener("resize", function () {
+          if (drawer.hidden) return;
+          var rect = drawer.getBoundingClientRect();
+          clampDrawerPosition(rect.left, rect.top, true);
+        });
         fab.addEventListener("click", function () {
           var willOpen = drawer.hidden;
           if (willOpen) {
-            resetDrawerPosition();
+            drawer.hidden = false;
             renderNotesList();
             if (!editingNoteId) fillNote();
-          } else {
-            resetDrawerPosition();
+            restoreDrawerPosition();
           }
-          drawer.hidden = !willOpen;
+          if (!willOpen) drawer.hidden = true;
           fab.setAttribute("aria-expanded", String(willOpen));
           if (willOpen && titleEl) { try { titleEl.focus(); } catch (e) {} }
         });
