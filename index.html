@@ -3,7 +3,7 @@
 <head>
   <script>
     window.henryUserInitiatedAudio = false;
-    const CURRENT_BUILD = '28.12.20a';
+    const CURRENT_BUILD = '27.12.16b';
     (function () {
       var lastBuild = null;
       try { lastBuild = localStorage.getItem('henry_last_build'); } catch (e) {}
@@ -268,41 +268,38 @@
     .embed-frame { display: block; width: 100%; height: 360px; border: 0; background: white; }
     .module-shell { overflow: hidden; height: calc(100vh - 90px); min-height: 560px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 4px 18px #17203308; }
     .module-shell.speaking-module-shell { width:100%; max-width:100%; height: calc(100dvh - 218px); min-height: 500px; margin-left:0; margin-right:0; padding-left:0; padding-right:0; box-sizing:border-box; }
-    .speaking-studio-banner { position:relative; width:100%; max-width:100%; min-height:120px; margin:0 0 10px; padding:8px 12px; box-sizing:border-box; display:grid; grid-template-columns:minmax(76px,auto) minmax(0,1fr) auto; grid-template-rows:minmax(36px,auto) minmax(36px,auto) minmax(30px,auto); align-items:center; column-gap:8px; row-gap:6px; border:1px solid #fdba74; border-radius:12px; background:linear-gradient(135deg,#fff7ed 0%,#fffbeb 100%); color:#7c2d12; box-shadow:0 5px 16px rgba(249,115,22,.10); }
+    .speaking-studio-banner { position:relative; width:100%; max-width:100%; min-height:82px; margin:0 0 10px; padding:8px 12px; box-sizing:border-box; display:grid; grid-template-columns:minmax(76px,auto) minmax(0,1fr) auto; grid-template-rows:minmax(36px,auto) minmax(30px,auto); align-items:center; column-gap:8px; row-gap:6px; border:1px solid #fdba74; border-radius:12px; background:linear-gradient(135deg,#fff7ed 0%,#fffbeb 100%); color:#7c2d12; box-shadow:0 5px 16px rgba(249,115,22,.10); }
     .speaking-banner-add-slot { grid-row:1; grid-column:1; min-width:0; }
     .speaking-banner-topic-slot { grid-row:1; grid-column:2; min-width:0; display:flex; justify-content:center; }
-    .speaking-banner-counter-slot { grid-row:3; grid-column:1 / 3; min-width:0; display:flex; justify-content:center; }
+    .speaking-banner-counter-slot { grid-row:2; grid-column:1 / 3; min-width:0; display:flex; justify-content:center; }
     .speaking-banner-add-slot #addBtn { display:inline-flex; align-items:center; justify-content:center; min-width:88px; min-height:36px; padding:0 13px; border:1px solid #F57921; border-radius:999px; background:#fffaf4; color:#D96210; font-size:12px; font-weight:900; white-space:nowrap; cursor:pointer; touch-action:manipulation; }
     .speaking-banner-topic-slot #lessonSelect { display:inline-flex; align-items:center; justify-content:center; width:min(100%,320px); min-width:0; height:36px; padding:0 12px; border:1px solid #e8c19c; border-radius:999px; appearance:none; -webkit-appearance:none; -moz-appearance:none; background:#fff; color:#7c2d12; font-size:12px; font-weight:800; text-align:center; text-overflow:ellipsis; }
     .speaking-banner-counter-slot #counterText { display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:3px 12px; border:1px solid #b8e3c9; border-radius:999px; background:#E6F7EE; color:#008A3E; font-size:12px; font-weight:900; white-space:nowrap; }
     .speaking-banner-add-slot #addBtn, .speaking-banner-topic-slot #lessonSelect, .speaking-repeat-toggle { position:relative; z-index:60; pointer-events:auto!important; touch-action:manipulation; cursor:pointer; }
-    .speaking-studio-build-actions { grid-row:3; grid-column:3; justify-self:end; display:flex; align-items:center; gap:6px; white-space:nowrap; }
-    .speaking-studio-controls { grid-row:2; grid-column:1 / -1; justify-self:center; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; }
+    .speaking-studio-build-actions { grid-row:2; grid-column:3; justify-self:end; display:flex; align-items:center; gap:6px; white-space:nowrap; }
     .speaking-studio-build { border:0; background:transparent; padding:0; font-size:10px; color:#94a3b8; line-height:1; cursor:pointer; }
-    .speaking-studio-qr { display:inline-flex; align-items:center; justify-content:center; min-height:36px; box-sizing:border-box; background:#fff; color:#0E4D32; border:1px solid #0E4D32; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; cursor:pointer; white-space:nowrap; }
-    .speaking-studio-controls #reloadModule { display:inline-flex; align-items:center; justify-content:center; min-height:36px; margin:0; padding:4px 10px; border:1px solid #0E4D32; border-radius:999px; background:#fff; color:#0E4D32; font-size:11px; font-weight:800; white-space:nowrap; }
-    .speaking-repeat-toggle { display:inline-flex; align-items:center; justify-content:center; min-width:112px; min-height:36px; margin:0; padding:4px 10px; border:1px solid #0E4D32; border-radius:999px; background:#fff; color:#0E4D32; font-size:12px; font-weight:900; line-height:1; cursor:pointer; box-shadow:0 2px 6px rgba(14,77,50,.10); white-space:nowrap; }
-    .speaking-repeat-toggle.is-running { border-color:#F5B324; background:#00B14F; color:#fff; box-shadow:0 0 0 2px rgba(245,179,36,.24),0 2px 6px rgba(14,77,50,.10); }
-    .speaking-repeat-panel { position:fixed; z-index:99999; display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:min(340px,calc(100vw - 24px)); max-height:min(65vh,420px); overflow:auto; padding:9px; border:1px solid #0E4D32; border-radius:12px; background:#fff; box-shadow:0 12px 28px rgba(15,23,42,.18); }
+    .speaking-studio-qr { background:#fff7ed; color:#ea580c; border:1px solid #fdba74; font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; cursor:pointer; }
+    .speaking-repeat-toggle { position:relative; grid-row:1; grid-column:3; justify-self:end; align-self:center; min-width:40px; min-height:36px; margin:0; padding:4px 11px; border:1px solid #F5B324; border-radius:999px; background:#fffdf6; color:#7c2d12; font-size:12px; font-weight:900; line-height:1; cursor:pointer; box-shadow:0 2px 6px rgba(124,45,18,.10); }
+    .speaking-repeat-toggle.is-running { border-color:#F5B324; background:#F57921; color:#fff; }
+    .speaking-repeat-panel { position:fixed; z-index:99999; display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:min(340px,calc(100vw - 24px)); max-height:min(65vh,420px); overflow:auto; padding:9px; border:1px solid #F5B324; border-radius:12px; background:#fffdf7; box-shadow:0 12px 28px rgba(15,23,42,.18); }
     .speaking-repeat-panel[hidden], .speaking-repeat-custom[hidden] { display:none; }
-    .speaking-repeat-panel button { min-height:36px; padding:5px 12px; border:1px solid #0E4D32; border-radius:999px; background:#fff; color:#0E4D32; font-size:12px; font-weight:800; cursor:pointer; touch-action:manipulation; }
-    .speaking-repeat-panel button:hover { filter:brightness(.95); }
-    #speakingRepeatStartCustom { border-color:#00B14F; background:#00B14F; color:#fff; }
+    .speaking-repeat-panel button { min-height:32px; padding:5px 9px; border:1px solid #f5c45b; border-radius:999px; background:#fff7e5; color:#7c2d12; font-size:11px; font-weight:800; cursor:pointer; touch-action:manipulation; }
+    .speaking-repeat-panel button:hover { background:#ffedc2; }
     .speaking-repeat-custom { display:flex; flex:1 0 100%; align-items:center; gap:6px; }
-    .speaking-repeat-custom input { width:78px; min-height:30px; padding:4px 7px; border:1px solid #0E4D32; border-radius:8px; color:#0E4D32; }
-    .speaking-repeat-message { flex:1 0 100%; margin:0; color:#0E4D32; font-size:11px; }
+    .speaking-repeat-custom input { width:78px; min-height:30px; padding:4px 7px; border:1px solid #e8c46b; border-radius:8px; color:#7c2d12; }
+    .speaking-repeat-message { flex:1 0 100%; margin:0; color:#9a3412; font-size:11px; }
     @media (max-width:620px) {
+      .speaking-repeat-toggle { margin:0; }
       .speaking-repeat-panel { width:min(360px,calc(100vw - 24px)); gap:8px; padding:12px; }
       .speaking-repeat-panel button { min-height:44px; pointer-events:auto!important; }
     }
     @media (max-width:430px) {
-      .speaking-studio-banner { min-height:120px; padding:8px 9px; column-gap:5px; }
+      .speaking-studio-banner { min-height:82px; padding:8px 9px; column-gap:5px; }
       .speaking-banner-add-slot #addBtn { min-width:76px; padding:0 9px; }
       .speaking-banner-topic-slot #lessonSelect { padding:0 7px; font-size:11px; }
       .speaking-studio-build-actions { gap:4px; }
-      .speaking-studio-qr { padding:4px 7px; }
-      .speaking-studio-controls { gap:4px; }
-      .speaking-repeat-toggle { min-width:96px; padding:4px 7px; }
+      .speaking-studio-qr { padding:2px 6px; }
+      .speaking-repeat-toggle { min-width:40px; padding:4px 8px; }
     }
     .build-qr-dialog { z-index:9999; width:min(300px,calc(100vw - 24px)); margin:auto; padding:18px; border:1px solid #f59e0b; border-radius:18px; background:linear-gradient(180deg,#ffffff 0%,#fffaf2 100%); color:#0f172a; box-shadow:0 24px 60px rgba(15,23,42,.28); text-align:center; }
     .build-qr-dialog::backdrop { background:rgba(15,23,42,.55); backdrop-filter:blur(3px); }
@@ -5306,7 +5303,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 28.12.20a</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 27.12.16b</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -7145,8 +7142,8 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `
         <section class="view client-workspace-view">
           ${clientBar}
-          <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span>${isSpeakingModule ? '' : '<button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button>'}</div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><div class="speaking-studio-controls"><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-pressed="false" aria-expanded="false" aria-controls="speakingRepeatPanel"><span class="lang-vi">🔁 Lặp lại</span><span class="lang-en">🔁 Repeat</span></button><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 28.12.20a</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><div class="speaking-repeat-custom" id="speakingRepeatCustomForm"><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" value="15" placeholder="Phút"><button type="button" id="speakingRepeatStartCustom">OK</button></div><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div><audio id="henry-bg-loop-audio" loop playsinline preload="auto" aria-hidden="true" style="position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:.01;pointer-events:none;z-index:-1"></audio>' : ''}
+          <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 27.12.16b</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -7161,10 +7158,10 @@ function henryWelcomeGreetingText(name, profileArg) {
         if (panel !== speakingRepeatPanel) panel.remove();
       });
       if (speakingRepeatPanel) document.body.appendChild(speakingRepeatPanel);
-      const speakingRepeatMinutes = content.querySelector("#speakingRepeatMinutes");
-      if (speakingRepeatMinutes) {
-        speakingRepeatMinutes.setAttribute("aria-label", document.documentElement.lang === "en" ? "Minutes" : "Số phút");
-        speakingRepeatMinutes.placeholder = document.documentElement.lang === "en" ? "Minutes" : "Phút";
+      const speakingRepeatToggle = content.querySelector("#speakingRepeatToggle");
+      if (speakingRepeatToggle && typeof window.toggleBannerRepeatPopover === "function") {
+        speakingRepeatToggle.addEventListener("touchend", window.toggleBannerRepeatPopover, { passive: false });
+        speakingRepeatToggle.addEventListener("click", window.toggleBannerRepeatPopover);
       }
       content.querySelectorAll("[data-client-open]").forEach(b => bindInstantTap(b, () => openModule(b.dataset.clientOpen)));
       document.getElementById("reloadModule").addEventListener("click", () => {
@@ -8663,59 +8660,73 @@ window.addEventListener('DOMContentLoaded', function() {
 (function () {
   "use strict";
   var countdownInterval = null;
+  var nextPlaybackTimeout = null;
   var repeatDoc = null;
-  var sleepEndTime = 0;
-  var repeatTimerEnabled = false;
+  var repeatEndTime = 0;
   var repeatRunning = false;
   var repeatPaused = false;
+  var playbackSeen = false;
+  var playbackWasActive = false;
+  var lastToggleTouchAt = 0;
+  var repeatObserver = null;
+  var repeatAudioBridge = null;
   var keepAliveAudio = null;
-  var keepAliveObjectUrl = null;
+  var repeatVoicePlayer = null;
   var fullLessonLoopPlayer = null;
   var fullLessonObjectUrl = null;
-  var speechFallbackPending = null;
-  var speechFallbackActive = false;
   var repeatPreparationGeneration = 0;
   var repeatAbortController = null;
+  var repeatVoiceUrls = [];
+  var voicePlaybackToken = 0;
+  var lastVoiceEndedAt = 0;
+  var lastPlaybackStartedAt = 0;
   var silentWavUrl = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
 
   function ensureRepeatAudio() {
     if (!keepAliveAudio) {
-      keepAliveAudio = document.getElementById("henry-bg-loop-audio");
-      if (!keepAliveAudio) throw new Error("Background audio element is unavailable.");
+      keepAliveAudio = document.getElementById("henryBgKeepAliveAudio") || document.createElement("audio");
+      keepAliveAudio.id = "henryBgKeepAliveAudio";
+      keepAliveAudio.loop = true;
+      keepAliveAudio.preload = "auto";
+      keepAliveAudio.playsInline = true;
+      keepAliveAudio.setAttribute("playsinline", "");
+      keepAliveAudio.setAttribute("aria-hidden", "true");
+      keepAliveAudio.volume = 0.01;
+      keepAliveAudio.style.cssText = "position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:.01;pointer-events:none;z-index:-1";
       keepAliveAudio.ontimeupdate = checkRepeatDeadline;
+      if (!keepAliveAudio.parentNode) document.body.appendChild(keepAliveAudio);
+    }
+    if (!keepAliveAudio.getAttribute("src")) keepAliveAudio.src = silentWavUrl;
+    if (!repeatVoicePlayer) {
+      repeatVoicePlayer = document.getElementById("henryRepeatVoicePlayer") || document.createElement("audio");
+      repeatVoicePlayer.id = "henryRepeatVoicePlayer";
+      repeatVoicePlayer.preload = "auto";
+      repeatVoicePlayer.playsInline = true;
+      repeatVoicePlayer.setAttribute("playsinline", "");
+      repeatVoicePlayer.setAttribute("aria-hidden", "true");
+      repeatVoicePlayer.volume = 1;
+      repeatVoicePlayer.style.cssText = "position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:.01;pointer-events:none;z-index:-1";
+      repeatVoicePlayer.ontimeupdate = checkRepeatDeadline;
+      if (!repeatVoicePlayer.parentNode) document.body.appendChild(repeatVoicePlayer);
     }
     if (!fullLessonLoopPlayer) {
-      fullLessonLoopPlayer = document.createElement("audio");
+      fullLessonLoopPlayer = document.getElementById("henryFullLessonLoopPlayer") || document.createElement("audio");
+      fullLessonLoopPlayer.id = "henryFullLessonLoopPlayer";
       fullLessonLoopPlayer.preload = "auto";
       fullLessonLoopPlayer.playsInline = true;
       fullLessonLoopPlayer.setAttribute("playsinline", "");
+      fullLessonLoopPlayer.setAttribute("aria-hidden", "true");
+      fullLessonLoopPlayer.volume = 1;
+      fullLessonLoopPlayer.style.cssText = "position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:.01;pointer-events:none;z-index:-1";
+      fullLessonLoopPlayer.ontimeupdate = checkRepeatDeadline;
+      if (!fullLessonLoopPlayer.parentNode) document.body.appendChild(fullLessonLoopPlayer);
     }
-    return { keepAlive: keepAliveAudio, fullLesson: fullLessonLoopPlayer };
+    return { keepAlive: keepAliveAudio, voice: repeatVoicePlayer, fullLesson: fullLessonLoopPlayer };
   }
 
   function checkRepeatDeadline() {
-    if (repeatRunning && repeatTimerEnabled && Date.now() >= sleepEndTime) stopRepeat(true, true);
+    if (repeatRunning && Date.now() >= repeatEndTime) stopRepeat(true, true);
   }
-
-  function updateRepeatButton() {
-    var repeatButton = document.getElementById("speakingRepeatToggle");
-    if (!repeatButton) return;
-    repeatButton.classList.toggle("is-running", repeatRunning);
-    repeatButton.setAttribute("aria-pressed", String(repeatRunning));
-    var repeatPanel = document.getElementById("speakingRepeatPanel");
-    repeatButton.setAttribute("aria-expanded", String(!repeatRunning && repeatPanel && !repeatPanel.hidden));
-    if (!repeatRunning) {
-      repeatButton.innerHTML = '<span class="lang-vi">🔁 Lặp lại</span><span class="lang-en">🔁 Repeat</span>';
-      repeatButton.removeAttribute("aria-label");
-    }
-    repeatButton.title = repeatRunning
-      ? localizedMessage("Tắt lặp toàn bài", "Stop full-lesson repeat")
-      : localizedMessage("Lặp lại toàn bài", "Repeat the full lesson");
-  }
-
-  document.addEventListener("visibilitychange", checkRepeatDeadline);
-  window.addEventListener("pageshow", checkRepeatDeadline);
-  window.addEventListener("focus", checkRepeatDeadline);
 
   function updateMediaPlaybackState(state) {
     try {
@@ -8723,15 +8734,12 @@ window.addEventListener('DOMContentLoaded', function() {
     } catch (error) {}
   }
 
-  function configureMediaSession(doc) {
+  function configureMediaSession() {
     var session = navigator.mediaSession;
     if (!session) return;
     try {
       if (typeof window.MediaMetadata === "function") {
-        var lessonSelect = doc && doc.getElementById("lessonSelect");
-        var selectedLesson = lessonSelect && lessonSelect.options[lessonSelect.selectedIndex];
-        var lessonTitle = String(selectedLesson && selectedLesson.textContent || "").trim();
-        session.metadata = new window.MediaMetadata({ title: lessonTitle || localizedMessage("Bài Speaking", "Speaking lesson"), artist: "Henry EduTech" });
+        session.metadata = new window.MediaMetadata({ title: "Full Lesson Repeat", artist: "HENRY EDUTECH" });
       }
     } catch (error) {}
     [
@@ -8757,51 +8765,37 @@ window.addEventListener('DOMContentLoaded', function() {
   function pauseRepeatAudio() {
     if (!repeatRunning) return;
     repeatPaused = true;
-    if (keepAliveAudio) keepAliveAudio.pause();
     if (fullLessonLoopPlayer) fullLessonLoopPlayer.pause();
-    if (speechFallbackActive && "speechSynthesis" in window) window.speechSynthesis.pause();
+    if (keepAliveAudio) keepAliveAudio.pause();
     updateMediaPlaybackState("paused");
   }
 
   function resumeRepeatAudio() {
-    if (!repeatRunning || (repeatTimerEnabled && Date.now() >= sleepEndTime)) {
+    if (!repeatRunning || Date.now() >= repeatEndTime) {
       checkRepeatDeadline();
       return;
     }
     repeatPaused = false;
     var audio = ensureRepeatAudio();
     try {
-      var keepPromise = audio.keepAlive.play();
-      if (keepPromise && typeof keepPromise.catch === "function") keepPromise.catch(function () {
-        setMessage(localizedMessage("Không thể tiếp tục âm thanh nền.", "Could not resume background audio."));
-      });
-      if (speechFallbackPending) {
-        var pending = speechFallbackPending;
-        speechFallbackPending = null;
-        startSpeechFallback(pending.sentences, pending.generation, pending.index);
-      } else if (speechFallbackActive && "speechSynthesis" in window) {
-        window.speechSynthesis.resume();
-      } else if (fullLessonLoopPlayer && fullLessonLoopPlayer.src) {
-        var lessonPromise = fullLessonLoopPlayer.play();
-        if (lessonPromise && typeof lessonPromise.catch === "function") lessonPromise.catch(function () {
-          setMessage(localizedMessage("Không thể tiếp tục bài Speaking.", "Could not resume the Speaking lesson."));
-        });
-      }
-    } catch (error) { setMessage(localizedMessage("Không thể tiếp tục âm thanh nền.", "Could not resume background audio.")); }
+      var activePlayer = audio.fullLesson.src ? audio.fullLesson : audio.keepAlive;
+      var keepPromise = activePlayer.play();
+      if (keepPromise && typeof keepPromise.catch === "function") keepPromise.catch(function () { setMessage("Không thể tiếp tục âm thanh nền / Could not resume background audio."); });
+    } catch (error) { setMessage("Không thể tiếp tục âm thanh nền / Could not resume background audio."); }
     updateMediaPlaybackState("playing");
   }
 
   function positionRepeatPanel() {
     var panel = document.getElementById("speakingRepeatPanel");
-    var timerButton = document.getElementById("speakingRepeatToggle");
+    var toggle = document.getElementById("speakingRepeatToggle");
     var banner = document.querySelector(".speaking-studio-banner");
-    if (!panel || !timerButton || !banner || panel.hidden) return;
+    if (!panel || !toggle || !banner || panel.hidden) return;
     var anchor = banner.getBoundingClientRect();
     var panelRect = panel.getBoundingClientRect();
     var viewportWidth = document.documentElement.clientWidth || window.innerWidth;
     var viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    var timerRect = timerButton.getBoundingClientRect();
-    var left = Math.max(8, Math.min(timerRect.right - panelRect.width, viewportWidth - panelRect.width - 8));
+    var toggleRect = toggle.getBoundingClientRect();
+    var left = Math.max(8, Math.min(toggleRect.right - panelRect.width, viewportWidth - panelRect.width - 8));
     var top = anchor.bottom + 8;
     if (top + panelRect.height > viewportHeight - 8) top = Math.max(8, anchor.top - panelRect.height - 8);
     panel.style.left = left + "px";
@@ -8816,8 +8810,8 @@ window.addEventListener('DOMContentLoaded', function() {
 
   function getSpeakingFrame() {
     var frame = document.getElementById("moduleFrame");
-    var timerButton = document.getElementById("speakingRepeatToggle");
-    return frame && timerButton && /henry-dictation-app\.html/i.test(frame.getAttribute("src") || "") ? frame : null;
+    var toggle = document.getElementById("speakingRepeatToggle");
+    return frame && toggle && /henry-dictation-app\.html/i.test(frame.getAttribute("src") || "") ? frame : null;
   }
 
   function getSpeakingDocument() {
@@ -8886,181 +8880,60 @@ window.addEventListener('DOMContentLoaded', function() {
     return cachePromise.then(function (record) {
       var cachedBlob = record && record.blob ? record.blob : record;
       if (cachedBlob && typeof cachedBlob.arrayBuffer === "function") return cachedBlob.arrayBuffer();
-      if (!settings) throw new Error("ELEVENLABS_UNAVAILABLE");
+      if (!settings) throw new Error("Cần cấu hình 11Labs để tạo audio trọn bài / Configure 11Labs to build full-lesson audio.");
       return fetchElevenLabsAudio(doc, text, settings, signal).then(function (blob) { return blob.arrayBuffer(); });
     });
   }
 
-  function isEnglishUi() {
-    return document.documentElement.lang === "en";
-  }
-
-  function localizedMessage(vietnamese, english) {
-    return isEnglishUi() ? english : vietnamese;
-  }
-
-  function syncRepeatUiLanguage() {
-    var timerButton = document.getElementById("speakingRepeatToggle");
-    var minutesInput = document.getElementById("speakingRepeatMinutes");
-    if (timerButton && !repeatRunning) timerButton.removeAttribute("aria-label");
-    if (minutesInput) {
-      minutesInput.setAttribute("aria-label", localizedMessage("Số phút", "Minutes"));
-      minutesInput.placeholder = localizedMessage("Phút", "Minutes");
-    }
-  }
-
-  function splitFreeVoiceText(text) {
-    var normalized = String(text || "").normalize("NFC").trim();
-    if (!normalized) return [];
-    var words = normalized.split(/\s+/);
-    var chunks = [];
-    var current = "";
-    words.forEach(function (word) {
-      if (word.length >= 175) {
-        if (current) chunks.push(current);
-        current = "";
-        var piece = "";
-        Array.from(word).forEach(function (character) {
-          if (piece.length + character.length >= 175) {
-            chunks.push(piece);
-            piece = "";
-          }
-          piece += character;
-        });
-        if (piece) chunks.push(piece);
-        return;
-      }
-      var candidate = current ? current + " " + word : word;
-      if (candidate.length >= 175) {
-        chunks.push(current);
-        current = word;
-      } else {
-        current = candidate;
-      }
-    });
-    if (current) chunks.push(current);
-    return chunks;
-  }
-
-  function chooseFallbackVoice() {
-    if (!("speechSynthesis" in window)) return null;
-    var voices = window.speechSynthesis.getVoices() || [];
-    var language = isEnglishUi() ? "en-US" : "vi-VN";
-    if (!isEnglishUi()) {
-      var hoaiMy = voices.find(function (voice) { return /microsoft hoaimy/i.test(voice.name); });
-      if (hoaiMy) return hoaiMy;
-    }
-    return voices.find(function (voice) { return String(voice.lang || "").toLowerCase() === language.toLowerCase(); }) || null;
-  }
-
-  function playFallbackChime() {
+  async function buildFullLessonWav(doc, sentences, settings, generation, signal) {
+    if (!window.henryUserInitiatedAudio) return null;
     var AudioContextType = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextType) return;
+    if (!AudioContextType) throw new Error("Trình duyệt không hỗ trợ giải mã audio / This browser cannot decode audio.");
+    var audioContext = new AudioContextType();
+    var sampleRate = 22050;
+    var pauseFrames = Math.round(sampleRate * 1.2);
+    var endingFrames = Math.round(sampleRate * 2);
+    var pcmParts = [];
     try {
-      var context = new AudioContextType();
-      var oscillator = context.createOscillator();
-      var gain = context.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = 880;
-      gain.gain.setValueAtTime(0.0001, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.06, context.currentTime + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.28);
-      oscillator.connect(gain);
-      gain.connect(context.destination);
-      oscillator.start();
-      oscillator.stop(context.currentTime + 0.3);
-      window.setTimeout(function () { context.close().catch(function () {}); }, 400);
-    } catch (error) {}
-  }
-
-  function startSpeechFallback(sentences, generation, startIndex) {
-    if (!("speechSynthesis" in window)) {
-      setMessage(localizedMessage("Thiết bị không hỗ trợ đọc văn bản.", "Text-to-speech is not supported on this device."));
-      return;
-    }
-    var initialIndex = Number.isInteger(startIndex) && startIndex >= 0 ? startIndex : 0;
-    if (repeatPaused) {
-      speechFallbackPending = { sentences: sentences, generation: generation, index: initialIndex };
-      return;
-    }
-    speechFallbackActive = true;
-    var chunks = [];
-    sentences.forEach(function (sentence) {
-      var sentenceChunks = splitFreeVoiceText(sentence);
-      sentenceChunks.forEach(function (text, index) {
-        chunks.push({ text: text, sentenceEnd: index === sentenceChunks.length - 1 });
-      });
-    });
-    var voice = chooseFallbackVoice();
-    window.speechSynthesis.cancel();
-    function speakNext(index) {
-      if (!repeatRunning || generation !== repeatPreparationGeneration) return;
-      if (repeatPaused) {
-        speechFallbackPending = { sentences: sentences, generation: generation, index: index };
-        return;
-      }
-      if (repeatTimerEnabled && Date.now() >= sleepEndTime) {
-        checkRepeatDeadline();
-        return;
-      }
-      if (index >= chunks.length) {
-        window.setTimeout(function () {
-          if (!repeatRunning || generation !== repeatPreparationGeneration) return;
-          if (repeatTimerEnabled && Date.now() >= sleepEndTime) {
-            checkRepeatDeadline();
-            return;
+      if (audioContext.state === "suspended") await audioContext.resume();
+      for (var index = 0; index < sentences.length; index++) {
+        if (!repeatRunning || generation !== repeatPreparationGeneration || Date.now() >= repeatEndTime) return null;
+        setMessage("Đang nạp trọn bài... " + (index + 1) + "/" + sentences.length + " | Preparing full lesson...");
+        var encoded = await getLessonAudioArrayBuffer(doc, sentences[index], settings, signal);
+        if (!repeatRunning || generation !== repeatPreparationGeneration) return null;
+        var decoded = await audioContext.decodeAudioData(encoded.slice(0));
+        var frameCount = Math.max(1, Math.round(decoded.length * sampleRate / decoded.sampleRate));
+        var monoPcm = new Int16Array(frameCount);
+        var channels = [];
+        for (var channelIndex = 0; channelIndex < decoded.numberOfChannels; channelIndex++) channels.push(decoded.getChannelData(channelIndex));
+        for (var frame = 0; frame < frameCount; frame++) {
+          var sourcePosition = frame * decoded.sampleRate / sampleRate;
+          var sourceIndex = Math.floor(sourcePosition);
+          var fraction = sourcePosition - sourceIndex;
+          var sample = 0;
+          for (var sourceChannel = 0; sourceChannel < channels.length; sourceChannel++) {
+            var channelData = channels[sourceChannel];
+            var startSample = channelData[Math.min(sourceIndex, channelData.length - 1)] || 0;
+            var endSample = channelData[Math.min(sourceIndex + 1, channelData.length - 1)] || 0;
+            sample += startSample + (endSample - startSample) * fraction;
           }
-          playFallbackChime();
-          speakNext(0);
-        }, 2500);
-        return;
+          sample /= channels.length || 1;
+          sample = Math.max(-1, Math.min(1, sample));
+          monoPcm[frame] = sample < 0 ? Math.round(sample * 32768) : Math.round(sample * 32767);
+        }
+        pcmParts.push(monoPcm);
       }
-      var utterance = new SpeechSynthesisUtterance(chunks[index].text.normalize("NFC"));
-      utterance.lang = isEnglishUi() ? "en-US" : "vi-VN";
-      utterance.rate = 1;
-      if (voice) utterance.voice = voice;
-      var continueAfterUtterance = function () {
-        if (chunks[index].sentenceEnd) playFallbackChime();
-        window.setTimeout(function () { speakNext(index + 1); }, 400);
-      };
-      utterance.onend = continueAfterUtterance;
-      utterance.onerror = continueAfterUtterance;
-      window.speechSynthesis.speak(utterance);
+    } finally {
+      if (audioContext.state !== "closed") audioContext.close().catch(function () {});
     }
-    speakNext(initialIndex);
-  }
 
-  function audioBufferToMonoPcm(decoded, sampleRate) {
-    var frameCount = Math.max(1, Math.round(decoded.length * sampleRate / decoded.sampleRate));
-    var monoPcm = new Int16Array(frameCount);
-    var channels = [];
-    for (var channelIndex = 0; channelIndex < decoded.numberOfChannels; channelIndex++) channels.push(decoded.getChannelData(channelIndex));
-    for (var frame = 0; frame < frameCount; frame++) {
-      var sourcePosition = frame * decoded.sampleRate / sampleRate;
-      var sourceIndex = Math.floor(sourcePosition);
-      var fraction = sourcePosition - sourceIndex;
-      var sample = 0;
-      for (var sourceChannel = 0; sourceChannel < channels.length; sourceChannel++) {
-        var channelData = channels[sourceChannel];
-        var startSample = channelData[Math.min(sourceIndex, channelData.length - 1)] || 0;
-        var endSample = channelData[Math.min(sourceIndex + 1, channelData.length - 1)] || 0;
-        sample += startSample + (endSample - startSample) * fraction;
-      }
-      sample /= channels.length || 1;
-      sample = Math.max(-1, Math.min(1, sample));
-      monoPcm[frame] = sample < 0 ? Math.round(sample * 32768) : Math.round(sample * 32767);
+    if (!repeatRunning || generation !== repeatPreparationGeneration || Date.now() >= repeatEndTime) {
+      checkRepeatDeadline();
+      return null;
     }
-    return monoPcm;
-  }
-
-  function encodeLessonWav(pcmParts, sampleRate) {
-    var pauseFrames = Math.round(sampleRate * 0.4);
-    var tourSilenceFrames = Math.round(sampleRate * 2.5);
-    var chimeFrames = Math.round(sampleRate * 0.25);
-    var endingFrames = tourSilenceFrames + chimeFrames;
     var totalFrames = endingFrames + pcmParts.reduce(function (total, part) { return total + part.length; }, 0) + pauseFrames * Math.max(0, pcmParts.length - 1);
     var dataBytes = totalFrames * 2;
-    if (!Number.isSafeInteger(dataBytes) || dataBytes > 0xFFFFFFFF - 36) throw new Error(localizedMessage("Bài quá dài để tạo WAV trong bộ nhớ.", "Lesson is too large to encode as an in-memory WAV."));
+    if (!Number.isSafeInteger(dataBytes) || dataBytes > 0xFFFFFFFF - 36) throw new Error("Bài quá dài để tạo WAV trong bộ nhớ / Lesson is too large to encode as an in-memory WAV.");
     var wavBuffer = new ArrayBuffer(44 + dataBytes);
     var view = new DataView(wavBuffer);
     function writeAscii(offset, value) {
@@ -9086,62 +8959,183 @@ window.addEventListener('DOMContentLoaded', function() {
         view.setInt16(44 + outputFrame * 2, part[sampleIndex], true);
         outputFrame++;
       }
-      if (partIndex < pcmParts.length - 1) {
-        for (var sentenceChimeFrame = 0; sentenceChimeFrame < chimeFrames; sentenceChimeFrame++) {
-          var sentenceEnvelope = Math.exp(-6 * sentenceChimeFrame / chimeFrames);
-          var sentenceChime = Math.sin(2 * Math.PI * 660 * sentenceChimeFrame / sampleRate) * 0.08 * sentenceEnvelope;
-          view.setInt16(44 + outputFrame * 2, Math.round(sentenceChime * 32767), true);
-          outputFrame++;
-        }
-        outputFrame += pauseFrames - chimeFrames;
-      }
-    }
-    outputFrame += tourSilenceFrames;
-    for (var chimeIndex = 0; chimeIndex < chimeFrames; chimeIndex++) {
-      var envelope = Math.exp(-6 * chimeIndex / chimeFrames);
-      var chimeSample = Math.sin(2 * Math.PI * 880 * chimeIndex / sampleRate) * 0.18 * envelope;
-      view.setInt16(44 + outputFrame * 2, Math.round(chimeSample * 32767), true);
-      outputFrame++;
+      if (partIndex < pcmParts.length - 1) outputFrame += pauseFrames;
     }
     return new Blob([wavBuffer], { type: "audio/wav" });
   }
 
-  function hideRepeatPanelAfterStart() {
-    var panel = document.getElementById("speakingRepeatPanel");
-    var timerButton = document.getElementById("speakingRepeatToggle");
-    var form = document.getElementById("speakingRepeatCustomForm");
-    if (panel) panel.hidden = true;
-    if (timerButton) timerButton.setAttribute("aria-expanded", "false");
-    if (form) form.hidden = true;
-    stopPanelPositioning();
+  function scheduleLessonRepeat(settleDelay) {
+    if (!repeatRunning) return;
+    if (nextPlaybackTimeout) window.clearTimeout(nextPlaybackTimeout);
+    var endedAt = lastVoiceEndedAt >= lastPlaybackStartedAt ? lastVoiceEndedAt : Date.now();
+    nextPlaybackTimeout = window.setTimeout(function () {
+      nextPlaybackTimeout = null;
+      if (!repeatRunning) return;
+      if (Date.now() >= repeatEndTime) {
+        stopRepeat(true, true);
+        return;
+      }
+      var doc = repeatDoc || getSpeakingDocument();
+      if (doc && !doc.querySelector("#speakingText .speak-sentence.playing")) {
+        var remainingPause = Math.max(0, 1200 - (Date.now() - endedAt));
+        nextPlaybackTimeout = window.setTimeout(function () {
+          nextPlaybackTimeout = null;
+          if (!repeatRunning) return;
+          if (Date.now() >= repeatEndTime) {
+            stopRepeat(true, true);
+            return;
+          }
+          playSpeakingLesson();
+        }, remainingPause);
+      }
+    }, Math.max(0, Number(settleDelay) || 0));
   }
 
-  async function buildFullLessonWav(doc, sentences, settings, generation, signal) {
-    if (!window.henryUserInitiatedAudio) return null;
-    var AudioContextType = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextType) throw new Error(localizedMessage("Thiết bị không hỗ trợ ghép WAV để phát lặp.", "This device cannot assemble a repeat WAV."));
-    var audioContext = new AudioContextType();
-    var sampleRate = 22050;
-    var pcmParts = [];
-    try {
-      if (audioContext.state === "suspended") await audioContext.resume();
-      for (var index = 0; index < sentences.length; index++) {
-        if (!repeatRunning || generation !== repeatPreparationGeneration || (repeatTimerEnabled && Date.now() >= sleepEndTime)) return null;
-        setMessage(localizedMessage("Đang nạp trọn bài... " + (index + 1) + "/" + sentences.length, "Preparing full lesson... " + (index + 1) + "/" + sentences.length));
-        var encoded = await getLessonAudioArrayBuffer(doc, sentences[index], settings, signal);
-        if (!repeatRunning || generation !== repeatPreparationGeneration) return null;
-        var decoded = await audioContext.decodeAudioData(encoded.slice(0));
-        pcmParts.push(audioBufferToMonoPcm(decoded, sampleRate));
-      }
-    } finally {
-      if (audioContext.state !== "closed") audioContext.close().catch(function () {});
-    }
-
-    if (!repeatRunning || generation !== repeatPreparationGeneration || (repeatTimerEnabled && Date.now() >= sleepEndTime)) {
+  function playRepeatVoiceSource(source, playbackRate, onEnded, onError) {
+    if (!repeatRunning) return Promise.resolve();
+    if (Date.now() >= repeatEndTime) {
       checkRepeatDeadline();
-      return null;
+      return Promise.resolve();
     }
-    return encodeLessonWav(pcmParts, sampleRate);
+    var player = ensureRepeatAudio().voice;
+    var token = ++voicePlaybackToken;
+    var failedByEvent = false;
+    player.pause();
+    player.onended = function () {
+      if (token !== voicePlaybackToken || !repeatRunning) return;
+      player.onended = null;
+      player.onerror = null;
+      if (Date.now() >= repeatEndTime) {
+        stopRepeat(true, true);
+        return;
+      }
+      lastVoiceEndedAt = Date.now();
+      if (typeof onEnded === "function") onEnded();
+    };
+    player.onerror = function () {
+      if (token !== voicePlaybackToken || !repeatRunning) return;
+      failedByEvent = true;
+      player.onended = null;
+      player.onerror = null;
+      if (typeof onError === "function") onError(new Error("Speaking audio playback failed."));
+    };
+    player.removeAttribute("src");
+    player.load();
+    player.src = source;
+    player.playbackRate = Number(playbackRate) > 0 ? Number(playbackRate) : 1;
+    var playPromise = player.play();
+    if (!playPromise || typeof playPromise.catch !== "function") return Promise.resolve();
+    return playPromise.catch(function (error) {
+      if (failedByEvent) return;
+      player.onended = null;
+      player.onerror = null;
+      throw error;
+    });
+  }
+
+  function dispatchFrameAudioEvent(audio, type) {
+    try {
+      var frameWindow = audio && audio.ownerDocument && audio.ownerDocument.defaultView;
+      if (frameWindow && audio) audio.dispatchEvent(new frameWindow.Event(type));
+    } catch (error) {}
+  }
+
+  function routeModuleAudio(audio, originalPlay) {
+    var source = audio.currentSrc || audio.src;
+    if (!source || !repeatVoicePlayer) return originalPlay.call(audio);
+    return playRepeatVoiceSource(source, audio.playbackRate, function () {
+      dispatchFrameAudioEvent(audio, "ended");
+      scheduleLessonRepeat(0);
+    }, function () {
+      dispatchFrameAudioEvent(audio, "error");
+    });
+  }
+
+  function wrapUtteranceEvents(utterance) {
+    var previousEnd = utterance.onend;
+    var previousError = utterance.onerror;
+    utterance.onend = function (event) {
+      try {
+        if (typeof previousEnd === "function") previousEnd.call(utterance, event);
+      } finally {
+        lastVoiceEndedAt = Date.now();
+        scheduleLessonRepeat(300);
+      }
+    };
+    utterance.onerror = function (event) {
+      try {
+        if (typeof previousError === "function") previousError.call(utterance, event);
+      } finally {
+        lastVoiceEndedAt = Date.now();
+        scheduleLessonRepeat(300);
+      }
+    };
+  }
+
+  function routeSpeechUtterance(utterance, bridge) {
+    wrapUtteranceEvents(utterance);
+    var settings = getElevenLabsSettings(bridge.doc);
+    if (!settings) {
+      return bridge.originalSpeak.call(bridge.synthesis, utterance);
+    }
+    fetchElevenLabsAudio(bridge.doc, utterance.text, settings).then(function (blob) {
+      if (!repeatRunning) return;
+      var objectUrl = URL.createObjectURL(blob);
+      repeatVoiceUrls.push(objectUrl);
+      var rate = Number(utterance.rate) > 0 ? Number(utterance.rate) : 1;
+      return playRepeatVoiceSource(objectUrl, rate, function () {
+        try { utterance.onend.call(utterance, { type: "end", target: utterance }); }
+        finally {
+          URL.revokeObjectURL(objectUrl);
+          repeatVoiceUrls = repeatVoiceUrls.filter(function (url) { return url !== objectUrl; });
+        }
+      }, function () {
+        URL.revokeObjectURL(objectUrl);
+        repeatVoiceUrls = repeatVoiceUrls.filter(function (url) { return url !== objectUrl; });
+        utterance.onerror.call(utterance, { type: "error", target: utterance });
+      });
+    }).catch(function () {
+      if (repeatRunning) bridge.originalSpeak.call(bridge.synthesis, utterance);
+    });
+  }
+
+  function restoreRepeatAudioBridge() {
+    var bridge = repeatAudioBridge;
+    repeatAudioBridge = null;
+    if (!bridge) return;
+    try {
+      if (bridge.mediaPrototype.play === bridge.wrappedPlay) bridge.mediaPrototype.play = bridge.originalPlay;
+    } catch (error) {}
+    try {
+      if (bridge.synthesis && bridge.synthesis.speak === bridge.wrappedSpeak) bridge.synthesis.speak = bridge.originalSpeak;
+    } catch (error) {}
+  }
+
+  function installRepeatAudioBridge(doc) {
+    restoreRepeatAudioBridge();
+    var frameWindow = doc && doc.defaultView;
+    if (!frameWindow || !frameWindow.HTMLMediaElement) return;
+    var mediaPrototype = frameWindow.HTMLMediaElement.prototype;
+    var originalPlay = mediaPrototype.play;
+    var synthesis = frameWindow.speechSynthesis;
+    var originalSpeak = synthesis && synthesis.speak;
+    var bridge = { doc: doc, mediaPrototype: mediaPrototype, originalPlay: originalPlay, synthesis: synthesis, originalSpeak: originalSpeak };
+    bridge.wrappedPlay = function () {
+      if (repeatRunning && this && String(this.tagName || "").toLowerCase() === "audio") return routeModuleAudio(this, originalPlay);
+      return originalPlay.apply(this, arguments);
+    };
+    if (synthesis && typeof originalSpeak === "function") {
+      bridge.wrappedSpeak = function (utterance) {
+        if (repeatRunning && utterance) return routeSpeechUtterance(utterance, bridge);
+        return originalSpeak.call(synthesis, utterance);
+      };
+    }
+    try { mediaPrototype.play = bridge.wrappedPlay; }
+    catch (error) { return; }
+    try {
+      if (bridge.wrappedSpeak) synthesis.speak = bridge.wrappedSpeak;
+    } catch (error) {}
+    repeatAudioBridge = bridge;
   }
 
   function setMessage(message) {
@@ -9155,75 +9149,57 @@ window.addEventListener('DOMContentLoaded', function() {
     return String(minutes).padStart(2, "0") + ":" + String(remainder).padStart(2, "0");
   }
 
-  function createBackgroundWav() {
-    var sampleRate = 22050;
-    var frameCount = sampleRate;
-    var buffer = new ArrayBuffer(44 + frameCount * 2);
-    var view = new DataView(buffer);
-    function writeAscii(offset, value) {
-      for (var index = 0; index < value.length; index++) view.setUint8(offset + index, value.charCodeAt(index));
-    }
-    writeAscii(0, "RIFF");
-    view.setUint32(4, 36 + frameCount * 2, true);
-    writeAscii(8, "WAVE");
-    writeAscii(12, "fmt ");
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);
-    writeAscii(36, "data");
-    view.setUint32(40, frameCount * 2, true);
-    for (var frame = 0; frame < frameCount; frame++) {
-      var sample = Math.sin(2 * Math.PI * 55 * frame / sampleRate) * 0.007943;
-      view.setInt16(44 + frame * 2, Math.round(sample * 32767), true);
-    }
-    return new Blob([buffer], { type: "audio/wav" });
-  }
-
   function updateCountdown() {
-    var timerButton = document.getElementById("speakingRepeatToggle");
-    if (!repeatRunning || !repeatTimerEnabled) return;
-    var remaining = Math.max(0, Math.ceil((sleepEndTime - Date.now()) / 1000));
+    var toggle = document.getElementById("speakingRepeatToggle");
+    if (!repeatRunning || !toggle) return;
+    var remaining = Math.max(0, Math.ceil((repeatEndTime - Date.now()) / 1000));
     if (remaining <= 0) {
       stopRepeat(true, true);
       return;
     }
-    if (timerButton) {
-      timerButton.textContent = "🔁 " + formatTime(remaining);
-      timerButton.classList.add("is-running");
-      timerButton.setAttribute("aria-label", localizedMessage("Hẹn giờ tự ngắt sau " + formatTime(remaining), "Timer stops in " + formatTime(remaining)));
-      timerButton.title = localizedMessage("Hẹn giờ tự ngắt sau " + formatTime(remaining), "Timer stops in " + formatTime(remaining));
-    }
+    toggle.textContent = "🔁 " + formatTime(remaining);
+    toggle.classList.add("is-running");
+    toggle.setAttribute("aria-label", "Dừng lặp lại sau " + formatTime(remaining) + " / Stop repeating in " + formatTime(remaining));
+    toggle.title = "🔁 " + formatTime(remaining);
   }
 
-  function resetTimerButton() {
-    updateRepeatButton();
+  function resetToggle() {
+    var toggle = document.getElementById("speakingRepeatToggle");
+    if (!toggle) return;
+    toggle.textContent = "🔁";
+    toggle.classList.remove("is-running");
+    toggle.setAttribute("aria-label", "Lặp lại bài Speaking");
+    toggle.title = "Lặp lại bài Speaking / Repeat Speaking";
   }
 
   function stopRepeat(stopAudio, closePanel) {
     var doc = repeatDoc || getSpeakingDocument();
     repeatRunning = false;
     repeatPaused = false;
-    repeatTimerEnabled = false;
-    sleepEndTime = 0;
-    speechFallbackActive = false;
-    speechFallbackPending = null;
+    repeatEndTime = 0;
     repeatPreparationGeneration++;
     if (repeatAbortController) repeatAbortController.abort();
     repeatAbortController = null;
     if (countdownInterval) window.clearInterval(countdownInterval);
-    countdownInterval = null;
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (nextPlaybackTimeout) window.clearTimeout(nextPlaybackTimeout);
+    countdownInterval = nextPlaybackTimeout = null;
+    if (repeatObserver) repeatObserver.disconnect();
+    repeatObserver = null;
+    restoreRepeatAudioBridge();
     if (stopAudio) {
       var listenButton = doc && doc.getElementById("listenBtn");
       if (doc && listenButton && doc.querySelector("#speakingText .speak-sentence.playing")) listenButton.click();
     }
+    if (repeatVoicePlayer) {
+      voicePlaybackToken++;
+      repeatVoicePlayer.pause();
+      repeatVoicePlayer.onended = null;
+      repeatVoicePlayer.onerror = null;
+      repeatVoicePlayer.removeAttribute("src");
+      repeatVoicePlayer.load();
+    }
     if (fullLessonLoopPlayer) {
       fullLessonLoopPlayer.pause();
-      try { fullLessonLoopPlayer.currentTime = 0; } catch (error) {}
       fullLessonLoopPlayer.loop = false;
       fullLessonLoopPlayer.onended = null;
       fullLessonLoopPlayer.onerror = null;
@@ -9234,89 +9210,97 @@ window.addEventListener('DOMContentLoaded', function() {
       URL.revokeObjectURL(fullLessonObjectUrl);
       fullLessonObjectUrl = null;
     }
-    if (keepAliveAudio) {
-      keepAliveAudio.pause();
-      try { keepAliveAudio.currentTime = 0; } catch (error) {}
-      keepAliveAudio.removeAttribute("src");
-      keepAliveAudio.load();
-    }
-    if (keepAliveObjectUrl) {
-      URL.revokeObjectURL(keepAliveObjectUrl);
-      keepAliveObjectUrl = null;
-    }
+    if (keepAliveAudio) keepAliveAudio.pause();
+    repeatVoiceUrls.forEach(function (url) { URL.revokeObjectURL(url); });
+    repeatVoiceUrls = [];
     clearMediaSession();
     repeatDoc = null;
-    resetTimerButton();
+    playbackSeen = false;
+    playbackWasActive = false;
+    lastVoiceEndedAt = 0;
+    lastPlaybackStartedAt = 0;
+    resetToggle();
     if (closePanel) {
       var panel = document.getElementById("speakingRepeatPanel");
-      var timerButton = document.getElementById("speakingRepeatToggle");
-      var customForm = document.getElementById("speakingRepeatCustomForm");
+      var toggle = document.getElementById("speakingRepeatToggle");
       if (panel) panel.hidden = true;
-      if (timerButton) timerButton.setAttribute("aria-expanded", "false");
-      if (customForm) customForm.hidden = true;
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
       stopPanelPositioning();
     }
   }
 
   function beginRepeat(minutes) {
+    if (!window.henryUserInitiatedAudio) return;
     var doc = getSpeakingDocument();
     var lessonText = doc && doc.getElementById("speakingText");
     var listenButton = doc && doc.getElementById("listenBtn");
     if (!doc || !lessonText || !listenButton) {
-      setMessage(localizedMessage("Speaking chưa sẵn sàng.", "Speaking is not ready."));
+      setMessage("Speaking chưa sẵn sàng / Speaking is not ready.");
       return;
     }
     var sentences = getSpeakingSentences(doc);
     if (!sentences.length || !String(lessonText.textContent || "").trim()) {
-      setMessage(localizedMessage("Chưa có bài Speaking để phát.", "No Speaking lesson is available."));
+      setMessage("Chưa có bài Speaking để phát / No Speaking lesson is available.");
       return;
     }
     stopRepeat(true, false);
     repeatDoc = doc;
-    repeatTimerEnabled = Number.isSafeInteger(minutes) && minutes > 0;
-    sleepEndTime = repeatTimerEnabled ? Date.now() + minutes * 60000 : 0;
+    repeatEndTime = Date.now() + minutes * 60000;
     repeatRunning = true;
     repeatPaused = false;
     var generation = ++repeatPreparationGeneration;
     repeatAbortController = typeof window.AbortController === "function" ? new window.AbortController() : null;
-    updateRepeatButton();
+    var panel = document.getElementById("speakingRepeatPanel");
+    var toggle = document.getElementById("speakingRepeatToggle");
+    if (panel) panel.hidden = false;
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
     stopPanelPositioning();
-    hideRepeatPanelAfterStart();
-    setMessage("");
+    window.addEventListener("resize", positionRepeatPanel);
+    window.addEventListener("scroll", positionRepeatPanel, true);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", positionRepeatPanel);
+    positionRepeatPanel();
+    setMessage("Đang nạp trọn bài... | Preparing full lesson...");
     var audio = ensureRepeatAudio();
-    configureMediaSession(doc);
+    var fullLessonReady = false;
+    configureMediaSession();
     updateCountdown();
-    if (repeatTimerEnabled) countdownInterval = window.setInterval(updateCountdown, 1000);
-    if (keepAliveObjectUrl) URL.revokeObjectURL(keepAliveObjectUrl);
-    keepAliveObjectUrl = URL.createObjectURL(createBackgroundWav());
-    audio.keepAlive.loop = true;
-    audio.keepAlive.src = keepAliveObjectUrl;
-    audio.keepAlive.load();
+    countdownInterval = window.setInterval(updateCountdown, 1000);
     try {
-      var backgroundPromise = audio.keepAlive.play();
-      if (backgroundPromise && typeof backgroundPromise.catch === "function") backgroundPromise.catch(function () {
-        if (repeatRunning && generation === repeatPreparationGeneration) setMessage(localizedMessage("Âm thanh nền không khả dụng trên thiết bị này.", "Background audio is unavailable on this device."));
-      });
+      audio.fullLesson.loop = true;
+      audio.fullLesson.src = silentWavUrl;
+      audio.fullLesson.load();
+      var unlockPromise = audio.fullLesson.play();
+      if (unlockPromise && typeof unlockPromise.catch === "function") {
+        unlockPromise.catch(function (error) {
+          if (!repeatRunning || generation !== repeatPreparationGeneration || fullLessonReady || error.name === "AbortError") return;
+          stopRepeat(false, false);
+          setMessage("Không thể mở khóa phát audio / Could not unlock audio playback: " + error.message);
+        });
+      }
     } catch (error) {
-      setMessage(localizedMessage("Âm thanh nền không khả dụng trên thiết bị này.", "Background audio is unavailable on this device."));
-    }
-    var settings = getElevenLabsSettings(doc);
-    if (!settings) {
-      startSpeechFallback(sentences, generation);
+      stopRepeat(false, false);
+      setMessage("Không thể mở khóa phát audio / Could not unlock audio playback: " + error.message);
       return;
     }
-    setMessage(localizedMessage("Đang nạp trọn bài...", "Preparing full lesson..."));
-    buildFullLessonWav(doc, sentences, settings, generation, repeatAbortController && repeatAbortController.signal).then(function (lessonAudio) {
-      if (!lessonAudio || !repeatRunning || generation !== repeatPreparationGeneration) return;
-      if (repeatTimerEnabled && Date.now() >= sleepEndTime) {
+    var settings = getElevenLabsSettings(doc);
+    buildFullLessonWav(doc, sentences, settings, generation, repeatAbortController && repeatAbortController.signal).then(function (blob) {
+      if (!blob || !repeatRunning || generation !== repeatPreparationGeneration) return;
+      if (Date.now() >= repeatEndTime) {
         checkRepeatDeadline();
         return;
       }
       if (fullLessonObjectUrl) URL.revokeObjectURL(fullLessonObjectUrl);
-      fullLessonObjectUrl = URL.createObjectURL(lessonAudio);
+      fullLessonObjectUrl = URL.createObjectURL(blob);
+      fullLessonReady = true;
       audio.fullLesson.loop = true;
       audio.fullLesson.src = fullLessonObjectUrl;
       audio.fullLesson.load();
+      audio.keepAlive.pause();
+      var panelAfterLoad = document.getElementById("speakingRepeatPanel");
+      var toggleAfterLoad = document.getElementById("speakingRepeatToggle");
+      if (panelAfterLoad) panelAfterLoad.hidden = true;
+      if (toggleAfterLoad) toggleAfterLoad.setAttribute("aria-expanded", "false");
+      stopPanelPositioning();
       setMessage("");
       if (repeatPaused) {
         updateMediaPlaybackState("paused");
@@ -9324,38 +9308,30 @@ window.addEventListener('DOMContentLoaded', function() {
       }
       try {
         var playbackPromise = audio.fullLesson.play();
-        if (playbackPromise && typeof playbackPromise.catch === "function") playbackPromise.catch(function () {
+        if (playbackPromise && typeof playbackPromise.catch === "function") playbackPromise.catch(function (error) {
           if (!repeatRunning || generation !== repeatPreparationGeneration) return;
-          startSpeechFallback(sentences, generation);
-          setMessage("");
+          stopRepeat(false, false);
+          setMessage("Không thể phát audio trọn bài / Could not play full-lesson audio: " + error.message);
         });
       } catch (error) {
-        startSpeechFallback(sentences, generation);
-        setMessage("");
+        stopRepeat(false, false);
+        setMessage("Không thể phát audio trọn bài / Could not play full-lesson audio: " + error.message);
       }
     }).catch(function (error) {
       if (!repeatRunning || generation !== repeatPreparationGeneration) return;
-      if (error && error.name === "AbortError") return;
-      startSpeechFallback(sentences, generation);
-      setMessage("");
+      stopRepeat(false, false);
+      setMessage("Không thể tạo audio trọn bài / Could not build full-lesson audio: " + error.message);
     });
   }
 
-  function openPanel(forceOpen) {
+  function openPanel() {
     var panel = document.getElementById("speakingRepeatPanel");
-    var timerButton = document.getElementById("speakingRepeatToggle");
-    var customForm = document.getElementById("speakingRepeatCustomForm");
-    if (!panel || !timerButton) return;
-    syncRepeatUiLanguage();
-    var open = typeof forceOpen === "boolean" ? forceOpen : panel.hidden;
-    panel.hidden = !open;
-    if (timerButton) timerButton.setAttribute("aria-expanded", String(open));
+    var toggle = document.getElementById("speakingRepeatToggle");
+    if (!panel || !toggle) return;
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
     if (!panel.hidden) {
-      if (customForm) customForm.hidden = false;
       setMessage("");
-      var minutesInput = document.getElementById("speakingRepeatMinutes");
-      if (minutesInput && !minutesInput.value) minutesInput.value = "15";
-      if (minutesInput) minutesInput.focus();
       window.addEventListener("resize", positionRepeatPanel);
       window.addEventListener("scroll", positionRepeatPanel, true);
       if (window.visualViewport) window.visualViewport.addEventListener("resize", positionRepeatPanel);
@@ -9365,38 +9341,61 @@ window.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  document.addEventListener("click", function (event) {
-    var target = event.target && event.target.closest ? event.target.closest("button") : null;
-    if (!target) return;
-    if (target.id === "speakingRepeatToggle") {
-      if (repeatRunning) stopRepeat(true, true);
-      else {
-        var minutesInput = document.getElementById("speakingRepeatMinutes");
-        if (minutesInput && !minutesInput.value) minutesInput.value = "15";
-        openPanel(true);
+  window.toggleBannerRepeatPopover = function (event) {
+    if (event) {
+      if (event.type === "touchend") {
+        event.preventDefault();
+        lastToggleTouchAt = Date.now();
+      } else if (event.type === "click" && Date.now() - lastToggleTouchAt < 700) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
       }
+      event.stopPropagation();
+    }
+    openPanel();
+  };
+
+  document.addEventListener("click", function (event) {
+    var target = event.target && event.target.closest ? event.target : null;
+    if (!target) return;
+    var isRepeatStart = target.matches("[data-repeat-minutes]") || target.id === "speakingRepeatCustom" || target.id === "speakingRepeatStartCustom";
+    if (isRepeatStart) {
+      if (!event.isTrusted) return;
+      window.henryUserInitiatedAudio = true;
+    }
+    if (target.matches("[data-repeat-minutes]")) {
+      beginRepeat(Number(target.getAttribute("data-repeat-minutes")));
+      return;
+    }
+    if (target.id === "speakingRepeatCustom") {
+      var customForm = document.getElementById("speakingRepeatCustomForm");
+      if (customForm) customForm.hidden = false;
+      setMessage("");
+      var minutesInput = document.getElementById("speakingRepeatMinutes");
+      if (minutesInput) minutesInput.focus();
       return;
     }
     if (target.id === "speakingRepeatStartCustom") {
-      if (event.isTrusted) window.henryUserInitiatedAudio = true;
-      else if (!window.henryUserInitiatedAudio) return;
       var input = document.getElementById("speakingRepeatMinutes");
       var minutes = input ? Number(input.value) : NaN;
       var maxMinutes = Math.floor((8640000000000000 - Date.now()) / 60000);
       if (!Number.isSafeInteger(minutes) || minutes < 1 || minutes > maxMinutes) {
-        setMessage(localizedMessage("Nhập số phút nguyên lớn hơn 0.", "Enter a positive whole number of minutes."));
+        setMessage("Nhập số phút nguyên lớn hơn 0 / Enter a positive whole number of minutes.");
         if (input) input.focus();
         return;
       }
       beginRepeat(minutes);
       return;
     }
+    if (target.id === "speakingRepeatStop") {
+      stopRepeat(true, true);
+    }
   });
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Enter" || !event.target || event.target.id !== "speakingRepeatMinutes") return;
     event.preventDefault();
-    if (event.isTrusted) window.henryUserInitiatedAudio = true;
     var startButton = document.getElementById("speakingRepeatStartCustom");
     if (startButton) startButton.click();
   });
@@ -9456,7 +9455,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var objectUrl = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "Henry-EduTech-QR-28.12.20a.png";
+      link.download = "Henry-EduTech-QR-27.12.16.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -9465,7 +9464,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
-      link.download = "Henry-EduTech-QR-28.12.20a.png";
+      link.download = "Henry-EduTech-QR-27.12.16.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -9481,13 +9480,11 @@ window.addEventListener('DOMContentLoaded', function() {
   try {
     var frame = document.getElementById("moduleFrame");
     if (frame && /henry-dictation-app/i.test(frame.getAttribute("src") || "")) {
-      var frameUrl = new URL(frame.getAttribute("src") || "", window.location.href);
-      frameUrl.searchParams.set("v", CURRENT_BUILD);
-      frame.src = frameUrl.toString();
+      var src = frame.getAttribute("src") || "";
+      frame.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "v=" + encodeURIComponent(CURRENT_BUILD);
     }
   } catch (e) {}
 })();
 </script>
-<audio id="henry-bg-loop-audio" loop playsinline preload="auto" aria-hidden="true" style="position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:.01;pointer-events:none;z-index:-1"></audio>
 </body>
 </html>
