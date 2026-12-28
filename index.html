@@ -5303,7 +5303,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 28.12.16c</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 28.12.16d</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -7143,7 +7143,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 28.12.16c</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking">🔁</button><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div><span class="speaking-studio-build-actions"><button type="button" class="speaking-studio-qr" id="speakingStudioQr">📱 QR</button><button type="button" class="speaking-studio-build" id="speakingStudioBuild">Build 28.12.16d</button></span></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -8727,6 +8727,7 @@ window.addEventListener('DOMContentLoaded', function() {
   function checkRepeatDeadline() {
     if (repeatRunning && Date.now() >= repeatEndTime) stopRepeat(true, true);
   }
+  document.addEventListener("visibilitychange", checkRepeatDeadline);
 
   function updateMediaPlaybackState(state) {
     try {
@@ -8891,17 +8892,74 @@ window.addEventListener('DOMContentLoaded', function() {
     if (!AudioContextType) throw new Error("Trình duyệt không hỗ trợ giải mã audio / This browser cannot decode audio.");
     var audioContext = new AudioContextType();
     var sampleRate = 22050;
-    var pauseFrames = Math.round(sampleRate * 1.2);
-    var endingFrames = Math.round(sampleRate * 2);
+    var pauseFrames = Math.round(sampleRate * 0.4);
+    var endingFrames = Math.round(sampleRate * 2.5);
     var pcmParts = [];
+    var normalizedSentences = [];
+    var fallbackVoice = "Amy";
+    try {
+      if (doc.defaultView.localStorage.getItem("henry_fallback_gender") === "male") fallbackVoice = "Brian";
+    } catch (error) {}
+    sentences.forEach(function (sentence) {
+      var words = String(sentence || "").normalize("NFC").trim().match(/\S+/g) || [];
+      var chunk = "";
+      words.forEach(function (word) {
+        var next = chunk ? chunk + " " + word : word;
+        if (Array.from(next).length < 175) {
+          chunk = next;
+          return;
+        }
+        if (chunk) normalizedSentences.push(chunk);
+        chunk = "";
+        var characters = Array.from(word);
+        for (var offset = 0; offset < characters.length; offset += 174) {
+          var wordChunk = characters.slice(offset, offset + 174).join("");
+          if (offset + 174 < characters.length) normalizedSentences.push(wordChunk);
+          else chunk = wordChunk;
+        }
+      });
+      if (chunk) normalizedSentences.push(chunk);
+    });
+
+    function makeFallbackBuffer(text) {
+      var duration = Math.max(0.8, Math.min(3, String(text).length * 0.035));
+      var frameCount = Math.max(1, Math.round(sampleRate * duration));
+      var buffer = audioContext.createBuffer(1, frameCount, sampleRate);
+      var channel = buffer.getChannelData(0);
+      for (var frame = 0; frame < frameCount; frame++) {
+        var seconds = frame / sampleRate;
+        var beat = Math.sin(2 * Math.PI * 1.6 * seconds) > 0 ? 1 : 0.28;
+        var fade = Math.min(1, frame / (sampleRate * 0.04), (frameCount - frame) / (sampleRate * 0.08));
+        channel[frame] = Math.sin(2 * Math.PI * 196 * seconds) * 0.045 * beat * Math.max(0, fade);
+      }
+      return buffer;
+    }
+
+    async function getSentenceBuffer(text) {
+      try {
+        var encoded = await getLessonAudioArrayBuffer(doc, text, settings, signal);
+        return await audioContext.decodeAudioData(encoded.slice(0));
+      } catch (elevenLabsError) {
+        if (!repeatRunning || generation !== repeatPreparationGeneration) throw elevenLabsError;
+      }
+      try {
+        var response = await window.fetch("https://api.streamelements.com/kappa/v2/speech?voice=" + encodeURIComponent(fallbackVoice) + "&text=" + encodeURIComponent(text), { signal: signal });
+        if (!response.ok) throw new Error("Free TTS request failed: " + response.status);
+        var freeAudio = await response.arrayBuffer();
+        return await audioContext.decodeAudioData(freeAudio.slice(0));
+      } catch (freeTtsError) {
+        if (!repeatRunning || generation !== repeatPreparationGeneration) throw freeTtsError;
+        return makeFallbackBuffer(text);
+      }
+    }
+
     try {
       if (audioContext.state === "suspended") await audioContext.resume();
-      for (var index = 0; index < sentences.length; index++) {
+      for (var index = 0; index < normalizedSentences.length; index++) {
         if (!repeatRunning || generation !== repeatPreparationGeneration || Date.now() >= repeatEndTime) return null;
-        setMessage("Đang nạp trọn bài... " + (index + 1) + "/" + sentences.length + " | Preparing full lesson...");
-        var encoded = await getLessonAudioArrayBuffer(doc, sentences[index], settings, signal);
+        setMessage("Đang nạp trọn bài... " + (index + 1) + "/" + normalizedSentences.length + " | Preparing full lesson...");
+        var decoded = await getSentenceBuffer(normalizedSentences[index]);
         if (!repeatRunning || generation !== repeatPreparationGeneration) return null;
-        var decoded = await audioContext.decodeAudioData(encoded.slice(0));
         var frameCount = Math.max(1, Math.round(decoded.length * sampleRate / decoded.sampleRate));
         var monoPcm = new Int16Array(frameCount);
         var channels = [];
@@ -9248,6 +9306,8 @@ window.addEventListener('DOMContentLoaded', function() {
       return;
     }
     stopRepeat(true, false);
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+    catch (error) { console.warn("Browser speech synthesis could not be canceled.", error); }
     repeatDoc = doc;
     repeatEndTime = Date.now() + minutes * 60000;
     repeatRunning = true;
@@ -9321,7 +9381,7 @@ window.addEventListener('DOMContentLoaded', function() {
         stopRepeat(false, false);
         setMessage("Không thể phát audio trọn bài / Could not play full-lesson audio: " + error.message);
       }
-    }).catch(function () {
+    }).catch(function (error) {
       if (!repeatRunning || generation !== repeatPreparationGeneration) return;
       setMessage("");
       var repeatPanel = document.getElementById("speakingRepeatPanel");
@@ -9352,7 +9412,7 @@ window.addEventListener('DOMContentLoaded', function() {
         writeWavText(36, "data");
         wavView.setUint32(40, frameCount * 2, true);
         for (var frame = 0; frame < frameCount; frame++) {
-          wavView.setInt16(44 + frame * 2, Math.round(Math.sin(frame * 2 * Math.PI * 220 / sampleRate) * 8), true);
+          wavView.setInt16(44 + frame * 2, Math.round(Math.sin(frame * 2 * Math.PI * 220 / sampleRate) * 1000), true);
         }
         if (fullLessonObjectUrl) URL.revokeObjectURL(fullLessonObjectUrl);
         fullLessonObjectUrl = URL.createObjectURL(new Blob([wavBuffer], { type: "audio/wav" }));
@@ -9365,89 +9425,17 @@ window.addEventListener('DOMContentLoaded', function() {
         if (!repeatPaused) {
           var fallbackPlayback = audio.fullLesson.play();
           if (fallbackPlayback && typeof fallbackPlayback.catch === "function") {
-            fallbackPlayback.catch(function (error) { console.warn("Repeat keepalive audio could not start.", error); });
+            fallbackPlayback.catch(function (playbackError) {
+              setMessage("Không thể phát WAV dự phòng / Could not play fallback WAV: " + playbackError.message);
+            });
           }
         }
       } catch (error) {
         console.warn("Repeat keepalive WAV could not be created.", error);
       }
 
-      var frameWindow = doc && doc.defaultView;
-      var synthesis = frameWindow && frameWindow.speechSynthesis;
-      if (!synthesis || typeof frameWindow.SpeechSynthesisUtterance !== "function") return;
-      var fallbackQueue = [];
-      function addFallbackChunks(value) {
-        var normalized = String(value || "").normalize("NFC").trim();
-        var words = normalized.match(/\S+/g) || [];
-        var current = "";
-        function flushCurrent() {
-          if (current) fallbackQueue.push(current);
-          current = "";
-        }
-        words.forEach(function (word) {
-          var wordCharacters = Array.from(word);
-          if (wordCharacters.length >= 175) {
-            flushCurrent();
-            for (var offset = 0; offset < wordCharacters.length; offset += 174) {
-              fallbackQueue.push(wordCharacters.slice(offset, offset + 174).join(""));
-            }
-            return;
-          }
-          var next = current ? current + " " + word : word;
-          if (Array.from(next).length >= 175) {
-            flushCurrent();
-            current = word;
-          } else {
-            current = next;
-          }
-        });
-        flushCurrent();
-      }
-      sentences.forEach(addFallbackChunks);
-      if (!fallbackQueue.length) return;
-
-      var fallbackIndex = 0;
-      var fallbackVoices = {};
       var vietnamesePattern = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-      function speakFallbackNext() {
-        if (!repeatRunning || generation !== repeatPreparationGeneration) return;
-        if (Date.now() >= repeatEndTime) {
-          checkRepeatDeadline();
-          return;
-        }
-        if (fallbackIndex >= fallbackQueue.length) fallbackIndex = 0;
-        var text = fallbackQueue[fallbackIndex++];
-        var isVietnamese = vietnamesePattern.test(text) || /^vi(?:-|$)/i.test(doc.documentElement.lang || "");
-        var locale = isVietnamese ? "vi-VN" : "en-US";
-        var preferredNames = isVietnamese ? ["Microsoft HoaiMy"] : ["Microsoft Aria", "Google US English"];
-        var voices = [];
-        try { voices = synthesis.getVoices ? synthesis.getVoices() : []; }
-        catch (error) { console.warn("Browser speech voices are unavailable.", error); }
-        var voice = fallbackVoices[locale] || null;
-        if (!voice) {
-          for (var voiceIndex = 0; voiceIndex < preferredNames.length && !voice; voiceIndex++) {
-            voice = voices.find(function (item) {
-              return String(item.name || "").toLowerCase().indexOf(preferredNames[voiceIndex].toLowerCase()) >= 0;
-            }) || null;
-          }
-          if (!voice) {
-            voice = voices.find(function (item) {
-              return String(item.lang || "").replace("_", "-").toLowerCase() === locale.toLowerCase();
-            }) || null;
-          }
-          if (voice) fallbackVoices[locale] = voice;
-        }
-        var utterance = new frameWindow.SpeechSynthesisUtterance(text);
-        utterance.lang = locale;
-        utterance.rate = 1;
-        utterance.pitch = 1.07;
-        if (voice) utterance.voice = voice;
-        utterance.onend = function () { window.setTimeout(speakFallbackNext, 180); };
-        utterance.onerror = function () { window.setTimeout(speakFallbackNext, 180); };
-        try { synthesis.speak(utterance); }
-        catch (error) { window.setTimeout(speakFallbackNext, 180); }
-      }
-      speakFallbackNext();
+      setMessage("Không thể tạo audio trọn bài, đang phát WAV dự phòng / Could not build full-lesson audio; playing fallback WAV: " + error.message);
     });
   }
 
