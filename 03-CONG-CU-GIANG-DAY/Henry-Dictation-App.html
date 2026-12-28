@@ -261,7 +261,7 @@ try{await openVault("lessons","welcome-default",isVi()?VI_DEFAULT:DEFAULT)}catch
 try{await openVault("lessons",TUETAM_DEFAULT.id,TUETAM_DEFAULT)}catch(e){}
 }catch(e){}
 }
-function elKey(){try{const q=new URLSearchParams(location.search).get("el_key");if(q&&q.trim())return q.trim()}catch(e){}try{const v=localStorage.getItem("henry_elevenlabs_key")||localStorage.getItem(API_KEY)||localStorage.getItem("elevenLabsApiKey");if(v&&v.trim())return v.trim()}catch(e){}return els.key.value.trim()}
+function elKey(){try{const v=localStorage.getItem("henry_elevenlabs_key")||localStorage.getItem(API_KEY)||localStorage.getItem("elevenLabsApiKey");if(v&&v.trim())return v.trim()}catch(e){}try{const q=new URLSearchParams(location.search).get("el_key");if(q&&q.trim())return q.trim()}catch(e){}return els.key.value.trim()}
 function getSelectedVoice(){if(!els.voice)return getSharedVoice();if(els.voice.value==="custom")return String(els.customVoice.value||"").trim()||getSharedVoice();return els.voice.value||getSharedVoice()}
 function saveElevenLabsSettings(key,voiceId,fallbackGender){const safeKey=String(key||"").trim(),safeVoice=String(voiceId||"").trim(),gender=fallbackGender==="male"||fallbackGender==="female"?fallbackGender:getFallbackGender();try{localStorage.setItem("henry_fallback_gender",gender)}catch(e){}if(safeKey){try{localStorage.setItem("henry_elevenlabs_key",safeKey);localStorage.setItem("elevenlabs_api_key",safeKey)}catch(e){}}if(safeVoice){try{localStorage.setItem("henry_elevenlabs_voice",safeVoice);localStorage.setItem("henry_elevenlabs_voice_id",safeVoice);localStorage.setItem("elevenlabs_voice_id",safeVoice)}catch(e){}}if(window.HenryVault&&HenryVault.set){if(safeKey)HenryVault.set("session","henry_elevenlabs_key",safeKey).catch(()=>{});if(safeVoice)HenryVault.set("session","henry_elevenlabs_voice",safeVoice).catch(()=>{})}}
 function setStatus(text,error){els.status.textContent=text||"";els.status.className="status"+(error?" error":"")}
@@ -287,15 +287,31 @@ else clearKaraoke();
 };
 if(fullWatchdog){clearTimeout(fullWatchdog);fullWatchdog=null}
 fullWatchdog=setTimeout(()=>{advance()},watchdogMs);
-const key=elKey(),voiceId=getSharedVoice(),lang=isVi()?"vi-VN":"en-US";
-const cacheText=String(text||"").trim(),cacheKey=voiceId+"::"+cacheText;
+const key=elKey(),lang=isVi()?"vi-VN":"en-US";
+let voiceId=getSharedVoice();
+const cacheText=String(text||"").trim();
+let cacheKey=voiceId+"::"+cacheText;
 const requestEleven=()=>{
 if(!key||!voiceId){fallbackSpeech();return}
 fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId),{
 method:"POST",
 headers:{Accept:"audio/mpeg","Content-Type":"application/json","xi-api-key":key},
 body:JSON.stringify({text:modelText,model_id:"eleven_turbo_v2_5",voice_settings:{stability:.5,similarity_boost:.75}})
-}).then(res=>res.ok?res.blob():Promise.reject(new Error("11Labs"))).then(blob=>{
+}).then(async res=>{
+if(res.status!==402){if(!res.ok)throw new Error("ElevenLabs audio request failed: "+res.status);return res.blob()}
+const fallbackVoiceId="21m00Tcm4TlvDq8ikWAM";
+const retry=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+fallbackVoiceId,{
+method:"POST",
+headers:{Accept:"audio/mpeg","Content-Type":"application/json","xi-api-key":key},
+body:JSON.stringify({text:modelText,model_id:"eleven_multilingual_v2",voice_settings:{stability:.5,similarity_boost:.75}})
+});
+if(!retry.ok)throw new Error("ElevenLabs fallback request failed: "+retry.status);
+voiceId=fallbackVoiceId;
+cacheKey=voiceId+"::"+cacheText;
+saveElevenLabsSettings(key,voiceId);
+if(els.voice){els.voice.value=voiceId;if(els.customVoice)els.customVoice.hidden=true}
+return retry.blob();
+}).then(blob=>{
 if(isFull&&runId!==fullRun)return;
 const l=lesson(),voiceOption=els.voice&&els.voice.selectedIndex>=0?els.voice.options[els.voice.selectedIndex]:null;
 const voiceLabel=els.voice&&els.voice.value==="custom"?((els.customVoice&&els.customVoice.value.trim())||"Custom Voice"):((voiceOption&&voiceOption.text)||voiceId);
@@ -458,7 +474,7 @@ if(window.HenryVault&&typeof window.HenryVault.ready==="object")window.HenryVaul
 try{els.key.value=elKey()}catch(e){}
 if(els.voice){const sv=getSharedVoice();const preset=["21m00Tcm4TlvDq8ikWAM","nPczCjzI2devNBz1zQrb"].includes(sv);if(preset)els.voice.value=sv;else{els.voice.value="custom";els.customVoice.hidden=false;els.customVoice.value=sv}}
 try{if(window.HenryVault&&HenryVault.ready)HenryVault.ready.catch(()=>{})}catch(e){}
-if(window.HenryVault&&typeof HenryVault.get==="function"){Promise.all([HenryVault.get("session","henry_elevenlabs_key").catch(()=>null),HenryVault.get("session","henry_elevenlabs_voice").catch(()=>null)]).then(values=>{const key=values&&values[0]!=null?String(values[0]).trim():"";const voice=values&&values[1]!=null?String(values[1]).trim():"";if(key||voice)saveElevenLabsSettings(key||elKey(),voice||getSharedVoice());try{els.key.value=elKey()}catch(e){}const sv=getSharedVoice();if(els.voice){const preset=["21m00Tcm4TlvDq8ikWAM","nPczCjzI2devNBz1zQrb"].includes(sv);els.voice.value=preset?sv:"custom";els.customVoice.hidden=preset;els.customVoice.value=preset?"":sv}}).catch(()=>{})}
+if(window.HenryVault&&typeof HenryVault.get==="function"){Promise.all([HenryVault.get("session","henry_elevenlabs_key").catch(()=>null),HenryVault.get("session","henry_elevenlabs_voice").catch(()=>null)]).then(values=>{const key=values&&values[0]!=null?String(values[0]).trim():"";const voice=values&&values[1]!=null?String(values[1]).trim():"";if(key||voice)saveElevenLabsSettings(elKey()||key,voice||getSharedVoice());try{els.key.value=elKey()}catch(e){}const sv=getSharedVoice();if(els.voice){const preset=["21m00Tcm4TlvDq8ikWAM","nPczCjzI2devNBz1zQrb"].includes(sv);els.voice.value=preset?sv:"custom";els.customVoice.hidden=preset;els.customVoice.value=preset?"":sv}}).catch(()=>{})}
 async function assignSpeakingLesson(payload){
 if(!payload||typeof payload!=="object")return;
 const content=String(payload.content||payload.text||"").replace(/\r\n?/g,"\n").trim();
@@ -483,7 +499,7 @@ render();
 setStatus(isVi()?"Đã nhận bài giao":"Assigned lesson received");
 }
 window.addEventListener("message",event=>{
-if(event&&event.data&&event.data.type==="henry_elevenlabs_settings"){saveElevenLabsSettings(event.data.apiKey,event.data.voiceId,event.data.fallbackGender);try{els.key.value=elKey()}catch(e){const sv=getSharedVoice();if(els.voice){const preset=["21m00Tcm4TlvDq8ikWAM","nPczCjzI2devNBz1zQrb"].includes(sv);els.voice.value=preset?sv:"custom";els.customVoice.hidden=preset;els.customVoice.value=preset?"":sv}}return}
+if(event&&event.data&&event.data.type==="henry_elevenlabs_settings"){saveElevenLabsSettings(event.data.apiKey,event.data.voiceId,event.data.fallbackGender);try{els.key.value=elKey()}catch(e){}const sv=getSharedVoice();if(els.voice){const preset=["21m00Tcm4TlvDq8ikWAM","nPczCjzI2devNBz1zQrb"].includes(sv);els.voice.value=preset?sv:"custom";els.customVoice.hidden=preset;els.customVoice.value=preset?"":sv}return}
 if(event&&event.data&&event.data.type==="SET_PRACTICE_MODE"){setPracticeMode(event.data.mode);return}
 if(!event||event.data&&event.data.type==="HENRY_ASSIGN_LESSON"){
 const data=event&&event.data&&event.data.payload?event.data.payload:(event&&event.data?event.data:{});
