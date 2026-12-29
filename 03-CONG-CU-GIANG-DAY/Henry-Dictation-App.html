@@ -129,8 +129,8 @@ const DB_NAME="HenryEduTechDB",CUSTOM_KEY="henry_dictation_custom_lessons";
 const API_KEY="elevenlabs_api_key",VOICE_KEY="elevenlabs_voice_id",SPEED_KEY="henry_speaking_speed";
 const $=id=>document.getElementById(id);
 const els={add:$("addBtn"),panel:$("addPanel"),title:$("newLessonTitle"),text:$("newLessonText"),generate:$("generateBtn"),counter:$("counterText"),select:$("lessonSelect"),speaking:$("speakingText"),quiz:$("listeningQuiz"),prev:$("prevBtn"),listen:$("listenBtn"),next:$("nextBtn"),scope:$("scopeBtn"),record:$("recordBtn"),wave:$("waveCanvas"),recordStatus:$("recordStatus"),recordStatusText:$("recordStatusText"),recordingAudio:$("recordingAudio"),speed:$("speedBtn"),save:$("saveLessonBtn"),delete:$("deleteLessonBtn"),key:$("elKeyInput"),voice:$("elVoiceSelect"),customVoice:$("elCustomVoice"),rate:$("rateSelect"),status:$("ttsStatus")};
-const DEFAULT={id:"welcome-default",title:"WELCOME",paragraphs:["Welcome to Henry EduTech. Speaking here. Speak is King."],sentences:["Welcome to Henry EduTech.","Speaking here.","Speak is King."]};
-const VI_DEFAULT={id:"welcome-default",title:"CHÀO MỪNG",paragraphs:["Chào mừng đến với Henry EduTech. Không gian luyện nói. Nói là Vua."],sentences:["Chào mừng đến với Henry EduTech.","Không gian luyện nói.","Nói là Vua."]};
+const DEFAULT={id:"welcome-default",title:"WELCOME",paragraphs:["Dare to Build. Born to Lead. Welcome to Henry EduTech. Every line of code refined today is a resilient foundation for an intelligent educational ecosystem that connects learning spaces, living spaces, and human-centered technology in the spirit of Original Platinum. We believe technology exists to walk beside us, awakening the true Self-Commander within every individual. Henry EduTech weaves four core training pillars: Flashcard, Speaking, Exam, and Live Class — in which the Speaking Tab is the very soul of the English practice space, where you train day by day, hour by hour, to feel more confident in daily communication. Together with the private sanctuary of MY SPACE and lifelong data sovereignty on HenryVault, we steadily perfect every detail through daily discipline to create lasting value."],sentences:["Dare to Build.","Born to Lead.","Welcome to Henry EduTech.","Every line of code refined today is a resilient foundation for an intelligent educational ecosystem that connects learning spaces, living spaces, and human-centered technology in the spirit of Original Platinum.","We believe technology exists to walk beside us, awakening the true Self-Commander within every individual.","Henry EduTech weaves four core training pillars: Flashcard, Speaking, Exam, and Live Class — in which the Speaking Tab is the very soul of the English practice space, where you train day by day, hour by hour, to feel more confident in daily communication.","Together with the private sanctuary of MY SPACE and lifelong data sovereignty on HenryVault, we steadily perfect every detail through daily discipline to create lasting value."]};
+const VI_DEFAULT={id:"welcome-default",title:"CHÀO MỪNG",paragraphs:["Dare to Build. Born to Lead. Dám Kiến Tạo. Dám Tiên Phong. Chào mừng bạn đến với Henry EduTech. Mỗi dòng mã được chắt lọc hôm nay là nền móng bền bỉ cho một hệ sinh thái giáo dục thông minh, kết nối không gian học tập, không gian sống và công nghệ hỗ trợ con người trên tinh thần Bạch Kim Nguyên Bản. Chúng tôi tin công nghệ sinh ra để đồng hành, đánh thức bản lĩnh Self-Commander trong mỗi cá nhân. Henry EduTech gắn kết bốn trạm rèn luyện cốt lõi: Flashcard, Speaking, Exam, Live Class — trong đó Tab Speaking chính là linh hồn của không gian luyện tập tiếng Anh, nơi bạn rèn luyện từng ngày, từng giờ để thấy mình tự tin hơn trong giao tiếp mỗi ngày. Cùng không gian riêng tư MY SPACE và chủ quyền dữ liệu trọn đời trên HenryVault, chúng tôi kiên định hoàn thiện từng chi tiết nhỏ bằng kỷ luật mỗi ngày để kiến tạo giá trị bền vững."],sentences:["Dare to Build.","Born to Lead.","Dám Kiến Tạo.","Dám Tiên Phong.","Chào mừng bạn đến với Henry EduTech.","Mỗi dòng mã được chắt lọc hôm nay là nền móng bền bỉ cho một hệ sinh thái giáo dục thông minh, kết nối không gian học tập, không gian sống và công nghệ hỗ trợ con người trên tinh thần Bạch Kim Nguyên Bản.","Chúng tôi tin công nghệ sinh ra để đồng hành, đánh thức bản lĩnh Self-Commander trong mỗi cá nhân.","Henry EduTech gắn kết bốn trạm rèn luyện cốt lõi: Flashcard, Speaking, Exam, Live Class — trong đó Tab Speaking chính là linh hồn của không gian luyện tập tiếng Anh, nơi bạn rèn luyện từng ngày, từng giờ để thấy mình tự tin hơn trong giao tiếp mỗi ngày.","Cùng không gian riêng tư MY SPACE và chủ quyền dữ liệu trọn đời trên HenryVault, chúng tôi kiên định hoàn thiện từng chi tiết nhỏ bằng kỷ luật mỗi ngày để kiến tạo giá trị bền vững."]};
 const TUETAM_DEFAULT={id:"tue-tam-minh-sac",title:"TUỆ TÂM MINH SẮC — © 2026 Henry Nguyen",paragraphs:["Một mai nắng sớm mưa chiều. Còn ai gánh nước bên đàng cùng ta."],sentences:["Một mai nắng sớm mưa chiều.","Còn ai gánh nước bên đàng cùng ta."],protected:true,mode:"speaking"};
 let custom=[],lessons=[],li=0,si=0,scopeMode="only",practiceMode="speaking",playing=false,activeStream=null,activeRecorder=null,audioChunks=[],recordUrl="",activeAudio=null,currentAudioBlob=null,currentRecordingLoaded=false,loadedRecordingLessonId="",fullStartedAt=0,listenRun=0,fullWatchdog=null,fullRun=0,teleprompterTimer=null,teleprompterRun=0;
 try{practiceMode=localStorage.getItem("henry_practice_mode")==="listening"?"listening":"speaking"}catch(e){}
@@ -293,6 +293,15 @@ const cacheText=String(text||"").trim();
 let cacheKey=voiceId+"::"+cacheText;
 const requestEleven=()=>{
 if(!key||!voiceId){fallbackSpeech();return}
+cacheKey="11labs_speaking_"+voiceId+"_"+cacheText;
+const playBlob=blob=>{
+if(isFull&&runId!==fullRun)return;
+const url=URL.createObjectURL(blob),audio=new Audio(url);activeAudio=audio;audio.playbackRate=getSpeed();
+audio.onended=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
+audio.onerror=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
+return audio.play().catch(()=>{activeAudio=null;URL.revokeObjectURL(url);fallbackSpeech()});
+};
+const requestApi=()=>{
 fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId),{
 method:"POST",
 headers:{Accept:"audio/mpeg","Content-Type":"application/json","xi-api-key":key},
@@ -307,21 +316,26 @@ body:JSON.stringify({text:modelText,model_id:"eleven_multilingual_v2",voice_sett
 });
 if(!retry.ok)throw new Error("ElevenLabs fallback request failed: "+retry.status);
 voiceId=fallbackVoiceId;
-cacheKey=voiceId+"::"+cacheText;
+cacheKey="11labs_speaking_"+voiceId+"_"+cacheText;
 saveElevenLabsSettings(key,voiceId);
 if(els.voice){els.voice.value=voiceId;if(els.customVoice)els.customVoice.hidden=true}
 return retry.blob();
-}).then(blob=>{
-if(isFull&&runId!==fullRun)return;
+}).then(async blob=>{
+try{
 const l=lesson(),voiceOption=els.voice&&els.voice.selectedIndex>=0?els.voice.options[els.voice.selectedIndex]:null;
 const voiceLabel=els.voice&&els.voice.value==="custom"?((els.customVoice&&els.customVoice.value.trim())||"Custom Voice"):((voiceOption&&voiceOption.text)||voiceId);
 const record={key:cacheKey,title:l?l.title:"",text:cacheText,voiceId:voiceId,voiceLabel:voiceLabel,blob:blob,createdAt:new Date().toISOString()};
-openVault("audio_vault",cacheKey,record).then(()=>{try{window.parent&&window.parent.postMessage({type:"HENRY_AUDIO_VAULT_UPDATED"},"*")}catch(e){}}).catch(()=>{});
-const url=URL.createObjectURL(blob),audio=new Audio(url);activeAudio=audio;audio.playbackRate=getSpeed();
-audio.onended=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
-audio.onerror=()=>{activeAudio=null;URL.revokeObjectURL(url);advance()};
-return audio.play();
+await openVault("audio_vault",cacheKey,record);
+try{window.parent&&window.parent.postMessage({type:"HENRY_AUDIO_VAULT_UPDATED"},"*")}catch(e){}
+}catch(e){}
+return playBlob(blob);
 }).catch(()=>fallbackSpeech());
+};
+getVault("audio_vault",cacheKey).then(cached=>{
+const cachedBlob=cached&&cached.blob?cached.blob:cached;
+if(cachedBlob&&(typeof cachedBlob.arrayBuffer==="function"||cachedBlob instanceof Blob)){playBlob(cachedBlob);return}
+requestApi();
+}).catch(requestApi);
 };
 const modelText=cacheText;
 getVault("audio_vault",cacheKey).then(cached=>{
