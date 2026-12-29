@@ -68,7 +68,7 @@
     if (modal) return;
     modal = document.createElement("div");
     modal.className = "henry-qr-overlay";
-    modal.innerHTML = '<div class="henry-qr-card" role="dialog" aria-modal="true" aria-label="HENRY EDUTECH Partner QR"><button type="button" class="henry-qr-close" aria-label="Đóng">✕</button><h2 class="henry-qr-title">DARE TO BUILD. DARE TO LEAD.</h2><p class="henry-qr-sub">HENRY EDUTECH STUDIO · ROYAL PLATINUM</p><div class="henry-qr-frame"><img alt="HENRY EDUTECH Partner QR" width="240" height="240"></div><div class="henry-qr-actions"><button type="button" data-share>Chia sẻ ngay<br>Share</button><button type="button" data-download>Tải QR<br>Download</button><button type="button" data-copy>Copy Link</button></div><p class="henry-qr-status" role="status"></p></div>';
+    modal.innerHTML = '<div class="henry-qr-card" role="dialog" aria-modal="true" aria-label="HENRY EDUTECH Partner QR"><button type="button" class="henry-qr-close" aria-label="Đóng">✕</button><h2 class="henry-qr-title">DARE TO BUILD. DARE TO LEAD.</h2><p class="henry-qr-sub">HENRY EDUTECH STUDIO · ROYAL PLATINUM · Build 29.12.15c</p><div class="henry-qr-frame"><img alt="HENRY EDUTECH Partner QR" width="240" height="240"></div><div class="henry-qr-actions"><button type="button" data-share>Chia sẻ ngay<br>Share</button><button type="button" data-download>Tải QR<br>Download</button><button type="button" data-copy>Copy Link</button></div><p class="henry-qr-status" role="status"></p></div>';
     document.body.appendChild(modal);
     qrImage = modal.querySelector("img"); qrImage.src = qrApi;
     qrImage.addEventListener("error", drawFallback, { once: true });
