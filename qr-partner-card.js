@@ -1,7 +1,7 @@
 (function () {
   "use strict";
-  var liveUrl = window.location.origin + window.location.pathname;
-  var qrApi = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=065f46&bgcolor=ffffff&data=" + encodeURIComponent(liveUrl);
+  const studentUrl = window.location.origin + window.location.pathname + "?role=student";
+  var qrApi = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=065f46&bgcolor=ffffff&data=" + encodeURIComponent(studentUrl);
   var modal, qrImage, canvas, statusText;
 
   function injectStyles() {
@@ -19,7 +19,7 @@
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 240, 240);
     ctx.fillStyle = "#065f46";
     var seed = 0;
-    for (var i = 0; i < liveUrl.length; i++) seed = (seed * 31 + liveUrl.charCodeAt(i)) >>> 0;
+    for (var i = 0; i < studentUrl.length; i++) seed = (seed * 31 + studentUrl.charCodeAt(i)) >>> 0;
     for (var y = 0; y < 30; y++) for (var x = 0; x < 30; x++) {
       var n = (seed + x * 17 + y * 31 + x * y * 3) % 100;
       if (n < 43) ctx.fillRect(x * 8, y * 8, 8, 8);
@@ -45,9 +45,9 @@
   }
 
   function share() {
-    var data = { title: "HENRY EDUTECH STUDIO", text: "DARE TO BUILD. DARE TO LEAD. — Không gian giáo dục thông minh Bạch Kim Nguyên Bản", url: liveUrl };
+    var data = { title: "HENRY EDUTECH STUDIO", text: "DARE TO BUILD. DARE TO LEAD. — Không gian giáo dục thông minh Bạch Kim Nguyên Bản", url: studentUrl };
     if (navigator.share) navigator.share(data).catch(function () {});
-    else copyText(liveUrl).then(function () { statusText.textContent = "Đã sao chép đường dẫn!"; });
+    else copyText(studentUrl).then(function () { statusText.textContent = "Đã sao chép đường dẫn!"; });
   }
 
   function download() {
@@ -57,7 +57,7 @@
   }
 
   function copyLink(button) {
-    copyText(liveUrl).then(function () {
+    copyText(studentUrl).then(function () {
       var old = button.textContent; button.textContent = "Đã chép ✓";
       setTimeout(function () { button.textContent = old; }, 2000);
     });
