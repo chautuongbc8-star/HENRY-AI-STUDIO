@@ -31,36 +31,64 @@
     qrImage.replaceWith(canvas);
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
-    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-    return Promise.resolve();
-  }
-
   function closeModal() {
     if (!modal) return;
     modal.classList.remove("is-open");
     setTimeout(function () { modal.remove(); modal = null; }, 260);
   }
 
-  function share() {
-    var data = { title: "HENRY EDUTECH STUDIO", text: "DARE TO BUILD. DARE TO LEAD. — Không gian giáo dục thông minh Bạch Kim Nguyên Bản", url: studentUrl };
-    if (navigator.share) navigator.share(data).catch(function () {});
-    else copyText(studentUrl).then(function () { statusText.textContent = "Đã sao chép đường dẫn!"; });
+  function createRoyalCard() {
+    var card = document.createElement("canvas");
+    card.width = 600; card.height = 760;
+    var ctx = card.getContext("2d");
+    var gradient = ctx.createLinearGradient(0, 0, 600, 760);
+    gradient.addColorStop(0, "#ffffff"); gradient.addColorStop(1, "#f0fdf4");
+    ctx.fillStyle = gradient; ctx.fillRect(0, 0, 600, 760);
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 10; ctx.strokeRect(12, 12, 576, 736);
+    ctx.strokeStyle = "#00b14f"; ctx.lineWidth = 3; ctx.strokeRect(24, 24, 552, 712);
+    ctx.fillStyle = "#065f46"; ctx.textAlign = "center"; ctx.font = "900 32px Arial";
+    ctx.fillText("DARE TO BUILD.", 300, 82);
+    ctx.fillText("DARE TO LEAD.", 300, 120);
+    ctx.font = "800 15px Arial"; ctx.fillStyle = "#047857";
+    ctx.fillText("HENRY EDUTECH STUDIO · ROYAL PLATINUM", 300, 158);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(135, 190, 330, 330);
+    ctx.strokeStyle = "#86efac"; ctx.lineWidth = 3; ctx.strokeRect(135, 190, 330, 330);
+    if (qrImage && qrImage.complete && qrImage.naturalWidth) ctx.drawImage(qrImage, 150, 205, 300, 300);
+    else if (canvas) ctx.drawImage(canvas, 150, 205, 300, 300);
+    ctx.fillStyle = "#065f46"; ctx.font = "800 17px Arial";
+    ctx.fillText("Scan to Enter Student Sanctuary · Build 29.12.15d", 300, 582);
+    ctx.fillStyle = "#065f46"; ctx.font = "900 13px Arial";
+    ctx.fillText("HENRY EDUTECH · ROYAL PLATINUM", 300, 690);
+    return card;
   }
 
-  function download() {
-    fetch(qrApi).then(function (r) { if (!r.ok) throw new Error("QR fetch failed"); return r.blob(); })
-      .then(function (blob) { var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="henry-partner-qr.png"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},1000); })
-      .catch(function () { var a=document.createElement("a"); a.href=canvas ? canvas.toDataURL("image/png") : qrImage.src; a.download="henry-partner-qr.png"; a.click(); });
-  }
-
-  function copyLink(button) {
-    copyText(studentUrl).then(function () {
-      var old = button.textContent; button.textContent = "Đã chép ✓";
-      setTimeout(function () { button.textContent = old; }, 2000);
+  function royalCardBlob() {
+    return new Promise(function (resolve, reject) {
+      createRoyalCard().toBlob(function (blob) { blob ? resolve(blob) : reject(new Error("PNG export failed")); }, "image/png");
     });
+  }
+
+  function downloadBlob(blob) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "Henry-EduTech-Royal-Platinum-QR.png";
+    a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  async function share() {
+    try {
+      var blob = await royalCardBlob();
+      var file = new File([blob], "Henry-EduTech-Royal-Platinum-QR.png", { type: "image/png" });
+      var shareData = { files: [file], title: "HENRY EDUTECH STUDIO" };
+      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        try { await navigator.share(shareData); } catch (error) { if (error.name !== "AbortError") statusText.textContent = "Không thể chia sẻ Thiệp Ảnh QR."; }
+      } else {
+        downloadBlob(blob); statusText.textContent = "Đã xuất Thiệp Ảnh QR Hoàng Gia!";
+      }
+    } catch (error) { statusText.textContent = "Không thể xuất Thiệp Ảnh QR."; }
+  }
+
+  async function download() {
+    try { downloadBlob(await royalCardBlob()); } catch (error) { statusText.textContent = "Không thể tải Thiệp Ảnh QR."; }
   }
 
   window.openHenryPartnerQR = function () {
@@ -68,16 +96,16 @@
     if (modal) return;
     modal = document.createElement("div");
     modal.className = "henry-qr-overlay";
-    modal.innerHTML = '<div class="henry-qr-card" role="dialog" aria-modal="true" aria-label="HENRY EDUTECH Partner QR"><button type="button" class="henry-qr-close" aria-label="Đóng">✕</button><h2 class="henry-qr-title">DARE TO BUILD. DARE TO LEAD.</h2><p class="henry-qr-sub">HENRY EDUTECH STUDIO · ROYAL PLATINUM · Build 29.12.15c</p><div class="henry-qr-frame"><img alt="HENRY EDUTECH Partner QR" width="240" height="240"></div><div class="henry-qr-actions"><button type="button" data-share>Chia sẻ ngay<br>Share</button><button type="button" data-download>Tải QR<br>Download</button><button type="button" data-copy>Copy Link</button></div><p class="henry-qr-status" role="status"></p></div>';
+    modal.innerHTML = '<div class="henry-qr-card" role="dialog" aria-modal="true" aria-label="HENRY EDUTECH Partner QR"><button type="button" class="henry-qr-close" aria-label="Đóng">✕</button><h2 class="henry-qr-title">DARE TO BUILD. DARE TO LEAD.</h2><p class="henry-qr-sub">HENRY EDUTECH STUDIO · ROYAL PLATINUM · Build 29.12.15d</p><div class="henry-qr-frame"><img alt="HENRY EDUTECH Partner QR" width="240" height="240"></div><div class="henry-qr-actions"><button type="button" data-share>Chia sẻ Nguyên Bản<br>Ảnh Thiệp QR</button><button type="button" data-download>Tải Thiệp QR<br>Download</button><button type="button" data-close>Đóng / Close</button></div><p class="henry-qr-status" role="status"></p></div>';
     document.body.appendChild(modal);
-    qrImage = modal.querySelector("img"); qrImage.src = qrApi;
+    qrImage = modal.querySelector("img"); qrImage.crossOrigin = "anonymous"; qrImage.src = qrApi;
     qrImage.addEventListener("error", drawFallback, { once: true });
     statusText = modal.querySelector(".henry-qr-status");
     modal.querySelector(".henry-qr-close").addEventListener("click", closeModal);
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     modal.querySelector("[data-share]").addEventListener("click", share);
     modal.querySelector("[data-download]").addEventListener("click", download);
-    modal.querySelector("[data-copy]").addEventListener("click", function (e) { copyLink(e.currentTarget); });
+    modal.querySelector("[data-close]").addEventListener("click", closeModal);
     requestAnimationFrame(function () { modal.classList.add("is-open"); });
   };
 })();
