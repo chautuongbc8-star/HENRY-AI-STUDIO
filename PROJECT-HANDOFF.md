@@ -1,31 +1,46 @@
-# HỒ SƠ DỰ ÁN & LUẬT THÉP: HENRY EDUTECH STUDIO (MASTER DNA - BUILD 28.12.25a)
+# HENRY-AI-STUDIO — Project Handoff
 
-- **Người điều hành tối cao:** General Commander Henry (Founder, Chief Systems Architect).
-- **Trợ lý AI:** Sophia (luôn gọi người dùng là "Tổng chỉ huy" hoặc "General Commander Henry", phản hồi ngắn gọn, đi thẳng vào trọng tâm).
+## Snapshot
+- Chốt theo `Build 29.12.21c`, ngày 29/12/2026; nhánh triển khai `main`.
+- Hai nguồn version cần đồng bộ: nhãn Cổng Chào/Banner Speaking trong `index.html`, ảnh/thiệp trong `qr-partner-card.js`, và query version của script QR.
+- Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
 
-## 1. Trạng thái Mã nguồn & Hạ tầng Kỹ thuật (Cập nhật 29/12/2026)
-- **Thư mục & Nhánh:** `D:\HENRY-AI-STUDIO` | Nhánh `main` (0 lỗi cú pháp).
-- **Mốc Build hiện tại (Live trên GitHub Pages):** `Build 28.12.25a`.
-- **Công cụ lập trình:** VS Code + GitHub Copilot Free (tài khoản `minhnhat0682014-cpu`, mô hình `GPT-4o`, chế độ `Agent`).
-- **Tầng dữ liệu lõi:** `HenryVault` (IndexedDB v2 tên `HenryEduTechDB` gồm 5 kho lưu trữ, hỗ trợ sao lưu/khôi phục `.json`; lộ trình mở rộng `Supabase` khi vượt mốc 500 người dùng).
-- **Phân hệ đã ổn định 100%:**
-  - Cổng an ninh Check-in chuẩn ngân hàng (`STUDENT` / `PARENT` mã `PAIR`, tự động nhận diện tên & Check-in code) và cửa hậu Tổng chỉ huy (`?mode=commander`).
-  - Thanh công cụ trên cùng (`Back`, `21 DAYS`, `11Labs`, `VI | EN`) và thanh dock 4 trụ cột (`Flashcard` | `Speaking` | `Exam` | `Live Class`) cố định đáy màn hình trên nền Bạch Kim sáng trong.
-  - Lõi âm thanh chạy ngầm xuyên màn hình tắt (`Repeat 🔁` + `Silent Boot`), khung Note Thần Thánh `translate3d`, và ứng dụng vệ tinh `Henry-Dictation-App.html` (ẩn Header xanh lá khi nhúng, làm nóng trước `SpeechSynthesis`, lưu Audio Blob vào IndexedDB).
+## Bản đồ kiến trúc
 
-## 2. Kiến trúc Chiến lược, Quyền lực & Định giá SHTT
-- **Triết lý Module:** *"Khắc nhập khắc xuất — Phân để hợp, Thống để soái"*, tư duy *Self-Commander*, dòng chảy kế thừa *"Bạch Kim Nguyên Bản"*.
-- **Tam giác quyền lực & Kiểm soát tối thượng:** Tổng chỉ huy (`?mode=commander`) ↔ Phụ huynh (`A / Pro H`) ↔ Học viên (`a / H`) với bộ nút quyền lực: `MASTER KEY`, `UPDATE`, `RECALL` và `KILL SWITCH` 2 lớp.
-- **Mặt trận thương mại thực tế (Zero-Hype Launch):** Triển khai ngay cho nhóm học viên hiện tại bước vào Học kỳ 2 và 2 Founding Pioneers (1 học viên luyện IELTS + 1 học viên làm Sales chuẩn bị sang Úc) gắn với **Tour 1 ("Tạm Rời Đất Mẹ")** và cổng thanh toán tinh gọn **VietQR**.
-- **Hệ sinh thái mở rộng & Bảo lưu:** Bộ sản phẩm giáo dục Q1/2027 (*Survival 21* kiến trúc `3 · 1 · 0`, *"Speak is King"*, *White-label*), *Voice Concierge & Check-out*, *Tour Toán Học*, *Cặp sách số (Digital Satchel)* từ THCS đến Đại học, và *Henry Artisan Store* (VietQR).
-- **Lộ trình Định giá & Pháp lý SHTT:**
-  - Cuối 2026 (Tiền thương mại): 800 triệu – 1,5 tỷ VNĐ (Bản quyền Tác giả Phần mềm COV, Nhãn hiệu NOIP & báo cáo Equidam).
-  - Quý I–II/2027 (Google Play toàn cầu): 4 tỷ – 8 tỷ VNĐ (Xuất bản CH Play & đối soát Google Play Console, Sensor Tower).
-  - Cuối 2027 (Robot Quản Gia & STEAM Lab): 15 tỷ – trên 30 tỷ VNĐ (Tách lớp App di động + vi điều khiển C++/MicroPython kết nối BLE thời gian thực).
-- **Chuẩn xuất bản PDF:** Khổ A4, bảng màu Bạch Kim Hoàng Gia (`#0E4D32`, `#00B14F`, `#F57921`, `#F5B324`), `line-height: 1.65`, căn lề `18mm–20mm`.
+### `index.html` — ứng dụng lõi
+- Single-page shell cho bốn trụ cột: Flashcard, Speaking, Exam, Live Class.
+- Cổng Chào Student/Parent; luồng Commander riêng qua `?mode=commander`.
+- Banner Speaking: “DARE TO BUILD. DARE TO LEAD.”
+- Ngăn kéo Note hai tầng: NOTE và MINI CARD; các panel chỉ mở khi chọn tab.
+- Tích hợp HenryVault cho session, hồ sơ, ghi chú, bài học và dữ liệu âm thanh; cache đọc/ghi `audio_vault` để tái sử dụng audio Blob.
 
-## 3. Kỷ luật Thép & Tối ưu Token (BẮT BUỘC TUÂN THỦ)
-1. **Tối ưu Token & Tách File:** File `index.html` (~5.800 dòng) rất lớn — **CẤM đọc toàn bộ `index.html`**. Chỉ đọc đúng vùng mã mục tiêu. Mọi tính năng mới mở rộng (`Exam`, `Live Class`, dữ liệu `Tour 1`) phải tách thành module/tệp độc lập **dưới 350 dòng** rồi nhúng gọn vào `index.html`.
-2. **Bất khả xâm phạm giao diện:** Tuyệt đối không tự ý sửa HTML/CSS (đặc biệt giao diện PC Commander `?mode=commander`, màu vàng nguyên bản của icon loa, Note Mini Card, nút nổi Note `Save Color / Save Note`) nếu chưa có Order duyệt.
-3. **Quy trình thực thi:** Ưu tiên Mobile-first trước khi tinh chỉnh Laptop; chỉ sửa **1 tệp duy nhất** cho mỗi Order.
-4. **An toàn kỹ thuật:** Không tự ý chạy server nền (`python -m http.server`) hay test Playwright; không dùng PowerShell ghi đè trực tiếp HTML; luôn trích xuất các thẻ `<script>` chạy `node -c` kiểm tra 0 lỗi cú pháp và `git push origin main` sau khi hoàn thành.
+### `03-CONG-CU-GIANG-DAY/Henry-Dictation-App.html` — trạm Speaking/Dictation
+- App vệ tinh; ẩn header riêng khi được nhúng và hỗ trợ SpeechSynthesis/ElevenLabs.
+- Bài chào mặc định chọn EN/VI theo locale qua `DEFAULT`/`VI_DEFAULT`.
+- Dùng `HenryEduTechDB`; đường tương thích mở DB version 3 và tạo store `audio_vault` cùng session, notes, lessons, recordings, progress. Blob audio được cache theo key để phát lại, tránh tạo lại khi cache hit.
+- Bản tuyên ngôn 60 giây dưới đây là nội dung mặc định nguyên văn trong source.
+
+### `qr-partner-card.js` — module QR/thiệp
+- Được gọi từ logo EDU TECH trên Cổng Chào.
+- URL QR cố định là `https://chautuongbc8-star.github.io/HENRY-AI-STUDIO/` (Student); không kèm `?mode=commander`.
+- Tạo thiệp PNG nguyên bản; chia sẻ `File` kiểu `image/png`, hoặc tải PNG khi Web Share không hỗ trợ.
+
+## Tuyên ngôn mặc định — văn bản nguyên bản
+
+### EN — `DARE TO BUILD. DARE TO LEAD.`
+> Dare to Build. Born to Lead. Welcome to Henry EduTech. Every line of code refined today is a resilient foundation for an intelligent educational ecosystem that connects learning spaces, living spaces, and human-centered technology in the spirit of Original Platinum. We believe technology exists to walk beside us, awakening the true Self-Commander within every individual. Henry EduTech weaves four core training pillars: Flashcard, Speaking, Exam, and Live Class — in which the Speaking Tab is the very soul of the English practice space, where you train day by day, hour by hour, to feel more confident in daily communication. Together with the private sanctuary of MY SPACE and lifelong data sovereignty on HenryVault, we steadily perfect every detail through daily discipline to create lasting value.
+
+### VI — `DARE TO BUILD. DARE TO LEAD. (VI)`
+> Dare to Build. Born to Lead. Dám Kiến Tạo. Dám Tiên Phong. Chào mừng bạn đến với Henry EduTech. Mỗi dòng mã được chắt lọc hôm nay là nền móng bền bỉ cho một hệ sinh thái giáo dục thông minh, kết nối không gian học tập, không gian sống và công nghệ hỗ trợ con người trên tinh thần Bạch Kim Nguyên Bản. Chúng tôi tin công nghệ sinh ra để đồng hành, đánh thức bản lĩnh Self-Commander trong mỗi cá nhân. Henry EduTech gắn kết bốn trạm rèn luyện cốt lõi: Flashcard, Speaking, Exam, Live Class — trong đó Tab Speaking chính là linh hồn của không gian luyện tập tiếng Anh, nơi bạn rèn luyện từng ngày, từng giờ để thấy mình tự tin hơn trong giao tiếp mỗi ngày. Cùng không gian riêng tư MY SPACE và chủ quyền dữ liệu trọn đời trên HenryVault, chúng tôi kiên định hoàn thiện từng chi tiết nhỏ bằng kỷ luật mỗi ngày để kiến tạo giá trị bền vững.
+
+## Lộ trình tiếp theo
+- Nâng cấp Exam tới chuẩn mục tiêu 80%.
+- Hoàn thiện Live Class: Day 0 và Join Class.
+- Chuẩn bị dữ liệu mẫu Tour 1: “Tạm Rời Đất Mẹ”.
+- Hoàn thiện hồ sơ Bản quyền Tác giả Phần mềm (COV).
+
+## Quy tắc cho phiên tiếp theo
+- Không đọc toàn bộ `index.html` hoặc `Henry-Dictation-App.html`; tìm tọa độ trước, chỉ xem vùng liên quan.
+- Tính năng mới: module `.js` riêng dưới 350 dòng, kèm CSS/logic có scope và nhúng `?v=BuildID`.
+- Bump Build đồng bộ ở Cổng Chào, Banner Speaking, QR và query version.
+- Không chạy server nền hoặc Playwright; chạy `node --check` cho JS và script HTML đã trích xuất trước commit/push.

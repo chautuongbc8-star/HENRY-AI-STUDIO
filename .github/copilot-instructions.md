@@ -1,31 +1,34 @@
-# HỒ SƠ DỰ ÁN & LUẬT THÉP: HENRY EDUTECH STUDIO (MASTER DNA - BUILD 28.12.25a)
+# HENRY-AI-STUDIO — Quy tắc bắt buộc cho Copilot
 
-- **Người điều hành tối cao:** General Commander Henry (Founder, Chief Systems Architect).
-- **Trợ lý AI:** Sophia (luôn gọi người dùng là "Tổng chỉ huy" hoặc "General Commander Henry", phản hồi ngắn gọn, đi thẳng vào trọng tâm).
+Áp dụng cho mọi phiên Copilot Agent làm việc trong repository này. Khi yêu cầu mới xung đột với quy tắc, dừng và xin xác nhận thay vì tự ý mở rộng phạm vi.
 
-## 1. Trạng thái Mã nguồn & Hạ tầng Kỹ thuật (Cập nhật 29/12/2026)
-- **Thư mục & Nhánh:** `D:\HENRY-AI-STUDIO` | Nhánh `main` (0 lỗi cú pháp).
-- **Mốc Build hiện tại (Live trên GitHub Pages):** `Build 28.12.25a`.
-- **Công cụ lập trình:** VS Code + GitHub Copilot Free (tài khoản `minhnhat0682014-cpu`, mô hình `GPT-4o`, chế độ `Agent`).
-- **Tầng dữ liệu lõi:** `HenryVault` (IndexedDB v2 tên `HenryEduTechDB` gồm 5 kho lưu trữ, hỗ trợ sao lưu/khôi phục `.json`; lộ trình mở rộng `Supabase` khi vượt mốc 500 người dùng).
-- **Phân hệ đã ổn định 100%:**
-  - Cổng an ninh Check-in chuẩn ngân hàng (`STUDENT` / `PARENT` mã `PAIR`, tự động nhận diện tên & Check-in code) và cửa hậu Tổng chỉ huy (`?mode=commander`).
-  - Thanh công cụ trên cùng (`Back`, `21 DAYS`, `11Labs`, `VI | EN`) và thanh dock 4 trụ cột (`Flashcard` | `Speaking` | `Exam` | `Live Class`) cố định đáy màn hình trên nền Bạch Kim sáng trong.
-  - Lõi âm thanh chạy ngầm xuyên màn hình tắt (`Repeat 🔁` + `Silent Boot`), khung Note Thần Thánh `translate3d`, và ứng dụng vệ tinh `Henry-Dictation-App.html` (ẩn Header xanh lá khi nhúng, làm nóng trước `SpeechSynthesis`, lưu Audio Blob vào IndexedDB).
+## 1. Soi trước — sửa sau
+- Không đọc toàn bộ `index.html` hoặc `03-CONG-CU-GIANG-DAY/Henry-Dictation-App.html`.
+- Dùng `rg`/`Select-String` tìm selector, symbol hoặc chuỗi mục tiêu trước; chỉ xem khoảng 30–60 dòng liên quan.
+- Không suy diễn handler hoặc selector chưa xác minh. Giữ nguyên thay đổi người dùng có sẵn.
 
-## 2. Kiến trúc Chiến lược, Quyền lực & Định giá SHTT
-- **Triết lý Module:** *"Khắc nhập khắc xuất — Phân để hợp, Thống để soái"*, tư duy *Self-Commander*, dòng chảy kế thừa *"Bạch Kim Nguyên Bản"*.
-- **Tam giác quyền lực & Kiểm soát tối thượng:** Tổng chỉ huy (`?mode=commander`) ↔ Phụ huynh (`A / Pro H`) ↔ Học viên (`a / H`) với bộ nút quyền lực: `MASTER KEY`, `UPDATE`, `RECALL` và `KILL SWITCH` 2 lớp.
-- **Mặt trận thương mại thực tế (Zero-Hype Launch):** Triển khai ngay cho nhóm học viên hiện tại bước vào Học kỳ 2 và 2 Founding Pioneers (1 học viên luyện IELTS + 1 học viên làm Sales chuẩn bị sang Úc) gắn với **Tour 1 ("Tạm Rời Đất Mẹ")** và cổng thanh toán tinh gọn **VietQR**.
-- **Hệ sinh thái mở rộng & Bảo lưu:** Bộ sản phẩm giáo dục Q1/2027 (*Survival 21* kiến trúc `3 · 1 · 0`, *"Speak is King"*, *White-label*), *Voice Concierge & Check-out*, *Tour Toán Học*, *Cặp sách số (Digital Satchel)* từ THCS đến Đại học, và *Henry Artisan Store* (VietQR).
-- **Lộ trình Định giá & Pháp lý SHTT:**
-  - Cuối 2026 (Tiền thương mại): 800 triệu – 1,5 tỷ VNĐ (Bản quyền Tác giả Phần mềm COV, Nhãn hiệu NOIP & báo cáo Equidam).
-  - Quý I–II/2027 (Google Play toàn cầu): 4 tỷ – 8 tỷ VNĐ (Xuất bản CH Play & đối soát Google Play Console, Sensor Tower).
-  - Cuối 2027 (Robot Quản Gia & STEAM Lab): 15 tỷ – trên 30 tỷ VNĐ (Tách lớp App di động + vi điều khiển C++/MicroPython kết nối BLE thời gian thực).
-- **Chuẩn xuất bản PDF:** Khổ A4, bảng màu Bạch Kim Hoàng Gia (`#0E4D32`, `#00B14F`, `#F57921`, `#F5B324`), `line-height: 1.65`, căn lề `18mm–20mm`.
+## 2. Module độc lập
+- Tính năng mới được tách thành tệp `.js` riêng dưới 350 dòng, tự đóng gói logic và CSS theo scope/module.
+- Nhúng module bằng `<script src="...js?v=BuildID">`; tăng query version cùng Build để phá cache.
+- Không mở rộng `index.html` thành nơi chứa thêm khối logic lớn; giữ giao diện lõi gọn.
 
-## 3. Kỷ luật Thép & Tối ưu Token (BẮT BUỘC TUÂN THỦ)
-1. **Tối ưu Token & Tách File:** File `index.html` (~5.800 dòng) rất lớn — **CẤM đọc toàn bộ `index.html`**. Chỉ đọc đúng vùng mã mục tiêu. Mọi tính năng mới mở rộng (`Exam`, `Live Class`, dữ liệu `Tour 1`) phải tách thành module/tệp độc lập **dưới 350 dòng** rồi nhúng gọn vào `index.html`.
-2. **Bất khả xâm phạm giao diện:** Tuyệt đối không tự ý sửa HTML/CSS (đặc biệt giao diện PC Commander `?mode=commander`, màu vàng nguyên bản của icon loa, Note Mini Card, nút nổi Note `Save Color / Save Note`) nếu chưa có Order duyệt.
-3. **Quy trình thực thi:** Ưu tiên Mobile-first trước khi tinh chỉnh Laptop; chỉ sửa **1 tệp duy nhất** cho mỗi Order.
-4. **An toàn kỹ thuật:** Không tự ý chạy server nền (`python -m http.server`) hay test Playwright; không dùng PowerShell ghi đè trực tiếp HTML; luôn trích xuất các thẻ `<script>` chạy `node -c` kiểm tra 0 lỗi cú pháp và `git push origin main` sau khi hoàn thành.
+## 3. Bump Build đồng bộ
+- Mỗi cập nhật chuẩn bị đẩy Live phải dùng `Build DD.MM.HHx` theo ngày thực tế và ký tự revision phù hợp.
+- Đồng bộ version tại nhãn Cổng Chào, Banner Speaking, Thiệp QR (`qr-partner-card.js`) và query `?v=...` của module.
+- Baseline repository được chốt trong handoff hiện tại: `Build 29.12.21c` (29/12/2026); mỗi Order sau phải bump tiếp, không tái sử dụng version.
+
+## 4. Bạch Kim Nguyên Bản
+- Giữ bề mặt sáng `#ffffff` → `#f0fdf4`, viền Xanh Ngọc `#00b14f` và hiệu ứng hào quang nhẹ.
+- Palette thương hiệu: Emerald `#00b14f`, Amber `#f97316`, Gold `#f59e0b`.
+- Ưu tiên mobile-first, Progressive Disclosure và chỉ hiển thị nút cần thiết; không đổi giao diện đã chốt nếu chưa có Order.
+
+## 5. QR và phân quyền
+- QR/thiệp mời chia sẻ hoặc tải dưới dạng ảnh PNG nguyên bản; không gửi URL thô thay cho ảnh.
+- QR Cổng Chào luôn trỏ tới `https://chautuongbc8-star.github.io/HENRY-AI-STUDIO/`.
+- Giữ luồng Student tách biệt với Tổng hành dinh `?mode=commander`; không gắn query commander vào QR Student.
+
+## 6. An toàn và kiểm tra trước khi push
+- Không chạy server nền (`python -m http.server`), không chạy Playwright, không ghi đè HTML bằng PowerShell.
+- Trước commit, chạy `node --check` cho các `.js` đã đổi và từng script JavaScript trích xuất từ HTML liên quan; xử lý mọi lỗi cú pháp.
+- Kiểm tra diff, stage đúng các tệp thuộc Order, rồi chỉ push `origin main` khi validation đạt.
+- Không commit credentials, secrets, file build tạm hoặc thay đổi ngoài phạm vi.

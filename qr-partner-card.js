@@ -56,7 +56,7 @@
     if (qrImage && qrImage.complete && qrImage.naturalWidth) ctx.drawImage(qrImage, 150, 205, 300, 300);
     else if (canvas) ctx.drawImage(canvas, 150, 205, 300, 300);
     ctx.fillStyle = "#065f46"; ctx.font = "800 17px Arial";
-    ctx.fillText("Scan to Enter Student Sanctuary · Build 29.12.21b", 300, 582);
+    ctx.fillText("Scan to Enter Student Sanctuary · Build 29.12.21c", 300, 582);
     ctx.fillStyle = "#065f46"; ctx.font = "900 13px Arial";
     ctx.fillText("HENRY EDUTECH · ROYAL PLATINUM", 300, 690);
     return card;
@@ -96,7 +96,7 @@
     if (modal) return;
     modal = document.createElement("div");
     modal.className = "henry-qr-overlay";
-    modal.innerHTML = '<div class="henry-qr-card" role="dialog" aria-modal="true" aria-label="HENRY EDUTECH Partner QR"><button type="button" class="henry-qr-close" aria-label="Đóng">✕</button><h2 class="henry-qr-title">DARE TO BUILD. DARE TO LEAD.</h2><p class="henry-qr-sub">HENRY EDUTECH STUDIO · ROYAL PLATINUM · Build 29.12.21b</p><div class="henry-qr-frame"><img alt="HENRY EDUTECH Partner QR" width="240" height="240"></div><div class="henry-qr-actions"><button type="button" data-share>Chia sẻ Nguyên Bản<br>Ảnh Thiệp QR</button><button type="button" data-download>Tải Thiệp QR<br>Download</button><button type="button" data-close>Đóng / Close</button></div><p class="henry-qr-status" role="status"></p></div>';
+    modal.innerHTML = '<div class="henry-qr-card" role="dialog" aria-modal="true" aria-label="HENRY EDUTECH Partner QR"><button type="button" class="henry-qr-close" aria-label="Đóng">✕</button><h2 class="henry-qr-title">DARE TO BUILD. DARE TO LEAD.</h2><p class="henry-qr-sub">HENRY EDUTECH STUDIO · ROYAL PLATINUM · Build 29.12.21c</p><div class="henry-qr-frame"><img alt="HENRY EDUTECH Partner QR" width="240" height="240"></div><div class="henry-qr-actions"><button type="button" data-share>Chia sẻ Nguyên Bản<br>Ảnh Thiệp QR</button><button type="button" data-download>Tải Thiệp QR<br>Download</button><button type="button" data-close>Đóng / Close</button></div><p class="henry-qr-status" role="status"></p></div>';
     document.body.appendChild(modal);
     qrImage = modal.querySelector("img"); qrImage.crossOrigin = "anonymous"; qrImage.src = qrApi;
     qrImage.addEventListener("error", drawFallback, { once: true });
