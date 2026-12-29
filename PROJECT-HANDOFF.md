@@ -1,47 +1,31 @@
-# HENRY EDUTECH | STUDIO WORKSPACE — HỒ SƠ KẾ THỪA DỰ ÁN (PROJECT HANDOFF)
-*Cập nhật gần nhất: 13/12/2026 | Kho lưu trữ: `D:\HENRY-AI-STUDIO` (`chautuongbc8-star.github.io/HENRY-AI-STUDIO/`)*
+# HỒ SƠ DỰ ÁN & LUẬT THÉP: HENRY EDUTECH STUDIO (MASTER DNA - BUILD 28.12.25a)
 
-## 1. TRIẾT LÝ & QUY CHUẨN BẤT BIẾN (NON-NEGOTIABLE STANDARDS)
-- **Hệ màu chủ đạo (`Emerald Luxury Edition`):**
-  - Xanh ngọc lục bảo đậm (Brand Header & Sidebar): `#064e3b`
-  - Xanh ngọc lục bảo chính (Primary Action & Active Accent): `#059669` (Hover: `#047857`, Accent sáng: `#10b981`, Nền nhấn nhạt: `#ecfdf5`)
-  - Nền không gian làm việc (Workspace Canvas): Trắng ngọc trai `#f4f7fb` kết hợp thẻ nội dung trắng tinh khôi `#ffffff` (viền mảnh `#e2e8f0`, bo góc `16px–20px`, đổ bóng mềm).
-- **Nhận diện thương hiệu:** Giữ nguyên logo gốc `EDU TECH` (mũ cử nhân kết hợp chữ E) + tiêu đề `HENRY EDUTECH | Studio Workspace`.
-- **Đồng bộ cùng tông (`Unified Brand-Tone Sync`):** Logo `EDU TECH` luôn cùng tông với Theme giao diện (biến `--logo-fill` = `--brand-bright`/`--brand-main` của theme) — **Hệ Nội Bộ (`Internal Cohort`, Theme Cam Nóng `#f97316`/`#ea580c`)** dùng logo **Cam Nóng `#f97316`** đồng điệu Header/giao diện Cam Nóng; **Hệ Đối Ngoại/Vãng Lai (`External/Public`, Theme Xanh Ngọc Bích `#064e3b`/`#059669`)** dùng logo **Xanh Ngọc Bích `#059669`** đồng điệu Header/giao diện Xanh Ngọc Bích. Cơ chế tự đổi logo cùng tông theo `Theme Override` trong bảng `Customize` (`henryThemeForState()` → `data-theme` + `?theme=`/`henry_ui_theme`): chọn Cam Nóng → logo Cam Nóng `#f97316`; chọn Xanh Ngọc Bích → logo Xanh Ngọc Bích `#059669`. Mặc định `:root` = Emerald → logo `#059669`. Áp dụng tại `index.html` + `Henry-Flashcard-App.html`, `Henry-Dictation-App.html`, `Henry-Kahoot-Arena.html`, `Henry-Live-Class.html`, `Henry-Steam-Lab.html`.
-- **Quy chuẩn ngôn ngữ (`Strict Single-Language Toggle`):** Nút `VI | EN` chuyển đổi độc lập 100% sang Tiếng Việt HOẶC Tiếng Anh trên toàn giao diện; **TUYỆT ĐỐI KHÔNG** hiển thị ghép song ngữ gạch chéo (`VI / EN`) trên cùng một nhãn và không để chú thích ngoặc đơn thừa.
-- **Quy tắc thực thi cho Cline/Copilot:** Không chạy Playwright test tự động; luôn chỉnh sửa có chọn lọc đúng tệp mục tiêu, giữ bố cục tinh gọn tối ưu cho cả di động (Android/iOS) lẫn máy tính, và đẩy thẳng lên nhánh `main`.
+- **Người điều hành tối cao:** General Commander Henry (Founder, Chief Systems Architect).
+- **Trợ lý AI:** Sophia (luôn gọi người dùng là "Tổng chỉ huy" hoặc "General Commander Henry", phản hồi ngắn gọn, đi thẳng vào trọng tâm).
 
-## 2. KIẾN TRÚC HỆ SINH THÁI & CÁC TỆP CỐT LÕI
-- `index.html`: Cổng Tổng Hành Dinh (`Commander` — khóa bảo mật bằng `PIN: 8888`), Cổng Chào & Mở Khóa 1-Chạm cho 2 phân khúc (**Cá nhân**: `Student A0–A1`, `Student A2–B1`, `Student B2–C1` vs. **Doanh nghiệp & Đối tác**: `School Partner`, `Investor Showcase`), Dải chuyển học phần đã order cố định dưới đáy di động (`#client-mobile-dock`), và Trung tâm Triệu hồi (`Commander-only Recall Hub`).
-- `03-CONG-CU-GIANG-DAY/Henry-Flashcard-App.html` & `02-KHO-HOC-LIEU/data-flashcard.js`: Trạm Input 12 Unit Tiếng Anh 8, khóa Unit theo gói order & duyệt mở khóa nối tiếp tại chỗ (`PIN: 8888`), thu âm đối chiếu giọng nói A/B, sóng âm dẫn chữ đồng bộ tốc độ (`0.65x–1.2x`), và nộp bài về kho trung tâm.
-- `03-CONG-CU-GIANG-DAY/Henry-Dictation-App.html`: Trạm Output nghe – chép chính tả tối ưu không gian di động (ẩn ô API key mặc định), sóng âm dẫn chữ trọn câu, `Show answer` từng câu hiện tại, và chấm điểm nộp bài.
-- `03-CONG-CU-GIANG-DAY/Henry-Steam-Lab.html`: Phòng thí nghiệm tiếng Anh STEAM & nhà thông minh (`Tuya`, `Google Home`, `Home Assistant`) kèm chứng nhận.
-- `03-CONG-CU-GIANG-DAY/Henry-Live-Class.html`: Trạm điều phối lớp học trực tuyến nối chuỗi phòng họp & đếm ngược 50 phút.
-- `03-CONG-CU-GIANG-DAY/Henry-Kahoot-Arena.html`: Đấu trường Edutainment tương tác tốc độ.
+## 1. Trạng thái Mã nguồn & Hạ tầng Kỹ thuật (Cập nhật 29/12/2026)
+- **Thư mục & Nhánh:** `D:\HENRY-AI-STUDIO` | Nhánh `main` (0 lỗi cú pháp).
+- **Mốc Build hiện tại (Live trên GitHub Pages):** `Build 28.12.25a`.
+- **Công cụ lập trình:** VS Code + GitHub Copilot Free (tài khoản `minhnhat0682014-cpu`, mô hình `GPT-4o`, chế độ `Agent`).
+- **Tầng dữ liệu lõi:** `HenryVault` (IndexedDB v2 tên `HenryEduTechDB` gồm 5 kho lưu trữ, hỗ trợ sao lưu/khôi phục `.json`; lộ trình mở rộng `Supabase` khi vượt mốc 500 người dùng).
+- **Phân hệ đã ổn định 100%:**
+  - Cổng an ninh Check-in chuẩn ngân hàng (`STUDENT` / `PARENT` mã `PAIR`, tự động nhận diện tên & Check-in code) và cửa hậu Tổng chỉ huy (`?mode=commander`).
+  - Thanh công cụ trên cùng (`Back`, `21 DAYS`, `11Labs`, `VI | EN`) và thanh dock 4 trụ cột (`Flashcard` | `Speaking` | `Exam` | `Live Class`) cố định đáy màn hình trên nền Bạch Kim sáng trong.
+  - Lõi âm thanh chạy ngầm xuyên màn hình tắt (`Repeat 🔁` + `Silent Boot`), khung Note Thần Thánh `translate3d`, và ứng dụng vệ tinh `Henry-Dictation-App.html` (ẩn Header xanh lá khi nhúng, làm nóng trước `SpeechSynthesis`, lưu Audio Blob vào IndexedDB).
 
-## 3. CÁC HẠNG MỤC ĐÃ HOÀN THÀNH (ĐẾN 13/12/2026)
-- [x] Chuyển đổi toàn bộ giao diện từ cổng ngoài vào nội thất bên trong sang chuẩn **Emerald Luxury Edition**.
-- [x] Phân tách 2 kịch bản trải nghiệm **Cá nhân** và **Doanh nghiệp / Đối tác**; ẩn toàn bộ công cụ Admin và nút phản hồi khỏi màn hình khách hàng.
-- [x] Khóa chặt dải nút Order trước khi nhập mật khẩu; cố định `#client-mobile-dock` ở đáy màn hình di động sau khi mở khóa và kéo tràn chiều cao `iframe` bài học.
-- [x] Chặn truy cập trái phép vào Tổng Hành Dinh bằng `Commander PIN: 8888`.
-- [x] Cấp quyền micro xuyên khung `iframe`, nâng cấp nhận dạng giọng nói đa phương án kèm phân tích sóng âm dự phòng, và đồng bộ sóng âm dẫn chữ theo tốc độ (`0.65x–1.2x`).
-- [x] Tinh gọn thanh công cụ đầu trang `Dictation` trên di động và giới hạn `Show answer` chỉ hiện đáp án câu hiện tại.
-- [x] **Declutter Flashcard:** thẻ lật + thanh Streak/XP + thử thách 60 giây (đáp án đúng chỉ +15 XP, không cộng dồn cuối giờ), mặt sau thẻ có Record câu ví dụ / ✓ Mastered / ⚑ Review; panel legacy ẩn nhưng giữ nguyên admin/TTS/Record/nộp bài.
-- [x] **Dictation 2-in-1 (trạm Nghe + Tự điển tức thì):** ẩn panel ⚙️/export/footer (giữ DOM/JS), nạp `data-vocab.js`; double-click/chạm 2 lần vào từ ở đáp án/gợi ý/full-script/kết quả → popover IPA + POS + nghĩa VI + câu ví dụ + nghe audio + thêm Flashcard. Giữ nguyên TTS ElevenLabs + chunking, Record coach A/B, chấm điểm, hint, show-answer, bài tự nhập localStorage.
-- [x] **Exam Commander vs Student (`?mode=` + khóa `henry_exam_mode`):** Commander giữ soạn đề/blueprint/trộn mã/in A4/xuất Word + hộp xem bài nộp `henry_submissions_db`; Student: chờ đề → **Start Exam** → countdown theo loại đề → làm bài tương tác (MCQ + viết) → **Submit & Send** (tự nộp khi hết giờ, ghi `henry_submissions_db` + postMessage về shell).
-- [x] **Live Class Commander vs Student (`?mode=` + khóa `henry_live_mode`):** Commander giữ 4 link Meet, chuyển phiên 50′, cảnh báo 10′, recorder, breakout; Student chỉ còn đèn LIVE + countdown đồng bộ qua `storage` (`henry_live_class_sessions_v1`) + nút **Kết Nối Phòng Học Ngay** (`openMeetTab`).
-- [x] **Shell `index.html`:** `openModule` tự gắn `&mode=commander|student` cho Exam & Live Class theo trạng thái bespoke (Commander thật → commander, preview/khách → student).
-- [x] **Đồng bộ cùng tông Logo ↔ Theme (`Unified Brand-Tone Sync`):** cố định biến `--logo-fill` cùng tông tại shell + 5 module (Flashcard, Dictation, Kahoot, Live-Class, STEAM-Lab) — Theme Cam Nóng (Internal) → logo Cam Nóng `#f97316`; Theme Xanh Ngọc Bích (External) → logo Xanh Ngọc Bích `#059669`; tự đổi logo cùng tông khi Admin đổi `Theme Override` trong `Customize`, giữ nguyên `--brand-*` và quy chuẩn `VI | EN`.
+## 2. Kiến trúc Chiến lược, Quyền lực & Định giá SHTT
+- **Triết lý Module:** *"Khắc nhập khắc xuất — Phân để hợp, Thống để soái"*, tư duy *Self-Commander*, dòng chảy kế thừa *"Bạch Kim Nguyên Bản"*.
+- **Tam giác quyền lực & Kiểm soát tối thượng:** Tổng chỉ huy (`?mode=commander`) ↔ Phụ huynh (`A / Pro H`) ↔ Học viên (`a / H`) với bộ nút quyền lực: `MASTER KEY`, `UPDATE`, `RECALL` và `KILL SWITCH` 2 lớp.
+- **Mặt trận thương mại thực tế (Zero-Hype Launch):** Triển khai ngay cho nhóm học viên hiện tại bước vào Học kỳ 2 và 2 Founding Pioneers (1 học viên luyện IELTS + 1 học viên làm Sales chuẩn bị sang Úc) gắn với **Tour 1 ("Tạm Rời Đất Mẹ")** và cổng thanh toán tinh gọn **VietQR**.
+- **Hệ sinh thái mở rộng & Bảo lưu:** Bộ sản phẩm giáo dục Q1/2027 (*Survival 21* kiến trúc `3 · 1 · 0`, *"Speak is King"*, *White-label*), *Voice Concierge & Check-out*, *Tour Toán Học*, *Cặp sách số (Digital Satchel)* từ THCS đến Đại học, và *Henry Artisan Store* (VietQR).
+- **Lộ trình Định giá & Pháp lý SHTT:**
+  - Cuối 2026 (Tiền thương mại): 800 triệu – 1,5 tỷ VNĐ (Bản quyền Tác giả Phần mềm COV, Nhãn hiệu NOIP & báo cáo Equidam).
+  - Quý I–II/2027 (Google Play toàn cầu): 4 tỷ – 8 tỷ VNĐ (Xuất bản CH Play & đối soát Google Play Console, Sensor Tower).
+  - Cuối 2027 (Robot Quản Gia & STEAM Lab): 15 tỷ – trên 30 tỷ VNĐ (Tách lớp App di động + vi điều khiển C++/MicroPython kết nối BLE thời gian thực).
+- **Chuẩn xuất bản PDF:** Khổ A4, bảng màu Bạch Kim Hoàng Gia (`#0E4D32`, `#00B14F`, `#F57921`, `#F5B324`), `line-height: 1.65`, căn lề `18mm–20mm`.
 
-## 4. LỘ TRÌNH TIẾP THEO (NEXT MILESTONES)
-1. **Bảo mật nâng cao & Cổng Đặt Thêm Order tại chỗ:** Mã hóa tham số link (`?token=...`), băm mật khẩu `SHA-256`, cổng chặn mở trần file con, đổi mã PIN kèm khôi phục khẩn cấp, sao lưu `.JSON` 1-chạm, và nút `+ Mở Rộng Học Phần` cho khách xem trước & order thêm Unit/module.
-2. **Khép kín luồng Input → Output & Báo cáo Tiến độ:** Đồng bộ 12 Unit Tiếng Anh 8 + nhận xét nộp bài kèm sticker cho `Dictation` và xuất Phiếu Báo Cáo Tiến Độ tại `Student & Personalization`.
-3. **Recap & Xuất bản Series Video Hành Trình Dự Án:** Tổng hợp tư liệu từ khi khởi tạo, các lần tái thiết kiến trúc cho đến bản vận hành hoàn chỉnh để demo cộng đồng.
-4. **Đồng bộ countdown Live Class đa thiết bị:** hiện đồng bộ qua `localStorage` (cùng máy/tab); nâng cấp lên đồng bộ đa máy qua cloud khi có hạ tầng.
-5. **Flashcard legacy cleanup:** sau khi ổn định, gỡ hẳn panel legacy + các hàm phụ thuộc (`autoPronTip`/`autoGrammar`/`syllablesOf`) khi không còn dùng.
-
-## 5. QUY CHUẨN KHUNG VÀNG HỌC VIÊN (STUDENT GOLDEN FRAME — LOCKED)
-- **Trạng thái chính thức:** `index.html` và `03-CONG-CU-GIANG-DAY/Henry-Flashcard-App.html` là **STUDENT GOLDEN FRAME (KHUNG CHUẨN HỌC VIÊN — ĐÃ KHÓA BỐ CỤC)**. Mốc an toàn: Git tag `v1.0-flashcard-golden-frame` trên nhánh `main`.
-- **Nguyên tắc bất biến 1 — Khóa bố cục:** Tuyệt đối không phá vỡ bố cục, khoảng cách, thanh điều hướng đáy 4 cột đều nhau (`Flashcard`, `Dictation`, `Exam`, `Live Class`) và cấu trúc đã khóa của `Henry-Flashcard-App.html` & `index.html` trong mọi phiên làm việc sau; chỉ thay đổi nội dung/dữ liệu bài học bên trong khung, không tự ý viết lại CSS/layout.
-- **Nguyên tắc bất biến 2 — Đổi tone linh hoạt, giữ Bộ Ba Sắc Màu:** Hỗ trợ đổi linh hoạt 2 tone màu chủ đạo từ Tổng Hành Dinh (`Cam Nóng #f97316` cho Nội bộ / `Xanh Ngọc Bích #059669` cho Đối ngoại) trong khi vẫn giữ nguyên Bộ Ba Sắc Màu Thương Hiệu (`Cam #f97316` · `Vàng #f59e0b` · `Xanh Ngọc Bích #00b14f`) cho cụm 3 nút hành động cuối bài.
-- **Nguyên tắc bất biến 3 — Kế thừa cho các tab tiếp theo:** Các tab tiếp theo (`Dictation`, `Exam`, `Live Class`) khi tinh chỉnh phải kế thừa đúng tỷ lệ khung hình, mật độ thoáng đãng và chuẩn ngôn ngữ 1 chiều `VI | EN` của Khung Vàng này.
+## 3. Kỷ luật Thép & Tối ưu Token (BẮT BUỘC TUÂN THỦ)
+1. **Tối ưu Token & Tách File:** File `index.html` (~5.800 dòng) rất lớn — **CẤM đọc toàn bộ `index.html`**. Chỉ đọc đúng vùng mã mục tiêu. Mọi tính năng mới mở rộng (`Exam`, `Live Class`, dữ liệu `Tour 1`) phải tách thành module/tệp độc lập **dưới 350 dòng** rồi nhúng gọn vào `index.html`.
+2. **Bất khả xâm phạm giao diện:** Tuyệt đối không tự ý sửa HTML/CSS (đặc biệt giao diện PC Commander `?mode=commander`, màu vàng nguyên bản của icon loa, Note Mini Card, nút nổi Note `Save Color / Save Note`) nếu chưa có Order duyệt.
+3. **Quy trình thực thi:** Ưu tiên Mobile-first trước khi tinh chỉnh Laptop; chỉ sửa **1 tệp duy nhất** cho mỗi Order.
+4. **An toàn kỹ thuật:** Không tự ý chạy server nền (`python -m http.server`) hay test Playwright; không dùng PowerShell ghi đè trực tiếp HTML; luôn trích xuất các thẻ `<script>` chạy `node -c` kiểm tra 0 lỗi cú pháp và `git push origin main` sau khi hoàn thành.
