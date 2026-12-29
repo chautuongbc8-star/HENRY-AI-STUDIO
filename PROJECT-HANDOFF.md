@@ -1,7 +1,7 @@
 # HENRY-AI-STUDIO — Project Handoff
 
 ## Snapshot
-- Chốt theo `Build 29.12.21c`, ngày 29/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 30.12.05`, ngày 30/12/2026; nhánh triển khai `main`.
 - Hai nguồn version cần đồng bộ: nhãn Cổng Chào/Banner Speaking trong `index.html`, ảnh/thiệp trong `qr-partner-card.js`, và query version của script QR.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
 
