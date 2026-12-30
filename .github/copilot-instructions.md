@@ -2,6 +2,12 @@
 
 Áp dụng cho mọi phiên Copilot Agent làm việc trong repository này. Khi yêu cầu mới xung đột với quy tắc, dừng và xin xác nhận thay vì tự ý mở rộng phạm vi.
 
+## Tự động hiểu ý định tự nhiên — không cần nhớ từ khóa
+- Tổng chỉ huy không cần nhớ từ khóa hay cú pháp cố định; diễn giải yêu cầu ngôn ngữ tự nhiên theo ý định và tự chọn một trong ba chế độ:
+  1. **Hỏi tình hình/tiến độ** (ví dụ: “làm tiếp gì”, “đang ở đâu”, “kiểm tra”): đọc `PROJECT-HANDOFF.md`, báo cáo đúng 5 dòng gồm Build `main`, Build `/golden-seal/`, khu vực Khóa Vàng, việc tồn đọng, và bước tiếp theo hoặc trở ngại. Không suy đoán dữ liệu thiếu.
+  2. **Chỉnh sửa/nâng cấp** (ví dụ: “sửa chỗ này”, “nâng cấp mục kia”): thực hiện trên `main` tại đúng tọa độ yêu cầu; giữ nguyên `/golden-seal/` phục vụ khách hàng.
+  3. **Đã xong/duyệt** (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ phần đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật `PROJECT-HANDOFF.md` và áp dụng lại Khóa Vàng. Chỉ phát hành phần đã duyệt; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
+
 ## 1. Soi trước — sửa sau
 - Không đọc toàn bộ `index.html` hoặc `03-CONG-CU-GIANG-DAY/Henry-Dictation-App.html`.
 - Dùng `rg`/`Select-String` tìm selector, symbol hoặc chuỗi mục tiêu trước; chỉ xem khoảng 30–60 dòng liên quan.

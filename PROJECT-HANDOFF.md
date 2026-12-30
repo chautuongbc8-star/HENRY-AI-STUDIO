@@ -1,5 +1,11 @@
 # HENRY-AI-STUDIO — Project Handoff
 
+## Tự động hiểu ý định tự nhiên — không cần nhớ từ khóa
+- Tổng chỉ huy có thể dùng ngôn ngữ tự nhiên; tự ánh xạ yêu cầu theo ý định, không đòi hỏi từ khóa hay cú pháp cố định.
+- Hỏi tình hình/tiến độ (ví dụ: “làm tiếp gì”, “đang ở đâu”, “kiểm tra”): đọc handoff này và báo cáo đúng 5 dòng: Build `main`; Build `/golden-seal/`; khu vực Khóa Vàng; việc tồn đọng; bước tiếp theo hoặc trở ngại. Không suy đoán dữ liệu thiếu.
+- Yêu cầu chỉnh sửa/nâng cấp (ví dụ: “sửa chỗ này”, “nâng cấp mục kia”): làm việc trên `main` tại đúng tọa độ được yêu cầu; giữ nguyên `/golden-seal/` đang phục vụ khách hàng.
+- Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
+
 ## Snapshot
 - Chốt theo `Build 30.12.12b`, ngày 30/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
