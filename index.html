@@ -8,7 +8,7 @@
       studentRoleParams.delete('mode'); window.history.replaceState({}, '', window.location.pathname + '?' + studentRoleParams.toString() + window.location.hash);
     }
     window.henryUserInitiatedAudio = false;
-    const CURRENT_BUILD = '30.12.08b';
+    const CURRENT_BUILD = '30.12.08c';
     window.henryFetchElevenLabsWithFallback = async function (apiKey, voiceId, payload, signal) {
       const fallbackVoiceId = "21m00Tcm4TlvDq8ikWAM";
       let resolvedKey = String(apiKey || "").trim();
@@ -1341,16 +1341,19 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
 .placement-combo-opt span{color:#64748b;font-size:12px}
     /* ===== STUDENT MY SPACE — PLATINUM NOTE ARCHITECTURE ===== */
     .student-my-space-shell{max-width:none;padding:18px;background:linear-gradient(145deg,#f8fafc 0%,#ffffff 55%,#f1f5f9 100%)}
-    .student-my-space-card{--ms-platinum:#dbe4ea;--ms-platinum-light:#f8fafc;--ms-platinum-dark:#94a3b8;display:flex;flex-direction:column;width:min(680px,100%);max-height:calc(100dvh - 36px);margin:0 auto;border:1px solid #cbd5e1;border-radius:22px;background:linear-gradient(145deg,#ffffff 0%,#f8fafc 58%,#eef2f4 100%);box-shadow:0 20px 46px rgba(15,23,42,.14),inset 0 1px 0 #ffffff;overflow:hidden;color:#0f172a;text-align:left}
+    .student-my-space-card{--ms-platinum:#dbe4ea;--ms-platinum-light:#f8fafc;--ms-platinum-dark:#94a3b8;display:flex;flex-direction:column;width:min(680px,100%);max-height:calc(100dvh - 36px);margin:0 auto;border:1.5px solid #00b14f;border-radius:24px;background:linear-gradient(160deg,#ffffff 0%,#f8fafc 60%,#f0fdf4 100%);box-shadow:0 16px 40px -8px rgba(0,177,79,.20),inset 0 1px 0 #ffffff;overflow:hidden;color:#0f172a;text-align:left}
     .student-my-space-head{flex:0 0 auto;padding:12px 14px 14px;border-bottom:1px solid #dbe4ea;background:linear-gradient(135deg,rgba(248,250,252,.98),rgba(226,232,240,.82));backdrop-filter:blur(10px)}
     .student-my-space-headtop{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
     .student-my-space-back{min-height:36px;padding:7px 12px;border:1px solid #cbd5e1;border-radius:999px;background:rgba(255,255,255,.92);color:#334155;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.06)}
     .student-my-space-title{margin:0;color:#0f172a;font-size:20px;font-weight:900;line-height:1.2;text-align:center;letter-spacing:.08em}
     .student-my-space-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #cbd5e1;border-radius:50%;background:linear-gradient(145deg,#ffffff,#e2e8f0);color:#64748b;font-size:14px}
     .student-my-space-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px}
-    .student-my-space-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:5px;margin:0 0 14px;border:1px solid #dbe4ea;border-radius:14px;background:rgba(241,245,249,.86)}
-    .student-my-space-tab{min-width:0;height:42px;padding:0 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#475569;font:inherit;font-size:13px;font-weight:900;letter-spacing:.025em;cursor:pointer;transition:.18s ease}
-    .student-my-space-tab[aria-selected="true"]{border-color:#aeb9c2;background:linear-gradient(135deg,#ffffff 0%,#dbe4ea 100%);color:#0f172a;box-shadow:0 6px 16px rgba(15,23,42,.10),inset 0 1px 0 #ffffff}
+    .student-my-space-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin:0 0 14px;border:0;border-radius:0;background:transparent}
+    .student-my-space-tab{min-width:0;height:42px;padding:0 10px;border-radius:18px;font:inherit;font-size:13px;font-weight:900;letter-spacing:.025em;cursor:pointer;transition:.18s ease}
+    .student-my-space-tab[aria-controls^="studentSchoolPanel"]{border:1.5px solid #00b14f;background:linear-gradient(180deg,#f0fdf4 0%,#dcfce7 100%);color:#065f46}
+    .student-my-space-tab[aria-controls^="studentStorePanel"]{border:1.5px solid #f97316;background:linear-gradient(180deg,#fffbeb 0%,#ffedd5 100%);color:#c2410c}
+    .student-my-space-tab[aria-controls^="studentSchoolPanel"][aria-selected="true"]{border:2.5px solid #00b14f;box-shadow:0 10px 24px -4px rgba(0,177,79,.30)}
+    .student-my-space-tab[aria-controls^="studentStorePanel"][aria-selected="true"]{border:2.5px solid #f97316;box-shadow:0 10px 24px -4px rgba(249,115,22,.30)}
     .student-my-space-panel[hidden]{display:none!important}
     .student-school-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
     .student-profile-cell{min-width:0;padding:12px;border:1px solid #dbe4ea;border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 5px 14px rgba(15,23,42,.04)}
@@ -1365,18 +1368,17 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     #studentMySpaceOverlay.is-open{display:flex!important}
     #studentMySpaceOverlay .student-my-space-card{position:relative;z-index:9001!important;pointer-events:auto!important}
     #studentMySpaceOverlay .student-my-space-shell{width:100%!important;height:100%!important;min-height:calc(100dvh - 135px)!important;padding:0!important;background:transparent}
-    #studentMySpaceOverlay .student-my-space-card{width:100%!important;max-width:none!important;max-height:none!important;height:100%!important;min-height:calc(100dvh - 135px)!important;border-radius:18px}
+    #studentMySpaceOverlay .student-my-space-card{width:100%!important;max-width:none!important;max-height:none!important;height:100%!important;min-height:calc(100dvh - 135px)!important;border-radius:24px}
     #studentMySpaceOverlay .student-my-space-body{padding:12px 14px!important}
     #studentMySpaceCard{position:relative!important;z-index:2!important;pointer-events:auto!important;cursor:pointer!important}
     #studentMySpaceCard *{pointer-events:none!important}
-    #studentMySpaceOverlay .student-my-space-card{border:1.5px solid rgba(245,121,33,.55);background:linear-gradient(145deg,#fffaf7 0%,#ffffff 62%,#fff7ed 100%)}
+    #studentMySpaceOverlay .student-my-space-card{border:1.5px solid #00b14f;background:linear-gradient(160deg,#ffffff 0%,#f8fafc 60%,#f0fdf4 100%);box-shadow:0 16px 40px -8px rgba(0,177,79,.20),inset 0 1px 0 #ffffff}
     #studentMySpaceOverlay .student-my-space-head{border-bottom:1px solid rgba(245,121,33,.38);background:linear-gradient(135deg,#f57921 0%,#ed6a18 100%)}
     #studentMySpaceOverlay .student-my-space-title{color:#ffffff}
     #studentMySpaceOverlay .student-my-space-back{border-color:rgba(245,179,36,.72);color:#9a4a16;background:rgba(255,255,255,.94)}
     #studentMySpaceOverlay .student-my-space-mark{border-color:#f5b324;background:linear-gradient(145deg,#fff7ed,#fef3c7);color:#b45309}
     #studentMySpaceOverlay .student-profile-cell{border-color:rgba(0,177,79,.24);background:rgba(236,253,245,.62)}
     #studentMySpaceOverlay .student-profile-label{color:#047857}
-    #studentMySpaceOverlay .student-my-space-tab[aria-selected="true"]{border-color:#f57921;background:#f57921;color:#ffffff;box-shadow:0 6px 16px rgba(245,121,33,.22)}
     .student-decor-corner{margin:0 0 10px;padding:10px;border:1px solid rgba(245,179,36,.48);border-radius:16px;background:linear-gradient(135deg,#fffaf0 0%,#ffffff 55%,#fff7ed 100%)}
     .student-my-color-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;color:#7c4a13;font-size:11px;font-weight:900;letter-spacing:.09em}
     .student-my-color-dots{display:flex;align-items:center;gap:7px}
@@ -1397,17 +1399,13 @@ body.henry-welcome-gate-active .content{padding-bottom:86px!important}
     .student-room-name:focus{outline:3px solid rgba(245,179,36,.18);border-color:#f57921}
     .student-room-save{min-height:38px;padding:7px 14px;border:1.5px solid #f5b324;border-radius:10px;background:#f57921;color:#ffffff;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
     .student-room-status{min-height:17px;margin:7px 2px 0;color:#047857;font-size:11.5px;font-weight:900;text-align:right}
-    #studentMySpaceOverlay[data-decor="prince"] .student-my-space-card{background:linear-gradient(145deg,#fffaf3 0%,#fffdf8 58%,#ecfdf5 100%)}
-    #studentMySpaceOverlay[data-decor="princess"] .student-my-space-card{background:linear-gradient(145deg,#fffbeb 0%,#fffdf8 58%,#fff7ed 100%)}
-    #studentMySpaceOverlay[data-decor="platinum"] .student-my-space-card{background:linear-gradient(145deg,#ffffff 0%,#f8fafc 58%,#eef2f4 100%)}
+    #studentMySpaceOverlay[data-decor="prince"] .student-my-space-card,#studentMySpaceOverlay[data-decor="princess"] .student-my-space-card,#studentMySpaceOverlay[data-decor="platinum"] .student-my-space-card{background:linear-gradient(160deg,#ffffff 0%,#f8fafc 60%,#f0fdf4 100%)}
     #studentMySpaceOverlay[data-decor="princess"] .student-my-space-empty-icon,#studentMySpaceOverlay[data-decor="prince"] .student-my-space-empty-icon{border-color:#f5b324;color:#b45309;background:linear-gradient(145deg,#ffffff,#fef3c7)}
     #studentMySpaceOverlay[data-decor="platinum"] .student-my-space-empty-icon{border-color:#f5b324;color:#64748b;background:linear-gradient(145deg,#ffffff,#eef2f4)}
-    #studentMySpaceOverlay[data-my-color="orange"] .student-my-space-card{border-color:rgba(245,121,33,.72)}
-    #studentMySpaceOverlay[data-my-color="orange"] .student-my-space-head,#studentMySpaceOverlay[data-my-color="orange"] .student-my-space-tab[aria-selected="true"]{background:#f57921;border-color:#f57921}
-    #studentMySpaceOverlay[data-my-color="gold"] .student-my-space-card{border-color:rgba(245,179,36,.72)}
-    #studentMySpaceOverlay[data-my-color="gold"] .student-my-space-head,#studentMySpaceOverlay[data-my-color="gold"] .student-my-space-tab[aria-selected="true"]{background:#f5b324;border-color:#f5b324;color:#3f2a12}
-    #studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-card{border-color:rgba(0,177,79,.72)}
-    #studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-head,#studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-tab[aria-selected="true"]{background:#00b14f;border-color:#00b14f}
+    #studentMySpaceOverlay[data-my-color="orange"] .student-my-space-card,#studentMySpaceOverlay[data-my-color="gold"] .student-my-space-card,#studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-card{border-color:#00b14f}
+    #studentMySpaceOverlay[data-my-color="orange"] .student-my-space-head{background:#f57921;border-color:#f57921}
+    #studentMySpaceOverlay[data-my-color="gold"] .student-my-space-head{background:#f5b324;border-color:#f5b324;color:#3f2a12}
+    #studentMySpaceOverlay[data-my-color="emerald"] .student-my-space-head{background:#00b14f;border-color:#00b14f}
     #studentSmartSavePicker{position:fixed;z-index:2147483200!important;pointer-events:auto!important;width:min(360px,calc(100vw - 24px));padding:10px;border:1.5px solid rgba(245,121,33,.62);border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 16px 42px rgba(15,23,42,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
     #studentSmartSavePicker[hidden]{display:none!important}
     .student-smart-save-title{margin:0 0 8px;color:#334155;font-size:12.5px;font-weight:900;text-align:center}
@@ -4714,34 +4712,37 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view henry-parent-space">
         <style>
           .henry-parent-space{position:fixed;inset:52px 0 62px 260px;z-index:9000;display:flex;min-width:0;padding:10px;background:linear-gradient(145deg,#ecfdf5,#fff 58%,#fffbeb);color:#064e3b}
-          .henry-parent-frame{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column;overflow:visible;border:1.5px solid rgba(0,177,79,.34);border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 16px 38px rgba(6,95,70,.14)}
+          .henry-parent-frame{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column;overflow:visible;border:1.5px solid #00b14f;border-radius:24px;background:linear-gradient(160deg,#ffffff 0%,#f8fafc 60%,#f0fdf4 100%);box-shadow:0 16px 40px -8px rgba(0,177,79,.20),inset 0 1px 0 #ffffff}
           .henry-parent-head{position:relative;display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(0,177,79,.2);border-radius:16px 16px 0 0;background:linear-gradient(110deg,#00B14F,#078b49);color:#fff}
           .henry-parent-head h1{margin:0;color:#fff;font-size:19px;font-weight:900;letter-spacing:.08em}
           .henry-parent-head p{margin:3px 0 0;color:#effff4;font-size:11px}
           .henry-parent-head-side{display:flex;align-items:center;gap:9px}
           .henry-parent-pair-wrap{position:relative}
-          .henry-parent-pair-pill{min-height:36px;padding:7px 12px;border:1px solid #f5b324;border-radius:999px;background:#fff8df;color:#075b36;font:inherit;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer;pointer-events:auto}
+          .henry-parent-pair-pill{min-height:36px;padding:7px 12px;border:1.5px solid #f59e0b;border-radius:16px;background:#ffffff;color:#065f46;font:inherit;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer;pointer-events:auto}
           .henry-parent-pair-popover{position:absolute;top:calc(100% + 9px);right:0;z-index:9005;width:min(330px,calc(100vw - 32px));padding:12px;border:1px solid #a7dfbd;border-radius:13px;background:#fff;box-shadow:0 14px 34px rgba(6,95,70,.2);color:#064e3b}
           .henry-parent-pair-popover[hidden]{display:none!important}
           .henry-parent-body{display:flex;flex:1;min-height:0;flex-direction:column;overflow-y:auto;padding:14px 14px 120px!important}
-          .henry-parent-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:0 0 auto;margin-bottom:12px;padding:5px;border:1px solid #ccebd8;border-radius:14px;background:#effaf3}
-          .henry-parent-tab{min-width:0;height:42px;border:1px solid transparent;border-radius:10px;background:transparent;color:#276344;font:inherit;font-size:13px;font-weight:900;letter-spacing:.04em;cursor:pointer;pointer-events:auto}
-          .henry-parent-tab[aria-selected="true"]{border-color:#f5b324;background:linear-gradient(130deg,#00B14F,#078b49);color:#fff;box-shadow:0 5px 14px rgba(0,177,79,.2)}
+          .henry-parent-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:0 0 auto;margin-bottom:12px;padding:0;border:0;border-radius:0;background:transparent}
+          .henry-parent-tab{min-width:0;height:42px;border-radius:18px;font:inherit;font-size:13px;font-weight:900;letter-spacing:.04em;cursor:pointer;pointer-events:auto}
+          .henry-parent-tab#parentStudentTab{border:1.5px solid #00b14f;background:linear-gradient(180deg,#f0fdf4 0%,#dcfce7 100%);color:#065f46}
+          .henry-parent-tab#parentJobTab{border:1.5px solid #f97316;background:linear-gradient(180deg,#fffbeb 0%,#ffedd5 100%);color:#c2410c}
+          .henry-parent-tab#parentStudentTab[aria-selected="true"]{border:2.5px solid #00b14f;box-shadow:0 10px 24px -4px rgba(0,177,79,.30)}
+          .henry-parent-tab#parentJobTab[aria-selected="true"]{border:2.5px solid #f97316;box-shadow:0 10px 24px -4px rgba(249,115,22,.30)}
           .henry-parent-tab:disabled{cursor:not-allowed;opacity:.5}
           .henry-parent-panel[hidden],.henry-parent-job-content[hidden],.henry-parent-disclaimer[hidden]{display:none!important}
           .henry-parent-panel{min-height:0}
-          .henry-parent-card{padding:16px;border:1px solid #d7eee0;border-radius:15px;background:#fff;box-shadow:0 7px 20px rgba(6,95,70,.06)}
+          .henry-parent-card{padding:16px;border:1px solid #d1fae5;border-radius:16px;background:#ffffff;box-shadow:0 7px 20px rgba(6,95,70,.06)}
           .henry-parent-card h2{margin:0 0 6px;color:#075b36;font-size:16px}
           .henry-parent-sub{margin:0 0 12px;color:#64748b;font-size:11.5px;line-height:1.55}
           .henry-parent-pair-row{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
           .henry-parent-pair-field{display:grid;flex:1 1 220px;gap:5px;color:#276344;font-size:10px;font-weight:850}
           .henry-parent-pair-field input{width:100%;min-height:40px;padding:8px 11px;border:1px solid #a7dfbd;border-radius:10px;background:#fbfffc;color:#064e3b;font:inherit;font-size:13px}
-          .henry-parent-pair-action,.henry-parent-remind,.henry-parent-agree{min-height:40px;padding:8px 14px;border:1px solid #00B14F;border-radius:10px;background:#00B14F;color:#fff;font:inherit;font-size:12px;font-weight:900}
+          .henry-parent-pair-action,.henry-parent-remind,.henry-parent-agree{min-height:40px;padding:8px 14px;border:1px solid #00b14f;border-radius:16px;background:#00b14f;color:#fff;font:inherit;font-size:12px;font-weight:900}
           .henry-parent-pair-status,.henry-parent-notice{margin:9px 0 0;color:#047857;font-size:11.5px;font-weight:750;line-height:1.55}
           .henry-parent-notice{padding:9px 11px;border:1px solid #f5b324;border-radius:10px;background:#fff9e7;color:#755000}
           .henry-parent-student-card{margin-top:12px}
           .henry-parent-profile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
-          .henry-parent-profile-item,.henry-parent-stat{min-width:0;padding:10px;border:1px solid #e2f1e7;border-radius:11px;background:#f8fdf9}
+          .henry-parent-profile-item,.henry-parent-stat{min-width:0;padding:10px;border:1px solid #d1fae5;border-radius:16px;background:#ffffff}
           .henry-parent-profile-item span,.henry-parent-stat span{display:block;color:#64748b;font-size:10px;font-weight:750}
           .henry-parent-profile-item b,.henry-parent-stat b{display:block;margin-top:4px;color:#075b36;font-size:14px;overflow-wrap:anywhere}
           .henry-parent-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -4749,26 +4750,26 @@ function henryWelcomeGreetingText(name, profileArg) {
           .henry-parent-history{margin-top:12px}
           .henry-parent-history h3{margin:0 0 7px;color:#075b36;font-size:12px}
           .henry-parent-history-list,.henry-parent-resource-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-          .henry-parent-history-item,.henry-parent-resource{padding:8px 10px;border:1px solid #e2f1e7;border-radius:10px;background:#fbfefc;color:#475569;font-size:10.5px;line-height:1.5}
-          .henry-parent-disclaimer{padding:16px;border:1.5px solid #f5b324;border-radius:15px;background:linear-gradient(145deg,#fffdf5,#fff 70%);box-shadow:0 8px 24px rgba(120,80,0,.08)}
+          .henry-parent-history-item,.henry-parent-resource{padding:8px 10px;border:1px solid #d1fae5;border-radius:16px;background:#ffffff;color:#475569;font-size:10.5px;line-height:1.5}
+          .henry-parent-disclaimer{padding:16px;border:1.5px solid #fed7aa;border-radius:16px;background:#ffffff;box-shadow:0 8px 24px rgba(120,80,0,.08)}
           .henry-parent-disclaimer h2{margin:0 0 6px;color:#725000;font-size:17px}
           .henry-parent-disclaimer p{margin:0 0 10px;color:#3f4650;font-size:12px;line-height:1.65}
           .henry-parent-disclaimer-actions{position:relative;z-index:5;pointer-events:auto;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-          .henry-parent-disagree{min-height:44px;padding:8px 12px;border:1.5px solid #dc2626;border-radius:11px;background:#fff1f2;color:#b91c1c;font:inherit;font-size:12px;font-weight:900}
-          .henry-parent-agree{min-height:44px;border:1.5px solid #f5b324;background:linear-gradient(110deg,#00B14F,#078b49);color:#fff;font-size:12px}
+          .henry-parent-disagree{min-height:44px;padding:8px 12px;border:1.5px solid #f59e0b;border-radius:16px;background:#ffffff;color:#b45309;font:inherit;font-size:12px;font-weight:900}
+          .henry-parent-agree{min-height:44px;border:1.5px solid #00b14f;border-radius:16px;background:#00b14f;color:#fff;font-size:12px}
           .henry-parent-disagree,.henry-parent-agree{position:relative;z-index:5;pointer-events:auto;cursor:pointer}
-          .henry-parent-job-content{padding:16px;border:1px solid #d7eee0;border-radius:15px;background:linear-gradient(145deg,#fff8dc,#ecfdf5 70%)}
+          .henry-parent-job-content{padding:16px;border:1px solid #fed7aa;border-radius:16px;background:#ffffff}
           .henry-parent-job-content h2{margin:0 0 6px;color:#075b36;font-size:16px}
           .henry-parent-job-content p{margin:0 0 12px;color:#64748b;font-size:11.5px;line-height:1.6}
-          .henry-parent-paradise-title{display:flex;align-items:center;gap:9px;margin-bottom:12px;padding:11px 13px;border:1px solid #f5b324;border-radius:13px;background:linear-gradient(105deg,#fff4c4,#ecfdf5);color:#075b36;font-size:13px;font-weight:950}
+          .henry-parent-paradise-title{display:flex;align-items:center;gap:9px;margin-bottom:12px;padding:11px 13px;border:1px solid #fed7aa;border-radius:16px;background:#ffffff;color:#075b36;font-size:13px;font-weight:950}
           .henry-parent-gateway-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
-          .henry-parent-gateway{min-width:0;padding:12px;border:1px solid #f5d875;border-radius:13px;background:rgba(255,255,255,.86);box-shadow:0 5px 14px rgba(120,80,0,.06)}
+          .henry-parent-gateway{min-width:0;padding:12px;border:1px solid #fed7aa;border-radius:16px;background:#ffffff;box-shadow:0 5px 14px rgba(120,80,0,.06)}
           .henry-parent-gateway b{display:block;color:#075b36;font-size:11px}
           .henry-parent-gateway span{display:block;margin-top:5px;color:#64748b;font-size:10px;line-height:1.5}
-          .henry-parent-resource{padding:11px}
+          .henry-parent-resource{padding:11px;border-color:#fed7aa}
           .henry-parent-resource b{display:block;margin-bottom:4px;color:#075b36;font-size:12px}
           .henry-parent-resource p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-          @media(max-width:768px){.henry-parent-space{inset:52px 0 62px!important;padding:6px}.henry-parent-frame{border-radius:14px}.henry-parent-head{padding:10px 12px}.henry-parent-body{padding:10px 10px 120px!important}.henry-parent-card,.henry-parent-job-content,.henry-parent-disclaimer{padding:12px}}
+          @media(max-width:768px){.henry-parent-space{inset:52px 0 62px!important;padding:6px}.henry-parent-frame{border-radius:24px}.henry-parent-head{padding:10px 12px}.henry-parent-body{padding:10px 10px 120px!important}.henry-parent-card,.henry-parent-job-content,.henry-parent-disclaimer{padding:12px}}
           @media(max-width:900px){.henry-parent-gateway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
           @media(max-width:520px){.henry-parent-gateway-grid{grid-template-columns:1fr}}
           @media(max-width:420px){.henry-parent-profile,.henry-parent-stats{grid-template-columns:1fr 1fr}.henry-parent-head h1{font-size:16px}.henry-parent-head-side{gap:5px}.henry-parent-pair-pill{padding:6px 8px;font-size:10px}.henry-parent-disclaimer-actions{grid-template-columns:1fr}}
@@ -5341,7 +5342,7 @@ function henryWelcomeGreetingText(name, profileArg) {
       content.innerHTML = `<section class="view"><div class="order-ready-card${showWelcomeGate ? " henry-welcome-card" : ""}${isStudentWaitingHub ? " henry-student-waiting-hub" : ""}">
         <div class="order-brand${showWelcomeGate ? " henry-welcome-brand" : ""}">
           <svg class="order-brand-logo${showWelcomeGate ? " henry-welcome-logo" : ""}" viewBox="0 0 200 200" role="img" aria-label="EDU TECH" onclick="if(window.openHenryPartnerQR)window.openHenryPartnerQR()" style="cursor:pointer;"><rect width="200" height="200" rx="20" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g stroke="#000000" stroke-width="2.5" fill="none"><path d="M132 50V36l-8-8"/><path d="M141 48V26"/><path d="M147 48V26"/><path d="M156 50V36l8-8"/><path d="M132 78v16l-8 8"/><path d="M141 80v24"/><path d="M147 80v24"/><path d="M156 78v16l8 8"/><path d="M128 54H114l-8-8"/><path d="M124 61H112"/><path d="M124 67H112"/><path d="M128 74H114l-8 8"/><path d="M160 54h16l8-8"/><path d="M164 61h22"/><path d="M164 67h22"/><path d="M160 74h16l8 8"/></g><g fill="#000000"><circle cx="122" cy="26" r="3.2"/><circle cx="141" cy="22" r="3.2"/><circle cx="147" cy="22" r="3.2"/><circle cx="166" cy="26" r="3.2"/><circle cx="122" cy="104" r="3.2"/><circle cx="141" cy="108" r="3.2"/><circle cx="147" cy="108" r="3.2"/><circle cx="166" cy="104" r="3.2"/><circle cx="104" cy="44" r="3.2"/><circle cx="108" cy="61" r="3.2"/><circle cx="108" cy="67" r="3.2"/><circle cx="104" cy="84" r="3.2"/><circle cx="186" cy="44" r="3.2"/><circle cx="190" cy="61" r="3.2"/><circle cx="190" cy="67" r="3.2"/><circle cx="186" cy="84" r="3.2"/><circle cx="144" cy="64" r="24"/></g><g fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"><path d="M144 52 163 62 144 72 125 62Z"/><path d="M133 67v8c0 4 22 4 22 0v-8l-11 5Z"/></g><path d="M163 62v9" stroke="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }" stroke-width="2.5" stroke-linecap="round"/><circle cx="163" cy="74" r="2.6" fill="${showWelcomeGate ? "#00B14F" : "var(--logo-fill)" }"/><g fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38"><text x="24" y="84">EDU</text><text x="24" y="134">TECH</text></g><text x="100" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9.5" letter-spacing="1.6">BEST CHOICE - BEST SUCCESS</text></svg>
-          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 30.12.08b</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
+          ${showWelcomeGate ? `<div class="henry-welcome-banner-text"><div class="henry-welcome-banner-name">HENRY EDUTECH</div><div class="henry-welcome-banner-sub">STUDIO WORKSPACE</div><div class="henry-welcome-banner-build">Build 30.12.08c</div></div>` : `<div class="order-brand-name">HENRY EDUTECH <span>| Studio Workspace</span></div>`}
         </div>
         <div class="order-ready-body">
         ${showWelcomeGate ? "" : ``}
@@ -7248,7 +7249,7 @@ function henryWelcomeGreetingText(name, profileArg) {
         <section class="view client-workspace-view">
           ${clientBar}
           <div class="module-toolbar"><span>${escapeHtml(module ? module.detail : file)}</span><button class="button" id="reloadModule"><span class="lang-vi">Tải lại module</span><span class="lang-en">Reload module</span></button></div>
-          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-info"><div class="speaking-banner-info-top"><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div></div><div class="speaking-banner-info-bottom"><button type="button" class="speaking-studio-build" id="speakingStudioBuild">ROYAL PLATINUM · Build 30.12.08b</button><span class="speaking-studio-build-actions"><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M9 2h6"/><path d="M12 2v3"/><path d="M18.5 6.5l1.5-1.5"/><path d="M12 10v3l2.5 1.5"/><path d="M7 13a5 5 0 0 0 8.5 3.6"/><path d="M15.5 16.6l.8 2.4 2.4-.8"/></svg></button><button type="button" class="speaking-studio-qr" id="speakingStudioQr" aria-label="QR"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 3.75h6.5v6.5h-6.5zM13.75 3.75h6.5v6.5h-6.5zM3.75 13.75h6.5v6.5h-6.5z"/><path d="M14 14h2v2h-2zM18 14h2.25v2.25H18zM14 18h2.25v2.25H14zM18 18h2.25v2.25H18z"/></svg></button></span></div></div></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
+          ${isSpeakingModule ? '<div class="speaking-studio-banner" aria-label="Speaking controls"><div class="speaking-banner-add-slot" id="speakingBannerAddSlot"></div><div class="speaking-banner-info"><div class="speaking-banner-info-top"><div class="speaking-banner-topic-slot" id="speakingBannerTopicSlot"></div><div class="speaking-banner-counter-slot" id="speakingBannerCounterSlot"></div></div><div class="speaking-banner-info-bottom"><button type="button" class="speaking-studio-build" id="speakingStudioBuild">ROYAL PLATINUM · Build 30.12.08c</button><span class="speaking-studio-build-actions"><button type="button" class="speaking-repeat-toggle" id="speakingRepeatToggle" aria-expanded="false" aria-controls="speakingRepeatPanel" aria-label="Lặp lại bài Speaking"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M9 2h6"/><path d="M12 2v3"/><path d="M18.5 6.5l1.5-1.5"/><path d="M12 10v3l2.5 1.5"/><path d="M7 13a5 5 0 0 0 8.5 3.6"/><path d="M15.5 16.6l.8 2.4 2.4-.8"/></svg></button><button type="button" class="speaking-studio-qr" id="speakingStudioQr" aria-label="QR"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 3.75h6.5v6.5h-6.5zM13.75 3.75h6.5v6.5h-6.5zM3.75 13.75h6.5v6.5h-6.5z"/><path d="M14 14h2v2h-2zM18 14h2.25v2.25H18zM14 18h2.25v2.25H14zM18 18h2.25v2.25H18z"/></svg></button></span></div></div></div><div class="speaking-repeat-panel" id="speakingRepeatPanel" hidden><button type="button" data-repeat-minutes="15">15 phút | 15 min</button><button type="button" data-repeat-minutes="30">30 phút | 30 min</button><button type="button" data-repeat-minutes="45">45 phút | 45 min</button><button type="button" id="speakingRepeatCustom">Tùy chọn | Custom</button><div class="speaking-repeat-custom" id="speakingRepeatCustomForm" hidden><input type="number" id="speakingRepeatMinutes" min="1" step="1" inputmode="numeric" aria-label="Số phút / Minutes" placeholder="Phút / min"><button type="button" id="speakingRepeatStartCustom">Bắt đầu | Start</button></div><button type="button" id="speakingRepeatStop">Tắt lặp | Stop</button><p class="speaking-repeat-message" id="speakingRepeatMessage" role="status" aria-live="polite"></p></div>' : ''}
           <div class="module-shell${isSpeakingModule ? ' speaking-module-shell' : ''}">
   <iframe class="module-frame" id="moduleFrame"
     title="${escapeHtml(module ? module.name : "Module")}"
@@ -9692,6 +9693,6 @@ window.addEventListener('DOMContentLoaded', function() {
   } catch (e) {}
 })();
 </script>
-<script src="./qr-partner-card.js?v=30.12.08b" defer></script>
+<script src="./qr-partner-card.js?v=30.12.08c" defer></script>
 </body>
 </html>
