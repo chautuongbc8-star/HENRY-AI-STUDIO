@@ -49,3 +49,21 @@
 - Tính năng mới: module `.js` riêng dưới 350 dòng, kèm CSS/logic có scope và nhúng `?v=BuildID`.
 - Bump Build đồng bộ ở Cổng Chào, Banner Speaking, QR và query version.
 - Không chạy server nền hoặc Playwright; chạy `node --check` cho JS và script HTML đã trích xuất trước commit/push.
+
+## NHẬT KÝ LỊCH SỬ & TÀI NGUYÊN RECAP SIÊU DỰ ÁN — MỐC ĐÓNG DẤU KHÓA VÀNG STUDENT (`Build 30.12.12b` · 30/12/2026)
+
+### Ba Hạng Bạch Kim của hệ sinh thái
+- **Bạch Kim Nguyên Bản**
+- **Bạch Kim Hoàng Gia**
+- **Bạch Kim Đế Gia**
+
+### Thành quả Cổng `STUDENT` được niêm phong
+- Cổng Check-in `STUDENT` định danh Lớp học qua `#orderUnlockClass`, đồng bộ tức thì tên lớp lên Header và `MY SPACE`.
+- Giao diện `MY SPACE` của `STUDENT` và `PARENT` đồng bộ chuẩn **Bạch Kim Đế Gia**, với ba Tone Màu Thần Thánh `#00b14f` · `#f97316` · `#f59e0b`.
+- Module `student-mystore-tabs.js` có hai mục `HANDMADE` và `DIGITAL` phản hồi 0ms; `qr-partner-card.js` cung cấp Thiệp QR Đế Gia.
+- Kiến trúc Tuần hoàn 2 chiều & đa cấp (`Commander ↔ Parent ↔ Student ↔ Public`), Lá chắn an ninh Zero-Exposure, cơ chế chống cache (`?v=BuildID`) và Tự động giải phóng phần tử rác (Auto-GC) được ghi nhận trong bộ kiến trúc nền tảng phục vụ Recap Siêu Dự Án và bảo hộ Bản quyền COV.
+- Toàn bộ giao diện Cổng `STUDENT` được ĐÓNG DẤU KHÓA VÀNG tại `Build 30.12.12b`; không chỉnh sửa các khu vực đã khóa nếu không có lệnh chỉ định trực tiếp vị trí cụ thể từ Tổng chỉ huy.
+
+### Ghi chú kỹ thuật chờ lệnh mới
+1. Đồng bộ API Key 11Labs dùng chung vào nút loa `Mini Card`.
+2. Tối ưu phản hồi 0ms cho `MY LESSON` / `MY MISSION` bên `PARENT`.

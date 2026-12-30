@@ -32,3 +32,7 @@
 - Trước commit, chạy `node --check` cho các `.js` đã đổi và từng script JavaScript trích xuất từ HTML liên quan; xử lý mọi lỗi cú pháp.
 - Kiểm tra diff, stage đúng các tệp thuộc Order, rồi chỉ push `origin main` khi validation đạt.
 - Không commit credentials, secrets, file build tạm hoặc thay đổi ngoài phạm vi.
+
+## 7. ĐÓNG DẤU KHÓA VÀNG CỔNG STUDENT (GOLDEN SEAL LOCK — Build 30.12.12b)
+- Toàn bộ giao diện Cổng `STUDENT` đã được ĐÓNG DẤU KHÓA VÀNG, bao gồm Cổng Check-in `STUDENT` có trường lớp học, Header đồng bộ tên lớp, Ngăn kéo `Note` Thần Thánh chuẩn Bạch Kim Đế Gia, không gian `MY SPACE` đã giải tỏa trắng `MY COLOR`, và module `student-mystore-tabs.js` với hai mục `HANDMADE` và `DIGITAL` phản hồi 0ms.
+- Cấm tuyệt đối tự ý chỉnh sửa, tái cấu trúc hoặc thêm bớt bất kỳ chi tiết nào trong các khu vực `STUDENT` đã khóa vàng nếu không có lệnh chỉ định trực tiếp từng vị trí cụ thể từ Tổng chỉ huy.
