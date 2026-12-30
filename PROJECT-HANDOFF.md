@@ -1,9 +1,9 @@
 # HENRY-AI-STUDIO — Project Handoff
 
 ## Snapshot
-- Chốt theo `Build 30.12.09a`, ngày 30/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 30.12.10a`, ngày 30/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
-- Hai nguồn version cần đồng bộ: nhãn Cổng Chào/Banner Speaking trong `index.html`, ảnh/thiệp trong `qr-partner-card.js`, và query version của script QR.
+- Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
 
 ## Bản đồ kiến trúc

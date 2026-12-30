@@ -15,17 +15,18 @@
     { id: "encourage-student", title: "Gửi lời động viên cho học viên", done: false }
   ];
   var STYLE_ID = "parentJobMiniTabsStyles";
+  var activeMiniTab = "lesson";
 
   function addStyles() {
     if (document.getElementById(STYLE_ID)) return;
     var style = document.createElement("style");
     style.id = STYLE_ID;
     style.textContent = [
-      ".parent-job-mini-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}",
-      ".parent-job-mini-tab{min-height:64px;padding:12px;border:1.5px solid #00b14f;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#f0fdf4 100%);color:#047857;font-weight:900;box-shadow:0 6px 16px rgba(0,177,79,.12);cursor:pointer}",
-      ".parent-job-mini-tab[aria-selected=true]{border-color:#00b14f;background:linear-gradient(145deg,#fff 0%,#dcfce7 100%);box-shadow:0 0 0 2px rgba(0,177,79,.12),0 8px 20px rgba(0,177,79,.2)}",
+      ".parent-job-mini-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px;padding-top:12px;border-top:1px dashed rgba(0,177,79,.25)}",
+      ".parent-job-mini-tab{min-height:54px;padding:12px;border:1.5px solid #00b14f;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#f0fdf4 100%);color:#047857;font-weight:900;box-shadow:0 6px 16px rgba(0,177,79,.12);cursor:pointer;transition:all .16s cubic-bezier(.22,1,.36,1);touch-action:manipulation;-webkit-tap-highlight-color:transparent}",
+      ".parent-job-mini-tab[aria-selected=true],.parent-job-mini-tab.active{border-color:#00b14f;background:linear-gradient(145deg,#fff 0%,#dcfce7 100%);box-shadow:0 0 0 2px rgba(0,177,79,.12),0 8px 20px rgba(0,177,79,.2)}",
       ".parent-job-mini-tab[data-tab=mission]{border-color:#f59e0b;color:#c2410c;background:linear-gradient(145deg,#fff 0%,#fff7ed 100%)}",
-      ".parent-job-mini-tab[data-tab=mission][aria-selected=true]{border-color:#f97316;background:linear-gradient(145deg,#fff 0%,#ffedd5 100%);box-shadow:0 0 0 2px rgba(249,115,22,.12),0 8px 20px rgba(249,115,22,.18)}",
+      ".parent-job-mini-tab[data-tab=mission][aria-selected=true],.parent-job-mini-tab[data-tab=mission].active{border-color:#f97316;background:linear-gradient(145deg,#fff 0%,#ffedd5 100%);box-shadow:0 0 0 2px rgba(249,115,22,.12),0 8px 20px rgba(249,115,22,.18)}",
       ".parent-job-mini-pane{padding:14px;border:1px solid #a7f3d0;border-radius:18px;background:linear-gradient(155deg,#fff 0%,#f0fdf4 100%);box-shadow:0 8px 24px rgba(4,120,87,.09)}",
       ".parent-job-mini-pane[hidden]{display:none}",
       ".parent-job-mini-pane h3{margin:0 0 6px;color:#065f46;font-size:1.05rem}",
@@ -41,7 +42,7 @@
       ".parent-job-mini-row button{margin-left:auto;border:0;background:transparent;color:#b45309;font-weight:800;cursor:pointer}",
       ".parent-job-mini-row input{width:18px;min-height:18px;accent-color:#f97316}",
       ".parent-job-mini-mission.done .parent-job-mini-mission-title{text-decoration:line-through;color:#64748b}",
-      "@media(max-width:420px){.parent-job-mini-tabs{gap:8px}.parent-job-mini-tab{min-height:58px;padding:9px;font-size:.82rem}}"
+      "@media(max-width:420px){.parent-job-mini-tabs{gap:8px}.parent-job-mini-tab{min-height:54px;padding:9px;font-size:.82rem}}"
     ].join("");
     document.head.appendChild(style);
   }
@@ -149,23 +150,27 @@
 
     function activate(tab) {
       var lessonActive = tab === "lesson";
+      activeMiniTab = lessonActive ? "lesson" : "mission";
       lessonTab.setAttribute("aria-selected", String(lessonActive));
       missionTab.setAttribute("aria-selected", String(!lessonActive));
-      lessonPane.hidden = !lessonActive;
-      missionPane.hidden = lessonActive;
+      lessonTab.classList.toggle("active", lessonActive);
+      missionTab.classList.toggle("active", !lessonActive);
+      lessonPane.hidden = !lessonActive; lessonPane.classList.toggle("active", lessonActive);
+      missionPane.hidden = lessonActive; missionPane.classList.toggle("active", !lessonActive);
     }
+    lessonTab.addEventListener("pointerdown", function () { activate("lesson"); });
+    missionTab.addEventListener("pointerdown", function () { activate("mission"); });
     lessonTab.addEventListener("click", function () { activate("lesson"); });
     missionTab.addEventListener("click", function () { activate("mission"); });
-    activate("lesson");
+    activate(activeMiniTab);
     return { lessonPane: lessonPane, missionPane: missionPane };
   }
 
+  function renderDistributionRow(item) { return '<li class="parent-job-mini-row"><span>' + escapeHtml(item.title || "") + '<small>' + escapeHtml(item.recipientLabel || item.recipientType || "") + " · " + escapeHtml(item.createdAt ? new Date(item.createdAt).toLocaleString() : "") + "</small></span></li>"; }
+
   function renderDistributionHistory(list, rows) {
-    rows.innerHTML = list.length ? list.slice().reverse().map(function (item) {
-      return '<li class="parent-job-mini-row"><span>' + escapeHtml(item.title || "") +
-        '<small>' + escapeHtml(item.recipientLabel || item.recipientType || "") + " · " +
-        escapeHtml(item.createdAt ? new Date(item.createdAt).toLocaleString() : "") + "</small></span></li>";
-    }).join("") : '<li class="parent-job-mini-row"><span class="lang-vi">Chưa có gói nào được ghi nhận.</span><span class="lang-en">No packages recorded yet.</span></li>';
+    rows.innerHTML = list.length ? list.slice().reverse().map(renderDistributionRow).join("") :
+      '<li class="parent-job-mini-row"><span class="lang-vi">Chưa có gói nào được ghi nhận.</span><span class="lang-en">No packages recorded yet.</span></li>';
   }
 
   function setupLessons(pane) {
@@ -187,12 +192,14 @@
     catch (error) { setStatus(status, "Không đọc được nhật ký phân phối; dữ liệu hiện có được giữ nguyên."); }
     renderDistributionHistory(saved, history);
 
+    var initialLessons = DEFAULT_LESSONS.map(function (title) { return { title: title, source: "default" }; });
+    select._parentLessons = initialLessons; select.innerHTML = initialLessons.map(function (lesson, index) { return '<option value="' + index + '">' + escapeHtml(lesson.title) + "</option>"; }).join("");
     loadLessons().then(function (result) {
-      select.innerHTML = result.lessons.map(function (lesson, index) {
-        return '<option value="' + index + '">' + escapeHtml(lesson.title) + "</option>";
-      }).join("");
+      var selected = select._parentLessons[Number(select.value)];
+      select._parentLessons = result.lessons; select.innerHTML = result.lessons.map(function (lesson, index) { return '<option value="' + index + '">' + escapeHtml(lesson.title) + "</option>"; }).join("");
+      var selectedIndex = result.lessons.findIndex(function (lesson) { return selected && lesson.title === selected.title; });
+      if (selectedIndex >= 0) select.value = String(selectedIndex);
       result.warnings.forEach(function (warning) { setStatus(status, warning); });
-      select._parentLessons = result.lessons;
     }).catch(function () {
       setStatus(status, "Không thể tải danh sách học liệu.");
     });
@@ -217,15 +224,14 @@
         createdAt: new Date().toISOString(),
         deliveryStatus: "pending"
       };
-      try {
-        saved = readList(DISTRIBUTED_KEY, []);
-        saved.push(entry);
-        localStorage.setItem(DISTRIBUTED_KEY, JSON.stringify(saved));
-        renderDistributionHistory(saved, history);
-        setStatus(status, "Đã ghi yêu cầu phân phối vào nhật ký trên thiết bị này; chưa đồng bộ tới thiết bị khác.");
-      } catch (error) {
-        setStatus(status, "Không thể lưu yêu cầu phân phối trong localStorage.");
-      }
+      try { saved = readList(DISTRIBUTED_KEY, []); }
+      catch (error) { setStatus(status, "Không đọc được nhật ký phân phối trên thiết bị này."); return; }
+      saved.push(entry);
+      setStatus(status, "Đã ghi yêu cầu phân phối vào nhật ký trên thiết bị này; chưa đồng bộ tới thiết bị khác.");
+      try { localStorage.setItem(DISTRIBUTED_KEY, JSON.stringify(saved)); }
+      catch (error) { setStatus(status, "Không thể lưu yêu cầu phân phối trong localStorage."); return; }
+      if (history.querySelector(".lang-vi")) history.innerHTML = "";
+      history.insertAdjacentHTML("afterbegin", renderDistributionRow(entry));
     });
   }
 
@@ -239,21 +245,19 @@
       setStatus(status, "Không đọc được danh sách nhiệm vụ đã lưu; dữ liệu hiện có được giữ nguyên.");
     }
     function save() {
+      setStatus(status, "Đã cập nhật nhiệm vụ trên thiết bị này.");
       try {
         localStorage.setItem(MISSIONS_KEY, JSON.stringify(missions));
-        setStatus(status, "Đã lưu nhiệm vụ trên thiết bị này.");
         return true;
       } catch (error) {
         setStatus(status, "Không thể lưu nhiệm vụ trong localStorage.");
         return false;
       }
     }
+    function renderMissionRow(mission, index) { return '<li class="parent-job-mini-row parent-job-mini-mission' + (mission.done ? " done" : "") + '"><input type="checkbox" data-action="toggle" data-index="' + index + '"' + (mission.done ? " checked" : "") + ' aria-label="Hoàn thành nhiệm vụ"><span class="parent-job-mini-mission-title">' + escapeHtml(mission.title || "") + '</span><button type="button" data-action="delete" data-index="' + index + '"><span class="lang-vi">Xóa</span><span class="lang-en">Delete</span></button></li>'; }
     function render() {
       listNode.innerHTML = missions.map(function (mission, index) {
-        return '<li class="parent-job-mini-row parent-job-mini-mission' + (mission.done ? " done" : "") + '">' +
-          '<input type="checkbox" data-action="toggle" data-index="' + index + '"' + (mission.done ? " checked" : "") + ' aria-label="Hoàn thành nhiệm vụ">' +
-          '<span class="parent-job-mini-mission-title">' + escapeHtml(mission.title || "") + '</span>' +
-          '<button type="button" data-action="delete" data-index="' + index + '"><span class="lang-vi">Xóa</span><span class="lang-en">Delete</span></button></li>';
+        return renderMissionRow(mission, index);
       }).join("");
     }
     pane.querySelector('[data-role="mission-form"]').addEventListener("submit", function (event) {
@@ -262,10 +266,13 @@
       var title = input.value.trim();
       if (!title) return;
       missions.push({ id: "mission-" + Date.now(), title: title, done: false });
+      listNode.insertAdjacentHTML("beforeend", renderMissionRow(missions[missions.length - 1], missions.length - 1));
       if (save()) {
         input.value = "";
-        render();
-      } else missions.pop();
+      } else {
+        missions.pop();
+        if (listNode.lastElementChild) listNode.lastElementChild.remove();
+      }
     });
     listNode.addEventListener("change", function (event) {
       var target = event.target;
@@ -273,10 +280,12 @@
       var mission = missions[Number(target.dataset.index)];
       var previous = mission.done;
       mission.done = target.checked;
-      if (save()) render();
-      else {
+      var row = target.closest(".parent-job-mini-mission");
+      if (row) row.classList.toggle("done", mission.done);
+      if (!save()) {
         mission.done = previous;
-        render();
+        target.checked = previous;
+        if (row) row.classList.toggle("done", previous);
       }
     });
     listNode.addEventListener("click", function (event) {
@@ -284,8 +293,14 @@
       if (!target) return;
       var index = Number(target.dataset.index);
       var removed = missions.splice(index, 1)[0];
-      if (save()) render();
-      else missions.splice(index, 0, removed);
+      if (save()) {
+        target.closest(".parent-job-mini-mission").remove();
+        Array.prototype.forEach.call(listNode.querySelectorAll(".parent-job-mini-mission"), function (row, rowIndex) {
+          row.querySelectorAll("[data-index]").forEach(function (control) {
+            control.dataset.index = String(rowIndex);
+          });
+        });
+      } else missions.splice(index, 0, removed);
     });
     render();
   }
@@ -310,22 +325,20 @@
   }
 
   function scan() {
-    document.querySelectorAll("#parentJobPanel").forEach(function (panel) {
-      mount(panel);
-      var content = panel.querySelector("#parentJobContent");
-      var nav = panel.querySelector(".parent-job-mini-tabs");
-      if (content && nav && nav.hidden !== content.hidden) nav.hidden = content.hidden;
-    });
+    document.querySelectorAll("#parentJobPanel").forEach(mount);
   }
 
   function start() {
     scan();
-    new MutationObserver(scan).observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["hidden"]
-    });
+    new MutationObserver(function (mutations) { if (mutations.some(function (mutation) {
+      if (mutation.type === "attributes" && mutation.target.id === "parentJobContent") {
+        var nav = mutation.target.parentNode.querySelector(".parent-job-mini-tabs");
+        if (nav) nav.hidden = mutation.target.hidden;
+      }
+      return mutation.type === "childList" && Array.prototype.some.call(mutation.addedNodes, function (node) {
+        return node.nodeType === 1 && (node.id === "parentJobPanel" || (node.querySelector && node.querySelector("#parentJobPanel")));
+      });
+    })) scan(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   }
 
   if (document.body) start();
