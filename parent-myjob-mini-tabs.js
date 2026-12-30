@@ -11,11 +11,10 @@
     { id: "encourage-student", title: "Gửi lời động viên cho học viên", done: false }
   ];
   var missions = [];
+  let isInjecting = false;
   var activeTab = window.__henryParentJobSubTab === "mission" ? "mission" : "lesson";
-  try {
-    var savedTab = localStorage.getItem(SUBTAB_KEY);
-    if (!window.__henryParentJobSubTab && savedTab === "mission") activeTab = "mission";
-  } catch (error) { console.warn("Could not restore the MY JOB sub-tab.", error); }
+  try { var savedTab = localStorage.getItem(SUBTAB_KEY); if (!window.__henryParentJobSubTab && savedTab === "mission") activeTab = "mission"; }
+  catch (error) { console.warn("Could not restore the MY JOB sub-tab.", error); }
   window.__henryParentJobSubTab = activeTab;
   function status(panel, role, message) { var node = panel && panel.querySelector('[data-role="' + role + '"]'); if (node) node.textContent = message || ""; }
   function escapeHtml(value) {
@@ -42,21 +41,16 @@
     document.head.appendChild(style);
   }
   function activateTab(tab, persist) {
-    tab = tab === "mission" ? "mission" : "lesson";
-    activeTab = window.__henryParentJobSubTab = tab;
+    tab = activeTab = window.__henryParentJobSubTab = tab === "mission" ? "mission" : "lesson";
     var panel = document.getElementById("parentJobPanel");
-    if (panel) {
-      ["lesson", "mission"].forEach(function (name) {
-        var selected = name === tab;
-        var button = panel.querySelector('[data-tab="' + name + '"]'), pane = panel.querySelector("#parentJobMini" + (name === "lesson" ? "Lesson" : "Mission") + "Panel");
-        if (button) button.setAttribute("aria-selected", String(selected)); if (pane) pane.hidden = !selected;
-      });
-    }
-    if (persist) try { localStorage.setItem(SUBTAB_KEY, tab); }
-    catch (error) { status(panel, tab + "-status", "Không thể lưu lựa chọn tab trên thiết bị này."); }
+    if (panel) ["lesson", "mission"].forEach(function (name) {
+      var selected = name === tab, button = panel.querySelector('[data-tab="' + name + '"]');
+      var pane = panel.querySelector("#parentJobMini" + (name === "lesson" ? "Lesson" : "Mission") + "Panel");
+      if (button) button.setAttribute("aria-selected", String(selected)); if (pane) pane.hidden = !selected;
+    });
+    if (persist) try { localStorage.setItem(SUBTAB_KEY, tab); } catch (error) { status(panel, tab + "-status", "Không thể lưu lựa chọn tab trên thiết bị này."); }
   }
   window.__henrySwitchParentJobTab = function (tab) { activateTab(tab, true); };
-
   function addLessonEntries(data, source, output) {
     if (Array.isArray(data)) { data.forEach(function (item) { addLessonEntries(item, source, output); }); return; }
     if (!data || typeof data !== "object") return;
@@ -72,12 +66,14 @@
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var key = localStorage.key(i);
-        if (key && /(?:commander|shared|synced).*(?:lesson|course|package)|(?:lesson|course|package).*(?:commander|shared|synced)/i.test(key))
-          try { addLessonEntries(JSON.parse(localStorage.getItem(key)), "localStorage", lessons); } catch (error) { warnings.push("Không đọc được học liệu từ " + key + "."); }
+        if (key && /(?:commander|shared|synced).*(?:lesson|course|package)|(?:lesson|course|package).*(?:commander|shared|synced)/i.test(key)) try {
+          addLessonEntries(JSON.parse(localStorage.getItem(key)), "localStorage", lessons);
+        } catch (error) { warnings.push("Không đọc được học liệu từ " + key + "."); }
       }
     } catch (error) { warnings.push("Không thể đọc kho localStorage của học liệu."); }
-    if (window.HenryVault && typeof window.HenryVault.getAll === "function")
-      try { addLessonEntries(await window.HenryVault.getAll("lessons"), "HenryVault", lessons); } catch (error) { warnings.push("Không thể đọc kho bài học HenryVault."); }
+    if (window.HenryVault && typeof window.HenryVault.getAll === "function") try {
+      addLessonEntries(await window.HenryVault.getAll("lessons"), "HenryVault", lessons);
+    } catch (error) { warnings.push("Không thể đọc kho bài học HenryVault."); }
     var seen = Object.create(null);
     return {
       lessons: lessons.filter(function (lesson) { var key = lesson.title.trim().toLocaleLowerCase(); if (!key || seen[key]) return false; seen[key] = true; return true; }),
@@ -85,16 +81,16 @@
     };
   }
   function renderHistory(rows, list) {
-    rows.innerHTML = list.slice().reverse().map(function (item) { return '<li class="parent-job-mini-row"><span>' + escapeHtml(item.title || "") + "<small>" +
-      escapeHtml(item.recipientLabel || item.recipientType || "") + " · " + escapeHtml(item.createdAt ? new Date(item.createdAt).toLocaleString() : "") + "</small></span></li>"; }).join("") ||
-      '<li class="parent-job-mini-row"><span>Chưa có gói nào được ghi nhận.</span></li>';
+    rows.innerHTML = list.slice().reverse().map(function (item) {
+      return '<li class="parent-job-mini-row"><span>' + escapeHtml(item.title || "") + "<small>" + escapeHtml(item.recipientLabel || item.recipientType || "") +
+        " · " + escapeHtml(item.createdAt ? new Date(item.createdAt).toLocaleString() : "") + "</small></span></li>";
+    }).join("") || '<li class="parent-job-mini-row"><span>Chưa có gói nào được ghi nhận.</span></li>';
   }
   function setupLessons(panel) {
     var select = panel.querySelector('[data-role="lesson"]'), recipient = panel.querySelector('[data-role="recipient"]'), profile = {};
     try { profile = JSON.parse(localStorage.getItem("henry_profile") || "{}") || {}; }
     catch (error) { status(panel, "lesson-status", "Không đọc được hồ sơ trên thiết bị này."); }
-    var pairId = String(profile.pairId || "").trim();
-    if (pairId) recipient.options[0].textContent = "Học viên PAIR ID · " + pairId;
+    var pairId = String(profile.pairId || "").trim(); if (pairId) recipient.options[0].textContent = "Học viên PAIR ID · " + pairId;
     var saved = [];
     try { saved = readList(DISTRIBUTED_KEY, []); }
     catch (error) { status(panel, "lesson-status", "Không đọc được nhật ký phân phối; dữ liệu hiện có được giữ nguyên."); }
@@ -125,18 +121,13 @@
     if (!selected) { status(panel, "lesson-status", "Danh sách học liệu chưa sẵn sàng."); return; }
     if (recipient.value === "pair" && !pairId) { status(panel, "lesson-status", "Hồ sơ chưa có PAIR ID; hãy ghép cặp trước khi phân phối."); return; }
     var labels = { pair: "Học viên PAIR ID" + (pairId ? " · " + pairId : ""), elders: "Người Cao Tuổi / Ông Bà", family: "Người Thân / Bạn Bè" };
-    var entry = { id: "lesson-" + Date.now(), title: selected.title, recipientType: recipient.value, recipientLabel: labels[recipient.value],
-      pairId: recipient.value === "pair" ? pairId : "", createdAt: new Date().toISOString(), deliveryStatus: "pending" };
-    var saved;
-    try { saved = readList(DISTRIBUTED_KEY, []); }
-    catch (error) { status(panel, "lesson-status", "Không đọc được nhật ký phân phối trên thiết bị này."); return; }
+    var entry = { id: "lesson-" + Date.now(), title: selected.title, recipientType: recipient.value, recipientLabel: labels[recipient.value], pairId: recipient.value === "pair" ? pairId : "", createdAt: new Date().toISOString(), deliveryStatus: "pending" }, saved;
+    try { saved = readList(DISTRIBUTED_KEY, []); } catch (error) { status(panel, "lesson-status", "Không đọc được nhật ký phân phối trên thiết bị này."); return; }
     saved.push(entry);
-    try { localStorage.setItem(DISTRIBUTED_KEY, JSON.stringify(saved)); }
-    catch (error) { status(panel, "lesson-status", "Không thể lưu yêu cầu phân phối trong localStorage."); return; }
+    try { localStorage.setItem(DISTRIBUTED_KEY, JSON.stringify(saved)); } catch (error) { status(panel, "lesson-status", "Không thể lưu yêu cầu phân phối trong localStorage."); return; }
     status(panel, "lesson-status", "Đã ghi yêu cầu phân phối trên thiết bị này; chưa đồng bộ tới thiết bị khác.");
     renderHistory(panel.querySelector('[data-role="lesson-history"]'), saved);
   };
-
   function renderMissions(panel) {
     var list = panel.querySelector('[data-role="mission-list"]');
     list.innerHTML = missions.map(function (item, index) {
@@ -187,62 +178,71 @@
     if (saveMissions(panel)) renderMissions(panel);
     else missions.splice(index, 0, removed);
   };
-
   function mount(panel) {
-    var content = panel.querySelector("#parentJobContent");
-    var disclaimer = panel.querySelector("#parentJobDisclaimer");
-    if (!content || !disclaimer) return;
-    addStyles();
-    var nav = panel.querySelector(".parent-job-mini-tabs");
-    if (!nav) {
-      nav = document.createElement("div");
-      nav.className = "parent-job-mini-tabs";
-      nav.setAttribute("role", "tablist");
-      nav.setAttribute("aria-label", "MY JOB mini tabs");
-    }
-    if (!nav.querySelector('[data-tab="lesson"]') || !nav.querySelector('[data-tab="mission"]')) {
-      nav.innerHTML = '<button type="button" id="parentJobMiniLessonTab" class="parent-job-mini-tab" role="tab" data-tab="lesson" aria-controls="parentJobMiniLessonPanel" onclick="window.__henrySwitchParentJobTab(\'lesson\')">MY LESSON</button>' +
-        '<button type="button" id="parentJobMiniMissionTab" class="parent-job-mini-tab" role="tab" data-tab="mission" aria-controls="parentJobMiniMissionPanel" onclick="window.__henrySwitchParentJobTab(\'mission\')">MY MISSION</button>';
-    }
-    if (nav.parentNode !== disclaimer.parentNode || nav.previousElementSibling !== disclaimer) disclaimer.insertAdjacentElement("afterend", nav);
-    nav.hidden = content.hidden;
-    if (!content.querySelector("#parentJobMiniLessonPanel") || !content.querySelector("#parentJobMiniMissionPanel")) {
-      var original = Array.prototype.filter.call(content.childNodes, function (node) {
-        return !(node.nodeType === 1 && node.classList.contains("parent-job-mini-pane"));
-      });
-      content.textContent = "";
-      var lesson = document.createElement("section");
-      var mission = document.createElement("section");
-      lesson.id = "parentJobMiniLessonPanel";
-      mission.id = "parentJobMiniMissionPanel";
-      lesson.className = "parent-job-mini-pane";
-      mission.className = "parent-job-mini-pane parent-job-mini-mission";
-      lesson.setAttribute("role", "tabpanel");
-      mission.setAttribute("role", "tabpanel");
-      lesson.setAttribute("aria-labelledby", "parentJobMiniLessonTab");
-      mission.setAttribute("aria-labelledby", "parentJobMiniMissionTab");
-      original.forEach(function (node) { mission.appendChild(node); });
-      lesson.innerHTML = '<h3><span class="lang-vi">Kho Học Liệu Nhận Từ Tổng Hành Dinh</span><span class="lang-en">Lessons from Commander</span></h3>' +
-        '<p><span class="lang-vi">Chọn gói học liệu và đối tượng nhận.</span><span class="lang-en">Choose a lesson package and recipient.</span></p>' +
-        '<label for="parentJobLessonChoice"><span class="lang-vi">Gói học liệu</span><span class="lang-en">Lesson package</span></label>' +
-        '<select id="parentJobLessonChoice" data-role="lesson"></select><label for="parentJobRecipientChoice">Đối tượng nhận / Recipient</label>' +
-        '<select id="parentJobRecipientChoice" data-role="recipient"><option value="pair">Học viên PAIR ID</option><option value="elders">Người Cao Tuổi / Ông Bà</option><option value="family">Người Thân / Bạn Bè</option></select>' +
-        '<button class="parent-job-mini-action" type="button" onclick="window.__henryDistributeParentLesson()"><span class="lang-vi">Phân phối học liệu →</span><span class="lang-en">Distribute lesson →</span></button>' +
-        '<p class="parent-job-mini-status" data-role="lesson-status" role="status" aria-live="polite"></p><h3>Nhật ký học liệu đã lan tỏa / Distribution log</h3><ul class="parent-job-mini-history" data-role="lesson-history"></ul>';
-      mission.insertAdjacentHTML("beforeend", '<section><h3><span class="lang-vi">Bảng Vận Hành Sứ Mệnh Hằng Ngày</span><span class="lang-en">Daily Parent Mission Board</span></h3>' +
-        '<p><span class="lang-vi">Theo dõi các việc cần làm của Parent.</span><span class="lang-en">Track Parent tasks for today.</span></p>' +
-        '<label for="parentJobMissionInput">Nhiệm vụ mới / New mission</label><input id="parentJobMissionInput" type="text" data-role="mission-input" maxlength="180">' +
-        '<button type="button" class="parent-job-mini-action" onclick="window.__henryAddParentMission()">+ Thêm / Add</button>' +
-        '<p class="parent-job-mini-status" data-role="mission-status" role="status" aria-live="polite"></p><ul class="parent-job-mini-missions" data-role="mission-list"></ul></section>');
-      content.appendChild(lesson);
-      content.appendChild(mission);
-      setupLessons(panel);
-      setupMissions(panel);
-    }
-    activateTab(window.__henryParentJobSubTab || activeTab, false);
+    try {
+      if (!panel || panel.dataset.henryMyjobMounted === "1") return;
+      var content = panel.querySelector("#parentJobContent"), disclaimer = panel.querySelector("#parentJobDisclaimer");
+      if (!content || !disclaimer) return;
+      panel.dataset.henryMyjobMounted = "1";
+      addStyles();
+      var nav = panel.querySelector(".parent-job-mini-tabs");
+      if (!nav) {
+        nav = document.createElement("div"); nav.className = "parent-job-mini-tabs";
+        nav.setAttribute("role", "tablist"); nav.setAttribute("aria-label", "MY JOB mini tabs");
+      }
+      if (!nav.querySelector('[data-tab="lesson"]') || !nav.querySelector('[data-tab="mission"]')) {
+        nav.innerHTML = '<button type="button" id="parentJobMiniLessonTab" class="parent-job-mini-tab" role="tab" data-tab="lesson" aria-controls="parentJobMiniLessonPanel" onclick="window.__henrySwitchParentJobTab(\'lesson\')">MY LESSON</button>' +
+          '<button type="button" id="parentJobMiniMissionTab" class="parent-job-mini-tab" role="tab" data-tab="mission" aria-controls="parentJobMiniMissionPanel" onclick="window.__henrySwitchParentJobTab(\'mission\')">MY MISSION</button>';
+      }
+      if (nav.parentNode !== disclaimer.parentNode || nav.previousElementSibling !== disclaimer) disclaimer.insertAdjacentElement("afterend", nav);
+      nav.hidden = content.hidden;
+      if (!content.querySelector("#parentJobMiniLessonPanel") || !content.querySelector("#parentJobMiniMissionPanel")) {
+        var original = Array.prototype.filter.call(content.childNodes, function (node) { return !(node.nodeType === 1 && node.classList.contains("parent-job-mini-pane")); });
+        content.textContent = "";
+        var lesson = document.createElement("section"), mission = document.createElement("section");
+        lesson.id = "parentJobMiniLessonPanel"; mission.id = "parentJobMiniMissionPanel";
+        lesson.className = "parent-job-mini-pane"; mission.className = "parent-job-mini-pane parent-job-mini-mission";
+        lesson.setAttribute("role", "tabpanel"); mission.setAttribute("role", "tabpanel");
+        lesson.setAttribute("aria-labelledby", "parentJobMiniLessonTab"); mission.setAttribute("aria-labelledby", "parentJobMiniMissionTab");
+        original.forEach(function (node) { mission.appendChild(node); });
+        lesson.innerHTML = '<h3><span class="lang-vi">Kho Học Liệu Nhận Từ Tổng Hành Dinh</span><span class="lang-en">Lessons from Commander</span></h3>' +
+          '<p><span class="lang-vi">Chọn gói học liệu và đối tượng nhận.</span><span class="lang-en">Choose a lesson package and recipient.</span></p>' +
+          '<label for="parentJobLessonChoice"><span class="lang-vi">Gói học liệu</span><span class="lang-en">Lesson package</span></label>' +
+          '<select id="parentJobLessonChoice" data-role="lesson"></select><label for="parentJobRecipientChoice">Đối tượng nhận / Recipient</label>' +
+          '<select id="parentJobRecipientChoice" data-role="recipient"><option value="pair">Học viên PAIR ID</option><option value="elders">Người Cao Tuổi / Ông Bà</option><option value="family">Người Thân / Bạn Bè</option></select>' +
+          '<button class="parent-job-mini-action" type="button" onclick="window.__henryDistributeParentLesson()"><span class="lang-vi">Phân phối học liệu →</span><span class="lang-en">Distribute lesson →</span></button>' +
+          '<p class="parent-job-mini-status" data-role="lesson-status" role="status" aria-live="polite"></p><h3>Nhật ký học liệu đã lan tỏa / Distribution log</h3><ul class="parent-job-mini-history" data-role="lesson-history"></ul>';
+        mission.insertAdjacentHTML("beforeend", '<section><h3><span class="lang-vi">Bảng Vận Hành Sứ Mệnh Hằng Ngày</span><span class="lang-en">Daily Parent Mission Board</span></h3>' +
+          '<p><span class="lang-vi">Theo dõi các việc cần làm của Parent.</span><span class="lang-en">Track Parent tasks for today.</span></p>' +
+          '<label for="parentJobMissionInput">Nhiệm vụ mới / New mission</label><input id="parentJobMissionInput" type="text" data-role="mission-input" maxlength="180">' +
+          '<button type="button" class="parent-job-mini-action" onclick="window.__henryAddParentMission()">+ Thêm / Add</button>' +
+          '<p class="parent-job-mini-status" data-role="mission-status" role="status" aria-live="polite"></p><ul class="parent-job-mini-missions" data-role="mission-list"></ul></section>');
+        content.appendChild(lesson); content.appendChild(mission);
+        setupLessons(panel); setupMissions(panel);
+      }
+      activateTab(window.__henryParentJobSubTab || activeTab, false);
+    } catch (err) { console.error(err); }
   }
-  function scan() { document.querySelectorAll("#parentJobPanel").forEach(mount); }
-  function start() { scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "style", "class"] }); }
-  if (document.body) start();
-  else document.addEventListener("DOMContentLoaded", start, { once: true });
+  function scan() {
+    if (isInjecting) return;
+    try {
+      isInjecting = true;
+      var panel = document.getElementById("parentJobPanel");
+      if (panel && panel.dataset.henryMyjobMounted !== "1") mount(panel);
+    } catch (err) { console.error(err); }
+    finally { isInjecting = false; }
+  }
+  function start() {
+    try {
+      scan();
+      new MutationObserver(function () {
+        if (isInjecting) return;
+        try { scan(); } catch (err) { console.error(err); }
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "style", "class"] });
+    } catch (err) { console.error(err); }
+  }
+  try {
+    if (document.body) start();
+    else document.addEventListener("DOMContentLoaded", start, { once: true });
+  } catch (err) { console.error(err); }
 })();
