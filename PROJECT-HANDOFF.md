@@ -1,7 +1,8 @@
 # HENRY-AI-STUDIO — Project Handoff
 
 ## Snapshot
-- Chốt theo `Build 30.12.08c`, ngày 30/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 30.12.09a`, ngày 30/12/2026; nhánh triển khai `main`.
+- Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Hai nguồn version cần đồng bộ: nhãn Cổng Chào/Banner Speaking trong `index.html`, ảnh/thiệp trong `qr-partner-card.js`, và query version của script QR.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
 
@@ -24,6 +25,10 @@
 - Được gọi từ logo EDU TECH trên Cổng Chào.
 - URL QR cố định là `https://chautuongbc8-star.github.io/HENRY-AI-STUDIO/` (Student); không kèm `?mode=commander`.
 - Tạo thiệp PNG nguyên bản; chia sẻ `File` kiểu `image/png`, hoặc tải PNG khi Web Share không hỗ trợ.
+
+### `parent-myjob-mini-tabs.js` — module Parent MY JOB
+- Cung cấp hai Mini Tab MY LESSON và MY MISSION; giữ nguyên disclaimer và danh sách `#parentJobResources`.
+- Bài học và nhiệm vụ lưu theo khóa localStorage riêng; việc phân phối được ghi thành nhật ký trên thiết bị hiện tại.
 
 ## Tuyên ngôn mặc định — văn bản nguyên bản
 
