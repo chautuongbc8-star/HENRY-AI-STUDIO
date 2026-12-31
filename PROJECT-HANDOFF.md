@@ -7,7 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.15g`, ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.16a` lúc 15:10 ngày 31/12/2026; nhánh triển khai `main`.
+- Bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -175,3 +176,7 @@
 ## Build 31.12.15g - Draggable floating Note button
 - Add `draggable-note-fab.js` with direct Pointer Event listeners on `#henryNoteFab`, 8px viewport clamping, persisted coordinates, and resize reclamping; use no observer and leave the button HTML unchanged.
 - Synchronize the welcome, Speaking, QR, dock guard, Commander theme, triad, and module cache Build versions to `31.12.15g`.
+
+## Build 31.12.16a - Clean active-module handoff
+- Synchronize active module Build/cache versions and remove stale or missing script references; retain sealed Student/Parent modules.
+- Chốt snapshot lúc 15:10 ngày 31/12/2026; bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.

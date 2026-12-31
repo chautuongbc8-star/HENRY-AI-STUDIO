@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var BUILD_ID = "31.12.15g";
+  var BUILD_ID = "31.12.16a";
   var powers = {
     update: {
       label: "UPDATE",
