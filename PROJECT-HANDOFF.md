@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 30.12.12b`, ngày 30/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.07a`, ngày 31/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -86,4 +86,4 @@
 ## Build 31.12.07a - Dock visibility guard
 - Added `dock-visibility-guard.js` to hide the dock over the Check-in gate and in Commander mode, then restore safe content spacing after Student check-in.
 - Loaded the module from `index.html` with `?v=31.12.07a`.
-- Existing Student-facing Build labels were left unchanged under the approved scope; no Student label/UI edits were made.
+- Current live UI Build: `31.12.07a` (Check-in, Student, Commander).
