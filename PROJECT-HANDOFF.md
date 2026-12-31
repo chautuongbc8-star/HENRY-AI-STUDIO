@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.19b` lúc 19:49 ngày 31/12/2026; nhánh triển khai `main`.
-- Build `31.12.19b` thêm cockpit Mobile Master Key chỉ trong Commander trên viewport di động; giữ nguyên giao diện PC và Student đã khóa vàng.
+- Chốt theo `Build 31.12.20b` lúc 20:15 ngày 31/12/2026; nhánh triển khai `main`.
+- Build `31.12.20b` tinh chỉnh Commander Key theo tone Welcome Gate; nút `Note` và giao diện PC/Student được bảo toàn.
 - Live Pulse đọc HenryVault/localStorage; Role Switch chỉ lưu preview trong session, không điều hướng hoặc sửa hồ sơ Student/Parent.
 - Bước tiếp theo: kiểm định thực tế trên điện thoại sau khi phát hành; các giao diện Student/Parent khóa vàng tiếp tục được bảo toàn.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
@@ -191,3 +191,8 @@
 - Add `mobile-master-key.js` as a mobile-only Commander cockpit with Live Pulse, session-only role preview, QR actions, Vault backup, and the existing PIN-gated command panel.
 - Keep the cockpit inert outside `?mode=commander` and remove it above 768px; do not alter the sealed Student portal or PC layout.
 - Synchronize the main, welcome, Speaking, QR, and active footer-script cache versions to `31.12.19b`.
+
+## Build 31.12.20b - Commander Key Welcome Gate visual refresh
+- Refine the isolated mobile Commander cockpit with the platinum-white/gold/emerald Welcome Gate treatment, three-column Live Pulse, one-row role pills, and three compact power actions.
+- Keep the cockpit card clear of the lower floating Note control; do not select, hide, restyle, move, or bind handlers to `#noteFab`.
+- Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20b`.
