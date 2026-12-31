@@ -13,6 +13,7 @@
     "henry-live-class.html": ["Live Class", "Lớp học trực tuyến"]
   };
   var originalAttributes = new WeakMap();
+  var originalStyles = new WeakMap();
 
   function installStyles() {
     if (document.getElementById("commander-platinum-theme-styles")) return;
@@ -30,17 +31,58 @@
       "body.henry-commander-platinum .sidebar .nav-name{overflow:visible;text-overflow:clip;white-space:normal;line-height:1.25}",
       "body.henry-commander-platinum .sidebar .side-footer{border:1px solid #F5B324;border-radius:10px;padding:10px;color:#F5B324}",
       "body.henry-commander-platinum .sidebar .brand-caption{color:#F5B324}",
-      "body.henry-commander-platinum .sidebar .brand{position:relative}",
       "body.henry-commander-platinum .sidebar .commander-return{border-color:#F97316;color:#fff;background:#F9731620}",
       "body.henry-commander-platinum .sidebar .commander-return .line-icon{color:#F97316}",
-      "body.henry-commander-platinum .henry-commander-badge{position:absolute;top:0;right:0;padding:3px 7px;border:1px solid #F5B324;border-radius:999px;background:#F97316;color:#fff;font-size:9px;font-weight:850;line-height:1.2}",
+      "body.henry-commander-platinum .app,body.henry-commander-platinum .workspace,body.henry-commander-platinum .content{background:#F8FAFC!important}",
+      "body.henry-commander-platinum .topbar{background:linear-gradient(135deg,#00B14F 0%,#059669 100%)!important;border-bottom:1px solid #F5B324!important;color:#fff;padding:0 12px!important}",
+      "body.henry-commander-platinum .topbar .breadcrumb,body.henry-commander-platinum .topbar .breadcrumb strong{color:#fff}",
+      "body.henry-commander-platinum .hero-luxury{border:1px solid #F5B324!important;background:linear-gradient(135deg,#00B14F 0%,#059669 100%)!important;box-shadow:0 18px 38px rgba(0,90,54,.18)}",
+      "body.henry-commander-platinum .hero-luxury::after{background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 58%)!important}",
+      "body.henry-commander-platinum .hero-luxury h1,body.henry-commander-platinum .hero-luxury-copy{color:#fff!important}",
+      "body.henry-commander-platinum .hero-luxury-badge{border-color:rgba(245,179,36,.65)!important;background:rgba(255,255,255,.14)!important;color:#fff!important}",
+      "body.henry-commander-platinum .hero-luxury-badge::before{background:#F5B324!important;box-shadow:0 0 0 3px rgba(245,179,36,.22)!important}",
+      "body.henry-commander-platinum .hero-luxury-stat{border:1px solid rgba(245,179,36,.45)!important;background:rgba(255,255,255,.14)!important}",
+      "body.henry-commander-platinum .hero-luxury-stat b{color:#F5B324!important}",
+      "body.henry-commander-platinum .hero-luxury-stat span{color:#fff!important}",
       "body.henry-commander-platinum #bespokeMode{border-color:#F97316!important;box-shadow:0 0 0 2px #F9731630}",
-      "body.henry-commander-platinum .topbar-tools{gap:12px}",
-      "body.henry-commander-platinum #elevenLabsPill{flex:0 0 auto;min-width:max-content;margin-left:6px;border-color:#F5B324}",
-      "body.henry-commander-platinum #bespokePreviewBtn{flex:0 0 auto;margin-right:4px}",
-      "@media(max-width:768px){body.henry-commander-platinum .app{display:block!important;grid-template-columns:minmax(0,1fr)!important}body.henry-commander-platinum .sidebar{width:100%;min-width:0;max-width:none;border-right:0;border-bottom:2px solid #F5B324}body.henry-commander-platinum .sidebar .nav-name{white-space:nowrap}}"
+      "body.henry-commander-platinum .topbar-tools{flex:0 0 auto;min-width:max-content;gap:8px}",
+      "body.henry-commander-platinum .bespoke-controls{gap:8px}",
+      "body.henry-commander-platinum #elevenLabsPill{flex:0 0 auto;min-width:max-content;margin-left:0;border-color:#F5B324;padding:0 6px}",
+      "body.henry-commander-platinum .topbar .henry-language-toggle{flex:0 0 auto;padding:0 6px!important;white-space:nowrap}",
+      "body.henry-commander-platinum #bespokeModulesBtn,body.henry-commander-platinum #bespokeCopyShare,body.henry-commander-platinum #bespokePreviewBtn{flex:0 0 auto;padding-left:7px!important;padding-right:7px!important;font-size:11.5px!important;white-space:nowrap}",
+      "@media(max-width:768px){body.henry-commander-platinum .app{display:block!important;grid-template-columns:minmax(0,1fr)!important}body.henry-commander-platinum .sidebar{width:100%;min-width:0;max-width:none;border-right:0;border-bottom:2px solid #F5B324}body.henry-commander-platinum .sidebar .nav-name{white-space:nowrap}body.henry-commander-platinum .topbar-tools{flex:0 1 auto;min-width:0;max-width:calc(100vw - 80px);overflow-x:auto;scrollbar-width:thin}}"
     ].join("\n");
     document.head.appendChild(style);
+  }
+
+  function setStyle(element, property, value) {
+    var saved = originalStyles.get(element);
+    if (!saved) {
+      saved = {};
+      originalStyles.set(element, saved);
+    }
+    if (!Object.prototype.hasOwnProperty.call(saved, property)) {
+      saved[property] = {
+        value: element.style.getPropertyValue(property),
+        priority: element.style.getPropertyPriority(property)
+      };
+    }
+    if (element.style.getPropertyValue(property) !== value ||
+        element.style.getPropertyPriority(property) !== "important") {
+      element.style.setProperty(property, value, "important");
+    }
+  }
+
+  function restoreCommanderStyles() {
+    document.querySelectorAll(".topbar #bespokeMode").forEach(function (element) {
+      var saved = originalStyles.get(element);
+      if (!saved) return;
+      Object.keys(saved).forEach(function (property) {
+        if (saved[property].value) element.style.setProperty(property, saved[property].value, saved[property].priority);
+        else element.style.removeProperty(property);
+      });
+      originalStyles.delete(element);
+    });
   }
 
   function rememberText(element) {
@@ -84,22 +126,22 @@
     body.classList.toggle("henry-commander-platinum", isCommander);
     if (!isCommander) {
       restoreSidebar();
-      var oldBadge = document.querySelector(".henry-commander-badge");
-      if (oldBadge) oldBadge.remove();
+      restoreCommanderStyles();
       return;
     }
 
     installStyles();
+    var modeSelect = document.querySelector(".topbar #bespokeMode");
+    if (modeSelect) {
+      setStyle(modeSelect, "width", "120px");
+      setStyle(modeSelect, "min-width", "120px");
+      setStyle(modeSelect, "max-width", "120px");
+      setStyle(modeSelect, "flex", "0 0 120px");
+      setStyle(modeSelect, "padding", "0 7px");
+      setStyle(modeSelect, "font-size", "12px");
+    }
     var sidebar = document.querySelector(".sidebar");
     if (!sidebar) return;
-    var badge = sidebar.querySelector(".henry-commander-badge");
-    var brand = sidebar.querySelector(".brand");
-    if (!badge && brand) {
-      badge = document.createElement("span");
-      badge.className = "henry-commander-badge";
-      badge.textContent = "Commander";
-      brand.appendChild(badge);
-    }
 
     var english = (document.documentElement.lang || "vi").toLowerCase().indexOf("en") === 0;
     var headings = sidebar.querySelectorAll(".nav-label");
