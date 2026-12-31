@@ -42,6 +42,7 @@
       "body.henry-commander-platinum .hero-luxury{border:1px solid #F5B324!important;background:linear-gradient(135deg,#00B14F 0%,#059669 100%)!important;box-shadow:0 18px 38px rgba(0,90,54,.18)}",
       "body.henry-commander-platinum .hero-luxury::after{background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 58%)!important}",
       "body.henry-commander-platinum .hero-luxury h1,body.henry-commander-platinum .hero-luxury-copy{color:#fff!important}",
+      "body.henry-commander-platinum section.member-stories-card,body.henry-commander-platinum section[aria-labelledby=\"directInputTitle\"]{display:none!important}",
       "body.henry-commander-platinum .hero-luxury-badge{border-color:rgba(245,179,36,.65)!important;background:rgba(255,255,255,.14)!important;color:#fff!important}",
       "body.henry-commander-platinum .hero-luxury-badge::before{background:#F5B324!important;box-shadow:0 0 0 3px rgba(245,179,36,.22)!important}",
       "body.henry-commander-platinum .hero-luxury-stat{border:1px solid rgba(245,179,36,.45)!important;background:rgba(255,255,255,.14)!important}",
