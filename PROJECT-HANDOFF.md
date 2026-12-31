@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.20e`; nhánh triển khai `main`.
-- Build `31.12.20e` thay ngăn kéo bằng trạm Commander toàn màn hình trên di động, gồm 4 trụ cột và menu chức năng; Note và giao diện PC/Student được bảo toàn.
+- Chốt theo `Build 31.12.21a`; nhánh triển khai `main`.
+- Build `31.12.21a` trang trí lại Commander Key thành ba thẻ liền mạch, bỏ popup trung gian và giữ khoảng đệm dưới cho nút Note.
 - Live Pulse đọc HenryVault/localStorage; Role Switch chỉ lưu preview trong session, không điều hướng hoặc sửa hồ sơ Student/Parent.
 - Bước tiếp theo: kiểm định thực tế trên điện thoại sau khi phát hành; các giao diện Student/Parent khóa vàng tiếp tục được bảo toàn.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
@@ -212,3 +212,8 @@
 - Add four large pillar menus for Pulse/role preview, QR Pass export history, Vault actions, and the existing PIN-gated simulated command triad.
 - Keep QR export history local and limited to action type and timestamp; do not store names or activation codes.
 - Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20e`.
+
+## Build 31.12.21a - Commander Key direct-action layout
+- Replace the numbered pillar/menu layout with three vertically arranged cards for identity, Live Pulse/role preview, and direct Commander actions.
+- Use Welcome Gate platinum/emerald styling, a two-button Vault/command row, and 100px bottom spacing without touching the Note controls.
+- Remove intermediate Commander Key popups and synchronize build labels plus active footer-script cache versions to `31.12.21a`.
