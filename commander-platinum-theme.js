@@ -68,7 +68,7 @@
     if (document.getElementById("commander-platinum-theme-styles")) return;
     var style = document.createElement("style");
     style.id = "commander-platinum-theme-styles";
-    style.setAttribute("data-build-id", "31.12.15b");
+    style.setAttribute("data-build-id", "31.12.15c");
     style.textContent = [
       "body.henry-commander-platinum .app{grid-template-columns:256px minmax(0,1fr)!important}",
       "body.henry-commander-platinum .sidebar{box-sizing:border-box;width:256px;min-width:256px;max-width:256px;border-right:1px solid #E2E8F0;background:#FFFFFF!important;color:#1E293B;box-shadow:2px 0 12px rgba(0,177,79,.04)}",
