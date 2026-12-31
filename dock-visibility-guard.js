@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  window.HENRY_BUILD_ID = 'Build 31.12.08b';
+  window.HENRY_BUILD_ID = 'Build 31.12.09a';
   var BUILD_ID = window.HENRY_BUILD_ID.replace(/^Build\s+/, "");
   var savedStyles = new WeakMap();
   var paddingTargets = [];
@@ -78,7 +78,8 @@
       "html.henry-hide-dock #client-mobile-dock, html.henry-hide-dock #client-mobile-dock#client-mobile-dock, html.henry-hide-dock .mobile-order-dock { display:none!important; visibility:hidden!important; opacity:0!important; pointer-events:none!important; }",
       "html.henry-checkin-active.henry-checkin-active .sidebar { display:none!important; }",
       "html.henry-checkin-active.henry-checkin-active .app { grid-template-columns:minmax(0,1fr)!important; }",
-      "html.henry-checkin-active.henry-checkin-active .workspace { grid-column:1/-1!important; }"
+      "html.henry-checkin-active.henry-checkin-active .workspace { grid-column:1/-1!important; }",
+      "@media (min-width:768px) { html.henry-checkin-active .order-ready-card { margin-top:0!important; } html.henry-checkin-active .order-ready-card.henry-welcome-card .order-ready-body { padding-top:0!important; } html.henry-checkin-active .order-ready-card.henry-welcome-card .order-ready-form { margin-top:8px!important; padding-top:8px!important; } }"
     ].join("\n");
     var style = document.getElementById("henry-dock-guard-css");
     if (!style) {
@@ -129,13 +130,27 @@
     });
     var preview = body.classList.contains("bespoke-preview") ||
       isVisible(document.getElementById("exitPreviewBtn"));
-    var isCommander = commanderUrl && !preview;
+    var topbar = document.querySelector(".topbar");
+    var commanderModeSelect = document.getElementById("bespokeMode");
+    var commanderTopbar = isVisible(topbar) &&
+      (isVisible(document.querySelector(".topbar .bespoke-preview-btn")) ||
+        (commanderModeSelect && isVisible(commanderModeSelect) &&
+          String(commanderModeSelect.value).toLowerCase() === "commander"));
+    var sidebar = document.querySelector(".sidebar");
+    var commanderSidebar = isVisible(sidebar) &&
+      String(sidebar.textContent || "").indexOf("Digital Resource Vault") !== -1;
+    var isCommander = !preview && (commanderUrl || commanderTopbar || commanderSidebar);
     var isGated = body.classList.contains("henry-welcome-gated") ||
       isVisible(document.getElementById("orderUnlockForm")) ||
       isVisible(document.querySelector(".order-ready-card"));
     var root = document.documentElement;
     root.classList.toggle("henry-hide-dock", isCommander || isGated);
     root.classList.toggle("henry-checkin-active", isGated && !isCommander);
+    var dock = document.getElementById("henryIronLawBottomDock");
+    if (dock) {
+      if (isCommander || isGated) dock.style.setProperty("display", "none", "important");
+      else dock.style.removeProperty("display");
+    }
 
     var content = document.querySelector(".content");
     var app = document.querySelector(".app");

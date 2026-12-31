@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.08b`, ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.09a`, ngày 31/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -92,3 +92,8 @@
 - Target the actual `#henryIronLawBottomDock` and hide it for Check-in and Commander states.
 - Detect `mode=commander` anywhere in the query string (case-insensitive), except in Student Preview; restore `96px` content spacing when the gate is dismissed.
 - Bump the guard script cache query and synchronized UI Build labels to `Build 31.12.08b`.
+
+## Build 31.12.09a - Desktop Check-in and Commander dock guard
+- Detect Commander mode from the URL or visible Commander controls/sidebar, excluding Student Preview.
+- Force-hide `#henryIronLawBottomDock` with inline important display while Commander or Check-in is active.
+- Tighten desktop Check-in card spacing so the `#orderReadyLaunch` action fits more comfortably in the viewport.
