@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  window.HENRY_BUILD_ID = 'Build 31.12.09a';
+  window.HENRY_BUILD_ID = 'Build 31.12.09b';
   var BUILD_ID = window.HENRY_BUILD_ID.replace(/^Build\s+/, "");
   var savedStyles = new WeakMap();
   var paddingTargets = [];
@@ -79,7 +79,7 @@
       "html.henry-checkin-active.henry-checkin-active .sidebar { display:none!important; }",
       "html.henry-checkin-active.henry-checkin-active .app { grid-template-columns:minmax(0,1fr)!important; }",
       "html.henry-checkin-active.henry-checkin-active .workspace { grid-column:1/-1!important; }",
-      "@media (min-width:768px) { html.henry-checkin-active .order-ready-card { margin-top:0!important; } html.henry-checkin-active .order-ready-card.henry-welcome-card .order-ready-body { padding-top:0!important; } html.henry-checkin-active .order-ready-card.henry-welcome-card .order-ready-form { margin-top:8px!important; padding-top:8px!important; } }"
+      "@media (min-width:768px) { html.henry-checkin-active .order-ready-card { margin-top:0!important; } html.henry-checkin-active .order-ready-card.henry-welcome-card .henry-welcome-brand { padding:14px 22px!important; } html.henry-checkin-active .order-ready-card.henry-welcome-card .order-ready-body { padding-top:0!important; } html.henry-checkin-active .order-ready-card.henry-welcome-card .order-ready-form { margin-top:8px!important; padding-top:8px!important; } html.henry-checkin-active #orderUnlockForm .order-field { margin-bottom:10px!important; } html.henry-checkin-active #orderUnlockForm .order-input { height:44px!important; min-height:44px!important; } }"
     ].join("\n");
     var style = document.getElementById("henry-dock-guard-css");
     if (!style) {
@@ -122,26 +122,19 @@
     if (!body) return;
     syncBuildLabels();
 
-    var params = new URLSearchParams(window.location.search);
-    var commanderUrl = false;
-    params.forEach(function (value, key) {
-      if (String(key).toLowerCase() === "mode" &&
-          String(value).toLowerCase() === "commander") commanderUrl = true;
-    });
+    var commanderUrl = new URLSearchParams(window.location.search).get("mode") === "commander";
     var preview = body.classList.contains("bespoke-preview") ||
       isVisible(document.getElementById("exitPreviewBtn"));
-    var topbar = document.querySelector(".topbar");
-    var commanderModeSelect = document.getElementById("bespokeMode");
-    var commanderTopbar = isVisible(topbar) &&
-      (isVisible(document.querySelector(".topbar .bespoke-preview-btn")) ||
-        (commanderModeSelect && isVisible(commanderModeSelect) &&
-          String(commanderModeSelect.value).toLowerCase() === "commander"));
-    var sidebar = document.querySelector(".sidebar");
-    var commanderSidebar = isVisible(sidebar) &&
-      String(sidebar.textContent || "").indexOf("Digital Resource Vault") !== -1;
-    var isCommander = !preview && (commanderUrl || commanderTopbar || commanderSidebar);
+    var checkinForm = document.getElementById("orderUnlockForm");
+    var checkinFormVisible = Boolean(checkinForm && !checkinForm.hidden &&
+      checkinForm.offsetParent !== null);
+    var commanderPreviewButton = document.querySelector(".topbar .bespoke-preview-btn");
+    var commanderTopbar = Boolean(commanderPreviewButton &&
+      commanderPreviewButton.offsetParent !== null);
+    var isCommander = !checkinFormVisible && !preview && (commanderUrl || commanderTopbar);
     var isGated = body.classList.contains("henry-welcome-gated") ||
-      isVisible(document.getElementById("orderUnlockForm")) ||
+      body.classList.contains("henry-welcome-gate-active") ||
+      checkinFormVisible ||
       isVisible(document.querySelector(".order-ready-card"));
     var root = document.documentElement;
     root.classList.toggle("henry-hide-dock", isCommander || isGated);
