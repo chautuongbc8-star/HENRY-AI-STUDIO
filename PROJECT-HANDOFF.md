@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.20d` lúc 20:28 ngày 31/12/2026; nhánh triển khai `main`.
-- Build `31.12.20d` đưa Commander Key sang nút nổi và ngăn kéo trượt; nút `Note` cùng giao diện PC/Student được bảo toàn.
+- Chốt theo `Build 31.12.20e`; nhánh triển khai `main`.
+- Build `31.12.20e` thay ngăn kéo bằng trạm Commander toàn màn hình trên di động, gồm 4 trụ cột và menu chức năng; Note và giao diện PC/Student được bảo toàn.
 - Live Pulse đọc HenryVault/localStorage; Role Switch chỉ lưu preview trong session, không điều hướng hoặc sửa hồ sơ Student/Parent.
 - Bước tiếp theo: kiểm định thực tế trên điện thoại sau khi phát hành; các giao diện Student/Parent khóa vàng tiếp tục được bảo toàn.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
@@ -206,3 +206,9 @@
 - Replace the always-visible card with a bottom-left Commander trigger and an animated, dismissible slide-up drawer.
 - Show the mobile trigger only in Commander mode or after Admin PIN unlock; keep it beneath the Note controls in stacking order and keep it absent on PC and Student/check-in routes.
 - Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20d`.
+
+## Build 31.12.20e - Standalone mobile Commander station
+- Replace the floating trigger/drawer with a full-screen mobile-only station for Commander sessions, leaving the Note control untouched and restoring the original PC interface on wider screens.
+- Add four large pillar menus for Pulse/role preview, QR Pass export history, Vault actions, and the existing PIN-gated simulated command triad.
+- Keep QR export history local and limited to action type and timestamp; do not store names or activation codes.
+- Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20e`.
