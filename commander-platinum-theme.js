@@ -14,6 +14,55 @@
   };
   var originalAttributes = new WeakMap();
   var originalStyles = new WeakMap();
+  var roleOptionValues = null;
+
+  function normalizeRoleSelector() {
+    var select = document.getElementById("bespokeMode");
+    if (!select) return;
+
+    if (!roleOptionValues) {
+      var sourceOptions = Array.prototype.slice.call(select.options);
+      var studentOption = select.options[1];
+      var schoolOption = sourceOptions.find(function (option) { return option.textContent.trim() === "School Partner"; });
+      var investorOption = sourceOptions.find(function (option) { return option.textContent.trim() === "Investor Showcase"; });
+      if (!studentOption || !schoolOption || !investorOption) return;
+      roleOptionValues = {
+        student: studentOption.value,
+        studentLevels: sourceOptions.filter(function (option) { return /^Student\s/.test(option.textContent.trim()); }).map(function (option) { return option.value; }),
+        school: schoolOption.value,
+        investor: investorOption.value
+      };
+    }
+
+    var options = [
+      ["commander", "Commander"],
+      [roleOptionValues.student, "Student"],
+      ["parent", "Parent"],
+      [roleOptionValues.school, "Partner"],
+      [roleOptionValues.investor, "Investor"]
+    ];
+    var currentValue = select.value;
+    var selectedValue = roleOptionValues.studentLevels.indexOf(currentValue) !== -1
+      ? roleOptionValues.student
+      : currentValue;
+    var alreadyNormalized = select.options.length === options.length &&
+      options.every(function (option, index) {
+        return select.options[index].value === option[0] &&
+          select.options[index].textContent === option[1];
+      });
+    if (alreadyNormalized) return;
+
+    while (select.firstChild) select.removeChild(select.firstChild);
+    options.forEach(function (option) {
+      var element = document.createElement("option");
+      element.value = option[0];
+      element.textContent = option[1];
+      select.appendChild(element);
+    });
+    select.value = options.some(function (option) { return option[0] === selectedValue; })
+      ? selectedValue
+      : "commander";
+  }
 
   function installStyles() {
     if (document.getElementById("commander-platinum-theme-styles")) return;
@@ -131,6 +180,7 @@
   function sync() {
     var body = document.body;
     if (!body) return;
+    normalizeRoleSelector();
     var isCommander = window.henryCommanderActive === true;
     body.classList.toggle("henry-commander-platinum", isCommander);
     if (!isCommander) {

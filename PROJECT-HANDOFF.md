@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.12g`, ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.15a`, ngày 31/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -148,3 +148,7 @@
 ## Build 31.12.12g - Calibrate Commander Overview Hero
 - Refine the Overview Hero Banner and its three feature cards for desktop and mobile in Commander mode only; preserve the original HTML and Student UI.
 - Synchronize the main Build ID, QR card, dock guard, and Commander theme cache versions to `31.12.12g`.
+
+## Build 31.12.15a - Consolidate Commander role selector
+- Normalize the Commander Topbar role selector to Commander, Student, Parent, Partner, and Investor; Student retains the original A0–A1 preset value and Parent inherits that preset.
+- Synchronize main, welcome, Speaking, QR, dock guard, and Commander theme Build/cache versions to `31.12.15a`; preserve the Student portal UI.
