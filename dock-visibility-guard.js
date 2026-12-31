@@ -1,10 +1,10 @@
 (function () {
   "use strict";
 
-  var BUILD_ID = "31.12.07a";
+  window.HENRY_BUILD_ID = 'Build 31.12.08a';
+  var BUILD_ID = window.HENRY_BUILD_ID.replace(/^Build\s+/, "");
   var savedStyles = new WeakMap();
   var paddingTargets = [];
-  var activeDock = null;
   var syncScheduled = false;
   function setImportant(element, property, value) {
     var saved = savedStyles.get(element);
@@ -57,20 +57,35 @@
       badge.style.cssText = "display:inline-flex;align-items:center;margin-left:8px;padding:3px 7px;border:1px solid #00b14f;border-radius:999px;background:#f0fdf4;color:#065f46;font-size:10px;font-weight:800;white-space:nowrap";
       parent.appendChild(badge);
     }
-    if (badge.textContent !== "Build " + BUILD_ID) badge.textContent = "Build " + BUILD_ID;
+    if (badge.textContent !== window.HENRY_BUILD_ID) badge.textContent = window.HENRY_BUILD_ID;
   }
   function syncBuildLabels() {
     document.querySelectorAll(".henry-welcome-banner-build, .henry-qr-sub").forEach(function (label) {
       var text = label.classList.contains("henry-qr-sub")
-        ? "HENRY EDUTECH STUDIO · ROYAL PLATINUM · Build " + BUILD_ID
-        : "Build " + BUILD_ID;
+        ? "HENRY EDUTECH STUDIO · ROYAL PLATINUM · " + window.HENRY_BUILD_ID
+        : window.HENRY_BUILD_ID;
       if (label.textContent !== text) label.textContent = text;
     });
     var speaking = document.getElementById("speakingStudioBuild");
-    var speakingText = "ROYAL PLATINUM · Build " + BUILD_ID;
+    var speakingText = "ROYAL PLATINUM · " + window.HENRY_BUILD_ID;
     if (speaking && speaking.textContent !== speakingText) speaking.textContent = speakingText;
     ensureBuildBadge(document.querySelector(".topbar .breadcrumb"), "henryCommanderBuildLabel");
     ensureBuildBadge(document.querySelector("#clientGlassbar .client-glassbar-left"), "henryStudentBuildLabel");
+  }
+  function installGuardStyles() {
+    var css = [
+      "html.henry-hide-dock #client-mobile-dock, html.henry-hide-dock #client-mobile-dock#client-mobile-dock, html.henry-hide-dock .mobile-order-dock { display:none!important; visibility:hidden!important; opacity:0!important; pointer-events:none!important; }",
+      "html.henry-checkin-active.henry-checkin-active .sidebar { display:none!important; }",
+      "html.henry-checkin-active.henry-checkin-active .app { grid-template-columns:minmax(0,1fr)!important; }",
+      "html.henry-checkin-active.henry-checkin-active .workspace { grid-column:1/-1!important; }"
+    ].join("\n");
+    var style = document.getElementById("henry-dock-guard-css");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "henry-dock-guard-css";
+      document.head.appendChild(style);
+    }
+    if (style.textContent !== css) style.textContent = css;
   }
   function refreshOldBuildOnce() {
     try {
@@ -114,12 +129,9 @@
       document.querySelectorAll(".order-ready-card, #orderUnlockForm, #orderReadyLaunch"),
       isVisible
     );
-    var dock = document.getElementById("client-mobile-dock");
-
-    if (activeDock && activeDock !== dock) restoreStyle(activeDock, "display");
-    activeDock = dock;
-    if (dock && (commander || gateVisible)) setImportant(dock, "display", "none");
-    else if (dock) restoreStyle(dock, "display");
+    var root = document.documentElement;
+    root.classList.toggle("henry-hide-dock", commander || gateVisible);
+    root.classList.toggle("henry-checkin-active", gateVisible && !commanderUrl);
 
     var content = document.querySelector(".content");
     var app = document.querySelector(".app");
@@ -141,6 +153,7 @@
     });
   }
   refreshOldBuildOnce();
+  installGuardStyles();
   sync();
   new MutationObserver(scheduleSync).observe(document.documentElement, {
     attributes: true,
