@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "31.12.15c", BASE_URL = "https://chautuongbc8-star.github.io/HENRY-AI-STUDIO/";
+  var BUILD = "31.12.15b", BASE_URL = "https://chautuongbc8-star.github.io/HENRY-AI-STUDIO/";
   var SIZE = 57, DATA_WORDS = 274, BLOCKS = [68, 68, 69, 69], canvas, status, preview;
 
   function styles() {
