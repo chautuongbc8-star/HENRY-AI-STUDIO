@@ -81,3 +81,9 @@
 - **Bước 4 — Kiểm định đa mặt trận (`Mobile-first -> PC` với `?v=BuildID`):** Kiểm tra song song Cổng Student (còn nguyên dấu khóa vàng) và khu vực mới sửa trên PC.
 - **Bước 5 — Cập nhật nhật ký:** Ghi nhận mốc Build mới vào `PROJECT-HANDOFF.md` và `git push origin main`.
 - **Bước 6 — Dự phòng hoàn tác (1-Click Rollback):** Mỗi Order gắn 1 `git commit` độc lập để sẵn sàng `git revert` trong 5 giây.
+
+
+## Build 31.12.07a - Dock visibility guard
+- Added `dock-visibility-guard.js` to hide the dock over the Check-in gate and in Commander mode, then restore safe content spacing after Student check-in.
+- Loaded the module from `index.html` with `?v=31.12.07a`.
+- Existing Student-facing Build labels were left unchanged under the approved scope; no Student label/UI edits were made.
