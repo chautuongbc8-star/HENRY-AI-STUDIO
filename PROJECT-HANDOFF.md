@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.11c`, ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.12a`, ngày 31/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -120,3 +120,7 @@
 ## Build 31.12.11c - Porcelain-platinum Commander sidebar
 - Replace the Commander sidebar's dark green surface with a white porcelain gradient and gold divider; align its brand, headings, navigation, hover, and active states with the emerald workspace.
 - Update the main Build ID and Commander guard/theme cache versions to `31.12.11c`; Student UI remains unchanged.
+
+## Build 31.12.12a - Restore Royal Emerald Commander sidebar
+- Restore the Commander sidebar's original `#0E4D32` surface with gold trim and glow, light menu text, emerald active state, and gold headings/icons; retain the clean footer and bilingual navigation.
+- Update the main Build ID and Commander guard/theme cache versions to `31.12.12a`; Student UI remains unchanged.
