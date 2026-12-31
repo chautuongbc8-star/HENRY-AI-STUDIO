@@ -73,3 +73,11 @@
 ### Ghi chú kỹ thuật chờ lệnh mới
 1. Đồng bộ API Key 11Labs dùng chung vào nút loa `Mini Card`.
 2. Tối ưu phản hồi 0ms cho `MY LESSON` / `MY MISSION` bên `PARENT`.
+
+## 4. QUY TRÌNH THỰC THI 6 BƯỚC TOÀN NĂNG (SOP v3.0 - BẮT BUỘC)
+- **Bước 1 — Soi tọa độ (Read-Only Audit):** Chỉ tìm chuỗi mục tiêu (`grep`/`search`) và báo cáo số dòng + tên ID/Class/Hàm (0 sửa đổi mã nguồn, cấm đọc toàn bộ `index.html`).
+- **Bước 2 — Chốt kiến trúc tách module (`< 350 dòng`):** Mọi tính năng/giao diện mới cho Tổng hành dinh phải tách thành module độc lập `< 350 dòng`, chỉ nhúng 1 dòng gọi vào `index.html`.
+- **Bước 3 — Thực thi 1 file & kiểm lỗi:** Sửa đúng 1 file mục tiêu, trích xuất các thẻ `<script>` chạy `node -c` kiểm tra 0 lỗi cú pháp (cấm chạy server nền `python -m http.server`, cấm chạy Playwright).
+- **Bước 4 — Kiểm định đa mặt trận (`Mobile-first -> PC` với `?v=BuildID`):** Kiểm tra song song Cổng Student (còn nguyên dấu khóa vàng) và khu vực mới sửa trên PC.
+- **Bước 5 — Cập nhật nhật ký:** Ghi nhận mốc Build mới vào `PROJECT-HANDOFF.md` và `git push origin main`.
+- **Bước 6 — Dự phòng hoàn tác (1-Click Rollback):** Mỗi Order gắn 1 `git commit` độc lập để sẵn sàng `git revert` trong 5 giây.
