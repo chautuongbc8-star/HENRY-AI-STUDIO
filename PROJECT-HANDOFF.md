@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.15d`, ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.15e`, ngày 31/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -161,3 +161,8 @@
 ## Build 31.12.15d - Hide Commander report/feedback control
 - Hide `#recallFab` with a pure CSS rule in the Commander theme; leave the Note button unchanged and add no observer or popup.
 - Synchronize the main Build ID and welcome, Speaking, QR, dock guard, Commander theme, and related script cache versions to `31.12.15d`; preserve the sealed Student UI.
+
+## Build 31.12.15e - Commander Power Triad simulation
+- Add `commander-power-triad.js` with a Commander Return two-tap panel and three simulation-only actions; require the existing Admin PIN through a boolean verifier that does not expose the PIN.
+- Attach one direct click listener to `#commanderReturnBtn`; add no observer and make no Student/Parent data or session changes.
+- Synchronize the main Build ID, welcome, Speaking, QR, dock guard, Commander theme, related cache queries, and this module to `31.12.15e`.
