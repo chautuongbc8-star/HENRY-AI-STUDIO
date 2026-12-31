@@ -68,8 +68,9 @@
     if (document.getElementById("commander-platinum-theme-styles")) return;
     var style = document.createElement("style");
     style.id = "commander-platinum-theme-styles";
-    style.setAttribute("data-build-id", "31.12.15b");
+    style.setAttribute("data-build-id", "31.12.15d");
     style.textContent = [
+      "#recallFab { display: none !important; }",
       "body.henry-commander-platinum .app{grid-template-columns:256px minmax(0,1fr)!important}",
       "body.henry-commander-platinum .sidebar{box-sizing:border-box;width:256px;min-width:256px;max-width:256px;border-right:1px solid #E2E8F0;background:#FFFFFF!important;color:#1E293B;box-shadow:2px 0 12px rgba(0,177,79,.04)}",
       "body.henry-commander-platinum .sidebar .brand{box-sizing:border-box;min-height:78px;margin:-21px -14px 18px;padding:10px 11px;background:linear-gradient(135deg,#00B14F 0%,#009A44 100%)!important;border-bottom:1.5px solid rgba(0,177,79,.22)}",

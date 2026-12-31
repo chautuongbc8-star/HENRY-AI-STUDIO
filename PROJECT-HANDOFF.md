@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.15b`, ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.15d`, ngày 31/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -157,3 +157,7 @@
 - Add `bespoke-qr-pass.js` to create a local Canvas QR pass with learner/team name, an already-issued Check-in code, and selected validity; raw share-link display is hidden.
 - Pass URLs only prefill the existing Student Check-in fields and show an expiry notice. Original Check-in validation remains authoritative; this static client does not register codes or enforce expiry.
 - Synchronize the main, welcome, Speaking, QR, dock guard, Commander theme, and new module Build/cache versions to `31.12.15b`; preserve the sealed Student UI and existing Check-in behavior.
+
+## Build 31.12.15d - Hide Commander report/feedback control
+- Hide `#recallFab` with a pure CSS rule in the Commander theme; leave the Note button unchanged and add no observer or popup.
+- Synchronize the main Build ID and welcome, Speaking, QR, dock guard, Commander theme, and related script cache versions to `31.12.15d`; preserve the sealed Student UI.
