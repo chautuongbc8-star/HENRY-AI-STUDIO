@@ -7,8 +7,9 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.16a` lúc 15:10 ngày 31/12/2026; nhánh triển khai `main`.
-- Bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
+- Chốt theo `Build 31.12.16b` lúc 15:54 ngày 31/12/2026; nhánh triển khai `main`.
+- Build `31.12.16b` tinh gọn Digital Resource Vault bằng module độc lập; giữ nguyên IndexedDB, Backup/Restore, bộ lọc và mọi ID thao tác.
+- Bước tiếp theo: tiếp nhận Order mới; các giao diện Student/Parent khóa vàng tiếp tục được bảo toàn.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -180,3 +181,7 @@
 ## Build 31.12.16a - Clean active-module handoff
 - Synchronize active module Build/cache versions and remove stale or missing script references; retain sealed Student/Parent modules.
 - Chốt snapshot lúc 15:10 ngày 31/12/2026; bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
+
+## Build 31.12.16b - Commander Digital Resource Vault slim view
+- Add `commander-vault-slim.js` to present the IndexedDB vault as a compact single-page view while hiding reference/path cards; retain the vault form, filters, list, status, and JSON backup/restore controls.
+- Synchronize the main, welcome, Speaking, QR, and active footer-script cache versions to `31.12.16b`; leave sealed Student/Parent modules unchanged.
