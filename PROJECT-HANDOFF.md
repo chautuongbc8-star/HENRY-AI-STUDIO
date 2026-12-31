@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.08a`, ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.08b`, ngày 31/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -87,3 +87,8 @@
 - Added `dock-visibility-guard.js` to hide the dock over the Check-in gate and in Commander mode, then restore safe content spacing after Student check-in.
 - Loaded the module from `index.html` with `?v=31.12.07a`.
 - Current live UI Build: `31.12.08a` (Check-in, Student, Commander).
+
+## Build 31.12.08b - Correct dock visibility guard target
+- Target the actual `#henryIronLawBottomDock` and hide it for Check-in and Commander states.
+- Detect `mode=commander` anywhere in the query string (case-insensitive), except in Student Preview; restore `96px` content spacing when the gate is dismissed.
+- Bump the guard script cache query and synchronized UI Build labels to `Build 31.12.08b`.

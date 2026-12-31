@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  window.HENRY_BUILD_ID = 'Build 31.12.08a';
+  window.HENRY_BUILD_ID = 'Build 31.12.08b';
   var BUILD_ID = window.HENRY_BUILD_ID.replace(/^Build\s+/, "");
   var savedStyles = new WeakMap();
   var paddingTargets = [];
@@ -74,6 +74,7 @@
   }
   function installGuardStyles() {
     var css = [
+      "html.henry-hide-dock #henryIronLawBottomDock { display:none!important; visibility:hidden!important; opacity:0!important; pointer-events:none!important; }",
       "html.henry-hide-dock #client-mobile-dock, html.henry-hide-dock #client-mobile-dock#client-mobile-dock, html.henry-hide-dock .mobile-order-dock { display:none!important; visibility:hidden!important; opacity:0!important; pointer-events:none!important; }",
       "html.henry-checkin-active.henry-checkin-active .sidebar { display:none!important; }",
       "html.henry-checkin-active.henry-checkin-active .app { grid-template-columns:minmax(0,1fr)!important; }",
@@ -121,24 +122,26 @@
     syncBuildLabels();
 
     var params = new URLSearchParams(window.location.search);
-    var commanderUrl = String(params.get("mode") || "").toLowerCase() === "commander";
+    var commanderUrl = false;
+    params.forEach(function (value, key) {
+      if (String(key).toLowerCase() === "mode" &&
+          String(value).toLowerCase() === "commander") commanderUrl = true;
+    });
     var preview = body.classList.contains("bespoke-preview") ||
       isVisible(document.getElementById("exitPreviewBtn"));
-    var commander = commanderUrl && !preview;
-    var gateVisible = Array.prototype.some.call(
-      document.querySelectorAll(".order-ready-card, #orderUnlockForm, #orderReadyLaunch"),
-      isVisible
-    );
+    var isCommander = commanderUrl && !preview;
+    var isGated = body.classList.contains("henry-welcome-gated") ||
+      isVisible(document.getElementById("orderUnlockForm")) ||
+      isVisible(document.querySelector(".order-ready-card"));
     var root = document.documentElement;
-    root.classList.toggle("henry-hide-dock", commander || gateVisible);
-    root.classList.toggle("henry-checkin-active", gateVisible && !commanderUrl);
+    root.classList.toggle("henry-hide-dock", isCommander || isGated);
+    root.classList.toggle("henry-checkin-active", isGated && !isCommander);
 
     var content = document.querySelector(".content");
     var app = document.querySelector(".app");
     var targets = [app, content].filter(Boolean);
-    if (commander) setPadding(targets, null);
-    else if (!gateVisible && !preview &&
-        (body.classList.contains("client-unlocked") || body.classList.contains("unlocked"))) {
+    if (isCommander) setPadding(targets, null);
+    else if (!isGated && !preview) {
       setPadding(targets, content);
     } else {
       restorePadding();
