@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.12e`, ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.12f`, ngày 31/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -140,3 +140,7 @@
 ## Build 31.12.12e - Remove duplicate Overview resource card
 - Hide the Overview Digital Resource Vault summary card only in Commander mode, preserve the left navigation tab, and expand the neighboring Canva card across the grid.
 - Synchronize the main, welcome, Speaking, QR, dock guard, and Commander theme Build/cache versions to `31.12.12e`; Student UI remains unchanged.
+
+## Build 31.12.12f - Prune Google Drive and Canva Overview cards
+- Hide the Overview Google Drive and Canva cards only in Commander mode; preserve the Overview hero, Krashen standard strip, quick actions, and all non-Overview tabs.
+- Synchronize the main, welcome, Speaking, QR, dock guard, and Commander theme Build/cache versions to `31.12.12f`; Student UI remains unchanged.
