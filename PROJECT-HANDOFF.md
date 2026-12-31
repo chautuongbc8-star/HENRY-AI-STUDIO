@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.11a`, ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 31.12.11b`, ngày 31/12/2026; nhánh triển khai `main`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -112,3 +112,7 @@
 - Remove the unauthorized Commander badge and retain the original sidebar brand area.
 - Apply the bright emerald gradient, gold accents, ivory workspace, and translucent glass styling to the Commander topbar and overview hero.
 - Compact Commander topbar controls and synchronize the main, QR, Speaking, welcome, and theme module build versions.
+
+## Build 31.12.11b - Remove duplicate Commander footer box
+- Hide the existing `.side-footer` only while the Commander theme is active, leaving the `Commander Return` control as the sole footer item.
+- Synchronize the main, QR, Speaking, welcome, and Commander theme cache versions to `31.12.11b`.

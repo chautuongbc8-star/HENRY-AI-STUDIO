@@ -29,7 +29,7 @@
       "body.henry-commander-platinum .sidebar .nav-button.active .nav-icon{color:#F97316}",
       "body.henry-commander-platinum .sidebar .nav-meta{min-width:0;flex:1 1 auto}",
       "body.henry-commander-platinum .sidebar .nav-name{overflow:visible;text-overflow:clip;white-space:normal;line-height:1.25}",
-      "body.henry-commander-platinum .sidebar .side-footer{border:1px solid #F5B324;border-radius:10px;padding:10px;color:#F5B324}",
+      "body.henry-commander-platinum .sidebar .side-footer{display:none!important}",
       "body.henry-commander-platinum .sidebar .brand-caption{color:#F5B324}",
       "body.henry-commander-platinum .sidebar .commander-return{border-color:#F97316;color:#fff;background:#F9731620}",
       "body.henry-commander-platinum .sidebar .commander-return .line-icon{color:#F97316}",
