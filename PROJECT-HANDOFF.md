@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.20c` lúc 20:24 ngày 31/12/2026; nhánh triển khai `main`.
-- Build `31.12.20c` đưa Commander Key về một thẻ thuần khiết, thao tác bằng ngón cái; nút `Note` và giao diện PC/Student được bảo toàn.
+- Chốt theo `Build 31.12.20d` lúc 20:28 ngày 31/12/2026; nhánh triển khai `main`.
+- Build `31.12.20d` đưa Commander Key sang nút nổi và ngăn kéo trượt; nút `Note` cùng giao diện PC/Student được bảo toàn.
 - Live Pulse đọc HenryVault/localStorage; Role Switch chỉ lưu preview trong session, không điều hướng hoặc sửa hồ sơ Student/Parent.
 - Bước tiếp theo: kiểm định thực tế trên điện thoại sau khi phát hành; các giao diện Student/Parent khóa vàng tiếp tục được bảo toàn.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
@@ -201,3 +201,8 @@
 - Consolidate the mobile Commander surface into one white card with a single-line Live Pulse, three full-width touch actions, and an unboxed role switch.
 - Keep the transparent overlay clear of the lower Note area; do not target, style, hide, move, or bind click handlers to the Note control.
 - Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20c`.
+
+## Build 31.12.20d - Floating Commander Key drawer
+- Replace the always-visible card with a bottom-left Commander trigger and an animated, dismissible slide-up drawer.
+- Show the mobile trigger only in Commander mode or after Admin PIN unlock; keep it beneath the Note controls in stacking order and keep it absent on PC and Student/check-in routes.
+- Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20d`.
