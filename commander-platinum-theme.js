@@ -68,7 +68,7 @@
     if (document.getElementById("commander-platinum-theme-styles")) return;
     var style = document.createElement("style");
     style.id = "commander-platinum-theme-styles";
-    style.setAttribute("data-build-id", "31.12.15e");
+    style.setAttribute("data-build-id", "31.12.15f");
     style.textContent = [
       "#recallFab { display: none !important; }",
       "body.henry-commander-platinum .app{grid-template-columns:256px minmax(0,1fr)!important}",
