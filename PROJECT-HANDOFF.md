@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.20a`; nhánh triển khai `main`.
-- Bước kế tiếp: xác nhận Pages phục vụ `Build 01.01.20a`, rồi nghiệm thu thao tác Commander → Our Space → Student trong trình duyệt khi được chia sẻ; không chạy Playwright.
+- Chốt theo `Build 01.01.21a`; nhánh triển khai `main`.
+- Bước kế tiếp: xác nhận Pages phục vụ `Build 01.01.21a`, rồi nghiệm thu thao tác Commander → Our Space → Student trong trình duyệt khi được chia sẻ; không chạy Playwright.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -250,3 +250,8 @@
 - Apply `display:none !important` directly to the legacy `setupTitle` section so the Our Space Survival 21 review appears first and cannot be shown by script.
 - Keep the existing Day 1 → Day 2 → Day 3 → Day 0 review/dispatch and Student progression unchanged.
 - Synchronize main Build labels, Arena module queries, dispatch/demo scripts, dock guard, and QR card to `01.01.20a`.
+
+## Build 01.01.21a - Dedicated Our Space dispatch mount
+- Render `#henryOurSpaceDispatchCard` into the static `#ourSpaceSurvival21Mount` directly under Arena `<main>`, outside the hard-hidden legacy setup section.
+- Apply important display, visibility, and opacity styles to the review card; retain the integrated Commander shell and Student dispatch flow.
+- Synchronize main Build labels, Arena module queries, dispatch/demo scripts, dock guard, and QR card to `01.01.21a`.

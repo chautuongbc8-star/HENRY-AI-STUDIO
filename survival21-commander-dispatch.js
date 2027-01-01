@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.20a", KEY = "henry_s21_active_dispatch", LESSON = "01";
+  var BUILD = "01.01.21a", KEY = "henry_s21_active_dispatch", LESSON = "01";
   var DAY_NAMES = ["Day 1 (Từ Vựng)", "Day 2 (Mẫu Câu)", "Day 3 (Tổng Hợp Topic)", "Day 0 (Ngày 4: Chuyển Hóa Tự Nhiên)"];
   var studentState, studentRoot;
   window.HENRY_SURVIVAL21_DISPATCH_BUILD = BUILD;
@@ -28,7 +28,10 @@
   function commanderPanel(targetDocument) {
     var data = courseData(), section = targetDocument.createElement("section");
     section.className = "s21cd";
-    section.id = "s21-commander-review";
+    section.id = "henryOurSpaceDispatchCard";
+    section.style.setProperty("display", "block", "important");
+    section.style.setProperty("visibility", "visible", "important");
+    section.style.setProperty("opacity", "1", "important");
     section.innerHTML = "<h2>Trạm Duyệt &amp; Điều Phối Our Space — SURVIVAL 21 · Chu Kỳ 1: Lesson 01 (Self Introduction — Tony)</h2>" +
       "<p><b>" + esc(data.course.title) + "</b></p>" +
       "<p>Xem đủ bốn ngày, chọn ngày bắt đầu, rồi đẩy trực tiếp xuống Digital Student.</p>" +
@@ -68,7 +71,7 @@
     delete frame.dataset.s21cdWasDisplayPriority;
   }
   function restoreCommander() {
-    var panel = document.getElementById("s21-commander-review");
+    var panel = document.getElementById("henryOurSpaceDispatchCard");
     if (!panel) return;
     var frame = panel.parentElement.querySelector("#moduleFrame");
     restoreArenaFrame(frame);
@@ -76,17 +79,23 @@
   }
   function mountCommander() {
     if (!courseData()) return;
-    var standalone = window.self === window.top && /03-CONG-CU-GIANG-DAY\/Henry-Kahoot-Arena\.html$/i.test(location.pathname), setup = standalone && document.querySelector('main > section.card[aria-labelledby="setupTitle"]');
-    if (standalone) { if (!setup || document.getElementById("s21-commander-review")) return; injectStyle(); setup.dataset.s21cdWasHidden = String(setup.hidden); setup.hidden = true; setup.parentNode.insertBefore(commanderPanel(document), setup); return; }
+    var standalone = window.self === window.top && /03-CONG-CU-GIANG-DAY\/Henry-Kahoot-Arena\.html$/i.test(location.pathname);
+    if (standalone) {
+      var mount = document.getElementById("ourSpaceSurvival21Mount");
+      if (!mount || document.getElementById("henryOurSpaceDispatchCard")) return;
+      injectStyle();
+      mount.appendChild(commanderPanel(document));
+      return;
+    }
     if (!isCommander()) return;
     var frame = arenaFrame(), view = frame && frame.closest(".client-workspace-view"), shell = frame && frame.closest(".module-shell");
     if (!frame) { restoreCommander(); return; }
-    if (!view || !shell || view.dataset.s21CommanderCancelled === "true" || shell.querySelector("#s21-commander-review")) return;
+    if (!view || !shell || view.dataset.s21CommanderCancelled === "true" || shell.querySelector("#henryOurSpaceDispatchCard")) return;
     injectStyle(); hideArenaFrame(frame); shell.insertBefore(commanderPanel(document), frame);
   }
   function cancelOurSpace(section) {
-    var setup = section.nextElementSibling, view = section.closest(".client-workspace-view"), frame = section.parentElement.querySelector("#moduleFrame");
-    if (setup && setup.matches('section.card[aria-labelledby="setupTitle"]')) { setup.hidden = setup.dataset.s21cdWasHidden === "true"; delete setup.dataset.s21cdWasHidden; section.remove(); return; }
+    if (section.parentElement && section.parentElement.id === "ourSpaceSurvival21Mount") { section.remove(); return; }
+    var view = section.closest(".client-workspace-view"), frame = section.parentElement.querySelector("#moduleFrame");
     restoreArenaFrame(frame);
     view.dataset.s21CommanderCancelled = "true";
     section.remove();
