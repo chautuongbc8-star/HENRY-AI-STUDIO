@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.09b`; nhánh triển khai `main`.
+- Chốt theo `Build 01.01.10a`; nhánh triển khai `main`.
 - Bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
@@ -193,3 +193,9 @@
 ## Build 01.01.09b - Commander header Build pill cleanup
 - Hide the duplicate Build pill appended to the Commander breadcrumb while retaining the single right-side `commanderHeaderBuildBadge`.
 - Synchronize the shared Build ID and cache markers without changing the Student glassbar structure or Note control.
+
+## Build 01.01.10a - Commander Speaking master resource
+- Add `speaking-commander-master.js` to Commander Speaking only; register the protected `welcome-default` manifesto in HenryVault with the Golden-Sealed label and list Vault lessons/audio above the Speaking iframe.
+- Route playback and recording through the existing Speaking controls; ElevenLabs uses the currently configured runtime voice and caches sentence audio locally after playback. First playback may require a configured API key and network access; no pre-recorded Commander voice file is included in the repository.
+- Preserve existing HenryVault lessons before the Speaking app's first-run cleanup, restore missing records, and keep the Student portal and Note controls unchanged.
+- Synchronize the header, Welcome/Speaking badges, QR card, dock guard, and module cache URL to `01.01.10a`.
