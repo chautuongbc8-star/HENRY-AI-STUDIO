@@ -1,4 +1,4 @@
-# HENRY-AI-STUDIO — BẢN ĐÓNG GÓI DI SẢN & SỔ TAY CÔNG TÁC 2027 (`Build 01.01.08a`)
+# HENRY-AI-STUDIO — Project Handoff
 
 ## Tự động hiểu ý định tự nhiên — không cần nhớ từ khóa
 - Tổng chỉ huy có thể dùng ngôn ngữ tự nhiên; tự ánh xạ yêu cầu theo ý định, không đòi hỏi từ khóa hay cú pháp cố định.
@@ -7,48 +7,11 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.08a`; nhánh triển khai `main`.
-- `COMMANDER KEY` trên mobile có ba ngăn thẳng hàng: Live Pulse/Role Switch, QR Đế Gia, và Kho Seal Vàng/Bộ 3 Quyền Lực; giữ khoảng đệm 100px cho nút Note.
-- Live Pulse đọc HenryVault/localStorage; Role Switch chỉ lưu preview trong session, không điều hướng hoặc sửa hồ sơ Student/Parent.
-- Cổng `STUDENT` và các khu vực Khóa Vàng được giữ nguyên; `/golden-seal/` không được cập nhật ngoài lệnh phát hành riêng.
+- Chốt theo `Build 31.12.16a` lúc 15:10 ngày 31/12/2026; nhánh triển khai `main`.
+- Bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
-- Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, Thiệp QR và module active theo Build hiện hành.
+- Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
-
-## Năm Trụ Cột Di Sản 2027
-
-### I. Mốc Kỹ Thuật Khóa Vàng
-- Cổng `STUDENT` trên PC và Mobile tiếp tục khóa vàng, không sửa đổi.
-- Tổng Hành Dinh PC giữ `OVERVIEW` và `Digital Resource Vault` theo bố cục một trang tinh gọn.
-- Nút `Note` thần thánh được bảo toàn; vùng thao tác mobile giữ `padding-bottom: 100px`.
-- Thiệp QR Bạch Kim Đế Gia dùng `bespoke-qr-pass.js`/`qr-partner-card.js`, xuất ảnh PNG nguyên bản và giữ QR Student trỏ về URL gốc.
-- Bộ 3 Quyền Lực dùng `commander-power-triad.js`, yêu cầu xác thực `Admin PIN`.
-- `COMMANDER KEY` dùng `mobile-master-key.js`, gồm `Live Pulse & Role Switch`, thao tác trực tiếp và không có pop-up trung gian.
-
-### II. Chuẩn Khuôn Vàng Vận Hành (SOP v3.0 — Di Sản Bất Biến)
-- Cổng 1 — Soi tọa độ Read-Only: tìm chuỗi/symbol trước khi xem vùng cần thiết; tuyệt đối không đọc toàn bộ `index.html`.
-- Cổng 2 — Thực thi: module JS độc lập dưới 280 dòng, nhúng bằng một dòng script có `?v=BuildID`; không đụng vùng Khóa Vàng.
-- Giữ giao diện thẳng hàng, chữ rõ, thao tác trực tiếp; tránh pop-up lồng phức tạp. Không chạy server nền hoặc Playwright.
-- Đây là tóm tắt vận hành hai cổng; SOP sáu bước bắt buộc tại `.github/copilot-instructions.md` vẫn áp dụng cho kiểm định, ghi nhật ký, phát hành và rollback.
-- Trước `git push origin main`, chạy `node --check` cho JS đã đổi và script JavaScript liên quan được trích từ HTML; kiểm tra diff và chỉ stage tệp thuộc Order.
-
-### III. Dây Chuyền Vận Hành Liên Hoàn 4 Khớp Nối
-`Input -> Xử Lý Có Kiểm Soát -> Output`
-1. Nhà Máy Gốc: `Commander + Vault Seal Vàng` quản lý nguồn học liệu và dữ liệu được phép phát hành.
-2. Trạm Nạp & Phát Âm: `Flashcard + Speaking` cung cấp nội dung và luyện nghe/nói.
-3. Trạm Kiểm Định: `Exam` đặt mốc 80%; câu sai quay lại `Flashcard`, mở `Live Class` khi kết quả đạt `>= 80%`.
-4. Trạm Thực Chiến & Tái Sinh: `Live Class 4 Trạm` xoay vòng để giảm nghẽn Google Meet trong phiên 60 phút; `My Space` gửi nhịp `Live Pulse` ngược về Commander.
-
-### IV. Lộ Trình Nội Dung Q1/2027
-- Thành phẩm Đóng Seal Vàng: khóa Hình ảnh + Nội dung + Âm thanh Studio tại Commander; dùng khuôn mẫu Lớp 8 với 12 Unit Global Success để nhân bản cho Lớp 6 và Lớp 7.
-- Xây ngân hàng đề thi phân tầng và Ma trận đánh giá tại `Exam`.
-- Hoàn thiện hệ thống kiến thức nền cốt lõi `Grammar & IPA`.
-- Phát triển các nhánh `Survival 21`, `"Speak is King"`, `White-label` và `VietQR Store`.
-
-### V. Tầm Nhìn Chiến Lược 2027 — Pháo Đài Smart Home & Robot AI
-1. “Linh hồn”: Quản Gia/Chuyên Gia AI Song Ngữ (`VI/EN`) điều khiển Smart Home qua Webhook/Home Assistant.
-2. “Thân xác”: triển khai trên phần cứng mở như Kiosk, ESP32 hoặc Raspberry Pi.
-3. Hợp nhất Giáo dục Con cái, Tự động hóa Ngôi nhà và Kết nối Sinh kế Phụ huynh (`Parent A / Pro H`).
 
 ## Bản đồ kiến trúc
 
@@ -112,8 +75,13 @@
 1. Đồng bộ API Key 11Labs dùng chung vào nút loa `Mini Card`.
 2. Tối ưu phản hồi 0ms cho `MY LESSON` / `MY MISSION` bên `PARENT`.
 
-## 4. SOP v3.0 — Quy trình phát hành bắt buộc
-- Tóm tắt hai cổng tại Mục II giúp giữ quy trình rõ gọn; khi phát hành vẫn thực hiện đủ sáu bước bắt buộc trong `.github/copilot-instructions.md`, bao gồm kiểm định, cập nhật nhật ký, push theo yêu cầu và commit độc lập để rollback.
+## 4. QUY TRÌNH THỰC THI 6 BƯỚC TOÀN NĂNG (SOP v3.0 - BẮT BUỘC)
+- **Bước 1 — Soi tọa độ (Read-Only Audit):** Chỉ tìm chuỗi mục tiêu (`grep`/`search`) và báo cáo số dòng + tên ID/Class/Hàm (0 sửa đổi mã nguồn, cấm đọc toàn bộ `index.html`).
+- **Bước 2 — Chốt kiến trúc tách module (`< 350 dòng`):** Mọi tính năng/giao diện mới cho Tổng hành dinh phải tách thành module độc lập `< 350 dòng`, chỉ nhúng 1 dòng gọi vào `index.html`.
+- **Bước 3 — Thực thi 1 file & kiểm lỗi:** Sửa đúng 1 file mục tiêu, trích xuất các thẻ `<script>` chạy `node -c` kiểm tra 0 lỗi cú pháp (cấm chạy server nền `python -m http.server`, cấm chạy Playwright).
+- **Bước 4 — Kiểm định đa mặt trận (`Mobile-first -> PC` với `?v=BuildID`):** Kiểm tra song song Cổng Student (còn nguyên dấu khóa vàng) và khu vực mới sửa trên PC.
+- **Bước 5 — Cập nhật nhật ký:** Ghi nhận mốc Build mới vào `PROJECT-HANDOFF.md` và `git push origin main`.
+- **Bước 6 — Dự phòng hoàn tác (1-Click Rollback):** Mỗi Order gắn 1 `git commit` độc lập để sẵn sàng `git revert` trong 5 giây.
 
 
 ## Build 31.12.07a - Dock visibility guard
@@ -212,52 +180,3 @@
 ## Build 31.12.16a - Clean active-module handoff
 - Synchronize active module Build/cache versions and remove stale or missing script references; retain sealed Student/Parent modules.
 - Chốt snapshot lúc 15:10 ngày 31/12/2026; bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
-
-## Build 31.12.16b - Commander Digital Resource Vault slim view
-- Add `commander-vault-slim.js` to present the IndexedDB vault as a compact single-page view while hiding reference/path cards; retain the vault form, filters, list, status, and JSON backup/restore controls.
-- Synchronize the main, welcome, Speaking, QR, and active footer-script cache versions to `31.12.16b`; leave sealed Student/Parent modules unchanged.
-
-## Build 31.12.19b - Mobile Master Key cockpit
-- Add `mobile-master-key.js` as a mobile-only Commander cockpit with Live Pulse, session-only role preview, QR actions, Vault backup, and the existing PIN-gated command panel.
-- Keep the cockpit inert outside `?mode=commander` and remove it above 768px; do not alter the sealed Student portal or PC layout.
-- Synchronize the main, welcome, Speaking, QR, and active footer-script cache versions to `31.12.19b`.
-
-## Build 31.12.20b - Commander Key Welcome Gate visual refresh
-- Refine the isolated mobile Commander cockpit with the platinum-white/gold/emerald Welcome Gate treatment, three-column Live Pulse, one-row role pills, and three compact power actions.
-- Keep the cockpit card clear of the lower floating Note control; do not select, hide, restyle, move, or bind handlers to `#noteFab`.
-- Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20b`.
-
-## Build 31.12.20c - Pure thumb-friendly Commander Key
-- Consolidate the mobile Commander surface into one white card with a single-line Live Pulse, three full-width touch actions, and an unboxed role switch.
-- Keep the transparent overlay clear of the lower Note area; do not target, style, hide, move, or bind click handlers to the Note control.
-- Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20c`.
-
-## Build 31.12.20d - Floating Commander Key drawer
-- Replace the always-visible card with a bottom-left Commander trigger and an animated, dismissible slide-up drawer.
-- Show the mobile trigger only in Commander mode or after Admin PIN unlock; keep it beneath the Note controls in stacking order and keep it absent on PC and Student/check-in routes.
-- Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20d`.
-
-## Build 31.12.20e - Standalone mobile Commander station
-- Replace the floating trigger/drawer with a full-screen mobile-only station for Commander sessions, leaving the Note control untouched and restoring the original PC interface on wider screens.
-- Add four large pillar menus for Pulse/role preview, QR Pass export history, Vault actions, and the existing PIN-gated simulated command triad.
-- Keep QR export history local and limited to action type and timestamp; do not store names or activation codes.
-- Synchronize main, welcome, Speaking, QR labels and active footer-script cache queries to `31.12.20e`.
-
-## Build 31.12.21a - Commander Key direct-action layout
-- Replace the numbered pillar/menu layout with three vertically arranged cards for identity, Live Pulse/role preview, and direct Commander actions.
-- Use Welcome Gate platinum/emerald styling, a two-button Vault/command row, and 100px bottom spacing without touching the Note controls.
-- Remove intermediate Commander Key popups and synchronize build labels plus active footer-script cache versions to `31.12.21a`.
-
-## Build 01.01.07a - Open Door Welcome 2027
-- Arrange `COMMANDER KEY` as three direct-action sections: Live Pulse/Role Switch, QR Pass, and the Vault/Update-Recall-Cancel row; retain the 100px Note clearance.
-- Synchronize the main Build, Welcome Gate, Speaking, QR card, module scripts and cache queries to `01.01.07a`.
-- Record the five 2027 pillars: Golden Seal baseline, operating standard, four-link learning chain, Q1 content roadmap, and Smart Home/AI strategy.
-
-## Build 01.01.07b - Commander header build badge
-- Replace the Commander header QR Pass and Preview controls with a pearl-and-gold badge populated from `CURRENT_BUILD`; keep both controls in the `Customize Modules` panel unchanged.
-- Synchronize the welcome and Speaking labels, QR artwork and modal, mobile Commander Key Build, and active module cache queries to `01.01.07b`; preserve the sealed Student UI.
-
-## Build 01.01.08a - Restore bright Platinum UI
-- Restore the main `index.html` styling and behavior to the `01.01.07a` baseline; that baseline's CSS/UI was unchanged by `01.01.07b`.
-- Replace only the two Commander header controls with the specified white-and-emerald Build badge; keep the `Customize Modules` controls, sealed Student UI, and Note control unchanged.
-- Synchronize the main Build, Welcome Gate, Speaking, QR artwork/modal, mobile Commander Key, and active module cache queries to `01.01.08a`.
