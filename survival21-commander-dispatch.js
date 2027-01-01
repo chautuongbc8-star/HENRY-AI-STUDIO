@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.18a", KEY = "henry_s21_active_dispatch", LESSON = "01";
+  var BUILD = "01.01.18b", KEY = "henry_s21_active_dispatch", LESSON = "01";
   var DAY_NAMES = ["Day 1 (Từ Vựng)", "Day 2 (Mẫu Câu)", "Day 3 (Tổng Hợp Topic)", "Day 0 (Ngày 4: Chuyển Hóa Tự Nhiên)"];
   var studentState, studentRoot;
   window.HENRY_SURVIVAL21_DISPATCH_BUILD = BUILD;
@@ -14,23 +14,23 @@
     if (target.getElementById("s21cd-style")) return;
     var style = target.createElement("style");
     style.id = "s21cd-style";
-    style.textContent = ".s21cd{margin:18px 0;padding:18px;border:1px solid #00b14f;border-radius:20px;background:linear-gradient(145deg,#fff,#f0fdf4);box-shadow:0 10px 24px rgba(0,177,79,.12);color:#12352a;font:600 16px/1.5 system-ui,Segoe UI,sans-serif}.s21cd h2{margin:0;color:#065f46;font-size:23px}.s21cd h3{margin:16px 0 7px;color:#065f46}.s21cd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.s21cd-card{padding:14px;border:1px solid #cdebd7;border-radius:14px;background:#fff}.s21cd label{display:block;font-weight:800;margin:14px 0 6px}.s21cd select,.s21cd button{min-height:44px;border:1px solid #00b14f;border-radius:12px;padding:9px 13px;background:#fff;color:#065f46;font:inherit;font-weight:800}.s21cd button{cursor:pointer;background:#dcfce7}.s21cd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.s21cd .s21cd-send{flex:1 1 270px;background:#00b14f;color:#fff;font-size:17px}.s21cd-status{display:block;min-height:24px;margin-top:8px;color:#92400e}.s21cd-lock{margin:12px 0;padding:12px;border-radius:12px;background:#fffbeb;color:#92400e}.s21cd-active{outline:2px solid #00b14f;background:#dcfce7!important}.s21cd [data-s21-locked=true]{color:#64748b!important;background:#f1f5f9!important}.s21cd-progress{margin-top:16px;padding:12px;border-radius:14px;background:#f0fdf4}.s21cd-progress button{background:#00b14f;color:#fff}@media(max-width:600px){.s21cd{padding:12px}.s21cd h2{font-size:20px}.s21cd .s21cd-send{font-size:15px}}";
+    style.textContent = ".s21cd{box-sizing:border-box;max-height:calc(100% - 24px);overflow:auto;margin:12px;padding:18px;border:1px solid #00b14f;border-radius:20px;background:linear-gradient(145deg,#fff,#f0fdf4);box-shadow:0 10px 24px rgba(0,177,79,.12);color:#12352a;font:600 16px/1.5 system-ui,Segoe UI,sans-serif}.s21cd h2{margin:0;color:#065f46;font-size:23px}.s21cd h3{margin:16px 0 7px;color:#065f46}.s21cd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.s21cd-card{padding:14px;border:1px solid #cdebd7;border-radius:14px;background:#fff}.s21cd label{display:block;font-weight:800;margin:14px 0 6px}.s21cd select,.s21cd button{min-height:44px;border:1px solid #00b14f;border-radius:12px;padding:9px 13px;background:#fff;color:#065f46;font:inherit;font-weight:800}.s21cd button{cursor:pointer;background:#dcfce7}.s21cd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.s21cd .s21cd-send{flex:1 1 270px;background:#00b14f;color:#fff;font-size:17px}.s21cd-status{display:block;min-height:24px;margin-top:8px;color:#92400e}.s21cd-lock{margin:12px 0;padding:12px;border-radius:12px;background:#fffbeb;color:#92400e}.s21cd-active{outline:2px solid #00b14f;background:#dcfce7!important}.s21cd [data-s21-locked=true]{color:#64748b!important;background:#f1f5f9!important}.s21cd-progress{margin-top:16px;padding:12px;border-radius:14px;background:#f0fdf4}.s21cd-progress button{background:#00b14f;color:#fff}@media(max-width:600px){.s21cd{padding:12px}.s21cd h2{font-size:20px}.s21cd .s21cd-send{font-size:15px}}";
     target.head.appendChild(style);
   }
   function preview(data) {
     var d = data;
     return "<div class=\"s21cd-grid\">" +
-      "<article class=\"s21cd-card\"><h3>Day 1 · Từ Vựng</h3>" + d.words.map(function (w) { return "<p><b>" + esc(w[0]) + "</b> <span>" + esc(w[1]) + "</span><br>" + esc(w[2]) + "</p>"; }).join("") + "</article>" +
-      "<article class=\"s21cd-card\"><h3>Day 2 · Mẫu Câu & Cấu Trúc</h3>" + d.sentences.map(function (s) { return "<p>" + esc(s) + "</p>"; }).join("") + "<p><b>work as a/an</b> · <b>enjoy + V-ing</b> · <b>because</b> · <b>both ... and ...</b></p></article>" +
-      "<article class=\"s21cd-card\"><h3>Day 3 · Full Topic & 3 Questions</h3>" + d.topic.map(function (line) { return "<p>" + esc(line[0]) + "<br><small>" + esc(line[1]) + "</small></p>"; }).join("") + d.questions.map(function (q) { return "<p><b>" + esc(q[0]) + "</b><br>" + esc(q[1]) + "</p>"; }).join("") + "</article>" +
+      "<article class=\"s21cd-card\"><h3>Day 1: 5 Key Words · Từ Vựng</h3>" + d.words.map(function (w) { return "<p><b>" + esc(w[0]) + "</b> <span>" + esc(w[1]) + "</span><br>" + esc(w[2]) + "</p>"; }).join("") + "</article>" +
+      "<article class=\"s21cd-card\"><h3>Day 2: 2 Key Sentences · Mẫu Câu & Cấu Trúc</h3>" + d.sentences.map(function (s) { return "<p>" + esc(s) + "</p>"; }).join("") + "<p><b>work as a/an</b> · <b>enjoy + V-ing</b> · <b>because</b> · <b>both ... and ...</b></p></article>" +
+      "<article class=\"s21cd-card\"><h3>Day 3: Full Topic & 3 Key Questions</h3>" + d.topic.map(function (line) { return "<p>" + esc(line[0]) + "<br><small>" + esc(line[1]) + "</small></p>"; }).join("") + d.questions.map(function (q) { return "<p><b>" + esc(q[0]) + "</b><br>" + esc(q[1]) + "</p>"; }).join("") + "</article>" +
       "<article class=\"s21cd-card\"><h3>Day 0 · Ngày 4: Chuyển Hóa Tự Nhiên</h3><p>Ngày lắng đọng và chuyển kiến thức ba ngày thành phản xạ cá nhân; không phải nghỉ thụ động, không áp lực, sẵn sàng cho Lesson tiếp theo.</p>" + d.extra.map(function (g) { return "<p><b>" + esc(g[0]) + "</b><br>" + esc(g[1].join(" · ")) + "</p>"; }).join("") + "<p><b>Talk Yourself:</b> 3 điều đã học được và điều cần rèn thêm.</p></article></div>";
   }
   function commanderPanel(targetDocument) {
     var data = courseData(), section = targetDocument.createElement("section");
     section.className = "s21cd";
     section.id = "s21-commander-review";
-    section.innerHTML = "<h2>Our Space · Commander ↔ Parent ↔ Student</h2>" +
-      "<p><b>Duyệt Học Phần Đóng Seal Vàng:</b> " + esc(data.course.title) + "</p>" +
+    section.innerHTML = "<h2>Trạm Duyệt &amp; Điều Phối Our Space — SURVIVAL 21 · Chu Kỳ 1: Lesson 01 (Self Introduction — Tony)</h2>" +
+      "<p><b>" + esc(data.course.title) + "</b></p>" +
       "<p>Xem đủ bốn ngày, chọn ngày bắt đầu, rồi đẩy trực tiếp xuống Digital Student.</p>" +
       "<label for=\"s21cd-start\">Chọn ngày bắt đầu mở khóa cho Student</label><select id=\"s21cd-start\">" +
       DAY_NAMES.map(function (name, i) { return "<option value=\"" + i + "\">" + esc(name) + "</option>"; }).join("") + "</select>" +
@@ -47,37 +47,48 @@
     return /arena|kahoot|our\s*space|edutainment/i.test((node.getAttribute("data-module") || "") + " " +
       (node.getAttribute("data-view") || "") + " " + (node.textContent || ""));
   }
-  function isOurSpaceActive() {
-    var active = document.querySelector("#moduleNav .nav-button.active, #mainNav .nav-button.active");
-    if (ourSpaceSignal(active)) return true;
-    var frame = document.getElementById("moduleFrame");
-    if (frame && /henry-kahoot-arena\.html/i.test(frame.getAttribute("src") || "")) return true;
-    var title = Array.prototype.map.call(document.querySelectorAll(".breadcrumb, .module-toolbar, #breadcrumbName"), function (node) { return node.textContent; }).join(" ");
-    return /our\s*space|edutainment|kahoot/i.test(title);
+  function arenaFrame() {
+    var frame = document.querySelector(".module-shell #moduleFrame");
+    return frame && /henry-kahoot-arena\.html(?:[?#]|$)/i.test(frame.getAttribute("src") || "") ? frame : null;
+  }
+  function hideArenaFrame(frame) {
+    frame.dataset.s21cdWasHidden = String(frame.hidden);
+    frame.dataset.s21cdWasDisplay = frame.style.getPropertyValue("display");
+    frame.dataset.s21cdWasDisplayPriority = frame.style.getPropertyPriority("display");
+    frame.hidden = true;
+    frame.style.setProperty("display", "none", "important");
+  }
+  function restoreArenaFrame(frame) {
+    if (!frame) return;
+    frame.hidden = frame.dataset.s21cdWasHidden === "true";
+    if (frame.dataset.s21cdWasDisplay) frame.style.setProperty("display", frame.dataset.s21cdWasDisplay, frame.dataset.s21cdWasDisplayPriority);
+    else frame.style.removeProperty("display");
+    delete frame.dataset.s21cdWasHidden;
+    delete frame.dataset.s21cdWasDisplay;
+    delete frame.dataset.s21cdWasDisplayPriority;
+  }
+  function restoreCommander() {
+    var panel = document.getElementById("s21-commander-review");
+    if (!panel) return;
+    var frame = panel.parentElement.querySelector("#moduleFrame");
+    restoreArenaFrame(frame);
+    panel.remove();
   }
   function mountCommander() {
-    if (!isCommander() || !courseData() || !isOurSpaceActive()) return;
-    var view = document.querySelector("#content .client-workspace-view");
-    if (!view || view.dataset.s21CommanderCancelled === "true" || view.querySelector("#s21-commander-review")) return;
+    if (!isCommander() || !courseData()) return;
+    var frame = arenaFrame();
+    if (!frame) { restoreCommander(); return; }
+    var view = frame.closest(".client-workspace-view"), shell = frame.closest(".module-shell");
+    if (!view || !shell || view.dataset.s21CommanderCancelled === "true" || shell.querySelector("#s21-commander-review")) return;
     injectStyle();
-    var legacy = [view.querySelector(".module-toolbar"), view.querySelector(".module-shell")].filter(Boolean);
-    legacy.forEach(function (node) {
-      node.dataset.s21cdWasHidden = String(node.hidden);
-      node.dataset.s21cdHidden = "true";
-      node.hidden = true;
-    });
-    var panel = commanderPanel(document), anchor = legacy[0] || view.firstElementChild;
-    view.insertBefore(panel, anchor || null);
+    hideArenaFrame(frame);
+    shell.insertBefore(commanderPanel(document), frame);
   }
   function cancelOurSpace(section) {
-    var view = section.parentElement;
+    var view = section.closest(".client-workspace-view"), frame = section.parentElement.querySelector("#moduleFrame");
+    restoreArenaFrame(frame);
     view.dataset.s21CommanderCancelled = "true";
     section.remove();
-    view.querySelectorAll("[data-s21cd-hidden]").forEach(function (node) {
-      node.hidden = node.dataset.s21cdWasHidden === "true";
-      delete node.dataset.s21cdHidden;
-      delete node.dataset.s21cdWasHidden;
-    });
   }
   async function recallPlan(section) {
     var status = section.querySelector("[data-s21cd-status]");
@@ -232,13 +243,21 @@
   function start() {
     injectStyle();
     document.addEventListener("click", function (event) {
+      var moduleCard = event.target.closest("[data-open-module]");
+      if (moduleCard) {
+        if (moduleCard.getAttribute("data-open-module").toLowerCase() === "henry-kahoot-arena.html") window.setTimeout(mountCommander, 0);
+        else restoreCommander();
+        return;
+      }
       var button = event.target.closest("#moduleNav .nav-button, #mainNav .nav-button");
-      if (!ourSpaceSignal(button)) return;
-      var view = document.querySelector("#content .client-workspace-view");
-      if (view) view.dataset.s21CommanderCancelled = "false";
-      window.setTimeout(mountCommander, 0);
+      if (ourSpaceSignal(button)) {
+        var view = document.querySelector("#content .client-workspace-view");
+        if (view) view.dataset.s21CommanderCancelled = "false";
+        window.setTimeout(mountCommander, 0);
+      } else if (button) restoreCommander();
     }, true);
-    new MutationObserver(function () { mountCommander(); watchStudent(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "data-module", "data-view", "aria-current"] });
+    document.addEventListener("load", function (event) { if (event.target && event.target.id === "moduleFrame") mountCommander(); }, true);
+    new MutationObserver(function () { mountCommander(); watchStudent(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "data-module", "data-view", "aria-current", "src"] });
     mountCommander();
     watchStudent();
   }

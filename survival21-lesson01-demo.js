@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.18a";
+  var BUILD = "01.01.18b";
   var LESSON_KEY = "survival21-cycle1-lesson01-tony";
   var course = {
     id: LESSON_KEY,

@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.18a`; nhánh triển khai `main`.
-- Bước kế tiếp: nghiệm thu thao tác Commander → Our Space → Student trong trình duyệt khi được chia sẻ; không chạy Playwright.
+- Chốt theo `Build 01.01.18b`; nhánh triển khai `main`.
+- Bước kế tiếp: xác nhận Pages phục vụ `Build 01.01.18b`, rồi nghiệm thu thao tác Commander → Our Space → Student trong trình duyệt khi được chia sẻ; không chạy Playwright.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -235,3 +235,8 @@
 - Bind the review to the actual `arena` / Our Space destination using sidebar click, active module/title checks, and a DOM observer; render in the Commander content area rather than inside the Kahoot iframe.
 - Hide the legacy Arena toolbar and iframe while the review is open; Hủy restores the old Arena view. Keep Recall, direct HenryVault/localStorage dispatch, and strict Student day progression.
 - Synchronize the main Build badge, Welcome/Speaking labels, QR and dock versions, lesson module, and dispatch module to `01.01.18a`.
+
+## Build 01.01.18b - Bind Our Space card and review inside Arena shell
+- Catch the exact `data-open-module="Henry-Kahoot-Arena.html"` click and Arena iframe navigation/load; mount the review in `.module-shell` and hide only `#moduleFrame`.
+- Restore the Arena iframe on Cancel or when navigating to another module; preserve Student flow and strict Day 1 → Day 2 → Day 3 → Day 0 progression.
+- Synchronize Build labels and cache queries across the main page, lesson demo, dispatch module, dock guard, and QR card to `01.01.18b`.
