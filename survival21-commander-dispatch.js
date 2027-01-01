@@ -1,10 +1,9 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.21a", KEY = "henry_s21_active_dispatch", LESSON = "01";
+  var BUILD = "01.01.21b", KEY = "henry_s21_active_dispatch", LESSON = "01";
   var DAY_NAMES = ["Day 1 (Từ Vựng)", "Day 2 (Mẫu Câu)", "Day 3 (Tổng Hợp Topic)", "Day 0 (Ngày 4: Chuyển Hóa Tự Nhiên)"];
   var studentState, studentRoot;
   window.HENRY_SURVIVAL21_DISPATCH_BUILD = BUILD;
-
   function isCommander() { return new URLSearchParams(location.search).get("mode") === "commander"; }
   function esc(value) { return String(value || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
   function courseData() { return window.henrySurvival21Lesson01; }
@@ -25,25 +24,16 @@
       "<article class=\"s21cd-card\"><h3>Day 3: Full Topic & 3 Key Questions</h3>" + d.topic.map(function (line) { return "<p>" + esc(line[0]) + "<br><small>" + esc(line[1]) + "</small></p>"; }).join("") + d.questions.map(function (q) { return "<p><b>" + esc(q[0]) + "</b><br>" + esc(q[1]) + "</p>"; }).join("") + "</article>" +
       "<article class=\"s21cd-card\"><h3>Day 0 · Ngày 4: Chuyển Hóa Tự Nhiên</h3><p>Ngày lắng đọng và chuyển kiến thức ba ngày thành phản xạ cá nhân; không phải nghỉ thụ động, không áp lực, sẵn sàng cho Lesson tiếp theo.</p>" + d.extra.map(function (g) { return "<p><b>" + esc(g[0]) + "</b><br>" + esc(g[1].join(" · ")) + "</p>"; }).join("") + "<p><b>Talk Yourself:</b> 3 điều đã học được và điều cần rèn thêm.</p></article></div>";
   }
-  function commanderPanel(targetDocument) {
-    var data = courseData(), section = targetDocument.createElement("section");
-    section.className = "s21cd";
-    section.id = "henryOurSpaceDispatchCard";
-    section.style.setProperty("display", "block", "important");
-    section.style.setProperty("visibility", "visible", "important");
-    section.style.setProperty("opacity", "1", "important");
-    section.innerHTML = "<h2>Trạm Duyệt &amp; Điều Phối Our Space — SURVIVAL 21 · Chu Kỳ 1: Lesson 01 (Self Introduction — Tony)</h2>" +
+  function commanderPanel(data) {
+    return "<section class=\"s21cd\" id=\"henryOurSpaceDispatchCard\" style=\"display:block !important;visibility:visible !important;opacity:1 !important;\">" +
+      "<h2>Trạm Duyệt &amp; Điều Phối Our Space — SURVIVAL 21 · Chu Kỳ 1: Lesson 01 (Self Introduction — Tony)</h2>" +
       "<p><b>" + esc(data.course.title) + "</b></p>" +
       "<p>Xem đủ bốn ngày, chọn ngày bắt đầu, rồi đẩy trực tiếp xuống Digital Student.</p>" +
       "<label for=\"s21cd-start\">Chọn ngày bắt đầu mở khóa cho Student</label><select id=\"s21cd-start\">" +
       DAY_NAMES.map(function (name, i) { return "<option value=\"" + i + "\">" + esc(name) + "</option>"; }).join("") + "</select>" +
       "<div class=\"s21cd-actions\"><button type=\"button\" class=\"s21cd-send\" data-s21-dispatch>🚀 Update & Đẩy Thẳng Xuống Digital Student (Mở Test Ngay)</button>" +
       "<button type=\"button\" data-s21cd-recall>Recall</button><button type=\"button\" data-s21cd-cancel>Hủy (Mở lại Arena cũ)</button></div>" +
-      "<span class=\"s21cd-status\" data-s21cd-status role=\"status\" aria-live=\"polite\"></span>" + preview(data);
-    section.querySelector("[data-s21-dispatch]").addEventListener("click", function () { dispatch(section); });
-    section.querySelector("[data-s21cd-recall]").addEventListener("click", function () { recallPlan(section); });
-    section.querySelector("[data-s21cd-cancel]").addEventListener("click", function () { cancelOurSpace(section); });
-    return section;
+      "<span class=\"s21cd-status\" data-s21cd-status role=\"status\" aria-live=\"polite\"></span>" + preview(data) + "</section>";
   }
   function ourSpaceSignal(node) {
     if (!node) return false;
@@ -78,27 +68,18 @@
     panel.remove();
   }
   function mountCommander() {
-    if (!courseData()) return;
-    var standalone = window.self === window.top && /03-CONG-CU-GIANG-DAY\/Henry-Kahoot-Arena\.html$/i.test(location.pathname);
-    if (standalone) {
-      var mount = document.getElementById("ourSpaceSurvival21Mount");
-      if (!mount || document.getElementById("henryOurSpaceDispatchCard")) return;
-      injectStyle();
-      mount.appendChild(commanderPanel(document));
-      return;
-    }
-    if (!isCommander()) return;
+    var mount = document.getElementById("ourSpaceSurvival21Mount"), data = courseData();
+    if (mount) { if (!data || document.getElementById("henryOurSpaceDispatchCard")) return; injectStyle(); mount.innerHTML = commanderPanel(data); return; }
+    if (!data || !isCommander()) return;
     var frame = arenaFrame(), view = frame && frame.closest(".client-workspace-view"), shell = frame && frame.closest(".module-shell");
     if (!frame) { restoreCommander(); return; }
     if (!view || !shell || view.dataset.s21CommanderCancelled === "true" || shell.querySelector("#henryOurSpaceDispatchCard")) return;
-    injectStyle(); hideArenaFrame(frame); shell.insertBefore(commanderPanel(document), frame);
+    injectStyle(); hideArenaFrame(frame); frame.insertAdjacentHTML("beforebegin", commanderPanel(data));
   }
   function cancelOurSpace(section) {
     if (section.parentElement && section.parentElement.id === "ourSpaceSurvival21Mount") { section.remove(); return; }
     var view = section.closest(".client-workspace-view"), frame = section.parentElement.querySelector("#moduleFrame");
-    restoreArenaFrame(frame);
-    view.dataset.s21CommanderCancelled = "true";
-    section.remove();
+    restoreArenaFrame(frame); view.dataset.s21CommanderCancelled = "true"; section.remove();
   }
   async function recallPlan(section) {
     var status = section.querySelector("[data-s21cd-status]");
@@ -236,6 +217,16 @@
     loadPlan().then(function (plan) { studentState = plan; renderLocks(root); }).catch(function (error) { lockAll(root, error.message); });
   }
   document.addEventListener("click", function (event) {
+    var action = event.target.closest("#henryOurSpaceDispatchCard [data-s21-dispatch], #henryOurSpaceDispatchCard [data-s21cd-recall], #henryOurSpaceDispatchCard [data-s21cd-cancel]");
+    if (action) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      var panel = action.closest("#henryOurSpaceDispatchCard");
+      if (action.matches("[data-s21-dispatch]")) dispatch(panel);
+      else if (action.matches("[data-s21cd-recall]")) recallPlan(panel);
+      else cancelOurSpace(panel);
+      return;
+    }
     var complete = event.target.closest("[data-s21cd-complete]");
     if (complete) {
       event.preventDefault();
