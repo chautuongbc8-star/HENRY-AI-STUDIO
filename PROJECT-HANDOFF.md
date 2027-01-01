@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.16a`; nhánh triển khai `main`.
+- Chốt theo `Build 01.01.17a`; nhánh triển khai `main`.
 - Bước kế tiếp: khắc phục Pages API 404; homepage hiện vẫn phục vụ nội dung cũ `Build 01.01.13a`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
@@ -224,3 +224,9 @@
 - Enforce Day 1 → Day 2 → Day 3 → Day 0 through the active dispatch record; persist completed days in HenryVault and the Student My Space session state.
 - Synchronize the main, lesson demo, dispatch module, dock guard, QR card, and cache query to `01.01.16a`.
 - The Pages API returns 404; the homepage still serves old `Build 01.01.13a` and the new dispatch asset returns 404, so this `main` push is not Live yet.
+
+## Build 01.01.17a - Our Space Survival 21 review and dispatch
+- Move the Commander Survival 21 review from Digital Resource Vault into the existing Our Space Kahoot module; temporarily hide its legacy header/setup and restore them with Cancel.
+- Add direct Student dispatch, Recall of the last selected starting day, and Cancel without deleting an existing dispatch; retain the strict Day 1 → Day 2 → Day 3 → Day 0 Student progression.
+- Synchronize the main Build badge, Welcome/Speaking labels, QR and dock versions, lesson module, and dispatch module to `01.01.17a`.
+- The prior Pages check returned API 404 and the homepage still served Build `01.01.13a`; source changes pushed to `main` do not establish that the public site is Live.

@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.16a", KEY = "henry_s21_active_dispatch", LESSON = "01";
+  var BUILD = "01.01.17a", KEY = "henry_s21_active_dispatch", LESSON = "01";
   var DAY_NAMES = ["Day 1 (Từ Vựng)", "Day 2 (Mẫu Câu)", "Day 3 (Tổng Hợp Topic)", "Day 0 (Ngày 4: Chuyển Hóa Tự Nhiên)"];
   var studentState, studentRoot;
   window.HENRY_SURVIVAL21_DISPATCH_BUILD = BUILD;
@@ -9,12 +9,13 @@
   function esc(value) { return String(value || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
   function courseData() { return window.henrySurvival21Lesson01; }
   function sayError(node, text, error) { if (node) node.textContent = text; console.error("[SURVIVAL 21 dispatch]", text, error || ""); }
-  function injectStyle() {
-    if (document.getElementById("s21cd-style")) return;
-    var style = document.createElement("style");
+  function injectStyle(targetDocument) {
+    var target = targetDocument || document;
+    if (target.getElementById("s21cd-style")) return;
+    var style = target.createElement("style");
     style.id = "s21cd-style";
-    style.textContent = ".s21cd{margin:18px 0;padding:18px;border:1px solid #00b14f;border-radius:20px;background:linear-gradient(145deg,#fff,#f0fdf4);box-shadow:0 10px 24px rgba(0,177,79,.12);color:#12352a;font:600 16px/1.5 system-ui,Segoe UI,sans-serif}.s21cd h2{margin:0;color:#065f46;font-size:23px}.s21cd h3{margin:16px 0 7px;color:#065f46}.s21cd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.s21cd-card{padding:14px;border:1px solid #cdebd7;border-radius:14px;background:#fff}.s21cd label{display:block;font-weight:800;margin:14px 0 6px}.s21cd select,.s21cd button{min-height:44px;border:1px solid #00b14f;border-radius:12px;padding:9px 13px;background:#fff;color:#065f46;font:inherit;font-weight:800}.s21cd button{cursor:pointer;background:#dcfce7}.s21cd .s21cd-send{width:100%;margin-top:12px;background:#00b14f;color:#fff;font-size:17px}.s21cd-status{display:block;min-height:24px;margin-top:8px;color:#92400e}.s21cd-lock{margin:12px 0;padding:12px;border-radius:12px;background:#fffbeb;color:#92400e}.s21cd-active{outline:2px solid #00b14f;background:#dcfce7!important}.s21cd [data-s21-locked=true]{color:#64748b!important;background:#f1f5f9!important}.s21cd-progress{margin-top:16px;padding:12px;border-radius:14px;background:#f0fdf4}.s21cd-progress button{background:#00b14f;color:#fff}@media(max-width:600px){.s21cd{padding:12px}.s21cd h2{font-size:20px}.s21cd .s21cd-send{font-size:15px}}";
-    document.head.appendChild(style);
+    style.textContent = ".s21cd{margin:18px 0;padding:18px;border:1px solid #00b14f;border-radius:20px;background:linear-gradient(145deg,#fff,#f0fdf4);box-shadow:0 10px 24px rgba(0,177,79,.12);color:#12352a;font:600 16px/1.5 system-ui,Segoe UI,sans-serif}.s21cd h2{margin:0;color:#065f46;font-size:23px}.s21cd h3{margin:16px 0 7px;color:#065f46}.s21cd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.s21cd-card{padding:14px;border:1px solid #cdebd7;border-radius:14px;background:#fff}.s21cd label{display:block;font-weight:800;margin:14px 0 6px}.s21cd select,.s21cd button{min-height:44px;border:1px solid #00b14f;border-radius:12px;padding:9px 13px;background:#fff;color:#065f46;font:inherit;font-weight:800}.s21cd button{cursor:pointer;background:#dcfce7}.s21cd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.s21cd .s21cd-send{flex:1 1 270px;background:#00b14f;color:#fff;font-size:17px}.s21cd-status{display:block;min-height:24px;margin-top:8px;color:#92400e}.s21cd-lock{margin:12px 0;padding:12px;border-radius:12px;background:#fffbeb;color:#92400e}.s21cd-active{outline:2px solid #00b14f;background:#dcfce7!important}.s21cd [data-s21-locked=true]{color:#64748b!important;background:#f1f5f9!important}.s21cd-progress{margin-top:16px;padding:12px;border-radius:14px;background:#f0fdf4}.s21cd-progress button{background:#00b14f;color:#fff}@media(max-width:600px){.s21cd{padding:12px}.s21cd h2{font-size:20px}.s21cd .s21cd-send{font-size:15px}}";
+    target.head.appendChild(style);
   }
   function preview(data) {
     var d = data;
@@ -24,54 +25,79 @@
       "<article class=\"s21cd-card\"><h3>Day 3 · Full Topic & 3 Questions</h3>" + d.topic.map(function (line) { return "<p>" + esc(line[0]) + "<br><small>" + esc(line[1]) + "</small></p>"; }).join("") + d.questions.map(function (q) { return "<p><b>" + esc(q[0]) + "</b><br>" + esc(q[1]) + "</p>"; }).join("") + "</article>" +
       "<article class=\"s21cd-card\"><h3>Day 0 · Ngày 4: Chuyển Hóa Tự Nhiên</h3><p>Ngày lắng đọng và chuyển kiến thức ba ngày thành phản xạ cá nhân; không phải nghỉ thụ động, không áp lực, sẵn sàng cho Lesson tiếp theo.</p>" + d.extra.map(function (g) { return "<p><b>" + esc(g[0]) + "</b><br>" + esc(g[1].join(" · ")) + "</p>"; }).join("") + "<p><b>Talk Yourself:</b> 3 điều đã học được và điều cần rèn thêm.</p></article></div>";
   }
-  function commanderPanel() {
-    var data = courseData(), section = document.createElement("section");
+  function commanderPanel(targetDocument) {
+    var data = courseData(), section = targetDocument.createElement("section");
     section.className = "s21cd";
     section.id = "s21-commander-review";
-    section.innerHTML = "<h2>Duyệt & Chỉ Định Lộ Trình · Survival 21 · Chu Kỳ 1: Lesson 01 (Tony)</h2>" +
-      "<p>Xem đủ bốn ngày trước khi chỉ định gói học cho Digital Student.</p>" +
+    section.innerHTML = "<h2>Our Space · Commander ↔ Parent ↔ Student</h2>" +
+      "<p><b>Duyệt Học Phần Đóng Seal Vàng:</b> " + esc(data.course.title) + "</p>" +
+      "<p>Xem đủ bốn ngày, chọn ngày bắt đầu, rồi đẩy trực tiếp xuống Digital Student.</p>" +
       "<label for=\"s21cd-start\">Chọn ngày bắt đầu mở khóa cho Student</label><select id=\"s21cd-start\">" +
       DAY_NAMES.map(function (name, i) { return "<option value=\"" + i + "\">" + esc(name) + "</option>"; }).join("") + "</select>" +
-      "<button type=\"button\" class=\"s21cd-send\" data-s21-dispatch>🚀 Duyệt & Đẩy Thẳng Xuống Digital Student (Mở Test Ngay)</button>" +
+      "<div class=\"s21cd-actions\"><button type=\"button\" class=\"s21cd-send\" data-s21-dispatch>🚀 Update & Đẩy Thẳng Xuống Digital Student</button>" +
+      "<button type=\"button\" data-s21cd-recall>Recall</button><button type=\"button\" data-s21cd-cancel>Hủy</button></div>" +
       "<span class=\"s21cd-status\" data-s21cd-status role=\"status\" aria-live=\"polite\"></span>" + preview(data);
-    section.querySelector("[data-s21-dispatch]").addEventListener("click", dispatch);
+    section.querySelector("[data-s21-dispatch]").addEventListener("click", function () { dispatch(section); });
+    section.querySelector("[data-s21cd-recall]").addEventListener("click", function () { recallPlan(section); });
+    section.querySelector("[data-s21cd-cancel]").addEventListener("click", function () { cancelOurSpace(section); });
     return section;
   }
   function mountCommander() {
     if (!isCommander()) return;
-    var data = courseData();
-    if (!data) return;
-    injectStyle();
-    var shortcut = document.querySelector("#bespokePanel .bespoke-panel-head");
-    if (shortcut && !shortcut.querySelector("[data-s21cd-open]")) {
-      var link = document.createElement("button");
-      link.type = "button";
-      link.textContent = "Duyệt Survival 21 · Lesson 01";
-      link.dataset.s21cdOpen = "1";
-      link.addEventListener("click", function () {
-        var resources = document.querySelector('#mainNav [data-view="resources"]');
-        if (resources) resources.click();
-      });
-      shortcut.appendChild(link);
+    if (!courseData()) return;
+    var frame = document.getElementById("moduleFrame");
+    if (!frame || !/henry-kahoot-arena\.html/i.test(frame.getAttribute("src") || "")) return;
+    if (frame.dataset.s21CommanderBound !== "true") {
+      frame.dataset.s21CommanderBound = "true";
+      frame.addEventListener("load", function () { mountOurSpace(frame); });
     }
-    var heading = document.getElementById("vaultTitleHeading");
-    var view = heading && heading.closest(".view");
-    if (!view || view.querySelector("#s21-commander-review")) return;
-    var section = commanderPanel();
-    view.insertBefore(section, view.children[1] || null);
+    mountOurSpace(frame);
   }
-  async function dispatch() {
-    var node = document.querySelector("#s21-commander-review [data-s21cd-status]");
-    var choice = document.getElementById("s21cd-start");
+  function mountOurSpace(frame) {
+    var targetDocument = frame.contentDocument;
+    if (!targetDocument || !targetDocument.body || targetDocument.body.dataset.s21CommanderCancelled === "true" ||
+        !targetDocument.querySelector("#setupTitle") || targetDocument.getElementById("s21-commander-review")) return;
+    injectStyle(targetDocument);
+    var header = targetDocument.querySelector("header"), main = targetDocument.querySelector("main");
+    if (!main) return;
+    if (header) header.hidden = true;
+    main.hidden = true;
+    main.insertAdjacentElement("afterend", commanderPanel(targetDocument));
+  }
+  function cancelOurSpace(section) {
+    var targetDocument = section.ownerDocument;
+    var main = targetDocument.querySelector("main"), header = targetDocument.querySelector("header");
+    targetDocument.body.dataset.s21CommanderCancelled = "true";
+    section.remove();
+    if (main) main.hidden = false;
+    if (header) header.hidden = false;
+  }
+  async function recallPlan(section) {
+    var status = section.querySelector("[data-s21cd-status]");
+    try {
+      await window.HenryVault.ready;
+      var raw = localStorage.getItem(KEY);
+      var plan = raw ? JSON.parse(raw) : await window.HenryVault.get("session", KEY);
+      if (!plan) { status.textContent = "Chưa có lộ trình đã gửi để Recall."; return; }
+      if (plan.lessonId !== LESSON || !Number.isInteger(plan.startDay) || plan.startDay < 0 || plan.startDay > 3) throw new Error("Lộ trình đã lưu không hợp lệ cho Lesson 01.");
+      section.querySelector("#s21cd-start").value = String(plan.startDay);
+      status.textContent = "Đã Recall lộ trình đã gửi · " + DAY_NAMES[plan.startDay] + ".";
+    } catch (error) { sayError(status, "Không thể Recall lộ trình từ HenryVault.", error); }
+  }
+  async function dispatch(section) {
+    var node = section.querySelector("[data-s21cd-status]");
+    var choice = section.querySelector("#s21cd-start");
     try {
       var data = courseData();
       if (!data || !window.HenryVault || !window.HenryVault.set) throw new Error("Lesson data or HenryVault is unavailable.");
       var startDay = Number(choice.value);
+      if (!Number.isInteger(startDay) || startDay < 0 || startDay > 3) throw new Error("Starting day is invalid.");
       var plan = { lessonId: LESSON, title: data.course.title, build: BUILD, startDay: startDay, currentDay: startDay, completedDays: [], status: "active", dispatchedAt: new Date().toISOString() };
       await window.HenryVault.ready;
+      var previous = localStorage.getItem(KEY);
       localStorage.setItem(KEY, JSON.stringify(plan));
       try { await window.HenryVault.set("session", KEY, plan); }
-      catch (error) { localStorage.removeItem(KEY); throw error; }
+      catch (error) { if (previous === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, previous); throw error; }
       var url = new URL(location.pathname, location.origin);
       url.searchParams.set("student", "1");
       url.searchParams.set("role", "student");
