@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.17a`; nhánh triển khai `main`.
-- Bước kế tiếp: khắc phục Pages API 404; homepage hiện vẫn phục vụ nội dung cũ `Build 01.01.13a`.
+- Chốt theo `Build 01.01.18a`; nhánh triển khai `main`.
+- Bước kế tiếp: nghiệm thu thao tác Commander → Our Space → Student trong trình duyệt khi được chia sẻ; không chạy Playwright.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -229,4 +229,9 @@
 - Move the Commander Survival 21 review from Digital Resource Vault into the existing Our Space Kahoot module; temporarily hide its legacy header/setup and restore them with Cancel.
 - Add direct Student dispatch, Recall of the last selected starting day, and Cancel without deleting an existing dispatch; retain the strict Day 1 → Day 2 → Day 3 → Day 0 Student progression.
 - Synchronize the main Build badge, Welcome/Speaking labels, QR and dock versions, lesson module, and dispatch module to `01.01.17a`.
-- The prior Pages check returned API 404 and the homepage still served Build `01.01.13a`; source changes pushed to `main` do not establish that the public site is Live.
+- Initial Pages fetch was stale; deployment run #523 later succeeded and served Build `01.01.17a` on the public homepage.
+
+## Build 01.01.18a - Bind Survival 21 review to Commander Our Space
+- Bind the review to the actual `arena` / Our Space destination using sidebar click, active module/title checks, and a DOM observer; render in the Commander content area rather than inside the Kahoot iframe.
+- Hide the legacy Arena toolbar and iframe while the review is open; Hủy restores the old Arena view. Keep Recall, direct HenryVault/localStorage dispatch, and strict Student day progression.
+- Synchronize the main Build badge, Welcome/Speaking labels, QR and dock versions, lesson module, and dispatch module to `01.01.18a`.

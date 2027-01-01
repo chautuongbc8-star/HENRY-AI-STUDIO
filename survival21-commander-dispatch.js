@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.17a", KEY = "henry_s21_active_dispatch", LESSON = "01";
+  var BUILD = "01.01.18a", KEY = "henry_s21_active_dispatch", LESSON = "01";
   var DAY_NAMES = ["Day 1 (Từ Vựng)", "Day 2 (Mẫu Câu)", "Day 3 (Tổng Hợp Topic)", "Day 0 (Ngày 4: Chuyển Hóa Tự Nhiên)"];
   var studentState, studentRoot;
   window.HENRY_SURVIVAL21_DISPATCH_BUILD = BUILD;
@@ -34,43 +34,50 @@
       "<p>Xem đủ bốn ngày, chọn ngày bắt đầu, rồi đẩy trực tiếp xuống Digital Student.</p>" +
       "<label for=\"s21cd-start\">Chọn ngày bắt đầu mở khóa cho Student</label><select id=\"s21cd-start\">" +
       DAY_NAMES.map(function (name, i) { return "<option value=\"" + i + "\">" + esc(name) + "</option>"; }).join("") + "</select>" +
-      "<div class=\"s21cd-actions\"><button type=\"button\" class=\"s21cd-send\" data-s21-dispatch>🚀 Update & Đẩy Thẳng Xuống Digital Student</button>" +
-      "<button type=\"button\" data-s21cd-recall>Recall</button><button type=\"button\" data-s21cd-cancel>Hủy</button></div>" +
+      "<div class=\"s21cd-actions\"><button type=\"button\" class=\"s21cd-send\" data-s21-dispatch>🚀 Update & Đẩy Thẳng Xuống Digital Student (Mở Test Ngay)</button>" +
+      "<button type=\"button\" data-s21cd-recall>Recall</button><button type=\"button\" data-s21cd-cancel>Hủy (Mở lại Arena cũ)</button></div>" +
       "<span class=\"s21cd-status\" data-s21cd-status role=\"status\" aria-live=\"polite\"></span>" + preview(data);
     section.querySelector("[data-s21-dispatch]").addEventListener("click", function () { dispatch(section); });
     section.querySelector("[data-s21cd-recall]").addEventListener("click", function () { recallPlan(section); });
     section.querySelector("[data-s21cd-cancel]").addEventListener("click", function () { cancelOurSpace(section); });
     return section;
   }
-  function mountCommander() {
-    if (!isCommander()) return;
-    if (!courseData()) return;
-    var frame = document.getElementById("moduleFrame");
-    if (!frame || !/henry-kahoot-arena\.html/i.test(frame.getAttribute("src") || "")) return;
-    if (frame.dataset.s21CommanderBound !== "true") {
-      frame.dataset.s21CommanderBound = "true";
-      frame.addEventListener("load", function () { mountOurSpace(frame); });
-    }
-    mountOurSpace(frame);
+  function ourSpaceSignal(node) {
+    if (!node) return false;
+    return /arena|kahoot|our\s*space|edutainment/i.test((node.getAttribute("data-module") || "") + " " +
+      (node.getAttribute("data-view") || "") + " " + (node.textContent || ""));
   }
-  function mountOurSpace(frame) {
-    var targetDocument = frame.contentDocument;
-    if (!targetDocument || !targetDocument.body || targetDocument.body.dataset.s21CommanderCancelled === "true" ||
-        !targetDocument.querySelector("#setupTitle") || targetDocument.getElementById("s21-commander-review")) return;
-    injectStyle(targetDocument);
-    var header = targetDocument.querySelector("header"), main = targetDocument.querySelector("main");
-    if (!main) return;
-    if (header) header.hidden = true;
-    main.hidden = true;
-    main.insertAdjacentElement("afterend", commanderPanel(targetDocument));
+  function isOurSpaceActive() {
+    var active = document.querySelector("#moduleNav .nav-button.active, #mainNav .nav-button.active");
+    if (ourSpaceSignal(active)) return true;
+    var frame = document.getElementById("moduleFrame");
+    if (frame && /henry-kahoot-arena\.html/i.test(frame.getAttribute("src") || "")) return true;
+    var title = Array.prototype.map.call(document.querySelectorAll(".breadcrumb, .module-toolbar, #breadcrumbName"), function (node) { return node.textContent; }).join(" ");
+    return /our\s*space|edutainment|kahoot/i.test(title);
+  }
+  function mountCommander() {
+    if (!isCommander() || !courseData() || !isOurSpaceActive()) return;
+    var view = document.querySelector("#content .client-workspace-view");
+    if (!view || view.dataset.s21CommanderCancelled === "true" || view.querySelector("#s21-commander-review")) return;
+    injectStyle();
+    var legacy = [view.querySelector(".module-toolbar"), view.querySelector(".module-shell")].filter(Boolean);
+    legacy.forEach(function (node) {
+      node.dataset.s21cdWasHidden = String(node.hidden);
+      node.dataset.s21cdHidden = "true";
+      node.hidden = true;
+    });
+    var panel = commanderPanel(document), anchor = legacy[0] || view.firstElementChild;
+    view.insertBefore(panel, anchor || null);
   }
   function cancelOurSpace(section) {
-    var targetDocument = section.ownerDocument;
-    var main = targetDocument.querySelector("main"), header = targetDocument.querySelector("header");
-    targetDocument.body.dataset.s21CommanderCancelled = "true";
+    var view = section.parentElement;
+    view.dataset.s21CommanderCancelled = "true";
     section.remove();
-    if (main) main.hidden = false;
-    if (header) header.hidden = false;
+    view.querySelectorAll("[data-s21cd-hidden]").forEach(function (node) {
+      node.hidden = node.dataset.s21cdWasHidden === "true";
+      delete node.dataset.s21cdHidden;
+      delete node.dataset.s21cdWasHidden;
+    });
   }
   async function recallPlan(section) {
     var status = section.querySelector("[data-s21cd-status]");
@@ -224,7 +231,14 @@
   }, true);
   function start() {
     injectStyle();
-    new MutationObserver(function () { mountCommander(); watchStudent(); }).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest("#moduleNav .nav-button, #mainNav .nav-button");
+      if (!ourSpaceSignal(button)) return;
+      var view = document.querySelector("#content .client-workspace-view");
+      if (view) view.dataset.s21CommanderCancelled = "false";
+      window.setTimeout(mountCommander, 0);
+    }, true);
+    new MutationObserver(function () { mountCommander(); watchStudent(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "data-module", "data-view", "aria-current"] });
     mountCommander();
     watchStudent();
   }
