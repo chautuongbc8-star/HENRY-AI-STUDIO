@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.11a`; nhánh triển khai `main`.
-- Bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
+- Chốt theo `Build 01.01.13a`; nhánh triển khai `main`.
+- Bước kế tiếp: xác nhận Live `Build 01.01.13a` sau khi push; nhận Lesson 02 theo Order riêng.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -210,3 +210,10 @@
 - Add the four SCRIPT_TEST lessons as protected Commander-only built-ins in the native `#lessonSelect`; preserve each provided line as a displayed and spoken unit.
 - Seed the four lessons into HenryVault and route dropdown selection through the existing ElevenLabs playback, without adding UI or changing Student/Note surfaces.
 - Synchronize the app, header/Welcome/Speaking badges, QR card, dock guard, and module cache URL to `01.01.11a`.
+
+## Build 01.01.13a - SURVIVAL 21 Cycle 1 Lesson 01 student demo
+- Add `survival21-lesson01-demo.js` as an independent demo launcher on the Student Flashcard and Speaking module views; keep the locked Student apps and Note drawer source unchanged.
+- Seed `SURVIVAL 21 — Chu kỳ 1: Lesson 01 (Self Introduction — Tony)` in HenryVault `lessons` with the `Golden-Sealed` label, and present Day 1 vocabulary, Day 2 sentence patterns, Day 3 topic/questions, and Day 0 natural assimilation.
+- Use the existing ElevenLabs configuration for model playback and HenryVault `recordings` for microphone takes; write Cycle 1 completion to the personal Note list and Student My Space session record.
+- The repository did not contain a canonical Tony Lesson 01 text; the demo topic was composed from the sentences and vocabulary specified in this Order.
+- Synchronize the main Build, Welcome/Speaking labels, QR card, dock guard, and demo module cache query to `01.01.13a`.
