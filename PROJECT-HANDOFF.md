@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 31.12.16a` lúc 15:10 ngày 31/12/2026; nhánh triển khai `main`.
+- Chốt theo `Build 01.01.08b`; nhánh triển khai `main`.
 - Bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
@@ -180,3 +180,7 @@
 ## Build 31.12.16a - Clean active-module handoff
 - Synchronize active module Build/cache versions and remove stale or missing script references; retain sealed Student/Parent modules.
 - Chốt snapshot lúc 15:10 ngày 31/12/2026; bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
+
+## Build 01.01.08b - Happy Visuals Commander header
+- Replace only the redundant Commander header QR Pass and Preview controls with a 36px pearl-white Build badge and emerald status dot; keep the Customize Modules controls, sealed Student UI, and Note control unchanged.
+- Synchronize the main Build, Welcome Gate, Speaking, QR card, active Commander scripts, and cache queries to `01.01.08b`.
