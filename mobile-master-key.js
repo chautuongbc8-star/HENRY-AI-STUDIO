@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "31.12.21a";
+  var BUILD = "01.01.07a";
   var ACTIVE_CLASS = "mobile-master-key-active";
   var EXPORT_KEY = "henry_mobile_qr_pass_exports";
   var ROLE_KEY = "henry_mobile_test_role";
@@ -135,8 +135,8 @@
       "#mobile-master-key *{box-sizing:border-box}#mobile-master-key button{font:inherit;touch-action:manipulation;cursor:pointer}" +
       "#mobile-master-key .mmk-screen{position:absolute;inset:0;overflow:auto;padding:16px 14px calc(100px + env(safe-area-inset-bottom,0px));background:#F8FAFC}" +
       "#mobile-master-key .mmk-wrap{width:min(620px,100%);margin:0 auto;display:grid;gap:12px}" +
-      "#mobile-master-key .mmk-card{border:1px solid rgba(212,175,55,.35);border-bottom:2px solid #00B14F;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.04)}" +
-      "#mobile-master-key .mmk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 16px}" +
+      "#mobile-master-key .mmk-card{border:1px solid rgba(212,175,55,.35);border-radius:20px;background:#FFFFFF;box-shadow:0 8px 24px rgba(15,23,42,.04)}" +
+      "#mobile-master-key .mmk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 2px}" +
       "#mobile-master-key h1{margin:0;color:#0F172A;font-size:22px;line-height:1.2;font-weight:900}#mobile-master-key .mmk-subtitle{margin:5px 0 0;color:#475569;font-size:12px;font-weight:750;letter-spacing:.025em}" +
       "#mobile-master-key .mmk-pc{flex:none;min-height:42px;padding:7px 12px;border:1px solid #D4AF37;border-radius:12px;background:#FFFBEB;color:#0F172A;font-size:13px;font-weight:850}" +
       "#mobile-master-key .mmk-pulse-card{padding:14px 14px 13px}#mobile-master-key .mmk-pulse-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}" +
@@ -145,9 +145,10 @@
       "#mobile-master-key .mmk-metric b{overflow:hidden;color:#047857;font-size:20px;font-weight:900;text-overflow:ellipsis}#mobile-master-key .mmk-metric span{color:#475569;font-size:12px;font-weight:750}" +
       "#mobile-master-key .mmk-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}#mobile-master-key .mmk-roles button{min-height:44px;padding:6px;border:1px solid #DCE4E9;border-radius:13px;background:#fff;color:#334155;font-size:13px;font-weight:800}" +
       "#mobile-master-key .mmk-roles [aria-pressed=true]{border-color:#00B14F;background:#ECFDF5;color:#047857}" +
+      "#mobile-master-key .mmk-qr-card{padding:13px}" +
       "#mobile-master-key .mmk-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px}" +
       "#mobile-master-key .mmk-action{min-height:48px;padding:9px 10px;border:1px solid #DCE4E9;border-radius:14px;background:#F8FAFC;color:#0F172A;font-size:14px;font-weight:850;line-height:1.3}" +
-      "#mobile-master-key .mmk-action:active{border-color:#00B14F;background:#F0FDF4}#mobile-master-key .mmk-action-primary{grid-column:1/-1;min-height:50px;border-color:#00B14F;background:#00B14F;color:#fff;font-size:15px}" +
+      "#mobile-master-key .mmk-action:active{border-color:#00B14F;background:#F0FDF4}#mobile-master-key .mmk-action-primary{width:100%;min-height:50px;border-color:#00B14F;background:#00B14F;color:#fff;font-size:15px}" +
       "#mobile-master-key [data-status]{grid-column:1/-1;min-height:18px;margin:0;color:#047857;font-size:13px;font-weight:700}#mobile-master-key [data-status][data-error=true]{color:#B91C1C}" +
       "#mobile-master-key .mmk-return{display:none;pointer-events:auto;position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:1;min-height:46px;padding:8px 13px;border:1px solid #D4AF37;border-radius:13px;background:#fff;color:#0F172A;font-weight:850;box-shadow:0 5px 18px rgba(15,23,42,.08)}" +
       "#mobile-master-key.is-original{overflow:visible;pointer-events:none;background:transparent}#mobile-master-key.is-original .mmk-screen{display:none}#mobile-master-key.is-original .mmk-return{display:block}";
@@ -155,12 +156,12 @@
     root = document.createElement("div");
     root.id = "mobile-master-key";
     root.innerHTML =
-      '<main class="mmk-screen"><div class="mmk-wrap"><header class="mmk-card mmk-head"><div><h1>COMMANDER KEY</h1><p class="mmk-subtitle">MOBILE MASTER KEY · Build ' + BUILD + '</p></div><button class="mmk-pc" data-action="pc">PC View</button></header>' +
+      '<main class="mmk-screen"><div class="mmk-wrap"><header class="mmk-head"><div><h1>COMMANDER KEY</h1><p class="mmk-subtitle">MOBILE MASTER KEY · Build ' + BUILD + '</p></div><button class="mmk-pc" data-action="pc">PC View</button></header>' +
       '<section class="mmk-card mmk-pulse-card" aria-label="Live Pulse &amp; Role Switch"><div class="mmk-pulse-head"><h2>Live Pulse &amp; Role Switch</h2><button class="mmk-refresh" data-action="pulse">↻ Pulse</button></div>' +
       '<div class="mmk-metrics"><div class="mmk-metric"><b data-vault>…</b><span>Vault</span></div><div class="mmk-metric"><b data-qr>…</b><span>QR Pass</span></div><div class="mmk-metric"><b data-seal>OK</b><span>Seal</span></div></div>' +
       '<div class="mmk-roles"><button data-role="commander">Commander</button><button data-role="parent">Parent</button><button data-role="student">Student</button></div></section>' +
-      '<section class="mmk-card mmk-actions" aria-label="Commander actions"><button class="mmk-action mmk-action-primary" data-action="qr">Tạo Thiệp QR Đế Gia</button>' +
-      '<button class="mmk-action" data-action="vault">Kho Seal Vàng</button><button class="mmk-action" data-action="commands">Update · Recall · Hủy</button><p data-status role="status" aria-live="polite"></p></section></div></main>' +
+      '<section class="mmk-card mmk-qr-card" aria-label="Thiệp QR Đế Gia"><button class="mmk-action mmk-action-primary" data-action="qr">Tạo Thiệp QR Đế Gia</button></section>' +
+      '<section class="mmk-card mmk-actions" aria-label="Commander actions"><button class="mmk-action" data-action="vault">Kho Seal Vàng</button><button class="mmk-action" data-action="commands">Update · Recall · Hủy</button><p data-status role="status" aria-live="polite"></p></section></div></main>' +
       '<button class="mmk-return" data-return hidden>← COMMANDER KEY</button>';
     document.body.classList.add(ACTIVE_CLASS);
     document.body.appendChild(root);
