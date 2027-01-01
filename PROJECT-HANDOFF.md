@@ -8,7 +8,7 @@
 
 ## Snapshot
 - Chốt theo `Build 01.01.16a`; nhánh triển khai `main`.
-- Bước kế tiếp: xác nhận Publish Live sau khi cấu hình GitHub Pages; Pages hiện trả 404.
+- Bước kế tiếp: khắc phục Pages API 404; homepage hiện vẫn phục vụ nội dung cũ `Build 01.01.13a`.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -223,4 +223,4 @@
 - Add `role=student` alongside the requested `student=1&s21_lesson=01&s21_day=...` parameters so the existing Student role gate clears Commander state correctly.
 - Enforce Day 1 → Day 2 → Day 3 → Day 0 through the active dispatch record; persist completed days in HenryVault and the Student My Space session state.
 - Synchronize the main, lesson demo, dispatch module, dock guard, QR card, and cache query to `01.01.16a`.
-- GitHub Pages is not enabled for this repository (Pages endpoint and live URL return 404); pushing `main` alone does not publish the site.
+- The Pages API returns 404; the homepage still serves old `Build 01.01.13a` and the new dispatch asset returns 404, so this `main` push is not Live yet.
