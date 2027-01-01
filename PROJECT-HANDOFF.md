@@ -1,4 +1,4 @@
-# HENRY-AI-STUDIO — BẢN ĐÓNG GÓI DI SẢN & SỔ TAY CÔNG TÁC 2027 (`Build 01.01.07b`)
+# HENRY-AI-STUDIO — BẢN ĐÓNG GÓI DI SẢN & SỔ TAY CÔNG TÁC 2027 (`Build 01.01.08a`)
 
 ## Tự động hiểu ý định tự nhiên — không cần nhớ từ khóa
 - Tổng chỉ huy có thể dùng ngôn ngữ tự nhiên; tự ánh xạ yêu cầu theo ý định, không đòi hỏi từ khóa hay cú pháp cố định.
@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.07b`; nhánh triển khai `main`.
+- Chốt theo `Build 01.01.08a`; nhánh triển khai `main`.
 - `COMMANDER KEY` trên mobile có ba ngăn thẳng hàng: Live Pulse/Role Switch, QR Đế Gia, và Kho Seal Vàng/Bộ 3 Quyền Lực; giữ khoảng đệm 100px cho nút Note.
 - Live Pulse đọc HenryVault/localStorage; Role Switch chỉ lưu preview trong session, không điều hướng hoặc sửa hồ sơ Student/Parent.
 - Cổng `STUDENT` và các khu vực Khóa Vàng được giữ nguyên; `/golden-seal/` không được cập nhật ngoài lệnh phát hành riêng.
@@ -256,3 +256,8 @@
 ## Build 01.01.07b - Commander header build badge
 - Replace the Commander header QR Pass and Preview controls with a pearl-and-gold badge populated from `CURRENT_BUILD`; keep both controls in the `Customize Modules` panel unchanged.
 - Synchronize the welcome and Speaking labels, QR artwork and modal, mobile Commander Key Build, and active module cache queries to `01.01.07b`; preserve the sealed Student UI.
+
+## Build 01.01.08a - Restore bright Platinum UI
+- Restore the main `index.html` styling and behavior to the `01.01.07a` baseline; that baseline's CSS/UI was unchanged by `01.01.07b`.
+- Replace only the two Commander header controls with the specified white-and-emerald Build badge; keep the `Customize Modules` controls, sealed Student UI, and Note control unchanged.
+- Synchronize the main Build, Welcome Gate, Speaking, QR artwork/modal, mobile Commander Key, and active module cache queries to `01.01.08a`.
