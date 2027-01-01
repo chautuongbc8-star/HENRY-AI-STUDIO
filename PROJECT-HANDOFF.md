@@ -1,4 +1,4 @@
-# HENRY-AI-STUDIO — BẢN ĐÓNG GÓI DI SẢN & SỔ TAY CÔNG TÁC 2027 (`Build 01.01.07a`)
+# HENRY-AI-STUDIO — BẢN ĐÓNG GÓI DI SẢN & SỔ TAY CÔNG TÁC 2027 (`Build 01.01.07b`)
 
 ## Tự động hiểu ý định tự nhiên — không cần nhớ từ khóa
 - Tổng chỉ huy có thể dùng ngôn ngữ tự nhiên; tự ánh xạ yêu cầu theo ý định, không đòi hỏi từ khóa hay cú pháp cố định.
@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.07a`; nhánh triển khai `main`.
+- Chốt theo `Build 01.01.07b`; nhánh triển khai `main`.
 - `COMMANDER KEY` trên mobile có ba ngăn thẳng hàng: Live Pulse/Role Switch, QR Đế Gia, và Kho Seal Vàng/Bộ 3 Quyền Lực; giữ khoảng đệm 100px cho nút Note.
 - Live Pulse đọc HenryVault/localStorage; Role Switch chỉ lưu preview trong session, không điều hướng hoặc sửa hồ sơ Student/Parent.
 - Cổng `STUDENT` và các khu vực Khóa Vàng được giữ nguyên; `/golden-seal/` không được cập nhật ngoài lệnh phát hành riêng.
@@ -252,3 +252,7 @@
 - Arrange `COMMANDER KEY` as three direct-action sections: Live Pulse/Role Switch, QR Pass, and the Vault/Update-Recall-Cancel row; retain the 100px Note clearance.
 - Synchronize the main Build, Welcome Gate, Speaking, QR card, module scripts and cache queries to `01.01.07a`.
 - Record the five 2027 pillars: Golden Seal baseline, operating standard, four-link learning chain, Q1 content roadmap, and Smart Home/AI strategy.
+
+## Build 01.01.07b - Commander header build badge
+- Replace the Commander header QR Pass and Preview controls with a pearl-and-gold badge populated from `CURRENT_BUILD`; keep both controls in the `Customize Modules` panel unchanged.
+- Synchronize the welcome and Speaking labels, QR artwork and modal, mobile Commander Key Build, and active module cache queries to `01.01.07b`; preserve the sealed Student UI.

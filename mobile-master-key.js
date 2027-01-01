@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.07a";
+  var BUILD = "01.01.07b";
   var ACTIVE_CLASS = "mobile-master-key-active";
   var EXPORT_KEY = "henry_mobile_qr_pass_exports";
   var ROLE_KEY = "henry_mobile_test_role";
