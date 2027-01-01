@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.18b`; nhánh triển khai `main`.
-- Bước kế tiếp: xác nhận Pages phục vụ `Build 01.01.18b`, rồi nghiệm thu thao tác Commander → Our Space → Student trong trình duyệt khi được chia sẻ; không chạy Playwright.
+- Chốt theo `Build 01.01.19a`; nhánh triển khai `main`.
+- Bước kế tiếp: xác nhận Pages phục vụ `Build 01.01.19a`, rồi nghiệm thu thao tác Commander → Our Space → Student trong trình duyệt khi được chia sẻ; không chạy Playwright.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -240,3 +240,8 @@
 - Catch the exact `data-open-module="Henry-Kahoot-Arena.html"` click and Arena iframe navigation/load; mount the review in `.module-shell` and hide only `#moduleFrame`.
 - Restore the Arena iframe on Cancel or when navigating to another module; preserve Student flow and strict Day 1 → Day 2 → Day 3 → Day 0 progression.
 - Synchronize Build labels and cache queries across the main page, lesson demo, dispatch module, dock guard, and QR card to `01.01.18b`.
+
+## Build 01.01.19a - Standalone Survival 21 Arena dispatch
+- Mount the Survival 21 review panel on the standalone Kahoot Arena page, hide its legacy setup card, and restore it with Hủy; keep the existing Our Space shell behavior.
+- Save dispatch plans to same-origin localStorage, optionally mirror HenryVault, and open the Student route in a new tab; preserve the existing Student day-lock progression.
+- Synchronize the main Build labels, QR and dock versions, lesson demo, dispatch module, and their cache queries to `01.01.19a`.

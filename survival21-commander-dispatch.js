@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.18b", KEY = "henry_s21_active_dispatch", LESSON = "01";
+  var BUILD = "01.01.19a", KEY = "henry_s21_active_dispatch", LESSON = "01";
   var DAY_NAMES = ["Day 1 (Từ Vựng)", "Day 2 (Mẫu Câu)", "Day 3 (Tổng Hợp Topic)", "Day 0 (Ngày 4: Chuyển Hóa Tự Nhiên)"];
   var studentState, studentRoot;
   window.HENRY_SURVIVAL21_DISPATCH_BUILD = BUILD;
@@ -75,17 +75,18 @@
     panel.remove();
   }
   function mountCommander() {
-    if (!isCommander() || !courseData()) return;
-    var frame = arenaFrame();
+    if (!courseData()) return;
+    var standalone = window.self === window.top && /03-CONG-CU-GIANG-DAY\/Henry-Kahoot-Arena\.html$/i.test(location.pathname), setup = standalone && document.querySelector('main > section.card[aria-labelledby="setupTitle"]');
+    if (standalone) { if (!setup || document.getElementById("s21-commander-review")) return; injectStyle(); setup.dataset.s21cdWasHidden = String(setup.hidden); setup.hidden = true; setup.parentNode.insertBefore(commanderPanel(document), setup); return; }
+    if (!isCommander()) return;
+    var frame = arenaFrame(), view = frame && frame.closest(".client-workspace-view"), shell = frame && frame.closest(".module-shell");
     if (!frame) { restoreCommander(); return; }
-    var view = frame.closest(".client-workspace-view"), shell = frame.closest(".module-shell");
     if (!view || !shell || view.dataset.s21CommanderCancelled === "true" || shell.querySelector("#s21-commander-review")) return;
-    injectStyle();
-    hideArenaFrame(frame);
-    shell.insertBefore(commanderPanel(document), frame);
+    injectStyle(); hideArenaFrame(frame); shell.insertBefore(commanderPanel(document), frame);
   }
   function cancelOurSpace(section) {
-    var view = section.closest(".client-workspace-view"), frame = section.parentElement.querySelector("#moduleFrame");
+    var setup = section.nextElementSibling, view = section.closest(".client-workspace-view"), frame = section.parentElement.querySelector("#moduleFrame");
+    if (setup && setup.matches('section.card[aria-labelledby="setupTitle"]')) { setup.hidden = setup.dataset.s21cdWasHidden === "true"; delete setup.dataset.s21cdWasHidden; section.remove(); return; }
     restoreArenaFrame(frame);
     view.dataset.s21CommanderCancelled = "true";
     section.remove();
@@ -93,9 +94,9 @@
   async function recallPlan(section) {
     var status = section.querySelector("[data-s21cd-status]");
     try {
-      await window.HenryVault.ready;
+      if (window.HenryVault) await window.HenryVault.ready;
       var raw = localStorage.getItem(KEY);
-      var plan = raw ? JSON.parse(raw) : await window.HenryVault.get("session", KEY);
+      var plan = raw ? JSON.parse(raw) : window.HenryVault && window.HenryVault.get ? await window.HenryVault.get("session", KEY) : null;
       if (!plan) { status.textContent = "Chưa có lộ trình đã gửi để Recall."; return; }
       if (plan.lessonId !== LESSON || !Number.isInteger(plan.startDay) || plan.startDay < 0 || plan.startDay > 3) throw new Error("Lộ trình đã lưu không hợp lệ cho Lesson 01.");
       section.querySelector("#s21cd-start").value = String(plan.startDay);
@@ -103,26 +104,27 @@
     } catch (error) { sayError(status, "Không thể Recall lộ trình từ HenryVault.", error); }
   }
   async function dispatch(section) {
-    var node = section.querySelector("[data-s21cd-status]");
-    var choice = section.querySelector("#s21cd-start");
+    var node = section.querySelector("[data-s21cd-status]"), choice = section.querySelector("#s21cd-start");
     try {
       var data = courseData();
-      if (!data || !window.HenryVault || !window.HenryVault.set) throw new Error("Lesson data or HenryVault is unavailable.");
+      if (!data) throw new Error("Lesson data is unavailable.");
       var startDay = Number(choice.value);
       if (!Number.isInteger(startDay) || startDay < 0 || startDay > 3) throw new Error("Starting day is invalid.");
       var plan = { lessonId: LESSON, title: data.course.title, build: BUILD, startDay: startDay, currentDay: startDay, completedDays: [], status: "active", dispatchedAt: new Date().toISOString() };
-      await window.HenryVault.ready;
-      var previous = localStorage.getItem(KEY);
-      localStorage.setItem(KEY, JSON.stringify(plan));
-      try { await window.HenryVault.set("session", KEY, plan); }
-      catch (error) { if (previous === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, previous); throw error; }
-      var url = new URL(location.pathname, location.origin);
-      url.searchParams.set("student", "1");
-      url.searchParams.set("role", "student");
-      url.searchParams.set("s21_lesson", LESSON);
-      url.searchParams.set("s21_day", startDay === 3 ? "0" : String(startDay + 1));
-      node.textContent = "Đã lưu lộ trình; đang mở Cổng Student.";
-      location.assign(url.href);
+      var path = location.pathname.replace(/03-CONG-CU-GIANG-DAY\/Henry-Kahoot-Arena\.html$/i, "index.html"), url = new URL(path, location.origin);
+      url.searchParams.set("student", "1"); url.searchParams.set("role", "student");
+      url.searchParams.set("s21_lesson", LESSON); url.searchParams.set("s21_day", startDay === 3 ? "0" : String(startDay + 1));
+      var studentWindow = window.open("about:blank", "_blank");
+      if (!studentWindow) throw new Error("Trình duyệt đã chặn cửa sổ Student mới."); var previous = localStorage.getItem(KEY);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(plan));
+        if (window.HenryVault && window.HenryVault.set) { await window.HenryVault.ready; await window.HenryVault.set("session", KEY, plan); }
+        studentWindow.opener = null; studentWindow.location.replace(url.href);
+        node.textContent = "Đã lưu lộ trình; đang mở Cổng Student trong tab mới.";
+      } catch (error) {
+        if (previous === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, previous); studentWindow.close();
+        throw error;
+      }
     } catch (error) { sayError(node, "Không thể duyệt/đẩy lộ trình. Kiểm tra HenryVault rồi thử lại.", error); }
   }
   async function loadPlan() {
