@@ -68,9 +68,10 @@
     if (document.getElementById("commander-platinum-theme-styles")) return;
     var style = document.createElement("style");
     style.id = "commander-platinum-theme-styles";
-    style.setAttribute("data-build-id", "01.01.09a");
+    style.setAttribute("data-build-id", "01.01.09b");
     style.textContent = [
       "#recallFab { display: none !important; }",
+      "body.henry-commander-platinum .topbar .breadcrumb #henryCommanderBuildLabel{display:none!important}",
       "body.henry-commander-platinum .app{grid-template-columns:300px minmax(0,1fr)!important;padding-bottom:0!important}",
       "body.henry-commander-platinum .workspace,body.henry-commander-platinum .content{padding-bottom:0!important}",
       "body.henry-commander-platinum #henryIronLawBottomDock{display:none!important;visibility:hidden!important}",
