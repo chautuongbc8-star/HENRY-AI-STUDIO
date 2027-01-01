@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.08b`; nhánh triển khai `main`.
+- Chốt theo `Build 01.01.09a`; nhánh triển khai `main`.
 - Bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
@@ -184,3 +184,8 @@
 ## Build 01.01.08b - Happy Visuals Commander header
 - Replace only the redundant Commander header QR Pass and Preview controls with a 36px pearl-white Build badge and emerald status dot; keep the Customize Modules controls, sealed Student UI, and Note control unchanged.
 - Synchronize the main Build, Welcome Gate, Speaking, QR card, active Commander scripts, and cache queries to `01.01.08b`.
+
+## Build 01.01.09a - Commander Platinum desktop correction
+- Gate the Platinum theme by Commander URL/body state, hide the Student quick dock only in Commander, and remove Commander bottom padding.
+- Brighten the hero/stat cards, widen the sidebar, and keep all nine navigation labels readable; leave Student and Note controls unchanged.
+- Synchronize Build/cache markers across the main page, Commander theme, and QR card.
