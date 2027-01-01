@@ -1,10 +1,10 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.21b", KEY = "henry_s21_active_dispatch", LESSON = "01";
+  var BUILD = "01.01.22a", KEY = "henry_s21_active_dispatch", LESSON = "01";
   var DAY_NAMES = ["Day 1 (Từ Vựng)", "Day 2 (Mẫu Câu)", "Day 3 (Tổng Hợp Topic)", "Day 0 (Ngày 4: Chuyển Hóa Tự Nhiên)"];
   var studentState, studentRoot;
   window.HENRY_SURVIVAL21_DISPATCH_BUILD = BUILD;
-  function isCommander() { return new URLSearchParams(location.search).get("mode") === "commander"; }
+  function isCommander() { return new URLSearchParams(location.search).get("mode") === "commander" || document.body.classList.contains("commander-mode"); }
   function esc(value) { return String(value || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
   function courseData() { return window.henrySurvival21Lesson01; }
   function sayError(node, text, error) { if (node) node.textContent = text; console.error("[SURVIVAL 21 dispatch]", text, error || ""); }
@@ -13,7 +13,7 @@
     if (target.getElementById("s21cd-style")) return;
     var style = target.createElement("style");
     style.id = "s21cd-style";
-    style.textContent = ".s21cd{box-sizing:border-box;max-height:calc(100% - 24px);overflow:auto;margin:12px;padding:18px;border:1px solid #00b14f;border-radius:20px;background:linear-gradient(145deg,#fff,#f0fdf4);box-shadow:0 10px 24px rgba(0,177,79,.12);color:#12352a;font:600 16px/1.5 system-ui,Segoe UI,sans-serif}.s21cd h2{margin:0;color:#065f46;font-size:23px}.s21cd h3{margin:16px 0 7px;color:#065f46}.s21cd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.s21cd-card{padding:14px;border:1px solid #cdebd7;border-radius:14px;background:#fff}.s21cd label{display:block;font-weight:800;margin:14px 0 6px}.s21cd select,.s21cd button{min-height:44px;border:1px solid #00b14f;border-radius:12px;padding:9px 13px;background:#fff;color:#065f46;font:inherit;font-weight:800}.s21cd button{cursor:pointer;background:#dcfce7}.s21cd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.s21cd .s21cd-send{flex:1 1 270px;background:#00b14f;color:#fff;font-size:17px}.s21cd-status{display:block;min-height:24px;margin-top:8px;color:#92400e}.s21cd-lock{margin:12px 0;padding:12px;border-radius:12px;background:#fffbeb;color:#92400e}.s21cd-active{outline:2px solid #00b14f;background:#dcfce7!important}.s21cd [data-s21-locked=true]{color:#64748b!important;background:#f1f5f9!important}.s21cd-progress{margin-top:16px;padding:12px;border-radius:14px;background:#f0fdf4}.s21cd-progress button{background:#00b14f;color:#fff}@media(max-width:600px){.s21cd{padding:12px}.s21cd h2{font-size:20px}.s21cd .s21cd-send{font-size:15px}}";
+    style.textContent = ".s21cd{box-sizing:border-box;max-height:calc(100% - 24px);overflow:auto;margin:12px;padding:20px;border:1px solid #00b14f;border-radius:22px;background:linear-gradient(145deg,#fff,#f0fdf4);box-shadow:0 12px 30px rgba(0,177,79,.14);color:#12352a;font:600 16px/1.65 system-ui,Segoe UI,sans-serif}.s21cd h2{margin:0;color:#065f46;font-size:24px}.s21cd h3{margin:0 0 12px;color:#065f46;font-size:19px;line-height:1.35}.s21cd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.s21cd-card{min-width:0;padding:18px;border:1px solid #ECFDF5;border-radius:18px;background:#fff;box-shadow:0 5px 16px rgba(6,95,70,.07)}.s21cd-card p{margin:9px 0;overflow-wrap:anywhere}.s21cd label{display:block;font-weight:800;margin:14px 0 6px}.s21cd select,.s21cd button{min-height:44px;border:1px solid #00b14f;border-radius:12px;padding:9px 13px;background:#fff;color:#065f46;font:inherit;font-weight:800}.s21cd button{cursor:pointer;background:#dcfce7;white-space:nowrap}.s21cd-actions{display:flex;flex-wrap:nowrap;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px}.s21cd .s21cd-send{flex:0 0 auto;background:#00b14f;color:#fff;font-size:17px}.s21cd-status{display:block;min-height:24px;margin-top:8px;color:#92400e}.s21cd-lock{margin:12px 0;padding:12px;border-radius:12px;background:#fffbeb;color:#92400e}.s21cd-active{outline:2px solid #00b14f;background:#dcfce7!important}.s21cd [data-s21-locked=true]{color:#64748b!important;background:#f1f5f9!important}.s21cd-progress{margin-top:16px;padding:12px;border-radius:14px;background:#f0fdf4}.s21cd-progress button{background:#00b14f;color:#fff}@media(max-width:600px){.s21cd{padding:12px}.s21cd h2{font-size:20px}.s21cd-grid{grid-template-columns:1fr}.s21cd .s21cd-send{font-size:15px}}";
     target.head.appendChild(style);
   }
   function preview(data) {
@@ -100,27 +100,28 @@
       if (!data) throw new Error("Lesson data is unavailable.");
       var startDay = Number(choice.value);
       if (!Number.isInteger(startDay) || startDay < 0 || startDay > 3) throw new Error("Starting day is invalid.");
-      var plan = { lessonId: LESSON, title: data.course.title, build: BUILD, startDay: startDay, currentDay: startDay, completedDays: [], status: "active", dispatchedAt: new Date().toISOString() };
+      var payload = { lessonId: LESSON, title: data.course.title, build: BUILD, startDay: startDay, currentDay: startDay, completedDays: [], status: "active", dispatchedAt: new Date().toISOString() };
       var path = location.pathname.replace(/03-CONG-CU-GIANG-DAY\/Henry-Kahoot-Arena\.html$/i, "index.html"), url = new URL(path, location.origin);
       url.searchParams.set("student", "1"); url.searchParams.set("role", "student");
       url.searchParams.set("s21_lesson", LESSON); url.searchParams.set("s21_day", startDay === 3 ? "0" : String(startDay + 1));
-      var studentWindow = window.open("about:blank", "_blank");
-      if (!studentWindow) throw new Error("Trình duyệt đã chặn cửa sổ Student mới."); var previous = localStorage.getItem(KEY);
-      try {
-        localStorage.setItem(KEY, JSON.stringify(plan));
-        if (window.HenryVault && window.HenryVault.set) { await window.HenryVault.ready; await window.HenryVault.set("session", KEY, plan); }
-        studentWindow.opener = null; studentWindow.location.replace(url.href);
-        node.textContent = "Đã lưu lộ trình; đang mở Cổng Student trong tab mới.";
-      } catch (error) {
-        if (previous === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, previous); studentWindow.close();
-        throw error;
-      }
+      var previous = localStorage.getItem(KEY);
+      localStorage.setItem(KEY, JSON.stringify(payload));
+      var studentWindow = window.open(url.href, "_blank");
+      if (!studentWindow) { if (previous === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, previous); throw new Error("Trình duyệt đã chặn cửa sổ Student mới."); }
+      studentWindow.opener = null;
+      node.textContent = "Đã mở Student; đang đồng bộ lộ trình vào HenryVault.";
+      if (!window.HenryVault || !window.HenryVault.set) { sayError(node, "Student đã mở; HenryVault không khả dụng, lộ trình vẫn có trong localStorage.", new Error("HenryVault session store is unavailable.")); return; }
+      Promise.resolve(window.HenryVault.ready).then(function () { return window.HenryVault.set("session", KEY, payload); }).then(function () { node.textContent = "Student đã mở và lộ trình đã đồng bộ vào HenryVault."; }).catch(function (error) { sayError(node, "Student đã mở; không đồng bộ được lộ trình vào HenryVault.", error); });
     } catch (error) { sayError(node, "Không thể duyệt/đẩy lộ trình. Kiểm tra HenryVault rồi thử lại.", error); }
   }
   async function loadPlan() {
-    await window.HenryVault.ready;
-    var raw = localStorage.getItem(KEY);
-    var plan = raw ? JSON.parse(raw) : await window.HenryVault.get("session", KEY);
+    var raw = localStorage.getItem(KEY), plan = raw ? JSON.parse(raw) : null, params = new URLSearchParams(location.search);
+    if (params.get("s21_lesson") === LESSON) {
+      var day = params.get("s21_day"), startDay = day === "0" ? 3 : Number(day) - 1;
+      if (!Number.isInteger(startDay) || startDay < 0 || startDay > 3) throw new Error("Ngày Survival 21 trên URL không hợp lệ.");
+      if (!plan || plan.lessonId !== LESSON || plan.startDay !== startDay) { plan = { lessonId: LESSON, startDay: startDay, currentDay: startDay, completedDays: [], status: "active" }; localStorage.setItem(KEY, JSON.stringify(plan)); }
+    }
+    if (!plan && window.HenryVault && window.HenryVault.get) { await window.HenryVault.ready; plan = await window.HenryVault.get("session", KEY); }
     if (!plan || plan.lessonId !== LESSON || !Number.isInteger(plan.startDay) || plan.startDay < 0 || plan.startDay > 3 ||
         !Number.isInteger(plan.currentDay) || !Array.isArray(plan.completedDays)) throw new Error("Chưa có lộ trình Survival 21 hợp lệ do Commander chỉ định.");
     var expected = Array.from({ length: 4 - plan.startDay }, function (_, i) { return plan.startDay + i; });
@@ -204,16 +205,16 @@
     } catch (error) { sayError(root.querySelector(".s21-head .s21-status"), "Không lưu được tiến độ; ngày tiếp theo chưa được mở khóa.", error); }
   }
   function watchStudent() {
-    var params = new URLSearchParams(location.search);
-    if (isCommander() || params.get("s21_lesson") !== LESSON) return;
-    var frame = document.getElementById("moduleFrame");
-    if (!frame) return;
-    var launch = document.querySelector(".s21-launch"), root = document.querySelector(".s21-wrap");
-    if (!root || !launch) { studentRoot = null; return; }
+    var params = new URLSearchParams(location.search), stored;
+    try { stored = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (error) { console.error("[SURVIVAL 21 dispatch] Invalid saved dispatch.", error); }
+    var active = stored && stored.lessonId === LESSON && stored.status === "active" && Number.isInteger(stored.startDay) && stored.startDay >= 0 && stored.startDay <= 3;
+    if (isCommander() || (params.get("s21_lesson") !== LESSON && !active)) return;
+    var root = document.querySelector(".s21-wrap");
+    if (!root) { studentRoot = null; return; }
     if (studentRoot === root) return;
     studentRoot = root;
     lockAll(root, "Đang tải lộ trình do Tổng Tư Lệnh chỉ định…");
-    if (root.dataset.s21AutoOpened !== "true") { root.dataset.s21AutoOpened = "true"; if (root.hidden) launch.click(); }
+    root.hidden = false;
     loadPlan().then(function (plan) { studentState = plan; renderLocks(root); }).catch(function (error) { lockAll(root, error.message); });
   }
   document.addEventListener("click", function (event) {

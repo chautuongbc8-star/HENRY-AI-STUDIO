@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.21b`; nhánh triển khai `main`.
-- Bước kế tiếp: xác nhận Pages phục vụ `Build 01.01.21b`, rồi nghiệm thu thao tác Commander → Our Space → Student trong trình duyệt khi được chia sẻ; không chạy Playwright.
+- Chốt theo `Build 01.01.22a`; nhánh triển khai `main`.
+- Bước kế tiếp: xác nhận Pages phục vụ `Build 01.01.22a`, rồi nghiệm thu thao tác Commander → Our Space → Student trong trình duyệt khi được chia sẻ; không chạy Playwright.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -260,3 +260,8 @@
 - Render the review HTML directly into `#ourSpaceSurvival21Mount` before the `mode=commander` gate so the iframe does not need Commander query parameters.
 - Keep the panel's direct action handling, Day 1 → Day 2 → Day 3 → Day 0 selection, and Student dispatch flow.
 - Synchronize main Build labels, Arena module queries, dispatch/demo scripts, dock guard, and QR card to `01.01.21b`.
+
+## Build 01.01.22a - Direct Our Space dispatch and immediate Student lesson
+- Refresh the Our Space review to a responsive two-column, four-day card grid and open the Student URL immediately after the dispatch is written to localStorage; synchronize HenryVault in the background.
+- Mount the Survival 21 lesson at the top of `#content` for its Student URL or an active localStorage dispatch, open the panel automatically, and apply the existing ordered Day 1 → Day 2 → Day 3 → Day 0 locks.
+- Preserve the existing Student Note and other sealed controls; synchronize the index/Arena Build references, dispatch/demo modules, dock guard, and QR card to `01.01.22a`.
