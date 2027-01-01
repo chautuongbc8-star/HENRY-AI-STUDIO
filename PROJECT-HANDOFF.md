@@ -7,8 +7,8 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.13a`; nhánh triển khai `main`.
-- Bước kế tiếp: xác nhận Live `Build 01.01.13a` sau khi push; nhận Lesson 02 theo Order riêng.
+- Chốt theo `Build 01.01.16a`; nhánh triển khai `main`.
+- Bước kế tiếp: xác nhận Publish Live sau khi cấu hình GitHub Pages; Pages hiện trả 404.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
 - Nguyên tắc vận hành: module độc lập, kiểm tra trước khi push, giữ nguyên các giao diện đã chốt.
@@ -217,3 +217,10 @@
 - Use the existing ElevenLabs configuration for model playback and HenryVault `recordings` for microphone takes; write Cycle 1 completion to the personal Note list and Student My Space session record.
 - The repository did not contain a canonical Tony Lesson 01 text; the demo topic was composed from the sentences and vocabulary specified in this Order.
 - Synchronize the main Build, Welcome/Speaking labels, QR card, dock guard, and demo module cache query to `01.01.13a`.
+
+## Build 01.01.16a - Commander direct dispatch and strict Survival 21 progression
+- Add `survival21-commander-dispatch.js` to Commander Digital Resource Vault / Customize Modules; let Commander review all four days, choose the starting day, and persist the dispatch before opening the Student route.
+- Add `role=student` alongside the requested `student=1&s21_lesson=01&s21_day=...` parameters so the existing Student role gate clears Commander state correctly.
+- Enforce Day 1 → Day 2 → Day 3 → Day 0 through the active dispatch record; persist completed days in HenryVault and the Student My Space session state.
+- Synchronize the main, lesson demo, dispatch module, dock guard, QR card, and cache query to `01.01.16a`.
+- GitHub Pages is not enabled for this repository (Pages endpoint and live URL return 404); pushing `main` alone does not publish the site.
