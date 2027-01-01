@@ -124,7 +124,7 @@ html.is-embedded header{display:none}
 </main>
 <script>
 "use strict";
-const CURRENT_BUILD="01.01.10b";
+const CURRENT_BUILD="01.01.11a";
 const DB_NAME="HenryEduTechDB",CUSTOM_KEY="henry_dictation_custom_lessons";
 const API_KEY="elevenlabs_api_key",VOICE_KEY="elevenlabs_voice_id",SPEED_KEY="henry_speaking_speed";
 const $=id=>document.getElementById(id);
@@ -135,6 +135,13 @@ const TUETAM_DEFAULT={id:"tue-tam-minh-sac",title:"TUỆ TÂM MINH SẮC — © 
 const COMMANDER_MASTER_ID="commander-master-dare-to-build";
 const COMMANDER_MASTER_TEXT="Dare to build. Dare to lead. Welcome to Henry EduTech. Every line of code refined today is a resilient foundation for an intelligent educational ecosystem that connects learning spaces, living spaces, and human-centered technology in the spirit of Original Platinum. We believe technology exists to walk beside us, awakening the true Self-Commander within every individual. Henry EduTech weaves four core training pillars: Flashcard, Speaking, Exam, and Live Class — in which the Speaking Tab is the very soul of the English practice space, where you train day by day, hour by hour, to feel more confident in daily communication. Together with the private sanctuary of MY SPACE and lifelong data sovereignty on HenryVault, we steadily perfect every detail through daily discipline to create lasting value. Today is our day!";
 const COMMANDER_MASTER={id:COMMANDER_MASTER_ID,title:"DARE TO BUILD. DARE TO LEAD.",content:COMMANDER_MASTER_TEXT,paragraphs:[COMMANDER_MASTER_TEXT],sentences:splitSentences(COMMANDER_MASTER_TEXT),protected:true,mode:"speaking"};
+const COMMANDER_VOICE_SCRIPTS=[
+{id:"script-1-core-voice",title:"SCRIPT 1 – CORE VOICE",lines:["Hello.","This is my natural speaking voice.","I usually speak at a comfortable speed.","Not too fast.","Not too slow.","When I explain something,","I like to pause a little.","So the listener has time to think.","I don't try to sound perfect.","I just try to sound clear,","calm,","and easy to understand.","This voice is designed","for learning,","for teaching,","and for long listening sessions."]},
+{id:"script-2-education-core",title:"SCRIPT 2 – EDUCATION CORE",lines:["Today, we're going to talk about a simple idea.","Learning English","doesn't have to be stressful.","You don't need to understand everything at once.","You just need to understand","one small part at a time.","Listen carefully.","Notice how the sentence sounds.","And then,","try to say it in your own way.","That's how real learning happens."]},
+{id:"script-3-explanation-mode",title:"SCRIPT 3 – EXPLANATION MODE",lines:["Let me explain this in a simple way.","This structure is used","when we talk about habits.","Things we do regularly.","Things that are part of our daily life.","For example,","I wake up early.","I check my messages.","And I start my day.","Simple.","Clear.","Natural."]},
+{id:"script-4-personal-brand",title:"SCRIPT 4 – PERSONAL BRAND",lines:["Hi.","If you're listening to this,","you're probably trying to improve your English.","And that's a good decision.","You don't need to be perfect.","You just need to be consistent.","A little practice every day","is much better","than a lot of practice once in a while.","Stay relaxed.","Stay curious.","And keep going."]}
+].map(script=>{const content=script.lines.join("\n");return{id:script.id,title:script.title,content,paragraphs:[content],sentences:script.lines.slice(),protected:true,mode:"speaking"}});
+const COMMANDER_VOICE_LESSON_IDS=new Set([COMMANDER_MASTER_ID,...COMMANDER_VOICE_SCRIPTS.map(script=>script.id)]);
 let custom=[],lessons=[],li=0,si=0,scopeMode="only",practiceMode="speaking",playing=false,activeStream=null,activeRecorder=null,audioChunks=[],recordUrl="",activeAudio=null,currentAudioBlob=null,currentRecordingLoaded=false,loadedRecordingLessonId="",fullStartedAt=0,listenRun=0,fullWatchdog=null,fullRun=0,teleprompterTimer=null,teleprompterRun=0;
 try{practiceMode=localStorage.getItem("henry_practice_mode")==="listening"?"listening":"speaking"}catch(e){}
 function isVi(){return document.documentElement.lang!=="en"}
@@ -149,7 +156,7 @@ function splitSentences(s){return (String(s).match(/[^.!?]+[.!?]+(?:["')\]]*)|[^
 function normLesson(v){if(!v||typeof v.title!="string")return null;const paragraphs=(Array.isArray(v.paragraphs)?v.paragraphs:[v.text]).map(t=>String(t||"").replace(/\s+/g," ").trim()).filter(Boolean);const sentences=paragraphs.length?paragraphs.flatMap(splitSentences):[];if(!sentences.length)return null;const quiz=v.listeningQuiz&&typeof v.listeningQuiz.question==="string"&&Array.isArray(v.listeningQuiz.options)?v.listeningQuiz:null;return{id:String(v.id||"custom-"+slug(v.title)),title:v.title,content:String(v.content||paragraphs.join("\n\n")),voiceId:String(v.voiceId||""),paragraphs,paragraphsText:paragraphs.join("\n\n"),sentences,listeningQuiz:quiz,mode:v.mode==="listening"?"listening":"speaking",protected:v.protected===true}}
 function saveLocal(){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(custom));return true}catch(e){return false}}
 function lesson(){return lessons[li]||null}
-function buildLessonList(){const base=isVi()?VI_DEFAULT:DEFAULT;if(!isCommanderSpeaking())return[base,TUETAM_DEFAULT,...custom];const builtins=isVi()?[base,COMMANDER_MASTER,TUETAM_DEFAULT]:[COMMANDER_MASTER,TUETAM_DEFAULT],ids=new Set(builtins.map(x=>x.id)),titles=new Set(builtins.map(x=>x.title));return builtins.concat(custom.filter(x=>x&&x.title&&!ids.has(x.id)&&!titles.has(x.title)))}
+function buildLessonList(){const base=isVi()?VI_DEFAULT:DEFAULT;if(!isCommanderSpeaking())return[base,TUETAM_DEFAULT,...custom];const scripts=[COMMANDER_MASTER,...COMMANDER_VOICE_SCRIPTS],builtins=isVi()?[base,...scripts,TUETAM_DEFAULT]:[...scripts,TUETAM_DEFAULT],ids=new Set(builtins.map(x=>x.id)),titles=new Set(builtins.map(x=>x.title));return builtins.concat(custom.filter(x=>x&&x.title&&!ids.has(x.id)&&!titles.has(x.title)))}
 function units(){const l=lesson();if(!l)return[];if(scopeMode==="full")return l.sentences.map((text,i)=>({text,start:i,end:i}));return l.sentences.map((text,i)=>({text,start:i,end:i}))}
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function wordHtml(text){return esc(text)}
@@ -255,14 +262,14 @@ req.onerror=()=>reject(req.error);
 });
 }
 function mergeVaultLessons(rows){
-const reserved=new Set(["welcome-default",TUETAM_DEFAULT.id,COMMANDER_MASTER_ID]),known=new Set(custom.map(x=>x&&x.id).filter(Boolean));
+const reserved=new Set(["welcome-default",TUETAM_DEFAULT.id,...COMMANDER_VOICE_LESSON_IDS]),known=new Set(custom.map(x=>x&&x.id).filter(Boolean));
 for(const row of rows||[]){const item=row&&row.value&&typeof row.value==="object"?row.value:row,key=String(row&&row.key||item&&item.id||"");if(!item||reserved.has(key)||reserved.has(String(item.id||"")))continue;const normalized=normLesson(item);if(normalized&&!known.has(normalized.id)&&!custom.some(x=>x&&x.title===normalized.title)){custom.push(normalized);known.add(normalized.id)}}
 }
 async function prepareSpeakingVault(){
 const rows=await readVaultLessons(),keys=new Set((rows||[]).map(row=>String(row&&row.key||"")));
 if(!keys.has("welcome-default"))await openVault("lessons","welcome-default",isVi()?VI_DEFAULT:DEFAULT);
 if(!keys.has(TUETAM_DEFAULT.id))await openVault("lessons",TUETAM_DEFAULT.id,TUETAM_DEFAULT);
-if(isCommanderSpeaking())await openVault("lessons",COMMANDER_MASTER_ID,COMMANDER_MASTER);
+if(isCommanderSpeaking())for(const script of [COMMANDER_MASTER,...COMMANDER_VOICE_SCRIPTS])if(!keys.has(script.id))await openVault("lessons",script.id,script);
 return readVaultLessons();
 }
 function elKey(){try{const v=localStorage.getItem("henry_elevenlabs_api_key");if(v&&v.trim())return v.trim()}catch(e){}try{const q=new URLSearchParams(location.search).get("el_key");if(q&&q.trim())return q.trim()}catch(e){}try{const v=localStorage.getItem("henry_elevenlabs_key")||localStorage.getItem(API_KEY)||localStorage.getItem("elevenLabsApiKey");if(v&&v.trim())return v.trim()}catch(e){}return String(els.key.value||"").trim()}
@@ -467,7 +474,7 @@ els.panel.classList.add("hidden");els.panel.style.display="none";els.add.setAttr
 els.title.value="";els.text.value="";render();
 setStatus(isVi()?"Đã tạo bài học":"Lesson generated");
 });
-els.select.addEventListener("change",()=>{li=Number(els.select.value)||0;si=0;cancelSpeech();render();const l=lesson();if(l)loadRecordingForLesson(l.id);if(isCommanderSpeaking()&&l&&l.id===COMMANDER_MASTER_ID){scopeMode="full";render();if(elKey().length<10){setStatus(isVi()?"Hãy cấu hình ElevenLabs trước khi phát bài Commander.":"Configure ElevenLabs before playing the Commander lesson.",true);return}listen()}});
+els.select.addEventListener("change",()=>{li=Number(els.select.value)||0;si=0;cancelSpeech();render();const l=lesson();if(l)loadRecordingForLesson(l.id);if(isCommanderSpeaking()&&l&&COMMANDER_VOICE_LESSON_IDS.has(l.id)){scopeMode="full";render();if(elKey().length<10){setStatus(isVi()?"Hãy cấu hình ElevenLabs trước khi phát bài Commander.":"Configure ElevenLabs before playing the Commander lesson.",true);return}listen()}});
 els.prev.addEventListener("click",()=>step(-1));els.next.addEventListener("click",()=>step(1));
 els.scope.addEventListener("click",()=>{scopeMode=scopeMode==="only"?"full":"only";si=0;cancelSpeech();render()});
 els.listen.addEventListener("click",listen);

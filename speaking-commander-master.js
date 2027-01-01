@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD_ID = "01.01.10b", activeFrame = null, lastSignature = "", busy = false;
+  var BUILD_ID = "01.01.11a", activeFrame = null, lastSignature = "", busy = false;
   window.HENRY_SPEAKING_MODULE_BUILD_ID = BUILD_ID;
 
   function isCommanderSpeaking() {

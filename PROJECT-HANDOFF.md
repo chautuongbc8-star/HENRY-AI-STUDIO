@@ -7,7 +7,7 @@
 - Báo đã xong/duyệt (ví dụ: “xong rồi”, “ok rồi”, “khóa lại gửi khách”): đồng bộ nội dung đã duyệt từ `main` sang `/golden-seal/`, tạo Git Tag mới, cập nhật handoff và áp dụng lại Khóa Vàng. Chỉ đưa phần đã duyệt vào bản phát hành; không mở khóa các khu vực bị niêm phong ngoài phạm vi được chỉ định.
 
 ## Snapshot
-- Chốt theo `Build 01.01.10b`; nhánh triển khai `main`.
+- Chốt theo `Build 01.01.11a`; nhánh triển khai `main`.
 - Bước kế tiếp: **Bước 1 — Soi tọa độ `Our Space`**.
 - Chuẩn giao diện Parent MY JOB: **Bạch Kim Đế Gia (Royal Platinum)**.
 - Đồng bộ version tại nhãn Cổng Chào/Banner Speaking, script QR và module mini-tab MY JOB.
@@ -205,3 +205,8 @@
 - Add the protected `DARE TO BUILD. DARE TO LEAD.` manifesto to the app's built-in lesson list, ending with “Today is our day!”, and cache its sentence audio through the existing ElevenLabs player.
 - Replace the first-run lesson-vault wipe with non-destructive built-in seeding and merge saved Vault lessons into the native dropdown; preserve existing local custom lessons.
 - Synchronize the app, header/Welcome/Speaking badges, QR card, dock guard, and module cache URL to `01.01.10b`; leave sealed Student UI and Note controls unchanged.
+
+## Build 01.01.11a - Four Commander Speaking scripts
+- Add the four SCRIPT_TEST lessons as protected Commander-only built-ins in the native `#lessonSelect`; preserve each provided line as a displayed and spoken unit.
+- Seed the four lessons into HenryVault and route dropdown selection through the existing ElevenLabs playback, without adding UI or changing Student/Note surfaces.
+- Synchronize the app, header/Welcome/Speaking badges, QR card, dock guard, and module cache URL to `01.01.11a`.
