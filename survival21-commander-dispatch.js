@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var BUILD = "01.01.19a", KEY = "henry_s21_active_dispatch", LESSON = "01";
+  var BUILD = "01.01.20a", KEY = "henry_s21_active_dispatch", LESSON = "01";
   var DAY_NAMES = ["Day 1 (Từ Vựng)", "Day 2 (Mẫu Câu)", "Day 3 (Tổng Hợp Topic)", "Day 0 (Ngày 4: Chuyển Hóa Tự Nhiên)"];
   var studentState, studentRoot;
   window.HENRY_SURVIVAL21_DISPATCH_BUILD = BUILD;
